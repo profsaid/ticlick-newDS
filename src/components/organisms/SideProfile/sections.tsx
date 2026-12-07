@@ -1,0 +1,319 @@
+import { useState } from 'react';
+import type { ReactNode } from 'react';
+import { clsx } from 'clsx';
+import { Icon } from '@/components/atoms/Icon';
+import { ApplicationStatusCell } from '@/components/molecules/ApplicationStatusCell';
+import type { ApplicationStatus } from '@/components/molecules/ApplicationStatusCell';
+import { CopyText } from '@/components/molecules/CopyText';
+import { EditableField, NEU } from '@/components/molecules/EditableField';
+import type { FieldValue } from '@/components/molecules/EditableField';
+import { FollowUpChip } from '@/components/molecules/FollowUpChip';
+import type { FollowUpNoteState } from '@/components/molecules/FollowUpChip';
+import { NoteComposer } from '@/components/molecules/NoteComposer';
+import { NoteRoleBadge } from '@/components/molecules/NoteRoleBadge';
+import { PlacementCell } from '@/components/molecules/PlacementCell';
+import type { PlacementState } from '@/components/molecules/PlacementCell';
+import { ProgramDatesCell } from '@/components/molecules/ProgramDatesCell';
+import type { DatesState } from '@/components/molecules/ProgramDatesCell';
+import { ScreeningInterviewCard } from '@/components/molecules/ScreeningInterviewCard';
+import type { InterviewNote, ScreeningInterview } from '@/components/molecules/ScreeningInterviewCard';
+import type { SideProfileCardSpec } from './SideProfile';
+import { PvAddButton, PvBar, PvEmpty, PvField, PvLogLine, PvMini, PvPill, PvRow, PvTasksLine } from './parts';
+
+/** A note of the Notes & Tasks card ("Last Notes" tab). */
+export interface SideProfileNote {
+  /** Text. */
+  t: string;
+  /** Author. */
+  by: string;
+  /** Date as shown. */
+  at: string;
+  /** Written by the record's partner. */
+  role?: 'admin' | 'partner';
+  /** System note: no badge. */
+  sys?: boolean;
+  /** Follow-up scheduled by the note. */
+  fu?: { date: string; channel: string; state: FollowUpNoteState };
+}
+
+/** What the Notes & Tasks card shows (`notesCard` + `tasks`). */
+export interface SideProfileNotesData {
+  /** Next follow-up strip above the tabs. */
+  next?: { date: string; channel: string; state: FollowUpNoteState; overdue?: boolean };
+  /** The notes, newest first. */
+  notes: SideProfileNote[];
+  /** Value of the "Open tasks" line, e.g. `2 · next due 3 Dec` or `None`. */
+  openTasks: string;
+  /** Start on the "Last Notes" tab. */
+  tab?: 'fu' | 'last';
+}
+
+/** Notes & Tasks card body (prototype `notesCard`): next follow-up strip, Follow-up / Last Notes tabs, composer or list, Open tasks line. */
+export function SideProfileNotes({ next, notes, openTasks, tab: tab0 = 'fu' }: SideProfileNotesData) {
+  const [tab, setTab] = useState<'fu' | 'last'>(tab0);
+  return (
+    <>
+      {next ? (
+        <div className={clsx('flex items-center gap-2 rounded-lg px-2.5 py-2 mb-2 text-[12px]', next.overdue ? 'bg-red-50' : 'bg-primary-50')}>
+          <span className="text-grey-600">Next follow-up</span>
+          <FollowUpChip date={next.date} channel={next.channel} state={next.state} />
+          <button type="button" className="ml-auto w-7 h-7 rounded-md inline-flex items-center justify-center text-green-600 hover:bg-green-100" aria-label="Mark follow-up as done" title="Mark as done"><Icon name="v:tickCircle" size={16} color="var(--c-green-500)" /></button>
+        </div>
+      ) : null}
+      <div className="flex gap-4 border-b border-primary-100 mb-2.5 text-sm" role="tablist">
+        <button type="button" role="tab" aria-selected={tab === 'fu'} className={clsx('ntab', tab === 'fu' && 'on')} onClick={() => setTab('fu')}>Follow-up</button>
+        <button type="button" role="tab" aria-selected={tab === 'last'} className={clsx('ntab', tab === 'last' && 'on')} onClick={() => setTab('last')}>Last Notes{notes.length ? <> <span className="tab-n">{notes.length}</span></> : null}</button>
+      </div>
+      {tab === 'fu' ? (
+        <>
+          <NoteComposer variant="form" minDate="2026-11-25" />
+          <div className="flex justify-end mt-2.5"><button type="button" className="btn btn-p h-9 px-4 !text-sm">Save</button></div>
+        </>
+      ) : (
+        <div className="flex flex-col gap-2 max-h-[260px] overflow-y-auto">
+          {notes.length ? notes.map((n, i) => (
+            <div key={i} className="rounded-lg bg-grey-50 p-2.5">
+              <div className="text-sm text-grey-900 whitespace-pre-line">{n.t}</div>
+              <div className="flex items-center gap-2 mt-1.5 flex-wrap">
+                {n.sys ? null : <NoteRoleBadge role={n.role ?? 'admin'} />}
+                <span className="text-[11px] text-grey-500">{n.by} · {n.at}</span>
+                {n.fu ? <FollowUpChip date={n.fu.date} channel={n.fu.channel} state={n.fu.state} /> : null}
+              </div>
+            </div>
+          )) : <div className="py-3 text-center text-xs text-grey-500">No notes yet</div>}
+        </div>
+      )}
+      <PvTasksLine>{openTasks}</PvTasksLine>
+    </>
+  );
+}
+
+/** "Open ›" style pill list that shows every value (`fcAll`): the Programs / Majors Interested cards. */
+export function PvAllTags({ values, emptyText, pill = () => NEU, onOpen }: { values: string[]; emptyText: string; pill?: (v: string) => string; /** The cell was pressed. */ onOpen?: (cell: HTMLDivElement) => void }) {
+  if (!values.length) {
+    return <EditableField type="multi" label="Programs" value={[]} className="fc-all" onOpen={onOpen} after={<span className="sr-only">{emptyText}</span>} />;
+  }
+  return (
+    <div className="fc fc-multi fc-all" data-fc="Programs" tabIndex={0} role="button" aria-label="Edit Programs" aria-haspopup="listbox" onClick={(e) => onOpen?.(e.currentTarget)}>
+      <span className="fc-v">{values.map((x) => <span key={x} className={clsx('fc-pill', pill(x))}><span className="truncate">{x}</span></span>)}</span>
+      <span className="fc-aff"><Icon name="v:chevD" size={16} /></span>
+    </div>
+  );
+}
+
+/** Data of a lead's side profile (the values `pvSec` shows for a lead). */
+export interface LeadCardsData {
+  email: string; phone: string;
+  /** WhatsApp number `[code, number]`. */
+  whatsapp?: FieldValue;
+  /** Date of birth, `YYYY-MM-DD` (shown as age). */
+  dob?: string; gender?: string; english?: string; source: string;
+  application: { answers: number; questions: number; degree: string; major: string; year: string };
+  /** Interested programs, and the ones the lead is enrolled in (green). */
+  programs: string[]; enrolledIn: string[];
+  majors: string[];
+  /** Current university; empty shows "+ Add university". */
+  university?: string;
+  screening: { date?: string; interview?: ScreeningInterview; notes?: InterviewNote[] };
+  notes: SideProfileNotesData;
+  /** Activity lines, newest first: [text, when]. */
+  logs: [string, string][];
+}
+
+export interface LeadCardsHandlers {
+  /** An editable cell was pressed (field name). */
+  onOpenField?: (field: string, cell: HTMLDivElement) => void;
+  onSchedule?: () => void;
+  onInterviewNotes?: () => void;
+  onAddUniversity?: () => void;
+  onCopy?: (text: string, label: string) => void;
+}
+
+/** The lead's cards in the prototype's order (`pvSec` for a lead). `count` is set for the cards that show one. */
+export function leadCards(d: LeadCardsData, h: LeadCardsHandlers = {}): SideProfileCardSpec[] {
+  const o = (f: string) => (c: HTMLDivElement) => h.onOpenField?.(f, c);
+  const A = d.application;
+  const green = 'bg-green-100 text-green-700';
+  return [
+    { name: 'Main Info', body: (
+      <>
+        <PvRow label="Email"><CopyText value={d.email} label="Email" onCopy={h.onCopy} /></PvRow>
+        <PvRow label="Phone"><CopyText value={d.phone} label="Phone number" onCopy={h.onCopy} /></PvRow>
+        <PvField label="WhatsApp"><EditableField type="phone" label="Whatsapp Number" value={d.whatsapp} copy onOpen={o('wa')} /></PvField>
+        <PvField label="Age"><EditableField type="date" label="Age" value={d.dob} age onOpen={o('age')} /></PvField>
+        <PvField label="Gender"><EditableField type="dd" label="Gender" value={d.gender} onOpen={o('gender')} /></PvField>
+        <PvField label="English level"><EditableField type="dd" label="English Level" value={d.english} onOpen={o('eng')} /></PvField>
+        <PvRow label="Source">{d.source}</PvRow>
+      </>
+    ) },
+    { name: 'Application', body: (
+      <>
+        <PvRow label="Answers">{A.answers} / {A.questions} questions</PvRow>
+        <PvBar percent={Math.round((A.answers / A.questions) * 100)} />
+        <PvRow label="Degree">{A.degree}</PvRow>
+        <PvRow label="Major">{A.major}</PvRow>
+        <PvRow label="Year">{A.year}</PvRow>
+      </>
+    ) },
+    { name: 'Programs Interested', count: d.programs.length, body: (
+      <>
+        <PvAllTags values={d.programs} emptyText="No interested programs yet" pill={(x) => (d.enrolledIn.includes(x) ? green : NEU)} onOpen={(c) => h.onOpenField?.('prog', c)} />
+        <PvRow label="Enrolled">{d.enrolledIn.length ? <PvPill className={green}>{d.enrolledIn.length} program{d.enrolledIn.length > 1 ? 's' : ''}</PvPill> : <PvPill className="bg-grey-100 text-grey-700">Not enrolled</PvPill>}</PvRow>
+      </>
+    ) },
+    { name: 'Majors Interested', count: d.majors.length, body: <PvAllTags values={d.majors} emptyText="No interested majors yet" onOpen={(c) => h.onOpenField?.('majs', c)} /> },
+    { name: 'University', body: d.university ? (
+      <PvField label="Current university"><EditableField type="dd" label="University" value={d.university} onOpen={o('uni')} /></PvField>
+    ) : (
+      <><PvEmpty className="py-2">No university added</PvEmpty><PvAddButton onClick={h.onAddUniversity}>Add university</PvAddButton></>
+    ) },
+    { name: 'Screening interview', body: <ScreeningInterviewCard date={d.screening.date} interview={d.screening.interview} notes={d.screening.notes} onSchedule={h.onSchedule} onNotes={h.onInterviewNotes} /> },
+    { name: 'Notes & Tasks', count: d.notes.notes.length, body: <SideProfileNotes {...d.notes} /> },
+    { name: 'Activity Logs', body: <>{d.logs.map(([t, w], i) => <PvLogLine key={i} text={t} when={w} />)}</> },
+  ];
+}
+
+/** Data of a participant's side profile. Optional blocks fall back to the card's empty state, as in the prototype. */
+export interface ParticipantCardsData {
+  email: string; phone: string; gender?: string; english?: string;
+  /** Screening interview date `YYYY-MM-DD` and time `h:mm AM`. */
+  screening?: { date: string; time?: string };
+  /** Date of birth `YYYY-MM-DD` (shown as age). */
+  dob?: string;
+  application: { id: string; percent: number; done: number; sections: number; status: ApplicationStatus };
+  stages: { current: string; stepsDone: number; stepsTotal: number; next?: string; pending?: boolean; stageBars?: { names: string[]; index: number } };
+  documents: { approved: number; pending: number; rejected: number; notUploaded: number; missing: string[]; other?: { count: number; names: string } };
+  resume?: { updated: string; filled: number; total: number; sections: string };
+  placement?: { position: string; company: string; location: string; state: PlacementState; count?: number; start?: string; end?: string; datesState?: DatesState; applied: number; interested: number; assigned: number };
+  appointments?: { upcoming: number; past: number; next?: { day: string; month: string; title: string; when: string; status: string } };
+  payments: { invoice: string; status: 'Paid' | 'Partially Paid' | 'Unpaid'; paid: number; total: number };
+  visa?: { status: ReactNode; interview?: string };
+  flight?: { flight: string; arrival: string };
+  notes: SideProfileNotesData;
+  logs: [string, string][];
+}
+
+export interface ParticipantCardsHandlers {
+  onOpenField?: (field: string, cell: HTMLDivElement) => void;
+  onAddPlacement?: () => void;
+  onAddAppointment?: () => void;
+  onCreateResume?: () => void;
+  onUnlockVisa?: () => void;
+  onAddFlight?: () => void;
+  onCopy?: (text: string, label: string) => void;
+}
+
+const money = (n: number) => `$${n.toLocaleString('en-US')}`;
+
+/** The participant's cards in the prototype's order. */
+export function participantCards(d: ParticipantCardsData, h: ParticipantCardsHandlers = {}): SideProfileCardSpec[] {
+  const o = (f: string) => (c: HTMLDivElement) => h.onOpenField?.(f, c);
+  const D = d.documents;
+  const total = D.approved + D.pending + D.rejected + D.notUploaded;
+  const P = d.payments;
+  const payTone = P.status === 'Paid' ? 'text-green-700' : P.status === 'Partially Paid' ? 'text-secondary-1100' : 'text-red-600';
+  const pl = d.placement;
+  const ap = d.appointments;
+  const res = d.resume;
+  const tot = ap ? ap.upcoming + ap.past : 0;
+  return [
+    { name: 'Main Info', body: (
+      <>
+        <PvRow label="Email"><CopyText value={d.email} label="Email" onCopy={h.onCopy} /></PvRow>
+        <PvRow label="Phone"><CopyText value={d.phone} label="Phone number" onCopy={h.onCopy} /></PvRow>
+        <PvField label="Gender"><EditableField type="dd" label="Gender" value={d.gender} onOpen={o('gender')} /></PvField>
+        <PvField label="English level"><EditableField type="dd" label="English Level" value={d.english} onOpen={o('eng')} /></PvField>
+        <PvField label="Screening interview"><EditableField type="date" label="Screening interview" value={d.screening?.date} after={d.screening?.time ? <span className="text-grey-500 font-normal whitespace-nowrap">&nbsp;·&nbsp;{d.screening.time}</span> : undefined} onOpen={o('screen')} /></PvField>
+        <PvField label="Age"><EditableField type="date" label="Age" value={d.dob} age onOpen={o('age')} /></PvField>
+      </>
+    ) },
+    { name: 'Application', body: (
+      <>
+        <PvRow label="Application"><span className="tnum">{d.application.id}</span></PvRow>
+        <PvRow label="Progress">{d.application.percent}%</PvRow>
+        <PvBar percent={d.application.percent} />
+        <PvRow label="Sections">{d.application.done} / {d.application.sections} complete</PvRow>
+        <PvRow label="Status"><ApplicationStatusCell status={d.application.status} percent={d.application.percent} /></PvRow>
+      </>
+    ) },
+    { name: 'Stages', body: (
+      <>
+        <PvRow label="Current stage" shrinkLabel={false}><PvPill>{d.stages.current}</PvPill></PvRow>
+        <PvRow label="Steps done" shrinkLabel={false}>{d.stages.stepsDone} / {d.stages.stepsTotal}</PvRow>
+        <PvBar percent={Math.round((d.stages.stepsDone / d.stages.stepsTotal) * 100)} className="my-1" />
+        <PvRow label="Next step" shrinkLabel={false}>{d.stages.next ?? <span className="text-green-500">Ready to move</span>}</PvRow>
+      </>
+    ) },
+    { name: 'Documents', count: total, body: (
+      <>
+        <div className="grid grid-cols-4 gap-2 text-center">
+          {([['Approved', 'text-green-500', D.approved], ['Pending', 'text-yellow-600', D.pending], ['Rejected', 'text-red-600', D.rejected], ['Not uploaded', 'text-grey-600', D.notUploaded]] as const).map(([s, cl, n]) => (
+            <div key={s} className="rounded-lg bg-grey-50 py-2"><div className={clsx('text-lg font-semibold', cl)}>{n}</div><div className="text-[11px] text-grey-600 leading-tight">{s}</div></div>
+          ))}
+        </div>
+        {D.missing.length ? <div className="text-xs text-grey-600 mt-2 truncate">Missing: <span className="text-red-600 font-medium">{D.missing.join(', ')}</span></div> : <div className="text-xs text-green-600 mt-2">All documents uploaded</div>}
+        {D.other ? <div className="text-xs text-grey-600 mt-1 truncate">Other documents: <span className="text-grey-900 font-medium">{D.other.count}</span> · {D.other.names}</div> : null}
+      </>
+    ) },
+    { name: 'Resume', body: res ? (
+      <>
+        <PvRow label="Last updated">{res.updated}</PvRow>
+        <PvRow label="Sections">{res.filled} / {res.total} filled</PvRow>
+        <PvBar percent={Math.round((res.filled / res.total) * 100)} />
+        <div className="text-xs text-grey-500 truncate">{res.sections}</div>
+      </>
+    ) : <><PvEmpty>No resume yet</PvEmpty><PvAddButton onClick={h.onCreateResume}>Create resume</PvAddButton></> },
+    { name: 'Placements', count: pl ? pl.applied + pl.interested + pl.assigned : 0, body: pl ? (
+      <>
+        <PvRow label="Position">{pl.position}</PvRow>
+        <PvRow label="Company">{pl.company}</PvRow>
+        <PvRow label="Location">{pl.location}</PvRow>
+        <PvRow label="Status"><PlacementCell state={pl.state} count={pl.count} /></PvRow>
+        <PvRow label="Program dates"><ProgramDatesCell start={pl.start} end={pl.end} state={pl.datesState} /></PvRow>
+        <PvMini items={[['Assigned', pl.assigned], ['Applied', pl.applied], ['Interested', pl.interested]]} />
+      </>
+    ) : <><PvEmpty>Not placed yet</PvEmpty><PvAddButton onClick={h.onAddPlacement}>Assign placement</PvAddButton></> },
+    { name: 'Appointments', count: tot, body: ap && tot ? (
+      <>
+        {ap.next ? (
+          <div className="flex items-center gap-3 py-1">
+            <div className="w-11 h-12 rounded-lg bg-primary-50 flex flex-col items-center justify-center shrink-0"><span className="text-base font-semibold text-grey-1000 leading-none">{ap.next.day}</span><span className="text-[11px] text-grey-600">{ap.next.month}</span></div>
+            <div className="min-w-0 flex-1"><div className="text-sm font-semibold text-grey-1000 truncate">{ap.next.title}</div><div className="text-xs text-grey-600 truncate">{ap.next.when}</div></div>
+            <PvPill className="bg-blue-100 text-blue-700">{ap.next.status}</PvPill>
+          </div>
+        ) : <div className="py-1 text-sm text-grey-500">No upcoming appointment</div>}
+        <PvMini items={[['Upcoming', ap.upcoming], ['Past', ap.past]]} />
+      </>
+    ) : <><PvEmpty>No appointments yet</PvEmpty><PvAddButton onClick={h.onAddAppointment}>Add appointment</PvAddButton></> },
+    { name: 'Payments', body: (
+      <>
+        <PvRow label="Invoice"><span className="tnum">{P.invoice}</span></PvRow>
+        <PvRow label="Status"><span className={clsx('text-sm font-medium', payTone)}>{P.status}</span></PvRow>
+        <PvRow label="Paid">{money(P.paid)} of {money(P.total)}</PvRow>
+        <PvBar percent={Math.round((P.paid / P.total) * 100)} fill="bg-green-500" track="bg-green-100" />
+        <PvRow label="Balance due">{P.total - P.paid ? money(P.total - P.paid) : '—'}</PvRow>
+      </>
+    ) },
+    { name: 'Visa Info', body: d.visa ? (
+      <>
+        <PvRow label="Visa status" shrinkLabel={false}>{d.visa.status}</PvRow>
+        <PvRow label="Interview date" shrinkLabel={false}>{d.visa.interview ?? '—'}</PvRow>
+      </>
+    ) : (
+      <>
+        <div className="py-1 text-sm text-grey-600 flex items-center gap-2">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--c-grey-500)" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>Visa stage isn’t unlocked yet
+        </div>
+        <button type="button" className="mt-1.5 h-8 px-3 rounded-lg border border-primary-200 text-sm font-medium text-primary-1000 hover:bg-primary-50 self-start" onClick={h.onUnlockVisa}>Unlock stage</button>
+      </>
+    ) },
+    { name: 'Flights info', body: d.flight ? (
+      <>
+        <PvRow label="Flight" shrinkLabel={false}>{d.flight.flight}</PvRow>
+        <PvRow label="Arrival" shrinkLabel={false}>{d.flight.arrival}</PvRow>
+      </>
+    ) : <><PvEmpty>Flight info not added yet</PvEmpty><PvAddButton onClick={h.onAddFlight}>Add flight info</PvAddButton></> },
+    { name: 'Notes & Tasks', count: d.notes.notes.length, body: <SideProfileNotes {...d.notes} /> },
+    { name: 'Activity Logs', body: <>{d.logs.map(([t, w], i) => <PvLogLine key={i} text={t} when={w} />)}</> },
+  ];
+}

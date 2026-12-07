@@ -1,0 +1,23 @@
+# Batch 6 gaps
+
+- SideProfile: card kinds `sch` and `app` of `pvSec` not built (no sample record opens them in v1.0.0).
+- SideProfile: "Enroll · in N programs" action cannot be reached in v1.0.0 (a lead with programs always opens as a participant); story exists, not compared.
+- SideProfile: no sample record has more than 4 programs; "+n more" story not compared.
+- SideProfile: card bodies are built from typed view-model data (`sections.tsx`), not from raw records; sample values are baked into `samples.tsx`.
+- SideProfile: NoteComposer form variant uses a native select for the channel field (prototype: `ds-sel` button).
+- NotesPopover: big side-drawer backdrop (`np-dr`) not built.
+- NotesPopover: the prototype focuses the editor on open (toolbar visible); the compare blurs it first, the focused state is not a story.
+- ChatPanel: live search highlighting, recording and voice interactions are not built; menu popups sit in a `relative` wrapper around ChatComposer.
+- ChatPanel: day label of the sample (4 DEC 2026) depends on today's date.
+- EnrollPopover: the prototype's `enr-err` line is never shown, so there is no error story.
+- ApplicationReviewPeek: approved date wording ("2 Dec 2026") is date-dependent in the prototype (`daysAgo(5)`).
+- ApplicationTab: the lead Application tab uses a different download button style (`btn-g`) than the participant one; not built as a variant.
+- ResumeTab: no empty state in the prototype tab (only in the side-profile card).
+- StagesTab: only the empty state exists in the prototype; no "progress" state to build.
+- PlacementsTab: only the empty state exists in the prototype.
+- AppointmentsTab: no loading state in the prototype tab.
+- NotesTasksTab: the prototype has no empty wording for the lists.
+- ProposalsTab: compare size differs because the prototype page is clipped by the viewport; layout matches side by side.
+- PaymentsTab, UniversityApplicationsTab, ProgramsInterestedTab: DataTable bare variant used; column header icons and widths approximate the prototype's `npTbl`.
+- FlightInfoTab, VisaInfoTab: only the prototype's states exist.
+- Not compared: stories that only change one prop of a compared story (menus, toasts, pickers of NotesPopover and ChatPanel, EnrollPopover Enrolling / Enrolled, peek single school / first / last, ProfileHeader other tabs).

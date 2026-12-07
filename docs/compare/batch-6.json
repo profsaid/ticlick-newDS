@@ -1,0 +1,383 @@
+[
+ {
+  "story": "organisms-sideprofile--lead",
+  "proto": "''",
+  "setup": "S.pv.base=null;S.pv.alt=null;S.pv.key='leads';S.pv.kind='lead';const c=S.pv.cfg.lead;S.pv.order=c.order;S.pv.hidden=c.hidden;S.pv.open='L2';S.pv.setup=false;pvRender();",
+  "protoSel": ".pv-drawer",
+  "storySel": ".pv-drawer",
+  "mismatch": 0.01
+ },
+ {
+  "story": "organisms-sideprofile--lead-full-height",
+  "proto": "''",
+  "setup": "S.pv.base=null;S.pv.alt=null;S.pv.key='leads';S.pv.kind='lead';const c=S.pv.cfg.lead;S.pv.order=c.order;S.pv.hidden=c.hidden;S.pv.open='L2';S.pv.setup=false;pvRender();const st=document.createElement('style');st.textContent='.pv-drawer{height:2400px!important;bottom:auto!important}';document.head.appendChild(st);",
+  "protoSel": ".pv-drawer",
+  "storySel": ".pv-drawer",
+  "mismatch": 0.14
+ },
+ {
+  "story": "organisms-sideprofile--lead-with-interview-full-height",
+  "proto": "''",
+  "setup": "S.pv.base=null;S.pv.alt=null;S.pv.key='leads';S.pv.kind='lead';const c=S.pv.cfg.lead;S.pv.order=c.order;S.pv.hidden=c.hidden;S.pv.open='L9';S.pv.setup=false;pvRender();const st=document.createElement('style');st.textContent='.pv-drawer{height:2400px!important;bottom:auto!important}';document.head.appendChild(st);",
+  "protoSel": ".pv-drawer",
+  "storySel": ".pv-drawer",
+  "mismatch": 0.15
+ },
+ {
+  "story": "organisms-sideprofile--lead-no-university-full-height",
+  "proto": "''",
+  "setup": "S.pv.base=null;S.pv.alt=null;S.pv.key='leads';S.pv.kind='lead';const c=S.pv.cfg.lead;S.pv.order=c.order;S.pv.hidden=c.hidden;S.pv.open='L3';S.pv.setup=false;pvRender();const st=document.createElement('style');st.textContent='.pv-drawer{height:2400px!important;bottom:auto!important}';document.head.appendChild(st);",
+  "protoSel": ".pv-drawer",
+  "storySel": ".pv-drawer",
+  "mismatch": 0.14
+ },
+ {
+  "story": "organisms-sideprofile--participant-full-height",
+  "proto": "''",
+  "setup": "S.pv.base=null;S.pv.alt=null;S.pv.key='ceTrack';S.pv.kind='pax';const c=S.pv.cfg.pax;S.pv.order=c.order;S.pv.hidden=c.hidden;S.pv.open='PX13';S.pv.setup=false;pvRender();const st=document.createElement('style');st.textContent='.pv-drawer{height:2400px!important;bottom:auto!important}';document.head.appendChild(st);",
+  "protoSel": ".pv-drawer",
+  "storySel": ".pv-drawer",
+  "mismatch": 1.31
+ },
+ {
+  "story": "organisms-sideprofile--participant-from-lead-full-height",
+  "proto": "''",
+  "setup": "S.pv.base=null;S.pv.alt=null;S.pv.key='leads';S.pv.kind='lead';const c=S.pv.cfg.lead;S.pv.order=c.order;S.pv.hidden=c.hidden;S.pv.open='L0';S.pv.setup=false;pvRender();const st=document.createElement('style');st.textContent='.pv-drawer{height:2400px!important;bottom:auto!important}';document.head.appendChild(st);",
+  "protoSel": ".pv-drawer",
+  "storySel": ".pv-drawer",
+  "mismatch": 0.13
+ },
+ {
+  "story": "organisms-sideprofile--participant",
+  "proto": "''",
+  "setup": "S.pv.base=null;S.pv.alt=null;S.pv.key='ceTrack';S.pv.kind='pax';const c=S.pv.cfg.pax;S.pv.order=c.order;S.pv.hidden=c.hidden;S.pv.open='PX13';S.pv.setup=false;pvRender();",
+  "protoSel": ".pv-drawer",
+  "storySel": ".pv-drawer",
+  "mismatch": 0.05
+ },
+ {
+  "story": "organisms-sideprofile--participant-from-lead",
+  "proto": "''",
+  "setup": "S.pv.base=null;S.pv.alt=null;S.pv.key='leads';S.pv.kind='lead';const c=S.pv.cfg.lead;S.pv.order=c.order;S.pv.hidden=c.hidden;S.pv.open='L0';S.pv.setup=false;pvRender();",
+  "protoSel": ".pv-drawer",
+  "storySel": ".pv-drawer",
+  "mismatch": 0.03
+ },
+ {
+  "story": "organisms-sideprofile--lead-with-interview-and-follow-up",
+  "proto": "''",
+  "setup": "S.pv.base=null;S.pv.alt=null;S.pv.key='leads';S.pv.kind='lead';const c=S.pv.cfg.lead;S.pv.order=c.order;S.pv.hidden=c.hidden;S.pv.open='L9';S.pv.setup=false;pvRender();",
+  "protoSel": ".pv-drawer",
+  "storySel": ".pv-drawer",
+  "mismatch": 0.01
+ },
+ {
+  "story": "organisms-sideprofile--lead-no-university",
+  "proto": "''",
+  "setup": "S.pv.base=null;S.pv.alt=null;S.pv.key='leads';S.pv.kind='lead';const c=S.pv.cfg.lead;S.pv.order=c.order;S.pv.hidden=c.hidden;S.pv.open='L3';S.pv.setup=false;pvRender();",
+  "protoSel": ".pv-drawer",
+  "storySel": ".pv-drawer",
+  "mismatch": 0.0
+ },
+ {
+  "story": "organisms-sideprofile--chat-open",
+  "proto": "''",
+  "setup": "S.chat={id:'L2'};S.pv.base=null;S.pv.alt=null;S.pv.key='leads';S.pv.kind='lead';const c=S.pv.cfg.lead;S.pv.order=c.order;S.pv.hidden=c.hidden;S.pv.open='L2';S.pv.setup=false;pvRender();",
+  "protoSel": ".pv-drawer",
+  "storySel": ".pv-drawer",
+  "mismatch": 0.01
+ },
+ {
+  "story": "organisms-sideprofile--unassigned",
+  "proto": "''",
+  "setup": "S.leads[2].assigned='\u2014';S.pv.base=null;S.pv.alt=null;S.pv.key='leads';S.pv.kind='lead';const c=S.pv.cfg.lead;S.pv.order=c.order;S.pv.hidden=c.hidden;S.pv.open='L2';S.pv.setup=false;pvRender();",
+  "protoSel": ".pv-drawer",
+  "storySel": ".pv-drawer",
+  "mismatch": 0.01
+ },
+ {
+  "story": "organisms-sideprofile--first-record",
+  "proto": "''",
+  "setup": "VIS.leads=[S.leads[2],...S.leads.filter((x,i)=>i!==2).slice(0,1384)];S.pv.base=null;S.pv.alt=null;S.pv.key='leads';S.pv.kind='lead';const c=S.pv.cfg.lead;S.pv.order=c.order;S.pv.hidden=c.hidden;S.pv.open='L2';S.pv.setup=false;pvRender();",
+  "protoSel": ".pv-drawer",
+  "storySel": ".pv-drawer",
+  "mismatch": 0.01
+ },
+ {
+  "story": "organisms-sideprofile--last-record",
+  "proto": "''",
+  "setup": "VIS.leads=[...S.leads.filter((x,i)=>i!==2).slice(0,1384),S.leads[2]];S.pv.base=null;S.pv.alt=null;S.pv.key='leads';S.pv.kind='lead';const c=S.pv.cfg.lead;S.pv.order=c.order;S.pv.hidden=c.hidden;S.pv.open='L2';S.pv.setup=false;pvRender();",
+  "protoSel": ".pv-drawer",
+  "storySel": ".pv-drawer",
+  "mismatch": 0.01
+ },
+ {
+  "story": "organisms-sideprofile--participant-withdrawal",
+  "proto": "''",
+  "setup": "S.T.ceTrack[13].pstat='Withdrawal';S.pv.base=null;S.pv.alt=null;S.pv.key='ceTrack';S.pv.kind='pax';const c=S.pv.cfg.pax;S.pv.order=c.order;S.pv.hidden=c.hidden;S.pv.open='PX13';S.pv.setup=false;pvRender();",
+  "protoSel": ".pv-drawer",
+  "storySel": ".pv-drawer",
+  "mismatch": 0.05
+ },
+ {
+  "story": "organisms-sideprofile--settings",
+  "proto": "''",
+  "setup": "S.pv.base=null;S.pv.alt=null;S.pv.key='leads';S.pv.kind='lead';const c=S.pv.cfg.lead;S.pv.order=c.order;S.pv.hidden=c.hidden;S.pv.open='L2';S.pv.setup=true;pvRender();",
+  "protoSel": ".pv-drawer",
+  "storySel": ".pv-drawer",
+  "mismatch": 0.76
+ },
+ {
+  "story": "organisms-sideprofile--settings-hidden-card",
+  "proto": "''",
+  "setup": "S.pv.hidden=new Set(['Application','Majors Interested']);S.pv.base=null;S.pv.alt=null;S.pv.key='leads';S.pv.kind='lead';const c=S.pv.cfg.lead;S.pv.order=c.order;S.pv.open='L2';S.pv.setup=true;pvRender();",
+  "protoSel": ".pv-drawer",
+  "storySel": ".pv-drawer",
+  "mismatch": 0.76
+ },
+ {
+  "story": "organisms-sideprofile--cards-hidden",
+  "proto": "''",
+  "setup": "S.pv.base=null;S.pv.alt=null;S.pv.key='leads';S.pv.kind='lead';const c=S.pv.cfg.lead;S.pv.order=c.order;S.pv.hidden=new Set(['Application','Majors Interested']);S.pv.open='L2';S.pv.setup=false;pvRender();",
+  "protoSel": ".pv-drawer",
+  "storySel": ".pv-drawer",
+  "mismatch": 0.0
+ },
+ {
+  "story": "organisms-sideprofile--all-cards-hidden",
+  "proto": "''",
+  "setup": "S.pv.base=null;S.pv.alt=null;S.pv.key='leads';S.pv.kind='lead';const c=S.pv.cfg.lead;S.pv.order=c.order;S.pv.hidden=new Set(c.order);S.pv.open='L2';S.pv.setup=false;pvRender();",
+  "protoSel": ".pv-drawer",
+  "storySel": ".pv-drawer",
+  "mismatch": 0.0
+ },
+ {
+  "proto": "''",
+  "story": "organisms-applicationreviewpeek--pending",
+  "setup": "location.hash='#sa/applications';saPeek('SA16');const st=document.createElement('style');st.textContent='.pv-drawer{height:1100px!important;bottom:auto!important}';document.head.appendChild(st);",
+  "wait": 1800,
+  "protoSel": ".pv-drawer",
+  "storySel": ".pv-drawer",
+  "mismatch": 0.2
+ },
+ {
+  "proto": "''",
+  "story": "organisms-applicationreviewpeek--approved",
+  "setup": "location.hash='#sa/applications';S.T.saApps.find(x=>x.id==='SA16').status='Approved';saPeek('SA16');const st=document.createElement('style');st.textContent='.pv-drawer{height:1100px!important;bottom:auto!important}';document.head.appendChild(st);",
+  "wait": 1800,
+  "protoSel": ".pv-drawer",
+  "storySel": ".pv-drawer",
+  "mismatch": 0.17
+ },
+ {
+  "proto": "''",
+  "story": "organisms-applicationreviewpeek--rejected",
+  "setup": "location.hash='#sa/applications';S.T.saApps.find(x=>x.id==='SA16').status='Rejected';saPeek('SA16');const st=document.createElement('style');st.textContent='.pv-drawer{height:1100px!important;bottom:auto!important}';document.head.appendChild(st);",
+  "wait": 1800,
+  "protoSel": ".pv-drawer",
+  "storySel": ".pv-drawer",
+  "mismatch": 0.01
+ },
+ {
+  "proto": "''",
+  "story": "organisms-applicationreviewpeek--second-school",
+  "setup": "location.hash='#sa/applications';S.peekU='SS161';saPeek('SA16');const st=document.createElement('style');st.textContent='.pv-drawer{height:1100px!important;bottom:auto!important}';document.head.appendChild(st);",
+  "wait": 1800,
+  "protoSel": ".pv-drawer",
+  "storySel": ".pv-drawer",
+  "mismatch": 1.68
+ },
+ {
+  "proto": "''",
+  "story": "organisms-profileheader--participant",
+  "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Stages';go('profile');",
+  "wait": 1800,
+  "protoSel": "#page > div",
+  "storySel": "#page > div",
+  "mismatch": 0.12
+ },
+ {
+  "proto": "''",
+  "story": "organisms-proposalstab--programs",
+  "setup": "S.ppId='ST0';navigate('sa/profile');S.profile.tab='Proposals';render();",
+  "wait": 1800,
+  "protoSel": ".prof-body",
+  "storySel": ".prof-body",
+  "mismatch": 10.58,
+  "note": "organisms-proposalstab--programs: mismatch 10.58% \u00b7 SIZE proto (1224, 902) vs story (1200, 1644)"
+ },
+ {
+  "proto": "''",
+  "story": "organisms-programsinterestedtab--programs-one-enrolled",
+  "setup": "S.leadId='L0';navigate('lead');S.lead.tab='Programs Interested';render();",
+  "wait": 1800,
+  "protoSel": ".prof-body",
+  "storySel": ".prof-body",
+  "mismatch": 3.31
+ },
+ {
+  "proto": "''",
+  "story": "organisms-enrollpopover--programs",
+  "setup": "location.hash='#leads';enrollPop(S.leads[2],'Au Pair USA',()=>{});",
+  "wait": 1800,
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 0.7
+ },
+ {
+  "proto": "''",
+  "story": "organisms-chatpanel--conversation",
+  "setup": "location.hash='#leads';chatOpen(S.leads[9]);",
+  "wait": 1800,
+  "protoSel": ".chat-p",
+  "storySel": ".chat-p",
+  "mismatch": 0.0
+ },
+ {
+  "proto": "''",
+  "story": "organisms-notespopover--two-notes",
+  "setup": "location.hash='#leads';const b=document.createElement('button');b.style.cssText='position:fixed;left:400px;top:150px';document.body.appendChild(b);notePop(b,S.leads[9]);setTimeout(()=>{document.activeElement&&document.activeElement.blur()},100);",
+  "wait": 1800,
+  "protoSel": ".pop2.np",
+  "storySel": ".pop2.np",
+  "mismatch": 0.06
+ },
+ {
+  "proto": "''",
+  "story": "organisms-universityapplicationstab--default",
+  "setup": "S.ppId='ST0';navigate('sa/profile');S.profile.tab='Universities Applications';render();",
+  "wait": 1800,
+  "protoSel": ".prof-body",
+  "storySel": ".prof-body",
+  "mismatch": 5.0
+ },
+ {
+  "story": "organisms-stagestab--empty",
+  "proto": "''",
+  "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Stages';go('profile');",
+  "protoSel": ".prof-body",
+  "storySel": ".prof-body",
+  "mismatch": 0.0
+ },
+ {
+  "story": "organisms-placementstab--empty",
+  "proto": "''",
+  "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Placements';go('profile');",
+  "protoSel": ".prof-body",
+  "storySel": ".prof-body",
+  "mismatch": 0.0
+ },
+ {
+  "story": "organisms-appointmentstab--upcoming",
+  "proto": "''",
+  "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Appointments';go('profile');",
+  "protoSel": ".prof-body",
+  "storySel": ".prof-body",
+  "mismatch": 1.42
+ },
+ {
+  "story": "organisms-appointmentstab--past-empty",
+  "proto": "''",
+  "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Appointments';S.pp.apTab='Past';go('profile');",
+  "protoSel": ".prof-body",
+  "storySel": ".prof-body",
+  "mismatch": 0.0
+ },
+ {
+  "story": "organisms-documentstab--required",
+  "proto": "''",
+  "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Documents';S.pp.docTab='Required';go('profile');",
+  "protoSel": ".prof-body",
+  "storySel": ".prof-body",
+  "mismatch": 0.62
+ },
+ {
+  "story": "organisms-documentstab--other-one-provided",
+  "proto": "''",
+  "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Documents';S.pp.docTab='Other';go('profile');",
+  "protoSel": ".prof-body",
+  "storySel": ".prof-body",
+  "mismatch": 0.0
+ },
+ {
+  "story": "organisms-notestaskstab--notes",
+  "proto": "''",
+  "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Tasks';S.pp.ntab='Notes';go('profile');",
+  "protoSel": ".prof-body",
+  "storySel": ".prof-body",
+  "mismatch": 0.0
+ },
+ {
+  "story": "organisms-notestaskstab--tasks",
+  "proto": "''",
+  "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Tasks';S.pp.ntab='Tasks';go('profile');",
+  "protoSel": ".prof-body",
+  "storySel": ".prof-body",
+  "mismatch": 0.65
+ },
+ {
+  "story": "organisms-activitylogstab--default",
+  "proto": "''",
+  "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Activity Logs';go('profile');",
+  "protoSel": ".prof-body",
+  "storySel": ".prof-body",
+  "mismatch": 0.15
+ },
+ {
+  "story": "organisms-paymentstab--invoices",
+  "proto": "''",
+  "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Payments';S.pp.payTab='Invoices';go('profile');",
+  "protoSel": ".prof-body",
+  "storySel": ".prof-body",
+  "mismatch": 1.75
+ },
+ {
+  "story": "organisms-paymentstab--payments-empty",
+  "proto": "''",
+  "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Payments';S.pp.payTab='Payments';go('profile');",
+  "protoSel": ".prof-body",
+  "storySel": ".prof-body",
+  "mismatch": 0.0
+ },
+ {
+  "story": "organisms-visainfotab--locked",
+  "proto": "''",
+  "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Visa Info';S.pp.visa=false;go('profile');",
+  "protoSel": ".prof-body",
+  "storySel": ".prof-body",
+  "mismatch": 0.0
+ },
+ {
+  "story": "organisms-visainfotab--unlocked",
+  "proto": "''",
+  "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Visa Info';S.pp.visa=true;go('profile');",
+  "protoSel": ".prof-body",
+  "storySel": ".prof-body",
+  "mismatch": 0.0
+ },
+ {
+  "story": "organisms-flightinfotab--empty",
+  "proto": "''",
+  "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Flight Info';go('profile');",
+  "protoSel": ".prof-body",
+  "storySel": ".prof-body",
+  "mismatch": 0.0
+ },
+ {
+  "story": "organisms-resumetab--default",
+  "proto": "''",
+  "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Resume';go('profile');",
+  "protoSel": ".prof-body",
+  "storySel": ".prof-body",
+  "mismatch": 0.0,
+  "note": "organisms-resumetab--default: mismatch 0.00% \u00b7 SIZE proto (1248, 894) vs story (1248, 896)"
+ },
+ {
+  "story": "organisms-applicationtab--fields",
+  "proto": "''",
+  "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Application';go('profile');",
+  "protoSel": ".prof-body",
+  "storySel": ".prof-body",
+  "mismatch": 0.3
+ }
+]

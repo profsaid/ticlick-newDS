@@ -1,32 +1,27 @@
 #!/usr/bin/env python3
-"""Re-run every compare recorded in docs/compare/<batch>.md against a Storybook build.
-Rows: | story id | ``prototype expression`` | mismatch % | note |  (expression starting with '<' = HTML template).
-Usage: python3 -I scripts/recompare.py docs/compare/batch-1a.md [--static storybook-static] [-j 4]
-Prints one line per story and a summary; does not edit the md file."""
-import re, sys, subprocess, pathlib, argparse, concurrent.futures as cf
+"""Re-run every compare listed in docs/compare/<batch>.json against a Storybook build.
+JSON: [{"story","proto","setup"?,"protoSel"?,"storySel"?,"mismatch"?,"note"?}, …]
+Usage: python3 -I scripts/recompare.py docs/compare/batch-2b.json [--static storybook-static] [-j 2]"""
+import json, re, sys, subprocess, pathlib, argparse, concurrent.futures as cf
 root = pathlib.Path(__file__).resolve().parent.parent
-ap = argparse.ArgumentParser(); ap.add_argument("md"); ap.add_argument("--static", default="storybook-static"); ap.add_argument("-j", type=int, default=4)
+ap = argparse.ArgumentParser(); ap.add_argument("json"); ap.add_argument("--static", default="storybook-static"); ap.add_argument("-j", type=int, default=2)
 a = ap.parse_args()
-rows = []
-for line in pathlib.Path(a.md).read_text().splitlines():
-    m = re.match(r"\|\s*([a-z0-9-]+--[a-z0-9-]+)\s*\|\s*``?(.+?)``?\s*\|", line)
-    if m:
-        sid, ex = m.group(1), m.group(2).strip()
-        if ex.startswith("<"):
-            ex = "`" + ex + "`"
-        rows.append((sid, ex))
-batch = pathlib.Path(a.md).stem
+rows = json.loads(pathlib.Path(a.json).read_text())
+batch = pathlib.Path(a.json).stem
 def run(r):
-    sid, ex = r
-    p = subprocess.run([sys.executable, "-I", str(root / "scripts/compare.py"), "--static", a.static, "--story", sid, "--proto", ex,
-                        "--out", f"out/recompare/{batch}/{sid}"], cwd=root, capture_output=True, text=True)
+    cmd = [sys.executable, "-I", str(root / "scripts/compare.py"), "--static", a.static, "--story", r["story"],
+           "--out", f"out/recompare/{batch}/{r['story']}"]
+    if r.get("proto"): cmd += ["--proto", r["proto"]]
+    if r.get("setup"): cmd += ["--setup", r["setup"]]
+    if r.get("protoSel"): cmd += ["--proto-sel", r["protoSel"]]
+    if r.get("storySel"): cmd += ["--story-sel", r["storySel"]]
+    p = subprocess.run(cmd, cwd=root, capture_output=True, text=True)
     err = p.stderr.strip().splitlines()
-    return sid, (p.stdout.strip() or (err[-1] if err else "no output"))
-res = list(cf.ThreadPoolExecutor(a.j).map(run, rows))
+    return r, (p.stdout.strip() or (err[-1] if err else "no output"))
 ok = 0
-for sid, out in res:
+for r, out in cf.ThreadPoolExecutor(a.j).map(run, rows):
     m = re.search(r"mismatch ([\d.]+)%", out)
     good = bool(m) and float(m.group(1)) <= 2 and "SIZE" not in out
     ok += good
-    print(("OK  " if good else "XX  ") + out)
-print(f"{ok}/{len(res)} within 2 % and same size")
+    print(("OK  " if good else "XX  ") + out + ("" if good or not r.get("note") else "  · agent note: " + r["note"]))
+print(f"{ok}/{len(rows)} within 2 % and same size")

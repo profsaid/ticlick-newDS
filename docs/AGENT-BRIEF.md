@@ -19,8 +19,9 @@ You build React components for this Storybook project so that each one reproduce
   - `--proto` is evaluated in the offline prototype page and must return an HTML string: a prototype function call, or a template literal with the prototype's own markup.
   - Overlays / states that the prototype opens with its own functions (menus, popovers, modals, drawers, toasts): use `--setup "<js that opens it, e.g. openMenu(…) or a click>"` together with `--proto-sel "<css selector of the opened element>"`.
 - Target: same size and mismatch ≤ 2 %. Open `-side.png` (you can view images) for anything above and fix it, or explain.
-- Record every story in `docs/compare/<batch>.md` as a table row exactly like this, so the lead can re-run it with `scripts/recompare.py`:
-  `| <story id> | ``<expression>`` | <mismatch> | <note> |` — an expression that starts with `<` is treated as the body of a template literal; anything else as a JS expression. Rows that need `--setup` / `--proto-sel`: put them in a second table with those columns.
+- Record every compare in **`docs/compare/<batch>.json`** (the lead re-runs it with `scripts/recompare.py`): a JSON array, one object per story —
+  `{"story": "<id>", "proto": "<JS expression>", "setup": "<js or omit>", "protoSel": "<css or omit>", "storySel": "<css or omit>", "mismatch": 0.0, "note": "<why, if above 2 % or not comparable>"}`.
+  Write `proto` as a complete JS expression (template literals included). Also write a short `docs/compare/<batch>.md` summary for humans.
 
 ## Do not edit
 `src/index.ts` (the lead regenerates it), `src/styles/*`, `.storybook/*`, `scripts/*`, `docs/INVENTORY.md`, `docs/BUILD-GUIDE.md`, `docs/AGENT-BRIEF.md`, components outside your list.

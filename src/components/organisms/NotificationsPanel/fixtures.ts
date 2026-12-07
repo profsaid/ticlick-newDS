@@ -1,0 +1,221 @@
+import type { NotificationItem } from './NotificationsPanel';
+
+/** The prototype's sample notifications (`NTF_SEED`). */
+export const NOTIFICATIONS: NotificationItem[] = [
+ {
+  "id": 0,
+  "icon": "👋",
+  "title": "Welcome to Ticlick!",
+  "body": "Your journeys start here. Complete your profile to unlock everything.",
+  "time": "Now",
+  "day": "t",
+  "unread": false
+ },
+ {
+  "id": 1,
+  "icon": "user",
+  "title": "Complete your profile",
+  "body": "A few more details are needed before you can continue.",
+  "time": "12:30 AM",
+  "day": "t",
+  "unread": true
+ },
+ {
+  "id": 2,
+  "icon": "prog",
+  "title": "New program available",
+  "body": "A new opportunity has just been added. Take a look before applications close.",
+  "time": "12:30 AM",
+  "day": "y",
+  "unread": false
+ },
+ {
+  "id": 3,
+  "icon": "timer",
+  "title": "Application deadline approaching",
+  "body": "Don’t miss your chance. Submit your application before the deadline.",
+  "time": "12:30 AM",
+  "day": "y",
+  "unread": false
+ },
+ {
+  "id": 4,
+  "icon": "doc",
+  "title": "Your application is ready",
+  "body": "Start filling out your application whenever you’re ready.",
+  "time": "12:30 AM",
+  "day": "y",
+  "unread": false
+ },
+ {
+  "id": 5,
+  "icon": "ask",
+  "title": "Action required for your application",
+  "body": "Some sections need to be updated before we can continue.",
+  "time": "12:30 AM",
+  "day": "y",
+  "unread": false
+ },
+ {
+  "id": 6,
+  "icon": "🎉",
+  "title": "Application approved",
+  "body": "Congratulations! You can now move to the next step.",
+  "time": "12:30 AM",
+  "day": "y",
+  "unread": false
+ },
+ {
+  "id": 7,
+  "icon": "receipt",
+  "title": "Payment due",
+  "body": "Complete your payment to continue with your application.",
+  "time": "12:30 AM",
+  "day": "y",
+  "unread": false
+ },
+ {
+  "id": 8,
+  "icon": "bell",
+  "title": "Payment reminder",
+  "body": "Your payment deadline is coming up soon.",
+  "time": "12:30 AM",
+  "day": "y",
+  "unread": false
+ },
+ {
+  "id": 9,
+  "icon": "receipt",
+  "title": "Payment overdue",
+  "body": "Please complete your payment as soon as possible.",
+  "time": "12:30 AM",
+  "day": "y",
+  "unread": false
+ },
+ {
+  "id": 10,
+  "icon": "calOk",
+  "title": "Appointment scheduled",
+  "body": "Your appointment has been added to your timeline.",
+  "time": "12:30 AM",
+  "day": "y",
+  "unread": false
+ },
+ {
+  "id": 11,
+  "icon": "cal",
+  "title": "Upcoming appointment",
+  "body": "Don’t forget your appointment tomorrow.",
+  "time": "12:30 AM",
+  "day": "y",
+  "unread": false
+ },
+ {
+  "id": 12,
+  "icon": "calX",
+  "title": "Appointment cancelled",
+  "body": "Your appointment has been cancelled. Please schedule a new one if needed.",
+  "time": "12:30 AM",
+  "day": "y",
+  "unread": false
+ },
+ {
+  "id": 13,
+  "icon": "brief",
+  "title": "Choose your placements",
+  "body": "Select and rank your preferred placements.",
+  "time": "12:30 AM",
+  "day": "y",
+  "unread": false
+ },
+ {
+  "id": 14,
+  "icon": "visa",
+  "title": "Schedule your visa interview",
+  "body": "Add your interview details once your appointment is confirmed.",
+  "time": "12:30 AM",
+  "day": "y",
+  "unread": false
+ },
+ {
+  "id": 15,
+  "icon": "🎉",
+  "title": "Visa approved",
+  "body": "Congratulations! You’re one step closer to your journey.",
+  "time": "12:30 AM",
+  "day": "y",
+  "unread": false
+ },
+ {
+  "id": 16,
+  "icon": "plane",
+  "title": "Add your flight details",
+  "body": "Share your travel itinerary so we can keep your journey updated.",
+  "time": "12:30 AM",
+  "day": "y",
+  "unread": false
+ },
+ {
+  "id": 17,
+  "icon": "plane",
+  "title": "Your trip is almost here ✈️",
+  "body": "Your departure date is getting close. Make sure you’re ready to travel.",
+  "time": "12:30 AM",
+  "day": "y",
+  "unread": false
+ },
+ {
+  "id": 18,
+  "icon": "plane",
+  "title": "Return flight reminder",
+  "body": "Don’t forget to add or review your return flight details.",
+  "time": "12:30 AM",
+  "day": "y",
+  "unread": false
+ },
+ {
+  "id": 19,
+  "icon": "abroad",
+  "title": "Welcome abroad!",
+  "body": "We hope you have an amazing experience. Stay connected through the app.",
+  "time": "12:30 AM",
+  "day": "y",
+  "unread": false
+ },
+ {
+  "id": 20,
+  "icon": "news",
+  "title": "New announcement",
+  "body": "There’s an important update waiting for you.",
+  "time": "12:30 AM",
+  "day": "y",
+  "unread": false
+ },
+ {
+  "id": 21,
+  "icon": "task",
+  "title": "New task assigned",
+  "body": "Complete your latest requirement to stay on track.",
+  "time": "12:30 AM",
+  "day": "y",
+  "unread": false
+ },
+ {
+  "id": 22,
+  "icon": "gift",
+  "title": "Invite your friends",
+  "body": "Help someone start their journey and earn rewards together.",
+  "time": "12:30 AM",
+  "day": "y",
+  "unread": false
+ },
+ {
+  "id": 23,
+  "icon": "avatar",
+  "title": "Invite your friends",
+  "body": "Help someone start their journey and earn rewards together.",
+  "time": "12:30 AM",
+  "day": "y",
+  "unread": false
+ }
+];

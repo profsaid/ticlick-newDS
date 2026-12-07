@@ -1,0 +1,7 @@
+- SideMenu: bold (active) icons of Tasks, System Users, Accounting and Settings (`MB` paths: tsq, pcard, math, set2) are not in the icon registry; the active state falls back to the outline icon. Same for Local Universities / Announcements (no `tcb:graduate` / `tcb:broadcast`).
+- CoreApplicationIntro: the prototype-only "Prototype only: fill with sample data" link (`coreSample`) is not built.
+- Shell icons (sidebar, Tia, tasks, bell, inbox, bell-on, notification close/tick) are inline SVG strings in `StatusBar/shellIcons.ts` (not in the icon registry), colours tokenised.
+- UserMenu: organisation logo is the prototype's PNG data URI in `UserMenu/orgLogo.ts`.
+- ProgramInfoForm / TemplateDialog: select menus (type, country, city, stage, answer type) are opened by the app through callbacks; no menu is drawn by the component.
+- CommandPalette query story: participants / leads in the story are sample names, not the prototype's rows (only Default, No results and Pages-only are compared).
+- Stories not compared against the prototype (state not reachable by a single setup call): SideMenu StudyAbroadLocked / Accordion, StatusBar open/back variants, AppShell variants, NotificationsPanel MarkAllDisabled / Empty / Interactive, Kanban minimised / empty / resized, ProgramInfoForm error / installment / SA variants, SchoolsStep, StagesBuilder variants, ApplicationBuilder variants, DocumentsBuilder variants, TemplateDialog variants, CoreApplicationIntro Created.

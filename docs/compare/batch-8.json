@@ -1,0 +1,178 @@
+[
+ {
+  "story": "organisms-sidemenu--expanded",
+  "setup": "location.hash='#applications'",
+  "protoSel": "#sidemenu",
+  "storySel": "#sidemenu",
+  "wait": 1800
+ },
+ {
+  "story": "organisms-sidemenu--collapsed",
+  "setup": "location.hash='#applications';document.getElementById('menu-toggle').click()",
+  "protoSel": "#sidemenu",
+  "storySel": "#sidemenu",
+  "wait": 1800
+ },
+ {
+  "story": "organisms-sidemenu--active-link",
+  "setup": "location.hash='#leads'",
+  "protoSel": "#sidemenu",
+  "storySel": "#sidemenu",
+  "wait": 1800
+ },
+ {
+  "story": "organisms-sidemenu--dashboard",
+  "setup": "location.hash='#dashboard'",
+  "protoSel": "#sidemenu",
+  "storySel": "#sidemenu",
+  "wait": 1800
+ },
+ {
+  "story": "organisms-sidemenu--account-open",
+  "setup": "location.hash='#applications';document.querySelector('#side-user button').click()",
+  "protoSel": "#sidemenu",
+  "storySel": "#sidemenu",
+  "wait": 1800
+ },
+ {
+  "story": "organisms-statusbar--default",
+  "setup": "location.hash='#leads'",
+  "protoSel": "#statusbar",
+  "storySel": "#statusbar",
+  "wait": 1800
+ },
+ {
+  "story": "organisms-statusbar--sub-page-dropdown",
+  "setup": "location.hash='#applications'",
+  "protoSel": "#statusbar",
+  "storySel": "#statusbar",
+  "wait": 1800
+ },
+ {
+  "story": "organisms-statusbar--notifications-open",
+  "setup": "location.hash='#leads';document.querySelector('[data-act=notif]').click()",
+  "protoSel": "#statusbar",
+  "storySel": "#statusbar",
+  "wait": 1800
+ },
+ {
+  "story": "organisms-appshell--default",
+  "setup": "location.hash='#leads';document.querySelector('#page').innerHTML='<div class=\"p-6 text-sm text-grey-700\">Page content goes in <code>&lt;main id=&quot;page&quot;&gt;</code>.</div>'",
+  "protoSel": "body > div.flex",
+  "storySel": "#storybook-root > *",
+  "wait": 1800
+ },
+ {
+  "story": "organisms-usermenu--default",
+  "setup": "userPop(document.querySelector('#side-user button'))",
+  "protoSel": ".pop2",
+  "storySel": ".pop2"
+ },
+ {
+  "story": "organisms-usermenu--second-organization",
+  "setup": "S.org=1;userPop(document.querySelector('#side-user button'))",
+  "protoSel": ".pop2",
+  "storySel": ".pop2"
+ },
+ {
+  "story": "organisms-notificationspanel--all",
+  "setup": "ntfOpen(document.querySelector('[data-act=notif]'))",
+  "protoSel": ".ntf",
+  "storySel": ".ntf",
+  "wait": 1200,
+  "note": "content identical; the live panel is 810 px tall (fractional top under the bell) vs 809 in the story, so every line sits 1 px lower"
+ },
+ {
+  "story": "organisms-notificationspanel--unread",
+  "setup": "ntfOpen(document.querySelector('[data-act=notif]'));setTimeout(()=>document.querySelector('[data-ntf=tab][data-v=unread]').click(),700)",
+  "protoSel": ".ntf",
+  "storySel": ".ntf",
+  "wait": 1400,
+  "note": "same 1 px offset as the All tab"
+ },
+ {
+  "story": "organisms-notificationspanel--loading",
+  "setup": "ntfOpen(document.querySelector('[data-act=notif]'))",
+  "protoSel": ".ntf",
+  "storySel": ".ntf",
+  "wait": 100,
+  "note": "same 1 px offset as the All tab"
+ },
+ {
+  "story": "organisms-commandpalette--default",
+  "setup": "openCmdk()",
+  "protoSel": "#layer [role=dialog]",
+  "storySel": "[role=dialog]"
+ },
+ {
+  "story": "organisms-commandpalette--no-results",
+  "setup": "openCmdk();const q=document.querySelector('[data-cmdq]');q.value='zzz';q.dispatchEvent(new Event('input'))",
+  "protoSel": "#layer [role=dialog]",
+  "storySel": "[role=dialog]"
+ },
+ {
+  "story": "organisms-commandpalette--pages-only",
+  "setup": "openCmdk();const q=document.querySelector('[data-cmdq]');q.value='tracker';q.dispatchEvent(new Event('input'))",
+  "protoSel": "#layer [role=dialog]",
+  "storySel": "[role=dialog]"
+ },
+ {
+  "story": "organisms-kanbanboard--default",
+  "setup": "location.hash='#tracker';S.kb=1;render()",
+  "protoSel": ".kb-board",
+  "storySel": ".kb-board",
+  "wait": 1800
+ },
+ {
+  "story": "organisms-programinfoform--exchange",
+  "setup": "resetWiz();location.hash='#create/info';setTimeout(()=>{document.getElementById('sidemenu').style.visibility='hidden';document.getElementById('statusbar').style.visibility='hidden';document.querySelectorAll('body>div,body>div>div:last-child,#page,#page>div,#wiz-scroll').forEach(e=>{e.style.overflow='visible';e.style.height='auto';e.style.maxHeight='none';e.style.background='#fff'})},900)",
+  "protoSel": "#wiz-scroll > div",
+  "storySel": "#storybook-root > *",
+  "wait": 2400
+ },
+ {
+  "story": "organisms-stagesbuilder--with-rules",
+  "setup": "resetWiz();location.hash='#create/stages';setTimeout(()=>{document.getElementById('sidemenu').style.visibility='hidden';document.getElementById('statusbar').style.visibility='hidden';document.querySelectorAll('body>div,body>div>div:last-child,#page,#page>div,#wiz-scroll').forEach(e=>{e.style.overflow='visible';e.style.height='auto';e.style.maxHeight='none';e.style.background='#fff'})},900)",
+  "protoSel": "#wiz-scroll > div",
+  "wait": 2400
+ },
+ {
+  "story": "organisms-applicationbuilder--program",
+  "setup": "resetWiz();location.hash='#create/application';setTimeout(()=>{document.getElementById('sidemenu').style.visibility='hidden';document.getElementById('statusbar').style.visibility='hidden';document.querySelectorAll('body>div,body>div>div:last-child,#page,#page>div,#wiz-scroll').forEach(e=>{e.style.overflow='visible';e.style.height='auto';e.style.maxHeight='none';e.style.background='#fff'})},900)",
+  "protoSel": "#wiz-scroll > div",
+  "wait": 2400
+ },
+ {
+  "story": "organisms-documentsbuilder--custom-selected",
+  "setup": "resetWiz();location.hash='#create/documents';setTimeout(()=>{document.getElementById('sidemenu').style.visibility='hidden';document.getElementById('statusbar').style.visibility='hidden';document.querySelectorAll('body>div,body>div>div:last-child,#page,#page>div,#wiz-scroll').forEach(e=>{e.style.overflow='visible';e.style.height='auto';e.style.maxHeight='none';e.style.background='#fff'})},900)",
+  "protoSel": "#wiz-scroll > div",
+  "wait": 2400
+ },
+ {
+  "story": "organisms-wizardframe--four-steps",
+  "setup": "resetWiz();location.hash='#create/stages'",
+  "protoSel": "#page > div",
+  "wait": 1800,
+  "note": "not like for like: the live frame grows with the Stages step body (939 px); the story body is a placeholder. Header, stepper and footer markup checked on the side image"
+ },
+ {
+  "story": "organisms-coreapplicationintro--not-created",
+  "setup": "location.hash='#core/creation'",
+  "protoSel": "#page > div",
+  "wait": 1800,
+  "note": "prototype's extra 'Prototype only: fill with sample data' link under the empty-state button is not built"
+ },
+ {
+  "story": "organisms-templatedialog--preview",
+  "setup": "tplOpen('Education Information')",
+  "protoSel": "#layer aside",
+  "storySel": "[role=dialog]",
+  "wait": 800
+ },
+ {
+  "story": "organisms-templatedialog--add-section",
+  "setup": "addSecModal()",
+  "protoSel": "#layer .modal",
+  "storySel": ".modal"
+ }
+]

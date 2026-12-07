@@ -1,0 +1,95 @@
+import type { CSSProperties } from 'react';
+import { clsx } from 'clsx';
+import { Icon } from '@/components/atoms/Icon';
+import { KANBAN_STAGE_COLORS, KanbanCard, type KanbanCardProps } from '@/components/molecules/KanbanCard';
+
+export interface KanbanColumn {
+  /** Stage name (column title). */
+  stage: string;
+  /** Cards shown in this column (first `pageSize`; the rest sit behind "Show more"). */
+  cards: KanbanCardProps[];
+  /** Column is minimised to a 48 px vertical tab. */
+  minimised?: boolean;
+  /** Column width in px (resizable in the prototype). Default 300. */
+  width?: number;
+  /** Cards shown before "Show more". Default 25. */
+  pageSize?: number;
+  /** Dot colour. Default: the stage colour. */
+  color?: string;
+}
+
+export interface KanbanBoardProps {
+  /** Columns in order (prototype: Profile, Ticket, Interview, Visa, Travel). */
+  columns: KanbanColumn[];
+  /** Column kebab pressed. */
+  onColumnMenu?: (stage: string) => void;
+  /** Minimised column pressed (expand). */
+  onExpand?: (stage: string) => void;
+  /** "Show more" pressed. */
+  onShowMore?: (stage: string) => void;
+  /** Card pressed (open profile). */
+  onOpenCard?: (stage: string, code: string) => void;
+  className?: string;
+  style?: CSSProperties;
+}
+
+/** Kanban board of the CE Tracker (`kbBoard`, `.kb-col`): one column per stage with count, "ready to move" line, cards (KanbanCard) and Show more. */
+export function KanbanBoard({ columns, onColumnMenu, onExpand, onShowMore, onOpenCard, className, style }: KanbanBoardProps) {
+  return (
+    <div className={clsx('kb-board', className)} role="list" aria-label="Stages" style={style}>
+      {columns.map((col) => {
+        const { stage, cards } = col;
+        const c = col.color ?? KANBAN_STAGE_COLORS[stage];
+        if (col.minimised) {
+          return (
+            <section key={stage} className="kb-col kb-min" data-kbcol={stage} role="listitem">
+              <button type="button" className="kb-min-btn" aria-label={`Expand ${stage}`} title={`Expand ${stage}`} onClick={() => onExpand?.(stage)}>
+                <span className="w-2 h-2 rounded-full" style={{ background: c }} />
+                <span className="kb-vt">{stage}</span>
+                <span className="text-xs text-grey-500">{cards.length}</span>
+              </button>
+            </section>
+          );
+        }
+        const n = col.pageSize ?? 25;
+        const rdy = stage === 'Travel' ? 0 : cards.filter((k) => k.ready ?? k.done >= k.steps.length).length;
+        return (
+          <section key={stage} className="kb-col" data-kbcol={stage} style={{ width: col.width ?? 300 }} role="listitem" aria-label={`${stage}, ${cards.length} participants`}>
+            <span className="kb-rz" role="separator" aria-label={`Resize ${stage} column`} title="Drag to resize · double-click to reset" />
+            <header className="kb-head">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: c }} />
+                <span className="text-sm font-semibold text-grey-1000">{stage}</span>
+                <span className="h-5 min-w-[22px] px-1.5 rounded-full bg-white border border-primary-200 text-[11px] font-medium text-grey-700 inline-flex items-center justify-center">{cards.length}</span>
+              </div>
+              <button type="button" className="w-7 h-7 rounded-md inline-flex items-center justify-center text-grey-600 hover:bg-white" aria-haspopup="menu" aria-expanded="false" aria-label={`${stage} options`} onClick={() => onColumnMenu?.(stage)}>
+                <Icon name="v:kebab" size={14} />
+              </button>
+            </header>
+            <div className={clsx('kb-sub', rdy ? 'text-green-700' : 'text-grey-500')}>
+              {rdy ? (
+                <>
+                  <Icon name="v:tickCircle" size={13} color="var(--c-green-500)" />
+                  {rdy} ready to move
+                </>
+              ) : cards.length ? 'In progress' : ' '}
+            </div>
+            <div className="kb-list">
+              {cards.length ? (
+                cards.slice(0, n).map((k) => <KanbanCard key={k.code} {...k} onOpen={() => onOpenCard?.(stage, k.code)} />)
+              ) : (
+                <div className="kb-empty">
+                  <Icon name="vx:profile-2user" size={22} color="var(--c-primary-400)" />
+                  <span>No participants in {stage}</span>
+                </div>
+              )}
+              {cards.length > n && (
+                <button type="button" className="kb-more" onClick={() => onShowMore?.(stage)}>Show {Math.min(25, cards.length - n)} more · {cards.length - n} left</button>
+              )}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  );
+}

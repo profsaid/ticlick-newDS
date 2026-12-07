@@ -1,6 +1,6 @@
 # Ticlick — component inventory v2 (prototype v1.0.0 → React + Storybook)
 
-**Status: v2 — 7 Dec 2026.** Source: prototype **v1.0.0** (tag `v1.0.0`, `main` 68fa731, artifact 1796581492-970b; copy in `scripts/ref/proto-src.html`). Replaces draft v1 (1 Dec, built on commit 3403dbe).
+**Status: v2 — 7 Dec 2026 — all batches built (repo `profsaid/ticlick-newDS`, commit 4e7ebcc): 205 components + 18 table cells, 1,348 stories, 941 / 1,009 visual checks pass (see `docs/COVERAGE.md`). Added during the build: atom `TooltipProvider` (the prototype's global tooltip).** Source: prototype **v1.0.0** (tag `v1.0.0`, `main` 68fa731, artifact 1796581492-970b; copy in `scripts/ref/proto-src.html`). Replaces draft v1 (1 Dec, built on commit 3403dbe).
 Project: `ticlick-storybook` (React 18 + TypeScript + Tailwind 3 tokens + Storybook 8). How components are made: `docs/BUILD-GUIDE.md`.
 
 ## Decisions (Saeed, 7 Dec 07:00)

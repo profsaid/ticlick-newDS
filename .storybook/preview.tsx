@@ -4,7 +4,7 @@ import '../src/styles/index.css';
 const preview: Preview = {
   tags: ['autodocs'],
   parameters: {
-    layout: 'centered',
+    layout: 'padded', // centered puts small controls on half pixels (blurs the compare)
     controls: { expanded: true, matchers: { color: /(background|color)$/i, date: /Date$/i } },
     backgrounds: { default: 'white', values: [{ name: 'white', value: '#FFFFFF' }, { name: 'app', value: '#F9F8FA' }] },
     viewport: {

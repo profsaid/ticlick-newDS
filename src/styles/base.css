@@ -1,0 +1,2 @@
+/* Same as the prototype <body class="bg-app-bg text-grey-800"> (stories keep a white canvas). */
+body { font-family: var(--font-sans); color: var(--c-grey-800); }

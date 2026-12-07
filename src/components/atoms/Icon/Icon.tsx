@@ -26,7 +26,9 @@ export interface IconProps {
 /** One icon component for every icon registry of the prototype (`ic`, `mi`, `vx`, `tci`, `fgi`, `fcIcon`). */
 export function Icon({ name, size = 20, color, label, strokeWidth, className }: IconProps) {
   const alias = ALIASES[name];
-  const key = alias ? alias.to : name;
+  let key = alias ? alias.to : name;
+  // Same fallback as the prototype: ic('x') draws the legacy icOld('x') when V has no 'x'.
+  if (!ICONS[key] && key.startsWith('v:') && ICONS['p:' + key.slice(2)]) key = 'p:' + key.slice(2);
   const entry = ICONS[key];
   if (!entry) return null;
   const rotate = alias?.rotate ?? 0;

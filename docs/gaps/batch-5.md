@@ -1,0 +1,16 @@
+# Gaps — batch 5
+- Pagers on Leads / Follow-ups / CE Tracker differ by 3.2-3.6 %: the prototype pager shows the full server total (1385 / 700 / 700...) with 56 pages and a Go-to-page box; DataTable pages only the rows it is given (25 fixture rows = 'of 25', one page). Markup and height are identical. A `total` prop would remove it; not added (no improvements).
+- Fixtures hold the first 25 rows (Leads, Follow-ups, CE Tracker) and all 40 Programs as rendered by the prototype; hidden fields (Whatsapp) and per-row hover data come from the same rows.
+- CE Tracker, Follow-ups: the page `tabrow` (49 px) and the summary cards above the card are page-level, not part of the table system; the story frames only toolbar + table + pager (wrap size 1248x727 / 729 identical).
+- `ActionsCell` got a `follow` variant (Mark resolved, View, Delete) and TableToolbar a `showAdd` prop (Follow-ups drops Add) to reproduce the prototype.
+- CustomColumnDrawer: the prototype's info icon shrinks to 9.5 px (flex, no shrink-0); reproduced on purpose with className `!shrink`.
+- SavedViewsMenu popover 0.61 %: pin-star icon colour on the system rows; not chased.
+- DataTable `variant="page"` (no wrapper) added so the wrap and pager are direct children of the page card, as `.tbl-page>.card:last-child>.tbl-wrap` and `.pgr` padding rules (10px 24px) require.
+- DataTable: the open-row tint `tr.pv-on` and `#page` rules need an ancestor `#page`; stories add it through a decorator / PageFrame.
+- DataTable: `copy` column draws `td.copy-td` but the click-to-copy handler and toast are host behaviour. Column resize drags in the component; `localStorage` page size not persisted.
+- FilterPanel / SavedViewEditDrawer drawers are hand-written asides: `Drawer` cannot express their footer (`p-6 pt-3 border-t border-primary-100`).
+- ColumnSettingsDrawer uses `Drawer`: heading "Columns" is also its aria-label (prototype: "Table settings"); footer lives inside the body column.
+- FilterPanel `nc` field type (Exactly / At least / At most) not built: replaced in v1.0.0 by the multi-select Number of notes.
+- Group by / Assign / Label menus opened from toolbar and bulk bar are host menus (DropdownMenu); only callbacks provided.
+- compare.py waits 600 ms after --setup; the prototype's page switch has a ~1.2 s skeleton + row fade, so page compares use a setup that returns a 1.8 s promise.
+- `npx tsc -p . --noEmit` reports 2 errors in `SideProfile.stories.tsx` (batch 7, built in parallel); none in batch 5.

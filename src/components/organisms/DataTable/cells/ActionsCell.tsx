@@ -2,8 +2,8 @@ import { Icon } from '@/components/atoms/Icon';
 import { Tooltip } from '@/components/atoms/Tooltip';
 
 export interface ActionsCellProps {
-  /** Which buttons: `full` Edit · Delete · View (`actions`) · `delete-view` (`actDV`) · `program` Duplicate · Edit · Delete with tooltips (`actProg`) · `preview` Preview · Delete (`actPax`), with an Upload button when `upload`. */
-  variant?: 'full' | 'delete-view' | 'program' | 'preview';
+  /** Which buttons: `full` Edit · Delete · View (`actions`) · `delete-view` (`actDV`) · `program` Duplicate · Edit · Delete with tooltips (`actProg`) · `preview` Preview · Delete (`actPax`) · `follow` Mark resolved · View · Delete (Follow-ups), with an Upload button when `upload`. */
+  variant?: 'full' | 'delete-view' | 'program' | 'preview' | 'follow';
   /** `preview` only: the Documents view adds an Upload button. */
   upload?: boolean;
   onEdit?: () => void;
@@ -20,6 +20,15 @@ const DEL_BTN = 'p-1 rounded hover:bg-red-100';
 
 /** Actions column cell (prototype `actions`, `actDV`, `actProg`, `actPax`): the last, sticky column. Icons are grey and darken on row hover; Delete goes red. */
 export function ActionsCell({ variant = 'full', upload = false, onEdit, onDelete, onView, onDuplicate, onUpload }: ActionsCellProps) {
+  if (variant === 'follow') {
+    return (
+      <div className="flex items-center gap-2">
+        <button className="p-1 rounded hover:bg-green-100" aria-label="Mark resolved" onClick={onView}><Icon name="v:tickCircle" size={20} color="var(--c-green-500)" /></button>
+        <button className={ICON_BTN} aria-label="View" onClick={onView}><Icon name="v:eye" size={20} color={GREY} /></button>
+        <button className={DEL_BTN} aria-label="Delete" onClick={onDelete}><Icon name="v:trash" size={20} color={RED} /></button>
+      </div>
+    );
+  }
   if (variant === 'delete-view') {
     return (
       <div className="flex items-center gap-2">

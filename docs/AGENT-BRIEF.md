@@ -10,7 +10,7 @@ You build React components for this Storybook project so that each one reproduce
 ## Project facts
 - Prototype source: `scripts/ref/proto-src.html` (2.8 MB; main CRM = plain JS functions returning HTML strings; grep, read only what you need). Its CSS = `src/styles/prototype.css` (colours tokenised).
 - Colours: palette classes / `var(--c-…)`; values with no token are `var(--raw-<hex>)` (all hex in the prototype's CSS and JS strings exist in `src/styles/tokens.css`). Never write hex. If a raw token you need is missing, list it in your gaps file.
-- Icons: `<Icon name=…/>`, mapping in the guide (`vx:` icons now draw correctly — no workaround needed).
+- Icons: `<Icon name=…/>`, mapping in the guide (`vx:` icons draw correctly; `v:<name>` falls back to `p:<name>` like the prototype's `ic()`, so `v:x` works). `strokeWidth` prop available.
 - Story layout default is `padded`. When the prototype element's width comes from its container, give the story the same container width as the prototype expression uses (e.g. a `div` with `style={{ width: 320 }}`) so the compare is like for like.
 
 ## Visual check
@@ -20,11 +20,13 @@ You build React components for this Storybook project so that each one reproduce
   - Overlays / states that the prototype opens with its own functions (menus, popovers, modals, drawers, toasts): use `--setup "<js that opens it, e.g. openMenu(…) or a click>"` together with `--proto-sel "<css selector of the opened element>"`.
 - Target: same size and mismatch ≤ 2 %. Open `-side.png` (you can view images) for anything above and fix it, or explain.
 - Record every compare in **`docs/compare/<batch>.json`** (the lead re-runs it with `scripts/recompare.py`): a JSON array, one object per story —
-  `{"story": "<id>", "proto": "<JS expression>", "setup": "<js or omit>", "protoSel": "<css or omit>", "storySel": "<css or omit>", "mismatch": 0.0, "note": "<why, if above 2 % or not comparable>"}`.
+  `{"story": "<id>", "proto": "<JS expression>", "setup": "<js or omit>", "protoSel": "<css or omit>", "storySel": "<css or omit>", "wait": <ms after setup, omit = 600; page switches need 1800>, "width": <viewport, omit = 1512>, "mismatch": 0.0, "note": "<why, if above 2 % or not comparable>"}`.
   Write `proto` as a complete JS expression (template literals included). Also write a short `docs/compare/<batch>.md` summary for humans.
 
 ## Do not edit
 `src/index.ts` (the lead regenerates it), `src/styles/*`, `.storybook/*`, `scripts/*`, `docs/INVENTORY.md`, `docs/BUILD-GUIDE.md`, `docs/AGENT-BRIEF.md`, components outside your list.
 
 ## Done
+**Before reporting, run `python3 -I scripts/recompare.py docs/compare/<batch>.json --static storybook-static-<batch>` and paste its last line in your report.** The lead re-runs exactly that; numbers that only your own scripts can produce don't count.
+
 `npx tsc -p . --noEmit` clean for your files · every story compared and recorded · gaps in `docs/gaps/<batch>.md` (one line each; never fill a gap with an invented design). Reply with: components built, stories count, compare summary (≤ 2 % count, the others with reason), gaps, and judgment calls you made. Short and factual.

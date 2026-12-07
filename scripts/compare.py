@@ -28,6 +28,7 @@ ap.add_argument("--setup", default="")
 ap.add_argument("--proto-sel")
 ap.add_argument("--story-sel", default="#storybook-root > *")
 ap.add_argument("--width", type=int, default=1512)
+ap.add_argument("--wait", type=int, default=600, help="ms to wait after --setup (page switches need ~1800)")
 ap.add_argument("--out", required=True)
 ap.add_argument("--static", default="storybook-static", help="built Storybook folder")
 a = ap.parse_args()
@@ -54,7 +55,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(1800)
     if a.setup:
         pg.evaluate("() => {" + a.setup + "}")
-        pg.wait_for_timeout(600)
+        pg.wait_for_timeout(a.wait)
     if a.proto_sel:
         el = pg.locator(a.proto_sel).first
     else:

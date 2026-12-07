@@ -1,0 +1,1225 @@
+[
+ {
+  "id": "PX0",
+  "name": "Omar Khaled",
+  "code": "#12699",
+  "email": "omar.khaled@mail.com",
+  "phone": "+20 1044331656",
+  "assigned": "Mohamed Saeed",
+  "partner": "Elif Campus German",
+  "stage": "Profile",
+  "ready": false,
+  "reached": "22 Nov 2026",
+  "notes": 0,
+  "notesLatest": null,
+  "notesFollow": null,
+  "sponsor": "CIEE",
+  "enrolled": "25 Oct 2026",
+  "labels": [],
+  "invoice": {
+   "state": "Paid",
+   "total": 2878,
+   "paid": 2878
+  },
+  "dates": {
+   "start": "01 Jun 2027",
+   "end": "30 Sep 2027",
+   "state": "Approved",
+   "why": null
+  },
+  "placement": {
+   "state": "Unassigned",
+   "count": 0
+  },
+  "visa": "Not started",
+  "updDays": 0,
+  "updWhat": "Stage changed to Profile",
+  "app": {
+   "percent": 9,
+   "status": "In progress"
+  },
+  "passport": {
+   "status": "Approved",
+   "approvedAt": "14 Nov 2026"
+  },
+  "photo": {
+   "status": "Rejected",
+   "reason": "Expired passport"
+  }
+ },
+ {
+  "id": "PX40",
+  "name": "Rana Said",
+  "code": "#12659",
+  "email": "rana.said@mail.com",
+  "phone": "+20 1044648416",
+  "assigned": "Aya Alaa",
+  "partner": "Elif Campus German",
+  "stage": "Profile",
+  "ready": false,
+  "reached": "22 Nov 2026",
+  "notes": 0,
+  "notesLatest": null,
+  "notesFollow": null,
+  "sponsor": "CIEE",
+  "enrolled": "25 Oct 2026",
+  "labels": [
+   "Returning"
+  ],
+  "invoice": {
+   "state": "Unpaid",
+   "total": 2878,
+   "paid": 0
+  },
+  "dates": null,
+  "placement": {
+   "state": "Unassigned",
+   "count": 0
+  },
+  "visa": "Not started",
+  "updDays": 12,
+  "updWhat": "Invoice paid",
+  "app": {
+   "percent": 64,
+   "status": "Approve"
+  },
+  "passport": {
+   "status": "Notified"
+  },
+  "photo": {
+   "status": "Pending"
+  }
+ },
+ {
+  "id": "PX50",
+  "name": "Yara Lotfy",
+  "code": "#12649",
+  "email": "yara.lotfy@mail.com",
+  "phone": "+20 1044727606",
+  "assigned": "",
+  "partner": "Travel Gates",
+  "stage": "Profile",
+  "ready": false,
+  "reached": "12 Nov 2026",
+  "notes": 1,
+  "notesLatest": {
+   "on": "5 Dec 2026",
+   "by": "Travel Gates"
+  },
+  "notesFollow": null,
+  "sponsor": "\u2013",
+  "enrolled": "15 Oct 2026",
+  "labels": [
+   "Docs missing"
+  ],
+  "invoice": {
+   "state": "Partially Paid",
+   "total": 2878,
+   "paid": 1200
+  },
+  "dates": {
+   "start": "01 Jun 2027",
+   "end": "30 Sep 2027",
+   "state": "Waiting",
+   "why": null
+  },
+  "placement": {
+   "state": "Waiting approval",
+   "count": 3
+  },
+  "visa": "Not started",
+  "updDays": 45,
+  "updWhat": "Passport approved",
+  "app": {
+   "percent": 27,
+   "status": "Pending approval"
+  },
+  "passport": {
+   "status": "Approved",
+   "approvedAt": "14 Nov 2026"
+  },
+  "photo": {
+   "status": "Not uploaded"
+  }
+ },
+ {
+  "id": "PX90",
+  "name": "Omar Fathy",
+  "code": "#12609",
+  "email": "omar.fathy@mail.com",
+  "phone": "+20 1045044366",
+  "assigned": "Ehab Mutaweaa",
+  "partner": "Travel Gates",
+  "stage": "Profile",
+  "ready": false,
+  "reached": "12 Nov 2026",
+  "notes": 0,
+  "notesLatest": null,
+  "notesFollow": null,
+  "sponsor": "\u2013",
+  "enrolled": "15 Oct 2026",
+  "labels": [],
+  "invoice": {
+   "state": "Paid",
+   "total": 2878,
+   "paid": 2878
+  },
+  "dates": {
+   "start": "01 Jun 2027",
+   "end": "30 Sep 2027",
+   "state": "Rejected",
+   "why": "Dates clash with the host company season"
+  },
+  "placement": {
+   "state": "Approved",
+   "count": 0
+  },
+  "visa": "Not started",
+  "updDays": 6,
+  "updWhat": "Note added",
+  "app": {
+   "percent": 82,
+   "status": "Under Review"
+  },
+  "passport": {
+   "status": "Approved",
+   "approvedAt": "14 Nov 2026"
+  },
+  "photo": {
+   "status": "Rejected",
+   "reason": "Expired passport"
+  }
+ },
+ {
+  "id": "PX100",
+  "name": "Rana Ibrahim",
+  "code": "#12599",
+  "email": "rana.ibrahim@mail.com",
+  "phone": "+20 1045123556",
+  "assigned": "Ahmad Al-Mashaikh",
+  "partner": "Global Bridge",
+  "stage": "Profile",
+  "ready": false,
+  "reached": "22 Nov 2026",
+  "notes": 0,
+  "notesLatest": null,
+  "notesFollow": null,
+  "sponsor": "CIEE",
+  "enrolled": "05 Oct 2026",
+  "labels": [
+   "VIP"
+  ],
+  "invoice": {
+   "state": "Unpaid",
+   "total": 2878,
+   "paid": 0
+  },
+  "dates": {
+   "start": "01 Jun 2027",
+   "end": "30 Sep 2027",
+   "state": "Waiting",
+   "why": null
+  },
+  "placement": {
+   "state": "Rejected",
+   "count": 3
+  },
+  "visa": "Not started",
+  "updDays": 34,
+  "updWhat": "Invoice paid",
+  "app": {
+   "percent": 45,
+   "status": "In progress"
+  },
+  "passport": {
+   "status": "Pending"
+  },
+  "photo": {
+   "status": "Approved",
+   "approvedAt": "13 Nov 2026"
+  }
+ },
+ {
+  "id": "PX150",
+  "name": "Omar Samir",
+  "code": "#12549",
+  "email": "omar.samir@mail.com",
+  "phone": "+20 1045519506",
+  "assigned": "Saad Mohamed",
+  "partner": "CIEE",
+  "stage": "Profile",
+  "ready": true,
+  "reached": "12 Nov 2026",
+  "notes": 0,
+  "notesLatest": null,
+  "notesFollow": null,
+  "sponsor": "\u2013",
+  "enrolled": "25 Sept 2026",
+  "labels": [],
+  "invoice": {
+   "state": "Paid",
+   "total": 2878,
+   "paid": 2878
+  },
+  "dates": {
+   "start": "01 Jun 2027",
+   "end": "30 Sep 2027",
+   "state": "Approved",
+   "why": null
+  },
+  "placement": {
+   "state": "Approved",
+   "count": 0
+  },
+  "visa": "Not started",
+  "updDays": 21,
+  "updWhat": "Note added",
+  "app": {
+   "percent": 64,
+   "status": "Pending approval"
+  },
+  "passport": {
+   "status": "Notified"
+  },
+  "photo": {
+   "status": "Approved",
+   "approvedAt": "13 Nov 2026"
+  }
+ },
+ {
+  "id": "PX200",
+  "name": "Yara Helmy",
+  "code": "#12499",
+  "email": "yara.helmy@mail.com",
+  "phone": "+20 1045915456",
+  "assigned": "",
+  "partner": "Elif Campus German",
+  "stage": "Profile",
+  "ready": false,
+  "reached": "22 Nov 2026",
+  "notes": 1,
+  "notesLatest": {
+   "on": "4 Dec 2026",
+   "by": "Elif Campus German"
+  },
+  "notesFollow": null,
+  "sponsor": "CIEE",
+  "enrolled": "25 Oct 2026",
+  "labels": [
+   "Urgent"
+  ],
+  "invoice": {
+   "state": "",
+   "total": 0,
+   "paid": 0
+  },
+  "dates": {
+   "start": "01 Jun 2027",
+   "end": "30 Sep 2027",
+   "state": "Waiting",
+   "why": null
+  },
+  "placement": {
+   "state": "Selecting",
+   "count": 0
+  },
+  "visa": "Not started",
+  "updDays": 12,
+  "updWhat": "Appointment booked",
+  "app": {
+   "percent": 82,
+   "status": "Under Review"
+  },
+  "passport": {
+   "status": "Not uploaded"
+  },
+  "photo": {
+   "status": "Pending"
+  }
+ },
+ {
+  "id": "PX210",
+  "name": "Omar Mostafa",
+  "code": "#12489",
+  "email": "omar.mostafa@mail.com",
+  "phone": "+20 1045994646",
+  "assigned": "Mohamed Saeed",
+  "partner": "Travel Gates",
+  "stage": "Profile",
+  "ready": false,
+  "reached": "12 Nov 2026",
+  "notes": 0,
+  "notesLatest": null,
+  "notesFollow": null,
+  "sponsor": "\u2013",
+  "enrolled": "15 Oct 2026",
+  "labels": [],
+  "invoice": {
+   "state": "Paid",
+   "total": 2878,
+   "paid": 2878
+  },
+  "dates": {
+   "start": "01 Jun 2027",
+   "end": "30 Sep 2027",
+   "state": "Approved",
+   "why": null
+  },
+  "placement": {
+   "state": "Approved",
+   "count": 0
+  },
+  "visa": "Not started",
+  "updDays": 45,
+  "updWhat": "Note added",
+  "app": {
+   "percent": 45,
+   "status": "In progress"
+  },
+  "passport": {
+   "status": "Pending"
+  },
+  "photo": {
+   "status": "Notified"
+  }
+ },
+ {
+  "id": "PX250",
+  "name": "Rana Fouad",
+  "code": "#12449",
+  "email": "rana.fouad@mail.com",
+  "phone": "+20 1046311406",
+  "assigned": "Aya Alaa",
+  "partner": "Travel Gates",
+  "stage": "Profile",
+  "ready": false,
+  "reached": "12 Nov 2026",
+  "notes": 0,
+  "notesLatest": null,
+  "notesFollow": null,
+  "sponsor": "\u2013",
+  "enrolled": "15 Oct 2026",
+  "labels": [
+   "VIP"
+  ],
+  "invoice": {
+   "state": "Unpaid",
+   "total": 2878,
+   "paid": 0
+  },
+  "dates": {
+   "start": "01 Jun 2027",
+   "end": "30 Sep 2027",
+   "state": "Waiting",
+   "why": null
+  },
+  "placement": {
+   "state": "Rejected",
+   "count": 3
+  },
+  "visa": "Not started",
+  "updDays": 6,
+  "updWhat": "Document uploaded",
+  "app": {
+   "percent": 100,
+   "status": "Approve"
+  },
+  "passport": {
+   "status": "Approved",
+   "approvedAt": "14 Nov 2026"
+  },
+  "photo": {
+   "status": "Notified"
+  }
+ },
+ {
+  "id": "PX260",
+  "name": "Yara Ashraf",
+  "code": "#12439",
+  "email": "yara.ashraf@mail.com",
+  "phone": "+20 1046390596",
+  "assigned": "",
+  "partner": "Global Bridge",
+  "stage": "Profile",
+  "ready": false,
+  "reached": "22 Nov 2026",
+  "notes": 1,
+  "notesLatest": {
+   "on": "2 Dec 2026",
+   "by": "Global Bridge"
+  },
+  "notesFollow": null,
+  "sponsor": "CIEE",
+  "enrolled": "05 Oct 2026",
+  "labels": [
+   "Urgent"
+  ],
+  "invoice": {
+   "state": "Partially Paid",
+   "total": 2878,
+   "paid": 1200
+  },
+  "dates": {
+   "start": "01 Jun 2027",
+   "end": "30 Sep 2027",
+   "state": "Waiting",
+   "why": null
+  },
+  "placement": {
+   "state": "Waiting approval",
+   "count": 3
+  },
+  "visa": "Not started",
+  "updDays": 34,
+  "updWhat": "Appointment booked",
+  "app": {
+   "percent": 64,
+   "status": "Pending approval"
+  },
+  "passport": {
+   "status": "Rejected",
+   "reason": "Photo is blurry"
+  },
+  "photo": {
+   "status": "Approved",
+   "approvedAt": "13 Nov 2026"
+  }
+ },
+ {
+  "id": "PX300",
+  "name": "Omar Essam",
+  "code": "#12399",
+  "email": "omar.essam@mail.com",
+  "phone": "+20 1046707356",
+  "assigned": "Ehab Mutaweaa",
+  "partner": "Global Bridge",
+  "stage": "Profile",
+  "ready": false,
+  "reached": "22 Nov 2026",
+  "notes": 2,
+  "notesLatest": {
+   "on": "7 Dec 2026",
+   "by": "Ahmad Al-Mashaikh"
+  },
+  "notesFollow": null,
+  "sponsor": "CIEE",
+  "enrolled": "05 Oct 2026",
+  "labels": [],
+  "invoice": {
+   "state": "Paid",
+   "total": 2878,
+   "paid": 2878
+  },
+  "dates": {
+   "start": "01 Jun 2027",
+   "end": "30 Sep 2027",
+   "state": "Rejected",
+   "why": "Dates clash with the host company season"
+  },
+  "placement": {
+   "state": "Approved",
+   "count": 0
+  },
+  "visa": "Not started",
+  "updDays": 3,
+  "updWhat": "Stage changed to Profile",
+  "app": {
+   "percent": 18,
+   "status": "Under Review"
+  },
+  "passport": {
+   "status": "Pending"
+  },
+  "photo": {
+   "status": "Not uploaded"
+  }
+ },
+ {
+  "id": "PX310",
+  "name": "Rana Yassin",
+  "code": "#12389",
+  "email": "rana.yassin@mail.com",
+  "phone": "+20 1046786546",
+  "assigned": "Ahmad Al-Mashaikh",
+  "partner": "CIEE",
+  "stage": "Profile",
+  "ready": true,
+  "reached": "12 Nov 2026",
+  "notes": 0,
+  "notesLatest": null,
+  "notesFollow": null,
+  "sponsor": "\u2013",
+  "enrolled": "25 Sept 2026",
+  "labels": [
+   "Returning"
+  ],
+  "invoice": {
+   "state": "Unpaid",
+   "total": 2878,
+   "paid": 0
+  },
+  "dates": null,
+  "placement": {
+   "state": "Rejected",
+   "count": 3
+  },
+  "visa": "Not started",
+  "updDays": 21,
+  "updWhat": "Document uploaded",
+  "app": {
+   "percent": 82,
+   "status": "In progress"
+  },
+  "passport": {
+   "status": "Not uploaded"
+  },
+  "photo": {
+   "status": "Pending"
+  }
+ },
+ {
+  "id": "PX360",
+  "name": "Omar Mansour",
+  "code": "#12339",
+  "email": "omar.mansour@mail.com",
+  "phone": "+20 1047182496",
+  "assigned": "Saad Mohamed",
+  "partner": "Elif Campus German",
+  "stage": "Profile",
+  "ready": false,
+  "reached": "22 Nov 2026",
+  "notes": 0,
+  "notesLatest": null,
+  "notesFollow": null,
+  "sponsor": "CIEE",
+  "enrolled": "25 Oct 2026",
+  "labels": [],
+  "invoice": {
+   "state": "Paid",
+   "total": 2878,
+   "paid": 2878
+  },
+  "dates": {
+   "start": "01 Jun 2027",
+   "end": "30 Sep 2027",
+   "state": "Approved",
+   "why": null
+  },
+  "placement": {
+   "state": "Unassigned",
+   "count": 0
+  },
+  "visa": "Not started",
+  "updDays": 12,
+  "updWhat": "Stage changed to Profile",
+  "app": {
+   "percent": 100,
+   "status": "Approve"
+  },
+  "passport": {
+   "status": "Approved",
+   "approvedAt": "14 Nov 2026"
+  },
+  "photo": {
+   "status": "Rejected",
+   "reason": "Expired passport"
+  }
+ },
+ {
+  "id": "PX410",
+  "name": "Yara Fathy",
+  "code": "#12289",
+  "email": "yara.fathy@mail.com",
+  "phone": "+20 1047578446",
+  "assigned": "",
+  "partner": "Travel Gates",
+  "stage": "Profile",
+  "ready": false,
+  "reached": "12 Nov 2026",
+  "notes": 2,
+  "notesLatest": {
+   "on": "3 Dec 2026",
+   "by": "Travel Gates"
+  },
+  "notesFollow": null,
+  "sponsor": "\u2013",
+  "enrolled": "15 Oct 2026",
+  "labels": [
+   "Docs missing"
+  ],
+  "invoice": {
+   "state": "",
+   "total": 0,
+   "paid": 0
+  },
+  "dates": {
+   "start": "01 Jun 2027",
+   "end": "30 Sep 2027",
+   "state": "Waiting",
+   "why": null
+  },
+  "placement": {
+   "state": "Waiting approval",
+   "count": 3
+  },
+  "visa": "Not started",
+  "updDays": 6,
+  "updWhat": "Passport approved",
+  "app": {
+   "percent": 18,
+   "status": "Under Review"
+  },
+  "passport": {
+   "status": "Approved",
+   "approvedAt": "14 Nov 2026"
+  },
+  "photo": {
+   "status": "Not uploaded"
+  }
+ },
+ {
+  "id": "PX420",
+  "name": "Omar Gaber",
+  "code": "#12279",
+  "email": "omar.gaber@mail.com",
+  "phone": "+20 1047657636",
+  "assigned": "Mohamed Saeed",
+  "partner": "Global Bridge",
+  "stage": "Profile",
+  "ready": false,
+  "reached": "22 Nov 2026",
+  "notes": 0,
+  "notesLatest": null,
+  "notesFollow": null,
+  "sponsor": "CIEE",
+  "enrolled": "05 Oct 2026",
+  "labels": [],
+  "invoice": {
+   "state": "Paid",
+   "total": 2878,
+   "paid": 2878
+  },
+  "dates": {
+   "start": "01 Jun 2027",
+   "end": "30 Sep 2027",
+   "state": "Approved",
+   "why": null
+  },
+  "placement": {
+   "state": "Approved",
+   "count": 0
+  },
+  "visa": "Not started",
+  "updDays": 34,
+  "updWhat": "Stage changed to Profile",
+  "app": {
+   "percent": 82,
+   "status": "In progress"
+  },
+  "passport": {
+   "status": "Not uploaded"
+  },
+  "photo": {
+   "status": "Approved",
+   "approvedAt": "13 Nov 2026"
+  }
+ },
+ {
+  "id": "PX460",
+  "name": "Rana Rizk",
+  "code": "#12239",
+  "email": "rana.rizk@mail.com",
+  "phone": "+20 1047974396",
+  "assigned": "Aya Alaa",
+  "partner": "Global Bridge",
+  "stage": "Profile",
+  "ready": false,
+  "reached": "22 Nov 2026",
+  "notes": 0,
+  "notesLatest": null,
+  "notesFollow": null,
+  "sponsor": "CIEE",
+  "enrolled": "05 Oct 2026",
+  "labels": [
+   "Returning"
+  ],
+  "invoice": {
+   "state": "Unpaid",
+   "total": 2878,
+   "paid": 0
+  },
+  "dates": {
+   "start": "01 Jun 2027",
+   "end": "30 Sep 2027",
+   "state": "Waiting",
+   "why": null
+  },
+  "placement": {
+   "state": "Rejected",
+   "count": 3
+  },
+  "visa": "Not started",
+  "updDays": 3,
+  "updWhat": "Invoice paid",
+  "app": {
+   "percent": 36,
+   "status": "Approve"
+  },
+  "passport": {
+   "status": "Pending"
+  },
+  "photo": {
+   "status": "Approved",
+   "approvedAt": "13 Nov 2026"
+  }
+ },
+ {
+  "id": "PX470",
+  "name": "Yara Samir",
+  "code": "#12229",
+  "email": "yara.samir@mail.com",
+  "phone": "+20 1048053586",
+  "assigned": "",
+  "partner": "CIEE",
+  "stage": "Profile",
+  "ready": true,
+  "reached": "12 Nov 2026",
+  "notes": 1,
+  "notesLatest": {
+   "on": "1 Dec 2026",
+   "by": "CIEE"
+  },
+  "notesFollow": {
+   "kind": "overdue",
+   "date": "6 Dec 2026"
+  },
+  "sponsor": "\u2013",
+  "enrolled": "25 Sept 2026",
+  "labels": [
+   "Docs missing"
+  ],
+  "invoice": {
+   "state": "Partially Paid",
+   "total": 2878,
+   "paid": 1200
+  },
+  "dates": {
+   "start": "01 Jun 2027",
+   "end": "30 Sep 2027",
+   "state": "Waiting",
+   "why": null
+  },
+  "placement": {
+   "state": "Waiting approval",
+   "count": 3
+  },
+  "visa": "Not started",
+  "updDays": 21,
+  "updWhat": "Passport approved",
+  "app": {
+   "percent": 100,
+   "status": "Pending approval"
+  },
+  "passport": {
+   "status": "Notified"
+  },
+  "photo": {
+   "status": "Pending"
+  }
+ },
+ {
+  "id": "PX510",
+  "name": "Omar Ramadan",
+  "code": "#12189",
+  "email": "omar.ramadan@mail.com",
+  "phone": "+20 1048370346",
+  "assigned": "Ehab Mutaweaa",
+  "partner": "CIEE",
+  "stage": "Profile",
+  "ready": true,
+  "reached": "12 Nov 2026",
+  "notes": 0,
+  "notesLatest": null,
+  "notesFollow": null,
+  "sponsor": "\u2013",
+  "enrolled": "25 Sept 2026",
+  "labels": [],
+  "invoice": {
+   "state": "Paid",
+   "total": 2878,
+   "paid": 2878
+  },
+  "dates": {
+   "start": "01 Jun 2027",
+   "end": "30 Sep 2027",
+   "state": "Rejected",
+   "why": "Dates clash with the host company season"
+  },
+  "placement": {
+   "state": "Approved",
+   "count": 0
+  },
+  "visa": "Not started",
+  "updDays": 1,
+  "updWhat": "Note added",
+  "app": {
+   "percent": 55,
+   "status": "Under Review"
+  },
+  "passport": {
+   "status": "Not uploaded"
+  },
+  "photo": {
+   "status": "Approved",
+   "approvedAt": "13 Nov 2026"
+  }
+ },
+ {
+  "id": "PX520",
+  "name": "Rana Kamal",
+  "code": "#12179",
+  "email": "rana.kamal@mail.com",
+  "phone": "+20 1048449536",
+  "assigned": "Ahmad Al-Mashaikh",
+  "partner": "Elif Campus German",
+  "stage": "Profile",
+  "ready": false,
+  "reached": "22 Nov 2026",
+  "notes": 2,
+  "notesLatest": {
+   "on": "7 Dec 2026",
+   "by": "Ehab Mutaweaa"
+  },
+  "notesFollow": null,
+  "sponsor": "CIEE",
+  "enrolled": "25 Oct 2026",
+  "labels": [
+   "VIP"
+  ],
+  "invoice": {
+   "state": "Unpaid",
+   "total": 2878,
+   "paid": 0
+  },
+  "dates": {
+   "start": "01 Jun 2027",
+   "end": "30 Sep 2027",
+   "state": "Waiting",
+   "why": null
+  },
+  "placement": {
+   "state": "Unassigned",
+   "count": 0
+  },
+  "visa": "Not started",
+  "updDays": 12,
+  "updWhat": "Invoice paid",
+  "app": {
+   "percent": 18,
+   "status": "Under Review"
+  },
+  "passport": {
+   "status": "Approved",
+   "approvedAt": "14 Nov 2026"
+  },
+  "photo": {
+   "status": "Notified"
+  }
+ },
+ {
+  "id": "PX570",
+  "name": "Omar Hamdy",
+  "code": "#12129",
+  "email": "omar.hamdy@mail.com",
+  "phone": "+20 1048845486",
+  "assigned": "Saad Mohamed",
+  "partner": "Travel Gates",
+  "stage": "Profile",
+  "ready": false,
+  "reached": "12 Nov 2026",
+  "notes": 0,
+  "notesLatest": null,
+  "notesFollow": null,
+  "sponsor": "\u2013",
+  "enrolled": "15 Oct 2026",
+  "labels": [],
+  "invoice": {
+   "state": "Paid",
+   "total": 2878,
+   "paid": 2878
+  },
+  "dates": {
+   "start": "01 Jun 2027",
+   "end": "30 Sep 2027",
+   "state": "Approved",
+   "why": null
+  },
+  "placement": {
+   "state": "Approved",
+   "count": 0
+  },
+  "visa": "Not started",
+  "updDays": 6,
+  "updWhat": "Note added",
+  "app": {
+   "percent": 36,
+   "status": "Approve"
+  },
+  "passport": {
+   "status": "Pending"
+  },
+  "photo": {
+   "status": "Not uploaded"
+  }
+ },
+ {
+  "id": "PX620",
+  "name": "Yara Essam",
+  "code": "#12079",
+  "email": "yara.essam@mail.com",
+  "phone": "+20 1049241436",
+  "assigned": "",
+  "partner": "Global Bridge",
+  "stage": "Profile",
+  "ready": false,
+  "reached": "22 Nov 2026",
+  "notes": 1,
+  "notesLatest": {
+   "on": "2 Dec 2026",
+   "by": "Global Bridge"
+  },
+  "notesFollow": null,
+  "sponsor": "CIEE",
+  "enrolled": "05 Oct 2026",
+  "labels": [
+   "Urgent"
+  ],
+  "invoice": {
+   "state": "",
+   "total": 0,
+   "paid": 0
+  },
+  "dates": {
+   "start": "01 Jun 2027",
+   "end": "30 Sep 2027",
+   "state": "Waiting",
+   "why": null
+  },
+  "placement": {
+   "state": "Waiting approval",
+   "count": 3
+  },
+  "visa": "Not started",
+  "updDays": 3,
+  "updWhat": "Appointment booked",
+  "app": {
+   "percent": 55,
+   "status": "Under Review"
+  },
+  "passport": {
+   "status": "Rejected",
+   "reason": "Photo is blurry"
+  },
+  "photo": {
+   "status": "Approved",
+   "approvedAt": "13 Nov 2026"
+  }
+ },
+ {
+  "id": "PX630",
+  "name": "Omar Lotfy",
+  "code": "#12069",
+  "email": "omar.lotfy@mail.com",
+  "phone": "+20 1049320626",
+  "assigned": "Mohamed Saeed",
+  "partner": "CIEE",
+  "stage": "Profile",
+  "ready": true,
+  "reached": "12 Nov 2026",
+  "notes": 2,
+  "notesLatest": {
+   "on": "3 Dec 2026",
+   "by": "Aya Alaa"
+  },
+  "notesFollow": null,
+  "sponsor": "\u2013",
+  "enrolled": "25 Sept 2026",
+  "labels": [],
+  "invoice": {
+   "state": "Paid",
+   "total": 2878,
+   "paid": 2878
+  },
+  "dates": {
+   "start": "01 Jun 2027",
+   "end": "30 Sep 2027",
+   "state": "Approved",
+   "why": null
+  },
+  "placement": {
+   "state": "Approved",
+   "count": 0
+  },
+  "visa": "Not started",
+  "updDays": 21,
+  "updWhat": "Note added",
+  "app": {
+   "percent": 18,
+   "status": "In progress"
+  },
+  "passport": {
+   "status": "Approved",
+   "approvedAt": "14 Nov 2026"
+  },
+  "photo": {
+   "status": "Rejected",
+   "reason": "Expired passport"
+  }
+ },
+ {
+  "id": "PX670",
+  "name": "Rana Adel",
+  "code": "#12029",
+  "email": "rana.adel@mail.com",
+  "phone": "+20 1049637386",
+  "assigned": "Aya Alaa",
+  "partner": "CIEE",
+  "stage": "Profile",
+  "ready": true,
+  "reached": "12 Nov 2026",
+  "notes": 2,
+  "notesLatest": {
+   "on": "7 Dec 2026",
+   "by": "Ahmad Al-Mashaikh"
+  },
+  "notesFollow": null,
+  "sponsor": "\u2013",
+  "enrolled": "25 Sept 2026",
+  "labels": [
+   "VIP"
+  ],
+  "invoice": {
+   "state": "Unpaid",
+   "total": 2878,
+   "paid": 0
+  },
+  "dates": null,
+  "placement": {
+   "state": "Rejected",
+   "count": 3
+  },
+  "visa": "Not started",
+  "updDays": 1,
+  "updWhat": "Document uploaded",
+  "app": {
+   "percent": 73,
+   "status": "Approve"
+  },
+  "passport": {
+   "status": "Notified"
+  },
+  "photo": {
+   "status": "Pending"
+  }
+ },
+ {
+  "id": "PX680",
+  "name": "Yara Mansour",
+  "code": "#12019",
+  "email": "yara.mansour@mail.com",
+  "phone": "+20 1049716576",
+  "assigned": "",
+  "partner": "Elif Campus German",
+  "stage": "Profile",
+  "ready": false,
+  "reached": "22 Nov 2026",
+  "notes": 1,
+  "notesLatest": {
+   "on": "30 Nov 2026",
+   "by": "Elif Campus German"
+  },
+  "notesFollow": null,
+  "sponsor": "CIEE",
+  "enrolled": "25 Oct 2026",
+  "labels": [
+   "Urgent"
+  ],
+  "invoice": {
+   "state": "Partially Paid",
+   "total": 2878,
+   "paid": 1200
+  },
+  "dates": {
+   "start": "01 Jun 2027",
+   "end": "30 Sep 2027",
+   "state": "Waiting",
+   "why": null
+  },
+  "placement": {
+   "state": "Selecting",
+   "count": 0
+  },
+  "visa": "Not started",
+  "updDays": 12,
+  "updWhat": "Appointment booked",
+  "app": {
+   "percent": 36,
+   "status": "Approve"
+  },
+  "passport": {
+   "status": "Approved",
+   "approvedAt": "14 Nov 2026"
+  },
+  "photo": {
+   "status": "Not uploaded"
+  }
+ },
+ {
+  "id": "PX720",
+  "name": "Omar Naguib",
+  "code": "#11979",
+  "email": "omar.naguib@mail.com",
+  "phone": "+20 1050033336",
+  "assigned": "Ehab Mutaweaa",
+  "partner": "Elif Campus German",
+  "stage": "Profile",
+  "ready": false,
+  "reached": "22 Nov 2026",
+  "notes": 0,
+  "notesLatest": null,
+  "notesFollow": null,
+  "sponsor": "CIEE",
+  "enrolled": "25 Oct 2026",
+  "labels": [],
+  "invoice": {
+   "state": "Paid",
+   "total": 2878,
+   "paid": 2878
+  },
+  "dates": {
+   "start": "01 Jun 2027",
+   "end": "30 Sep 2027",
+   "state": "Rejected",
+   "why": "Dates clash with the host company season"
+  },
+  "placement": {
+   "state": "Unassigned",
+   "count": 0
+  },
+  "visa": "Not started",
+  "updDays": 0,
+  "updWhat": "Stage changed to Profile",
+  "app": {
+   "percent": 91,
+   "status": "Return"
+  },
+  "passport": {
+   "status": "Approved",
+   "approvedAt": "14 Nov 2026"
+  },
+  "photo": {
+   "status": "Rejected",
+   "reason": "Expired passport"
+  }
+ }
+]

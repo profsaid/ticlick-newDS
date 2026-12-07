@@ -210,7 +210,7 @@ export function UploadDialog({
                 options={(['Visible', 'Internal'] as const).map((x) => ({
                   value: x,
                   label: x === 'Visible' ? (one ? `Visible to ${first}` : 'Visible to students') : 'Internal only',
-                  icon: <DocGlyph kind={x === 'Visible' ? 'eye' : 'lock'} color={priv === x ? 'var(--c-primary-1000)' : 'var(--raw-827599)'} />,
+                  icon: <DocGlyph kind={x === 'Visible' ? 'eye' : 'lock'} color={priv === x ? 'var(--c-primary-1000)' : 'var(--c-grey-600)'} />,
                 }))}
               />
               <div className="text-xs text-grey-600 mt-1.5">{priv === 'Visible' ? 'It shows in the student’s Documents.' : 'Only your team sees it. You can change this later.'}</div>

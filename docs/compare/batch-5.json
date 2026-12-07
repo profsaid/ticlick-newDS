@@ -1,0 +1,224 @@
+[
+ {
+  "story": "organisms-tabletoolbar--leads",
+  "proto": "'<div style=\"width:1480px\">'+toolbar('leads',{addLabel:'Add Leads',addAct:'x',gear:1,searchPh:'Search ..'})+'</div>'",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "organisms-tabletoolbar--list",
+  "proto": "'<div style=\"width:1480px\">'+tbar('x',{add:'Create Program',board:'x'})+'</div>'",
+  "setup": "S.sel.x=new Set();S.q.x='';S.filt.x='All';S.sort.x={k:null,d:1}",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "organisms-bulkactionbar--leads",
+  "proto": "",
+  "setup": "S.sel.leads=new Set(['L0','L1','L3']);render()",
+  "protoSel": "#bulkbar",
+  "storySel": "#bulkbar",
+  "mismatch": 1.09,
+  "note": "bar drawn inline (static) in the story, fixed bottom-centre in the prototype"
+ },
+ {
+  "story": "organisms-savedviewsmenu--button-default",
+  "proto": "svBtn('leads')",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "organisms-datatable--leads",
+  "proto": "",
+  "protoSel": "#page .tbl-wrap",
+  "storySel": ".tbl-wrap",
+  "mismatch": 0.11,
+  "note": "leads table area"
+ },
+ {
+  "story": "organisms-datatable--leads",
+  "proto": "",
+  "protoSel": "#page .card > div:first-child",
+  "storySel": ".card > div:first-child",
+  "mismatch": 0.0,
+  "note": "leads toolbar row"
+ },
+ {
+  "story": "organisms-datatable--leads",
+  "proto": "",
+  "protoSel": "#page .pgr",
+  "storySel": ".pgr",
+  "mismatch": 3.55,
+  "note": "leads pager - DATA: prototype shows the server total and Go-to-page, story has the 25 fixture rows"
+ },
+ {
+  "story": "organisms-datatable--programs",
+  "proto": "",
+  "setup": "location.hash='#programs'",
+  "protoSel": "#page .tbl-wrap",
+  "storySel": ".tbl-wrap",
+  "wait": 1800,
+  "mismatch": 0.02,
+  "note": "programs table area"
+ },
+ {
+  "story": "organisms-datatable--programs",
+  "proto": "",
+  "setup": "location.hash='#programs'",
+  "protoSel": "#page .card > div:first-child",
+  "storySel": ".card > div:first-child",
+  "wait": 1800,
+  "mismatch": 0.0,
+  "note": "programs toolbar row"
+ },
+ {
+  "story": "organisms-datatable--programs",
+  "proto": "",
+  "setup": "location.hash='#programs'",
+  "protoSel": "#page .pgr",
+  "storySel": ".pgr",
+  "wait": 1800,
+  "mismatch": 0.0,
+  "note": "programs pager"
+ },
+ {
+  "story": "organisms-datatable--follow-ups",
+  "proto": "",
+  "setup": "location.hash='#leads/follow-ups'",
+  "protoSel": "#page .tbl-wrap",
+  "storySel": ".tbl-wrap",
+  "wait": 1800,
+  "mismatch": 0.59,
+  "note": "follow table area"
+ },
+ {
+  "story": "organisms-datatable--follow-ups",
+  "proto": "",
+  "setup": "location.hash='#leads/follow-ups'",
+  "protoSel": "#page .card.mt-4 > div:first-child",
+  "storySel": ".card > div:first-child",
+  "wait": 1800,
+  "mismatch": 0.0,
+  "note": "follow toolbar row"
+ },
+ {
+  "story": "organisms-datatable--follow-ups",
+  "proto": "",
+  "setup": "location.hash='#leads/follow-ups'",
+  "protoSel": "#page .pgr",
+  "storySel": ".pgr",
+  "wait": 1800,
+  "mismatch": 3.24,
+  "note": "follow pager - DATA: prototype shows the server total and Go-to-page, story has the 25 fixture rows"
+ },
+ {
+  "story": "organisms-datatable--ce-tracker",
+  "proto": "",
+  "setup": "location.hash='#tracker'",
+  "protoSel": "#page .tbl-wrap",
+  "storySel": ".tbl-wrap",
+  "wait": 1800,
+  "mismatch": 0.11,
+  "note": "tracker table area"
+ },
+ {
+  "story": "organisms-datatable--ce-tracker",
+  "proto": "",
+  "setup": "location.hash='#tracker'",
+  "protoSel": "#page .tbl-page .card > div:nth-child(2)",
+  "storySel": ".card > div:first-child",
+  "wait": 1800,
+  "mismatch": 0.0,
+  "note": "tracker toolbar row"
+ },
+ {
+  "story": "organisms-datatable--ce-tracker",
+  "proto": "",
+  "setup": "location.hash='#tracker'",
+  "protoSel": "#page .pgr",
+  "storySel": ".pgr",
+  "wait": 1800,
+  "mismatch": 3.28,
+  "note": "tracker pager - DATA: prototype shows the server total and Go-to-page, story has the 25 fixture rows"
+ },
+ {
+  "story": "organisms-columnfilterpopover--choice-leads-assigned-to",
+  "proto": "",
+  "setup": "[...document.querySelectorAll('#page .tbl thead th')].find(t=>t.textContent.trim()=='Assigned to').querySelector('.colf').click();setTimeout(()=>{const p=document.querySelector('body > .pop2');if(p){p.style.top=Math.round(parseFloat(p.style.top))+'px';p.style.left=Math.round(parseFloat(p.style.left))+'px'}},300)",
+  "protoSel": "body > .pop2",
+  "storySel": ".pop2",
+  "wait": 900,
+  "mismatch": 0.02,
+  "note": "popover opened in the prototype; top/left rounded to whole pixels"
+ },
+ {
+  "story": "organisms-columnfilterpopover--date-leads-created",
+  "proto": "",
+  "setup": "[...document.querySelectorAll('#page .tbl thead th')].find(t=>t.textContent.trim()=='Created Date').querySelector('.colf').click();setTimeout(()=>{const p=document.querySelector('body > .pop2');if(p){p.style.top=Math.round(parseFloat(p.style.top))+'px';p.style.left=Math.round(parseFloat(p.style.left))+'px'}},300)",
+  "protoSel": "body > .pop2",
+  "storySel": ".pop2",
+  "wait": 900,
+  "mismatch": 0.02,
+  "note": "popover opened in the prototype; top/left rounded to whole pixels"
+ },
+ {
+  "story": "organisms-columnfilterpopover--notes-leads-lead-notes",
+  "proto": "",
+  "setup": "[...document.querySelectorAll('#page .tbl thead th')].find(t=>t.textContent.trim()=='Lead Notes').querySelector('.colf').click();setTimeout(()=>{const p=document.querySelector('body > .pop2');if(p){p.style.top=Math.round(parseFloat(p.style.top))+'px';p.style.left=Math.round(parseFloat(p.style.left))+'px'}},300)",
+  "protoSel": "body > .pop2",
+  "storySel": ".pop2",
+  "wait": 900,
+  "mismatch": 0.0,
+  "note": "popover opened in the prototype; top/left rounded to whole pixels"
+ },
+ {
+  "story": "organisms-filterpanel--popover-leads",
+  "proto": "",
+  "setup": "[...document.querySelectorAll('#page button')].find(b=>b.textContent.trim().startsWith('Filter')).click();setTimeout(()=>{const p=document.querySelector('body > .pop2');if(p){p.style.top=Math.round(parseFloat(p.style.top))+'px';p.style.left=Math.round(parseFloat(p.style.left))+'px'}},300)",
+  "protoSel": "body > .pop2",
+  "storySel": ".pop2",
+  "wait": 900,
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "organisms-savedviewsmenu--leads-no-saved-views",
+  "proto": "",
+  "setup": "[...document.querySelectorAll('#page button')].find(b=>b.textContent.trim().startsWith('Saved Views')).click();setTimeout(()=>{const p=document.querySelector('body > .pop2');if(p){p.style.top=Math.round(parseFloat(p.style.top))+'px';p.style.left=Math.round(parseFloat(p.style.left))+'px'}},300)",
+  "protoSel": "body > .pop2",
+  "storySel": ".pop2",
+  "wait": 900,
+  "mismatch": 0.61,
+  "note": ""
+ },
+ {
+  "story": "organisms-columnsettingsdrawer--leads-at-page-height",
+  "proto": "",
+  "setup": "document.querySelector('[data-act=colSet]').click()",
+  "protoSel": "aside[class*=\"w-[420px]\"]",
+  "storySel": "aside",
+  "wait": 1000,
+  "mismatch": 0.01,
+  "note": "982 px stage"
+ },
+ {
+  "story": "organisms-customcolumndrawer--at-page-height",
+  "proto": "",
+  "setup": "document.querySelector('[data-act=colSet]').click(); setTimeout(()=>{[...document.querySelectorAll('aside button')].find(b=>b.textContent.trim()=='Add column').click()},700)",
+  "protoSel": "aside[class*=\"w-[420px]\"]",
+  "storySel": "aside",
+  "wait": 1800,
+  "mismatch": 0.0,
+  "note": "982 px stage"
+ },
+ {
+  "story": "organisms-filterpanel--drawer-leads",
+  "proto": "",
+  "setup": "[...document.querySelectorAll('#page button')].find(b=>b.textContent.trim().startsWith('Filter')).click(); setTimeout(()=>{document.querySelector('[data-fexp]').click()},500)",
+  "protoSel": "aside[class*=\"w-[440px]\"]",
+  "storySel": "aside",
+  "wait": 1800,
+  "mismatch": 0.0,
+  "note": "982 px stage"
+ }
+]

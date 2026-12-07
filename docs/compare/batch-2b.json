@@ -1,0 +1,431 @@
+[
+ {
+  "story": "molecules-tabs--with-counts",
+  "proto": "`<div style=\"width:640px\">${tabsRow([['Approved',12],['Pending',3],['Others',1]],'Approved','x')}</div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-tabs--without-counts",
+  "proto": "`<div style=\"width:640px\">${npTabs('p',['Notes','Tasks','Activity'],'Notes')}</div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-tabs--with-icons",
+  "proto": "`<div style=\"width:640px\"><div class=\"tabrow\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\" class=\"on has-tico\" data-tico=\"1\"><span class=\"tico\">${tci('schools-catalog',18)}</span>Schools <span class=\"tab-n\">24</span></button><button role=\"tab\" aria-selected=\"false\" class=\"has-tico\" data-tico=\"1\"><span class=\"tico\">${tci('course',18)}</span>Majors <span class=\"tab-n\">61</span></button></div></div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-tabs--stage-tabs-no-icons",
+  "proto": "`<div style=\"width:640px\">${tabsRow([['Application',8],['Interview',4],['Visa',2],['Travel',0]],'Interview','trkStage')}</div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-tabs--with-follow-up-chips",
+  "proto": "`<div style=\"width:640px\"><div class=\"tabrow\" role=\"tablist\"><button role=\"tab\" aria-selected=\"false\" class=\"\">Leads <span class=\"tab-n\">148</span></button><button role=\"tab\" aria-selected=\"true\" class=\"on\">Follow-ups <span class=\"tab-n\">19</span></button><div class=\"fu-chips\"><span class=\"w-px h-6 bg-primary-200 mr-1\"></span><span role=\"button\" tabindex=\"0\" aria-pressed=\"true\" class=\"fu-chip on\">Unresolved<span class=\"text-xs text-primary-1000\">12</span></span><span role=\"button\" tabindex=\"0\" aria-pressed=\"false\" class=\"fu-chip \">Resolved<span class=\"text-xs text-grey-500\">7</span></span></div></div></div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-tabs--scrollable",
+  "proto": "`<div style=\"width:300px\">${tabsRow([['Approved',12],['Pending',3],['Others',1],['Withdrawn',2]],'Pending','x')}</div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-profile-tabs--default",
+  "proto": "`<div style=\"width:1000px\"><div class=\"ptabs-f\" role=\"tablist\">${['Application','Programs Interested','Appointments','Documents','Notes & Tasks','Activity Logs'].map(t=>{const on=t==='Application';return `<button role=\"tab\" data-tico=\"1\" aria-selected=\"${on}\" class=\"${on?'on':''}\">${(VX[PT_ICO[t]]?vx(PT_ICO[t],20):ic(PT_ICO[t]||'note',20))}<span>${t}</span></button>`}).join('')}</div></div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-profile-tabs--active-documents",
+  "proto": "`<div style=\"width:1000px\"><div class=\"ptabs-f\" role=\"tablist\">${['Application','Programs Interested','Appointments','Documents','Notes & Tasks','Activity Logs'].map(t=>{const on=t==='Documents';return `<button role=\"tab\" data-tico=\"1\" aria-selected=\"${on}\" class=\"${on?'on':''}\">${(VX[PT_ICO[t]]?vx(PT_ICO[t],20):ic(PT_ICO[t]||'note',20))}<span>${t}</span></button>`}).join('')}</div></div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-profile-tabs--student-profile",
+  "proto": "`<div style=\"width:1000px\"><div class=\"ptabs-f\" role=\"tablist\">${['Application','Universities Applications','Documents','Payments','Visa Info','Flights info','Notes & Tasks'].map(t=>{const on=t==='Payments';return `<button role=\"tab\" data-tico=\"1\" aria-selected=\"${on}\" class=\"${on?'on':''}\">${(VX[PT_ICO[t]]?vx(PT_ICO[t],20):ic(PT_ICO[t]||'note',20))}<span>${t}</span></button>`}).join('')}</div></div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-profile-tabs--overflow",
+  "proto": "`<div style=\"width:480px\"><div class=\"ptabs-f\" role=\"tablist\">${['Application','Programs Interested','Appointments','Documents','Notes & Tasks','Activity Logs'].map(t=>{const on=t==='Application';return `<button role=\"tab\" data-tico=\"1\" aria-selected=\"${on}\" class=\"${on?'on':''}\">${(VX[PT_ICO[t]]?vx(PT_ICO[t],20):ic(PT_ICO[t]||'note',20))}<span>${t}</span></button>`}).join('')}</div></div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-pill-tabs--upcoming-past",
+  "proto": "`<div class=\"flex items-center gap-2\"><button class=\"h-9 px-4 rounded-full text-sm transition bg-primary-100 text-primary-1000 font-medium\" aria-pressed=\"true\">Upcoming (3)</button><button class=\"h-9 px-4 rounded-full text-sm transition bg-white border border-primary-200 text-grey-700 hover:bg-primary-50\" aria-pressed=\"false\">Past (1)</button></div>`",
+  "mismatch": 0.63,
+  "note": "anti-aliasing of text/icons"
+ },
+ {
+  "story": "molecules-pill-tabs--notes-tasks",
+  "proto": "`<div class=\"flex items-center gap-2\"><button class=\"h-9 px-4 rounded-full text-sm transition bg-primary-100 text-primary-1000 font-medium\" aria-pressed=\"true\">Notes<span class=\"ml-1.5 text-xs text-primary-1000\">4</span></button><button class=\"h-9 px-4 rounded-full text-sm transition bg-white border border-primary-200 text-grey-700 hover:bg-primary-50\" aria-pressed=\"false\">Tasks<span class=\"ml-1.5 text-xs text-grey-500\">2</span></button></div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-pill-tabs--invoices-payments",
+  "proto": "`<div class=\"flex items-center gap-2\"><button class=\"h-9 px-4 rounded-full text-sm transition bg-white border border-primary-200 text-grey-700 hover:bg-primary-50\" aria-pressed=\"false\">Invoices</button><button class=\"h-9 px-4 rounded-full text-sm transition bg-primary-100 text-primary-1000 font-medium\" aria-pressed=\"true\">Payments</button></div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-pill-tabs--required-other",
+  "proto": "`<div class=\"flex items-center gap-2\"><button class=\"h-9 px-4 rounded-full text-sm transition bg-primary-100 text-primary-1000 font-medium\" aria-pressed=\"true\">Required by the program <span class=\"tab-n\">6</span></button><button class=\"h-9 px-4 rounded-full text-sm transition bg-white border border-primary-200 text-grey-700 hover:bg-primary-50\" aria-pressed=\"false\">Other documents <span class=\"tab-n\">2</span></button></div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-pill-tabs--three-pills",
+  "proto": "`<div class=\"flex items-center gap-2\"><button class=\"h-9 px-4 rounded-full text-sm transition bg-white border border-primary-200 text-grey-700 hover:bg-primary-50\" aria-pressed=\"false\">All <span class=\"tab-n\">20</span></button><button class=\"h-9 px-4 rounded-full text-sm transition bg-primary-100 text-primary-1000 font-medium\" aria-pressed=\"true\">Open <span class=\"tab-n\">12</span></button><button class=\"h-9 px-4 rounded-full text-sm transition bg-white border border-primary-200 text-grey-700 hover:bg-primary-50\" aria-pressed=\"false\">Closed <span class=\"tab-n\">8</span></button></div>`",
+  "mismatch": 0.58,
+  "note": "anti-aliasing of text/icons"
+ },
+ {
+  "story": "molecules-pill-tabs--follow-up-chips",
+  "proto": "`<div class=\"fu-chips\"><span class=\"w-px h-6 bg-primary-200 mr-1\"></span><span role=\"button\" tabindex=\"0\" aria-pressed=\"true\" class=\"fu-chip on\">Unresolved<span class=\"text-xs text-primary-1000\">12</span></span><span role=\"button\" tabindex=\"0\" aria-pressed=\"false\" class=\"fu-chip \">Resolved<span class=\"text-xs text-grey-500\">7</span></span></div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-segmented-control--privacy-choice",
+  "proto": "`<div style=\"width:360px\"><div class=\"seg2\" role=\"radiogroup\" aria-label=\"Privacy\"><button type=\"button\" role=\"radio\" aria-checked=\"true\" class=\"on\">${docGlyph('eye','#5B31AA')}Visible to students</button><button type=\"button\" role=\"radio\" aria-checked=\"false\" class=\"\">${docGlyph('lock','#827599')}Internal only</button></div></div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-segmented-control--privacy-internal",
+  "proto": "`<div style=\"width:360px\"><div class=\"seg2\" role=\"radiogroup\" aria-label=\"Privacy\"><button type=\"button\" role=\"radio\" aria-checked=\"false\" class=\"\">${docGlyph('eye','#827599')}Visible to students</button><button type=\"button\" role=\"radio\" aria-checked=\"true\" class=\"on\">${docGlyph('lock','#5B31AA')}Internal only</button></div></div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-segmented-control--document-type",
+  "proto": "`<div style=\"width:360px\"><div class=\"seg2\" role=\"radiogroup\" aria-label=\"Document type\"><button type=\"button\" role=\"radio\" aria-checked=\"true\" class=\"on\">Required from student</button><button type=\"button\" role=\"radio\" aria-checked=\"false\" class=\"\">Provided to student</button></div></div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-segmented-control--payment-plan",
+  "proto": "`<div class=\"inline-flex p-1 rounded-xl bg-primary-50 border border-primary-100\" role=\"group\" aria-label=\"Payments\">${['Pay in full','Installments','No payment'].map((l,i)=>`<button type=\"button\" class=\"h-10 px-4 rounded-lg text-sm font-medium transition ${i===0?'bg-white text-primary-1000 shadow-sm':'text-grey-700 hover:text-grey-1000'}\" aria-pressed=\"${i===0}\">${l}</button>`).join('')}</div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-segmented-control--table-kanban",
+  "proto": "`<span class=\"inline-flex p-1 rounded-xl bg-primary-50 border border-primary-100 shrink-0\" role=\"group\" aria-label=\"Layout\"><button class=\"h-8 px-3 rounded-lg text-sm font-medium inline-flex items-center gap-1.5 bg-white text-primary-1000 shadow-sm\" aria-pressed=\"true\">${vx('row-vertical',16)}Table</button><button class=\"h-8 px-3 rounded-lg text-sm font-medium inline-flex items-center gap-1.5 text-grey-700\" aria-pressed=\"false\">${vx('tc-pipeline',16)}Kanban</button></span>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-segmented-control--kanban",
+  "proto": "`<span class=\"inline-flex p-1 rounded-xl bg-primary-50 border border-primary-100 shrink-0\" role=\"group\" aria-label=\"Layout\"><button class=\"h-8 px-3 rounded-lg text-sm font-medium inline-flex items-center gap-1.5 text-grey-700\" aria-pressed=\"false\">${vx('row-vertical',16)}Table</button><button class=\"h-8 px-3 rounded-lg text-sm font-medium inline-flex items-center gap-1.5 bg-white text-primary-1000 shadow-sm\" aria-pressed=\"true\">${vx('tc-pipeline',16)}Kanban</button></span>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-stage-pipeline--six-steps",
+  "proto": "`<div style=\"width:800px\"><div class=\"pipe pipe-f\" role=\"group\" aria-label=\"Stage\">${['Application','Documents','Interview','Visa','Travel','Arrived'].map((st,i)=>`<button class=\"${i<2?'done':i===2?'cur':'todo'}\" aria-pressed=\"${i===2}\">${st}</button>`).join('')}</div></div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-stage-pipeline--five-steps",
+  "proto": "`<div style=\"width:800px\"><div class=\"pipe pipe-f\" role=\"group\" aria-label=\"Stage\">${['New','Contacted','Qualified','Proposal','Won'].map((st,i)=>`<button class=\"${i<1?'done':i===1?'cur':'todo'}\" aria-pressed=\"${i===1}\">${st}</button>`).join('')}</div></div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-stage-pipeline--ten-steps",
+  "proto": "`<div style=\"width:800px\"><div class=\"pipe pipe-f\" role=\"group\" aria-label=\"Stage\">${['Lead','Contacted','Qualified','Applied','Offer','Accepted','Visa','Travel','Arrived','Completed'].map((st,i)=>`<button class=\"${i<5?'done':i===5?'cur':'todo'}\" aria-pressed=\"${i===5}\">${st}</button>`).join('')}</div></div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-stage-pipeline--all-todo",
+  "proto": "`<div style=\"width:800px\"><div class=\"pipe pipe-f\" role=\"group\" aria-label=\"Stage\">${['Application','Documents','Interview','Visa','Travel','Arrived'].map((st,i)=>`<button class=\"${i<-1?'done':i===-1?'cur':'todo'}\" aria-pressed=\"${i===-1}\">${st}</button>`).join('')}</div></div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-stage-pipeline--last-stage",
+  "proto": "`<div style=\"width:800px\"><div class=\"pipe pipe-f\" role=\"group\" aria-label=\"Stage\">${['Application','Documents','Interview','Visa','Travel','Arrived'].map((st,i)=>`<button class=\"${i<5?'done':i===5?'cur':'todo'}\" aria-pressed=\"${i===5}\">${st}</button>`).join('')}</div></div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-stage-pipeline--basic",
+  "proto": "`<div style=\"width:800px\"><div class=\"pipe\" role=\"group\" aria-label=\"Stage\">${['Application','Documents','Interview','Visa','Travel','Arrived'].map((st,i)=>`<button class=\"${i<2?'done':i===2?'cur':'todo'}\" aria-pressed=\"${i===2}\">${st}</button>`).join('')}</div></div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-page-title--default",
+  "proto": "`<div style=\"width:720px\"><div class=\"flex items-center gap-2 min-w-0 flex-1 text-base whitespace-nowrap\"><span class=\"w-8 h-8 rounded-lg bg-primary-50 text-primary-1000 inline-flex items-center justify-center shrink-0\">${tci('leads',18)}</span><h1 class=\"text-base font-semibold text-grey-1000 truncate\">Leads</h1></div></div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-page-title--with-back",
+  "proto": "`<div style=\"width:720px\"><div class=\"flex items-center gap-2 min-w-0 flex-1 text-base whitespace-nowrap\"><a href=\"#sa/applications\" class=\"w-8 h-8 rounded-lg inline-flex items-center justify-center text-grey-700 hover:bg-primary-50 shrink-0\" aria-label=\"Back to Applications\" title=\"Back to Applications\">${ic('arrowL',18)}</a><span class=\"w-8 h-8 rounded-lg bg-primary-50 text-primary-1000 inline-flex items-center justify-center shrink-0\">${tci('study-abroad-program',18)}</span><h1 class=\"text-base font-semibold text-grey-1000 truncate\">Student profile</h1></div></div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-page-title--sub-page-dropdown-closed",
+  "proto": "`<div style=\"width:720px\"><div class=\"flex items-center gap-2 min-w-0 flex-1 text-base whitespace-nowrap\"><span class=\"w-8 h-8 rounded-lg bg-primary-50 text-primary-1000 inline-flex items-center justify-center shrink-0\">${tci('application',18)}</span><h1 class=\"text-base font-semibold text-grey-1000 shrink-0\"><button type=\"button\" class=\"subdd\" data-act=\"subMenu\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Applications — switch to another Study Abroad page\"><span class=\"whitespace-nowrap\">Applications</span><span class=\"subdd-ico\" aria-hidden=\"true\">${SUBDD_ICO}</span></button></h1></div></div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-page-title--sub-page-dropdown-open",
+  "proto": "`<div style=\"width:720px\"><div class=\"flex items-center gap-2 min-w-0 flex-1 text-base whitespace-nowrap\"><span class=\"w-8 h-8 rounded-lg bg-primary-50 text-primary-1000 inline-flex items-center justify-center shrink-0\">${tci('application',18)}</span><h1 class=\"text-base font-semibold text-grey-1000 shrink-0\"><button type=\"button\" class=\"subdd\" data-act=\"subMenu\" aria-haspopup=\"menu\" aria-expanded=\"true\" aria-label=\"Applications — switch to another Study Abroad page\"><span class=\"whitespace-nowrap\">Applications</span><span class=\"subdd-ico\" aria-hidden=\"true\">${SUBDD_ICO}</span></button></h1></div></div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-page-title--with-program-chip-and-dashboard-toggle",
+  "proto": "`<div style=\"width:720px\"><div class=\"flex items-center gap-2 min-w-0 flex-1 text-base whitespace-nowrap\"><span class=\"w-8 h-8 rounded-lg bg-primary-50 text-primary-1000 inline-flex items-center justify-center shrink-0\">${tci('application',18)}</span><h1 class=\"text-base font-semibold text-grey-1000 shrink-0\"><button type=\"button\" class=\"subdd\" data-act=\"subMenu\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Applications — switch to another Study Abroad page\"><span class=\"whitespace-nowrap\">Applications</span><span class=\"subdd-ico\" aria-hidden=\"true\">${SUBDD_ICO}</span></button></h1><span class=\"w-px h-5 bg-primary-200 mx-2 shrink-0\"></span><span class=\"flex items-center gap-1 shrink-0\">${tbChip('x','All programs',24)}<button class=\"dash-btn on ml-1\" aria-pressed=\"true\" aria-label=\"Hide dashboard\" title=\"Hide dashboard\">${vx('chart',18)}</button></span></div></div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-page-title--dashboard-toggle-on",
+  "proto": "`<button class=\"dash-btn on ml-1\" aria-pressed=\"true\" aria-label=\"Hide dashboard\" title=\"Hide dashboard\">${vx('chart',18)}</button>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-page-title--dashboard-toggle-off",
+  "proto": "`<button class=\"dash-btn  ml-1\" aria-pressed=\"false\" aria-label=\"Show dashboard\" title=\"Show dashboard\">${vx('chart',18)}</button>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-program-chip--closed",
+  "proto": "`${chip('x','All programs',0)}`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-program-chip--open",
+  "proto": "`<button class=\"chip\" aria-haspopup=\"menu\" aria-expanded=\"true\">${ic('filterQ',20,'#FD8100')}<span>All programs</span>${ic('chevD',16)}</button>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-program-chip--with-count",
+  "proto": "`${chip('x','Work & Travel USA',128)}`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-program-chip--compact",
+  "proto": "`${chip('x','Work & Travel USA',128).replace('class=\"chip\"','class=\"chip !h-8 !px-2.5 !rounded-lg !text-sm\"')}`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-program-chip--toolbar",
+  "proto": "`${tbChip('x','All programs',24)}`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-program-chip--stage-filter",
+  "proto": "`<button class=\"chip !h-10\" aria-haspopup=\"menu\" aria-expanded=\"false\">${ic('layers',18,'#FD8100')}<span>Stage: All</span>${ic('chevD',16)}</button>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-filter-chips--panel-filters",
+  "proto": "`<div style=\"width:720px\"><div class=\"fchips px-4 pb-3 flex flex-wrap items-center gap-2\"><span class=\"fchip\"><span class=\"text-grey-600\">Status:</span><span class=\"font-medium text-grey-1000 truncate max-w-[220px]\">Approved</span><button aria-label=\"Remove Status filter\" class=\"w-5 h-5 rounded inline-flex items-center justify-center text-grey-500 hover:text-red-600 hover:bg-red-50\">${ic('x',12)}</button></span><span class=\"fchip\"><span class=\"text-grey-600\">Source:</span><span class=\"font-medium text-grey-1000 truncate max-w-[220px]\">Facebook, Instagram</span><button aria-label=\"Remove Source filter\" class=\"w-5 h-5 rounded inline-flex items-center justify-center text-grey-500 hover:text-red-600 hover:bg-red-50\">${ic('x',12)}</button></span><button class=\"text-xs font-medium text-primary-1000 hover:underline ml-1\">Clear Selection</button></div></div>`",
+  "mismatch": 0.41,
+  "note": "anti-aliasing of text/icons"
+ },
+ {
+  "story": "molecules-filter-chips--column-filter",
+  "proto": "`<div style=\"width:720px\"><div class=\"fchips px-4 pb-3 flex flex-wrap items-center gap-2\"><span class=\"fchip\"><span class=\"text-grey-600\">Country:</span><span class=\"font-medium text-grey-1000 truncate max-w-[220px]\">Egypt</span><button aria-label=\"Remove Country filter\" class=\"w-5 h-5 rounded inline-flex items-center justify-center text-grey-500 hover:text-red-600 hover:bg-red-50\">${ic('x',12)}</button></span><span class=\"fchip\"><span class=\"text-grey-600\">Updated · notes:</span><span class=\"font-medium text-grey-1000 truncate max-w-[220px]\">None</span><button aria-label=\"Remove Updated · notes filter\" class=\"w-5 h-5 rounded inline-flex items-center justify-center text-grey-500 hover:text-red-600 hover:bg-red-50\">${ic('x',12)}</button></span><button class=\"text-xs font-medium text-primary-1000 hover:underline ml-1\">Clear Selection</button></div></div>`",
+  "mismatch": 0.22,
+  "note": "anti-aliasing of text/icons"
+ },
+ {
+  "story": "molecules-filter-chips--many-values",
+  "proto": "`<div style=\"width:720px\"><div class=\"fchips px-4 pb-3 flex flex-wrap items-center gap-2\"><span class=\"fchip\"><span class=\"text-grey-600\">Country:</span><span class=\"font-medium text-grey-1000 truncate max-w-[220px]\">Egypt, Saudi Arabia +2</span><button aria-label=\"Remove Country filter\" class=\"w-5 h-5 rounded inline-flex items-center justify-center text-grey-500 hover:text-red-600 hover:bg-red-50\">${ic('x',12)}</button></span><button class=\"text-xs font-medium text-primary-1000 hover:underline ml-1\">Clear Selection</button></div></div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-filter-chips--single-chip",
+  "proto": "`<span class=\"fchip\"><span class=\"text-grey-600\">Status:</span><span class=\"font-medium text-grey-1000 truncate max-w-[220px]\">Approved</span><button aria-label=\"Remove Status filter\" class=\"w-5 h-5 rounded inline-flex items-center justify-center text-grey-500 hover:text-red-600 hover:bg-red-50\">${ic('x',12)}</button></span>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-quick-filter-chip--off",
+  "proto": "`<button type=\"button\" class=\"ff-chip \" aria-pressed=\"false\">Hot leads</button>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-quick-filter-chip--on",
+  "proto": "`<button type=\"button\" class=\"ff-chip on\" aria-pressed=\"true\">${ic('tickCircle',14,'#5B31AA')}Hot leads</button>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-quick-filter-chip--group",
+  "proto": "`<div class=\"flex flex-wrap gap-2\" style=\"width:320px\"><button type=\"button\" class=\"ff-chip on\" aria-pressed=\"true\">${ic('tickCircle',14,'#5B31AA')}Hot leads</button><button type=\"button\" class=\"ff-chip \" aria-pressed=\"false\">Warm leads</button><button type=\"button\" class=\"ff-chip \" aria-pressed=\"false\">No follow-up</button><button type=\"button\" class=\"ff-chip \" aria-pressed=\"false\">Assigned to me</button></div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-nav-item--default",
+  "proto": "`<aside class=\"w-[264px] bg-sidemenu-bg flex flex-col\"><nav id=\"menu-tabs\" class=\"flex-1 min-h-0 overflow-y-auto overflow-x-hidden flex flex-col p-4\"><a href=\"#\" class=\"menu-tab  flex items-center gap-2 h-12 px-3.5 rounded-xl text-sm font-medium text-sidemenu-body\" title=\"Leads\"><span class=\"w-5 h-5 shrink-0\">${tci('leads',20)}</span><span class=\"tab-label\">Leads</span></a></nav></aside>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-nav-item--active",
+  "proto": "`<aside class=\"w-[264px] bg-sidemenu-bg flex flex-col\"><nav id=\"menu-tabs\" class=\"flex-1 min-h-0 overflow-y-auto overflow-x-hidden flex flex-col p-4\"><a href=\"#\" class=\"menu-tab active flex items-center gap-2 h-12 px-3.5 rounded-xl text-sm font-medium \" title=\"Leads\"><span class=\"w-5 h-5 shrink-0\">${tci('leads',20,'currentColor',true)}</span><span class=\"tab-label\">Leads</span></a></nav></aside>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-nav-item--group-collapsed",
+  "proto": "`<aside class=\"w-[264px] bg-sidemenu-bg flex flex-col\"><nav id=\"menu-tabs\" class=\"flex-1 min-h-0 overflow-y-auto overflow-x-hidden flex flex-col p-4\"><div><a href=\"#\" class=\"menu-tab  flex items-center gap-2 h-12 px-3.5 rounded-xl text-sm font-medium text-sidemenu-body\" title=\"Study Abroad\" aria-expanded=\"false\"><span class=\"w-5 h-5 shrink-0\">${tci('study-abroad-program',20)}</span><span class=\"tab-label flex-1 min-w-0 truncate\">Study Abroad</span><button aria-expanded=\"false\" aria-label=\"Expand Study Abroad\" class=\"tab-label shrink-0 w-6 h-8 flex items-center justify-center rounded-md hover:bg-white/10\"><span style=\"display:inline-flex;transition:transform .2s;transform:rotate(0deg)\">${ic('chevD',16)}</span></button></a><div class=\"sub-wrap mt-1\" hidden></div></div></nav></aside>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-nav-item--group-expanded",
+  "proto": "`<aside class=\"w-[264px] bg-sidemenu-bg flex flex-col\"><nav id=\"menu-tabs\" class=\"flex-1 min-h-0 overflow-y-auto overflow-x-hidden flex flex-col p-4\"><div><a href=\"#\" class=\"menu-tab active flex items-center gap-2 h-12 px-3.5 rounded-xl text-sm font-medium \" title=\"Study Abroad\" aria-expanded=\"true\"><span class=\"w-5 h-5 shrink-0\">${tci('study-abroad-program',20,'currentColor',true)}</span><span class=\"tab-label flex-1 min-w-0 truncate\">Study Abroad</span><button aria-expanded=\"true\" aria-label=\"Collapse Study Abroad\" class=\"tab-label shrink-0 w-6 h-8 flex items-center justify-center rounded-md hover:bg-white/10\"><span style=\"display:inline-flex;transition:transform .2s;transform:rotate(180deg)\">${ic('chevD',16)}</span></button></a><div class=\"sub-wrap mt-1\" ><a href=\"#\" class=\"sub-tab \"><span class=\"tab-label\">Tracker</span></a><a href=\"#\" class=\"sub-tab \"><span class=\"tab-label\">Documents</span></a><a href=\"#\" class=\"sub-tab \"><span class=\"tab-label\">Schools applications</span></a><a href=\"#\" class=\"sub-tab active\"><span class=sub-dot></span><span class=\"tab-label\">Applications</span></a></div></div></nav></aside>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-nav-item--group-interactive",
+  "proto": "`<aside class=\"w-[264px] bg-sidemenu-bg flex flex-col\"><nav id=\"menu-tabs\" class=\"flex-1 min-h-0 overflow-y-auto overflow-x-hidden flex flex-col p-4\"><div><a href=\"#\" class=\"menu-tab  flex items-center gap-2 h-12 px-3.5 rounded-xl text-sm font-medium text-sidemenu-body\" title=\"Cultural Exchange\" aria-expanded=\"true\"><span class=\"w-5 h-5 shrink-0\">${tci('exchange-program',20)}</span><span class=\"tab-label flex-1 min-w-0 truncate\">Cultural Exchange</span><button aria-expanded=\"true\" aria-label=\"Collapse Cultural Exchange\" class=\"tab-label shrink-0 w-6 h-8 flex items-center justify-center rounded-md hover:bg-white/10\"><span style=\"display:inline-flex;transition:transform .2s;transform:rotate(180deg)\">${ic('chevD',16)}</span></button></a><div class=\"sub-wrap mt-1\" ><a href=\"#\" class=\"sub-tab\"><span class=\"tab-label\">Tracker</span></a><a href=\"#\" class=\"sub-tab \"><span class=\"tab-label\">Documents</span></a><a href=\"#\" class=\"sub-tab \"><span class=\"tab-label\">Schools applications</span></a><a href=\"#\" class=\"sub-tab \"><span class=\"tab-label\">Applications</span></a></div></div></nav></aside>`",
+  "mismatch": 0.43,
+  "note": "anti-aliasing of text/icons"
+ },
+ {
+  "story": "molecules-nav-item--collapsed",
+  "proto": "`<aside class=\"w-[76px] bg-sidemenu-bg flex flex-col\"><nav id=\"menu-tabs\" class=\"flex-1 min-h-0 overflow-y-auto overflow-x-hidden flex flex-col p-4\"><a href=\"#\" class=\"menu-tab active flex items-center gap-2 h-12 px-3.5 rounded-xl text-sm font-medium \" title=\"Leads\"><span class=\"w-5 h-5 shrink-0\">${tci('leads',20,'currentColor',true)}</span><span class=\"tab-label\">Leads</span></a></nav></aside>`",
+  "setup": "document.body.classList.add('menu-collapsed');document.getElementById('sidemenu').style.width='80px';renderMenu('dashboard')",
+  "protoSel": "#menu-tabs .menu-tab",
+  "storySel": "#menu-tabs .menu-tab",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-nav-sub-item--default",
+  "proto": "`<aside class=\"w-[264px] bg-sidemenu-bg flex flex-col\"><nav id=\"menu-tabs\" class=\"flex flex-col p-4\"><div class=\"sub-wrap\"><a href=\"#\" class=\"sub-tab \"><span class=\"tab-label\">Applications</span></a></div></nav></aside>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-nav-sub-item--active",
+  "proto": "`<aside class=\"w-[264px] bg-sidemenu-bg flex flex-col\"><nav id=\"menu-tabs\" class=\"flex flex-col p-4\"><div class=\"sub-wrap\"><a href=\"#\" class=\"sub-tab active\"><span class=sub-dot></span><span class=\"tab-label\">Applications</span></a></div></nav></aside>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-nav-sub-item--locked",
+  "proto": "`<aside class=\"w-[264px] bg-sidemenu-bg flex flex-col\"><nav id=\"menu-tabs\" class=\"flex flex-col p-4\"><div class=\"sub-wrap\"><a href=\"#\" class=\"sub-tab \"><span class=\"tab-label\">Tracker<svg class=\"inline-block ml-1.5 -mt-0.5 opacity-70\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-label=\"Not in your plan\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 11V7a4 4 0 0 1 8 0v4\"/></svg></span></a></div></nav></aside>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-profile-header-dropdown--lead-source",
+  "proto": "`<button class=\"inline-flex items-center gap-1 text-sm text-grey-600 hover:text-primary-1000\" aria-haspopup=\"menu\" aria-expanded=\"false\">Facebook${vx('arrow-square-down',16)}</button>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-profile-header-dropdown--level",
+  "proto": "`<button class=\"inline-flex items-center gap-1 text-sm text-grey-600 hover:text-primary-1000\" aria-haspopup=\"menu\" aria-expanded=\"false\">Intermediate${vx('arrow-square-down',16)}</button>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-profile-header-dropdown--program",
+  "proto": "`<button class=\"inline-flex items-center gap-1 text-sm text-grey-600 hover:text-primary-1000\" aria-haspopup=\"menu\" aria-expanded=\"false\">Work & Travel USA${vx('arrow-square-down',16)}</button>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-profile-header-dropdown--open",
+  "proto": "`<button class=\"inline-flex items-center gap-1 text-sm text-grey-600 hover:text-primary-1000\" aria-haspopup=\"menu\" aria-expanded=\"true\">Facebook${vx('arrow-square-down',16)}</button>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-profile-header-dropdown--chevron-variant",
+  "proto": "`<button class=\"text-sm text-grey-600 inline-flex items-center gap-1 hover:text-primary-1000\" aria-haspopup=\"menu\" aria-expanded=\"false\">Facebook${ic('chevD',14)}</button>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-profile-header-dropdown--sub-line",
+  "proto": "`<div class=\"flex items-center gap-0.5 leading-[21px]\"><button class=\"inline-flex items-center gap-1 text-sm text-grey-600 hover:text-primary-1000\" aria-haspopup=\"menu\" aria-expanded=\"false\">Facebook${vx('arrow-square-down',16)}</button><span class=\"w-[21px] text-center text-grey-600\">•</span><button class=\"inline-flex items-center gap-1 text-sm text-grey-600 hover:text-primary-1000\" aria-haspopup=\"menu\" aria-expanded=\"false\">Intermediate${vx('arrow-square-down',16)}</button></div>`",
+  "mismatch": 0.34,
+  "note": "anti-aliasing of text/icons"
+ },
+ {
+  "story": "molecules-account-button--expanded",
+  "proto": "`<aside class=\"w-[264px] bg-sidemenu-bg flex flex-col\"><div id=\"side-user\" class=\"shrink-0 p-4 border-t border-white/10\"><button class=\"w-full h-14 px-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 flex items-center gap-3 text-left transition\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Account: Saeed gamal, Fawry - Egypt\" title=\"Saeed gamal · Fawry - Egypt\"><span class=\"w-10 h-10 shrink-0 rounded-full bg-primary-100 text-primary-1000 font-medium flex items-center justify-center\">SG</span><span class=\"tab-label flex-1 min-w-0 flex flex-col leading-tight\"><span class=\"text-sm font-medium text-white truncate\">Saeed gamal</span><span id=\"side-org\" class=\"text-xs font-medium text-secondary-1100 truncate\">Fawry - Egypt</span></span><span class=\"tab-label shrink-0 text-sidemenu-body inline-flex rotate-180\" data-icon=\"chevron\" style=\"width:16px;height:16px\">${SHELL_ICONS.chevron}</span></button></div></aside>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-account-button--open",
+  "proto": "`<aside class=\"w-[264px] bg-sidemenu-bg flex flex-col\"><div id=\"side-user\" class=\"shrink-0 p-4 border-t border-white/10\"><button class=\"w-full h-14 px-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 flex items-center gap-3 text-left transition\" aria-haspopup=\"menu\" aria-expanded=\"true\" aria-label=\"Account: Saeed gamal, Fawry - Egypt\" title=\"Saeed gamal · Fawry - Egypt\"><span class=\"w-10 h-10 shrink-0 rounded-full bg-primary-100 text-primary-1000 font-medium flex items-center justify-center\">SG</span><span class=\"tab-label flex-1 min-w-0 flex flex-col leading-tight\"><span class=\"text-sm font-medium text-white truncate\">Saeed gamal</span><span id=\"side-org\" class=\"text-xs font-medium text-secondary-1100 truncate\">Fawry - Egypt</span></span><span class=\"tab-label shrink-0 text-sidemenu-body inline-flex rotate-180\" data-icon=\"chevron\" style=\"width:16px;height:16px\">${SHELL_ICONS.chevron}</span></button></div></aside>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-account-button--collapsed",
+  "proto": "`<aside class=\"w-[76px] bg-sidemenu-bg flex flex-col\"><div id=\"side-user\" class=\"shrink-0 p-4 border-t border-white/10\"><button class=\"w-full h-14 px-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 flex items-center gap-3 text-left transition\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Account: Saeed gamal, Fawry - Egypt\" title=\"Saeed gamal · Fawry - Egypt\"><span class=\"w-10 h-10 shrink-0 rounded-full bg-primary-100 text-primary-1000 font-medium flex items-center justify-center\">SG</span><span class=\"tab-label flex-1 min-w-0 flex flex-col leading-tight\"><span class=\"text-sm font-medium text-white truncate\">Saeed gamal</span><span id=\"side-org\" class=\"text-xs font-medium text-secondary-1100 truncate\">Fawry - Egypt</span></span><span class=\"tab-label shrink-0 text-sidemenu-body inline-flex rotate-180\" data-icon=\"chevron\" style=\"width:16px;height:16px\">${SHELL_ICONS.chevron}</span></button></div></aside>`",
+  "setup": "document.body.classList.add('menu-collapsed');document.getElementById('sidemenu').style.width='80px'",
+  "protoSel": "#side-user",
+  "storySel": "#side-user",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-sub-page-dropdown--collapsed",
+  "proto": "`<div class=\"text-base font-semibold text-grey-1000\" style=\"padding-left:6px\"><button type=\"button\" class=\"subdd\" data-act=\"subMenu\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Applications — switch to another Study Abroad page\"><span class=\"whitespace-nowrap\">Applications</span><span class=\"subdd-ico\" aria-hidden=\"true\">${SUBDD_ICO}</span></button></div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-sub-page-dropdown--menu-open",
+  "proto": "`<div class=\"text-base font-semibold text-grey-1000\" style=\"padding-left:6px\"><button type=\"button\" class=\"subdd\" data-act=\"subMenu\" aria-haspopup=\"menu\" aria-expanded=\"true\" aria-label=\"Applications — switch to another Study Abroad page\"><span class=\"whitespace-nowrap\">Applications</span><span class=\"subdd-ico\" aria-hidden=\"true\">${SUBDD_ICO}</span></button></div>`",
+  "mismatch": 0.0,
+  "note": "Size differs by 6 px in the capture only (tinted bg crop); pixel mismatch 0 after alignment."
+ },
+ {
+  "story": "molecules-sub-page-dropdown--long-title",
+  "proto": "`<div class=\"text-base font-semibold text-grey-1000\" style=\"padding-left:6px\"><button type=\"button\" class=\"subdd\" data-act=\"subMenu\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Schools applications — switch to another Study Abroad page\"><span class=\"whitespace-nowrap\">Schools applications</span><span class=\"subdd-ico\" aria-hidden=\"true\">${SUBDD_ICO}</span></button></div>`",
+  "mismatch": 0.0,
+  "note": ""
+ },
+ {
+  "story": "molecules-sub-page-dropdown--with-menu",
+  "proto": "``",
+  "setup": "(()=>{const b=document.createElement('button');b.style.cssText='position:fixed;left:20px;top:20px';document.body.appendChild(b);openMenu(b,['Tracker','Documents','Schools applications','Applications'].map(l=>({label:l})),()=>{},{cur:'Applications'})})()",
+  "protoSel": ".popover.ddm",
+  "storySel": ".popover.ddm",
+  "mismatch": 1.18,
+  "note": "menu text/tick anti-aliasing"
+ }
+]

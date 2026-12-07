@@ -23,7 +23,7 @@ const C = 2 * Math.PI * R;
 /** 30 px ring with the percentage inside, shown beside the application status (prototype `appRing`, `.app-ring`). */
 export function ProgressRing({ percent, color = 'var(--c-primary-1000)' }: ProgressRingProps) {
   return (
-    <span className="app-ring" aria-hidden="true">
+    <span className="app-ring inline-block" aria-hidden="true">
       <svg width="30" height="30" viewBox="0 0 30 30">
         <circle cx="15" cy="15" r={R} fill="none" stroke="var(--raw-ede9f5)" strokeWidth="3" />
         <circle

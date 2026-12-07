@@ -116,7 +116,7 @@
  {
   "story": "atoms-button--loading",
   "proto": "`<button class=\"btn btn-p h-12 px-5\"><span class=\"spin\" aria-hidden=\"true\"></span>Enrolling…</button>`",
-  "mismatch": 0.47,
+  "mismatch": 0.88,
   "note": "ok"
  },
  {
@@ -200,18 +200,18 @@
  {
   "story": "atoms-checkbox--indeterminate",
   "proto": null,
-  "setup": "document.body.innerHTML='<div id=\"t\"><input type=\"checkbox\" class=\"ck\" aria-label=\"x\"></div>';document.querySelector('#t input').indeterminate=true;",
-  "protoSel": "#t > input",
+  "setup": "document.body.style.background='#fff';document.body.innerHTML='<div id=\"__p\" style=\"display:inline-block\"><input type=\"checkbox\" class=\"ck\" aria-label=\"Select row\"></div>';document.querySelector('#__p input').indeterminate=true",
+  "protoSel": "#__p > *",
   "mismatch": 0.0,
   "note": "ok"
  },
  {
   "story": "atoms-checkbox--focus",
   "proto": null,
-  "setup": "document.body.innerHTML='<div id=\"t\"><input type=\"checkbox\" class=\"ck\" aria-label=\"x\"></div>';document.body.style.background='#fff';document.querySelector('#t input').focus();",
-  "protoSel": "#t > input",
+  "setup": "document.body.style.background='#fff';document.body.innerHTML='<div id=\"__p\" style=\"display:inline-block\"><input type=\"checkbox\" class=\"ck\" aria-label=\"Select row\"></div>';document.querySelector('#__p input').focus()",
+  "protoSel": "#__p > *",
   "mismatch": 0.0,
-  "note": "focus applied by script on both sides; ok"
+  "note": "ok"
  },
  {
   "story": "atoms-checkbox--disabled",
@@ -312,10 +312,10 @@
  {
   "story": "atoms-text-input--focus",
   "proto": null,
-  "setup": "document.body.innerHTML='<div id=\"t\" style=\"width:360px\"><input class=\"inp\" placeholder=\"Enter program Name\" aria-label=\"Program Name\"></div>';document.body.style.background='#fff';document.querySelector('#t input').focus();",
-  "protoSel": "#t",
+  "setup": "document.body.style.background='#fff';document.body.innerHTML='<div id=\"__p\" style=\"display:inline-block\"><div style=\"width:360px\"><input class=\"inp \" placeholder=\"Enter program Name\" aria-label=\"Program Name\"></div></div>';document.querySelector('#__p input').focus()",
+  "protoSel": "#__p > *",
   "mismatch": 0.0,
-  "note": "focus applied by script on both sides; ok"
+  "note": "ok"
  },
  {
   "story": "atoms-text-input--error",
@@ -355,21 +355,25 @@
  },
  {
   "story": "atoms-floating-label-field--select",
-  "proto": "`<div style=\"width:320px;padding-top:12px\"><div class=\"fl\"><label>Condition</label><select><option>Equals</option><option>Greater</option></select></div></div>`",
-  "mismatch": 5.96,
-  "note": "Prototype page renders a bare `<select>` inside `.fl` without the `.fl>select` box in this offline copy, and no prototype markup puts a native select in `.fl` (selects there are `.fl-box` buttons). Story shows the CSS rule `.fl>select` (48px, bordered). Not a component defect; see gaps."
+  "proto": null,
+  "mismatch": 0.0,
+  "note": "Prototype rewrites any native select into a .ds-sel button at runtime; setup adds .ds-hidden first so the bare .fl>select CSS rule is what is measured.",
+  "setup": "document.body.style.background='#fff';document.body.innerHTML='<div id=\"__p\" style=\"display:inline-block\"><div style=\"width:320px;padding-top:12px\"><div class=\"fl\"><label>Condition</label><select><option>Equals</option><option>Greater</option></select></div></div></div>';document.querySelector('#__p select').classList.add('ds-hidden')",
+  "protoSel": "#__p > *"
  },
  {
   "story": "atoms-floating-label-field--box",
-  "proto": null,
+  "proto": "`<div style=\"width:320px;padding-top:12px\"><div class=\"fl\"><label>Condition</label><button type=\"button\" class=\"fl-box flex items-center justify-between text-sm\" aria-haspopup=\"menu\" aria-expanded=\"false\"><span>Equals</span>${ic('chevD',16)}</button></div></div>`",
   "mismatch": 0.0,
-  "note": "[expression cut off in batch-1a.md, not recoverable from the file] ok"
+  "note": "ok"
  },
  {
   "story": "atoms-floating-label-field--focus",
   "proto": null,
   "mismatch": 0.0,
-  "note": "[expression cut off in batch-1a.md, not recoverable from the file] focus applied by script on both sides; ok"
+  "note": "ok",
+  "setup": "document.body.style.background='#fff';document.body.innerHTML='<div id=\"__p\" style=\"display:inline-block\"><div style=\"width:320px;padding-top:12px\"><div class=\"fl\"><label>Reminder Name</label><input value=\"Payment due\"></div></div></div>';document.querySelector('#__p input').focus()",
+  "protoSel": "#__p > *"
  },
  {
   "story": "atoms-textarea--default",
@@ -381,7 +385,9 @@
   "story": "atoms-textarea--focus",
   "proto": null,
   "mismatch": 0.0,
-  "note": "[expression cut off in batch-1a.md, not recoverable from the file] focus applied by script on both sides; ok"
+  "note": "ok",
+  "setup": "document.body.style.background='#fff';document.body.innerHTML='<div id=\"__p\" style=\"display:inline-block\"><div style=\"width:360px\"><textarea rows=\"3\" class=\"w-full rounded-xl border border-primary-200 px-3 py-2 text-sm font-normal focus:border-primary-1000 focus:ring-0\" placeholder=\"Why can’t these dates work?\" aria-label=\"Reason for rejection\"></textarea></div></div>';document.querySelector('#__p textarea').focus()",
+  "protoSel": "#__p > *"
  },
  {
   "story": "atoms-textarea--error",
@@ -427,15 +433,15 @@
  },
  {
   "story": "atoms-search-input--toolbar",
-  "proto": null,
-  "mismatch": 1.44,
-  "note": "[expression cut off in batch-1a.md, not recoverable from the file] Width: prototype measured shrink-to-fit (351 px) inside an inline-block; story is a block child so `flex-1` fills to `max-w-[360px]`. Same classes. Pixel diff 1.4 %."
+  "proto": "`<div style=\"width:360px\"><div class=\"flex items-center h-10 flex-1 min-w-[240px] max-w-[360px] rounded-xl border border-primary-200 overflow-hidden bg-app-input focus-within:border-primary-1000\"><span class=\"flex items-center gap-2 flex-1 min-w-0 px-3 h-full\">${ic('search',16,'#584777')}<input value=\"\" placeholder=\"Search leads\" class=\"w-full flex-1 min-w-0 bg-transparent border-0 p-0 text-sm text-grey-800 placeholder-grey-600 focus:ring-0 outline-none\" aria-label=\"Search leads (press /)\" aria-keyshortcuts=\"/\"><kbd class=\"shrink-0 inline-flex items-center justify-center min-w-[22px] h-[22px] px-1 rounded-md border border-primary-200 bg-white text-[11px] font-medium text-grey-600\" title=\"Press / to search\">/</kbd></span></div></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
  },
  {
   "story": "atoms-search-input--toolbar-with-clear",
-  "proto": null,
-  "mismatch": 0.69,
-  "note": "[expression cut off in batch-1a.md, not recoverable from the file] Same width note as above (351 vs 360). Pixel diff 0.7 %."
+  "proto": "`<div style=\"width:360px\"><div class=\"flex items-center h-10 flex-1 min-w-[240px] max-w-[360px] rounded-xl border border-primary-200 overflow-hidden bg-app-input focus-within:border-primary-1000\"><span class=\"flex items-center gap-2 flex-1 min-w-0 px-3 h-full\">${ic('search',16,'#584777')}<input value=\"Ahmad\" placeholder=\"Search leads\" class=\"w-full flex-1 min-w-0 bg-transparent border-0 p-0 text-sm text-grey-800 placeholder-grey-600 focus:ring-0 outline-none\" aria-label=\"Search leads (press /)\" aria-keyshortcuts=\"/\"><button type=\"button\" class=\"shrink-0 w-[22px] h-[22px] rounded-md inline-flex items-center justify-center text-grey-600 hover:bg-primary-100 hover:text-primary-1000\" aria-label=\"Clear search\">${ic('x',14)}</button></span></div></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
  },
  {
   "story": "atoms-search-input--in-menu",
@@ -445,9 +451,9 @@
  },
  {
   "story": "atoms-search-input--side-menu",
-  "proto": null,
+  "proto": "`<div class=\"bg-sidemenu-bg\" style=\"width:264px;padding:16px\"><button class=\"w-full h-10 px-3 rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 text-sidemenu-body inline-flex items-center gap-2 text-sm transition\" aria-label=\"Search (⌘K)\" title=\"Search (⌘K)\"><span class=\"w-[18px] h-[18px] shrink-0 inline-flex\" data-vx=\"search-normal\"></span><span class=\"tab-label flex-1 text-left\">Search ..</span><kbd class=\"tab-label text-[11px] font-medium px-1.5 py-0.5 rounded-md bg-white/10 text-sidemenu-body\">⌘K</kbd></button></div>`",
   "mismatch": 0.45,
-  "note": "[expression cut off in batch-1a.md, not recoverable from the file] ok"
+  "note": "ok"
  },
  {
   "story": "atoms-number-stepper--default",
@@ -517,14 +523,58 @@
  },
  {
   "story": "atoms-spinner--default",
-  "proto": "`<div style=\"background:#5B31AA;padding:12px;border-radius:12px;display:inline-flex\"><span class=\"spin\" aria-hidden=\"true\"></span></div>`",
-  "mismatch": 4.19,
-  "note": "Spinner is animated (`spin .7s linear infinite`); the two screenshots are taken at different rotation angles. Same size, same classes."
+  "proto": null,
+  "mismatch": 1.25,
+  "note": "Animated (spin .7s linear infinite): the prototype spinner is paused at the story capture phase (animation-delay -650 ms); residual 1-2 % is the angle jitter between runs.",
+  "setup": "document.body.style.background='#fff';document.body.innerHTML='<div id=\"__p\" style=\"display:inline-block\"><div style=\"background:#5B31AA;padding:12px;border-radius:12px;display:inline-flex\"><span class=\"spin\" aria-hidden=\"true\"></span></div></div>';var s=document.querySelector('#__p .spin');s.style.animationPlayState='paused';s.style.animationDelay='-650ms';",
+  "protoSel": "#__p > *"
  },
  {
   "story": "atoms-loader--brand-overlay",
   "proto": "(showLoader(60000), document.getElementById('loader').outerHTML)",
-  "mismatch": 0.01,
-  "note": "ok (the prototype's own showLoader output)"
+  "mismatch": 0.02,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-icon--default",
+  "proto": "ic('add',20)",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-icon--primary",
+  "proto": "ic('add',20,'#5B31AA')",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-icon--rotated",
+  "proto": "ic('chevD',20)",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-icon--labelled",
+  "proto": "ic('add',20)",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-icon--ticlick-linear",
+  "proto": "tci('dashboard',20)",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-icon--ticlick-bold",
+  "proto": "tci('dashboard',20,'currentColor',true)",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-icon--sizes",
+  "proto": "`<div class=\"flex items-end gap-4 text-grey-800\">${[12,16,20,24,28].map(s=>ic('add',s)).join('')}</div>`",
+  "mismatch": 0.0,
+  "note": "ok"
  }
 ]

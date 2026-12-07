@@ -60,17 +60,27 @@ export function Tooltip({ content, children, delay = 350, onlyWhenTruncated, ope
   };
 
   // Place the bubble: above the element, centred, kept 8 px inside the window; below when it would leave the top.
-  useLayoutEffect(() => {
+  const place = useCallback(() => {
     const el = target.current;
     const b = bubble.current;
-    if (!visible || !el || !b) return;
+    if (!el || !b) return;
     const r = el.getBoundingClientRect();
     const w = b.offsetWidth;
     const h = b.offsetHeight;
     let top = r.top - h - 8;
     if (top < 8) top = r.bottom + 8;
     setPos({ left: Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2)), top });
-  }, [visible, content]);
+  }, []);
+  useLayoutEffect(() => {
+    if (visible) place();
+  }, [visible, content, place]);
+  // The web font may arrive after the first measure (the bubble is wider then): place again once fonts are ready.
+  useEffect(() => {
+    if (!visible) return;
+    let live = true;
+    document.fonts?.ready.then(() => live && place());
+    return () => { live = false; };
+  }, [visible, place]);
 
   useEffect(() => {
     if (!shown) return;

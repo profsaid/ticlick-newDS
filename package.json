@@ -37,5 +37,21 @@
     "tailwindcss": "^3.4.19",
     "typescript": "5.6",
     "vite": "^6.4.6"
+  },
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "style": "dist/index.css",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/index.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "peerDependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   }
 }

@@ -1,7 +1,7 @@
-node_modules
-storybook-static*
+*.log
 dist
+node_modules
 out
 scripts/ref/proto-offline.html
 scripts/ref/tw.css
-*.log
+storybook-static*

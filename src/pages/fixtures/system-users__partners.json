@@ -1,0 +1,169 @@
+{
+"route": "system-users",
+"tab": "Partners",
+"cols": [
+{
+"label": "Partner",
+"w": 220,
+"sort": true,
+"dot": "",
+"ico": "tc-partner"
+},
+{
+"label": "Email",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "sms"
+},
+{
+"label": "Phone Number",
+"w": 188,
+"sort": true,
+"dot": "",
+"ico": "call"
+},
+{
+"label": "Leads",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Status",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Added Date",
+"w": 172,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Actions",
+"w": 130,
+"sort": false,
+"dot": "",
+"ico": ""
+}
+],
+"rows": [
+{
+"id": "np_PartnerEmailPhoneNumberLeadsStatusAddedDateActio-0",
+"cls": "",
+"cells": [
+{
+"k": "who",
+"name": "Travel Gates",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "travel@partner.example",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "12"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "txt",
+"t": "Aug 06, 2026",
+"cls": "cell"
+},
+{
+"k": "acts",
+"a": [
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "np_PartnerEmailPhoneNumberLeadsStatusAddedDateActio-1",
+"cls": "",
+"cells": [
+{
+"k": "who",
+"name": "Microsoft",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "microsoft@partner.example",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "4"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "txt",
+"t": "Nov 13, 2025",
+"cls": "cell"
+},
+{
+"k": "acts",
+"a": [
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast"
+]
+}
+]
+}
+],
+"pager": "Showing 1-2 of 2 25 per page 1",
+"btns": [
+"Add Partner"
+],
+"tabs": [
+{
+"t": "Staff 19",
+"on": false
+},
+{
+"t": "Partners 2",
+"on": true
+},
+{
+"t": "Roles & Permissions",
+"on": false
+}
+]
+}

@@ -1,0 +1,1045 @@
+{
+"route": "universities",
+"tab": "",
+"cols": [
+{
+"label": "University Name",
+"w": 240,
+"sort": true,
+"dot": "",
+"ico": "tc-university"
+},
+{
+"label": "Status",
+"w": 150,
+"sort": true,
+"dot": "",
+"ico": "status"
+},
+{
+"label": "Account Manager",
+"w": 210,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Website",
+"w": 190,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "City",
+"w": 150,
+"sort": true,
+"dot": "",
+"ico": "location"
+},
+{
+"label": "Country",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "global"
+},
+{
+"label": "Contact Name",
+"w": 188,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Email",
+"w": 230,
+"sort": true,
+"dot": "",
+"ico": "sms"
+},
+{
+"label": "Phone Number",
+"w": 220,
+"sort": true,
+"dot": "",
+"ico": "call"
+},
+{
+"label": "Leads",
+"w": 134,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Participants",
+"w": 188,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Labels",
+"w": 140,
+"sort": false,
+"dot": "",
+"ico": "tag"
+},
+{
+"label": "Actions",
+"w": 130,
+"sort": false,
+"dot": "",
+"ico": ""
+}
+],
+"rows": [
+{
+"id": "UN0",
+"cls": "",
+"cells": [
+{
+"k": "fc",
+"fc": "uname",
+"ty": "short",
+"lab": "Edit University Name",
+"v": "Cairo University",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "ustatus",
+"ty": "single",
+"lab": "Edit Status",
+"v": "Active",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "who",
+"name": "Mohamed Ali",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "fc",
+"fc": "website",
+"ty": "phone",
+"lab": "Copy Website cu.edu.eg",
+"v": "cu.edu.eg",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "city",
+"ty": "short",
+"lab": "Edit City",
+"v": "Giza",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "country",
+"ty": "country",
+"lab": "Edit Country",
+"v": "🇪🇬 Egypt",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "contact",
+"ty": "short",
+"lab": "Edit Contact Name",
+"v": "Mona Adel",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email intl@cu.edu.eg",
+"v": "intl@cu.edu.eg",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001200300",
+"v": "+20 1001200300",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "num",
+"t": "42"
+},
+{
+"k": "num",
+"t": "12"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "UN1",
+"cls": "",
+"cells": [
+{
+"k": "fc",
+"fc": "uname",
+"ty": "short",
+"lab": "Edit University Name",
+"v": "Ain Shams University",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "ustatus",
+"ty": "single",
+"lab": "Edit Status",
+"v": "Partner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "who",
+"name": "Aya Alaa",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "fc",
+"fc": "website",
+"ty": "phone",
+"lab": "Copy Website asu.edu.eg",
+"v": "asu.edu.eg",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "city",
+"ty": "short",
+"lab": "Edit City",
+"v": "Cairo",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "country",
+"ty": "country",
+"lab": "Edit Country",
+"v": "🇪🇬 Egypt",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "contact",
+"ty": "short",
+"lab": "Edit Contact Name",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "short",
+"lab": "Edit Email",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Edit Phone Number",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "num",
+"t": "31"
+},
+{
+"k": "num",
+"t": "8"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "UN2",
+"cls": "",
+"cells": [
+{
+"k": "fc",
+"fc": "uname",
+"ty": "short",
+"lab": "Edit University Name",
+"v": "Alexandria University",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "ustatus",
+"ty": "single",
+"lab": "Edit Status",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "raw",
+"t": "",
+"html": "<button class=\"cell-edit text-grey-500\" data-act=\"toast\" data-msg=\"Assign account manager — not part of this flow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 20 20\" fill=\"currentColor\" data-ic=\"add\" aria-hidden=\"true\"><path d=\"M15 10.625H5C4.65833 10.625 4.375 10.3417 4.375 10C4.375 9.65833 4.65833 9.375 5 9.375H15C15.3417 9.375 15.625 9.65833 15.625 10C15.625 10.3417 15.3417 10.625 15 10.625Z\"></pa"
+},
+{
+"k": "fc",
+"fc": "website",
+"ty": "phone",
+"lab": "Copy Website alexu.edu.eg",
+"v": "alexu.edu.eg",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "city",
+"ty": "short",
+"lab": "Edit City",
+"v": "Alexandria",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "country",
+"ty": "country",
+"lab": "Edit Country",
+"v": "🇪🇬 Egypt",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "contact",
+"ty": "short",
+"lab": "Edit Contact Name",
+"v": "Hala Samir",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email intl@alexu.edu.eg",
+"v": "intl@alexu.edu.eg",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001208522",
+"v": "+20 1001208522",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "num",
+"t": "18"
+},
+{
+"k": "num",
+"t": "4"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "UN3",
+"cls": "",
+"cells": [
+{
+"k": "fc",
+"fc": "uname",
+"ty": "short",
+"lab": "Edit University Name",
+"v": "Mansoura University",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "ustatus",
+"ty": "single",
+"lab": "Edit Status",
+"v": "Active",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "who",
+"name": "Ahmed Mashaikh",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "fc",
+"fc": "website",
+"ty": "phone",
+"lab": "Copy Website mans.edu.eg",
+"v": "mans.edu.eg",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "city",
+"ty": "short",
+"lab": "Edit City",
+"v": "Mansoura",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "country",
+"ty": "country",
+"lab": "Edit Country",
+"v": "🇪🇬 Egypt",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "contact",
+"ty": "short",
+"lab": "Edit Contact Name",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "short",
+"lab": "Edit Email",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Edit Phone Number",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "num",
+"t": "0"
+},
+{
+"k": "num",
+"t": "0"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "UN4",
+"cls": "",
+"cells": [
+{
+"k": "fc",
+"fc": "uname",
+"ty": "short",
+"lab": "Edit University Name",
+"v": "Helwan University",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "ustatus",
+"ty": "single",
+"lab": "Edit Status",
+"v": "Inactive",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "who",
+"name": "Mohamed Ali",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "fc",
+"fc": "website",
+"ty": "phone",
+"lab": "Copy Website helwan.edu.eg",
+"v": "helwan.edu.eg",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "city",
+"ty": "short",
+"lab": "Edit City",
+"v": "Cairo",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "country",
+"ty": "country",
+"lab": "Edit Country",
+"v": "🇪🇬 Egypt",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "contact",
+"ty": "short",
+"lab": "Edit Contact Name",
+"v": "Mona Adel",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email intl@helwan.edu.eg",
+"v": "intl@helwan.edu.eg",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001216744",
+"v": "+20 1001216744",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "num",
+"t": "7"
+},
+{
+"k": "num",
+"t": "1"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "UN5",
+"cls": "",
+"cells": [
+{
+"k": "fc",
+"fc": "uname",
+"ty": "short",
+"lab": "Edit University Name",
+"v": "German University in Cairo",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "ustatus",
+"ty": "single",
+"lab": "Edit Status",
+"v": "Partner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "raw",
+"t": "",
+"html": "<button class=\"cell-edit text-grey-500\" data-act=\"toast\" data-msg=\"Assign account manager — not part of this flow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 20 20\" fill=\"currentColor\" data-ic=\"add\" aria-hidden=\"true\"><path d=\"M15 10.625H5C4.65833 10.625 4.375 10.3417 4.375 10C4.375 9.65833 4.65833 9.375 5 9.375H15C15.3417 9.375 15.625 9.65833 15.625 10C15.625 10.3417 15.3417 10.625 15 10.625Z\"></pa"
+},
+{
+"k": "fc",
+"fc": "website",
+"ty": "phone",
+"lab": "Copy Website guc.edu.eg",
+"v": "guc.edu.eg",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "city",
+"ty": "short",
+"lab": "Edit City",
+"v": "New Cairo",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "country",
+"ty": "country",
+"lab": "Edit Country",
+"v": "🇪🇬 Egypt",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "contact",
+"ty": "short",
+"lab": "Edit Contact Name",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "short",
+"lab": "Edit Email",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Edit Phone Number",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "num",
+"t": "25"
+},
+{
+"k": "num",
+"t": "9"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "UN6",
+"cls": "",
+"cells": [
+{
+"k": "fc",
+"fc": "uname",
+"ty": "short",
+"lab": "Edit University Name",
+"v": "Nile University",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "ustatus",
+"ty": "single",
+"lab": "Edit Status",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "who",
+"name": "Saad Mohamed",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "fc",
+"fc": "website",
+"ty": "phone",
+"lab": "Copy Website nu.edu.eg",
+"v": "nu.edu.eg",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "city",
+"ty": "short",
+"lab": "Edit City",
+"v": "Giza",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "country",
+"ty": "country",
+"lab": "Edit Country",
+"v": "🇪🇬 Egypt",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "contact",
+"ty": "short",
+"lab": "Edit Contact Name",
+"v": "Hala Samir",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email intl@nu.edu.eg",
+"v": "intl@nu.edu.eg",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001224966",
+"v": "+20 1001224966",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "num",
+"t": "3"
+},
+{
+"k": "num",
+"t": "0"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "UN7",
+"cls": "",
+"cells": [
+{
+"k": "fc",
+"fc": "uname",
+"ty": "short",
+"lab": "Edit University Name",
+"v": "University of Jordan",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "ustatus",
+"ty": "single",
+"lab": "Edit Status",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "who",
+"name": "Ahmed Mashaikh",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "fc",
+"fc": "website",
+"ty": "phone",
+"lab": "Copy Website ju.edu.jo",
+"v": "ju.edu.jo",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "city",
+"ty": "short",
+"lab": "Edit City",
+"v": "Amman",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "country",
+"ty": "country",
+"lab": "Edit Country",
+"v": "🇯🇴 Jordan",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "contact",
+"ty": "short",
+"lab": "Edit Contact Name",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "short",
+"lab": "Edit Email",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Edit Phone Number",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "num",
+"t": "0"
+},
+{
+"k": "num",
+"t": "0"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast",
+"toast"
+]
+}
+]
+}
+],
+"pager": "Showing 1-8 of 8 25 per page 1",
+"btns": [
+"Export",
+"Add University"
+],
+"tabs": []
+}

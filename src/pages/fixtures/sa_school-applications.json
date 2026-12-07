@@ -1,0 +1,1950 @@
+{
+"route": "sa/school-applications",
+"tab": "",
+"cols": [
+{
+"label": "Student",
+"w": 200,
+"sort": true,
+"dot": "",
+"ico": "tc-student"
+},
+{
+"label": "Program",
+"w": 300,
+"sort": true,
+"dot": "",
+"ico": "tc-program-catalog"
+},
+{
+"label": "Intake",
+"w": 150,
+"sort": true,
+"dot": "",
+"ico": "tc-intake"
+},
+{
+"label": "Status",
+"w": 240,
+"sort": true,
+"dot": "",
+"ico": "status"
+},
+{
+"label": "Offer",
+"w": 170,
+"sort": false,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Next deadline",
+"w": 195,
+"sort": true,
+"dot": "",
+"ico": "tc-deadline"
+},
+{
+"label": "Deposit",
+"w": 132,
+"sort": false,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Last update",
+"w": 162,
+"sort": false,
+"dot": "",
+"ico": "clock"
+},
+{
+"label": "Commission",
+"w": 154,
+"sort": false,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Assigned to",
+"w": 180,
+"sort": true,
+"dot": "",
+"ico": "user-tick"
+},
+{
+"label": "Next action",
+"w": 220,
+"sort": false,
+"dot": "",
+"ico": ""
+}
+],
+"rows": [
+{
+"id": "SS900",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Omar Fathy",
+"b": "Priority 1 of 4",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "MBA",
+"b": "University of Debrecen · Hungary · Master",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Sep 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "Preparing",
+"b": "Waiting for agency review",
+"cls": "pill !h-6 !text-[12px] bg-yellow-100 text-yellow-800",
+"cb": "sub2 mt-0.5 truncate"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "two",
+"a": "2 Dec 2026",
+"b": "Application deadline · overdue",
+"cls": "cell text-red-600 font-medium",
+"cb": "sub2"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "Today",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "€3,394",
+"b": "Can be claimed",
+"cls": "cell tnum",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "next",
+"t": "Mark submitted"
+}
+]
+},
+{
+"id": "SS2100",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Omar Mostafa",
+"b": "Priority 1 of 4",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "MBA",
+"b": "University of Debrecen · Hungary · Master",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Sep 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "Preparing",
+"b": "Waiting for agency review",
+"cls": "pill !h-6 !text-[12px] bg-yellow-100 text-yellow-800",
+"cb": "sub2 mt-0.5 truncate"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "two",
+"a": "2 Dec 2026",
+"b": "Application deadline · overdue",
+"cls": "cell text-red-600 font-medium",
+"cb": "sub2"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "Today",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "€3,386",
+"b": "10% of tuition",
+"cls": "cell tnum",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "next",
+"t": "Mark submitted"
+}
+]
+},
+{
+"id": "SS3300",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Omar Said",
+"b": "Priority 1 of 1",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "MBA",
+"b": "University of Debrecen · Hungary · Master",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Sep 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "Preparing",
+"b": "Waiting for agency review",
+"cls": "pill !h-6 !text-[12px] bg-yellow-100 text-yellow-800",
+"cb": "sub2 mt-0.5 truncate"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "two",
+"a": "2 Dec 2026",
+"b": "Application deadline · overdue",
+"cls": "cell text-red-600 font-medium",
+"cb": "sub2"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "Today",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "€3,378",
+"b": "10% of tuition",
+"cls": "cell tnum",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "next",
+"t": "Mark submitted"
+}
+]
+},
+{
+"id": "SS4210",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Lina Lotfy",
+"b": "Priority 1 of 3",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "BSc Business Management",
+"b": "Grenoble INP · France · Bachelor",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Feb 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "Preparing",
+"b": "Collecting documents",
+"cls": "pill !h-6 !text-[12px] bg-yellow-100 text-yellow-800",
+"cb": "sub2 mt-0.5 truncate"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "two",
+"a": "2 Dec 2026",
+"b": "Application deadline · overdue",
+"cls": "cell text-red-600 font-medium",
+"cb": "sub2"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "Today",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "€3,372",
+"b": "10% of tuition",
+"cls": "cell tnum",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "next",
+"t": "Mark submitted"
+}
+]
+},
+{
+"id": "SS4500",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Omar Zaki",
+"b": "Priority 1 of 1",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "MBA",
+"b": "University of Debrecen · Hungary · Master",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Sep 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "Preparing",
+"b": "Waiting for agency review",
+"cls": "pill !h-6 !text-[12px] bg-yellow-100 text-yellow-800",
+"cb": "sub2 mt-0.5 truncate"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "two",
+"a": "2 Dec 2026",
+"b": "Application deadline · overdue",
+"cls": "cell text-red-600 font-medium",
+"cb": "sub2"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "Today",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "€3,370",
+"b": "10% of tuition",
+"cls": "cell tnum",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "next",
+"t": "Mark submitted"
+}
+]
+},
+{
+"id": "SS5102",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Omar Ramadan",
+"b": "Priority 3 of 3",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "MSc Mechanical Engineering",
+"b": "University of Galway · Ireland · Master",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Oct 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "Preparing",
+"b": "Collecting documents",
+"cls": "pill !h-6 !text-[12px] bg-yellow-100 text-yellow-800",
+"cb": "sub2 mt-0.5 truncate"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "two",
+"a": "2 Dec 2026",
+"b": "Application deadline · overdue",
+"cls": "cell text-red-600 font-medium",
+"cb": "sub2"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "Today",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "£3,366",
+"b": "10% of tuition",
+"cls": "cell tnum",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "Ahmad Al-Mashaikh",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "next",
+"t": "Mark submitted"
+}
+]
+},
+{
+"id": "SS5700",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Omar Hamdy",
+"b": "Priority 1 of 1",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "MBA",
+"b": "University of Debrecen · Hungary · Master",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Sep 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "Preparing",
+"b": "Waiting for agency review",
+"cls": "pill !h-6 !text-[12px] bg-yellow-100 text-yellow-800",
+"cb": "sub2 mt-0.5 truncate"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "two",
+"a": "2 Dec 2026",
+"b": "Application deadline · overdue",
+"cls": "cell text-red-600 font-medium",
+"cb": "sub2"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "Today",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "€3,362",
+"b": "10% of tuition",
+"cls": "cell tnum",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "next",
+"t": "Mark submitted"
+}
+]
+},
+{
+"id": "SS6000",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Omar Yassin",
+"b": "Priority 1 of 1",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "MSc Mechanical Engineering",
+"b": "Technical University of Munich · Germany · Master",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Sep 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "Preparing",
+"b": "Collecting documents",
+"cls": "pill !h-6 !text-[12px] bg-yellow-100 text-yellow-800",
+"cb": "sub2 mt-0.5 truncate"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "two",
+"a": "2 Dec 2026",
+"b": "Application deadline · overdue",
+"cls": "cell text-red-600 font-medium",
+"cb": "sub2"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "Today",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "€3,360",
+"b": "10% of tuition",
+"cls": "cell tnum",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "next",
+"t": "Mark submitted"
+}
+]
+},
+{
+"id": "SS6900",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Omar Shawky",
+"b": "Priority 1 of 1",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "MBA",
+"b": "University of Debrecen · Hungary · Master",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Sep 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "Preparing",
+"b": "Waiting for agency review",
+"cls": "pill !h-6 !text-[12px] bg-yellow-100 text-yellow-800",
+"cb": "sub2 mt-0.5 truncate"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "two",
+"a": "2 Dec 2026",
+"b": "Application deadline · overdue",
+"cls": "cell text-red-600 font-medium",
+"cb": "sub2"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "Today",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "€3,354",
+"b": "Not due yet",
+"cls": "cell tnum",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "next",
+"t": "Mark submitted"
+}
+]
+},
+{
+"id": "SS7502",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Omar Rizk",
+"b": "Priority 3 of 3",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "MSc Mechanical Engineering",
+"b": "University of Galway · Ireland · Master",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Oct 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "Preparing",
+"b": "Collecting documents",
+"cls": "pill !h-6 !text-[12px] bg-yellow-100 text-yellow-800",
+"cb": "sub2 mt-0.5 truncate"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "two",
+"a": "2 Dec 2026",
+"b": "Application deadline · overdue",
+"cls": "cell text-red-600 font-medium",
+"cb": "sub2"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "Today",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "£3,350",
+"b": "10% of tuition",
+"cls": "cell tnum",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "Ahmad Al-Mashaikh",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "next",
+"t": "Mark submitted"
+}
+]
+},
+{
+"id": "SS8100",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Omar Kamal",
+"b": "Priority 1 of 1",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "MBA",
+"b": "University of Debrecen · Hungary · Master",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Sep 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "Preparing",
+"b": "Waiting for agency review",
+"cls": "pill !h-6 !text-[12px] bg-yellow-100 text-yellow-800",
+"cb": "sub2 mt-0.5 truncate"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "two",
+"a": "2 Dec 2026",
+"b": "Application deadline · overdue",
+"cls": "cell text-red-600 font-medium",
+"cb": "sub2"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "Today",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "€3,346",
+"b": "10% of tuition",
+"cls": "cell tnum",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "next",
+"t": "Mark submitted"
+}
+]
+},
+{
+"id": "SS9300",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Omar Haddad",
+"b": "Priority 4 of 4",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "MBA",
+"b": "University of Debrecen · Hungary · Master",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Sep 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "Preparing",
+"b": "Waiting for agency review",
+"cls": "pill !h-6 !text-[12px] bg-yellow-100 text-yellow-800",
+"cb": "sub2 mt-0.5 truncate"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "two",
+"a": "2 Dec 2026",
+"b": "Application deadline · overdue",
+"cls": "cell text-red-600 font-medium",
+"cb": "sub2"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "Today",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "€3,338",
+"b": "10% of tuition",
+"cls": "cell tnum",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "next",
+"t": "Mark submitted"
+}
+]
+},
+{
+"id": "SS9600",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Omar Adel",
+"b": "Priority 3 of 3",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "MSc Mechanical Engineering",
+"b": "Technical University of Munich · Germany · Master",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Sep 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "Preparing",
+"b": "Collecting documents",
+"cls": "pill !h-6 !text-[12px] bg-yellow-100 text-yellow-800",
+"cb": "sub2 mt-0.5 truncate"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "two",
+"a": "2 Dec 2026",
+"b": "Application deadline · overdue",
+"cls": "cell text-red-600 font-medium",
+"cb": "sub2"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "Today",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "€3,336",
+"b": "10% of tuition",
+"cls": "cell tnum",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "next",
+"t": "Mark submitted"
+}
+]
+},
+{
+"id": "SS10500",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Omar Samir",
+"b": "Priority 4 of 4",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "MBA",
+"b": "University of Debrecen · Hungary · Master",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Sep 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "Preparing",
+"b": "Waiting for agency review",
+"cls": "pill !h-6 !text-[12px] bg-yellow-100 text-yellow-800",
+"cb": "sub2 mt-0.5 truncate"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "two",
+"a": "2 Dec 2026",
+"b": "Application deadline · overdue",
+"cls": "cell text-red-600 font-medium",
+"cb": "sub2"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "Today",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "€3,330",
+"b": "10% of tuition",
+"cls": "cell tnum",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "next",
+"t": "Mark submitted"
+}
+]
+},
+{
+"id": "SS11700",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Omar Fares",
+"b": "Priority 4 of 4",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "MBA",
+"b": "University of Debrecen · Hungary · Master",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Sep 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "Preparing",
+"b": "Waiting for agency review",
+"cls": "pill !h-6 !text-[12px] bg-yellow-100 text-yellow-800",
+"cb": "sub2 mt-0.5 truncate"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "two",
+"a": "2 Dec 2026",
+"b": "Application deadline · overdue",
+"cls": "cell text-red-600 font-medium",
+"cb": "sub2"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "Today",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "€3,322",
+"b": "10% of tuition",
+"cls": "cell tnum",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "next",
+"t": "Mark submitted"
+}
+]
+},
+{
+"id": "SS10",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Lina Mostafa",
+"b": "Priority 1 of 4",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "BSc Computer Science",
+"b": "University of Leeds · United Kingdom · Bachelor",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Feb 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "Preparing",
+"b": "Ready to submit",
+"cls": "pill !h-6 !text-[12px] bg-yellow-100 text-yellow-800",
+"cb": "sub2 mt-0.5 truncate"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "two",
+"a": "3 Dec 2026",
+"b": "Application deadline · overdue",
+"cls": "cell text-red-600 font-medium",
+"cb": "sub2"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "Yesterday",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "£1,273",
+"b": "10% of tuition",
+"cls": "cell tnum",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "next",
+"t": "Mark submitted"
+}
+]
+},
+{
+"id": "SS910",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Lina Essam",
+"b": "Priority 1 of 3",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "Doctor of Medicine",
+"b": "University of Florence · Italy · Bachelor",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Feb 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "Preparing",
+"b": "Waiting for agency review",
+"cls": "pill !h-6 !text-[12px] bg-yellow-100 text-yellow-800",
+"cb": "sub2 mt-0.5 truncate"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "two",
+"a": "3 Dec 2026",
+"b": "Application deadline · overdue",
+"cls": "cell text-red-600 font-medium",
+"cb": "sub2"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "Yesterday",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "€1,267",
+"b": "10% of tuition",
+"cls": "cell tnum",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "next",
+"t": "Mark submitted"
+}
+]
+},
+{
+"id": "SS2110",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Lina Gaber",
+"b": "Priority 1 of 3",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "Doctor of Medicine",
+"b": "Politecnico di Torino · Italy · Bachelor",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Feb 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "Preparing",
+"b": "Waiting for agency review",
+"cls": "pill !h-6 !text-[12px] bg-yellow-100 text-yellow-800",
+"cb": "sub2 mt-0.5 truncate"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "two",
+"a": "3 Dec 2026",
+"b": "Application deadline · overdue",
+"cls": "cell text-red-600 font-medium",
+"cb": "sub2"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "Yesterday",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "€1,259",
+"b": "10% of tuition",
+"cls": "cell tnum",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "next",
+"t": "Mark submitted"
+}
+]
+},
+{
+"id": "SS3310",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Lina Fouad",
+"b": "Priority 1 of 2",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "Doctor of Medicine",
+"b": "University of Bologna · Italy · Bachelor",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Feb 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "Preparing",
+"b": "Waiting for agency review",
+"cls": "pill !h-6 !text-[12px] bg-yellow-100 text-yellow-800",
+"cb": "sub2 mt-0.5 truncate"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "two",
+"a": "3 Dec 2026",
+"b": "Application deadline · overdue",
+"cls": "cell text-red-600 font-medium",
+"cb": "sub2"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "Yesterday",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "€1,251",
+"b": "Invoice sent",
+"cls": "cell tnum",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "next",
+"t": "Mark submitted"
+}
+]
+},
+{
+"id": "SS4510",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Lina Sabry",
+"b": "Priority 1 of 2",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "Doctor of Medicine",
+"b": "Politecnico di Milano · Italy · Bachelor",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Feb 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "Preparing",
+"b": "Waiting for agency review",
+"cls": "pill !h-6 !text-[12px] bg-yellow-100 text-yellow-800",
+"cb": "sub2 mt-0.5 truncate"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "two",
+"a": "3 Dec 2026",
+"b": "Application deadline · overdue",
+"cls": "cell text-red-600 font-medium",
+"cb": "sub2"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "Yesterday",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "€1,243",
+"b": "10% of tuition",
+"cls": "cell tnum",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "next",
+"t": "Mark submitted"
+}
+]
+},
+{
+"id": "SS5710",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Lina Helmy",
+"b": "Priority 1 of 2",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "Doctor of Medicine",
+"b": "University of Genoa · Italy · Bachelor",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Feb 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "Preparing",
+"b": "Waiting for agency review",
+"cls": "pill !h-6 !text-[12px] bg-yellow-100 text-yellow-800",
+"cb": "sub2 mt-0.5 truncate"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "two",
+"a": "3 Dec 2026",
+"b": "Application deadline · overdue",
+"cls": "cell text-red-600 font-medium",
+"cb": "sub2"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "Yesterday",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "€1,235",
+"b": "10% of tuition",
+"cls": "cell tnum",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "next",
+"t": "Mark submitted"
+}
+]
+},
+{
+"id": "SS6910",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Lina Khaled",
+"b": "Priority 1 of 2",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "Doctor of Medicine",
+"b": "University of Naples Federico II · Italy · Bachelor",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Feb 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "Preparing",
+"b": "Waiting for agency review",
+"cls": "pill !h-6 !text-[12px] bg-yellow-100 text-yellow-800",
+"cb": "sub2 mt-0.5 truncate"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "two",
+"a": "3 Dec 2026",
+"b": "Application deadline · overdue",
+"cls": "cell text-red-600 font-medium",
+"cb": "sub2"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "Yesterday",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "€1,227",
+"b": "10% of tuition",
+"cls": "cell tnum",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "next",
+"t": "Mark submitted"
+}
+]
+},
+{
+"id": "SS7210",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Lina Haddad",
+"b": "Priority 1 of 1",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "BSc Computer Science",
+"b": "University of Leeds · United Kingdom · Bachelor",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Feb 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "Preparing",
+"b": "Ready to submit",
+"cls": "pill !h-6 !text-[12px] bg-yellow-100 text-yellow-800",
+"cb": "sub2 mt-0.5 truncate"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "two",
+"a": "3 Dec 2026",
+"b": "Application deadline · overdue",
+"cls": "cell text-red-600 font-medium",
+"cb": "sub2"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "Yesterday",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "£1,225",
+"b": "10% of tuition",
+"cls": "cell tnum",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "next",
+"t": "Mark submitted"
+}
+]
+},
+{
+"id": "SS8110",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Lina Nabil",
+"b": "Priority 1 of 2",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "Doctor of Medicine",
+"b": "University of Pisa · Italy · Bachelor",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Feb 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "Preparing",
+"b": "Waiting for agency review",
+"cls": "pill !h-6 !text-[12px] bg-yellow-100 text-yellow-800",
+"cb": "sub2 mt-0.5 truncate"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "two",
+"a": "3 Dec 2026",
+"b": "Application deadline · overdue",
+"cls": "cell text-red-600 font-medium",
+"cb": "sub2"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "Yesterday",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "€1,219",
+"b": "10% of tuition",
+"cls": "cell tnum",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "next",
+"t": "Mark submitted"
+}
+]
+},
+{
+"id": "SS9310",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Lina Hussein",
+"b": "Priority 2 of 3",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "Doctor of Medicine",
+"b": "University of Padua · Italy · Bachelor",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Feb 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "Preparing",
+"b": "Waiting for agency review",
+"cls": "pill !h-6 !text-[12px] bg-yellow-100 text-yellow-800",
+"cb": "sub2 mt-0.5 truncate"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "two",
+"a": "3 Dec 2026",
+"b": "Application deadline · overdue",
+"cls": "cell text-red-600 font-medium",
+"cb": "sub2"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "Yesterday",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "€1,211",
+"b": "10% of tuition",
+"cls": "cell tnum",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "next",
+"t": "Mark submitted"
+}
+]
+}
+],
+"pager": "Showing 1-25 of 2400 25 per page Go to page 1 2 … 96",
+"btns": [],
+"tabs": [
+{
+"t": "All 2400",
+"on": true
+},
+{
+"t": "Shortlisted 0",
+"on": false
+},
+{
+"t": "Preparing 1149",
+"on": false
+},
+{
+"t": "Submitted 257",
+"on": false
+},
+{
+"t": "Offer received 142",
+"on": false
+},
+{
+"t": "Offer accepted 99",
+"on": false
+},
+{
+"t": "Confirmed 120",
+"on": false
+},
+{
+"t": "Enrolled 80",
+"on": false
+},
+{
+"t": "Closed 553",
+"on": false
+}
+]
+}

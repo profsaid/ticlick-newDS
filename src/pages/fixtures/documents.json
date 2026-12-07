@@ -1,0 +1,2595 @@
+{
+"route": "documents",
+"tab": "",
+"cols": [
+{
+"label": "Participant",
+"w": 240,
+"sort": true,
+"dot": "",
+"ico": "tc-student"
+},
+{
+"label": "Email",
+"w": 230,
+"sort": true,
+"dot": "",
+"ico": "sms"
+},
+{
+"label": "Phone Number",
+"w": 220,
+"sort": true,
+"dot": "",
+"ico": "call"
+},
+{
+"label": "Assigned to",
+"w": 190,
+"sort": true,
+"dot": "",
+"ico": "user-tick"
+},
+{
+"label": "Stage",
+"w": 190,
+"sort": true,
+"dot": "",
+"ico": "tc-stages"
+},
+{
+"label": "Passport",
+"w": 150,
+"sort": false,
+"dot": "",
+"ico": "tc-passport"
+},
+{
+"label": "Photo",
+"w": 150,
+"sort": false,
+"dot": "",
+"ico": "gen"
+},
+{
+"label": "CV",
+"w": 150,
+"sort": false,
+"dot": "",
+"ico": "tc-cv"
+},
+{
+"label": "Bank Statement",
+"w": 185,
+"sort": false,
+"dot": "",
+"ico": "tc-proof-of-funds"
+},
+{
+"label": "Medical Certificate",
+"w": 223,
+"sort": false,
+"dot": "",
+"ico": "tc-health-insurance"
+},
+{
+"label": "Last update",
+"w": 200,
+"sort": true,
+"dot": "",
+"ico": "clock"
+},
+{
+"label": "Actions",
+"w": 140,
+"sort": false,
+"dot": "",
+"ico": ""
+}
+],
+"rows": [
+{
+"id": "PX0",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Omar Khaled",
+"sub": "#12699",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.khaled@mail.com",
+"v": "omar.khaled@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1044331656",
+"v": "+20 1044331656",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Rejected. Show details",
+"tip": "Rejected · Expired passport"
+},
+{
+"k": "doc",
+"a": "CV: Approved. Show details",
+"tip": "Approved · 12 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Approved. Show details",
+"tip": "Approved · 10 Nov 2026"
+},
+{
+"k": "two",
+"a": "Today",
+"b": "Stage changed to Profile",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "acts",
+"a": [
+"Upload a document",
+"Preview",
+"Delete"
+],
+"act": [
+"rowUpload",
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX10",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Rana Essam",
+"sub": "#12689",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-pink-100 text-pink-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email rana.essam@mail.com",
+"v": "rana.essam@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1044410846",
+"v": "+20 1044410846",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "SM Saad Mohamed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Visa",
+"tags": [
+"Visa"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "doc",
+"a": "Passport: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 13 Nov 2026"
+},
+{
+"k": "doc",
+"a": "CV: Rejected. Show details",
+"tip": "Rejected · Wrong file uploaded"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Approved. Show details",
+"tip": "Approved · 11 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Notified. Show details",
+"tip": "Notified"
+},
+{
+"k": "two",
+"a": "6 days ago",
+"b": "Document uploaded",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "acts",
+"a": [
+"Upload a document",
+"Preview",
+"Delete"
+],
+"act": [
+"rowUpload",
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX20",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Yara Yassin",
+"sub": "#12679",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-primary-100 text-primary-1000"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email yara.yassin@mail.com",
+"v": "yara.yassin@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1044490036",
+"v": "+20 1044490036",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "EM Ehab Mutaweaa",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Interview",
+"tags": [
+"Interview"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "doc",
+"a": "Passport: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "doc",
+"a": "Photo: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "CV: Approved. Show details",
+"tip": "Approved · 12 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Rejected. Show details",
+"tip": "Rejected · Photo is blurry"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Approved. Show details",
+"tip": "Approved · 10 Nov 2026"
+},
+{
+"k": "two",
+"a": "34 days ago",
+"b": "Appointment booked",
+"cls": "cell text-red-600",
+"cb": "sub2"
+},
+{
+"k": "acts",
+"a": [
+"Upload a document",
+"Preview",
+"Delete"
+],
+"act": [
+"rowUpload",
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX30",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Omar Haddad",
+"sub": "#12669",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-teal-100 text-teal-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.haddad@mail.com",
+"v": "omar.haddad@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1044569226",
+"v": "+20 1044569226",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "Ahmad Al-Mashaikh",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Ticket",
+"tags": [
+"Ticket"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "doc",
+"a": "Passport: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Photo: Notified. Show details",
+"tip": "Notified"
+},
+{
+"k": "doc",
+"a": "CV: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Approved. Show details",
+"tip": "Approved · 11 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Rejected. Show details",
+"tip": "Rejected · Expired passport"
+},
+{
+"k": "two",
+"a": "Yesterday",
+"b": "Note added",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "acts",
+"a": [
+"Upload a document",
+"Preview",
+"Delete"
+],
+"act": [
+"rowUpload",
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX40",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Rana Said",
+"sub": "#12659",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-pink-100 text-pink-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email rana.said@mail.com",
+"v": "rana.said@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1044648416",
+"v": "+20 1044648416",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "AA Aya Alaa",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "doc",
+"a": "Passport: Notified. Show details",
+"tip": "Notified"
+},
+{
+"k": "doc",
+"a": "Photo: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "CV: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Approved. Show details",
+"tip": "Approved · 10 Nov 2026"
+},
+{
+"k": "two",
+"a": "12 days ago",
+"b": "Invoice paid",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "acts",
+"a": [
+"Upload a document",
+"Preview",
+"Delete"
+],
+"act": [
+"rowUpload",
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX50",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Yara Lotfy",
+"sub": "#12649 Withdrawal",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-primary-100 text-primary-1000"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email yara.lotfy@mail.com",
+"v": "yara.lotfy@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1044727606",
+"v": "+20 1044727606",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "doc",
+"a": "CV: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Notified. Show details",
+"tip": "Notified"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "two",
+"a": "45 days ago",
+"b": "Passport approved",
+"cls": "cell text-red-600",
+"cb": "sub2"
+},
+{
+"k": "acts",
+"a": [
+"Upload a document",
+"Preview",
+"Delete"
+],
+"act": [
+"rowUpload",
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX60",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Omar Adel",
+"sub": "#12639",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-primary-100 text-primary-1000"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.adel@mail.com",
+"v": "omar.adel@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1044806796",
+"v": "+20 1044806796",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Visa",
+"tags": [
+"Visa"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "doc",
+"a": "Passport: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 13 Nov 2026"
+},
+{
+"k": "doc",
+"a": "CV: Notified. Show details",
+"tip": "Notified"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "two",
+"a": "3 days ago",
+"b": "Stage changed to Visa",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "acts",
+"a": [
+"Upload a document",
+"Preview",
+"Delete"
+],
+"act": [
+"rowUpload",
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX70",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Rana Mansour",
+"sub": "#12629",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-blue-100 text-blue-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email rana.mansour@mail.com",
+"v": "rana.mansour@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1044885986",
+"v": "+20 1044885986",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Interview",
+"tags": [
+"Interview"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Notified. Show details",
+"tip": "Notified"
+},
+{
+"k": "doc",
+"a": "CV: Approved. Show details",
+"tip": "Approved · 12 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "two",
+"a": "21 days ago",
+"b": "Document uploaded",
+"cls": "cell text-yellow-600",
+"cb": "sub2"
+},
+{
+"k": "acts",
+"a": [
+"Upload a document",
+"Preview",
+"Delete"
+],
+"act": [
+"rowUpload",
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX80",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Yara Sabry",
+"sub": "#12619",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-teal-100 text-teal-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email yara.sabry@mail.com",
+"v": "yara.sabry@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1044965176",
+"v": "+20 1044965176",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "SM Saad Mohamed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Ticket",
+"tags": [
+"Ticket"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "doc",
+"a": "Passport: Rejected. Show details",
+"tip": "Rejected · Photo is blurry"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 13 Nov 2026"
+},
+{
+"k": "doc",
+"a": "CV: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Approved. Show details",
+"tip": "Approved · 11 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Notified. Show details",
+"tip": "Notified"
+},
+{
+"k": "two",
+"a": "Today",
+"b": "Appointment booked",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "acts",
+"a": [
+"Upload a document",
+"Preview",
+"Delete"
+],
+"act": [
+"rowUpload",
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX90",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Omar Fathy",
+"sub": "#12609",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-blue-100 text-blue-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.fathy@mail.com",
+"v": "omar.fathy@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1045044366",
+"v": "+20 1045044366",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "EM Ehab Mutaweaa",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Rejected. Show details",
+"tip": "Rejected · Expired passport"
+},
+{
+"k": "doc",
+"a": "CV: Approved. Show details",
+"tip": "Approved · 12 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Notified. Show details",
+"tip": "Notified"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Approved. Show details",
+"tip": "Approved · 10 Nov 2026"
+},
+{
+"k": "two",
+"a": "6 days ago",
+"b": "Note added",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "acts",
+"a": [
+"Upload a document",
+"Preview",
+"Delete"
+],
+"act": [
+"rowUpload",
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX100",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Rana Ibrahim",
+"sub": "#12599",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-pink-100 text-pink-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email rana.ibrahim@mail.com",
+"v": "rana.ibrahim@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1045123556",
+"v": "+20 1045123556",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "Ahmad Al-Mashaikh",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "doc",
+"a": "Passport: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 13 Nov 2026"
+},
+{
+"k": "doc",
+"a": "CV: Rejected. Show details",
+"tip": "Rejected · Wrong file uploaded"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Approved. Show details",
+"tip": "Approved · 11 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "two",
+"a": "34 days ago",
+"b": "Invoice paid",
+"cls": "cell text-red-600",
+"cb": "sub2"
+},
+{
+"k": "acts",
+"a": [
+"Upload a document",
+"Preview",
+"Delete"
+],
+"act": [
+"rowUpload",
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX110",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Yara Shawky",
+"sub": "#12589 Canceled",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-primary-100 text-primary-1000"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email yara.shawky@mail.com",
+"v": "yara.shawky@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1045202746",
+"v": "+20 1045202746",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "AA Aya Alaa",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Travel",
+"tags": [
+"Travel"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "doc",
+"a": "Passport: Notified. Show details",
+"tip": "Notified"
+},
+{
+"k": "doc",
+"a": "Photo: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "CV: Approved. Show details",
+"tip": "Approved · 12 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Rejected. Show details",
+"tip": "Rejected · Photo is blurry"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Approved. Show details",
+"tip": "Approved · 10 Nov 2026"
+},
+{
+"k": "two",
+"a": "Yesterday",
+"b": "Passport approved",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "acts",
+"a": [
+"Upload a document",
+"Preview",
+"Delete"
+],
+"act": [
+"rowUpload",
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX120",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Omar Nabil",
+"sub": "#12579",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-teal-100 text-teal-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.nabil@mail.com",
+"v": "omar.nabil@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1045281936",
+"v": "+20 1045281936",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Interview",
+"tags": [
+"Interview"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "doc",
+"a": "Passport: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Photo: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "doc",
+"a": "CV: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Approved. Show details",
+"tip": "Approved · 11 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Rejected. Show details",
+"tip": "Rejected · Expired passport"
+},
+{
+"k": "two",
+"a": "12 days ago",
+"b": "Stage changed to Interview",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "acts",
+"a": [
+"Upload a document",
+"Preview",
+"Delete"
+],
+"act": [
+"rowUpload",
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX130",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Rana Gaber",
+"sub": "#12569",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-blue-100 text-blue-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email rana.gaber@mail.com",
+"v": "rana.gaber@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1045361126",
+"v": "+20 1045361126",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Ticket",
+"tags": [
+"Ticket"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "doc",
+"a": "Passport: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "doc",
+"a": "Photo: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "CV: Notified. Show details",
+"tip": "Notified"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Approved. Show details",
+"tip": "Approved · 10 Nov 2026"
+},
+{
+"k": "two",
+"a": "45 days ago",
+"b": "Document uploaded",
+"cls": "cell text-red-600",
+"cb": "sub2"
+},
+{
+"k": "acts",
+"a": [
+"Upload a document",
+"Preview",
+"Delete"
+],
+"act": [
+"rowUpload",
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX140",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Yara Naguib",
+"sub": "#12559",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-teal-100 text-teal-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email yara.naguib@mail.com",
+"v": "yara.naguib@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1045440316",
+"v": "+20 1045440316",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Ticket",
+"tags": [
+"Ticket"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Notified. Show details",
+"tip": "Notified"
+},
+{
+"k": "doc",
+"a": "CV: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "two",
+"a": "3 days ago",
+"b": "Appointment booked",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "acts",
+"a": [
+"Upload a document",
+"Preview",
+"Delete"
+],
+"act": [
+"rowUpload",
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX150",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Omar Samir",
+"sub": "#12549",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-blue-100 text-blue-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.samir@mail.com",
+"v": "omar.samir@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1045519506",
+"v": "+20 1045519506",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "SM Saad Mohamed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "doc",
+"a": "Passport: Notified. Show details",
+"tip": "Notified"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 13 Nov 2026"
+},
+{
+"k": "doc",
+"a": "CV: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Notified. Show details",
+"tip": "Notified"
+},
+{
+"k": "two",
+"a": "21 days ago",
+"b": "Note added",
+"cls": "cell text-yellow-600",
+"cb": "sub2"
+},
+{
+"k": "acts",
+"a": [
+"Upload a document",
+"Preview",
+"Delete"
+],
+"act": [
+"rowUpload",
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX160",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Rana Zaki",
+"sub": "#12539",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-teal-100 text-teal-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email rana.zaki@mail.com",
+"v": "rana.zaki@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1045598696",
+"v": "+20 1045598696",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "EM Ehab Mutaweaa",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Travel",
+"tags": [
+"Travel"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "doc",
+"a": "CV: Approved. Show details",
+"tip": "Approved · 12 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Notified. Show details",
+"tip": "Notified"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "two",
+"a": "Today",
+"b": "Invoice paid",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "acts",
+"a": [
+"Upload a document",
+"Preview",
+"Delete"
+],
+"act": [
+"rowUpload",
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX170",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Yara Rizk",
+"sub": "#12529",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-primary-100 text-primary-1000"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email yara.rizk@mail.com",
+"v": "yara.rizk@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1045677886",
+"v": "+20 1045677886",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "Ahmad Al-Mashaikh",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Visa",
+"tags": [
+"Visa"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "doc",
+"a": "Passport: Rejected. Show details",
+"tip": "Rejected · Photo is blurry"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 13 Nov 2026"
+},
+{
+"k": "doc",
+"a": "CV: Notified. Show details",
+"tip": "Notified"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Approved. Show details",
+"tip": "Approved · 11 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "two",
+"a": "6 days ago",
+"b": "Passport approved",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "acts",
+"a": [
+"Upload a document",
+"Preview",
+"Delete"
+],
+"act": [
+"rowUpload",
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX180",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Omar Tarek",
+"sub": "#12519",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-blue-100 text-blue-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.tarek@mail.com",
+"v": "omar.tarek@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1045757076",
+"v": "+20 1045757076",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "AA Aya Alaa",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Interview",
+"tags": [
+"Interview"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Rejected. Show details",
+"tip": "Rejected · Expired passport"
+},
+{
+"k": "doc",
+"a": "CV: Approved. Show details",
+"tip": "Approved · 12 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Approved. Show details",
+"tip": "Approved · 10 Nov 2026"
+},
+{
+"k": "two",
+"a": "34 days ago",
+"b": "Stage changed to Interview",
+"cls": "cell text-red-600",
+"cb": "sub2"
+},
+{
+"k": "acts",
+"a": [
+"Upload a document",
+"Preview",
+"Delete"
+],
+"act": [
+"rowUpload",
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX190",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Rana Saleh",
+"sub": "#12509",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email rana.saleh@mail.com",
+"v": "rana.saleh@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1045836266",
+"v": "+20 1045836266",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Ticket",
+"tags": [
+"Ticket"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "doc",
+"a": "Passport: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 13 Nov 2026"
+},
+{
+"k": "doc",
+"a": "CV: Rejected. Show details",
+"tip": "Rejected · Wrong file uploaded"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Approved. Show details",
+"tip": "Approved · 11 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "two",
+"a": "Yesterday",
+"b": "Document uploaded",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "acts",
+"a": [
+"Upload a document",
+"Preview",
+"Delete"
+],
+"act": [
+"rowUpload",
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX200",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Yara Helmy",
+"sub": "#12499",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-primary-100 text-primary-1000"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email yara.helmy@mail.com",
+"v": "yara.helmy@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1045915456",
+"v": "+20 1045915456",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "doc",
+"a": "Passport: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "doc",
+"a": "Photo: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "CV: Approved. Show details",
+"tip": "Approved · 12 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Rejected. Show details",
+"tip": "Rejected · Photo is blurry"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Approved. Show details",
+"tip": "Approved · 10 Nov 2026"
+},
+{
+"k": "two",
+"a": "12 days ago",
+"b": "Appointment booked",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "acts",
+"a": [
+"Upload a document",
+"Preview",
+"Delete"
+],
+"act": [
+"rowUpload",
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX210",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Omar Mostafa",
+"sub": "#12489",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.mostafa@mail.com",
+"v": "omar.mostafa@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1045994646",
+"v": "+20 1045994646",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "doc",
+"a": "Passport: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Photo: Notified. Show details",
+"tip": "Notified"
+},
+{
+"k": "doc",
+"a": "CV: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Approved. Show details",
+"tip": "Approved · 11 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Rejected. Show details",
+"tip": "Rejected · Expired passport"
+},
+{
+"k": "two",
+"a": "45 days ago",
+"b": "Note added",
+"cls": "cell text-red-600",
+"cb": "sub2"
+},
+{
+"k": "acts",
+"a": [
+"Upload a document",
+"Preview",
+"Delete"
+],
+"act": [
+"rowUpload",
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX220",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Rana Ramadan",
+"sub": "#12479",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-primary-100 text-primary-1000"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email rana.ramadan@mail.com",
+"v": "rana.ramadan@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1046073836",
+"v": "+20 1046073836",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "SM Saad Mohamed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Visa",
+"tags": [
+"Visa"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "doc",
+"a": "Passport: Notified. Show details",
+"tip": "Notified"
+},
+{
+"k": "doc",
+"a": "Photo: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "CV: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Approved. Show details",
+"tip": "Approved · 10 Nov 2026"
+},
+{
+"k": "two",
+"a": "3 days ago",
+"b": "Invoice paid",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "acts",
+"a": [
+"Upload a document",
+"Preview",
+"Delete"
+],
+"act": [
+"rowUpload",
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX230",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Yara Kamal",
+"sub": "#12469",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-primary-100 text-primary-1000"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email yara.kamal@mail.com",
+"v": "yara.kamal@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1046153026",
+"v": "+20 1046153026",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "EM Ehab Mutaweaa",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Interview",
+"tags": [
+"Interview"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "doc",
+"a": "CV: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Notified. Show details",
+"tip": "Notified"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "two",
+"a": "21 days ago",
+"b": "Passport approved",
+"cls": "cell text-yellow-600",
+"cb": "sub2"
+},
+{
+"k": "acts",
+"a": [
+"Upload a document",
+"Preview",
+"Delete"
+],
+"act": [
+"rowUpload",
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX240",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Omar Hussein",
+"sub": "#12459",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.hussein@mail.com",
+"v": "omar.hussein@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1046232216",
+"v": "+20 1046232216",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "Ahmad Al-Mashaikh",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Ticket",
+"tags": [
+"Ticket"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "doc",
+"a": "Passport: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 13 Nov 2026"
+},
+{
+"k": "doc",
+"a": "CV: Notified. Show details",
+"tip": "Notified"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "two",
+"a": "Today",
+"b": "Stage changed to Ticket",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "acts",
+"a": [
+"Upload a document",
+"Preview",
+"Delete"
+],
+"act": [
+"rowUpload",
+"pvOpen",
+"rowDel"
+]
+}
+]
+}
+],
+"pager": "Showing 1-25 of 300 25 per page Go to page 1 2 … 12",
+"btns": [],
+"tabs": []
+}

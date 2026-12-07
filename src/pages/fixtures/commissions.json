@@ -1,0 +1,282 @@
+{
+"route": "commissions",
+"tab": "",
+"cols": [
+{
+"label": "Beneficiary",
+"w": 220,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Type",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Participant",
+"w": 180,
+"sort": true,
+"dot": "",
+"ico": "tc-student"
+},
+{
+"label": "Program",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "tc-program-catalog"
+},
+{
+"label": "Amount ($)",
+"w": 172,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Created",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Status",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Actions",
+"w": 130,
+"sort": false,
+"dot": "",
+"ico": ""
+}
+],
+"rows": [
+{
+"id": "np_BeneficiaryTypeParticipantProgramAmountCreatedSt-0",
+"cls": "",
+"cells": [
+{
+"k": "who",
+"name": "Travel Gates",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "Partner",
+"cls": "cell"
+},
+{
+"k": "who",
+"name": "Omar Khaled",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "Summer Work & Travel 2027",
+"cls": "cell"
+},
+{
+"k": "num",
+"t": "250.00"
+},
+{
+"k": "txt",
+"t": "20 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Earned",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "acts",
+"a": [
+"eye"
+],
+"act": [
+"toast"
+]
+}
+]
+},
+{
+"id": "np_BeneficiaryTypeParticipantProgramAmountCreatedSt-1",
+"cls": "",
+"cells": [
+{
+"k": "who",
+"name": "Mohamed Ali",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "Staff",
+"cls": "cell"
+},
+{
+"k": "who",
+"name": "Lina Fathy",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "Camp Counselor 2027",
+"cls": "cell"
+},
+{
+"k": "num",
+"t": "120.00"
+},
+{
+"k": "txt",
+"t": "19 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Pending payout",
+"cls": "pill bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"eye"
+],
+"act": [
+"toast"
+]
+}
+]
+},
+{
+"id": "np_BeneficiaryTypeParticipantProgramAmountCreatedSt-2",
+"cls": "",
+"cells": [
+{
+"k": "who",
+"name": "Travel Gates",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "Partner",
+"cls": "cell"
+},
+{
+"k": "who",
+"name": "Youssef Tarek",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "Summer Work & Travel 2027",
+"cls": "cell"
+},
+{
+"k": "num",
+"t": "250.00"
+},
+{
+"k": "txt",
+"t": "18 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Earned",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "acts",
+"a": [
+"eye"
+],
+"act": [
+"toast"
+]
+}
+]
+},
+{
+"id": "np_BeneficiaryTypeParticipantProgramAmountCreatedSt-3",
+"cls": "",
+"cells": [
+{
+"k": "who",
+"name": "Aya Alaa",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "Staff",
+"cls": "cell"
+},
+{
+"k": "who",
+"name": "Mariam Haddad",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "Summer Work & Travel 2027",
+"cls": "cell"
+},
+{
+"k": "num",
+"t": "150.00"
+},
+{
+"k": "txt",
+"t": "17 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Pending payout",
+"cls": "pill bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"eye"
+],
+"act": [
+"toast"
+]
+}
+]
+}
+],
+"pager": "Showing 1-4 of 4 25 per page 1",
+"btns": [
+"Export",
+"Add Commission"
+],
+"tabs": []
+}

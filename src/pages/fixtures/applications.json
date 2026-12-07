@@ -1,0 +1,3175 @@
+{
+"route": "applications",
+"tab": "",
+"cols": [
+{
+"label": "Participant",
+"w": 200,
+"sort": true,
+"dot": "",
+"ico": "tc-student"
+},
+{
+"label": "Email",
+"w": 230,
+"sort": true,
+"dot": "",
+"ico": "sms"
+},
+{
+"label": "Phone Number",
+"w": 220,
+"sort": true,
+"dot": "",
+"ico": "call"
+},
+{
+"label": "Programs Enrolled",
+"w": 220,
+"sort": false,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Enrolled Date",
+"w": 195,
+"sort": true,
+"dot": "",
+"ico": "calendar-tick"
+},
+{
+"label": "Stage",
+"w": 140,
+"sort": true,
+"dot": "",
+"ico": "tc-stages"
+},
+{
+"label": "Date of Birth",
+"w": 195,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Gender",
+"w": 142,
+"sort": true,
+"dot": "",
+"ico": "profile-2user"
+},
+{
+"label": "Level of English",
+"w": 218,
+"sort": true,
+"dot": "",
+"ico": "tc-english-level"
+},
+{
+"label": "Refer",
+"w": 190,
+"sort": false,
+"dot": "",
+"ico": "tc-lead-source"
+},
+{
+"label": "Labels",
+"w": 170,
+"sort": false,
+"dot": "",
+"ico": "tag"
+},
+{
+"label": "Application",
+"w": 230,
+"sort": true,
+"dot": "",
+"ico": "tc-application"
+},
+{
+"label": "Invoice",
+"w": 240,
+"sort": true,
+"dot": "",
+"ico": "receipt-item"
+},
+{
+"label": "Payments",
+"w": 157,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "WhatsApp Number",
+"w": 220,
+"sort": false,
+"dot": "",
+"ico": "message-text"
+},
+{
+"label": "Actions",
+"w": 110,
+"sort": false,
+"dot": "",
+"ico": ""
+}
+],
+"rows": [
+{
+"id": "CA0",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Omar Khaled",
+"b": "#APP-2610125",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.khaled@mail.com",
+"v": "omar.khaled@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001234560",
+"v": "+20 1001234560",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fit",
+"items": [
+"Travel in Turkey"
+]
+},
+{
+"k": "txt",
+"t": "1 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Profile",
+"cls": "pill bg-primary-100 text-primary-1000"
+},
+{
+"k": "txt",
+"t": "1 Jan 2002",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "gender",
+"ty": "dd",
+"lab": "Edit Gender",
+"v": "Male",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Beginner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "app",
+"a": "Application 9% answered, status In progress — change"
+},
+{
+"k": "inv",
+"tip": "Unpaid · $1,000 due",
+"t": "$1,000"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "wa",
+"ty": "phone",
+"lab": "Edit Whatsapp Number",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "CA10",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Rana Essam",
+"b": "#APP-2610095",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email rana.essam@mail.com",
+"v": "rana.essam@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001235930",
+"v": "+20 1001235930",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fit",
+"items": [
+"Travel in Turkey"
+]
+},
+{
+"k": "txt",
+"t": "11 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Visa",
+"cls": "pill bg-primary-100 text-primary-1000"
+},
+{
+"k": "txt",
+"t": "11 Nov 2005",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "gender",
+"ty": "dd",
+"lab": "Edit Gender",
+"v": "Male",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Beginner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "VIP",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "app",
+"a": "Application 73% answered, status Archive — change"
+},
+{
+"k": "inv",
+"tip": "Partially paid · $1,000 of $2,000 · $1,000 remaining",
+"t": "$1,000 / $2,000"
+},
+{
+"k": "num",
+"t": "$1,000"
+},
+{
+"k": "fc",
+"fc": "wa",
+"ty": "phone",
+"lab": "Copy Whatsapp Number +20 1101237670",
+"v": "+20 1101237670",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "CA20",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Yara Yassin",
+"b": "#APP-2610065",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email yara.yassin@mail.com",
+"v": "yara.yassin@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001237300",
+"v": "+20 1001237300",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fit",
+"items": [
+"Travel in Turkey"
+]
+},
+{
+"k": "txt",
+"t": "21 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Interview",
+"cls": "pill bg-primary-100 text-primary-1000"
+},
+{
+"k": "txt",
+"t": "21 Sep 2008",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "gender",
+"ty": "dd",
+"lab": "Edit Gender",
+"v": "Male",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Beginner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Urgent",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "app",
+"a": "Application 36% answered, status Withdraw — change"
+},
+{
+"k": "inv",
+"tip": "Partially paid · $700 of $1,000 · $300 remaining",
+"t": "$700 / $1,000"
+},
+{
+"k": "num",
+"t": "$700"
+},
+{
+"k": "fc",
+"fc": "wa",
+"ty": "phone",
+"lab": "Copy Whatsapp Number +20 1101240780",
+"v": "+20 1101240780",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "CA30",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Omar Haddad",
+"b": "#APP-2610035",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.haddad@mail.com",
+"v": "omar.haddad@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001238670",
+"v": "+20 1001238670",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fit",
+"items": [
+"Travel in Turkey"
+]
+},
+{
+"k": "txt",
+"t": "3 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Ticket",
+"cls": "pill bg-primary-100 text-primary-1000"
+},
+{
+"k": "txt",
+"t": "4 Jul 2004",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "gender",
+"ty": "dd",
+"lab": "Edit Gender",
+"v": "Male",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Beginner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "app",
+"a": "Application 100% answered, status Approve — change"
+},
+{
+"k": "inv",
+"tip": "Unpaid · $2,000 due",
+"t": "$2,000"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "wa",
+"ty": "phone",
+"lab": "Edit Whatsapp Number",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "CA40",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Rana Said",
+"b": "#APP-2610005",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email rana.said@mail.com",
+"v": "rana.said@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001240040",
+"v": "+20 1001240040",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fit",
+"items": [
+"Travel in Turkey"
+]
+},
+{
+"k": "txt",
+"t": "13 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Profile",
+"cls": "pill bg-primary-100 text-primary-1000"
+},
+{
+"k": "txt",
+"t": "14 May 2007",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "gender",
+"ty": "dd",
+"lab": "Edit Gender",
+"v": "Male",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Beginner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Returning",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "app",
+"a": "Application 64% answered, status Approve — change"
+},
+{
+"k": "inv",
+"tip": "Partially paid · $500 of $1,000 · $500 remaining",
+"t": "$500 / $1,000"
+},
+{
+"k": "num",
+"t": "$500"
+},
+{
+"k": "fc",
+"fc": "wa",
+"ty": "phone",
+"lab": "Copy Whatsapp Number +20 1101247000",
+"v": "+20 1101247000",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "CA50",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Yara Lotfy",
+"b": "#APP-2609975",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email yara.lotfy@mail.com",
+"v": "yara.lotfy@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001241410",
+"v": "+20 1001241410",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fit",
+"items": [
+"Travel in Turkey"
+]
+},
+{
+"k": "txt",
+"t": "23 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Profile",
+"cls": "pill bg-primary-100 text-primary-1000"
+},
+{
+"k": "txt",
+"t": "24 Mar 2003",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "gender",
+"ty": "dd",
+"lab": "Edit Gender",
+"v": "Male",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Beginner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Docs missing",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "app",
+"a": "Application 27% answered, status Pending approval — change"
+},
+{
+"k": "inv",
+"tip": "Partially paid · $1,400 of $2,000 · $600 remaining",
+"t": "$1,400 / $2,000"
+},
+{
+"k": "num",
+"t": "$1,400"
+},
+{
+"k": "fc",
+"fc": "wa",
+"ty": "phone",
+"lab": "Copy Whatsapp Number +20 1101250110",
+"v": "+20 1101250110",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "CA60",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Omar Adel",
+"b": "#APP-2609945",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.adel@mail.com",
+"v": "omar.adel@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001242780",
+"v": "+20 1001242780",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fit",
+"items": [
+"Travel in Turkey"
+]
+},
+{
+"k": "txt",
+"t": "5 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Travel",
+"cls": "pill bg-primary-100 text-primary-1000"
+},
+{
+"k": "txt",
+"t": "7 Jan 2006",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "gender",
+"ty": "dd",
+"lab": "Edit Gender",
+"v": "Male",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Beginner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "app",
+"a": "Application 91% answered, status Submit to partner — change"
+},
+{
+"k": "inv",
+"tip": "Unpaid · $1,000 due",
+"t": "$1,000"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "wa",
+"ty": "phone",
+"lab": "Edit Whatsapp Number",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "CA70",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Rana Mansour",
+"b": "#APP-2609915",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email rana.mansour@mail.com",
+"v": "rana.mansour@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001244150",
+"v": "+20 1001244150",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fit",
+"items": [
+"Travel in Turkey"
+]
+},
+{
+"k": "txt",
+"t": "15 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Interview",
+"cls": "pill bg-primary-100 text-primary-1000"
+},
+{
+"k": "txt",
+"t": "17 Nov 2002",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "gender",
+"ty": "dd",
+"lab": "Edit Gender",
+"v": "Male",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Beginner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "VIP",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "app",
+"a": "Application 55% answered, status Return — change"
+},
+{
+"k": "inv",
+"tip": "Partially paid · $1,000 of $2,000 · $1,000 remaining",
+"t": "$1,000 / $2,000"
+},
+{
+"k": "num",
+"t": "$1,000"
+},
+{
+"k": "fc",
+"fc": "wa",
+"ty": "phone",
+"lab": "Copy Whatsapp Number +20 1101256330",
+"v": "+20 1101256330",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "CA80",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Yara Sabry",
+"b": "#APP-2609885",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email yara.sabry@mail.com",
+"v": "yara.sabry@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001245520",
+"v": "+20 1001245520",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fit",
+"items": [
+"Travel in Turkey"
+]
+},
+{
+"k": "txt",
+"t": "25 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Ticket",
+"cls": "pill bg-primary-100 text-primary-1000"
+},
+{
+"k": "txt",
+"t": "27 Sep 2005",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "gender",
+"ty": "dd",
+"lab": "Edit Gender",
+"v": "Male",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Beginner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Urgent",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "app",
+"a": "Application 18% answered, status Return — change"
+},
+{
+"k": "inv",
+"tip": "Partially paid · $700 of $1,000 · $300 remaining",
+"t": "$700 / $1,000"
+},
+{
+"k": "num",
+"t": "$700"
+},
+{
+"k": "fc",
+"fc": "wa",
+"ty": "phone",
+"lab": "Copy Whatsapp Number +20 1101259440",
+"v": "+20 1101259440",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "CA90",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Omar Fathy",
+"b": "#APP-2609855",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.fathy@mail.com",
+"v": "omar.fathy@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001246890",
+"v": "+20 1001246890",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fit",
+"items": [
+"Travel in Turkey"
+]
+},
+{
+"k": "txt",
+"t": "7 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Profile",
+"cls": "pill bg-primary-100 text-primary-1000"
+},
+{
+"k": "txt",
+"t": "10 Jul 2008",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "gender",
+"ty": "dd",
+"lab": "Edit Gender",
+"v": "Male",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Beginner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "app",
+"a": "Application 82% answered, status Under Review — change"
+},
+{
+"k": "inv",
+"tip": "Unpaid · $2,000 due",
+"t": "$2,000"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "wa",
+"ty": "phone",
+"lab": "Edit Whatsapp Number",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "CA100",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Rana Ibrahim",
+"b": "#APP-2609825",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email rana.ibrahim@mail.com",
+"v": "rana.ibrahim@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001248260",
+"v": "+20 1001248260",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fit",
+"items": [
+"Travel in Turkey"
+]
+},
+{
+"k": "txt",
+"t": "17 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Profile",
+"cls": "pill bg-primary-100 text-primary-1000"
+},
+{
+"k": "txt",
+"t": "20 May 2004",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "gender",
+"ty": "dd",
+"lab": "Edit Gender",
+"v": "Male",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Beginner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "VIP",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "app",
+"a": "Application 45% answered, status In progress — change"
+},
+{
+"k": "inv",
+"tip": "Partially paid · $500 of $1,000 · $500 remaining",
+"t": "$500 / $1,000"
+},
+{
+"k": "num",
+"t": "$500"
+},
+{
+"k": "fc",
+"fc": "wa",
+"ty": "phone",
+"lab": "Copy Whatsapp Number +20 1101265660",
+"v": "+20 1101265660",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "CA110",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Yara Shawky",
+"b": "#APP-2609795",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email yara.shawky@mail.com",
+"v": "yara.shawky@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001249630",
+"v": "+20 1001249630",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fit",
+"items": [
+"Travel in Turkey"
+]
+},
+{
+"k": "txt",
+"t": "27 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Travel",
+"cls": "pill bg-primary-100 text-primary-1000"
+},
+{
+"k": "txt",
+"t": "3 Mar 2007",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "gender",
+"ty": "dd",
+"lab": "Edit Gender",
+"v": "Male",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Beginner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Urgent",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "app",
+"a": "Application 9% answered, status Pending approval — change"
+},
+{
+"k": "inv",
+"tip": "Partially paid · $1,400 of $2,000 · $600 remaining",
+"t": "$1,400 / $2,000"
+},
+{
+"k": "num",
+"t": "$1,400"
+},
+{
+"k": "fc",
+"fc": "wa",
+"ty": "phone",
+"lab": "Copy Whatsapp Number +20 1101268770",
+"v": "+20 1101268770",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "CA120",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Omar Nabil",
+"b": "#APP-2609765",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.nabil@mail.com",
+"v": "omar.nabil@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001251000",
+"v": "+20 1001251000",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fit",
+"items": [
+"Travel in Turkey"
+]
+},
+{
+"k": "txt",
+"t": "9 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Visa",
+"cls": "pill bg-primary-100 text-primary-1000"
+},
+{
+"k": "txt",
+"t": "13 Jan 2003",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "gender",
+"ty": "dd",
+"lab": "Edit Gender",
+"v": "Male",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Beginner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "app",
+"a": "Application 73% answered, status Archive — change"
+},
+{
+"k": "inv",
+"tip": "Unpaid · $1,000 due",
+"t": "$1,000"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "wa",
+"ty": "phone",
+"lab": "Edit Whatsapp Number",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "CA130",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Rana Gaber",
+"b": "#APP-2609735",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email rana.gaber@mail.com",
+"v": "rana.gaber@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001252370",
+"v": "+20 1001252370",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fit",
+"items": [
+"Travel in Turkey"
+]
+},
+{
+"k": "txt",
+"t": "19 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Ticket",
+"cls": "pill bg-primary-100 text-primary-1000"
+},
+{
+"k": "txt",
+"t": "23 Nov 2006",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "gender",
+"ty": "dd",
+"lab": "Edit Gender",
+"v": "Male",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Beginner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Returning",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "app",
+"a": "Application 36% answered, status Withdraw — change"
+},
+{
+"k": "inv",
+"tip": "Partially paid · $1,000 of $2,000 · $1,000 remaining",
+"t": "$1,000 / $2,000"
+},
+{
+"k": "num",
+"t": "$1,000"
+},
+{
+"k": "fc",
+"fc": "wa",
+"ty": "phone",
+"lab": "Copy Whatsapp Number +20 1101274990",
+"v": "+20 1101274990",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "CA140",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Yara Naguib",
+"b": "#APP-2609705",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email yara.naguib@mail.com",
+"v": "yara.naguib@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001253740",
+"v": "+20 1001253740",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fit",
+"items": [
+"Travel in Turkey"
+]
+},
+{
+"k": "txt",
+"t": "1 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Ticket",
+"cls": "pill bg-primary-100 text-primary-1000"
+},
+{
+"k": "txt",
+"t": "6 Sep 2002",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "gender",
+"ty": "dd",
+"lab": "Edit Gender",
+"v": "Male",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Beginner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Docs missing",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "app",
+"a": "Application 100% answered, status Approve — change"
+},
+{
+"k": "inv",
+"tip": "Partially paid · $700 of $1,000 · $300 remaining",
+"t": "$700 / $1,000"
+},
+{
+"k": "num",
+"t": "$700"
+},
+{
+"k": "fc",
+"fc": "wa",
+"ty": "phone",
+"lab": "Copy Whatsapp Number +20 1101278100",
+"v": "+20 1101278100",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "CA150",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Omar Samir",
+"b": "#APP-2609675",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.samir@mail.com",
+"v": "omar.samir@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001255110",
+"v": "+20 1001255110",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fit",
+"items": [
+"Travel in Turkey"
+]
+},
+{
+"k": "txt",
+"t": "11 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Profile",
+"cls": "pill bg-primary-100 text-primary-1000"
+},
+{
+"k": "txt",
+"t": "16 Jul 2005",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "gender",
+"ty": "dd",
+"lab": "Edit Gender",
+"v": "Male",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Beginner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "app",
+"a": "Application 64% answered, status Pending approval — change"
+},
+{
+"k": "inv",
+"tip": "Unpaid · $2,000 due",
+"t": "$2,000"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "wa",
+"ty": "phone",
+"lab": "Edit Whatsapp Number",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "CA160",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Rana Zaki",
+"b": "#APP-2609645",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email rana.zaki@mail.com",
+"v": "rana.zaki@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001256480",
+"v": "+20 1001256480",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fit",
+"items": [
+"Travel in Turkey"
+]
+},
+{
+"k": "txt",
+"t": "21 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Travel",
+"cls": "pill bg-primary-100 text-primary-1000"
+},
+{
+"k": "txt",
+"t": "26 May 2008",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "gender",
+"ty": "dd",
+"lab": "Edit Gender",
+"v": "Male",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Beginner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "VIP",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "app",
+"a": "Application 27% answered, status Pending approval — change"
+},
+{
+"k": "inv",
+"tip": "Partially paid · $500 of $1,000 · $500 remaining",
+"t": "$500 / $1,000"
+},
+{
+"k": "num",
+"t": "$500"
+},
+{
+"k": "fc",
+"fc": "wa",
+"ty": "phone",
+"lab": "Copy Whatsapp Number +20 1101284320",
+"v": "+20 1101284320",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "CA170",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Yara Rizk",
+"b": "#APP-2609615",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email yara.rizk@mail.com",
+"v": "yara.rizk@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001257850",
+"v": "+20 1001257850",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fit",
+"items": [
+"Travel in Turkey"
+]
+},
+{
+"k": "txt",
+"t": "3 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Visa",
+"cls": "pill bg-primary-100 text-primary-1000"
+},
+{
+"k": "txt",
+"t": "9 Mar 2004",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "gender",
+"ty": "dd",
+"lab": "Edit Gender",
+"v": "Male",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Beginner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Urgent",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "app",
+"a": "Application 91% answered, status Submit to partner — change"
+},
+{
+"k": "inv",
+"tip": "Partially paid · $1,400 of $2,000 · $600 remaining",
+"t": "$1,400 / $2,000"
+},
+{
+"k": "num",
+"t": "$1,400"
+},
+{
+"k": "fc",
+"fc": "wa",
+"ty": "phone",
+"lab": "Copy Whatsapp Number +20 1101287430",
+"v": "+20 1101287430",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "CA180",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Omar Tarek",
+"b": "#APP-2609585",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.tarek@mail.com",
+"v": "omar.tarek@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001259220",
+"v": "+20 1001259220",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fit",
+"items": [
+"Travel in Turkey"
+]
+},
+{
+"k": "txt",
+"t": "13 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Interview",
+"cls": "pill bg-primary-100 text-primary-1000"
+},
+{
+"k": "txt",
+"t": "19 Jan 2007",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "gender",
+"ty": "dd",
+"lab": "Edit Gender",
+"v": "Male",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Beginner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "app",
+"a": "Application 55% answered, status Return — change"
+},
+{
+"k": "inv",
+"tip": "Unpaid · $1,000 due",
+"t": "$1,000"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "wa",
+"ty": "phone",
+"lab": "Edit Whatsapp Number",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "CA190",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Rana Saleh",
+"b": "#APP-2609555",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email rana.saleh@mail.com",
+"v": "rana.saleh@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001260590",
+"v": "+20 1001260590",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fit",
+"items": [
+"Travel in Turkey"
+]
+},
+{
+"k": "txt",
+"t": "23 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Ticket",
+"cls": "pill bg-primary-100 text-primary-1000"
+},
+{
+"k": "txt",
+"t": "2 Nov 2003",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "gender",
+"ty": "dd",
+"lab": "Edit Gender",
+"v": "Male",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Beginner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Returning",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "app",
+"a": "Application 18% answered, status Under Review — change"
+},
+{
+"k": "inv",
+"tip": "Partially paid · $1,000 of $2,000 · $1,000 remaining",
+"t": "$1,000 / $2,000"
+},
+{
+"k": "num",
+"t": "$1,000"
+},
+{
+"k": "fc",
+"fc": "wa",
+"ty": "phone",
+"lab": "Copy Whatsapp Number +20 1101293650",
+"v": "+20 1101293650",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "CA200",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Yara Helmy",
+"b": "#APP-2609525",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email yara.helmy@mail.com",
+"v": "yara.helmy@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001261960",
+"v": "+20 1001261960",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fit",
+"items": [
+"Travel in Turkey"
+]
+},
+{
+"k": "txt",
+"t": "5 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Profile",
+"cls": "pill bg-primary-100 text-primary-1000"
+},
+{
+"k": "txt",
+"t": "12 Sep 2006",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "gender",
+"ty": "dd",
+"lab": "Edit Gender",
+"v": "Male",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Beginner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Urgent",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "app",
+"a": "Application 82% answered, status Under Review — change"
+},
+{
+"k": "inv",
+"tip": "Partially paid · $700 of $1,000 · $300 remaining",
+"t": "$700 / $1,000"
+},
+{
+"k": "num",
+"t": "$700"
+},
+{
+"k": "fc",
+"fc": "wa",
+"ty": "phone",
+"lab": "Copy Whatsapp Number +20 1101296760",
+"v": "+20 1101296760",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "CA210",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Omar Mostafa",
+"b": "#APP-2609495",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.mostafa@mail.com",
+"v": "omar.mostafa@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001263330",
+"v": "+20 1001263330",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fit",
+"items": [
+"Travel in Turkey"
+]
+},
+{
+"k": "txt",
+"t": "15 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Profile",
+"cls": "pill bg-primary-100 text-primary-1000"
+},
+{
+"k": "txt",
+"t": "22 Jul 2002",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "gender",
+"ty": "dd",
+"lab": "Edit Gender",
+"v": "Male",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Beginner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "app",
+"a": "Application 45% answered, status In progress — change"
+},
+{
+"k": "inv",
+"tip": "Unpaid · $2,000 due",
+"t": "$2,000"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "wa",
+"ty": "phone",
+"lab": "Edit Whatsapp Number",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "CA220",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Rana Ramadan",
+"b": "#APP-2609465",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email rana.ramadan@mail.com",
+"v": "rana.ramadan@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001264700",
+"v": "+20 1001264700",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fit",
+"items": [
+"Travel in Turkey"
+]
+},
+{
+"k": "txt",
+"t": "25 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Visa",
+"cls": "pill bg-primary-100 text-primary-1000"
+},
+{
+"k": "txt",
+"t": "5 May 2005",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "gender",
+"ty": "dd",
+"lab": "Edit Gender",
+"v": "Male",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Beginner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Returning",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "app",
+"a": "Application 9% answered, status Archive — change"
+},
+{
+"k": "inv",
+"tip": "Partially paid · $500 of $1,000 · $500 remaining",
+"t": "$500 / $1,000"
+},
+{
+"k": "num",
+"t": "$500"
+},
+{
+"k": "fc",
+"fc": "wa",
+"ty": "phone",
+"lab": "Copy Whatsapp Number +20 1101302980",
+"v": "+20 1101302980",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "CA230",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Yara Kamal",
+"b": "#APP-2609435",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email yara.kamal@mail.com",
+"v": "yara.kamal@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001266070",
+"v": "+20 1001266070",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fit",
+"items": [
+"Travel in Turkey"
+]
+},
+{
+"k": "txt",
+"t": "7 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Interview",
+"cls": "pill bg-primary-100 text-primary-1000"
+},
+{
+"k": "txt",
+"t": "15 Mar 2008",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "gender",
+"ty": "dd",
+"lab": "Edit Gender",
+"v": "Male",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Beginner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Docs missing",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "app",
+"a": "Application 73% answered, status Withdraw — change"
+},
+{
+"k": "inv",
+"tip": "Partially paid · $1,400 of $2,000 · $600 remaining",
+"t": "$1,400 / $2,000"
+},
+{
+"k": "num",
+"t": "$1,400"
+},
+{
+"k": "fc",
+"fc": "wa",
+"ty": "phone",
+"lab": "Copy Whatsapp Number +20 1101306090",
+"v": "+20 1101306090",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "CA240",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Omar Hussein",
+"b": "#APP-2609405",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.hussein@mail.com",
+"v": "omar.hussein@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001267440",
+"v": "+20 1001267440",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fit",
+"items": [
+"Travel in Turkey"
+]
+},
+{
+"k": "txt",
+"t": "17 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Ticket",
+"cls": "pill bg-primary-100 text-primary-1000"
+},
+{
+"k": "txt",
+"t": "25 Jan 2004",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "gender",
+"ty": "dd",
+"lab": "Edit Gender",
+"v": "Male",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Beginner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "app",
+"a": "Application 36% answered, status Withdraw — change"
+},
+{
+"k": "inv",
+"tip": "Unpaid · $1,000 due",
+"t": "$1,000"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "fc",
+"fc": "wa",
+"ty": "phone",
+"lab": "Edit Whatsapp Number",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openPart"
+]
+}
+]
+}
+],
+"pager": "Showing 1-25 of 300 25 per page Go to page 1 2 … 12",
+"btns": [
+"Add"
+],
+"tabs": []
+}

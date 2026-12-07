@@ -1,0 +1,267 @@
+{
+"route": "accounting",
+"tab": "Products",
+"cols": [
+{
+"label": "Product",
+"w": 220,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Created",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Type",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Purchases",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Price ($)",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Actions",
+"w": 130,
+"sort": false,
+"dot": "",
+"ico": ""
+}
+],
+"rows": [
+{
+"id": "np_ProductCreatedTypePurchasesPriceActions-0",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Summer Work & Travel 2027",
+"b": "#PRG-2611",
+"cls": "cell text-grey-900",
+"cb": "text-xs text-grey-600"
+},
+{
+"k": "txt",
+"t": "06 Aug 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Program",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "268"
+},
+{
+"k": "num",
+"t": "2750.00"
+},
+{
+"k": "acts",
+"a": [
+"edit"
+],
+"act": [
+"toast"
+]
+}
+]
+},
+{
+"id": "np_ProductCreatedTypePurchasesPriceActions-1",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Camp Counselor 2027",
+"b": "#PRG-2612",
+"cls": "cell text-grey-900",
+"cb": "text-xs text-grey-600"
+},
+{
+"k": "txt",
+"t": "06 Aug 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Program",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "82"
+},
+{
+"k": "num",
+"t": "1450.00"
+},
+{
+"k": "acts",
+"a": [
+"edit"
+],
+"act": [
+"toast"
+]
+}
+]
+},
+{
+"id": "np_ProductCreatedTypePurchasesPriceActions-2",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Canada Visa Application",
+"b": "#PRG-2610",
+"cls": "cell text-grey-900",
+"cb": "text-xs text-grey-600"
+},
+{
+"k": "txt",
+"t": "25 Apr 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Program",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "11"
+},
+{
+"k": "num",
+"t": "120.00"
+},
+{
+"k": "acts",
+"a": [
+"edit"
+],
+"act": [
+"toast"
+]
+}
+]
+},
+{
+"id": "np_ProductCreatedTypePurchasesPriceActions-3",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "United Kingdom Visiting Visa",
+"b": "#PRG-2509",
+"cls": "cell text-grey-900",
+"cb": "text-xs text-grey-600"
+},
+{
+"k": "txt",
+"t": "01 Dec 2025",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Program",
+"cls": "cell"
+},
+{
+"k": "dash"
+},
+{
+"k": "num",
+"t": "60.00"
+},
+{
+"k": "acts",
+"a": [
+"edit"
+],
+"act": [
+"toast"
+]
+}
+]
+},
+{
+"id": "np_ProductCreatedTypePurchasesPriceActions-4",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Internship Asia",
+"b": "#PRG-2508",
+"cls": "cell text-grey-900",
+"cb": "text-xs text-grey-600"
+},
+{
+"k": "txt",
+"t": "31 Aug 2025",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Program",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "2"
+},
+{
+"k": "num",
+"t": "2250.00"
+},
+{
+"k": "acts",
+"a": [
+"edit"
+],
+"act": [
+"toast"
+]
+}
+]
+}
+],
+"pager": "Showing 1-5 of 5 25 per page 1",
+"btns": [
+"Add Product"
+],
+"tabs": [
+{
+"t": "Invoices",
+"on": false
+},
+{
+"t": "Payments",
+"on": false
+},
+{
+"t": "Products",
+"on": true
+}
+]
+}

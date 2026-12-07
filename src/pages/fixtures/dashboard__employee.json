@@ -1,0 +1,212 @@
+{
+"route": "dashboard",
+"tab": "Employee",
+"cols": [
+{
+"label": "Employee",
+"w": 220,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Role",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Leads",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Converted",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Open Tasks",
+"w": 172,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Avg Response",
+"w": 188,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+}
+],
+"rows": [
+{
+"id": "np_EmployeeRoleLeadsConvertedOpenTasksAvgResponse-0",
+"cls": "",
+"cells": [
+{
+"k": "who",
+"name": "Mohamed Ali",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "Sales",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "412"
+},
+{
+"k": "txt",
+"t": "14"
+},
+{
+"k": "txt",
+"t": "6"
+},
+{
+"k": "txt",
+"t": "1.1d",
+"cls": "cell"
+}
+]
+},
+{
+"id": "np_EmployeeRoleLeadsConvertedOpenTasksAvgResponse-1",
+"cls": "",
+"cells": [
+{
+"k": "who",
+"name": "Aya Alaa",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "Sales",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "355"
+},
+{
+"k": "txt",
+"t": "11"
+},
+{
+"k": "txt",
+"t": "4"
+},
+{
+"k": "txt",
+"t": "1.6d",
+"cls": "cell"
+}
+]
+},
+{
+"id": "np_EmployeeRoleLeadsConvertedOpenTasksAvgResponse-2",
+"cls": "",
+"cells": [
+{
+"k": "who",
+"name": "Saad Mohamed",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "Marketing",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "120"
+},
+{
+"k": "txt",
+"t": "4"
+},
+{
+"k": "txt",
+"t": "2"
+},
+{
+"k": "txt",
+"t": "2.0d",
+"cls": "cell"
+}
+]
+},
+{
+"id": "np_EmployeeRoleLeadsConvertedOpenTasksAvgResponse-3",
+"cls": "",
+"cells": [
+{
+"k": "who",
+"name": "Ahmed Mashaikh",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "Admin",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "48"
+},
+{
+"k": "txt",
+"t": "1"
+},
+{
+"k": "txt",
+"t": "1"
+},
+{
+"k": "txt",
+"t": "0.8d",
+"cls": "cell"
+}
+]
+}
+],
+"pager": "Showing 1-4 of 4 25 per page 1",
+"btns": [
+""
+],
+"tabs": [
+{
+"t": "Lead Management",
+"on": false
+},
+{
+"t": "Programs",
+"on": false
+},
+{
+"t": "Accounting",
+"on": false
+},
+{
+"t": "Employee",
+"on": true
+}
+]
+}

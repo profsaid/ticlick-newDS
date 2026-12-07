@@ -1,0 +1,2199 @@
+{
+"route": "sa/tracker",
+"tab": "",
+"cols": [
+{
+"label": "Student",
+"w": 220,
+"sort": true,
+"dot": "",
+"ico": "tc-student"
+},
+{
+"label": "Assigned to",
+"w": 180,
+"sort": true,
+"dot": "",
+"ico": "user-tick"
+},
+{
+"label": "Schools",
+"w": 220,
+"sort": true,
+"dot": "",
+"ico": "tc-schools-catalog"
+},
+{
+"label": "Countries",
+"w": 160,
+"sort": false,
+"dot": "",
+"ico": "global"
+},
+{
+"label": "English Level",
+"w": 195,
+"sort": true,
+"dot": "",
+"ico": "tc-english-level"
+},
+{
+"label": "Screening Interviews",
+"w": 230,
+"sort": false,
+"dot": "",
+"ico": "tc-embassy-interview"
+},
+{
+"label": "Appointments",
+"w": 188,
+"sort": true,
+"dot": "",
+"ico": "tc-appointment"
+},
+{
+"label": "Labels",
+"w": 160,
+"sort": false,
+"dot": "",
+"ico": "tag"
+},
+{
+"label": "Actions",
+"w": 130,
+"sort": false,
+"dot": "",
+"ico": ""
+}
+],
+"rows": [
+{
+"id": "ST0",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Omar Khaled",
+"b": "#APP-2610125",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "1",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+},
+{
+"k": "flags",
+"names": [
+"Germany"
+],
+"more": ""
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Beginner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "screen",
+"ty": "date",
+"lab": "Edit Screening Interviews",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "appt",
+"t": "16 June 2026",
+"color": "rgb(194, 120, 3)",
+"tip": "Pending Schedule"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Docs missing",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Edit",
+"Delete",
+"View"
+],
+"act": [
+"rowEdit",
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "ST3",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Mariam Lotfy",
+"b": "#APP-2610116",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "SM Saad Mohamed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+},
+{
+"k": "flags",
+"names": [
+"Italy"
+],
+"more": ""
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "screen",
+"ty": "date",
+"lab": "Edit Screening Interviews",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "appt",
+"t": "16 June 2026",
+"color": "rgb(150, 140, 170)",
+"tip": "No Show"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Urgent",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Edit",
+"Delete",
+"View"
+],
+"act": [
+"rowEdit",
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "ST6",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Hana Mansour",
+"b": "#APP-2610107",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "EM Ehab Mutaweaa",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+},
+{
+"k": "flags",
+"names": [
+"Ireland"
+],
+"more": ""
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Advanced",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "screen",
+"ty": "date",
+"lab": "Edit Screening Interviews",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "appt",
+"t": "16 June 2026",
+"color": "rgb(224, 36, 36)",
+"tip": "Declined Schedule"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Docs missing",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Edit",
+"Delete",
+"View"
+],
+"act": [
+"rowEdit",
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "ST8",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Salma Helmy",
+"b": "#APP-2610101",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "2",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+},
+{
+"k": "flags",
+"names": [
+"Germany"
+],
+"more": ""
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Beginner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "screen",
+"ty": "date",
+"lab": "Edit Screening Interviews",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "appt",
+"t": "16 June 2026",
+"color": "rgb(194, 120, 3)",
+"tip": "Pending Schedule"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "VIP",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Edit",
+"Delete",
+"View"
+],
+"act": [
+"rowEdit",
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "ST11",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Tamer Ramadan",
+"b": "#APP-2610092",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "1",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+},
+{
+"k": "flags",
+"names": [
+"Italy"
+],
+"more": ""
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "screen",
+"ty": "date",
+"lab": "Edit Screening Interviews",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "appt",
+"t": "16 June 2026",
+"color": "rgb(14, 159, 110)",
+"tip": "Confirmed Schedule"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "VIP",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Edit",
+"Delete",
+"View"
+],
+"act": [
+"rowEdit",
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "ST14",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Jana Hussein",
+"b": "#APP-2610083",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "1",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+},
+{
+"k": "flags",
+"names": [
+"Ireland"
+],
+"more": ""
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Advanced",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "screen",
+"ty": "date",
+"lab": "Edit Screening Interviews",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "appt",
+"t": "16 June 2026",
+"color": "rgb(194, 120, 3)",
+"tip": "Pending Schedule"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Returning",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Edit",
+"Delete",
+"View"
+],
+"act": [
+"rowEdit",
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "ST16",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Malak Sabry",
+"b": "#APP-2610077",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "Ahmad Al-Mashaikh",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+},
+{
+"k": "flags",
+"names": [
+"Germany"
+],
+"more": ""
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Beginner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "screen",
+"ty": "date",
+"lab": "Edit Screening Interviews",
+"v": "10 Dec 2026 · 10:00 AM",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "appt",
+"t": "16 June 2026",
+"color": "rgb(224, 36, 36)",
+"tip": "Declined Schedule"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Edit",
+"Delete",
+"View"
+],
+"act": [
+"rowEdit",
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "ST19",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Seif Ibrahim",
+"b": "#APP-2610068",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "AA Aya Alaa",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "2",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+},
+{
+"k": "flags",
+"names": [
+"Italy"
+],
+"more": ""
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "screen",
+"ty": "date",
+"lab": "Edit Screening Interviews",
+"v": "13 Dec 2026 · 3:30 PM",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "appt",
+"t": "16 June 2026",
+"color": "rgb(14, 159, 110)",
+"tip": "Confirmed Schedule"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Edit",
+"Delete",
+"View"
+],
+"act": [
+"rowEdit",
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "ST24",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Habiba Fouad",
+"b": "#APP-2610053",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "SM Saad Mohamed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "1",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+},
+{
+"k": "flags",
+"names": [
+"Germany"
+],
+"more": ""
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Beginner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "screen",
+"ty": "date",
+"lab": "Edit Screening Interviews",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "appt",
+"t": "16 June 2026",
+"color": "rgb(194, 120, 3)",
+"tip": "Pending Schedule"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Docs missing",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Edit",
+"Delete",
+"View"
+],
+"act": [
+"rowEdit",
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "ST27",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Fady Fares",
+"b": "#APP-2610044",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "EM Ehab Mutaweaa",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+},
+{
+"k": "flags",
+"names": [
+"Italy"
+],
+"more": ""
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "screen",
+"ty": "date",
+"lab": "Edit Screening Interviews",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "appt",
+"t": "16 June 2026",
+"color": "rgb(150, 140, 170)",
+"tip": "No Show"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Urgent",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Edit",
+"Delete",
+"View"
+],
+"act": [
+"rowEdit",
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "ST29",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Ahmed Shawky",
+"b": "#APP-2610038",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "2",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+},
+{
+"k": "flags",
+"names": [
+"France"
+],
+"more": ""
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Intermediate",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "screen",
+"ty": "date",
+"lab": "Edit Screening Interviews",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "appt",
+"t": "16 June 2026",
+"color": "rgb(14, 159, 110)",
+"tip": "Confirmed Schedule"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Returning",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Edit",
+"Delete",
+"View"
+],
+"act": [
+"rowEdit",
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "ST32",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Youssef Zaki",
+"b": "#APP-2610029",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "2",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+},
+{
+"k": "flags",
+"names": [
+"Germany"
+],
+"more": ""
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Beginner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "screen",
+"ty": "date",
+"lab": "Edit Screening Interviews",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "appt",
+"t": "16 June 2026",
+"color": "rgb(224, 36, 36)",
+"tip": "Declined Schedule"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Returning",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Edit",
+"Delete",
+"View"
+],
+"act": [
+"rowEdit",
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "ST34",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Karim Wagdy",
+"b": "#APP-2610023",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "EM Ehab Mutaweaa",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+},
+{
+"k": "flags",
+"names": [
+"Hungary"
+],
+"more": ""
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Advanced",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "screen",
+"ty": "date",
+"lab": "Edit Screening Interviews",
+"v": "10 Dec 2026 · 1:00 PM",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "appt",
+"t": "16 June 2026",
+"color": "rgb(194, 120, 3)",
+"tip": "Pending Schedule"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Edit",
+"Delete",
+"View"
+],
+"act": [
+"rowEdit",
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "ST37",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Ziad Yassin",
+"b": "#APP-2610014",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "Ahmad Al-Mashaikh",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+},
+{
+"k": "flags",
+"names": [
+"France"
+],
+"more": ""
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Intermediate",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "screen",
+"ty": "date",
+"lab": "Edit Screening Interviews",
+"v": "13 Dec 2026 · 11:30 AM",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "appt",
+"t": "16 June 2026",
+"color": "rgb(150, 140, 170)",
+"tip": "No Show"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Edit",
+"Delete",
+"View"
+],
+"act": [
+"rowEdit",
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "ST42",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Farah Rizk",
+"b": "#APP-2609999",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "1",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+},
+{
+"k": "flags",
+"names": [
+"Hungary"
+],
+"more": ""
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Advanced",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "screen",
+"ty": "date",
+"lab": "Edit Screening Interviews",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "appt",
+"t": "16 June 2026",
+"color": "rgb(224, 36, 36)",
+"tip": "Declined Schedule"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Docs missing",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Edit",
+"Delete",
+"View"
+],
+"act": [
+"rowEdit",
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "ST45",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Ali Saleh",
+"b": "#APP-2609990",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "SM Saad Mohamed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "1",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+},
+{
+"k": "flags",
+"names": [
+"France"
+],
+"more": ""
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Intermediate",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "screen",
+"ty": "date",
+"lab": "Edit Screening Interviews",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "appt",
+"t": "16 June 2026",
+"color": "rgb(14, 159, 110)",
+"tip": "Confirmed Schedule"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Urgent",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Edit",
+"Delete",
+"View"
+],
+"act": [
+"rowEdit",
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "ST50",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Yara Lotfy",
+"b": "#APP-2609975",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "2",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+},
+{
+"k": "flags",
+"names": [
+"Hungary"
+],
+"more": ""
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Advanced",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "screen",
+"ty": "date",
+"lab": "Edit Screening Interviews",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "appt",
+"t": "16 June 2026",
+"color": "rgb(194, 120, 3)",
+"tip": "Pending Schedule"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Returning",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Edit",
+"Delete",
+"View"
+],
+"act": [
+"rowEdit",
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "ST53",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Amr Mansour",
+"b": "#APP-2609966",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "2",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+},
+{
+"k": "flags",
+"names": [
+"France"
+],
+"more": ""
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Intermediate",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "screen",
+"ty": "date",
+"lab": "Edit Screening Interviews",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "appt",
+"t": "16 June 2026",
+"color": "rgb(150, 140, 170)",
+"tip": "No Show"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "VIP",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Edit",
+"Delete",
+"View"
+],
+"act": [
+"rowEdit",
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "ST55",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Mazen Helmy",
+"b": "#APP-2609960",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "EM Ehab Mutaweaa",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "1",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+},
+{
+"k": "flags",
+"names": [
+"Spain"
+],
+"more": ""
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "screen",
+"ty": "date",
+"lab": "Edit Screening Interviews",
+"v": "13 Dec 2026 · 3:30 PM",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "appt",
+"t": "16 June 2026",
+"color": "rgb(14, 159, 110)",
+"tip": "Confirmed Schedule"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Edit",
+"Delete",
+"View"
+],
+"act": [
+"rowEdit",
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "ST58",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Noha Ramadan",
+"b": "#APP-2609951",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "Ahmad Al-Mashaikh",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+},
+{
+"k": "flags",
+"names": [
+"Hungary"
+],
+"more": ""
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Advanced",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "screen",
+"ty": "date",
+"lab": "Edit Screening Interviews",
+"v": "4 Dec 2026 · 1:00 PM",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "appt",
+"t": "16 June 2026",
+"color": "rgb(194, 120, 3)",
+"tip": "Pending Schedule"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Edit",
+"Delete",
+"View"
+],
+"act": [
+"rowEdit",
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "ST63",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Mariam Shawky",
+"b": "#APP-2609936",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "2",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+},
+{
+"k": "flags",
+"names": [
+"Spain"
+],
+"more": ""
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "screen",
+"ty": "date",
+"lab": "Edit Screening Interviews",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "appt",
+"t": "16 June 2026",
+"color": "rgb(150, 140, 170)",
+"tip": "No Show"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Urgent",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Edit",
+"Delete",
+"View"
+],
+"act": [
+"rowEdit",
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "ST66",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Hana Gaber",
+"b": "#APP-2609927",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "SM Saad Mohamed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "1",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+},
+{
+"k": "flags",
+"names": [
+"Hungary"
+],
+"more": ""
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Advanced",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "screen",
+"ty": "date",
+"lab": "Edit Screening Interviews",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "appt",
+"t": "16 June 2026",
+"color": "rgb(224, 36, 36)",
+"tip": "Declined Schedule"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Docs missing",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Edit",
+"Delete",
+"View"
+],
+"act": [
+"rowEdit",
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "ST68",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Salma Ashraf",
+"b": "#APP-2609921",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "AA Aya Alaa",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+},
+{
+"k": "flags",
+"names": [
+"Netherlands"
+],
+"more": ""
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Beginner",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "screen",
+"ty": "date",
+"lab": "Edit Screening Interviews",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "appt",
+"t": "16 June 2026",
+"color": "rgb(194, 120, 3)",
+"tip": "Pending Schedule"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "VIP",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Edit",
+"Delete",
+"View"
+],
+"act": [
+"rowEdit",
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "ST71",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Tamer Hamdy",
+"b": "#APP-2609912",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+},
+{
+"k": "flags",
+"names": [
+"Spain"
+],
+"more": ""
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "screen",
+"ty": "date",
+"lab": "Edit Screening Interviews",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "appt",
+"t": "16 June 2026",
+"color": "rgb(14, 159, 110)",
+"tip": "Confirmed Schedule"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "VIP",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Edit",
+"Delete",
+"View"
+],
+"act": [
+"rowEdit",
+"rowDel",
+"openPart"
+]
+}
+]
+},
+{
+"id": "ST73",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Mostafa Fathy",
+"b": "#APP-2609906",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "SM Saad Mohamed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "1",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+},
+{
+"k": "flags",
+"names": [
+"United Kingdom"
+],
+"more": ""
+},
+{
+"k": "fc",
+"fc": "eng",
+"ty": "dd",
+"lab": "Edit English Level",
+"v": "Intermediate",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "screen",
+"ty": "date",
+"lab": "Edit Screening Interviews",
+"v": "13 Dec 2026 · 11:30 AM",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "appt",
+"t": "16 June 2026",
+"color": "rgb(150, 140, 170)",
+"tip": "No Show"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"Edit",
+"Delete",
+"View"
+],
+"act": [
+"rowEdit",
+"rowDel",
+"openPart"
+]
+}
+]
+}
+],
+"pager": "Showing 1-25 of 827 25 per page Go to page 1 2 … 34",
+"btns": [],
+"tabs": [
+{
+"t": "Profile 827",
+"on": true
+},
+{
+"t": "Shortlist 547",
+"on": false
+},
+{
+"t": "Applied 395",
+"on": false
+},
+{
+"t": "Offer 306",
+"on": false
+},
+{
+"t": "Visa 227",
+"on": false
+},
+{
+"t": "Travel 186",
+"on": false
+}
+]
+}

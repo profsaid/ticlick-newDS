@@ -1,0 +1,135 @@
+import type { ReactNode } from 'react';
+import { clsx } from 'clsx';
+import { Tag, TAG_TONES, type TagTone } from '@/components/atoms/Tag';
+import { NameAvatar } from '@/components/atoms/Avatar';
+import { IconButton } from '@/components/atoms/IconButton';
+import { Button } from '@/components/atoms/Button';
+import { EditableField, type FieldType } from '@/components/molecules/EditableField';
+import { InvoiceCell, type InvoiceState } from '@/components/molecules/InvoiceCell';
+import { PlacementCell, PLACEMENTS, type PlacementState } from '@/components/molecules/PlacementCell';
+import { ApplicationStatusCell, type ApplicationStatus } from '@/components/molecules/ApplicationStatusCell';
+import { AppointmentCell, type AppointmentState } from '@/components/organisms/DataTable/cells/AppointmentCell';
+import { NameCell, EmailCell, PhoneCell, AssigneeCell, PartnerCell, LabelsCell, NotesCell, StageCell, ActionsCell, CountryCell, SchoolCell } from '@/components/organisms/DataTable/cells';
+import { DocumentCell, type DocumentStatus } from '@/components/organisms/DataTable/cells/DocumentCell';
+import { FitList } from '@/components/organisms/DataTable/FitList';
+import type { DataTableColumn, TableRow } from '@/components/organisms/DataTable';
+
+/** One cell of a page table, as extracted from the prototype page by `fixtures/extract.py`. */
+export type CellDesc = { k: string; [key: string]: any }; // eslint-disable-line @typescript-eslint/no-explicit-any
+export interface FixtureCol { label: string; w: number; sort: boolean; ico: string; dot?: string }
+export interface FixtureRow { id: string; cls: string; cells: CellDesc[] }
+export interface TableFixture { route: string; tab: string; cols: FixtureCol[]; rows: FixtureRow[]; pager: string; btns: string[] }
+
+const dash = (t = '—') => <span className="text-grey-500">{t}</span>;
+const COUNTRY: Record<string, string> = { France: 'FR', Germany: 'DE', Hungary: 'HU', Ireland: 'IE', Italy: 'IT', Netherlands: 'NL', Spain: 'ES', 'United Kingdom': 'GB' };
+
+/** Tone of a Tag from the prototype's classes (`pill bg-green-100 text-green-500 …`) and the leftovers (`!h-7` …). */
+export function tagFrom(cls: string, text: ReactNode): ReactNode {
+  const toks = cls.split(/\s+/).filter(Boolean);
+  const tone = (Object.keys(TAG_TONES) as TagTone[]).find((t) => TAG_TONES[t].split(' ').every((x) => toks.includes(x)));
+  const used = new Set(['pill', ...(tone ? TAG_TONES[tone].split(' ') : [])]);
+  return <Tag tone={tone ?? 'grey'} className={toks.filter((x) => !used.has(x)).join(' ') || undefined}>{text}</Tag>;
+}
+
+function fieldCell(c: CellDesc): ReactNode {
+  const v: string = c.v === '—' ? '' : c.v;
+  switch (c.fc) {
+    case 'email': return <EmailCell value={v} />;
+    case 'phone': return <PhoneCell value={v || null} />;
+    case 'wa': return <PhoneCell value={v || null} label="Whatsapp Number" />;
+    case 'assigned': return <AssigneeCell value={v.replace(/^[A-Z]{2}\s/, '') || null} />;
+    case 'partner': return <PartnerCell value={v.replace(/^[A-Z]{2}\s/, '') || null} />;
+    case 'stage': return <StageCell stage={v} variant="editable" />;
+    case 'labels': return <LabelsCell value={v ? v.split(/\s*,\s*/) : []} />;
+    default: {
+      const label = String(c.lab || '').replace(/^(Edit|Copy) /, '');
+      const render = c.pcls ? () => tagFrom(c.pcls, v) : undefined;
+      return <EditableField type={c.ty as FieldType} label={label} value={v} render={render} />;
+    }
+  }
+}
+
+function actions(c: CellDesc): ReactNode {
+  const a: string[] = c.a;
+  const key = a.join('|');
+  if (key === 'Preview|Delete') return <ActionsCell variant="preview" />;
+  if (key === 'Upload a document|Preview|Delete') return <ActionsCell variant="preview" upload />;
+  if (key === 'Duplicate|Edit|Delete') return <ActionsCell variant="program" />;
+  if (key === 'Edit|Delete|View') return <ActionsCell variant="full" />;
+  if (key === 'Delete|View') return <ActionsCell variant="delete-view" />;
+  const ICON: Record<string, string> = { eye: 'v:eye', edit: 'v:edit', trash: 'v:trash', export: 'v:export' };
+  return (
+    <div className="flex items-center gap-1">
+      {a.map((n) => <IconButton key={n} variant="ghost" icon={ICON[n] ?? 'v:eye'} iconSize={18} iconColor={n === 'trash' ? 'var(--c-red-600)' : undefined} danger={n === 'trash'} aria-label={n} className="!p-1.5 !rounded-lg hover:!bg-primary-100 text-grey-700" />)}
+    </div>
+  );
+}
+
+/** Renders one extracted cell with the library's cell components. */
+export function renderCell(c: CellDesc): ReactNode {
+  switch (c.k) {
+    case 'txt': return <span className={c.cls || 'cell'}>{c.t}</span>;
+    case 'dash': return dash(c.t);
+    case 'muted': return <span className={c.cls}>{c.t}</span>;
+    case 'num': return <span className="tnum text-grey-900">{c.t}</span>;
+    case 'who': return (
+      <div className="flex items-center gap-2 min-w-0">
+        <NameAvatar name={c.name} />
+        <div className="leading-tight min-w-0"><div className="cell text-grey-900 truncate">{c.name}</div>{c.sub && <div className="text-xs text-grey-600">{c.sub}</div>}</div>
+      </div>
+    );
+    case 'pax': { const [code, ...st] = String(c.sub).split(' '); return <NameCell variant="participant" name={c.name} code={code} participantStatus={st.join(' ') || undefined} />; }
+    case 'two':
+      if (c.cls === 'cell text-grey-900' && c.cb === 'sub2') return <NameCell variant="plain" name={c.a} code={c.b} />;
+      return <div className="leading-tight min-w-0"><span className={c.cls}>{c.a}</span><div className={c.cb}>{c.b}</div></div>;
+    case 'pill': return tagFrom(c.cls, c.t);
+    case 'fc': return fieldCell(c);
+    case 'app': { const m = /(\d+)% answered, status (.+?) —/.exec(c.a) ?? []; return <ApplicationStatusCell status={(m[2] ?? 'Not started') as ApplicationStatus} percent={Number(m[1] ?? 0)} />; }
+    case 'doc': { const m = /^(.+?): (.+?)\. Show/.exec(c.a) ?? []; const [, why] = String(c.tip).split(' · '); const st = (m[2] ?? 'Not uploaded') as DocumentStatus; return <DocumentCell document={m[1] ?? ''} status={st} reason={st === 'Rejected' ? why : undefined} approvedAt={st === 'Approved' ? why : undefined} />; }
+    case 'inv': {
+      const [st, rest = ''] = String(c.tip).split(' · ');
+      const amt = Number((/\$([\d,]+)/.exec(rest) ?? [])[1]?.replace(/,/g, '') ?? 0);
+      if (st === 'Create invoice') return <InvoiceCell invoice="" />;
+      const total = /due/.test(rest) ? amt : amt;
+      return <InvoiceCell invoice={st as InvoiceState} total={total} paid={st === 'Paid' ? total : 0} name="" />;
+    }
+    case 'pl': return <PlacementCell state={c.t as PlacementState} approved={PLACEMENTS[0]} count={0} />;
+    case 'fit': return <FitList items={c.items} />;
+    case 'notes': { const n = parseInt(c.t, 10) || 0; const m = /Latest (.+) by (.+)$/.exec(c.tip ?? ''); return <NotesCell count={n} latest={m ? { on: m[1], by: m[2] } : undefined} />; }
+    case 'acts': return actions(c);
+    case 'flags': return <CountryCell codes={(c.names as string[]).map((n) => COUNTRY[n]).filter(Boolean)} />;
+    case 'cc': return <CountryCell code={COUNTRY[c.t]} />;
+    case 'school': return <SchoolCell school={c.name} city={String(c.city)} />;
+    case 'next': return <span className="inline-flex items-center gap-1"><Button size="36" className="!text-sm whitespace-nowrap">{c.t}</Button><IconButton icon="v:kebab" iconSize={18} aria-label="More actions for this application" size="36" radius="lg" /></span>;
+    case 'appt': { const st: AppointmentState = /yellow|C27803/i.test(c.color) ? 'pending' : /green|0E9F6E/i.test(c.color) ? 'confirmed' : /red|E02424/i.test(c.color) ? 'declined' : 'none'; return <AppointmentCell date={c.t} state={(({ 'Pending Schedule': 'pending', 'Confirmed Schedule': 'confirmed', 'Declined Schedule': 'declined', 'No Show': 'none' }) as Record<string, AppointmentState>)[c.tip] ?? st} />; }
+    case 'satog': return <span className="inline-flex items-center gap-2 min-w-0"><IconButton icon="v:chevR" iconSize={16} aria-label={c.name} size="32" radius="lg" className="shrink-0" /><div className="leading-tight min-w-0"><span className="cell text-grey-900">{c.a}</span><span className={c.cb}>{c.b}</span></div></span>;
+    default: return <span className="cell">{c.t}</span>;
+  }
+}
+
+export type FixtureTableRow = TableRow & { cells: CellDesc[] };
+
+/** Columns for a fixture: one per header, rendering the extracted cell. The first column is the sticky name column; `Actions` is `act`. */
+export function fixtureColumns(f: TableFixture): DataTableColumn<FixtureTableRow>[] {
+  return f.cols.map((c, i) => {
+    const act = c.label === 'Actions';
+    return {
+      key: act ? 'act' : `c${i}`,
+      label: c.dot ? <span className="inline-flex items-center gap-1.5"><span className={c.dot} />{c.label}</span> : c.label,
+      title: c.label,
+      width: c.w,
+      sortable: c.sort,
+      filter: i === 0 ? false : undefined,
+      render: (r: FixtureTableRow) => renderCell(r.cells[i]),
+      text: (r: FixtureTableRow) => { const x = r.cells[i]; return String(x.t ?? x.name ?? x.a ?? x.v ?? x.names ?? ''); },
+    } as DataTableColumn<FixtureTableRow>;
+  });
+}
+export const fixtureRows = (f: TableFixture): FixtureTableRow[] => f.rows.map((r) => ({ id: r.id, cells: r.cells, ...(r.cls.includes('dup') ? { dup: true } : {}) }));
+export { clsx };
+
+/** Tabs of a fixture page (`.tabrow` text `Pending review 800`) as `Tabs` items. */
+export function fixtureTabs(f: { tabs?: Array<{ t: string; on: boolean }> }): { items: Array<{ label: string; count?: string }>; active: string } {
+  const items = (f.tabs ?? []).map(({ t }) => { const m = /^(.*?)\s+(\d[\d,]*)$/.exec(t); return m ? { label: m[1], count: m[2] } : { label: t }; });
+  return { items, active: (f.tabs ?? []).map((x, i) => (x.on ? items[i].label : '')).find(Boolean) ?? items[0]?.label };
+}

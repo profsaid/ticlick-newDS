@@ -1,0 +1,313 @@
+{
+"route": "system-users",
+"tab": "Roles",
+"cols": [
+{
+"label": "Role",
+"w": 220,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Type",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Users",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Created At",
+"w": 172,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Actions",
+"w": 130,
+"sort": false,
+"dot": "",
+"ico": ""
+}
+],
+"rows": [
+{
+"id": "np_RoleTypeUsersCreatedAtActions-0",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "Admin",
+"cls": "cell text-grey-900"
+},
+{
+"k": "txt",
+"t": "Staff",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "10"
+},
+{
+"k": "txt",
+"t": "31 Jul 2025",
+"cls": "cell"
+},
+{
+"k": "acts",
+"a": [
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "np_RoleTypeUsersCreatedAtActions-1",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "Accountant",
+"cls": "cell text-grey-900"
+},
+{
+"k": "txt",
+"t": "Staff",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "1"
+},
+{
+"k": "txt",
+"t": "31 Jul 2025",
+"cls": "cell"
+},
+{
+"k": "acts",
+"a": [
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "np_RoleTypeUsersCreatedAtActions-2",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "Staff",
+"cls": "cell text-grey-900"
+},
+{
+"k": "txt",
+"t": "Staff",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "0"
+},
+{
+"k": "txt",
+"t": "31 Jul 2025",
+"cls": "cell"
+},
+{
+"k": "acts",
+"a": [
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "np_RoleTypeUsersCreatedAtActions-3",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "Partner",
+"cls": "cell text-grey-900"
+},
+{
+"k": "txt",
+"t": "Partner",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "2"
+},
+{
+"k": "txt",
+"t": "31 Jul 2025",
+"cls": "cell"
+},
+{
+"k": "acts",
+"a": [
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "np_RoleTypeUsersCreatedAtActions-4",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "Sales",
+"cls": "cell text-grey-900"
+},
+{
+"k": "txt",
+"t": "Staff",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "6"
+},
+{
+"k": "txt",
+"t": "31 Jul 2025",
+"cls": "cell"
+},
+{
+"k": "acts",
+"a": [
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "np_RoleTypeUsersCreatedAtActions-5",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "Admission",
+"cls": "cell text-grey-900"
+},
+{
+"k": "txt",
+"t": "Staff",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "0"
+},
+{
+"k": "txt",
+"t": "31 Jul 2025",
+"cls": "cell"
+},
+{
+"k": "acts",
+"a": [
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "np_RoleTypeUsersCreatedAtActions-6",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "Marketing",
+"cls": "cell text-grey-900"
+},
+{
+"k": "txt",
+"t": "Staff",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "2"
+},
+{
+"k": "txt",
+"t": "31 Jul 2025",
+"cls": "cell"
+},
+{
+"k": "acts",
+"a": [
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast"
+]
+}
+]
+}
+],
+"pager": "Showing 1-7 of 7 25 per page 1",
+"btns": [
+"Add Role"
+],
+"tabs": [
+{
+"t": "Staff 19",
+"on": false
+},
+{
+"t": "Partners 2",
+"on": false
+},
+{
+"t": "Roles & Permissions",
+"on": true
+}
+]
+}

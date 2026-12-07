@@ -1,0 +1,3860 @@
+{
+"route": "tracker",
+"tab": "",
+"cols": [
+{
+"label": "Participant",
+"w": 240,
+"sort": true,
+"dot": "",
+"ico": "tc-student"
+},
+{
+"label": "Email",
+"w": 230,
+"sort": true,
+"dot": "",
+"ico": "sms"
+},
+{
+"label": "Phone Number",
+"w": 220,
+"sort": true,
+"dot": "",
+"ico": "call"
+},
+{
+"label": "Assigned to",
+"w": 190,
+"sort": true,
+"dot": "",
+"ico": "user-tick"
+},
+{
+"label": "Partner",
+"w": 190,
+"sort": true,
+"dot": "",
+"ico": "tc-partner"
+},
+{
+"label": "Stage",
+"w": 220,
+"sort": true,
+"dot": "",
+"ico": "tc-stages"
+},
+{
+"label": "Reached at",
+"w": 172,
+"sort": true,
+"dot": "",
+"ico": "calendar-tick"
+},
+{
+"label": "Notes",
+"w": 120,
+"sort": false,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Sponsor",
+"w": 150,
+"sort": true,
+"dot": "",
+"ico": "tc-sponsor"
+},
+{
+"label": "Enrolled date",
+"w": 195,
+"sort": true,
+"dot": "",
+"ico": "calendar-tick"
+},
+{
+"label": "Labels",
+"w": 170,
+"sort": false,
+"dot": "",
+"ico": "tag"
+},
+{
+"label": "Invoice",
+"w": 240,
+"sort": true,
+"dot": "",
+"ico": "receipt-item"
+},
+{
+"label": "Program Start & End Date",
+"w": 280,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Placement",
+"w": 260,
+"sort": false,
+"dot": "",
+"ico": "tc-placement"
+},
+{
+"label": "Visa status",
+"w": 180,
+"sort": true,
+"dot": "",
+"ico": "tc-visa"
+},
+{
+"label": "Last update",
+"w": 200,
+"sort": true,
+"dot": "",
+"ico": "clock"
+},
+{
+"label": "Application",
+"w": 230,
+"sort": false,
+"dot": "",
+"ico": "tc-application"
+},
+{
+"label": "Passport",
+"w": 150,
+"sort": false,
+"dot": "",
+"ico": "tc-passport"
+},
+{
+"label": "Photo",
+"w": 150,
+"sort": false,
+"dot": "",
+"ico": "gallery"
+},
+{
+"label": "Actions",
+"w": 110,
+"sort": false,
+"dot": "",
+"ico": ""
+}
+],
+"rows": [
+{
+"id": "PX0",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Omar Khaled",
+"sub": "#12699",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.khaled@mail.com",
+"v": "omar.khaled@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1044331656",
+"v": "+20 1044331656",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "EC Elif Campus German",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "txt",
+"t": "22 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "notes",
+"t": "Add",
+"tip": ""
+},
+{
+"k": "txt",
+"t": "CIEE",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "25 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Paid · $2,878",
+"t": "$2,878"
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-green-100 text-green-700 hover:ring-2 hover:ring-green-200 whitespace-nowrap"
+},
+{
+"k": "pl",
+"t": "Unassigned",
+"tip": "No placements assigned yet",
+"cls": "pill !h-7 gap-1 bg-grey-100 text-grey-700 pl-pill"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "Today",
+"b": "Stage changed to Profile",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 9% answered, status In progress — change"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Rejected. Show details",
+"tip": "Rejected · Expired passport"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"Delete"
+],
+"act": [
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX40",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Rana Said",
+"sub": "#12659",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-pink-100 text-pink-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email rana.said@mail.com",
+"v": "rana.said@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1044648416",
+"v": "+20 1044648416",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "AA Aya Alaa",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "EC Elif Campus German",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "txt",
+"t": "22 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "notes",
+"t": "Add",
+"tip": ""
+},
+{
+"k": "txt",
+"t": "CIEE",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "25 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Returning",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Unpaid · $2,878 due",
+"t": "$2,878"
+},
+{
+"k": "raw",
+"t": "Add dates",
+"html": "<button type=\"button\" class=\"text-sm font-medium text-primary-1000 hover:underline inline-flex items-center gap-1\" data-act=\"dateAct\" data-id=\"PX40\" data-dk=\"start\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 20 20\" fill=\"currentColor\" style=\"color:#5B31AA;\" data-ic=\"add\" aria-hidden=\"true\"><path d=\"M15 10.625H5C4.65833 10.625 4.375 10.3417 4.375 10C4.375 "
+},
+{
+"k": "pl",
+"t": "Unassigned",
+"tip": "No placements assigned yet",
+"cls": "pill !h-7 gap-1 bg-grey-100 text-grey-700 pl-pill"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "12 days ago",
+"b": "Invoice paid",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 64% answered, status Approve — change"
+},
+{
+"k": "doc",
+"a": "Passport: Notified. Show details",
+"tip": "Notified"
+},
+{
+"k": "doc",
+"a": "Photo: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"Delete"
+],
+"act": [
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX50",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Yara Lotfy",
+"sub": "#12649 Withdrawal",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-primary-100 text-primary-1000"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email yara.lotfy@mail.com",
+"v": "yara.lotfy@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1044727606",
+"v": "+20 1044727606",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "TG Travel Gates",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "txt",
+"t": "12 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "inv",
+"tip": "Latest 5 Dec 2026 by Travel Gates",
+"t": "1 note"
+},
+{
+"k": "dash",
+"t": "–"
+},
+{
+"k": "txt",
+"t": "15 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Docs missing",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Partially paid · $1,200 of $2,878 · $1,678 remaining",
+"t": "$1,200 / $2,878"
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
+},
+{
+"k": "pl",
+"t": "Waiting approval",
+"tip": "3 placements chosen — review and approve one",
+"cls": "pill !h-7 gap-1 bg-yellow-100 text-yellow-800 pl-pill"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "45 days ago",
+"b": "Passport approved",
+"cls": "cell text-red-600",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 27% answered, status Pending approval — change"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"Delete"
+],
+"act": [
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX90",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Omar Fathy",
+"sub": "#12609",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-blue-100 text-blue-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.fathy@mail.com",
+"v": "omar.fathy@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1045044366",
+"v": "+20 1045044366",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "EM Ehab Mutaweaa",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "TG Travel Gates",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "txt",
+"t": "12 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "notes",
+"t": "Add",
+"tip": ""
+},
+{
+"k": "dash",
+"t": "–"
+},
+{
+"k": "txt",
+"t": "15 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Paid · $2,878",
+"t": "$2,878"
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-red-100 text-red-600 hover:ring-2 hover:ring-red-200 whitespace-nowrap"
+},
+{
+"k": "pl",
+"t": "Approved",
+"tip": "",
+"cls": "pill !h-7 bg-green-100 text-green-700 cursor-default"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "6 days ago",
+"b": "Note added",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 82% answered, status Under Review — change"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Rejected. Show details",
+"tip": "Rejected · Expired passport"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"Delete"
+],
+"act": [
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX100",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Rana Ibrahim",
+"sub": "#12599",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-pink-100 text-pink-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email rana.ibrahim@mail.com",
+"v": "rana.ibrahim@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1045123556",
+"v": "+20 1045123556",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "Ahmad Al-Mashaikh",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "GB Global Bridge",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "txt",
+"t": "22 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "notes",
+"t": "Add",
+"tip": ""
+},
+{
+"k": "txt",
+"t": "CIEE",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "05 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "VIP",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Unpaid · $2,878 due",
+"t": "$2,878"
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
+},
+{
+"k": "pl",
+"t": "Rejected",
+"tip": "All 3 placements were rejected",
+"cls": "pill !h-7 gap-1 bg-red-100 text-red-600 pl-pill"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "34 days ago",
+"b": "Invoice paid",
+"cls": "cell text-red-600",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 45% answered, status In progress — change"
+},
+{
+"k": "doc",
+"a": "Passport: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 13 Nov 2026"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"Delete"
+],
+"act": [
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX150",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Omar Samir",
+"sub": "#12549",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-blue-100 text-blue-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.samir@mail.com",
+"v": "omar.samir@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1045519506",
+"v": "+20 1045519506",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "SM Saad Mohamed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "C CIEE",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "txt",
+"t": "12 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "notes",
+"t": "Add",
+"tip": ""
+},
+{
+"k": "dash",
+"t": "–"
+},
+{
+"k": "txt",
+"t": "25 Sept 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Paid · $2,878",
+"t": "$2,878"
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-green-100 text-green-700 hover:ring-2 hover:ring-green-200 whitespace-nowrap"
+},
+{
+"k": "pl",
+"t": "Approved",
+"tip": "",
+"cls": "pill !h-7 bg-green-100 text-green-700 cursor-default"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "21 days ago",
+"b": "Note added",
+"cls": "cell text-yellow-600",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 64% answered, status Pending approval — change"
+},
+{
+"k": "doc",
+"a": "Passport: Notified. Show details",
+"tip": "Notified"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 13 Nov 2026"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"Delete"
+],
+"act": [
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX200",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Yara Helmy",
+"sub": "#12499",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-primary-100 text-primary-1000"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email yara.helmy@mail.com",
+"v": "yara.helmy@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1045915456",
+"v": "+20 1045915456",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "EC Elif Campus German",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "txt",
+"t": "22 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "inv",
+"tip": "Latest 4 Dec 2026 by Elif Campus German",
+"t": "1 note"
+},
+{
+"k": "txt",
+"t": "CIEE",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "25 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Urgent",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Create invoice",
+"t": ""
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
+},
+{
+"k": "pl",
+"t": "Selecting",
+"tip": "The participant is choosing their 3 preferred placements",
+"cls": "pill !h-7 bg-blue-100 text-blue-700"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "12 days ago",
+"b": "Appointment booked",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 82% answered, status Under Review — change"
+},
+{
+"k": "doc",
+"a": "Passport: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "doc",
+"a": "Photo: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"Delete"
+],
+"act": [
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX210",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Omar Mostafa",
+"sub": "#12489",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.mostafa@mail.com",
+"v": "omar.mostafa@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1045994646",
+"v": "+20 1045994646",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "TG Travel Gates",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "txt",
+"t": "12 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "notes",
+"t": "Add",
+"tip": ""
+},
+{
+"k": "dash",
+"t": "–"
+},
+{
+"k": "txt",
+"t": "15 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Paid · $2,878",
+"t": "$2,878"
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-green-100 text-green-700 hover:ring-2 hover:ring-green-200 whitespace-nowrap"
+},
+{
+"k": "pl",
+"t": "Approved",
+"tip": "",
+"cls": "pill !h-7 bg-green-100 text-green-700 cursor-default"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "45 days ago",
+"b": "Note added",
+"cls": "cell text-red-600",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 45% answered, status In progress — change"
+},
+{
+"k": "doc",
+"a": "Passport: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Photo: Notified. Show details",
+"tip": "Notified"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"Delete"
+],
+"act": [
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX250",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Rana Fouad",
+"sub": "#12449",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-pink-100 text-pink-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email rana.fouad@mail.com",
+"v": "rana.fouad@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1046311406",
+"v": "+20 1046311406",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "AA Aya Alaa",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "TG Travel Gates",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "txt",
+"t": "12 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "notes",
+"t": "Add",
+"tip": ""
+},
+{
+"k": "dash",
+"t": "–"
+},
+{
+"k": "txt",
+"t": "15 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "VIP",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Unpaid · $2,878 due",
+"t": "$2,878"
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
+},
+{
+"k": "pl",
+"t": "Rejected",
+"tip": "All 3 placements were rejected",
+"cls": "pill !h-7 gap-1 bg-red-100 text-red-600 pl-pill"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "6 days ago",
+"b": "Document uploaded",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 100% answered, status Approve — change"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Notified. Show details",
+"tip": "Notified"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"Delete"
+],
+"act": [
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX260",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Yara Ashraf",
+"sub": "#12439",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email yara.ashraf@mail.com",
+"v": "yara.ashraf@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1046390596",
+"v": "+20 1046390596",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "GB Global Bridge",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "txt",
+"t": "22 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "inv",
+"tip": "Latest 2 Dec 2026 by Global Bridge",
+"t": "1 note"
+},
+{
+"k": "txt",
+"t": "CIEE",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "05 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Urgent",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Partially paid · $1,200 of $2,878 · $1,678 remaining",
+"t": "$1,200 / $2,878"
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
+},
+{
+"k": "pl",
+"t": "Waiting approval",
+"tip": "3 placements chosen — review and approve one",
+"cls": "pill !h-7 gap-1 bg-yellow-100 text-yellow-800 pl-pill"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "34 days ago",
+"b": "Appointment booked",
+"cls": "cell text-red-600",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 64% answered, status Pending approval — change"
+},
+{
+"k": "doc",
+"a": "Passport: Rejected. Show details",
+"tip": "Rejected · Photo is blurry"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 13 Nov 2026"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"Delete"
+],
+"act": [
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX300",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Omar Essam",
+"sub": "#12399",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.essam@mail.com",
+"v": "omar.essam@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1046707356",
+"v": "+20 1046707356",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "EM Ehab Mutaweaa",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "GB Global Bridge",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "txt",
+"t": "22 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "inv",
+"tip": "Latest 7 Dec 2026 by Ahmad Al-Mashaikh",
+"t": "2 notes"
+},
+{
+"k": "txt",
+"t": "CIEE",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "05 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Paid · $2,878",
+"t": "$2,878"
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-red-100 text-red-600 hover:ring-2 hover:ring-red-200 whitespace-nowrap"
+},
+{
+"k": "pl",
+"t": "Approved",
+"tip": "",
+"cls": "pill !h-7 bg-green-100 text-green-700 cursor-default"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "3 days ago",
+"b": "Stage changed to Profile",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 18% answered, status Under Review — change"
+},
+{
+"k": "doc",
+"a": "Passport: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Photo: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"Delete"
+],
+"act": [
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX310",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Rana Yassin",
+"sub": "#12389",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-blue-100 text-blue-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email rana.yassin@mail.com",
+"v": "rana.yassin@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1046786546",
+"v": "+20 1046786546",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "Ahmad Al-Mashaikh",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "C CIEE",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "txt",
+"t": "12 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "notes",
+"t": "Add",
+"tip": ""
+},
+{
+"k": "dash",
+"t": "–"
+},
+{
+"k": "txt",
+"t": "25 Sept 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Returning",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Unpaid · $2,878 due",
+"t": "$2,878"
+},
+{
+"k": "raw",
+"t": "Add dates",
+"html": "<button type=\"button\" class=\"text-sm font-medium text-primary-1000 hover:underline inline-flex items-center gap-1\" data-act=\"dateAct\" data-id=\"PX310\" data-dk=\"start\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 20 20\" fill=\"currentColor\" style=\"color:#5B31AA;\" data-ic=\"add\" aria-hidden=\"true\"><path d=\"M15 10.625H5C4.65833 10.625 4.375 10.3417 4.375 10C4.375"
+},
+{
+"k": "pl",
+"t": "Rejected",
+"tip": "All 3 placements were rejected",
+"cls": "pill !h-7 gap-1 bg-red-100 text-red-600 pl-pill"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "21 days ago",
+"b": "Document uploaded",
+"cls": "cell text-yellow-600",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 82% answered, status In progress — change"
+},
+{
+"k": "doc",
+"a": "Passport: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "doc",
+"a": "Photo: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"Delete"
+],
+"act": [
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX360",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Omar Mansour",
+"sub": "#12339",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-teal-100 text-teal-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.mansour@mail.com",
+"v": "omar.mansour@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1047182496",
+"v": "+20 1047182496",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "SM Saad Mohamed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "EC Elif Campus German",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "txt",
+"t": "22 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "notes",
+"t": "Add",
+"tip": ""
+},
+{
+"k": "txt",
+"t": "CIEE",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "25 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Paid · $2,878",
+"t": "$2,878"
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-green-100 text-green-700 hover:ring-2 hover:ring-green-200 whitespace-nowrap"
+},
+{
+"k": "pl",
+"t": "Unassigned",
+"tip": "No placements assigned yet",
+"cls": "pill !h-7 gap-1 bg-grey-100 text-grey-700 pl-pill"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "12 days ago",
+"b": "Stage changed to Profile",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 100% answered, status Approve — change"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Rejected. Show details",
+"tip": "Rejected · Expired passport"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"Delete"
+],
+"act": [
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX410",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Yara Fathy",
+"sub": "#12289",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-teal-100 text-teal-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email yara.fathy@mail.com",
+"v": "yara.fathy@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1047578446",
+"v": "+20 1047578446",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "TG Travel Gates",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "txt",
+"t": "12 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "inv",
+"tip": "Latest 3 Dec 2026 by Travel Gates",
+"t": "2 notes"
+},
+{
+"k": "dash",
+"t": "–"
+},
+{
+"k": "txt",
+"t": "15 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Docs missing",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Create invoice",
+"t": ""
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
+},
+{
+"k": "pl",
+"t": "Waiting approval",
+"tip": "3 placements chosen — review and approve one",
+"cls": "pill !h-7 gap-1 bg-yellow-100 text-yellow-800 pl-pill"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "6 days ago",
+"b": "Passport approved",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 18% answered, status Under Review — change"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"Delete"
+],
+"act": [
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX420",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Omar Gaber",
+"sub": "#12279",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-teal-100 text-teal-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.gaber@mail.com",
+"v": "omar.gaber@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1047657636",
+"v": "+20 1047657636",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "GB Global Bridge",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "txt",
+"t": "22 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "notes",
+"t": "Add",
+"tip": ""
+},
+{
+"k": "txt",
+"t": "CIEE",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "05 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Paid · $2,878",
+"t": "$2,878"
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-green-100 text-green-700 hover:ring-2 hover:ring-green-200 whitespace-nowrap"
+},
+{
+"k": "pl",
+"t": "Approved",
+"tip": "",
+"cls": "pill !h-7 bg-green-100 text-green-700 cursor-default"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "34 days ago",
+"b": "Stage changed to Profile",
+"cls": "cell text-red-600",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 82% answered, status In progress — change"
+},
+{
+"k": "doc",
+"a": "Passport: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 13 Nov 2026"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"Delete"
+],
+"act": [
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX460",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Rana Rizk",
+"sub": "#12239",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-blue-100 text-blue-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email rana.rizk@mail.com",
+"v": "rana.rizk@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1047974396",
+"v": "+20 1047974396",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "AA Aya Alaa",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "GB Global Bridge",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "txt",
+"t": "22 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "notes",
+"t": "Add",
+"tip": ""
+},
+{
+"k": "txt",
+"t": "CIEE",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "05 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Returning",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Unpaid · $2,878 due",
+"t": "$2,878"
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
+},
+{
+"k": "pl",
+"t": "Rejected",
+"tip": "All 3 placements were rejected",
+"cls": "pill !h-7 gap-1 bg-red-100 text-red-600 pl-pill"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "3 days ago",
+"b": "Invoice paid",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 36% answered, status Approve — change"
+},
+{
+"k": "doc",
+"a": "Passport: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 13 Nov 2026"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"Delete"
+],
+"act": [
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX470",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Yara Samir",
+"sub": "#12229",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-teal-100 text-teal-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email yara.samir@mail.com",
+"v": "yara.samir@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1048053586",
+"v": "+20 1048053586",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "C CIEE",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "txt",
+"t": "12 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "inv",
+"tip": "Latest 1 Dec 2026 by CIEE",
+"t": "1 note"
+},
+{
+"k": "dash",
+"t": "–"
+},
+{
+"k": "txt",
+"t": "25 Sept 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Docs missing",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Partially paid · $1,200 of $2,878 · $1,678 remaining",
+"t": "$1,200 / $2,878"
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
+},
+{
+"k": "pl",
+"t": "Waiting approval",
+"tip": "3 placements chosen — review and approve one",
+"cls": "pill !h-7 gap-1 bg-yellow-100 text-yellow-800 pl-pill"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "21 days ago",
+"b": "Passport approved",
+"cls": "cell text-yellow-600",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 100% answered, status Pending approval — change"
+},
+{
+"k": "doc",
+"a": "Passport: Notified. Show details",
+"tip": "Notified"
+},
+{
+"k": "doc",
+"a": "Photo: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"Delete"
+],
+"act": [
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX510",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Omar Ramadan",
+"sub": "#12189 Withdrawal",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-pink-100 text-pink-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.ramadan@mail.com",
+"v": "omar.ramadan@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1048370346",
+"v": "+20 1048370346",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "EM Ehab Mutaweaa",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "C CIEE",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "txt",
+"t": "12 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "notes",
+"t": "Add",
+"tip": ""
+},
+{
+"k": "dash",
+"t": "–"
+},
+{
+"k": "txt",
+"t": "25 Sept 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Paid · $2,878",
+"t": "$2,878"
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-red-100 text-red-600 hover:ring-2 hover:ring-red-200 whitespace-nowrap"
+},
+{
+"k": "pl",
+"t": "Approved",
+"tip": "",
+"cls": "pill !h-7 bg-green-100 text-green-700 cursor-default"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "Yesterday",
+"b": "Note added",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 55% answered, status Under Review — change"
+},
+{
+"k": "doc",
+"a": "Passport: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 13 Nov 2026"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"Delete"
+],
+"act": [
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX520",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Rana Kamal",
+"sub": "#12179",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-blue-100 text-blue-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email rana.kamal@mail.com",
+"v": "rana.kamal@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1048449536",
+"v": "+20 1048449536",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "Ahmad Al-Mashaikh",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "EC Elif Campus German",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "txt",
+"t": "22 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "inv",
+"tip": "Latest 7 Dec 2026 by Ehab Mutaweaa",
+"t": "2 notes"
+},
+{
+"k": "txt",
+"t": "CIEE",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "25 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "VIP",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Unpaid · $2,878 due",
+"t": "$2,878"
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
+},
+{
+"k": "pl",
+"t": "Unassigned",
+"tip": "No placements assigned yet",
+"cls": "pill !h-7 gap-1 bg-grey-100 text-grey-700 pl-pill"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "12 days ago",
+"b": "Invoice paid",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 18% answered, status Under Review — change"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Notified. Show details",
+"tip": "Notified"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"Delete"
+],
+"act": [
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX570",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Omar Hamdy",
+"sub": "#12129 Canceled",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-primary-100 text-primary-1000"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.hamdy@mail.com",
+"v": "omar.hamdy@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1048845486",
+"v": "+20 1048845486",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "SM Saad Mohamed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "TG Travel Gates",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "txt",
+"t": "12 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "notes",
+"t": "Add",
+"tip": ""
+},
+{
+"k": "dash",
+"t": "–"
+},
+{
+"k": "txt",
+"t": "15 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Paid · $2,878",
+"t": "$2,878"
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-green-100 text-green-700 hover:ring-2 hover:ring-green-200 whitespace-nowrap"
+},
+{
+"k": "pl",
+"t": "Approved",
+"tip": "",
+"cls": "pill !h-7 bg-green-100 text-green-700 cursor-default"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "6 days ago",
+"b": "Note added",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 36% answered, status Approve — change"
+},
+{
+"k": "doc",
+"a": "Passport: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Photo: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"Delete"
+],
+"act": [
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX620",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Yara Essam",
+"sub": "#12079",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-blue-100 text-blue-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email yara.essam@mail.com",
+"v": "yara.essam@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1049241436",
+"v": "+20 1049241436",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "GB Global Bridge",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "txt",
+"t": "22 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "inv",
+"tip": "Latest 2 Dec 2026 by Global Bridge",
+"t": "1 note"
+},
+{
+"k": "txt",
+"t": "CIEE",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "05 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Urgent",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Create invoice",
+"t": ""
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
+},
+{
+"k": "pl",
+"t": "Waiting approval",
+"tip": "3 placements chosen — review and approve one",
+"cls": "pill !h-7 gap-1 bg-yellow-100 text-yellow-800 pl-pill"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "3 days ago",
+"b": "Appointment booked",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 55% answered, status Under Review — change"
+},
+{
+"k": "doc",
+"a": "Passport: Rejected. Show details",
+"tip": "Rejected · Photo is blurry"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 13 Nov 2026"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"Delete"
+],
+"act": [
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX630",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Omar Lotfy",
+"sub": "#12069",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-teal-100 text-teal-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.lotfy@mail.com",
+"v": "omar.lotfy@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1049320626",
+"v": "+20 1049320626",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "C CIEE",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "txt",
+"t": "12 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "inv",
+"tip": "Latest 3 Dec 2026 by Aya Alaa",
+"t": "2 notes"
+},
+{
+"k": "dash",
+"t": "–"
+},
+{
+"k": "txt",
+"t": "25 Sept 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Paid · $2,878",
+"t": "$2,878"
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-green-100 text-green-700 hover:ring-2 hover:ring-green-200 whitespace-nowrap"
+},
+{
+"k": "pl",
+"t": "Approved",
+"tip": "",
+"cls": "pill !h-7 bg-green-100 text-green-700 cursor-default"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "21 days ago",
+"b": "Note added",
+"cls": "cell text-yellow-600",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 18% answered, status In progress — change"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Rejected. Show details",
+"tip": "Rejected · Expired passport"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"Delete"
+],
+"act": [
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX670",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Rana Adel",
+"sub": "#12029",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-teal-100 text-teal-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email rana.adel@mail.com",
+"v": "rana.adel@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1049637386",
+"v": "+20 1049637386",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "AA Aya Alaa",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "C CIEE",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "txt",
+"t": "12 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "inv",
+"tip": "Latest 7 Dec 2026 by Ahmad Al-Mashaikh",
+"t": "2 notes"
+},
+{
+"k": "dash",
+"t": "–"
+},
+{
+"k": "txt",
+"t": "25 Sept 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "VIP",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Unpaid · $2,878 due",
+"t": "$2,878"
+},
+{
+"k": "raw",
+"t": "Add dates",
+"html": "<button type=\"button\" class=\"text-sm font-medium text-primary-1000 hover:underline inline-flex items-center gap-1\" data-act=\"dateAct\" data-id=\"PX670\" data-dk=\"start\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 20 20\" fill=\"currentColor\" style=\"color:#5B31AA;\" data-ic=\"add\" aria-hidden=\"true\"><path d=\"M15 10.625H5C4.65833 10.625 4.375 10.3417 4.375 10C4.375"
+},
+{
+"k": "pl",
+"t": "Rejected",
+"tip": "All 3 placements were rejected",
+"cls": "pill !h-7 gap-1 bg-red-100 text-red-600 pl-pill"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "Yesterday",
+"b": "Document uploaded",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 73% answered, status Approve — change"
+},
+{
+"k": "doc",
+"a": "Passport: Notified. Show details",
+"tip": "Notified"
+},
+{
+"k": "doc",
+"a": "Photo: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"Delete"
+],
+"act": [
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX680",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Yara Mansour",
+"sub": "#12019",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-primary-100 text-primary-1000"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email yara.mansour@mail.com",
+"v": "yara.mansour@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1049716576",
+"v": "+20 1049716576",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "EC Elif Campus German",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "txt",
+"t": "22 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "inv",
+"tip": "Latest 30 Nov 2026 by Elif Campus German",
+"t": "1 note"
+},
+{
+"k": "txt",
+"t": "CIEE",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "25 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Urgent",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Partially paid · $1,200 of $2,878 · $1,678 remaining",
+"t": "$1,200 / $2,878"
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
+},
+{
+"k": "pl",
+"t": "Selecting",
+"tip": "The participant is choosing their 3 preferred placements",
+"cls": "pill !h-7 bg-blue-100 text-blue-700"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "12 days ago",
+"b": "Appointment booked",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 36% answered, status Approve — change"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"Delete"
+],
+"act": [
+"pvOpen",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PX720",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Omar Naguib",
+"sub": "#11979",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-blue-100 text-blue-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.naguib@mail.com",
+"v": "omar.naguib@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1050033336",
+"v": "+20 1050033336",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "EM Ehab Mutaweaa",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "EC Elif Campus German",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "txt",
+"t": "22 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "notes",
+"t": "Add",
+"tip": ""
+},
+{
+"k": "txt",
+"t": "CIEE",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "25 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Paid · $2,878",
+"t": "$2,878"
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-red-100 text-red-600 hover:ring-2 hover:ring-red-200 whitespace-nowrap"
+},
+{
+"k": "pl",
+"t": "Unassigned",
+"tip": "No placements assigned yet",
+"cls": "pill !h-7 gap-1 bg-grey-100 text-grey-700 pl-pill"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "Today",
+"b": "Stage changed to Profile",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 91% answered, status Return — change"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Rejected. Show details",
+"tip": "Rejected · Expired passport"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"Delete"
+],
+"act": [
+"pvOpen",
+"rowDel"
+]
+}
+]
+}
+],
+"pager": "Showing 1-25 of 102 25 per page Go to page 1 2 … 5",
+"btns": [],
+"tabs": [
+{
+"t": "Profile 102",
+"on": true
+},
+{
+"t": "Ticket 72",
+"on": false
+},
+{
+"t": "Interview 54",
+"on": false
+},
+{
+"t": "Visa 42",
+"on": false
+},
+{
+"t": "Travel 30",
+"on": false
+}
+]
+}

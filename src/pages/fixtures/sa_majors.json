@@ -1,0 +1,1319 @@
+{
+"route": "sa/majors",
+"tab": "",
+"cols": [
+{
+"label": "Major",
+"w": 250,
+"sort": true,
+"dot": "",
+"ico": "tc-course"
+},
+{
+"label": "School",
+"w": 280,
+"sort": true,
+"dot": "",
+"ico": "tc-schools-catalog"
+},
+{
+"label": "Tuition / year",
+"w": 203,
+"sort": true,
+"dot": "",
+"ico": "tc-tuition-fee"
+},
+{
+"label": "Next intake",
+"w": 180,
+"sort": true,
+"dot": "",
+"ico": "tc-intake"
+},
+{
+"label": "Application Fees",
+"w": 218,
+"sort": true,
+"dot": "",
+"ico": "tc-tuition-fee"
+},
+{
+"label": "Applications",
+"w": 188,
+"sort": true,
+"dot": "",
+"ico": "tc-application"
+},
+{
+"label": "Actions",
+"w": 110,
+"sort": false,
+"dot": "",
+"ico": ""
+}
+],
+"rows": [
+{
+"id": "MJ00",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "MSc Mechanical Engineering",
+"b": "Master",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "school",
+"abbr": "TUM",
+"name": "Technical University of Munich",
+"city": "Germany"
+},
+{
+"k": "txt",
+"t": "€0 / year",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "September 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "€75",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "0",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openMajor"
+]
+}
+]
+},
+{
+"id": "MJ01",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "MSc Computer Science",
+"b": "Master",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "school",
+"abbr": "TUM",
+"name": "Technical University of Munich",
+"city": "Germany"
+},
+{
+"k": "txt",
+"t": "€1,500 / year",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "February 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "£0",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openMajor"
+]
+}
+]
+},
+{
+"id": "MJ02",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "MSc Electrical Engineering",
+"b": "Master",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "school",
+"abbr": "TUM",
+"name": "Technical University of Munich",
+"city": "Germany"
+},
+{
+"k": "txt",
+"t": "£18,000 / year",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "October 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "€150",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "6",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openMajor"
+]
+}
+]
+},
+{
+"id": "MJ03",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "MSc Data Science",
+"b": "Master",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "school",
+"abbr": "TUM",
+"name": "Technical University of Munich",
+"city": "Germany"
+},
+{
+"k": "txt",
+"t": "€6,200 / year",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "September 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "€75",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "0",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openMajor"
+]
+}
+]
+},
+{
+"id": "MJ10",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "MSc Mechanical Engineering",
+"b": "Master",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "school",
+"abbr": "RAU",
+"name": "RWTH Aachen University",
+"city": "Germany"
+},
+{
+"k": "txt",
+"t": "€1,500 / year",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "February 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "£0",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "1",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openMajor"
+]
+}
+]
+},
+{
+"id": "MJ11",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "MSc Electrical Engineering",
+"b": "Master",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "school",
+"abbr": "RAU",
+"name": "RWTH Aachen University",
+"city": "Germany"
+},
+{
+"k": "txt",
+"t": "£18,000 / year",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "October 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "€150",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openMajor"
+]
+}
+]
+},
+{
+"id": "MJ12",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "MSc Computer Science",
+"b": "Master",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "school",
+"abbr": "RAU",
+"name": "RWTH Aachen University",
+"city": "Germany"
+},
+{
+"k": "txt",
+"t": "€6,200 / year",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "September 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "€75",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "7",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openMajor"
+]
+}
+]
+},
+{
+"id": "MJ20",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "MSc Computer Science",
+"b": "Master",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "school",
+"abbr": "TUB",
+"name": "Technische Universität Berlin",
+"city": "Germany"
+},
+{
+"k": "txt",
+"t": "£18,000 / year",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "October 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "€150",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "2",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openMajor"
+]
+}
+]
+},
+{
+"id": "MJ21",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "MSc Mechanical Engineering",
+"b": "Master",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "school",
+"abbr": "TUB",
+"name": "Technische Universität Berlin",
+"city": "Germany"
+},
+{
+"k": "txt",
+"t": "€6,200 / year",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "September 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "€75",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "5",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openMajor"
+]
+}
+]
+},
+{
+"id": "MJ22",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "MA International Relations",
+"b": "Master",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "school",
+"abbr": "TUB",
+"name": "Technische Universität Berlin",
+"city": "Germany"
+},
+{
+"k": "txt",
+"t": "€0 / year",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "February 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "£0",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "8",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openMajor"
+]
+}
+]
+},
+{
+"id": "MJ30",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "MSc Electrical Engineering",
+"b": "Master",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "school",
+"abbr": "KIT",
+"name": "Karlsruhe Institute of Technology",
+"city": "Germany"
+},
+{
+"k": "txt",
+"t": "€6,200 / year",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "September 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "€75",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openMajor"
+]
+}
+]
+},
+{
+"id": "MJ31",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "MSc Mechanical Engineering",
+"b": "Master",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "school",
+"abbr": "KIT",
+"name": "Karlsruhe Institute of Technology",
+"city": "Germany"
+},
+{
+"k": "txt",
+"t": "€0 / year",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "February 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "£0",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "6",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openMajor"
+]
+}
+]
+},
+{
+"id": "MJ32",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "MSc Computer Science",
+"b": "Master",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "school",
+"abbr": "KIT",
+"name": "Karlsruhe Institute of Technology",
+"city": "Germany"
+},
+{
+"k": "txt",
+"t": "€1,500 / year",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "October 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "€150",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "0",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openMajor"
+]
+}
+]
+},
+{
+"id": "MJ40",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "MSc Data Science",
+"b": "Master",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "school",
+"abbr": "LM",
+"name": "LMU Munich",
+"city": "Germany"
+},
+{
+"k": "txt",
+"t": "€0 / year",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "February 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "£0",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openMajor"
+]
+}
+]
+},
+{
+"id": "MJ41",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "MSc Finance",
+"b": "Master",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "school",
+"abbr": "LM",
+"name": "LMU Munich",
+"city": "Germany"
+},
+{
+"k": "txt",
+"t": "€1,500 / year",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "October 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "€150",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "7",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openMajor"
+]
+}
+]
+},
+{
+"id": "MJ42",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "MA International Relations",
+"b": "Master",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "school",
+"abbr": "LM",
+"name": "LMU Munich",
+"city": "Germany"
+},
+{
+"k": "txt",
+"t": "£18,000 / year",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "September 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "€75",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "1",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openMajor"
+]
+}
+]
+},
+{
+"id": "MJ50",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "MSc Computer Science",
+"b": "Master",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "school",
+"abbr": "HU",
+"name": "Heidelberg University",
+"city": "Germany"
+},
+{
+"k": "txt",
+"t": "€1,500 / year",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "October 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "€150",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "5",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openMajor"
+]
+}
+]
+},
+{
+"id": "MJ51",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "MA International Relations",
+"b": "Master",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "school",
+"abbr": "HU",
+"name": "Heidelberg University",
+"city": "Germany"
+},
+{
+"k": "txt",
+"t": "£18,000 / year",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "September 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "€75",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "8",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openMajor"
+]
+}
+]
+},
+{
+"id": "MJ52",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "MSc Data Science",
+"b": "Master",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "school",
+"abbr": "HU",
+"name": "Heidelberg University",
+"city": "Germany"
+},
+{
+"k": "txt",
+"t": "€6,200 / year",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "February 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "£0",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "2",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openMajor"
+]
+}
+]
+},
+{
+"id": "MJ60",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "MSc Mechanical Engineering",
+"b": "Master",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "school",
+"abbr": "UM",
+"name": "The University of Manchester",
+"city": "United Kingdom"
+},
+{
+"k": "txt",
+"t": "£18,000 / year",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "September 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "€75",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "6",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openMajor"
+]
+}
+]
+},
+{
+"id": "MJ61",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "MBA",
+"b": "Master",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "school",
+"abbr": "UM",
+"name": "The University of Manchester",
+"city": "United Kingdom"
+},
+{
+"k": "txt",
+"t": "€6,200 / year",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "February 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "£0",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "0",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openMajor"
+]
+}
+]
+},
+{
+"id": "MJ62",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "BSc Computer Science",
+"b": "Bachelor",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "school",
+"abbr": "UM",
+"name": "The University of Manchester",
+"city": "United Kingdom"
+},
+{
+"k": "txt",
+"t": "€0 / year",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "October 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "€150",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openMajor"
+]
+}
+]
+},
+{
+"id": "MJ63",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "BSc Business Administration",
+"b": "Bachelor",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "school",
+"abbr": "UM",
+"name": "The University of Manchester",
+"city": "United Kingdom"
+},
+{
+"k": "txt",
+"t": "€1,500 / year",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "September 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "€75",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "6",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openMajor"
+]
+}
+]
+},
+{
+"id": "MJ64",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Foundation Year in Engineering",
+"b": "Foundation",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "school",
+"abbr": "UM",
+"name": "The University of Manchester",
+"city": "United Kingdom"
+},
+{
+"k": "txt",
+"t": "£18,000 / year",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "February 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "£0",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "0",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openMajor"
+]
+}
+]
+},
+{
+"id": "MJ70",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "MSc Computer Science",
+"b": "Master",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "school",
+"abbr": "ICL",
+"name": "Imperial College London",
+"city": "United Kingdom"
+},
+{
+"k": "txt",
+"t": "€6,200 / year",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "February 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "£0",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "7",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openMajor"
+]
+}
+]
+}
+],
+"pager": "Showing 1-25 of 380 25 per page Go to page 1 2 … 16",
+"btns": [],
+"tabs": [
+{
+"t": "Schools 100",
+"on": false
+},
+{
+"t": "Majors 380",
+"on": true
+}
+]
+}

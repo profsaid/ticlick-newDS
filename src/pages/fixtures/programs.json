@@ -1,0 +1,1420 @@
+{
+"route": "programs",
+"tab": "",
+"cols": [
+{
+"label": "Program",
+"w": 230,
+"sort": true,
+"dot": "",
+"ico": "tc-program-catalog"
+},
+{
+"label": "Status",
+"w": 160,
+"sort": true,
+"dot": "",
+"ico": "status"
+},
+{
+"label": "Start Date",
+"w": 172,
+"sort": true,
+"dot": "",
+"ico": "calendar"
+},
+{
+"label": "Deadline",
+"w": 160,
+"sort": true,
+"dot": "",
+"ico": "tc-deadline"
+},
+{
+"label": "Num of Stages",
+"w": 195,
+"sort": true,
+"dot": "",
+"ico": "tc-stages"
+},
+{
+"label": "Responses",
+"w": 165,
+"sort": true,
+"dot": "",
+"ico": "message-question"
+},
+{
+"label": "Partners",
+"w": 160,
+"sort": true,
+"dot": "",
+"ico": "tc-partner"
+},
+{
+"label": "Actions",
+"w": 140,
+"sort": false,
+"dot": "",
+"ico": ""
+}
+],
+"rows": [
+{
+"id": "PE0",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Travel in Turkey",
+"b": "#PRG-2610",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "txt",
+"t": "01 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "01 Apr 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "4"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "pill",
+"t": "0",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PE1",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "WT USA",
+"b": "#PRG-2609",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "8"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "pill",
+"t": "1",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PE2",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "English in UK",
+"b": "#PRG-2608",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "txt",
+"t": "03 Mar 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "07 Jul 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "3"
+},
+{
+"k": "pill",
+"t": "6",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "pill",
+"t": "0",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PE3",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Internship",
+"b": "#PRG-2607",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Draft",
+"cls": "pill bg-grey-100 text-grey-700"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "8"
+},
+{
+"k": "pill",
+"t": "7",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "pill",
+"t": "2",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PE4",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Camp Counselor",
+"b": "#PRG-2606",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "txt",
+"t": "05 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "13 Apr 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "14"
+},
+{
+"k": "pill",
+"t": "23",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "pill",
+"t": "1",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PE5",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Summer Work & Travel",
+"b": "#PRG-2605",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "15"
+},
+{
+"k": "pill",
+"t": "22",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "pill",
+"t": "1",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PE6",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Au Pair USA",
+"b": "#PRG-2604",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "txt",
+"t": "07 Mar 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "19 Jul 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "6"
+},
+{
+"k": "pill",
+"t": "11",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PE7",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Teach Abroad",
+"b": "#PRG-2603",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Closed",
+"cls": "pill bg-red-100 text-red-600"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "5"
+},
+{
+"k": "pill",
+"t": "8",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "pill",
+"t": "0",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PE8",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Volunteer in Spain",
+"b": "#PRG-2602",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Draft",
+"cls": "pill bg-grey-100 text-grey-700"
+},
+{
+"k": "txt",
+"t": "09 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "25 Apr 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "7"
+},
+{
+"k": "pill",
+"t": "0",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "pill",
+"t": "1",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PE9",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Hospitality in Dubai",
+"b": "#PRG-2601",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Closed",
+"cls": "pill bg-red-100 text-red-600"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "9"
+},
+{
+"k": "pill",
+"t": "15",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "pill",
+"t": "2",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PE10",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Ski Resort Jobs",
+"b": "#PRG-2600",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "txt",
+"t": "11 Mar 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "03 Jul 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "4"
+},
+{
+"k": "pill",
+"t": "10",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "pill",
+"t": "0",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PE11",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Summer Camp Canada",
+"b": "#PRG-2599",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "8"
+},
+{
+"k": "pill",
+"t": "47",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "pill",
+"t": "1",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PE12",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Farm Stay Australia",
+"b": "#PRG-2598",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "txt",
+"t": "13 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "09 Apr 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "3"
+},
+{
+"k": "pill",
+"t": "84",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "pill",
+"t": "0",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PE13",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Hotel Internship Malta",
+"b": "#PRG-2597",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "8"
+},
+{
+"k": "pill",
+"t": "121",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "pill",
+"t": "2",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PE14",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Teach English in Korea",
+"b": "#PRG-2596",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Draft",
+"cls": "pill bg-grey-100 text-grey-700"
+},
+{
+"k": "txt",
+"t": "15 Mar 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "15 Jul 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "14"
+},
+{
+"k": "pill",
+"t": "158",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "pill",
+"t": "1",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PE15",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Work & Travel Japan",
+"b": "#PRG-2595",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "15"
+},
+{
+"k": "pill",
+"t": "15",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "pill",
+"t": "1",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PE16",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Au Pair Germany",
+"b": "#PRG-2594",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "txt",
+"t": "17 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "21 Apr 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "6"
+},
+{
+"k": "pill",
+"t": "52",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PE17",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Volunteer in Ghana",
+"b": "#PRG-2593",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "5"
+},
+{
+"k": "pill",
+"t": "89",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "pill",
+"t": "0",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PE18",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Marine Conservation Bali",
+"b": "#PRG-2592",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "txt",
+"t": "19 Mar 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "27 Jul 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "7"
+},
+{
+"k": "pill",
+"t": "126",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "pill",
+"t": "1",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PE19",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Language Exchange France",
+"b": "#PRG-2591",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "9"
+},
+{
+"k": "pill",
+"t": "163",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "pill",
+"t": "2",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PE20",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Internship in Berlin",
+"b": "#PRG-2590",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Closed",
+"cls": "pill bg-red-100 text-red-600"
+},
+{
+"k": "txt",
+"t": "21 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "05 Apr 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "4"
+},
+{
+"k": "pill",
+"t": "20",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "pill",
+"t": "0",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PE21",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Hospitality in Qatar",
+"b": "#PRG-2589",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "8"
+},
+{
+"k": "pill",
+"t": "57",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "pill",
+"t": "1",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PE22",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Theme Park USA",
+"b": "#PRG-2588",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "txt",
+"t": "23 Mar 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "11 Jul 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "3"
+},
+{
+"k": "pill",
+"t": "94",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "pill",
+"t": "0",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PE23",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Gap Year New Zealand",
+"b": "#PRG-2587",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "8"
+},
+{
+"k": "pill",
+"t": "131",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "pill",
+"t": "2",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PE24",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Youth Leadership Camp",
+"b": "#PRG-2586",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "txt",
+"t": "25 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "17 Apr 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "14"
+},
+{
+"k": "pill",
+"t": "168",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "pill",
+"t": "1",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+}
+],
+"pager": "Showing 1-25 of 40 25 per page Go to page 1 2",
+"btns": [
+"Add"
+],
+"tabs": []
+}

@@ -1,0 +1,406 @@
+{
+"route": "reminders",
+"tab": "All reminders",
+"cols": [
+{
+"label": "Recipient",
+"w": 220,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Program",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "tc-program-catalog"
+},
+{
+"label": "Channel",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "message-text"
+},
+{
+"label": "Reminder Name",
+"w": 195,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Reminder Type",
+"w": 195,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Sent At",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Status",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Actions",
+"w": 130,
+"sort": false,
+"dot": "",
+"ico": ""
+}
+],
+"rows": [
+{
+"id": "np_RecipientProgramChannelReminderNameReminderTypeS-0",
+"cls": "",
+"cells": [
+{
+"k": "who",
+"name": "Omar Khaled",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "Summer Work & Travel 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "WhatsApp",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Payment due",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Other rules",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "25 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Delivered",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"export"
+],
+"act": [
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "np_RecipientProgramChannelReminderNameReminderTypeS-1",
+"cls": "",
+"cells": [
+{
+"k": "who",
+"name": "Lina Fathy",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "Camp Counselor 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "WhatsApp",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Payment due",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Other rules",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "24 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Failed",
+"cls": "pill bg-red-100 text-red-600"
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"export"
+],
+"act": [
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "np_RecipientProgramChannelReminderNameReminderTypeS-2",
+"cls": "",
+"cells": [
+{
+"k": "who",
+"name": "Youssef Tarek",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "Summer Work & Travel 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "WhatsApp",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Payment due",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Other rules",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "23 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Read",
+"cls": "pill bg-primary-100 text-primary-1000"
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"export"
+],
+"act": [
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "np_RecipientProgramChannelReminderNameReminderTypeS-3",
+"cls": "",
+"cells": [
+{
+"k": "who",
+"name": "Mariam Haddad",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "Camp Counselor 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Email",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Interview reminder",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Other rules",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "22 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Delivered",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"export"
+],
+"act": [
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "np_RecipientProgramChannelReminderNameReminderTypeS-4",
+"cls": "",
+"cells": [
+{
+"k": "who",
+"name": "Karim Said",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "Summer Work & Travel 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "WhatsApp",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Payment due",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Other rules",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "21 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Failed",
+"cls": "pill bg-red-100 text-red-600"
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"export"
+],
+"act": [
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "np_RecipientProgramChannelReminderNameReminderTypeS-5",
+"cls": "",
+"cells": [
+{
+"k": "who",
+"name": "Salma Ibrahim",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "Camp Counselor 2027",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "WhatsApp",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Payment due",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Other rules",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "20 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Scheduled",
+"cls": "pill bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"export"
+],
+"act": [
+"toast",
+"toast"
+]
+}
+]
+}
+],
+"pager": "Showing 1-6 of 6 25 per page 1",
+"btns": [
+"New Reminder"
+],
+"tabs": [
+{
+"t": "Overview",
+"on": false
+},
+{
+"t": "All reminders",
+"on": true
+},
+{
+"t": "Templates",
+"on": false
+}
+]
+}

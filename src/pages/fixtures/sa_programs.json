@@ -1,0 +1,1374 @@
+{
+"route": "sa/programs",
+"tab": "",
+"cols": [
+{
+"label": "Program",
+"w": 250,
+"sort": true,
+"dot": "",
+"ico": "tc-program-catalog"
+},
+{
+"label": "Status",
+"w": 160,
+"sort": true,
+"dot": "",
+"ico": "status"
+},
+{
+"label": "Schools",
+"w": 220,
+"sort": true,
+"dot": "",
+"ico": "tc-schools-catalog"
+},
+{
+"label": "Countries",
+"w": 160,
+"sort": false,
+"dot": "",
+"ico": "global"
+},
+{
+"label": "Num of Stages",
+"w": 195,
+"sort": true,
+"dot": "",
+"ico": "tc-stages"
+},
+{
+"label": "Responses",
+"w": 165,
+"sort": true,
+"dot": "",
+"ico": "message-question"
+},
+{
+"label": "Actions",
+"w": 140,
+"sort": false,
+"dot": "",
+"ico": ""
+}
+],
+"rows": [
+{
+"id": "PS0",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Engineering in Germany",
+"b": "#PRG-2504",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "pill",
+"t": "20",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "flags",
+"names": [
+"Germany"
+],
+"more": ""
+},
+{
+"k": "txt",
+"t": "6"
+},
+{
+"k": "pill",
+"t": "34",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PS1",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Business in the UK",
+"b": "#PRG-2503",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "pill",
+"t": "23",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "flags",
+"names": [
+"United Kingdom",
+"Ireland"
+],
+"more": ""
+},
+{
+"k": "txt",
+"t": "6"
+},
+{
+"k": "pill",
+"t": "12",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PS2",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Medicine in Hungary",
+"b": "#PRG-2502",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "flags",
+"names": [
+"Hungary"
+],
+"more": ""
+},
+{
+"k": "txt",
+"t": "5"
+},
+{
+"k": "pill",
+"t": "9",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PS3",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Design in Italy",
+"b": "#PRG-2501",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Draft",
+"cls": "pill bg-grey-100 text-grey-700"
+},
+{
+"k": "pill",
+"t": "30",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "flags",
+"names": [
+"Italy",
+"France",
+"Spain"
+],
+"more": ""
+},
+{
+"k": "txt",
+"t": "6"
+},
+{
+"k": "pill",
+"t": "0",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PS4",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Computer Science in the Netherlands",
+"b": "#PRG-2500",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "pill",
+"t": "7",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "flags",
+"names": [
+"Netherlands"
+],
+"more": ""
+},
+{
+"k": "txt",
+"t": "6"
+},
+{
+"k": "pill",
+"t": "18",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PS5",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Fashion in France",
+"b": "#PRG-2499",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Draft",
+"cls": "pill bg-grey-100 text-grey-700"
+},
+{
+"k": "pill",
+"t": "11",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "flags",
+"names": [
+"France"
+],
+"more": ""
+},
+{
+"k": "txt",
+"t": "5"
+},
+{
+"k": "pill",
+"t": "7",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PS6",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Law in Ireland",
+"b": "#PRG-2498",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "pill",
+"t": "7",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "flags",
+"names": [
+"Ireland"
+],
+"more": ""
+},
+{
+"k": "txt",
+"t": "6"
+},
+{
+"k": "pill",
+"t": "5",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PS7",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Architecture in Spain",
+"b": "#PRG-2497",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "pill",
+"t": "20",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "flags",
+"names": [
+"Spain",
+"Italy"
+],
+"more": ""
+},
+{
+"k": "txt",
+"t": "6"
+},
+{
+"k": "pill",
+"t": "11",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PS8",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Data Science in Germany",
+"b": "#PRG-2496",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "pill",
+"t": "17",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "flags",
+"names": [
+"Germany"
+],
+"more": ""
+},
+{
+"k": "txt",
+"t": "6"
+},
+{
+"k": "pill",
+"t": "92",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PS9",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "MBA in the UK",
+"b": "#PRG-2495",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "pill",
+"t": "20",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "flags",
+"names": [
+"United Kingdom",
+"Ireland"
+],
+"more": ""
+},
+{
+"k": "txt",
+"t": "6"
+},
+{
+"k": "pill",
+"t": "121",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PS10",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Dentistry in Hungary",
+"b": "#PRG-2494",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "pill",
+"t": "6",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "flags",
+"names": [
+"Hungary"
+],
+"more": ""
+},
+{
+"k": "txt",
+"t": "5"
+},
+{
+"k": "pill",
+"t": "10",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PS11",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Fine Arts in Italy",
+"b": "#PRG-2493",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "pill",
+"t": "32",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "flags",
+"names": [
+"Italy",
+"France",
+"Spain"
+],
+"more": ""
+},
+{
+"k": "txt",
+"t": "6"
+},
+{
+"k": "pill",
+"t": "39",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PS12",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "AI in the Netherlands",
+"b": "#PRG-2492",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "pill",
+"t": "9",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "flags",
+"names": [
+"Netherlands"
+],
+"more": ""
+},
+{
+"k": "txt",
+"t": "6"
+},
+{
+"k": "pill",
+"t": "68",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PS13",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Hospitality in France",
+"b": "#PRG-2491",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "pill",
+"t": "8",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "flags",
+"names": [
+"France"
+],
+"more": ""
+},
+{
+"k": "txt",
+"t": "5"
+},
+{
+"k": "pill",
+"t": "97",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PS14",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Finance in Ireland",
+"b": "#PRG-2490",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Draft",
+"cls": "pill bg-grey-100 text-grey-700"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "flags",
+"names": [
+"Ireland"
+],
+"more": ""
+},
+{
+"k": "txt",
+"t": "6"
+},
+{
+"k": "pill",
+"t": "126",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PS15",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Urban Planning in Spain",
+"b": "#PRG-2489",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "pill",
+"t": "22",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "flags",
+"names": [
+"Spain",
+"Italy"
+],
+"more": ""
+},
+{
+"k": "txt",
+"t": "6"
+},
+{
+"k": "pill",
+"t": "15",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PS16",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Mechanical Eng. in Germany",
+"b": "#PRG-2488",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "pill",
+"t": "19",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "flags",
+"names": [
+"Germany"
+],
+"more": ""
+},
+{
+"k": "txt",
+"t": "6"
+},
+{
+"k": "pill",
+"t": "44",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PS17",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Marketing in the UK",
+"b": "#PRG-2487",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "pill",
+"t": "22",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "flags",
+"names": [
+"United Kingdom",
+"Ireland"
+],
+"more": ""
+},
+{
+"k": "txt",
+"t": "6"
+},
+{
+"k": "pill",
+"t": "73",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PS18",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Pharmacy in Hungary",
+"b": "#PRG-2486",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "flags",
+"names": [
+"Hungary"
+],
+"more": ""
+},
+{
+"k": "txt",
+"t": "5"
+},
+{
+"k": "pill",
+"t": "102",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PS19",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Interior Design in Italy",
+"b": "#PRG-2485",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "pill",
+"t": "29",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "flags",
+"names": [
+"Italy",
+"France",
+"Spain"
+],
+"more": ""
+},
+{
+"k": "txt",
+"t": "6"
+},
+{
+"k": "pill",
+"t": "131",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PS20",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Economics in the Netherlands",
+"b": "#PRG-2484",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "pill",
+"t": "11",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "flags",
+"names": [
+"Netherlands"
+],
+"more": ""
+},
+{
+"k": "txt",
+"t": "6"
+},
+{
+"k": "pill",
+"t": "20",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PS21",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Culinary Arts in France",
+"b": "#PRG-2483",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "pill",
+"t": "10",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "flags",
+"names": [
+"France"
+],
+"more": ""
+},
+{
+"k": "txt",
+"t": "5"
+},
+{
+"k": "pill",
+"t": "49",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PS22",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Nursing in Ireland",
+"b": "#PRG-2482",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "pill",
+"t": "6",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "flags",
+"names": [
+"Ireland"
+],
+"more": ""
+},
+{
+"k": "txt",
+"t": "6"
+},
+{
+"k": "pill",
+"t": "78",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PS23",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Tourism in Spain",
+"b": "#PRG-2481",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Draft",
+"cls": "pill bg-grey-100 text-grey-700"
+},
+{
+"k": "pill",
+"t": "19",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "flags",
+"names": [
+"Spain",
+"Italy"
+],
+"more": ""
+},
+{
+"k": "txt",
+"t": "6"
+},
+{
+"k": "pill",
+"t": "107",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+},
+{
+"id": "PS24",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Physics in Germany",
+"b": "#PRG-2480",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "pill",
+"t": "16",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000"
+},
+{
+"k": "flags",
+"names": [
+"Germany"
+],
+"more": ""
+},
+{
+"k": "txt",
+"t": "6"
+},
+{
+"k": "pill",
+"t": "136",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"Duplicate",
+"Edit",
+"Delete"
+],
+"act": [
+"toast",
+"progEdit",
+"rowDel"
+]
+}
+]
+}
+],
+"pager": "Showing 1-25 of 32 25 per page Go to page 1 2",
+"btns": [
+"Add"
+],
+"tabs": []
+}

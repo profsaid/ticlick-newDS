@@ -1,0 +1,575 @@
+{
+"route": "tasks",
+"tab": "",
+"cols": [
+{
+"label": "Created by",
+"w": 200,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Task Name",
+"w": 220,
+"sort": true,
+"dot": "",
+"ico": "profile"
+},
+{
+"label": "Date",
+"w": 150,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Due Date",
+"w": 157,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Status",
+"w": 160,
+"sort": true,
+"dot": "",
+"ico": "status"
+},
+{
+"label": "Priority",
+"w": 157,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Assigned to",
+"w": 190,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Watchers",
+"w": 140,
+"sort": false,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Labels",
+"w": 140,
+"sort": false,
+"dot": "",
+"ico": "tag"
+},
+{
+"label": "Actions",
+"w": 130,
+"sort": false,
+"dot": "",
+"ico": ""
+}
+],
+"rows": [
+{
+"id": "TK0",
+"cls": "",
+"cells": [
+{
+"k": "who",
+"name": "Mohamed Ali",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "two",
+"a": "Review application",
+"b": "TSK-26-0034",
+"cls": "cell text-grey-900",
+"cb": "text-xs text-grey-600"
+},
+{
+"k": "txt",
+"t": "24 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "30 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "tstatus",
+"ty": "single",
+"lab": "Edit Status",
+"v": "In progress",
+"tags": [
+"In progress"
+],
+"pcls": "pill bg-blue-100 text-blue-700",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "tpri",
+"ty": "single",
+"lab": "Edit Priority",
+"v": "Low",
+"tags": [
+"Low"
+],
+"pcls": "pill bg-grey-100 text-grey-700",
+"copy": false
+},
+{
+"k": "who",
+"name": "Aya Alaa",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "TK1",
+"cls": "",
+"cells": [
+{
+"k": "who",
+"name": "Aya Alaa",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "two",
+"a": "Visa appointment",
+"b": "TSK-26-0032",
+"cls": "cell text-grey-900",
+"cb": "text-xs text-grey-600"
+},
+{
+"k": "txt",
+"t": "30 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "5 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "tstatus",
+"ty": "single",
+"lab": "Edit Status",
+"v": "Closed",
+"tags": [
+"Closed"
+],
+"pcls": "pill bg-red-100 text-red-600",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "tpri",
+"ty": "single",
+"lab": "Edit Priority",
+"v": "Low",
+"tags": [
+"Low"
+],
+"pcls": "pill bg-grey-100 text-grey-700",
+"copy": false
+},
+{
+"k": "who",
+"name": "Saad Mohamed",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "TK2",
+"cls": "",
+"cells": [
+{
+"k": "who",
+"name": "Saad Mohamed",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "two",
+"a": "Call back about fees",
+"b": "TSK-26-0031",
+"cls": "cell text-grey-900",
+"cb": "text-xs text-grey-600"
+},
+{
+"k": "txt",
+"t": "21 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "23 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "tstatus",
+"ty": "single",
+"lab": "Edit Status",
+"v": "Overdue",
+"tags": [
+"Overdue"
+],
+"pcls": "pill bg-red-100 text-red-600",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "tpri",
+"ty": "single",
+"lab": "Edit Priority",
+"v": "Urgent",
+"tags": [
+"Urgent"
+],
+"pcls": "pill bg-red-100 text-red-600",
+"copy": false
+},
+{
+"k": "who",
+"name": "Ahmed Mashaikh",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "TK3",
+"cls": "",
+"cells": [
+{
+"k": "who",
+"name": "Ahmed Mashaikh",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "two",
+"a": "Send contract",
+"b": "TSK-26-0030",
+"cls": "cell text-grey-900",
+"cb": "text-xs text-grey-600"
+},
+{
+"k": "txt",
+"t": "18 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "25 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "tstatus",
+"ty": "single",
+"lab": "Edit Status",
+"v": "Open",
+"tags": [
+"Open"
+],
+"pcls": "pill bg-grey-100 text-grey-700",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "tpri",
+"ty": "single",
+"lab": "Edit Priority",
+"v": "Medium",
+"tags": [
+"Medium"
+],
+"pcls": "pill bg-yellow-100 text-yellow-800",
+"copy": false
+},
+{
+"k": "who",
+"name": "Mohamed Ali",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "TK4",
+"cls": "",
+"cells": [
+{
+"k": "who",
+"name": "Mohamed Ali",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "two",
+"a": "Interview prep",
+"b": "TSK-26-0029",
+"cls": "cell text-grey-900",
+"cb": "text-xs text-grey-600"
+},
+{
+"k": "txt",
+"t": "13 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "14 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "tstatus",
+"ty": "single",
+"lab": "Edit Status",
+"v": "Overdue",
+"tags": [
+"Overdue"
+],
+"pcls": "pill bg-red-100 text-red-600",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "tpri",
+"ty": "single",
+"lab": "Edit Priority",
+"v": "High",
+"tags": [
+"High"
+],
+"pcls": "pill bg-secondary-100 text-secondary-1100",
+"copy": false
+},
+{
+"k": "who",
+"name": "Aya Alaa",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "TK5",
+"cls": "",
+"cells": [
+{
+"k": "who",
+"name": "Aya Alaa",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "two",
+"a": "Follow up",
+"b": "TSK-26-0028",
+"cls": "cell text-grey-900",
+"cb": "text-xs text-grey-600"
+},
+{
+"k": "txt",
+"t": "10 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "24 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "tstatus",
+"ty": "single",
+"lab": "Edit Status",
+"v": "Closed",
+"tags": [
+"Closed"
+],
+"pcls": "pill bg-red-100 text-red-600",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "tpri",
+"ty": "single",
+"lab": "Edit Priority",
+"v": "Low",
+"tags": [
+"Low"
+],
+"pcls": "pill bg-grey-100 text-grey-700",
+"copy": false
+},
+{
+"k": "who",
+"name": "Saad Mohamed",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast",
+"toast"
+]
+}
+]
+}
+],
+"pager": "Showing 1-6 of 6 25 per page 1",
+"btns": [
+"Add Task"
+],
+"tabs": []
+}

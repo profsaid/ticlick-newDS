@@ -1,0 +1,440 @@
+{
+"route": "all-placements",
+"tab": "",
+"cols": [
+{
+"label": "Position",
+"w": 220,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Company",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Sponsor",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "tc-sponsor"
+},
+{
+"label": "Country",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "English Lvl",
+"w": 180,
+"sort": true,
+"dot": "",
+"ico": "tc-english-level"
+},
+{
+"label": "Gender Preference",
+"w": 226,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Deposit",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Availability",
+"w": 188,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Wage",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "wallet-money"
+},
+{
+"label": "Status",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Rent",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "home-2"
+},
+{
+"label": "Slots",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Applications",
+"w": 188,
+"sort": true,
+"dot": "",
+"ico": "tc-application"
+},
+{
+"label": "Actions",
+"w": 130,
+"sort": false,
+"dot": "",
+"ico": ""
+}
+],
+"rows": [
+{
+"id": "np_PositionCompanySponsorCountryEnglishLvlGenderPre-0",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "Food & Beverage Associate",
+"cls": "cell text-grey-900"
+},
+{
+"k": "txt",
+"t": "Cedar Point",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "CIEE",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "United States",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Intermediate",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Any",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "$300",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Jun–Sep",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "$15/h",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Available",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "txt",
+"t": "$85/wk",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "12"
+},
+{
+"k": "txt",
+"t": "8"
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "np_PositionCompanySponsorCountryEnglishLvlGenderPre-1",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "Lifeguard",
+"cls": "cell text-grey-900"
+},
+{
+"k": "txt",
+"t": "Six Flags",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "InterExchange",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "United States",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Upper Intermediate",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Any",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "$250",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "May–Aug",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "$16/h",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Available",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "txt",
+"t": "$90/wk",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "6"
+},
+{
+"k": "txt",
+"t": "6"
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "np_PositionCompanySponsorCountryEnglishLvlGenderPre-2",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "Housekeeping",
+"cls": "cell text-grey-900"
+},
+{
+"k": "txt",
+"t": "Hyatt Resort",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "CIEE",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "United States",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Intermediate",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Female",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "$300",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Jun–Sep",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "$14.5/h",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Full",
+"cls": "pill bg-grey-100 text-grey-700"
+},
+{
+"k": "txt",
+"t": "$110/wk",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "10"
+},
+{
+"k": "txt",
+"t": "10"
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "np_PositionCompanySponsorCountryEnglishLvlGenderPre-3",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "Camp Counselor",
+"cls": "cell text-grey-900"
+},
+{
+"k": "txt",
+"t": "Camp Pinewood",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Camp America",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "United States",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Advanced",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Any",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "$0",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Jun–Aug",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "$1,800",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "Available",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "txt",
+"t": "Included",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "15"
+},
+{
+"k": "txt",
+"t": "4"
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast",
+"toast"
+]
+}
+]
+}
+],
+"pager": "Showing 1-4 of 4 25 per page 1",
+"btns": [
+"Export",
+"Add Placement"
+],
+"tabs": []
+}

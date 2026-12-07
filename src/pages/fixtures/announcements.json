@@ -1,0 +1,498 @@
+{
+"route": "announcements",
+"tab": "",
+"cols": [
+{
+"label": "Name",
+"w": 260,
+"sort": true,
+"dot": "",
+"ico": "profile"
+},
+{
+"label": "Type",
+"w": 140,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Views",
+"w": 134,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Button Name",
+"w": 180,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Link",
+"w": 230,
+"sort": false,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Clicks",
+"w": 142,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Created",
+"w": 160,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Share at",
+"w": 160,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Expire at",
+"w": 165,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Status",
+"w": 142,
+"sort": true,
+"dot": "",
+"ico": "status"
+},
+{
+"label": "Actions",
+"w": 130,
+"sort": false,
+"dot": "",
+"ico": ""
+}
+],
+"rows": [
+{
+"id": "AN0",
+"cls": "",
+"cells": [
+{
+"k": "fc",
+"fc": "aname",
+"ty": "short",
+"lab": "Edit Name",
+"v": "Summer Work & Travel 2027 is open",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "atype",
+"ty": "dd",
+"lab": "Edit Type",
+"v": "Image",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "num",
+"t": "1,240"
+},
+{
+"k": "fc",
+"fc": "abtn",
+"ty": "short",
+"lab": "Edit Button Name",
+"v": "Apply now",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "alink",
+"ty": "phone",
+"lab": "Copy Link https://ticlick.example/swt",
+"v": "https://ticlick.example/swt",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "num",
+"t": "318"
+},
+{
+"k": "txt",
+"t": "2 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "ashare",
+"ty": "date",
+"lab": "Edit Share at",
+"v": "3 Nov 2026",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "aexp",
+"ty": "date",
+"lab": "Edit Expire at",
+"v": "31 Dec 2026",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "astatus",
+"ty": "single",
+"lab": "Edit Status",
+"v": "Active",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "AN1",
+"cls": "",
+"cells": [
+{
+"k": "fc",
+"fc": "aname",
+"ty": "short",
+"lab": "Edit Name",
+"v": "Visa interview tips",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "atype",
+"ty": "dd",
+"lab": "Edit Type",
+"v": "Video",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "num",
+"t": "860"
+},
+{
+"k": "fc",
+"fc": "abtn",
+"ty": "short",
+"lab": "Edit Button Name",
+"v": "Watch",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "alink",
+"ty": "phone",
+"lab": "Copy Link https://ticlick.example/visa",
+"v": "https://ticlick.example/visa",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "num",
+"t": "142"
+},
+{
+"k": "txt",
+"t": "10 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "ashare",
+"ty": "date",
+"lab": "Edit Share at",
+"v": "10 Nov 2026",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "aexp",
+"ty": "date",
+"lab": "Edit Expire at",
+"v": "30 Nov 2026",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "astatus",
+"ty": "single",
+"lab": "Edit Status",
+"v": "Active",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "AN2",
+"cls": "",
+"cells": [
+{
+"k": "fc",
+"fc": "aname",
+"ty": "short",
+"lab": "Edit Name",
+"v": "Camp Counselor info session",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "atype",
+"ty": "dd",
+"lab": "Edit Type",
+"v": "Image",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "num",
+"t": "0"
+},
+{
+"k": "fc",
+"fc": "abtn",
+"ty": "short",
+"lab": "Edit Button Name",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "alink",
+"ty": "short",
+"lab": "Edit Link",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "num",
+"t": "0"
+},
+{
+"k": "txt",
+"t": "20 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "ashare",
+"ty": "date",
+"lab": "Edit Share at",
+"v": "5 Dec 2026",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "aexp",
+"ty": "date",
+"lab": "Edit Expire at",
+"v": "20 Dec 2026",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "astatus",
+"ty": "single",
+"lab": "Edit Status",
+"v": "Scheduled",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "AN3",
+"cls": "",
+"cells": [
+{
+"k": "fc",
+"fc": "aname",
+"ty": "short",
+"lab": "Edit Name",
+"v": "Early bird discount",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "atype",
+"ty": "dd",
+"lab": "Edit Type",
+"v": "Image",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "num",
+"t": "2,310"
+},
+{
+"k": "fc",
+"fc": "abtn",
+"ty": "short",
+"lab": "Edit Button Name",
+"v": "Learn more",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "alink",
+"ty": "phone",
+"lab": "Copy Link https://ticlick.example/offer",
+"v": "https://ticlick.example/offer",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "num",
+"t": "509"
+},
+{
+"k": "txt",
+"t": "1 Sep 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "ashare",
+"ty": "date",
+"lab": "Edit Share at",
+"v": "1 Sep 2026",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "aexp",
+"ty": "date",
+"lab": "Edit Expire at",
+"v": "1 Oct 2026",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "astatus",
+"ty": "single",
+"lab": "Edit Status",
+"v": "Expired",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast",
+"toast"
+]
+}
+]
+}
+],
+"pager": "Showing 1-4 of 4 25 per page 1",
+"btns": [
+"Add Announcement"
+],
+"tabs": []
+}

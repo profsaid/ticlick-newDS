@@ -1,0 +1,335 @@
+{
+"route": "host-companies",
+"tab": "",
+"cols": [
+{
+"label": "Host Company",
+"w": 220,
+"sort": true,
+"dot": "",
+"ico": "tc-placement"
+},
+{
+"label": "Website",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Contact Name",
+"w": 188,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Job Title",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Email",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "sms"
+},
+{
+"label": "Phone Number",
+"w": 188,
+"sort": true,
+"dot": "",
+"ico": "call"
+},
+{
+"label": "City",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "State",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "map"
+},
+{
+"label": "Country",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Actions",
+"w": 130,
+"sort": false,
+"dot": "",
+"ico": ""
+}
+],
+"rows": [
+{
+"id": "np_HostCompanyWebsiteContactNameJobTitleEmailPhoneN-0",
+"cls": "",
+"cells": [
+{
+"k": "who",
+"name": "Cedar Point Amusement Park",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "cedarpoint.com",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Kasey Brown",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "HR Manager",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "hr@cedarpoint.example",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "Sandusky",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "OH",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "United States",
+"cls": "cell"
+},
+{
+"k": "acts",
+"a": [
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "np_HostCompanyWebsiteContactNameJobTitleEmailPhoneN-1",
+"cls": "",
+"cells": [
+{
+"k": "who",
+"name": "Six Flags Great Adventure",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "sixflags.com",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Daniel Reyes",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Recruiter",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "jobs@sixflags.example",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "Jackson",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "NJ",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "United States",
+"cls": "cell"
+},
+{
+"k": "acts",
+"a": [
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "np_HostCompanyWebsiteContactNameJobTitleEmailPhoneN-2",
+"cls": "",
+"cells": [
+{
+"k": "who",
+"name": "Hyatt Regency Resort",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "hyatt.com",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Amy Chen",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Talent Lead",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "talent@hyatt.example",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "Orlando",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "FL",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "United States",
+"cls": "cell"
+},
+{
+"k": "acts",
+"a": [
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "np_HostCompanyWebsiteContactNameJobTitleEmailPhoneN-3",
+"cls": "",
+"cells": [
+{
+"k": "who",
+"name": "Camp Pinewood",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "camppinewood.com",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Rob Miller",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Director",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "rob@pinewood.example",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "Lake Placid",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "NY",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "United States",
+"cls": "cell"
+},
+{
+"k": "acts",
+"a": [
+"edit",
+"trash"
+],
+"act": [
+"toast",
+"toast"
+]
+}
+]
+}
+],
+"pager": "Showing 1-4 of 4 25 per page 1",
+"btns": [
+"Add Host Company"
+],
+"tabs": []
+}

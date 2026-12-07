@@ -1,0 +1,2188 @@
+{
+"route": "sa/documents",
+"tab": "",
+"cols": [
+{
+"label": "Student",
+"w": 240,
+"sort": true,
+"dot": "",
+"ico": "tc-student"
+},
+{
+"label": "Email",
+"w": 230,
+"sort": true,
+"dot": "",
+"ico": "sms"
+},
+{
+"label": "Phone Number",
+"w": 220,
+"sort": true,
+"dot": "",
+"ico": "call"
+},
+{
+"label": "Assigned to",
+"w": 190,
+"sort": true,
+"dot": "",
+"ico": "user-tick"
+},
+{
+"label": "Application status",
+"w": 233,
+"sort": true,
+"dot": "",
+"ico": "status"
+},
+{
+"label": "Passport",
+"w": 150,
+"sort": false,
+"dot": "w-1.5 h-1.5 rounded-full bg-secondary-1000",
+"ico": "tc-passport"
+},
+{
+"label": "Photo",
+"w": 150,
+"sort": false,
+"dot": "w-1.5 h-1.5 rounded-full bg-secondary-1000",
+"ico": "gen"
+},
+{
+"label": "CV",
+"w": 150,
+"sort": false,
+"dot": "w-1.5 h-1.5 rounded-full bg-secondary-1000",
+"ico": "tc-cv"
+},
+{
+"label": "Bank Statement",
+"w": 185,
+"sort": false,
+"dot": "w-1.5 h-1.5 rounded-full bg-secondary-1000",
+"ico": "tc-proof-of-funds"
+},
+{
+"label": "Medical Certificate",
+"w": 223,
+"sort": false,
+"dot": "w-1.5 h-1.5 rounded-full bg-secondary-1000",
+"ico": "tc-health-insurance"
+},
+{
+"label": "Actions",
+"w": 120,
+"sort": false,
+"dot": "",
+"ico": ""
+}
+],
+"rows": [
+{
+"id": "SA0",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Omar Khaled",
+"b": "#APP-2610125",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.khaled@mail.com",
+"v": "omar.khaled@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1044331656",
+"v": "+20 1044331656",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "Approved",
+"cls": "pill !h-7 bg-green-100 text-green-700"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 18 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 17 Nov 2026"
+},
+{
+"k": "doc",
+"a": "CV: Approved. Show details",
+"tip": "Approved · 16 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Approved. Show details",
+"tip": "Approved · 15 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"saOpenReview"
+]
+}
+]
+},
+{
+"id": "SA1",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Lina Mostafa",
+"b": "#APP-2610122",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email lina.mostafa@mail.com",
+"v": "lina.mostafa@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001234697",
+"v": "+20 1001234697",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "Approved",
+"cls": "pill !h-7 bg-green-100 text-green-700"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 18 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 17 Nov 2026"
+},
+{
+"k": "doc",
+"a": "CV: Approved. Show details",
+"tip": "Approved · 16 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Approved. Show details",
+"tip": "Approved · 15 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"saOpenReview"
+]
+}
+]
+},
+{
+"id": "SA2",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Youssef Gaber",
+"b": "#APP-2610119",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email youssef.gaber@mail.com",
+"v": "youssef.gaber@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1044347494",
+"v": "+20 1044347494",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "Ahmad Al-Mashaikh",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "Approved",
+"cls": "pill !h-7 bg-green-100 text-green-700"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 18 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 17 Nov 2026"
+},
+{
+"k": "doc",
+"a": "CV: Approved. Show details",
+"tip": "Approved · 16 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Approved. Show details",
+"tip": "Approved · 15 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"saOpenReview"
+]
+}
+]
+},
+{
+"id": "SA3",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Mariam Lotfy",
+"b": "#APP-2610116",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email mariam.lotfy@mail.com",
+"v": "mariam.lotfy@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001234971",
+"v": "+20 1001234971",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "SM Saad Mohamed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "Approved",
+"cls": "pill !h-7 bg-green-100 text-green-700"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 18 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 17 Nov 2026"
+},
+{
+"k": "doc",
+"a": "CV: Approved. Show details",
+"tip": "Approved · 16 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Approved. Show details",
+"tip": "Approved · 15 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"saOpenReview"
+]
+}
+]
+},
+{
+"id": "SA4",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Karim Ashraf",
+"b": "#APP-2610113",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email karim.ashraf@mail.com",
+"v": "karim.ashraf@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1044363332",
+"v": "+20 1044363332",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "Rejected",
+"cls": "pill !h-7 bg-red-100 text-red-600"
+},
+{
+"k": "doc",
+"a": "Passport: Rejected. Show details",
+"tip": "Rejected · Expired passport"
+},
+{
+"k": "doc",
+"a": "Photo: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "CV: Approved. Show details",
+"tip": "Approved · 18 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"saOpenReview"
+]
+}
+]
+},
+{
+"id": "SA5",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Nour Samir",
+"b": "#APP-2610110",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email nour.samir@mail.com",
+"v": "nour.samir@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001235245",
+"v": "+20 1001235245",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "AA Aya Alaa",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "Approved",
+"cls": "pill !h-7 bg-green-100 text-green-700"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 18 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 17 Nov 2026"
+},
+{
+"k": "doc",
+"a": "CV: Approved. Show details",
+"tip": "Approved · 16 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Approved. Show details",
+"tip": "Approved · 15 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"saOpenReview"
+]
+}
+]
+},
+{
+"id": "SA6",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Hana Mansour",
+"b": "#APP-2610107",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email hana.mansour@mail.com",
+"v": "hana.mansour@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1044379170",
+"v": "+20 1044379170",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "EM Ehab Mutaweaa",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "Approved",
+"cls": "pill !h-7 bg-green-100 text-green-700"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 18 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 17 Nov 2026"
+},
+{
+"k": "doc",
+"a": "CV: Approved. Show details",
+"tip": "Approved · 16 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Approved. Show details",
+"tip": "Approved · 15 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"saOpenReview"
+]
+}
+]
+},
+{
+"id": "SA7",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Ziad Hamdy",
+"b": "#APP-2610104",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email ziad.hamdy@mail.com",
+"v": "ziad.hamdy@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001235519",
+"v": "+20 1001235519",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "Approved",
+"cls": "pill !h-7 bg-green-100 text-green-700"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 18 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 17 Nov 2026"
+},
+{
+"k": "doc",
+"a": "CV: Approved. Show details",
+"tip": "Approved · 16 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Approved. Show details",
+"tip": "Approved · 15 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"saOpenReview"
+]
+}
+]
+},
+{
+"id": "SA8",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Salma Helmy",
+"b": "#APP-2610101",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email salma.helmy@mail.com",
+"v": "salma.helmy@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1044395008",
+"v": "+20 1044395008",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "Approved",
+"cls": "pill !h-7 bg-green-100 text-green-700"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 18 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 17 Nov 2026"
+},
+{
+"k": "doc",
+"a": "CV: Approved. Show details",
+"tip": "Approved · 16 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Approved. Show details",
+"tip": "Approved · 15 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"saOpenReview"
+]
+}
+]
+},
+{
+"id": "SA9",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Adam Fathy",
+"b": "#APP-2610098",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email adam.fathy@mail.com",
+"v": "adam.fathy@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001235793",
+"v": "+20 1001235793",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "Ahmad Al-Mashaikh",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "Approved",
+"cls": "pill !h-7 bg-green-100 text-green-700"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 18 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 17 Nov 2026"
+},
+{
+"k": "doc",
+"a": "CV: Approved. Show details",
+"tip": "Approved · 16 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Approved. Show details",
+"tip": "Approved · 15 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"saOpenReview"
+]
+}
+]
+},
+{
+"id": "SA10",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Rana Essam",
+"b": "#APP-2610095",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email rana.essam@mail.com",
+"v": "rana.essam@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1044410846",
+"v": "+20 1044410846",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "SM Saad Mohamed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "Approved",
+"cls": "pill !h-7 bg-green-100 text-green-700"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 18 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 17 Nov 2026"
+},
+{
+"k": "doc",
+"a": "CV: Approved. Show details",
+"tip": "Approved · 16 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Approved. Show details",
+"tip": "Approved · 15 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"saOpenReview"
+]
+}
+]
+},
+{
+"id": "SA11",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Tamer Ramadan",
+"b": "#APP-2610092",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email tamer.ramadan@mail.com",
+"v": "tamer.ramadan@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001236067",
+"v": "+20 1001236067",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "Approved",
+"cls": "pill !h-7 bg-green-100 text-green-700"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 18 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 17 Nov 2026"
+},
+{
+"k": "doc",
+"a": "CV: Approved. Show details",
+"tip": "Approved · 16 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Approved. Show details",
+"tip": "Approved · 15 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"saOpenReview"
+]
+}
+]
+},
+{
+"id": "SA12",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Farah Naguib",
+"b": "#APP-2610089",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email farah.naguib@mail.com",
+"v": "farah.naguib@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1044426684",
+"v": "+20 1044426684",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "AA Aya Alaa",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "Approved",
+"cls": "pill !h-7 bg-green-100 text-green-700"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 18 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 17 Nov 2026"
+},
+{
+"k": "doc",
+"a": "CV: Approved. Show details",
+"tip": "Approved · 16 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Approved. Show details",
+"tip": "Approved · 15 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"saOpenReview"
+]
+}
+]
+},
+{
+"id": "SA13",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Mostafa Haddad",
+"b": "#APP-2610086",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email mostafa.haddad@mail.com",
+"v": "mostafa.haddad@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001236341",
+"v": "+20 1001236341",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "EM Ehab Mutaweaa",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "Rejected",
+"cls": "pill !h-7 bg-red-100 text-red-600"
+},
+{
+"k": "doc",
+"a": "Passport: Rejected. Show details",
+"tip": "Rejected · Expired passport"
+},
+{
+"k": "doc",
+"a": "Photo: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "CV: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Approved. Show details",
+"tip": "Approved · 16 Nov 2026"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"saOpenReview"
+]
+}
+]
+},
+{
+"id": "SA14",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Jana Hussein",
+"b": "#APP-2610083",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email jana.hussein@mail.com",
+"v": "jana.hussein@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1044442522",
+"v": "+20 1044442522",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "Approved",
+"cls": "pill !h-7 bg-green-100 text-green-700"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 18 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 17 Nov 2026"
+},
+{
+"k": "doc",
+"a": "CV: Approved. Show details",
+"tip": "Approved · 16 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Approved. Show details",
+"tip": "Approved · 15 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"saOpenReview"
+]
+}
+]
+},
+{
+"id": "SA15",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Ali Zaki",
+"b": "#APP-2610080",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email ali.zaki@mail.com",
+"v": "ali.zaki@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001236615",
+"v": "+20 1001236615",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "Approved",
+"cls": "pill !h-7 bg-green-100 text-green-700"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 18 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 17 Nov 2026"
+},
+{
+"k": "doc",
+"a": "CV: Approved. Show details",
+"tip": "Approved · 16 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Approved. Show details",
+"tip": "Approved · 15 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"saOpenReview"
+]
+}
+]
+},
+{
+"id": "SA16",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Malak Sabry",
+"b": "#APP-2610077",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email malak.sabry@mail.com",
+"v": "malak.sabry@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1044458360",
+"v": "+20 1044458360",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "Ahmad Al-Mashaikh",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "Pending review",
+"cls": "pill !h-7 bg-yellow-100 text-yellow-800"
+},
+{
+"k": "doc",
+"a": "Passport: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Photo: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "doc",
+"a": "CV: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Approved. Show details",
+"tip": "Approved · 17 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"saOpenReview"
+]
+}
+]
+},
+{
+"id": "SA17",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Hassan Wagdy",
+"b": "#APP-2610074",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email hassan.wagdy@mail.com",
+"v": "hassan.wagdy@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001236889",
+"v": "+20 1001236889",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "SM Saad Mohamed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "Pending review",
+"cls": "pill !h-7 bg-yellow-100 text-yellow-800"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 20 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "CV: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"saOpenReview"
+]
+}
+]
+},
+{
+"id": "SA18",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Laila Tarek",
+"b": "#APP-2610071",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email laila.tarek@mail.com",
+"v": "laila.tarek@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1044474198",
+"v": "+20 1044474198",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "Pending review",
+"cls": "pill !h-7 bg-yellow-100 text-yellow-800"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 20 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "CV: Approved. Show details",
+"tip": "Approved · 18 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"saOpenReview"
+]
+}
+]
+},
+{
+"id": "SA19",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Seif Ibrahim",
+"b": "#APP-2610068",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email seif.ibrahim@mail.com",
+"v": "seif.ibrahim@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001237163",
+"v": "+20 1001237163",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "AA Aya Alaa",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "Pending review",
+"cls": "pill !h-7 bg-yellow-100 text-yellow-800"
+},
+{
+"k": "doc",
+"a": "Passport: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "doc",
+"a": "Photo: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "CV: Approved. Show details",
+"tip": "Approved · 18 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Approved. Show details",
+"tip": "Approved · 16 Nov 2026"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"saOpenReview"
+]
+}
+]
+},
+{
+"id": "SA20",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Yara Yassin",
+"b": "#APP-2610065",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email yara.yassin@mail.com",
+"v": "yara.yassin@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1044490036",
+"v": "+20 1044490036",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "EM Ehab Mutaweaa",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "Pending review",
+"cls": "pill !h-7 bg-yellow-100 text-yellow-800"
+},
+{
+"k": "doc",
+"a": "Passport: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Photo: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "CV: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Approved. Show details",
+"tip": "Approved · 16 Nov 2026"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"saOpenReview"
+]
+}
+]
+},
+{
+"id": "SA21",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Khaled Kamal",
+"b": "#APP-2610062",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email khaled.kamal@mail.com",
+"v": "khaled.kamal@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001237437",
+"v": "+20 1001237437",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "Pending review",
+"cls": "pill !h-7 bg-yellow-100 text-yellow-800"
+},
+{
+"k": "doc",
+"a": "Passport: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 19 Nov 2026"
+},
+{
+"k": "doc",
+"a": "CV: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"saOpenReview"
+]
+}
+]
+},
+{
+"id": "SA22",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Dina Nabil",
+"b": "#APP-2610059",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email dina.nabil@mail.com",
+"v": "dina.nabil@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1044505874",
+"v": "+20 1044505874",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "Pending review",
+"cls": "pill !h-7 bg-yellow-100 text-yellow-800"
+},
+{
+"k": "doc",
+"a": "Passport: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 19 Nov 2026"
+},
+{
+"k": "doc",
+"a": "CV: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Approved. Show details",
+"tip": "Approved · 17 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"saOpenReview"
+]
+}
+]
+},
+{
+"id": "SA23",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Amr Said",
+"b": "#APP-2610056",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email amr.said@mail.com",
+"v": "amr.said@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1001237711",
+"v": "+20 1001237711",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "Ahmad Al-Mashaikh",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "Pending review",
+"cls": "pill !h-7 bg-yellow-100 text-yellow-800"
+},
+{
+"k": "doc",
+"a": "Passport: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Photo: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "doc",
+"a": "CV: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Approved. Show details",
+"tip": "Approved · 17 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"saOpenReview"
+]
+}
+]
+},
+{
+"id": "SA24",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Habiba Fouad",
+"b": "#APP-2610053",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email habiba.fouad@mail.com",
+"v": "habiba.fouad@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1044521712",
+"v": "+20 1044521712",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "SM Saad Mohamed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "pill",
+"t": "Approved",
+"cls": "pill !h-7 bg-green-100 text-green-700"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 18 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 17 Nov 2026"
+},
+{
+"k": "doc",
+"a": "CV: Approved. Show details",
+"tip": "Approved · 16 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Bank Statement: Approved. Show details",
+"tip": "Approved · 15 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Medical Certificate: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"saOpenReview"
+]
+}
+]
+}
+],
+"pager": "Showing 1-25 of 2400 25 per page Go to page 1 2 … 96",
+"btns": [],
+"tabs": []
+}

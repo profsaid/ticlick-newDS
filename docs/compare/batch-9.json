@@ -1,0 +1,464 @@
+[
+ {
+  "story": "pages-admin-tasks--default",
+  "setup": "location.hash='#tasks'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 1800,
+  "mismatch": 0.21
+ },
+ {
+  "story": "pages-admin-local-universities--default",
+  "setup": "location.hash='#universities'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 1800,
+  "mismatch": 0.94
+ },
+ {
+  "story": "pages-admin-announcements--default",
+  "setup": "location.hash='#announcements'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 1800,
+  "mismatch": 0.36
+ },
+ {
+  "story": "pages-placements-view-placements--default",
+  "setup": "location.hash='#all-placements'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 1800,
+  "mismatch": 0.22
+ },
+ {
+  "story": "pages-placements-view-placements--host-companies",
+  "setup": "location.hash='#host-companies'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 1800,
+  "mismatch": 0.22
+ },
+ {
+  "story": "pages-admin-system-users--staff",
+  "setup": "location.hash='#system-users'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.25
+ },
+ {
+  "story": "pages-admin-system-users--partners",
+  "setup": "location.hash='#system-users';setTimeout(()=>{document.querySelector('[data-p=\"system-users\"][data-t=\"Partners\"]').click()},1200)",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.34
+ },
+ {
+  "story": "pages-admin-system-users--roles-and-permissions",
+  "setup": "location.hash='#system-users';setTimeout(()=>{document.querySelector('[data-p=\"system-users\"][data-t=\"Roles & Permissions\"]').click()},1200)",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.26
+ },
+ {
+  "story": "pages-admin-accounting--invoices",
+  "setup": "location.hash='#accounting'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.2
+ },
+ {
+  "story": "pages-admin-accounting--payments",
+  "setup": "location.hash='#accounting';setTimeout(()=>{document.querySelector('[data-p=\"accounting\"][data-t=\"Payments\"]').click()},1200)",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.32
+ },
+ {
+  "story": "pages-admin-accounting--products",
+  "setup": "location.hash='#accounting';setTimeout(()=>{document.querySelector('[data-p=\"accounting\"][data-t=\"Products\"]').click()},1200)",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.3
+ },
+ {
+  "story": "pages-admin-commissions--default",
+  "setup": "location.hash='#commissions'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.2
+ },
+ {
+  "story": "pages-admin-commissions--dashboard-open",
+  "setup": "location.hash='#commissions';setTimeout(()=>{document.querySelector(\".dash-btn\").click()},1200)",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 5500,
+  "mismatch": 0.2
+ },
+ {
+  "story": "pages-dashboard-dashboard--lead-management-tab",
+  "setup": "location.hash='#dashboard'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 5500,
+  "mismatch": 0.18
+ },
+ {
+  "story": "pages-dashboard-dashboard--programs-tab",
+  "setup": "location.hash='#dashboard';setTimeout(()=>{document.querySelector('[data-p=\"dashboard\"][data-t=\"Programs\"]').click()},1200)",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 5500,
+  "mismatch": 0.16
+ },
+ {
+  "story": "pages-dashboard-dashboard--accounting-tab-story",
+  "setup": "location.hash='#dashboard';setTimeout(()=>{document.querySelector('[data-p=\"dashboard\"][data-t=\"Accounting\"]').click()},1200)",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 5500,
+  "mismatch": 0.27
+ },
+ {
+  "story": "pages-dashboard-dashboard--employee-tab-story",
+  "setup": "location.hash='#dashboard';setTimeout(()=>{document.querySelector('[data-p=\"dashboard\"][data-t=\"Employee\"]').click()},1200)",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 5500,
+  "mismatch": 0.59
+ },
+ {
+  "story": "pages-help-knowledge-center--default",
+  "setup": "location.hash='#knowledge-center'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 1800,
+  "mismatch": 0.0
+ },
+ {
+  "story": "pages-system-not-found--default",
+  "setup": "location.hash='#notfound'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 1800,
+  "mismatch": 1.0,
+  "note": "1.00%: not explained (layout and copy match)."
+ },
+ {
+  "story": "pages-settings-brand-theme--default",
+  "setup": "location.hash='#brand-theme'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 1800,
+  "mismatch": 0.0
+ },
+ {
+  "story": "pages-admin-reminders--overview",
+  "setup": "location.hash='#reminders'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 5500,
+  "mismatch": 0.14
+ },
+ {
+  "story": "pages-admin-reminders--all-reminders-tab",
+  "setup": "location.hash='#reminders';setTimeout(()=>{document.querySelector('[data-p=\"reminders\"][data-t=\"All reminders\"]').click()},1200)",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 5500,
+  "mismatch": 0.22
+ },
+ {
+  "story": "pages-admin-reminders--templates-tab",
+  "setup": "location.hash='#reminders';setTimeout(()=>{document.querySelector('[data-p=\"reminders\"][data-t=\"Templates\"]').click()},1200)",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 5500,
+  "mismatch": 0.03
+ },
+ {
+  "story": "pages-settings-settings--organization-info",
+  "setup": "location.hash='#settings'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.08
+ },
+ {
+  "story": "pages-settings-settings--integration",
+  "setup": "location.hash='#settings';setTimeout(()=>{document.querySelector('[data-p=\"settings\"][data-t=\"Integration\"]').click()},1200)",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.08
+ },
+ {
+  "story": "pages-settings-settings--brand-theme-tab",
+  "setup": "location.hash='#settings';setTimeout(()=>{document.querySelector('[data-p=\"settings\"][data-t=\"Brand Theme\"]').click()},1200)",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.08
+ },
+ {
+  "story": "pages-settings-settings--not-designed",
+  "setup": "location.hash='#settings';setTimeout(()=>{document.querySelector('[data-p=\"settings\"][data-t=\"Preferences\"]').click()},1200)",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.08
+ },
+ {
+  "story": "pages-cultural-exchange-applications--default",
+  "setup": "location.hash='#applications'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.41
+ },
+ {
+  "story": "pages-cultural-exchange-documents--default",
+  "setup": "location.hash='#documents'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.38
+ },
+ {
+  "story": "pages-cultural-exchange-placements--default",
+  "setup": "location.hash='#placements'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.35
+ },
+ {
+  "story": "pages-cultural-exchange-tracker--default",
+  "setup": "location.hash='#tracker'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.44
+ },
+ {
+  "story": "pages-programs-exchange-programs--default",
+  "setup": "location.hash='#programs'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.01
+ },
+ {
+  "story": "pages-programs-study-abroad-programs--default",
+  "setup": "location.hash='#sa/programs'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 1.46,
+  "note": "1.46%: pager totals (fixture holds 25 rows)."
+ },
+ {
+  "story": "pages-leads-follow-ups--default",
+  "setup": "location.hash='#leads/follow-ups'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.76
+ },
+ {
+  "story": "pages-leads-leads--default",
+  "setup": "location.hash='#leads'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.35
+ },
+ {
+  "story": "pages-study-abroad-applications--default",
+  "setup": "location.hash='#sa/applications'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.88
+ },
+ {
+  "story": "pages-study-abroad-schools-applications--default",
+  "setup": "location.hash='#sa/school-applications'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 2.09,
+  "note": "2.09%: column-header icons and tab icons of the prototype are not drawn; pager totals differ (fixture holds 25 rows)."
+ },
+ {
+  "story": "pages-study-abroad-documents--default",
+  "setup": "location.hash='#sa/documents'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.65
+ },
+ {
+  "story": "pages-study-abroad-tracker--default",
+  "setup": "location.hash='#sa/tracker'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.94
+ },
+ {
+  "story": "pages-schools-programs-schools--default",
+  "setup": "location.hash='#sa/schools'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 1.64,
+  "note": "1.64%: pager totals (fixture holds 25 rows)."
+ },
+ {
+  "story": "pages-schools-programs-majors--default",
+  "setup": "location.hash='#sa/majors'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.45
+ },
+ {
+  "story": "pages-programs-new-program-info--default",
+  "setup": "location.hash='#create/info'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.0
+ },
+ {
+  "story": "pages-programs-new-program-stages--default",
+  "setup": "location.hash='#create/stages'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.0
+ },
+ {
+  "story": "pages-programs-new-program-application--default",
+  "setup": "location.hash='#create/application'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.0
+ },
+ {
+  "story": "pages-programs-new-program-documents--default",
+  "setup": "location.hash='#create/documents'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.0
+ },
+ {
+  "story": "pages-system-setup-core-application-creation--default",
+  "setup": "location.hash='#core/creation'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.13
+ },
+ {
+  "story": "pages-system-setup-core-application-application--default",
+  "setup": "location.hash='#core/application'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.0
+ },
+ {
+  "story": "pages-system-setup-core-application-documents--default",
+  "setup": "location.hash='#core/documents'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.01
+ },
+ {
+  "story": "pages-study-abroad-new-program-schools--default",
+  "setup": "location.hash='#sa/create/schools'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.39
+ },
+ {
+  "story": "pages-leads-leads--sidebar-collapsed",
+  "setup": "location.hash='#leads';setTimeout(()=>{document.getElementById(\"menu-toggle\").click()},1200)",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.35
+ },
+ {
+  "story": "pages-cultural-exchange-participant-profile--default",
+  "setup": "location.hash='#profile'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.0
+ },
+ {
+  "story": "pages-cultural-exchange-participant-profile--stages-tab-selected",
+  "setup": "location.hash='#profile';setTimeout(()=>{document.querySelector('.ptabs-f [data-t=\"Stages\"]').click()},1200)",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.0
+ },
+ {
+  "story": "pages-study-abroad-student-profile--default",
+  "setup": "location.hash='#sa/profile'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.83,
+  "note": "0.83%: side cards (Documents, School applications) are plain markup."
+ },
+ {
+  "story": "pages-leads-lead-profile--default",
+  "setup": "location.hash='#lead'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 2.04,
+  "note": "2.04%: ~1 px vertical offsets in the info row and field spacing; Assigned-to name truncation."
+ },
+ {
+  "story": "pages-study-abroad-not-in-plan--default",
+  "setup": "S.saSub=false;location.hash='#sa/tracker'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.0
+ },
+ {
+  "story": "templates-listpage--default",
+  "setup": "location.hash='#leads'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.37
+ },
+ {
+  "story": "templates-listpage--sidebar-collapsed",
+  "setup": "location.hash='#leads';setTimeout(()=>{document.getElementById(\"menu-toggle\").click()},1200)",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.37
+ }
+]

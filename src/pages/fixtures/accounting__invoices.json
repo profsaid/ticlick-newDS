@@ -1,0 +1,469 @@
+{
+"route": "accounting",
+"tab": "Invoices",
+"cols": [
+{
+"label": "Invoice",
+"w": 220,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Customer",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Email",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "sms"
+},
+{
+"label": "Created",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Due Date",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Products",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Amount ($)",
+"w": 172,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Balance Due ($)",
+"w": 210,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Status",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Actions",
+"w": 130,
+"sort": false,
+"dot": "",
+"ico": ""
+}
+],
+"rows": [
+{
+"id": "np_InvoiceCustomerEmailCreatedDueDateProductsAmount-0",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "#INV-26-0699",
+"cls": "cell text-primary-1000 font-medium"
+},
+{
+"k": "who",
+"name": "Omar Khaled",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "omar@mail.example",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "25 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "25 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Summer Work & Travel 2027",
+"cls": "cell"
+},
+{
+"k": "num",
+"t": "2750.00"
+},
+{
+"k": "num",
+"t": "1950.00"
+},
+{
+"k": "pill",
+"t": "Partially Paid",
+"cls": "pill bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"edit"
+],
+"act": [
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "np_InvoiceCustomerEmailCreatedDueDateProductsAmount-1",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "#INV-26-0698",
+"cls": "cell text-primary-1000 font-medium"
+},
+{
+"k": "who",
+"name": "Lina Fathy",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "lina@mail.example",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "24 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "24 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Camp Counselor 2027",
+"cls": "cell"
+},
+{
+"k": "num",
+"t": "1450.00"
+},
+{
+"k": "num",
+"t": "850.00"
+},
+{
+"k": "pill",
+"t": "Partially Paid",
+"cls": "pill bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"edit"
+],
+"act": [
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "np_InvoiceCustomerEmailCreatedDueDateProductsAmount-2",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "#INV-26-0697",
+"cls": "cell text-primary-1000 font-medium"
+},
+{
+"k": "who",
+"name": "Youssef Tarek",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "youssef@mail.example",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "23 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "23 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Summer Work & Travel 2027",
+"cls": "cell"
+},
+{
+"k": "num",
+"t": "2750.00"
+},
+{
+"k": "num",
+"t": "0.00"
+},
+{
+"k": "pill",
+"t": "Paid",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"edit"
+],
+"act": [
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "np_InvoiceCustomerEmailCreatedDueDateProductsAmount-3",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "#INV-26-0696",
+"cls": "cell text-primary-1000 font-medium"
+},
+{
+"k": "who",
+"name": "Mariam Haddad",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "mariam@mail.example",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "22 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "22 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Camp Counselor 2027",
+"cls": "cell"
+},
+{
+"k": "num",
+"t": "1450.00"
+},
+{
+"k": "num",
+"t": "850.00"
+},
+{
+"k": "pill",
+"t": "Partially Paid",
+"cls": "pill bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"edit"
+],
+"act": [
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "np_InvoiceCustomerEmailCreatedDueDateProductsAmount-4",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "#INV-26-0695",
+"cls": "cell text-primary-1000 font-medium"
+},
+{
+"k": "who",
+"name": "Karim Said",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "karim@mail.example",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "21 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "21 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Summer Work & Travel 2027",
+"cls": "cell"
+},
+{
+"k": "num",
+"t": "2750.00"
+},
+{
+"k": "num",
+"t": "1950.00"
+},
+{
+"k": "pill",
+"t": "Partially Paid",
+"cls": "pill bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"edit"
+],
+"act": [
+"toast",
+"toast"
+]
+}
+]
+},
+{
+"id": "np_InvoiceCustomerEmailCreatedDueDateProductsAmount-5",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "#INV-26-0694",
+"cls": "cell text-primary-1000 font-medium"
+},
+{
+"k": "who",
+"name": "Salma Ibrahim",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "salma@mail.example",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "20 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "20 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Camp Counselor 2027",
+"cls": "cell"
+},
+{
+"k": "num",
+"t": "1450.00"
+},
+{
+"k": "num",
+"t": "0.00"
+},
+{
+"k": "pill",
+"t": "Paid",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"edit"
+],
+"act": [
+"toast",
+"toast"
+]
+}
+]
+}
+],
+"pager": "Showing 1-6 of 6 25 per page 1",
+"btns": [
+"Export",
+"Add Invoice"
+],
+"tabs": [
+{
+"t": "Invoices",
+"on": true
+},
+{
+"t": "Payments",
+"on": false
+},
+{
+"t": "Products",
+"on": false
+}
+]
+}

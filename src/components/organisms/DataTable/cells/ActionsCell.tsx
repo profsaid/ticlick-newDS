@@ -1,0 +1,62 @@
+import { Icon } from '@/components/atoms/Icon';
+import { Tooltip } from '@/components/atoms/Tooltip';
+
+export interface ActionsCellProps {
+  /** Which buttons: `full` Edit · Delete · View (`actions`) · `delete-view` (`actDV`) · `program` Duplicate · Edit · Delete with tooltips (`actProg`) · `preview` Preview · Delete (`actPax`), with an Upload button when `upload`. */
+  variant?: 'full' | 'delete-view' | 'program' | 'preview';
+  /** `preview` only: the Documents view adds an Upload button. */
+  upload?: boolean;
+  onEdit?: () => void;
+  onDelete?: () => void;
+  onView?: () => void;
+  onDuplicate?: () => void;
+  onUpload?: () => void;
+}
+
+const GREY = 'var(--c-grey-800)';
+const RED = 'var(--c-red-600)';
+const ICON_BTN = 'p-1 rounded hover:bg-primary-100';
+const DEL_BTN = 'p-1 rounded hover:bg-red-100';
+
+/** Actions column cell (prototype `actions`, `actDV`, `actProg`, `actPax`): the last, sticky column. Icons are grey and darken on row hover; Delete goes red. */
+export function ActionsCell({ variant = 'full', upload = false, onEdit, onDelete, onView, onDuplicate, onUpload }: ActionsCellProps) {
+  if (variant === 'delete-view') {
+    return (
+      <div className="flex items-center gap-2">
+        <button className={DEL_BTN} aria-label="Delete" onClick={onDelete}><Icon name="v:trash" size={20} color={RED} /></button>
+        <button className={ICON_BTN} aria-label="View" onClick={onView}><Icon name="v:eye" size={20} color={GREY} /></button>
+      </div>
+    );
+  }
+  if (variant === 'program') {
+    return (
+      <div className="flex items-center gap-2">
+        <Tooltip content="Duplicate"><button className={`${ICON_BTN} tip`} aria-label="Duplicate" onClick={onDuplicate}><Icon name="v:copy" size={20} color={GREY} /></button></Tooltip>
+        <Tooltip content="Edit"><button className={`${ICON_BTN} tip`} aria-label="Edit" onClick={onEdit}><Icon name="v:edit" size={20} color={GREY} /></button></Tooltip>
+        <Tooltip content="Delete"><button className={`${DEL_BTN} tip`} aria-label="Delete" onClick={onDelete}><Icon name="v:trash" size={20} color={RED} /></button></Tooltip>
+      </div>
+    );
+  }
+  if (variant === 'preview') {
+    return (
+      <div className="flex items-center gap-2">
+        {upload ? (
+          <Tooltip content="Upload a document">
+            <button className={ICON_BTN} aria-label="Upload a document" onClick={onUpload}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={GREY} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M4 14v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3" /></svg>
+            </button>
+          </Tooltip>
+        ) : null}
+        <button className={ICON_BTN} aria-label="Preview" onClick={onView}><Icon name="v:eye" size={20} color={GREY} /></button>
+        <button className={DEL_BTN} aria-label="Delete" onClick={onDelete}><Icon name="v:trash" size={20} color={RED} /></button>
+      </div>
+    );
+  }
+  return (
+    <div className="flex items-center gap-2 text-grey-800">
+      <button className={ICON_BTN} aria-label="Edit" onClick={onEdit}><Icon name="v:edit" size={20} color={GREY} /></button>
+      <button className={DEL_BTN} aria-label="Delete" onClick={onDelete}><Icon name="v:trash" size={20} color={RED} /></button>
+      <button className={ICON_BTN} aria-label="View" onClick={onView}><Icon name="v:eye" size={20} color={GREY} /></button>
+    </div>
+  );
+}

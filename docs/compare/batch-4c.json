@@ -1,0 +1,750 @@
+[
+ {
+  "story": "molecules-applicationstatuscell--in-progress",
+  "proto": "`<div style=\"margin:30px\"><div style=\"width:230px\">${appCell({id:'A1',status:'In progress',appPc:45})}</div></div>`",
+  "note": "prototype v1.0.0 hides the ring arc (svg[data-ic]>* transform-box rule vs rotate attribute); story draws it as designed. Only arc pixels differ.",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-applicationstatuscell--under-review",
+  "proto": "`<div style=\"margin:30px\"><div style=\"width:230px\">${appCell({id:'A1',status:'Under Review',appPc:64})}</div></div>`",
+  "note": "prototype v1.0.0 hides the ring arc (svg[data-ic]>* transform-box rule vs rotate attribute); story draws it as designed. Only arc pixels differ.",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-applicationstatuscell--return",
+  "proto": "`<div style=\"margin:30px\"><div style=\"width:230px\">${appCell({id:'A1',status:'Return',appPc:82})}</div></div>`",
+  "note": "prototype v1.0.0 hides the ring arc (svg[data-ic]>* transform-box rule vs rotate attribute); story draws it as designed. Only arc pixels differ.",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-applicationstatuscell--submit-to-partner",
+  "proto": "`<div style=\"margin:30px\"><div style=\"width:230px\">${appCell({id:'A1',status:'Submit to partner',appPc:100})}</div></div>`",
+  "note": "prototype v1.0.0 hides the ring arc (svg[data-ic]>* transform-box rule vs rotate attribute); story draws it as designed. Only arc pixels differ.",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-applicationstatuscell--pending-approval",
+  "proto": "`<div style=\"margin:30px\"><div style=\"width:230px\">${appCell({id:'A1',status:'Pending approval',appPc:91})}</div></div>`",
+  "note": "prototype v1.0.0 hides the ring arc (svg[data-ic]>* transform-box rule vs rotate attribute); story draws it as designed. Only arc pixels differ.",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-applicationstatuscell--approve",
+  "proto": "`<div style=\"margin:30px\"><div style=\"width:230px\">${appCell({id:'A1',status:'Approve',appPc:100})}</div></div>`",
+  "note": "prototype v1.0.0 hides the ring arc (svg[data-ic]>* transform-box rule vs rotate attribute); story draws it as designed. Only arc pixels differ.",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-applicationstatuscell--withdraw",
+  "proto": "`<div style=\"margin:30px\"><div style=\"width:230px\">${appCell({id:'A1',status:'Withdraw',appPc:27})}</div></div>`",
+  "note": "prototype v1.0.0 hides the ring arc (svg[data-ic]>* transform-box rule vs rotate attribute); story draws it as designed. Only arc pixels differ.",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-applicationstatuscell--archive",
+  "proto": "`<div style=\"margin:30px\"><div style=\"width:230px\">${appCell({id:'A1',status:'Archive',appPc:9})}</div></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-applicationstatuscell--zero-percent",
+  "proto": "`<div style=\"margin:30px\"><div style=\"width:230px\">${appCell({id:'A1',status:'In progress',appPc:0})}</div></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-programdatescell--pending",
+  "proto": "`<div style=\"margin:30px\"><div style=\"width:230px\">${pdCell({id:'P1',name:'Hana Adel',start:'01 Jun 2027',end:'30 Sep 2027',dst:{s:'Waiting'}})}</div></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-programdatescell--popover-open",
+  "proto": "`<div style=\"margin:30px\"><div style=\"width:230px\">${pdCell({id:'P1',name:'Hana Adel',start:'01 Jun 2027',end:'30 Sep 2027',dst:{s:'Waiting'}})}</div></div>`",
+  "note": "aria-expanded only; looks like Pending",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-programdatescell--approved",
+  "proto": "`<div style=\"margin:30px\"><div style=\"width:230px\">${pdCell({id:'P1',name:'Hana Adel',start:'01 Jun 2027',end:'30 Sep 2027',dst:{s:'Approved'}})}</div></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-programdatescell--rejected",
+  "proto": "`<div style=\"margin:30px\"><div style=\"width:230px\">${pdCell({id:'P1',name:'Hana Adel',start:'01 Jun 2027',end:'30 Sep 2027',dst:{s:'Rejected',why:'Dates clash with the host company season'}})}</div></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-programdatescell--set-by-admin",
+  "proto": "`<div style=\"margin:30px\"><div style=\"width:230px\">${pdCell({id:'P1',name:'Hana Adel',start:'01 Jun 2027',end:'30 Sep 2027',dst:{s:'Approved',by:'admin'}})}</div></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-programdatescell--add-dates",
+  "proto": "`<div style=\"margin:30px\"><div style=\"width:230px\">${pdCell({id:'P1',name:'Hana Adel',start:'—',end:'—',dst:{s:'None'}})}</div></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-programdatescell--single-date",
+  "proto": "`<div style=\"margin:30px\">${dateCell({id:'P1',name:'Hana Adel',start:'01 Jun 2027',end:'30 Sep 2027',dst:{s:'Approved'}},'start')}</div>`",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-programdatescell--single-date-rejected",
+  "proto": "`<div style=\"margin:30px\">${dateCell({id:'P1',name:'Hana Adel',start:'01 Jun 2027',end:'30 Sep 2027',dst:{s:'Rejected',why:'Dates clash with the host company season'}},'end')}</div>`",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-programdatescell--single-date-empty",
+  "proto": "`<div style=\"margin:30px\">${dateCell({id:'P1',name:'x',start:'—',end:'—',dst:{s:'None'}},'start')}</div>`",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-dateslogpopover--waiting",
+  "setup": "window.__a=document.createElement('button');__a.style.cssText='position:fixed;top:20px;left:20px';document.body.appendChild(__a);datePop(__a,{id:'P1',name:'Hana Adel',gender:'Female',start:'01 Jun 2027',end:'30 Sep 2027',dst:{s:'Waiting'},dlog:[{who:'Hana Adel',act:'set the dates',det:'01 Jun 2027 – 30 Sep 2027',at:'2026-11-20'}]});window.__p=document.querySelector('.pop2');",
+  "protoSel": ".pop2",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-dateslogpopover--approved",
+  "setup": "window.__a=document.createElement('button');__a.style.cssText='position:fixed;top:20px;left:20px';document.body.appendChild(__a);datePop(__a,{id:'P1',name:'Hana Adel',gender:'Female',start:'01 Jun 2027',end:'30 Sep 2027',dst:{s:'Approved'},dlog:[{who:'Hana Adel',act:'set the dates',det:'01 Jun 2027 – 30 Sep 2027',at:'2026-11-20'},{who:'Saeed Gamal',adm:1,act:'approved the dates',at:'2026-11-27'}]});window.__p=document.querySelector('.pop2');",
+  "protoSel": ".pop2",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-dateslogpopover--rejected",
+  "setup": "window.__a=document.createElement('button');__a.style.cssText='position:fixed;top:20px;left:20px';document.body.appendChild(__a);datePop(__a,{id:'P1',name:'Hana Adel',gender:'Female',start:'01 Jun 2027',end:'30 Sep 2027',dst:{s:'Rejected',why:'Dates clash with the host company season'},dlog:[{who:'Hana Adel',act:'set the dates',det:'01 Jun 2027 – 30 Sep 2027',at:'2026-11-20'},{who:'Saeed Gamal',adm:1,act:'rejected the dates',det:'Reason: Dates clash with the host company season',at:'2026-11-27'}]});window.__p=document.querySelector('.pop2');",
+  "protoSel": ".pop2",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-dateslogpopover--set-by-admin",
+  "setup": "window.__a=document.createElement('button');__a.style.cssText='position:fixed;top:20px;left:20px';document.body.appendChild(__a);datePop(__a,{id:'P1',name:'Hana Adel',gender:'Female',start:'01 Jun 2027',end:'30 Sep 2027',dst:{s:'Approved',by:'admin'},dlog:[{who:'Saeed Gamal',adm:1,act:'set the dates',det:'01 Jun 2027 – 30 Sep 2027',at:'2026-11-20'}]});window.__p=document.querySelector('.pop2');",
+  "protoSel": ".pop2",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-dateslogpopover--edited-by-admin",
+  "setup": "window.__a=document.createElement('button');__a.style.cssText='position:fixed;top:20px;left:20px';document.body.appendChild(__a);datePop(__a,{id:'P1',name:'Hana Adel',gender:'Female',start:'01 Jun 2027',end:'30 Sep 2027',dst:{s:'Approved',by:'admin'},dlog:[{who:'Hana Adel',act:'set the dates',det:'01 Jun 2027 – 30 Sep 2027',at:'2026-11-20'},{who:'Saeed Gamal',adm:1,act:'edited the dates',det:'01 Jun 2027 – 30 Sep 2027  →  05 Jun 2027 – 25 Sep 2027',at:'2026-11-28'}]});window.__p=document.querySelector('.pop2');",
+  "protoSel": ".pop2",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-dateslogpopover--add-dates",
+  "setup": "window.__a=document.createElement('button');__a.style.cssText='position:fixed;top:20px;left:20px';document.body.appendChild(__a);datePop(__a,{id:'P1',name:'Hana Adel',gender:'Female',start:'—',end:'—',dst:{s:'None'},dlog:[]});window.__p=document.querySelector('.pop2');",
+  "protoSel": ".pop2",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-dateslogpopover--edit-dates",
+  "setup": "window.__a=document.createElement('button');__a.style.cssText='position:fixed;top:20px;left:20px';document.body.appendChild(__a);datePop(__a,{id:'P1',name:'Hana Adel',gender:'Female',start:'01 Jun 2027',end:'30 Sep 2027',dst:{s:'Waiting'},dlog:[{who:'Hana Adel',act:'set the dates',det:'01 Jun 2027 – 30 Sep 2027',at:'2026-11-20'}]});window.__p=document.querySelector('.pop2');__p.querySelector('[data-dpedit]').click();",
+  "protoSel": ".pop2",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-dateslogpopover--edit-dates-error",
+  "setup": "window.__a=document.createElement('button');__a.style.cssText='position:fixed;top:20px;left:20px';document.body.appendChild(__a);datePop(__a,{id:'P1',name:'Hana Adel',gender:'Female',start:'—',end:'—',dst:{s:'None'},dlog:[]});window.__p=document.querySelector('.pop2');__p.querySelector('[data-dpsave]').click();",
+  "protoSel": ".pop2",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-dateslogpopover--reject-dates",
+  "setup": "window.__a=document.createElement('button');__a.style.cssText='position:fixed;top:20px;left:20px';document.body.appendChild(__a);datePop(__a,{id:'P1',name:'Hana Adel',gender:'Female',start:'01 Jun 2027',end:'30 Sep 2027',dst:{s:'Waiting'},dlog:[{who:'Hana Adel',act:'set the dates',det:'01 Jun 2027 – 30 Sep 2027',at:'2026-11-20'}]});window.__p=document.querySelector('.pop2');__p.querySelector('[data-dpr]').click();",
+  "protoSel": ".pop2",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-dateslogpopover--reject-dates-error",
+  "setup": "window.__a=document.createElement('button');__a.style.cssText='position:fixed;top:20px;left:20px';document.body.appendChild(__a);datePop(__a,{id:'P1',name:'Hana Adel',gender:'Female',start:'01 Jun 2027',end:'30 Sep 2027',dst:{s:'Waiting'},dlog:[{who:'Hana Adel',act:'set the dates',det:'01 Jun 2027 – 30 Sep 2027',at:'2026-11-20'}]});window.__p=document.querySelector('.pop2');__p.querySelector('[data-dpr]').click();__p.querySelector('[data-dprj]').click();",
+  "protoSel": ".pop2",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-placementcell--unassigned",
+  "proto": "`<div style=\"margin:30px\"><div style=\"width:200px\">${plCell({id:'PX1',name:'Hana Adel',plx:{state:'Unassigned'}})}</div></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-placementcell--selecting",
+  "proto": "`<div style=\"margin:30px\"><div style=\"width:200px\">${plCell({id:'PX1',name:'Hana Adel',plx:{state:'Selecting',assigned:['PLC1']}})}</div></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-placementcell--waiting-approval",
+  "proto": "`<div style=\"margin:30px\"><div style=\"width:200px\">${plCell({id:'PX1',name:'Hana Adel',plx:{state:'Waiting approval',items:PL_LIST.slice(0,3).map(p=>({...p,st:'Pending'}))}})}</div></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-placementcell--waiting-approval-open",
+  "proto": "`<div style=\"margin:30px\"><div style=\"width:200px\">${plCell({id:'PX1',name:'Hana Adel',plx:{state:'Waiting approval',items:PL_LIST.slice(0,3).map(p=>({...p,st:'Pending'}))}})}</div></div>`",
+  "note": "aria-expanded only; looks like Waiting approval",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-placementcell--approved",
+  "proto": "`<div style=\"margin:30px\"><div style=\"width:200px\">${plCell({id:'PX1',name:'Hana Adel',plx:{state:'Approved',items:[{...PL_LIST[0],st:'Approved'}]}})}</div></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-placementcell--rejected",
+  "proto": "`<div style=\"margin:30px\"><div style=\"width:200px\">${plCell({id:'PX1',name:'Hana Adel',plx:{state:'Rejected',items:PL_LIST.slice(0,3).map(p=>({...p,st:'Rejected'}))}})}</div></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-placementcell--review-popover",
+  "setup": "window.__a=document.createElement('button');__a.style.cssText='position:fixed;top:20px;left:20px';document.body.appendChild(__a);plPop(__a,{id:'PX1',name:'Hana Adel',plx:{state:'Waiting approval',items:PL_LIST.slice(0,3).map((p,i)=>({...p,st:'Pending'}))}});",
+  "protoSel": ".pop2",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-placementcell--review-popover-one-rejected",
+  "setup": "window.__a=document.createElement('button');__a.style.cssText='position:fixed;top:20px;left:20px';document.body.appendChild(__a);plPop(__a,{id:'PX1',name:'Hana Adel',plx:{state:'Waiting approval',items:PL_LIST.slice(0,3).map((p,i)=>({...p,st:(i===1?'Rejected':'Pending')}))}});",
+  "protoSel": ".pop2",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-placementcell--review-popover-decided",
+  "setup": "window.__a=document.createElement('button');__a.style.cssText='position:fixed;top:20px;left:20px';document.body.appendChild(__a);plPop(__a,{id:'PX1',name:'Hana Adel',plx:{state:'Approved',items:PL_LIST.slice(0,3).map((p,i)=>({...p,st:(i===0?'Approved':'Rejected')}))}});",
+  "protoSel": ".pop2",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-placementcell--placement-card-story",
+  "proto": "`<div class=\"pop2 p-3\" style=\"position:static;width:280px\">${plCardHtml(PL_LIST[1])}</div>`",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-invoicecell--unpaid",
+  "proto": "`<div style=\"margin:30px\"><div style=\"width:180px\">${invCell({id:'I1',name:'Hana Adel',invoice:'Unpaid',total:1500,paid:0})}</div></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-invoicecell--partly-paid",
+  "proto": "`<div style=\"margin:30px\"><div style=\"width:180px\">${invCell({id:'I1',name:'Hana Adel',invoice:'Partially Paid',total:2000,paid:800})}</div></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-invoicecell--paid",
+  "proto": "`<div style=\"margin:30px\"><div style=\"width:180px\">${invCell({id:'I1',name:'Hana Adel',invoice:'Paid',total:1500,paid:1500})}</div></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-invoicecell--no-invoice",
+  "proto": "`<div style=\"margin:30px\"><div style=\"width:180px\">${invCell({id:'I1',name:'Hana Adel',total:0,paid:0})}</div></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-nameline--default",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:280px;table-layout:fixed\"><colgroup><col style=\"width:240px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${nameCell({name:'Hana Adel',code:'#LD-26979'})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-nameline--archived",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:280px;table-layout:fixed\"><colgroup><col style=\"width:240px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${nameCell({name:'Hana Adel',code:'#LD-26979',archived:1})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-nameline--duplicate",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:280px;table-layout:fixed\"><colgroup><col style=\"width:240px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${nameCell({name:'Hana Adel',code:'#LD-26979',dup:1})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-nameline--archived-and-duplicate",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:280px;table-layout:fixed\"><colgroup><col style=\"width:240px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${nameCell({name:'Hana Adel',code:'#LD-26979',archived:1,dup:1})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-nameline--long-name",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:280px;table-layout:fixed\"><colgroup><col style=\"width:240px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${nameCell({name:'Abdelrahman Mohamed Abdelkader Al-Mashaikh',code:'#LD-26979',dup:1})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-programtags--two-programs",
+  "proto": "(()=>{const T=[\"Travel in Turkey\", \"WT USA\"].map((l,i)=>({id:'P'+(i+1),lab:l}));const cur='P1',isOn=t=>t.id===cur,MAX=4;let vis=T.slice(0,MAX),rest=T.slice(MAX);const sel=rest.find(isOn);if(sel){rest=[...rest.filter(t=>t!==sel),vis[MAX-1]];vis=[...vis.slice(0,MAX-1),sel]}return `<div style=\"width:480px\"><div class=\"pv-ptags\" role=\"tablist\" aria-label=\"Enrolled programs\">${vis.map(t=>{const on=isOn(t);return `<button type=\"button\" role=\"tab\" aria-selected=\"${on}\" class=\"pv-ptag ${on?'on':''}\" data-tico=\"1\" data-id=\"${t.id}\"><span class=\"truncate\">${esc(t.lab)}</span></button>`}).join('')}${rest.length?`<button type=\"button\" class=\"pv-ptag more\" data-tico=\"1\" aria-haspopup=\"menu\" aria-expanded=\"false\">+${rest.length} more${ic('chevD',14)}</button>`:''}</div></div>`})()",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-programtags--four-programs",
+  "proto": "(()=>{const T=[\"Travel in Turkey\", \"WT USA\", \"English in UK\", \"Internship\"].map((l,i)=>({id:'P'+(i+1),lab:l}));const cur='P1',isOn=t=>t.id===cur,MAX=4;let vis=T.slice(0,MAX),rest=T.slice(MAX);const sel=rest.find(isOn);if(sel){rest=[...rest.filter(t=>t!==sel),vis[MAX-1]];vis=[...vis.slice(0,MAX-1),sel]}return `<div style=\"width:480px\"><div class=\"pv-ptags\" role=\"tablist\" aria-label=\"Enrolled programs\">${vis.map(t=>{const on=isOn(t);return `<button type=\"button\" role=\"tab\" aria-selected=\"${on}\" class=\"pv-ptag ${on?'on':''}\" data-tico=\"1\" data-id=\"${t.id}\"><span class=\"truncate\">${esc(t.lab)}</span></button>`}).join('')}${rest.length?`<button type=\"button\" class=\"pv-ptag more\" data-tico=\"1\" aria-haspopup=\"menu\" aria-expanded=\"false\">+${rest.length} more${ic('chevD',14)}</button>`:''}</div></div>`})()",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-programtags--more-than-four",
+  "proto": "(()=>{const T=[\"Travel in Turkey\", \"WT USA\", \"English in UK\", \"Internship\", \"Camp Counselor\", \"Summer Work & Travel\", \"Au Pair USA\"].map((l,i)=>({id:'P'+(i+1),lab:l}));const cur='P1',isOn=t=>t.id===cur,MAX=4;let vis=T.slice(0,MAX),rest=T.slice(MAX);const sel=rest.find(isOn);if(sel){rest=[...rest.filter(t=>t!==sel),vis[MAX-1]];vis=[...vis.slice(0,MAX-1),sel]}return `<div style=\"width:480px\"><div class=\"pv-ptags\" role=\"tablist\" aria-label=\"Enrolled programs\">${vis.map(t=>{const on=isOn(t);return `<button type=\"button\" role=\"tab\" aria-selected=\"${on}\" class=\"pv-ptag ${on?'on':''}\" data-tico=\"1\" data-id=\"${t.id}\"><span class=\"truncate\">${esc(t.lab)}</span></button>`}).join('')}${rest.length?`<button type=\"button\" class=\"pv-ptag more\" data-tico=\"1\" aria-haspopup=\"menu\" aria-expanded=\"false\">+${rest.length} more${ic('chevD',14)}</button>`:''}</div></div>`})()",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-programtags--chosen-in-the-menu",
+  "proto": "(()=>{const T=[\"Travel in Turkey\", \"WT USA\", \"English in UK\", \"Internship\", \"Camp Counselor\", \"Summer Work & Travel\", \"Au Pair USA\"].map((l,i)=>({id:'P'+(i+1),lab:l}));const cur='P6',isOn=t=>t.id===cur,MAX=4;let vis=T.slice(0,MAX),rest=T.slice(MAX);const sel=rest.find(isOn);if(sel){rest=[...rest.filter(t=>t!==sel),vis[MAX-1]];vis=[...vis.slice(0,MAX-1),sel]}return `<div style=\"width:480px\"><div class=\"pv-ptags\" role=\"tablist\" aria-label=\"Enrolled programs\">${vis.map(t=>{const on=isOn(t);return `<button type=\"button\" role=\"tab\" aria-selected=\"${on}\" class=\"pv-ptag ${on?'on':''}\" data-tico=\"1\" data-id=\"${t.id}\"><span class=\"truncate\">${esc(t.lab)}</span></button>`}).join('')}${rest.length?`<button type=\"button\" class=\"pv-ptag more\" data-tico=\"1\" aria-haspopup=\"menu\" aria-expanded=\"false\">+${rest.length} more${ic('chevD',14)}</button>`:''}</div></div>`})()",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-programtags--long-name",
+  "proto": "(()=>{const T=[\"Computer Science in the Netherlands\", \"WT USA\"].map((l,i)=>({id:'P'+(i+1),lab:l}));const cur='P1',isOn=t=>t.id===cur,MAX=4;let vis=T.slice(0,MAX),rest=T.slice(MAX);const sel=rest.find(isOn);if(sel){rest=[...rest.filter(t=>t!==sel),vis[MAX-1]];vis=[...vis.slice(0,MAX-1),sel]}return `<div style=\"width:480px\"><div class=\"pv-ptags\" role=\"tablist\" aria-label=\"Enrolled programs\">${vis.map(t=>{const on=isOn(t);return `<button type=\"button\" role=\"tab\" aria-selected=\"${on}\" class=\"pv-ptag ${on?'on':''}\" data-tico=\"1\" data-id=\"${t.id}\"><span class=\"truncate\">${esc(t.lab)}</span></button>`}).join('')}${rest.length?`<button type=\"button\" class=\"pv-ptag more\" data-tico=\"1\" aria-haspopup=\"menu\" aria-expanded=\"false\">+${rest.length} more${ic('chevD',14)}</button>`:''}</div></div>`})()",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-screeninginterviewcard--empty",
+  "proto": "(()=>{const row=(l,v)=>`<div class=\"flex items-center justify-between gap-3 text-sm py-1\"><span class=\"text-grey-600 shrink-0\">${l}</span><span class=\"text-grey-1000 font-medium text-right truncate min-w-0\">${v}</span></div>`;const emptyC=t=>`<div class=\"py-2 text-sm text-grey-500 flex items-center gap-2\">${ic('info',16,'#968CAA')}${t}</div>`;return `<div class=\"card !rounded-xl p-4\" style=\"width:448px\">${siCard({id:'L1',screen:''},row,emptyC)}</div>`})()",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-screeninginterviewcard--online",
+  "proto": "(()=>{const row=(l,v)=>`<div class=\"flex items-center justify-between gap-3 text-sm py-1\"><span class=\"text-grey-600 shrink-0\">${l}</span><span class=\"text-grey-1000 font-medium text-right truncate min-w-0\">${v}</span></div>`;const emptyC=t=>`<div class=\"py-2 text-sm text-grey-500 flex items-center gap-2\">${ic('info',16,'#968CAA')}${t}</div>`;return `<div class=\"card !rounded-xl p-4\" style=\"width:448px\">${siCard({id:'L1',screen:'2026-11-28',si:{type:'Online',title:'Screening interview',time:'11:30',tz:'Africa/Cairo (GMT+2)',platform:'Google Meet',link:'https://meet.google.com/abc-defg-hij',who:{name:'Ahmad Al-Mashaikh'},notes:[]}},row,emptyC)}</div>`})()",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-screeninginterviewcard--onsite",
+  "proto": "(()=>{const row=(l,v)=>`<div class=\"flex items-center justify-between gap-3 text-sm py-1\"><span class=\"text-grey-600 shrink-0\">${l}</span><span class=\"text-grey-1000 font-medium text-right truncate min-w-0\">${v}</span></div>`;const emptyC=t=>`<div class=\"py-2 text-sm text-grey-500 flex items-center gap-2\">${ic('info',16,'#968CAA')}${t}</div>`;return `<div class=\"card !rounded-xl p-4\" style=\"width:448px\">${siCard({id:'L1',screen:'2026-11-28',si:{type:'Onsite',title:'Screening interview',time:'15:30',tz:'Africa/Cairo (GMT+2)',country:'Egypt',city:'Cairo',loc:'https://maps.google.com/?q=Levntura+Cairo',notes:[]}},row,emptyC)}</div>`})()",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-screeninginterviewcard--custom-title",
+  "proto": "(()=>{const row=(l,v)=>`<div class=\"flex items-center justify-between gap-3 text-sm py-1\"><span class=\"text-grey-600 shrink-0\">${l}</span><span class=\"text-grey-1000 font-medium text-right truncate min-w-0\">${v}</span></div>`;const emptyC=t=>`<div class=\"py-2 text-sm text-grey-500 flex items-center gap-2\">${ic('info',16,'#968CAA')}${t}</div>`;return `<div class=\"card !rounded-xl p-4\" style=\"width:448px\">${siCard({id:'L1',screen:'2026-11-28',si:{type:'Online',title:'Final screening',time:'11:30',tz:'Africa/Cairo (GMT+2)',platform:'Google Meet',link:'https://meet.google.com/abc-defg-hij',who:{name:'Ahmad Al-Mashaikh'},notes:[]}},row,emptyC)}</div>`})()",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-screeninginterviewcard--with-one-note",
+  "proto": "(()=>{const row=(l,v)=>`<div class=\"flex items-center justify-between gap-3 text-sm py-1\"><span class=\"text-grey-600 shrink-0\">${l}</span><span class=\"text-grey-1000 font-medium text-right truncate min-w-0\">${v}</span></div>`;const emptyC=t=>`<div class=\"py-2 text-sm text-grey-500 flex items-center gap-2\">${ic('info',16,'#968CAA')}${t}</div>`;return `<div class=\"card !rounded-xl p-4\" style=\"width:448px\">${siCard({id:'L1',screen:'2026-11-28',si:{type:'Online',title:'Screening interview',time:'11:30',tz:'Africa/Cairo (GMT+2)',platform:'Google Meet',link:'https://meet.google.com/abc-defg-hij',who:{name:'Ahmad Al-Mashaikh'},notes:[{by:'Ahmad Al-Mashaikh',t:'Good English, asked about housing and visa timing.',at:'27 Nov 2026'}]}},row,emptyC)}</div>`})()",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-screeninginterviewcard--with-notes",
+  "proto": "(()=>{const row=(l,v)=>`<div class=\"flex items-center justify-between gap-3 text-sm py-1\"><span class=\"text-grey-600 shrink-0\">${l}</span><span class=\"text-grey-1000 font-medium text-right truncate min-w-0\">${v}</span></div>`;const emptyC=t=>`<div class=\"py-2 text-sm text-grey-500 flex items-center gap-2\">${ic('info',16,'#968CAA')}${t}</div>`;return `<div class=\"card !rounded-xl p-4\" style=\"width:448px\">${siCard({id:'L1',screen:'2026-11-28',si:{type:'Online',title:'Screening interview',time:'11:30',tz:'Africa/Cairo (GMT+2)',platform:'Google Meet',link:'https://meet.google.com/abc-defg-hij',who:{name:'Ahmad Al-Mashaikh'},notes:[{by:'Ahmad Al-Mashaikh',t:'Good English, asked about housing and visa timing.',at:'27 Nov 2026'},{by:'Elif Campus German',role:'partner',t:'Can start in June. Needs a call with the parents.',at:'26 Nov 2026'},{by:'Aya Alaa',t:'Sent the reminder.',at:'25 Nov 2026'}]}},row,emptyC)}</div>`})()",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-leadstatusrankrow--hot",
+  "proto": "`<div style=\"margin:30px\"><div style=\"width:340px\">${`<div class=\"pv-tags mt-1 text-sm min-w-0\" data-tip=\"Lead status and rank\"><span class=\"pv-fc\">${fc({id:'L1',status:'Contacted',rank:'Hot'},'status')}</span><span class=\"text-grey-400\">•</span><span class=\"pv-fc\">${fc({id:'L1',status:'Contacted',rank:'Hot'},'rank')}</span></div>`}</div></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-leadstatusrankrow--warm",
+  "proto": "`<div style=\"margin:30px\"><div style=\"width:340px\">${`<div class=\"pv-tags mt-1 text-sm min-w-0\" data-tip=\"Lead status and rank\"><span class=\"pv-fc\">${fc({id:'L1',status:'Interested',rank:'Warm'},'status')}</span><span class=\"text-grey-400\">•</span><span class=\"pv-fc\">${fc({id:'L1',status:'Interested',rank:'Warm'},'rank')}</span></div>`}</div></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-leadstatusrankrow--cold",
+  "proto": "`<div style=\"margin:30px\"><div style=\"width:340px\">${`<div class=\"pv-tags mt-1 text-sm min-w-0\" data-tip=\"Lead status and rank\"><span class=\"pv-fc\">${fc({id:'L1',status:'No Answer',rank:'Cold'},'status')}</span><span class=\"text-grey-400\">•</span><span class=\"pv-fc\">${fc({id:'L1',status:'No Answer',rank:'Cold'},'rank')}</span></div>`}</div></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-assigneedropdown--assigned",
+  "proto": "`<div style=\"margin:30px\"><div style=\"width:220px\">${`<span class=\"pv-asg\">${fc({id:'L1',assigned:'Aya Alaa'},'assigned').replace('<span class=\"fc-empty\">—</span><span class=\"fc-add\">+ Add</span>','<span class=\"fc-v text-grey-600 font-medium\">Unassigned</span>')}</span>`}</div></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-assigneedropdown--unassigned",
+  "proto": "`<div style=\"margin:30px\"><div style=\"width:220px\">${`<span class=\"pv-asg\">${fc({id:'L1',assigned:''},'assigned').replace('<span class=\"fc-empty\">—</span><span class=\"fc-add\">+ Add</span>','<span class=\"fc-v text-grey-600 font-medium\">Unassigned</span>')}</span>`}</div></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--name-lead",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:280px;table-layout:fixed\"><colgroup><col style=\"width:240px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${nameCell({name:'Hana Adel',code:'#LD-26979'})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--name-lead-archived",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:280px;table-layout:fixed\"><colgroup><col style=\"width:240px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${nameCell({name:'Hana Adel',code:'#LD-26979',archived:1})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--name-lead-duplicate",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:280px;table-layout:fixed\"><colgroup><col style=\"width:240px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${nameCell({name:'Hana Adel',code:'#LD-26979',dup:1})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--name-lead-archived-duplicate",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:280px;table-layout:fixed\"><colgroup><col style=\"width:240px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${nameCell({name:'Hana Adel',code:'#LD-26979',archived:1,dup:1})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--name-plain",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:280px;table-layout:fixed\"><colgroup><col style=\"width:240px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${nmC({name:'Hana Adel',code:'#APP-2610125'})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--name-participant",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:300px;table-layout:fixed\"><colgroup><col style=\"width:260px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${paxName({name:'Hana Adel',code:'#APP-2610125',pstat:'Active'})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--name-participant-withdrawal",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:320px;table-layout:fixed\"><colgroup><col style=\"width:280px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${paxName({name:'Hana Adel',code:'#APP-2610125',pstat:'Withdrawal'})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--name-participant-canceled",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:320px;table-layout:fixed\"><colgroup><col style=\"width:280px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${paxName({name:'Hana Adel',code:'#APP-2610125',pstat:'Canceled'})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--assignee-assigned",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:260px;table-layout:fixed\"><colgroup><col style=\"width:220px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${fc({id:'L1',assigned:'Aya Alaa'},'assigned')}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--assignee-empty",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:260px;table-layout:fixed\"><colgroup><col style=\"width:220px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${fc({id:'L1',assigned:''},'assigned')}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--partner-set",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:260px;table-layout:fixed\"><colgroup><col style=\"width:220px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${fc({id:'L1',partner:'Elif Campus German'},'partner')}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--partner-empty",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:260px;table-layout:fixed\"><colgroup><col style=\"width:220px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${fc({id:'L1',partner:''},'partner')}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--programs-one",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:280px;table-layout:fixed\"><colgroup><col style=\"width:240px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${(()=>{fcView.tbl=1;const h=fc({id:'L1',prog:[\"Travel in Turkey\"]},'prog');fcView.tbl=0;return h})()}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--programs-many",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:280px;table-layout:fixed\"><colgroup><col style=\"width:240px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${(()=>{fcView.tbl=1;const h=fc({id:'L1',prog:[\"Travel in Turkey\", \"WT USA\", \"English in UK\", \"Internship\"]},'prog');fcView.tbl=0;return h})()}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--programs-empty",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:280px;table-layout:fixed\"><colgroup><col style=\"width:240px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${(()=>{fcView.tbl=1;const h=fc({id:'L1',prog:[]},'prog');fcView.tbl=0;return h})()}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--labels-one",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:260px;table-layout:fixed\"><colgroup><col style=\"width:220px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${(()=>{fcView.tbl=1;const h=fc({id:'L1',labels:['VIP']},'labels');fcView.tbl=0;return h})()}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--labels-many",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:260px;table-layout:fixed\"><colgroup><col style=\"width:220px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${(()=>{fcView.tbl=1;const h=fc({id:'L1',labels:['Urgent','Scholarship','Docs missing']},'labels');fcView.tbl=0;return h})()}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--labels-empty",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:260px;table-layout:fixed\"><colgroup><col style=\"width:220px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${(()=>{fcView.tbl=1;const h=fc({id:'L1',labels:[]},'labels');fcView.tbl=0;return h})()}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--notes-none",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:210px;table-layout:fixed\"><colgroup><col style=\"width:170px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${noteC({id:'L1',notes:[]})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--notes-some",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:210px;table-layout:fixed\"><colgroup><col style=\"width:170px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${noteC({id:'L1',notes:[{t:'x',by:'Aya Alaa',on:'2026-11-26'},{t:'x',by:'Aya Alaa',on:'2026-11-26'},{t:'x',by:'Aya Alaa',on:'2026-11-26'}]})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--notes-one",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:210px;table-layout:fixed\"><colgroup><col style=\"width:170px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${noteC({id:'L1',notes:[{t:'x',by:'Aya Alaa',on:'2026-11-26'}]})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--notes-follow-up-overdue",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:210px;table-layout:fixed\"><colgroup><col style=\"width:170px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${noteC({id:'L1',notes:[{t:'x',by:'Aya Alaa',on:'2026-11-26',fu:{date:'2026-11-24',done:false}},{t:'x',by:'Aya Alaa',on:'2026-11-26'}]})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--notes-follow-up-upcoming",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:210px;table-layout:fixed\"><colgroup><col style=\"width:170px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${noteC({id:'L1',notes:[{t:'x',by:'Aya Alaa',on:'2026-11-26',fu:{date:'2099-11-30',done:false}},{t:'x',by:'Aya Alaa',on:'2026-11-26'}]})}</td><td></td></tr></tbody></table></div>`",
+  "note": "date in tooltip only",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--notes-follow-up-today",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:210px;table-layout:fixed\"><colgroup><col style=\"width:170px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${noteC({id:'L1',notes:[{t:'x',by:'Aya Alaa',on:'2026-11-26',fu:{date:'2099-11-28',done:false}},{t:'x',by:'Aya Alaa',on:'2026-11-26'}]})}</td><td></td></tr></tbody></table></div>`",
+  "note": "blue dot; \"today\" wording is in the tooltip only",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--stage-editable",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:240px;table-layout:fixed\"><colgroup><col style=\"width:200px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${stageCell({id:'L1',stage:'Interview',steps:{Interview:0}})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--stage-ready-tick",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:240px;table-layout:fixed\"><colgroup><col style=\"width:200px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${stageCell({id:'L1',stage:'Interview',steps:{Interview:2}})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--stage-travel-no-tick",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:240px;table-layout:fixed\"><colgroup><col style=\"width:200px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${stageCell({id:'L1',stage:'Travel',steps:{Travel:2}})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--stage-tag",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:240px;table-layout:fixed\"><colgroup><col style=\"width:200px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${stgC('Offer received')}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--stage-tag-empty",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:240px;table-layout:fixed\"><colgroup><col style=\"width:200px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${stgC('')}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--status-active",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:210px;table-layout:fixed\"><colgroup><col style=\"width:170px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${stC('Active')}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--status-pending",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:210px;table-layout:fixed\"><colgroup><col style=\"width:170px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${stC('Pending')}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--status-overdue",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:210px;table-layout:fixed\"><colgroup><col style=\"width:170px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${stC('Overdue')}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--status-draft",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:210px;table-layout:fixed\"><colgroup><col style=\"width:170px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${stC('Draft')}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--status-editable",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:210px;table-layout:fixed\"><colgroup><col style=\"width:170px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${fc({id:'L1',status:'Contacted'},'status')}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--country-single",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:230px;table-layout:fixed\"><colgroup><col style=\"width:190px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${ccC('DE')}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--country-flags",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:230px;table-layout:fixed\"><colgroup><col style=\"width:190px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${flagsC(['IT','FR','ES'])}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--country-flags-overflow",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:230px;table-layout:fixed\"><colgroup><col style=\"width:190px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${flagsC(['DE','UK','IT','FR','ES'])}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--country-empty",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:230px;table-layout:fixed\"><colgroup><col style=\"width:190px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${flagsC([])}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--school",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:300px;table-layout:fixed\"><colgroup><col style=\"width:260px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${schC({school:'University of Manchester',city:'Manchester'})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--date-today",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:230px;table-layout:fixed\"><colgroup><col style=\"width:190px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${updC({upd:0,updWhat:'Note added'})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--date-yesterday",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:230px;table-layout:fixed\"><colgroup><col style=\"width:190px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${updC({upd:1,updWhat:'Stage changed to Interview'})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--date-days-ago",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:230px;table-layout:fixed\"><colgroup><col style=\"width:190px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${updC({upd:6,updWhat:'Assigned to Aya Alaa'})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--date-warning",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:230px;table-layout:fixed\"><colgroup><col style=\"width:190px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${updC({upd:16,updWhat:'Assigned to Aya Alaa'})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--date-overdue",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:230px;table-layout:fixed\"><colgroup><col style=\"width:190px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${updC({upd:35,updWhat:'Assigned to Aya Alaa'})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--document-approved",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:160px;table-layout:fixed\"><colgroup><col style=\"width:120px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${docCell({id:'D1',docs:{'Passport':{s:'Approved',at:'12 Nov 2026'}}},'Passport',0)}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--document-pending",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:160px;table-layout:fixed\"><colgroup><col style=\"width:120px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${docCell({id:'D1',docs:{'Passport':{s:'Pending'}}},'Passport',0)}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--document-rejected",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:160px;table-layout:fixed\"><colgroup><col style=\"width:120px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${docCell({id:'D1',docs:{'Passport':{s:'Rejected',why:'Photo is blurry'}}},'Passport',0)}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--document-notified",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:160px;table-layout:fixed\"><colgroup><col style=\"width:120px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${docCell({id:'D1',docs:{'Passport':{s:'Not uploaded',rem:1}}},'Passport',0)}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--document-not-uploaded",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:160px;table-layout:fixed\"><colgroup><col style=\"width:120px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${docCell({id:'D1',docs:{'Passport':{s:'Not uploaded'}}},'Passport',0)}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--document-sent",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:160px;table-layout:fixed\"><colgroup><col style=\"width:120px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${docCell({id:'D1',docs:{'Flight ticket':{s:'Sent'}}},'Flight ticket',0)}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--document-opened",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:160px;table-layout:fixed\"><colgroup><col style=\"width:120px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${docCell({id:'D1',docs:{'Flight ticket':{s:'Opened'}}},'Flight ticket',0)}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--document-downloaded",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:160px;table-layout:fixed\"><colgroup><col style=\"width:120px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${docCell({id:'D1',docs:{'Flight ticket':{s:'Downloaded'}}},'Flight ticket',0)}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--document-visible",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:160px;table-layout:fixed\"><colgroup><col style=\"width:120px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${docCell({id:'D1',docs:{'Flight ticket':{s:'Visible'}}},'Flight ticket',0)}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--document-internal",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:160px;table-layout:fixed\"><colgroup><col style=\"width:120px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${docCell({id:'D1',docs:{'Flight ticket':{s:'Internal'}}},'Flight ticket',0)}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--enroll-not-enrolled",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:140px;table-layout:fixed\"><colgroup><col style=\"width:100px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${`<button class=\"tip p-1 rounded hover:bg-primary-100\" data-tip=\"Enroll\" data-act=\"enroll\" data-id=\"L1\" aria-label=\"Enroll\">${ic('enroll',20,'#6D5E88')}</button>`}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--enroll-enrolled",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:140px;table-layout:fixed\"><colgroup><col style=\"width:100px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${`<button class=\"tip p-1 rounded hover:bg-primary-100\" data-tip=\"Enroll in another program\" data-act=\"enroll\" data-id=\"L1\" aria-label=\"Enroll\">${ic('enroll',20,'#6D5E88')}</button>`}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--actions-edit-delete-view",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:150px;table-layout:fixed\"><colgroup><col style=\"width:150px\"></colgroup><tbody><tr><td>${actions('L1','openLead')}</td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--actions-delete-view",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:150px;table-layout:fixed\"><colgroup><col style=\"width:150px\"></colgroup><tbody><tr><td>${actDV('L1','openLead')}</td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--actions-program",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:150px;table-layout:fixed\"><colgroup><col style=\"width:150px\"></colgroup><tbody><tr><td>${actProg('L1')}</td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--actions-preview-delete",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:150px;table-layout:fixed\"><colgroup><col style=\"width:150px\"></colgroup><tbody><tr><td>${actPax('L1')}</td></tr></tbody></table></div>`",
+  "note": "actPax reads rb() (route) to decide the Upload button; compared with the non-document route",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--actions-preview-upload",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:170px;table-layout:fixed\"><colgroup><col style=\"width:170px\"></colgroup><tbody><tr><td>${(()=>{const o=rb;window.rb=()=>'documents';const h=actPax('L1');window.rb=o;return h})()}</td></tr></tbody></table></div>`",
+  "note": "prototype stub of rb() does not take effect (const); the Upload button exists only in the story. Rest of the row identical (see preview-delete).",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--phone-set",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:270px;table-layout:fixed\"><colgroup><col style=\"width:230px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${fc({id:'L1',phone:['+20','1001234567']},'phone')}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--phone-empty",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:270px;table-layout:fixed\"><colgroup><col style=\"width:230px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${fc({id:'L1',phone:null},'phone')}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--email-set",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:290px;table-layout:fixed\"><colgroup><col style=\"width:250px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${fc({id:'L1',email:'hana.adel@mail.com'},'email')}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--email-empty",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:290px;table-layout:fixed\"><colgroup><col style=\"width:250px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${fc({id:'L1',email:''},'email')}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--screening-date",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:230px;table-layout:fixed\"><colgroup><col style=\"width:190px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${fc({id:'L1',screen:'2026-11-28',si:{type:'Online'}},'screen')}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--screening-date-and-time",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:230px;table-layout:fixed\"><colgroup><col style=\"width:190px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${fc({id:'L1',screen:'2026-11-28',si:{type:'Online',time:'15:30'}},'screen')}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--screening-empty",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:230px;table-layout:fixed\"><colgroup><col style=\"width:190px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${fc({id:'L1',screen:''},'screen')}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--appointment-pending",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:200px;table-layout:fixed\"><colgroup><col style=\"width:160px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${`<span class=\"tip\" data-tip=\"Pending Schedule\" style=\"color:${({pending:'#C27803',confirmed:'#0E9F6E',declined:'#E02424',none:'#968CAA'})['pending']}\">16 June 2026</span>`}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--appointment-confirmed",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:200px;table-layout:fixed\"><colgroup><col style=\"width:160px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${`<span class=\"tip\" data-tip=\"Confirmed Schedule\" style=\"color:${({pending:'#C27803',confirmed:'#0E9F6E',declined:'#E02424',none:'#968CAA'})['confirmed']}\">16 June 2026</span>`}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--appointment-declined",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:200px;table-layout:fixed\"><colgroup><col style=\"width:160px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${`<span class=\"tip\" data-tip=\"Declined Schedule\" style=\"color:${({pending:'#C27803',confirmed:'#0E9F6E',declined:'#E02424',none:'#968CAA'})['declined']}\">16 June 2026</span>`}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--appointment-no-show",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:200px;table-layout:fixed\"><colgroup><col style=\"width:160px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${`<span class=\"tip\" data-tip=\"No Show\" style=\"color:${({pending:'#C27803',confirmed:'#0E9F6E',declined:'#E02424',none:'#968CAA'})['none']}\">16 June 2026</span>`}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--appointment-next",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:200px;table-layout:fixed\"><colgroup><col style=\"width:160px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${`<span style=\"color:#0E9F6E\">16 June 2026</span>`}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-applicationstatuscell--menu-open",
+  "setup": "window.__a=document.createElement('button');__a.style.cssText='position:fixed;top:20px;left:20px';__a.textContent='x';document.body.appendChild(__a);openMenu(__a,APP_STS.map(v=>({label:v})),()=>{},{cur:'In progress',field:'application status'});",
+  "protoSel": ".popover.ddm",
+  "storySel": ".popover.ddm",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-programtags--more-menu-open",
+  "setup": "window.__a=document.createElement('button');__a.style.cssText='position:fixed;top:20px;left:20px';__a.textContent='x';document.body.appendChild(__a);openMenu(__a,[\"Camp Counselor\", \"Summer Work & Travel\", \"Au Pair USA\"].map(l=>({label:l})),()=>{},{search:1,field:'programs'});",
+  "protoSel": ".popover.ddm",
+  "storySel": ".popover.ddm",
+  "note": "menu of the 3 hidden programs",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-assigneedropdown--menu-open",
+  "setup": "S.leads.push({id:'L9991',name:'Hana Adel',assigned:'Aya Alaa'});document.body.innerHTML='<div id=\"pg\" style=\"padding:60px\"><div class=\"fc fc-single\" style=\"display:inline-flex;width:250px\" data-fc=\"assigned\" data-id=\"L9991\">x</div></div>';fcOpen(document.querySelector('.fc'));",
+  "protoSel": ".fc-ed",
+  "storySel": "[role=dialog]",
+  "note": "1 px vertical offset only (322 vs 321); looks identical.",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-assigneedropdown--menu-open-unassigned",
+  "setup": "S.leads.push({id:'L9991',name:'Hana Adel',assigned:''});document.body.innerHTML='<div id=\"pg\" style=\"padding:60px\"><div class=\"fc fc-single\" style=\"display:inline-flex;width:250px\" data-fc=\"assigned\" data-id=\"L9991\">x</div></div>';fcOpen(document.querySelector('.fc'));",
+  "protoSel": ".fc-ed",
+  "storySel": "[role=dialog]",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-notescountfilter--default",
+  "setup": "window.__a=document.createElement('button');__a.style.cssText='position:fixed;top:20px;left:20px';document.body.appendChild(__a);colDatePop(__a,'leads',COLS.leads.find(x=>x.k==='ln'));",
+  "protoSel": ".pop2",
+  "mismatch": null
+ },
+ {
+  "story": "molecules-notescountfilter--counts-picked",
+  "setup": "window.__a=document.createElement('button');__a.style.cssText='position:fixed;top:20px;left:20px';document.body.appendChild(__a);colDatePop(__a,'leads',COLS.leads.find(x=>x.k==='ln'));document.querySelector('.pop2 [data-ncpick=\"No notes\"]').click();document.querySelector('.pop2 [data-ncpick=\"2 notes\"]').click();",
+  "protoSel": ".pop2",
+  "mismatch": null
+ }
+]

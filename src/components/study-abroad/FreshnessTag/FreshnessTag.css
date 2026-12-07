@@ -1,0 +1,5 @@
+.fresh{display:inline-flex;align-items:center;gap:6px;font:500 14px/1.5 var(--fP);color:var(--c-grey-600);white-space:nowrap}
+.fresh i{width:8px;height:8px;border-radius:50%;background:var(--c-green-500)}
+.fresh.v i{background:var(--c-yellow-600)}
+.fresh.s i{background:var(--c-red-500)}
+.fbar{display:flex;align-items:center;justify-content:space-between;gap:8px;font:400 14px/20px var(--fP);color:var(--c-grey-600);flex-wrap:wrap}

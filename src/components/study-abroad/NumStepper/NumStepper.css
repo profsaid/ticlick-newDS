@@ -1,0 +1,8 @@
+.lbl14{font:500 14px/1.5 var(--fP);color:var(--c-grey-800)}
+.stepr{min-height:40px}
+.stepbox{display:flex;align-items:center;height:40px;border:1px solid var(--c-primary-200);border-radius:8px;overflow:hidden;background:var(--c-app-input)}
+.stepbox button{width:36px;height:100%;font:500 18px/1 var(--fP);color:var(--c-grey-800)}
+.stepbox button:hover{background:var(--c-primary-100)}
+.stepbox button:disabled{opacity:.35}
+.stepbox span{min-width:28px;text-align:center;font:500 14px var(--fP)}
+.infoi2{display:inline-grid;place-items:center}

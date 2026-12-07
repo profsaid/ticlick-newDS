@@ -1,0 +1,6 @@
+.card2{background:var(--c-white);border:1px solid var(--c-primary-200);border-radius:12px;padding:16px}
+.h18{font:500 18px/1.5 var(--fP);color:var(--c-grey-1000)}
+.k14{font:500 14px/20px var(--fP);color:var(--c-grey-600)}
+.k14{font-weight:400}
+.bar4{height:4px;border-radius:9999px;background:var(--c-primary-200);overflow:hidden}
+.bar4 i{display:block;height:100%;background:var(--c-primary-1000);border-radius:9999px;transition:width .3s}

@@ -1,0 +1,51 @@
+.gsearch{flex:1;max-width:374px}
+.srch{display:flex;align-items:center;height:48px;border:1px solid var(--c-primary-200);border-radius:12px;background:var(--c-app-input)}
+.srch:focus-within{border-color:var(--c-primary-1000);box-shadow:0 0 0 3px rgba(91,49,170,.12)}
+.srch input{flex:1;min-width:0;border:0;background:transparent;outline:0;color:var(--c-grey-800);height:100%}
+.srch input::placeholder{color:var(--c-grey-600)}
+.kbdw{padding:0 12px}
+.kbd{background:var(--c-white);border-radius:8px;padding:4px 8px;font:500 14px/18px var(--fI);color:var(--c-grey-600);box-shadow:0 1px 1px rgba(0,0,0,.05),0 10px 15px rgba(10,27,57,.04)}
+.gres{width:min(420px,90vw);max-height:420px;overflow:auto}
+.dd{position:relative;min-width:0}
+.menu{position:absolute;z-index:60;top:calc(100% + 6px);left:0;min-width:100%;background:var(--c-white);border:1px solid var(--c-primary-200);border-radius:12px;box-shadow:var(--sh-pop);overflow:hidden;animation:pop .14s ease-out}
+.menu.r{left:auto;right:0}
+.ohint{color:var(--c-grey-600);font-size:12px;font-weight:400}
+.ddb{width:160px;height:40px;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:8px 12px;border-radius:9999px;font:500 14px/1.5 var(--fP);color:var(--c-grey-800);white-space:nowrap}
+.ddb:hover{background:var(--c-primary-50)}
+.ddb.set{background:var(--c-primary-100);color:var(--c-primary-1000)}
+.clr{display:grid;place-items:center;border-radius:6px}
+.sbar{position:relative;z-index:3;display:flex;align-items:center;gap:16px;padding:12px 16px;background:var(--c-white);border:1px solid var(--c-primary-200);border-radius:16px;box-shadow:0 0 14px rgba(0,0,0,.1)}
+.sbar .q{flex:1;display:flex;align-items:center;gap:8px;min-height:40px;min-width:0}
+.sbar .qin input{border:0;outline:0;flex:1;min-width:100px;background:transparent;color:var(--c-grey-800);height:40px}
+.sbar .qin input::placeholder{color:var(--c-grey-400)}
+.vline{width:1px;height:24px;background:var(--c-primary-200);flex:none}
+@media (max-width:860px){.gsearch{max-width:none}}
+@media (max-width:860px){.kbdw{display:none}}
+@media (max-width:860px){.sbar{flex-direction:column;align-items:stretch}}
+@media (max-width:860px){.sbar .q{flex-wrap:wrap}}
+@media (max-width:860px){.vline{display:none}}
+@media (max-width:860px){.ddb{width:auto;flex:1 1 40%}}
+@media (max-width:860px){.sbar .qin{flex:1 1 100%;border-bottom:1px solid var(--c-primary-200)}}
+@media (max-width:860px){.gsearch{flex:1 1 auto}}
+.fsbar{position:sticky;top:0;z-index:30;margin:0 -24px;padding:16px 24px;background:var(--c-white);border-bottom:1px solid var(--p100,var(--c-primary-100))}
+.fsbar .sbar{box-shadow:none;border-radius:12px;padding:6px 6px 6px 16px}
+.fsbar{padding:20px 24px 18px;background:linear-gradient(180deg,var(--c-primary-50) 0%,var(--c-white) 100%);border-bottom:1px solid var(--c-primary-100)}
+.fsbar .sbar{min-height:64px;padding:8px 8px 8px 20px;border:1.5px solid var(--c-primary-300);border-radius:16px;box-shadow:0 6px 20px rgba(91,49,170,.10);transition:border-color .15s,box-shadow .15s}
+.fsbar .sbar:focus-within{border-color:var(--c-primary-1000);box-shadow:0 0 0 4px rgba(91,49,170,.12),0 6px 20px rgba(91,49,170,.12)}
+.fsbar .sbar .qin input{font-size:16px;height:48px}
+.fsbar .sbar .ddb{height:44px;font-size:14px}
+.fsbar .sbar button[type=submit]{height:48px;padding:0 22px;border-radius:12px;font-size:15px}
+.sbar .ddb>.ell{display:flex;align-items:center;gap:8px;min-width:0}
+.sbar .ddb>.ell>svg,.sbar .ddb>svg{flex:none}
+.ddl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ddl>.row{display:inline}
+.ddl .flag{vertical-align:-4px;margin-right:8px}
+.sbar .qin input{text-overflow:ellipsis}
+.menu .ohint{font-size:12px;color:var(--c-grey-500);font-weight:400}
+@media (max-width:1360px){.sbar .q{flex-wrap:wrap;row-gap:4px}}
+@media (max-width:1360px){.sbar .qin{flex:1 1 100%;min-width:0;border-bottom:1px solid var(--c-primary-200);padding-bottom:4px}}
+@media (max-width:1360px){.sbar .q>.vline:first-of-type{display:none}}
+@media (max-width:1360px){.sbar .q>.dd{flex:1 1 0;min-width:0}}
+@media (max-width:1360px){.sbar .ddb{width:100%;min-width:0}}
+@media (max-width:1360px){.sbar .ddb .ddl{overflow:hidden;text-overflow:ellipsis}}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}

@@ -1,0 +1,171 @@
+[
+ {
+  "story": "study-abroad-programsearchbar--default",
+  "setup": "location.hash='#sa/finder'",
+  "protoSel": ".fsbar",
+  "wait": 2500,
+  "mismatch": 4.22,
+  "storySel": ".fsbar",
+  "note": "Size differs by 8 x 16 px: the proto bar sits inside the finder hero with its own padding; the story draws the bar alone. Library Button replaces the proto button."
+ },
+ {
+  "story": "study-abroad-programcard--default",
+  "setup": "location.hash='#sa/finder'",
+  "protoSel": ".pc >> nth=0",
+  "wait": 2500,
+  "mismatch": 0.02
+ },
+ {
+  "story": "study-abroad-recognitiontag--recognised",
+  "setup": "location.hash='#sa/finder'",
+  "protoSel": ".pc .chipTag >> nth=0",
+  "wait": 2500,
+  "mismatch": 7.9,
+  "note": "Tiny element (about 100 x 24 px): 7.9% comes from sub-pixel position and approximated flag colours. Same tag inside a full card matches at 0.02%."
+ },
+ {
+  "story": "study-abroad-freshnesstag--fresh",
+  "setup": "location.hash='#sa/finder'",
+  "protoSel": ".fresh:has-text(\"Fresh: 20 Oct 2026\") >> nth=0",
+  "wait": 2500,
+  "mismatch": 8.51,
+  "note": "Tiny element: sub-pixel position, and the dot colour is mapped to the nearest token. Inside a full card it matches at 0.02%."
+ },
+ {
+  "story": "study-abroad-freshnesstag--outdated",
+  "setup": "location.hash='#sa/finder'",
+  "protoSel": ".fresh:has-text(\"Outdated: 12 Dec 2025\") >> nth=0",
+  "wait": 2500,
+  "note": "Tiny element: sub-pixel position, and the dot colour is mapped to the nearest token. Inside a full card it matches at 0.02%."
+ },
+ {
+  "story": "study-abroad-eligibilitychip--check-eligibility",
+  "setup": "location.hash='#sa/finder'",
+  "protoSel": ".pc .elig >> nth=0",
+  "wait": 2500,
+  "mismatch": 0.0
+ },
+ {
+  "story": "study-abroad-numstepper--default",
+  "setup": "location.hash='#sa/finder'",
+  "protoSel": ".stepr >> nth=0",
+  "wait": 2500,
+  "mismatch": 0.45
+ },
+ {
+  "story": "study-abroad-rangeslider--any",
+  "setup": "location.hash='#sa/finder'",
+  "protoSel": ".col:has(> input.range) >> nth=0",
+  "wait": 2500,
+  "mismatch": 0.0
+ },
+ {
+  "story": "study-abroad-programsearchbar--with-query",
+  "setup": "location.hash='#sa/finder';setTimeout(()=>{const R=document.getElementById('sa-host').shadowRoot;const i=R.querySelector('.fsbar input');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,\"engineering\");i.dispatchEvent(new Event('input',{bubbles:true}));},2400);",
+  "protoSel": ".fsbar",
+  "wait": 3600,
+  "mismatch": 4.13,
+  "storySel": ".fsbar",
+  "note": "Size differs by 8 x 16 px: the proto bar sits inside the finder hero with its own padding; the story draws the bar alone. Library Button replaces the proto button."
+ },
+ {
+  "story": "study-abroad-comparetray--compare",
+  "setup": "location.hash='#sa/finder';setTimeout(()=>{const R=document.getElementById('sa-host').shadowRoot;[...R.querySelectorAll('.pc .cact')].filter(e=>e.textContent.includes(\"Compare\"))[0].click();[...R.querySelectorAll('.pc .cact')].filter(e=>e.textContent.includes(\"Compare\"))[1].click();},2400);",
+  "protoSel": ".tray",
+  "wait": 3600,
+  "mismatch": 0.07
+ },
+ {
+  "story": "study-abroad-comparetable--two-programs",
+  "setup": "location.hash='#sa/finder';setTimeout(()=>{const R=document.getElementById('sa-host').shadowRoot;[...R.querySelectorAll('.pc .cact')].filter(e=>e.textContent.includes(\"Compare\"))[0].click();[...R.querySelectorAll('.pc .cact')].filter(e=>e.textContent.includes(\"Compare\"))[1].click();setTimeout(()=>{R.querySelectorAll('.tray .btn-light')[0].click();},400);},2400);",
+  "protoSel": ".cmp",
+  "wait": 4400,
+  "mismatch": 0.19
+ },
+ {
+  "story": "study-abroad-keyfact--default",
+  "setup": "location.hash='#sa/catalog';setTimeout(()=>{window.__SA.go('school-tum')},2400);",
+  "protoSel": ".fact >> nth=0",
+  "wait": 3800,
+  "width": 1512,
+  "mismatch": 0.0
+ },
+ {
+  "story": "study-abroad-keyfact--long-value",
+  "setup": "location.hash='#sa/catalog';setTimeout(()=>{window.__SA.go('school-tum')},2400);",
+  "protoSel": ".fact:has-text(\"Campuses\") >> nth=0",
+  "wait": 3800,
+  "mismatch": 0.0
+ },
+ {
+  "story": "study-abroad-statbars--top-disciplines",
+  "setup": "location.hash='#sa/catalog';setTimeout(()=>{window.__SA.go('school-tum')},2400);",
+  "protoSel": ".card2:has(h3:has-text(\"Top Disciplines\")) >> nth=0",
+  "wait": 3800,
+  "mismatch": 0.0
+ },
+ {
+  "story": "study-abroad-statbars--program-levels",
+  "setup": "location.hash='#sa/catalog';setTimeout(()=>{window.__SA.go('school-tum')},2400);",
+  "protoSel": ".card2:has(h3:has-text(\"Program Levels\")) >> nth=0",
+  "wait": 3800,
+  "mismatch": 0.0
+ },
+ {
+  "story": "study-abroad-mapcard--all-campuses",
+  "setup": "location.hash='#sa/catalog';setTimeout(()=>{window.__SA.go('school-tum')},2400);",
+  "protoSel": ".mapcard >> nth=0",
+  "wait": 3800,
+  "mismatch": 2.43,
+  "note": "1 px height difference and the map colours mapped to the nearest tokens (no map tokens exist)."
+ },
+ {
+  "story": "study-abroad-finderfilterpanel--default",
+  "proto": "",
+  "wait": 2500,
+  "protoSel": ".faside",
+  "storySel": ".faside",
+  "setup": "location.hash='#sa/finder'",
+  "mismatch": 9.49,
+  "note": "Proto screenshot is clipped at 902 px by the viewport (real height 2224 px), so the mismatch is not meaningful. Story is 2107 px: library SelectButton (48 px) replaces the proto Select field, TextInput replaces TextField."
+ },
+ {
+  "story": "study-abroad-finderfilterpanel--all-sections-open",
+  "proto": "",
+  "wait": 2500,
+  "protoSel": ".faside",
+  "storySel": ".faside",
+  "setup": "location.hash='#sa/finder'",
+  "mismatch": 9.33,
+  "note": "Proto screenshot is clipped at 902 px by the viewport (real height 2224 px), so the mismatch is not meaningful. Story is 2107 px: library SelectButton (48 px) replaces the proto Select field, TextInput replaces TextField."
+ },
+ {
+  "story": "study-abroad-tiapanel--welcome",
+  "proto": "",
+  "wait": 5000,
+  "protoSel": ".tk-panel",
+  "storySel": ".tk-panel",
+  "setup": "location.hash='#sa/finder';setTimeout(()=>{window.__SA.tia(true)},2500)",
+  "mismatch": 27.33,
+  "note": "Same size. Difference is the 3D Tia avatar (WebGL engine) replaced by the tia-full image, and typed-text greeting shown static."
+ },
+ {
+  "story": "study-abroad-agencycard--with-agreement",
+  "proto": "",
+  "wait": 5000,
+  "protoSel": ".agency",
+  "storySel": ".agency",
+  "setup": "location.hash='#sa/finder';setTimeout(()=>window.__SA.go('school-tum'),2500)",
+  "mismatch": 0.29
+ },
+ {
+  "story": "study-abroad-schoolhero--with-cover-photo",
+  "proto": "",
+  "wait": 5000,
+  "protoSel": ".ihead",
+  "storySel": ".ihead",
+  "setup": "location.hash='#sa/finder';setTimeout(()=>window.__SA.go('school-tum'),2500)",
+  "mismatch": 1.51,
+  "note": "Library Button and Tag replace the proto ones; logo and cover come from the same webp assets."
+ }
+]

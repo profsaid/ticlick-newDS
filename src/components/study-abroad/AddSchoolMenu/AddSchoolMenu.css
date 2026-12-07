@@ -1,0 +1,7 @@
+.lbl14{font:500 14px/1.5 var(--fP);color:var(--c-grey-800)}
+.ferr{font:400 13px/1.4 var(--fP);color:var(--c-red-600)}
+.fhelp{font:400 13px/1.4 var(--fP);color:var(--c-grey-600)}
+.ohint{color:var(--c-grey-600);font-size:12px;font-weight:400}
+.card2{background:var(--c-white);border:1px solid var(--c-primary-200);border-radius:12px;padding:16px}
+.mrow{padding:8px 12px;border:1px solid var(--c-primary-200);border-radius:10px}
+.mrow.nomatch{display:flex;align-items:center;gap:8px;background:var(--raw-f9f0e9);border-color:var(--c-yellow-100);color:var(--c-yellow-600)}

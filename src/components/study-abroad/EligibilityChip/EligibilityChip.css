@@ -1,0 +1,5 @@
+.elig{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;border-radius:9999px;font:400 14px/1.5 var(--fP);white-space:nowrap;max-width:100%}
+.elig.meets{background:var(--raw-f3faf7);color:var(--c-green-500)}
+.elig.close{background:var(--raw-f9f0e9);color:var(--c-yellow-600)}
+.elig.no{background:var(--c-red-100);color:var(--c-red-600)}
+.elig.check{background:var(--c-grey-50);color:var(--c-grey-600)}

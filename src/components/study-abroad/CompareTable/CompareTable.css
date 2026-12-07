@@ -1,0 +1,14 @@
+.tscroll{overflow-x:auto}
+.cmp{border:1px solid var(--c-primary-200);border-radius:12px;background:var(--c-white)}
+.cmp table{border-collapse:collapse;width:100%;min-width:760px;table-layout:fixed}
+.cmp th,.cmp td{text-align:left;padding:10px 12px;font:500 14px/18px var(--fP);color:var(--c-grey-800);height:56px;border-bottom:1px solid var(--c-primary-200)}
+.cmp tbody tr:last-child>*{border-bottom:0}
+.cmp thead th{height:80px;background:var(--c-primary-50);font-weight:600;border-right:1px solid var(--c-primary-200);padding:16px 12px}
+.cmp thead th:last-child{border-right:0}
+.cmp .k{width:170px;font-weight:600}
+.cmp tr.d td,.cmp tr.d th{background:var(--c-secondary-50)}
+.cmp .hd{display:flex;align-items:center;gap:12px}
+.cmp .hd .lg{width:48px;height:48px;border-radius:12px;background:var(--c-app-bg);border:1px solid var(--c-grey-300);display:grid;place-items:center;flex:none;overflow:hidden}
+.cmp .hd .s{font:500 14px/1.25 var(--fP);color:var(--c-grey-600)}
+.cmp .hd .n{font:600 16px/1.5 var(--fP);color:var(--c-black)}
+.cmp .hd a:hover{text-decoration:underline}

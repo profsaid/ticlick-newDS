@@ -72,8 +72,13 @@ with sync_playwright() as p:
     sp.locator(a.story_sel).first.screenshot(path=str(out) + "-story.png")
     b.close()
 
-A = Image.open(str(out) + "-proto.png").convert("RGB")
-B = Image.open(str(out) + "-story.png").convert("RGB")
+def content(im):
+    # crop to the drawn content (pixels that are not page white), so a full-width story root compares like for like
+    d = np.asarray(ImageChops.difference(im, Image.new("RGB", im.size, "white"))).max(axis=2) > 8
+    ys, xs = np.where(d)
+    return im if not len(xs) else im.crop((int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1))
+A = content(Image.open(str(out) + "-proto.png").convert("RGB"))
+B = content(Image.open(str(out) + "-story.png").convert("RGB"))
 W, H = max(A.width, B.width), max(A.height, B.height)
 ca = Image.new("RGB", (W, H), "white"); ca.paste(A, (0, 0))
 cb = Image.new("RGB", (W, H), "white"); cb.paste(B, (0, 0))

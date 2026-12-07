@@ -1,0 +1,530 @@
+[
+ {
+  "story": "atoms-button--primary",
+  "proto": "`<button class=\"btn btn-p h-10 px-4\">${ic('add',20)}Add Leads</button>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-button--white",
+  "proto": "`<button class=\"btn btn-w h-10 px-4\">${ic('export',20)}Export selected</button>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-button--orange",
+  "proto": "`<button class=\"btn btn-o h-11 px-4\">Review</button>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-button--grey",
+  "proto": "`<button class=\"btn btn-g h-11 px-4\">Cancel</button>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-button--outline",
+  "proto": "`<button class=\"btn btn-ol h-12 px-5\">Learn more</button>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-button--success",
+  "proto": "`<button class=\"btn btn-gr h-11 px-4\">Approve &amp; next</button>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-button--soft-orange",
+  "proto": "`<button class=\"btn btn-sor h-8 px-3 !text-xs\">Review</button>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-button--text",
+  "proto": "`<button class=\"btn h-10 px-4 text-grey-600 hover:text-primary-1000\">Clear Selection</button>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-button--danger",
+  "proto": "`<button class=\"btn h-10 px-4 bg-red-600 text-white hover:bg-red-700\">Delete</button>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-button--danger-soft",
+  "proto": "`<button class=\"btn h-9 px-4 !text-sm bg-red-100 text-red-700 hover:bg-red-200\">Reject</button>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-button--success-soft",
+  "proto": "`<button class=\"btn h-9 px-4 !text-sm bg-green-100 text-green-700 hover:bg-green-200\">Accept</button>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-button--height-32",
+  "proto": "`<button class=\"btn btn-w h-8 px-3 !text-xs\">Height 32</button>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-button--height-36",
+  "proto": "`<button class=\"btn btn-w h-9 px-4 !text-sm\">Height 36</button>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-button--height-40",
+  "proto": "`<button class=\"btn btn-w h-10 px-4\">Height 40</button>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-button--height-44",
+  "proto": "`<button class=\"btn btn-w h-11 px-4\">Height 44</button>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-button--height-48",
+  "proto": "`<button class=\"btn btn-w h-12 px-5\">Height 48</button>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-button--left-icon",
+  "proto": "`<button class=\"btn btn-p h-10 px-4\">${ic('add',20)}Add Leads</button>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-button--right-icon",
+  "proto": "`<button class=\"btn btn-w h-10 px-4\">Group by${ic('chevD',16)}</button>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-button--disabled",
+  "proto": "`<button class=\"btn btn-p h-10 px-4\" disabled>Save</button>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-button--loading",
+  "proto": "`<button class=\"btn btn-p h-12 px-5\"><span class=\"spin\" aria-hidden=\"true\"></span>Enrolling…</button>`",
+  "mismatch": 0.47,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-icon-button--size-48",
+  "proto": "`<button class=\"iconbtn !h-12 !w-12\" aria-label=\"Delete reminder\">${ic('trash',18)}</button>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-icon-button--size-40",
+  "proto": "`<button class=\"iconbtn\" aria-label=\"Edit\">${ic('edit',20)}</button>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-icon-button--size-36",
+  "proto": "`<button class=\"iconbtn !w-9 !h-9\" aria-label=\"Edit\">${ic('edit',20)}</button>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-icon-button--size-32",
+  "proto": "`<button class=\"iconbtn !w-8 !h-8 !rounded-lg\" aria-label=\"Edit\">${ic('edit',20)}</button>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-icon-button--size-28",
+  "proto": "`<button class=\"iconbtn !w-7 !h-7 !rounded-md\" aria-label=\"Edit\">${ic('edit',16)}</button>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-icon-button--status-bar",
+  "proto": "`<button class=\"w-12 h-12 flex items-center justify-center rounded-2xl border border-primary-200 hover:bg-primary-50\" aria-label=\"Search\">${ic('search',24)}</button>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-icon-button--ghost",
+  "proto": "`<button class=\"p-1 rounded hover:bg-primary-100\" aria-label=\"View\">${ic('eye',20,'#584777')}</button>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-icon-button--open",
+  "proto": "`<button class=\"iconbtn !bg-primary-100 !border-primary-300\" aria-label=\"Board view\">${ic('layers',20)}</button>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-icon-button--danger",
+  "proto": "`<button class=\"p-1 rounded hover:bg-red-100\" aria-label=\"Delete\">${ic('trash',20,'#E02424')}</button>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-dashed-button--default",
+  "proto": "`<div style=\"width:360px\"><button class=\"dash h-11 inline-flex items-center justify-center gap-2\">${ic('plus',16,'#5B31AA',2)}Add option</button></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-dashed-button--compact",
+  "proto": "`<div style=\"width:360px\"><button class=\"dash h-10 px-4 inline-flex items-center gap-2 text-[13px] !font-normal\">${ic('plus',16,'#5B31AA',2)}Link any answers with date</button></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-checkbox--unchecked",
+  "proto": "`<input type=\"checkbox\" class=\"ck\" aria-label=\"Select row\">`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-checkbox--checked",
+  "proto": "`<input type=\"checkbox\" class=\"ck\" checked aria-label=\"Select row\">`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-checkbox--indeterminate",
+  "proto": null,
+  "setup": "document.body.innerHTML='<div id=\"t\"><input type=\"checkbox\" class=\"ck\" aria-label=\"x\"></div>';document.querySelector('#t input').indeterminate=true;",
+  "protoSel": "#t > input",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-checkbox--focus",
+  "proto": null,
+  "setup": "document.body.innerHTML='<div id=\"t\"><input type=\"checkbox\" class=\"ck\" aria-label=\"x\"></div>';document.body.style.background='#fff';document.querySelector('#t input').focus();",
+  "protoSel": "#t > input",
+  "mismatch": 0.0,
+  "note": "focus applied by script on both sides; ok"
+ },
+ {
+  "story": "atoms-checkbox--disabled",
+  "proto": "`<input type=\"checkbox\" class=\"ck\" checked disabled aria-label=\"Select row\">`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-radio--off",
+  "proto": "`<input type=\"radio\" name=\"demo\" class=\"mt-1\">`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-radio--on",
+  "proto": "`<input type=\"radio\" name=\"demo\" class=\"mt-1\" checked>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-radio--disabled",
+  "proto": "`<input type=\"radio\" name=\"demo\" class=\"mt-1\" disabled>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-radio--account-off",
+  "proto": "`<div style=\"display:inline-flex\"><span class=\"w-5 h-5 rounded-full border-2 border-grey-300 shrink-0\"></span></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-radio--account-on",
+  "proto": "`<div style=\"display:inline-flex\"><span class=\"w-5 h-5 rounded-full bg-primary-1000 inline-flex items-center justify-center shrink-0\"><span class=\"w-2 h-2 rounded-full bg-white\"></span></span></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-radio--pick-off",
+  "proto": "`<button class=\"w-4 h-4 rounded-full border border-grey-300 flex items-center justify-center shrink-0\" role=\"radio\" aria-checked=\"false\" aria-label=\"Select option\"></button>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-radio--pick-on",
+  "proto": "`<button class=\"w-4 h-4 rounded-full border border-primary-1000 flex items-center justify-center shrink-0\" role=\"radio\" aria-checked=\"true\" aria-label=\"Select option\"><span class=\"w-2 h-2 rounded-full bg-primary-1000\"></span></button>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-switch--off",
+  "proto": "`<div style=\"display:inline-flex\"><button type=\"button\" class=\"toggle\" role=\"switch\" aria-checked=\"false\" aria-label=\"Required\"></button></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-switch--on",
+  "proto": "`<div style=\"display:inline-flex\"><button type=\"button\" class=\"toggle\" role=\"switch\" aria-checked=\"true\" aria-label=\"Required\"></button></div>`",
+  "mismatch": 0.18,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-switch--with-label",
+  "proto": "`<div style=\"display:inline-flex\"><span class=\"inline-flex items-center gap-2 text-sm text-grey-700\">All year round<button type=\"button\" class=\"toggle\" role=\"switch\" aria-checked=\"false\" aria-label=\"All year round\"></button></span></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-switch--with-label-on",
+  "proto": "`<div style=\"display:inline-flex\"><span class=\"inline-flex items-center gap-2 text-sm text-grey-700\">All year round<button type=\"button\" class=\"toggle\" role=\"switch\" aria-checked=\"true\" aria-label=\"All year round\"></button></span></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-switch--sound-off",
+  "proto": "`<div style=\"display:inline-flex\"><span class=\"sfx-sw\" aria-hidden=\"true\"></span></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-switch--sound-on",
+  "proto": "`<div style=\"display:inline-flex\"><span class=\"sfx-sw on\" aria-hidden=\"true\"></span></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-text-input--empty",
+  "proto": "`<div style=\"width:360px\"><input class=\"inp \" placeholder=\"Enter program Name\" aria-label=\"Program Name\"></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-text-input--value",
+  "proto": "`<div style=\"width:360px\"><input class=\"inp \" value=\"Work and Travel USA\" placeholder=\"Enter program Name\" aria-label=\"Program Name\"></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-text-input--focus",
+  "proto": null,
+  "setup": "document.body.innerHTML='<div id=\"t\" style=\"width:360px\"><input class=\"inp\" placeholder=\"Enter program Name\" aria-label=\"Program Name\"></div>';document.body.style.background='#fff';document.querySelector('#t input').focus();",
+  "protoSel": "#t",
+  "mismatch": 0.0,
+  "note": "focus applied by script on both sides; ok"
+ },
+ {
+  "story": "atoms-text-input--error",
+  "proto": "`<div style=\"width:360px\"><input class=\"inp !border-red-600\" placeholder=\"Enter program Name\" aria-label=\"Program Name\"></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-text-input--disabled",
+  "proto": "`<div style=\"width:360px\"><input class=\"inp opacity-50 cursor-not-allowed\" disabled value=\"Work and Travel USA\" placeholder=\"Enter program Name\" aria-label=\"Program Name\"></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-text-input--height-44",
+  "proto": "`<div style=\"width:360px\"><input class=\"inp !h-11 !text-sm\" placeholder=\"Enter program Name\" aria-label=\"Program Name\"></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-text-input--height-40",
+  "proto": "`<div style=\"width:360px\"><input class=\"inp !h-10 !text-sm\" placeholder=\"Enter program Name\" aria-label=\"Program Name\"></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-text-input--height-36",
+  "proto": "`<div style=\"width:360px\"><input class=\"inp !h-9 !text-sm\" placeholder=\"Enter program Name\" aria-label=\"Program Name\"></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-floating-label-field--input",
+  "proto": "`<div style=\"width:320px;padding-top:12px\"><div class=\"fl\"><label>Reminder Name</label><input value=\"Payment due\"></div></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-floating-label-field--select",
+  "proto": "`<div style=\"width:320px;padding-top:12px\"><div class=\"fl\"><label>Condition</label><select><option>Equals</option><option>Greater</option></select></div></div>`",
+  "mismatch": 5.96,
+  "note": "Prototype page renders a bare `<select>` inside `.fl` without the `.fl>select` box in this offline copy, and no prototype markup puts a native select in `.fl` (selects there are `.fl-box` buttons). Story shows the CSS rule `.fl>select` (48px, bordered). Not a component defect; see gaps."
+ },
+ {
+  "story": "atoms-floating-label-field--box",
+  "proto": null,
+  "mismatch": 0.0,
+  "note": "[expression cut off in batch-1a.md, not recoverable from the file] ok"
+ },
+ {
+  "story": "atoms-floating-label-field--focus",
+  "proto": null,
+  "mismatch": 0.0,
+  "note": "[expression cut off in batch-1a.md, not recoverable from the file] focus applied by script on both sides; ok"
+ },
+ {
+  "story": "atoms-textarea--default",
+  "proto": "`<div style=\"width:360px\"><textarea rows=\"3\" class=\"w-full rounded-xl border border-primary-200 px-3 py-2 text-sm font-normal focus:border-primary-1000 focus:ring-0\" placeholder=\"Why can’t these dates work?\" aria-label=\"Reason for rejection\"></textarea></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-textarea--focus",
+  "proto": null,
+  "mismatch": 0.0,
+  "note": "[expression cut off in batch-1a.md, not recoverable from the file] focus applied by script on both sides; ok"
+ },
+ {
+  "story": "atoms-textarea--error",
+  "proto": "`<div style=\"width:360px\"><textarea rows=\"3\" class=\"w-full rounded-xl border border-red-600 px-3 py-2 text-sm font-normal focus:border-primary-1000 focus:ring-0\" placeholder=\"Why can’t these dates work?\" aria-invalid=\"true\"></textarea></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-textarea--cell-editor",
+  "proto": "`<div style=\"width:360px\"><textarea class=\"fc-ta\" rows=\"5\" aria-label=\"x\">Up on the north Mediterranean coastline is Alexandria…</textarea></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-select-button--placeholder",
+  "proto": "`<div style=\"width:360px\"><button type=\"button\" class=\"sel-btn \"  aria-haspopup=\"menu\" aria-expanded=\"false\"><span class=\"ph\">Select program type</span>${ic('chevD',16,'#584777')}</button></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-select-button--value",
+  "proto": "`<div style=\"width:360px\"><button type=\"button\" class=\"sel-btn \"  aria-haspopup=\"menu\" aria-expanded=\"false\"><span class=\"\">Work and Travel</span>${ic('chevD',16,'#584777')}</button></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-select-button--open",
+  "proto": "`<div style=\"width:360px\"><button type=\"button\" class=\"sel-btn \"  aria-haspopup=\"menu\" aria-expanded=\"true\"><span class=\"\">Work and Travel</span>${ic('chevD',16,'#584777')}</button></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-select-button--error",
+  "proto": "`<div style=\"width:360px\"><button type=\"button\" class=\"sel-btn err\"  aria-haspopup=\"menu\" aria-expanded=\"false\"><span class=\"ph\">Select program type</span>${ic('chevD',16,'#584777')}</button></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-select-button--disabled",
+  "proto": "`<div style=\"width:360px\"><button type=\"button\" class=\"sel-btn opacity-50 cursor-not-allowed\" disabled aria-haspopup=\"menu\" aria-expanded=\"false\"><span class=\"ph\">Select program type</span>${ic('chevD',16,'#584777')}</button></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-search-input--toolbar",
+  "proto": null,
+  "mismatch": 1.44,
+  "note": "[expression cut off in batch-1a.md, not recoverable from the file] Width: prototype measured shrink-to-fit (351 px) inside an inline-block; story is a block child so `flex-1` fills to `max-w-[360px]`. Same classes. Pixel diff 1.4 %."
+ },
+ {
+  "story": "atoms-search-input--toolbar-with-clear",
+  "proto": null,
+  "mismatch": 0.69,
+  "note": "[expression cut off in batch-1a.md, not recoverable from the file] Same width note as above (351 vs 360). Pixel diff 0.7 %."
+ },
+ {
+  "story": "atoms-search-input--in-menu",
+  "proto": "`<div class=\"ddm\" style=\"width:260px\" ><div class=\"ddm-s\"><input placeholder=\"Search…\" aria-label=\"Search options\"></div></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-search-input--side-menu",
+  "proto": null,
+  "mismatch": 0.45,
+  "note": "[expression cut off in batch-1a.md, not recoverable from the file] ok"
+ },
+ {
+  "story": "atoms-number-stepper--default",
+  "proto": "`<div style=\"display:inline-flex\"><span class=\"fc-step\"><button type=\"button\" aria-label=\"Increase\">${ic('chevD',14)}</button><button type=\"button\" aria-label=\"Decrease\">${ic('chevD',14)}</button></span></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-number-stepper--at-min",
+  "proto": "`<div style=\"display:inline-flex\"><span class=\"fc-step\"><button type=\"button\" aria-label=\"Increase\">${ic('chevD',14)}</button><button type=\"button\" aria-label=\"Decrease\">${ic('chevD',14)}</button></span></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-number-stepper--at-max",
+  "proto": "`<div style=\"display:inline-flex\"><span class=\"fc-step\"><button type=\"button\" aria-label=\"Increase\">${ic('chevD',14)}</button><button type=\"button\" aria-label=\"Decrease\">${ic('chevD',14)}</button></span></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-date-time-input--date-picker",
+  "proto": "`<div style=\"width:200px\"><input type=\"date\" class=\"inp !h-11 !text-sm \" aria-label=\"Date\"></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-date-time-input--time-picker",
+  "proto": "`<div style=\"width:200px\"><input type=\"time\" class=\"inp !h-11 !text-sm \" aria-label=\"Time\"></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-date-time-input--date-time-local",
+  "proto": "`<div style=\"width:260px\"><input type=\"datetime-local\" class=\"inp !h-11 !text-sm \" aria-label=\"Interview date and time\"></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-kbd--default",
+  "proto": "`<kbd class=\"shrink-0 inline-flex items-center justify-center min-w-[22px] h-[22px] px-1 rounded-md border border-primary-200 bg-white text-[11px] font-medium text-grey-600\" title=\"Press / to search\">/</kbd>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-kbd--side-menu",
+  "proto": "`<div class=\"bg-sidemenu-bg\" style=\"padding:12px;display:inline-flex\"><kbd class=\"tab-label text-[11px] font-medium px-1.5 py-0.5 rounded-md bg-white/10 text-sidemenu-body\">⌘K</kbd></div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-kbd--plain",
+  "proto": "`<kbd class=\"text-[11px] px-1.5 py-0.5 rounded-md bg-grey-100 text-grey-600\">⌘ Enter</kbd>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-logo--wordmark",
+  "proto": "`<div class=\"bg-sidemenu-bg\" style=\"padding:16px;display:inline-flex\">${document.getElementById('logo').outerHTML}</div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-logo--mark",
+  "proto": "`<div class=\"bg-sidemenu-bg\" style=\"padding:16px;display:inline-flex\">${document.getElementById('logo-mark').outerHTML}</div>`",
+  "mismatch": 0.0,
+  "note": "ok"
+ },
+ {
+  "story": "atoms-spinner--default",
+  "proto": "`<div style=\"background:#5B31AA;padding:12px;border-radius:12px;display:inline-flex\"><span class=\"spin\" aria-hidden=\"true\"></span></div>`",
+  "mismatch": 4.19,
+  "note": "Spinner is animated (`spin .7s linear infinite`); the two screenshots are taken at different rotation angles. Same size, same classes."
+ },
+ {
+  "story": "atoms-loader--brand-overlay",
+  "proto": "(showLoader(60000), document.getElementById('loader').outerHTML)",
+  "mismatch": 0.01,
+  "note": "ok (the prototype's own showLoader output)"
+ }
+]

@@ -1,0 +1,452 @@
+[
+ {
+  "story": "molecules-toast--plain",
+  "proto": null,
+  "setup": "toast('Link copied')",
+  "protoSel": ".tst-s",
+  "storySel": ".tst-s",
+  "mismatch": 8.02,
+  "note": "text antialiasing only: prototype toast sits on a half pixel (left:50% + translateX(-50%)), story is in the flow; side image identical. Width 1 px off on the two with a half-pixel text width."
+ },
+ {
+  "story": "molecules-toast--with-undo",
+  "proto": null,
+  "setup": "toast('Status changed to Contacted',{undo:()=>{}})",
+  "protoSel": ".tst-s",
+  "storySel": ".tst-s",
+  "mismatch": 11.21,
+  "note": "same as plain (1 px width, subpixel text)"
+ },
+ {
+  "story": "molecules-toast--undone",
+  "proto": null,
+  "setup": "toast('Undone')",
+  "protoSel": ".tst-s",
+  "storySel": ".tst-s",
+  "mismatch": 9.38,
+  "note": "same as plain (1 px width, subpixel text)"
+ },
+ {
+  "story": "molecules-toast--positioned",
+  "proto": null,
+  "setup": "toast('Saved')",
+  "protoSel": ".tst-s",
+  "storySel": ".tst-s",
+  "mismatch": 0.0,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-bigtoast--success",
+  "proto": null,
+  "setup": "bigToast('3 moved to Interview',()=>{},{ms:600000});",
+  "protoSel": ".tst-b",
+  "storySel": ".tst-b",
+  "mismatch": 0.42,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-bigtoast--danger",
+  "proto": null,
+  "setup": "bigToast('1 record moved to Trash',()=>{},{ms:600000,danger:true,icon:'trash'});",
+  "protoSel": ".tst-b",
+  "storySel": ".tst-b",
+  "mismatch": 0.42,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-bigtoast--archive",
+  "proto": null,
+  "setup": "bigToast('2 leads archived',()=>{},{ms:600000,icon:'archive'});",
+  "protoSel": ".tst-b",
+  "storySel": ".tst-b",
+  "mismatch": 0.42,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-bigtoast--with-sub-text",
+  "proto": null,
+  "setup": "bigToast('3 moved to Interview',()=>{},{ms:600000,sub:'You can undo this for a few seconds.'});",
+  "protoSel": ".tst-b",
+  "storySel": ".tst-b",
+  "mismatch": 1.49,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-bigtoast--no-undo",
+  "proto": null,
+  "setup": "bigToast('3 moved to Interview',null,{ms:600000});",
+  "protoSel": ".tst-b",
+  "storySel": ".tst-b",
+  "mismatch": 0.42,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-bigtoast--custom-label",
+  "proto": null,
+  "setup": "bigToast('3 moved to Interview',()=>{},{ms:600000,label:'View'});",
+  "protoSel": ".tst-b",
+  "storySel": ".tst-b",
+  "mismatch": 0.42,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-bigtoast--timer-bar",
+  "proto": null,
+  "setup": "bigToast('3 moved to Interview',()=>{},{ms:6000});",
+  "protoSel": ".tst-b",
+  "storySel": ".tst-b",
+  "mismatch": 0.54,
+  "note": "timer bar mid-animation on both sides"
+ },
+ {
+  "story": "molecules-bigtoast--positioned",
+  "proto": null,
+  "setup": "bigToast('3 moved to Interview',()=>{},{ms:600000});",
+  "protoSel": ".tst-b",
+  "storySel": ".tst-b",
+  "mismatch": 0.42,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-dropdownmenu--up-to-5-options",
+  "proto": null,
+  "setup": "const A=document.createElement('button');A.className='btn btn-w h-10 px-4';A.textContent='Stage';document.body.appendChild(A);openMenu(A,['New','Contacted','Qualified','Lost'],()=>{},{});document.activeElement&&document.activeElement.blur();",
+  "protoSel": ".popover.ddm",
+  "storySel": ".popover.ddm",
+  "mismatch": 0.63,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-dropdownmenu--with-current",
+  "proto": null,
+  "setup": "const A=document.createElement('button');A.className='btn btn-w h-10 px-4';A.textContent='Stage';document.body.appendChild(A);openMenu(A,['New','Contacted','Qualified','Lost'],()=>{},{cur:'Qualified'});document.activeElement&&document.activeElement.blur();",
+  "protoSel": ".popover.ddm",
+  "storySel": ".popover.ddm",
+  "mismatch": 0.63,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-dropdownmenu--over-5-with-search",
+  "proto": null,
+  "setup": "const A=document.createElement('button');A.className='btn btn-w h-10 px-4';A.textContent='Stage';document.body.appendChild(A);openMenu(A,['Applied','Documents','Interview','Visa','Placement','Arrived','Completed','Withdrawn'],()=>{},{cur:'Interview',field:'Stage'});document.activeElement&&document.activeElement.blur();",
+  "protoSel": ".popover.ddm",
+  "storySel": ".popover.ddm",
+  "mismatch": 0.09,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-dropdownmenu--list-scrolls-search-fixed",
+  "proto": null,
+  "setup": "const A=document.createElement('button');A.className='btn btn-w h-10 px-4';A.textContent='Stage';document.body.appendChild(A);openMenu(A,Array.from({length:16},(_,i)=>'Option '+(i+1)),()=>{},{});document.activeElement&&document.activeElement.blur();",
+  "protoSel": ".popover.ddm",
+  "storySel": ".popover.ddm",
+  "mismatch": 0.09,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-dropdownmenu--groups-and-disabled",
+  "proto": null,
+  "setup": "const A=document.createElement('button');A.className='btn btn-w h-10 px-4';A.textContent='Stage';document.body.appendChild(A);openMenu(A,[{group:'Cultural Exchange'},{label:'Work and Travel',disabled:true,badge:'Enrolled',tip:'Already enrolled in this program'},'Internship','Teach Abroad',{group:'Study Abroad'},'Au Pair','Language Course'],()=>{},{field:'Program'});document.activeElement&&document.activeElement.blur();",
+  "protoSel": ".popover.ddm",
+  "storySel": ".popover.ddm",
+  "mismatch": 0.28,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-dropdownmenu--icons-and-danger",
+  "proto": null,
+  "setup": "const A=document.createElement('button');A.className='btn btn-w h-10 px-4';A.textContent='Stage';document.body.appendChild(A);openMenu(A,[{label:'Edit',icon:'edit'},{label:'Copy link',icon:'link'},{label:'Export',icon:'export'},{label:'Delete',icon:'trash',danger:true}],()=>{},{});document.activeElement&&document.activeElement.blur();",
+  "protoSel": ".popover.ddm",
+  "storySel": ".popover.ddm",
+  "mismatch": 0.63,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-dropdownmenu--no-matches",
+  "proto": null,
+  "setup": "const A=document.createElement('button');A.className='btn btn-w h-10 px-4';A.textContent='Stage';document.body.appendChild(A);openMenu(A,['Applied','Documents','Interview','Visa','Placement','Arrived','Completed','Withdrawn'],()=>{},{});const q=document.querySelector('.ddm-s input,[data-pq]');q.value='zzz';q.dispatchEvent(new Event('input',{bubbles:true}));document.activeElement&&document.activeElement.blur();",
+  "protoSel": ".popover.ddm",
+  "storySel": ".popover.ddm",
+  "mismatch": 3.63,
+  "note": "PROTOTYPE BUG, not reproduced: `.popover button{display:flex}` overrides the `hidden` attribute, so after typing \"zzz\" the prototype still shows every row (320 px) next to the \"No matches\" line. The component really hides non-matching rows (108 px)."
+ },
+ {
+  "story": "molecules-dropdownmenu--anchored",
+  "proto": null,
+  "setup": "const A=document.createElement('button');A.className='btn btn-w h-10 px-4';A.textContent='Stage';document.body.appendChild(A);openMenu(A,['Applied','Documents','Interview','Visa','Placement','Arrived','Completed','Withdrawn'],()=>{},{cur:'Interview',field:'Stage',fit:true});document.activeElement&&document.activeElement.blur();",
+  "protoSel": ".popover.ddm",
+  "storySel": ".popover.ddm",
+  "mismatch": 0.75,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-pickerpopover--single",
+  "proto": null,
+  "setup": "const A=document.createElement('button');A.className='btn btn-w h-10 px-4';A.textContent='Assign to';document.body.appendChild(A);pickPop(A,{items:['New','Contacted','Qualified','Lost'].map(v=>({v,html:esc(v)})),pick:()=>{},});document.activeElement&&document.activeElement.blur();",
+  "protoSel": ".popover.pop2",
+  "storySel": ".popover.pop2",
+  "mismatch": 0.41,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-pickerpopover--single-with-search",
+  "proto": null,
+  "setup": "const A=document.createElement('button');A.className='btn btn-w h-10 px-4';A.textContent='Assign to';document.body.appendChild(A);pickPop(A,{items:['Mohamed Saeed','Ahmad Al-Mashaikh','Saad Mohamed','Aya Alaa','Ehab Mutaweaa'].map(o=>({v:o,html:avatar(o,22)+`<span class=\"flex-1 truncate\">${esc(o)}</span>`+('Aya Alaa'===o?ic('tickCircle',16,'#5B31AA'):'')})),pick:()=>{},search:'Search employees…'});document.activeElement&&document.activeElement.blur();",
+  "protoSel": ".popover.pop2",
+  "storySel": ".popover.pop2",
+  "mismatch": 0.27,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-pickerpopover--multi",
+  "proto": null,
+  "setup": "const A=document.createElement('button');A.className='btn btn-w h-10 px-4';A.textContent='Assign to';document.body.appendChild(A);pickPop(A,{items:[['VIP',1],['Follow up',0],['Visa',1],['Scholarship',0]].map(([l,on])=>({v:l,html:`<span class=\"w-4 h-4 rounded border ${on?'bg-primary-1000 border-primary-1000':'border-grey-400'} inline-flex items-center justify-center\">${on?'<svg width=\"10\" height=\"10\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path d=\"M3.5 8.5l3 3 6-7\"/></svg>':''}</span><span class=\"flex-1\">${l}</span>`})),pick:()=>{},search:'Search labels…',multi:true});document.activeElement&&document.activeElement.blur();",
+  "protoSel": ".popover.pop2",
+  "storySel": ".popover.pop2",
+  "mismatch": 0.31,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-pickerpopover--with-footer",
+  "proto": null,
+  "setup": "const A=document.createElement('button');A.className='btn btn-w h-10 px-4';A.textContent='Assign to';document.body.appendChild(A);pickPop(A,{items:['Mohamed Saeed','Ahmad Al-Mashaikh','Saad Mohamed','Aya Alaa','Ehab Mutaweaa'].map(o=>({v:o,html:avatar(o,22)+`<span class=\"flex-1 truncate\">${esc(o)}</span>`+(''===o?ic('tickCircle',16,'#5B31AA'):'')})),pick:()=>{},search:'Search employees…',footer:{label:'Unassign',v:''}});document.activeElement&&document.activeElement.blur();",
+  "protoSel": ".popover.pop2",
+  "storySel": ".popover.pop2",
+  "mismatch": 0.22,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-pickerpopover--no-matches",
+  "proto": null,
+  "setup": "const A=document.createElement('button');A.className='btn btn-w h-10 px-4';A.textContent='Assign to';document.body.appendChild(A);pickPop(A,{items:['Mohamed Saeed','Ahmad Al-Mashaikh','Saad Mohamed','Aya Alaa','Ehab Mutaweaa'].map(o=>({v:o,html:avatar(o,22)+`<span class=\"flex-1 truncate\">${esc(o)}</span>`+(''===o?ic('tickCircle',16,'#5B31AA'):'')})),pick:()=>{},search:'Search employees…'});const q=document.querySelector('.ddm-s input,[data-pq]');q.value='zzz';q.dispatchEvent(new Event('input',{bubbles:true}));document.activeElement&&document.activeElement.blur();",
+  "protoSel": ".popover.pop2",
+  "storySel": ".popover.pop2",
+  "mismatch": 0.59,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-pickerpopover--anchored",
+  "proto": null,
+  "setup": "const A=document.createElement('button');A.className='btn btn-w h-10 px-4';A.textContent='Assign to';document.body.appendChild(A);pickPop(A,{items:['Mohamed Saeed','Ahmad Al-Mashaikh','Saad Mohamed','Aya Alaa','Ehab Mutaweaa'].map(o=>({v:o,html:avatar(o,22)+`<span class=\"flex-1 truncate\">${esc(o)}</span>`+('Aya Alaa'===o?ic('tickCircle',16,'#5B31AA'):'')})),pick:()=>{},search:'Search employees…'});document.activeElement&&document.activeElement.blur();",
+  "protoSel": ".popover.pop2",
+  "storySel": ".popover.pop2",
+  "mismatch": 1.15,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-popover--header-body-footer",
+  "proto": null,
+  "setup": "const p=document.createElement('div');p.className='pop2 flex flex-col';p.style.cssText='width:400px;max-height:min(640px,calc(100vh - 140px));left:20px;top:20px';p.setAttribute('role','dialog');p.setAttribute('aria-label','Filters');p.innerHTML=`<div class=\"px-4 pt-3 pb-2\"><div class=\"ff-head\"><span class=\"text-base font-semibold text-grey-1000\">Filter</span><span class=\"tab-n ml-1.5\">2</span><span class=\"ml-auto flex items-center gap-1\"><button class=\"iconbtn !w-8 !h-8 !rounded-lg\" aria-label=\"Close filters\" type=\"button\">${ic('x',16)}</button></span></div></div><div class=\"flex-1 min-h-0 overflow-y-auto px-4 pt-1 pb-2\"><div class=\"text-sm text-grey-800 py-6\">Filter fields go here.</div></div><div class=\"p-4 pt-3 border-t border-primary-100\"><div class=\"grid grid-cols-2 gap-3\"><button class=\"h-11 rounded-xl text-sm font-semibold bg-primary-1000 text-white hover:bg-primary-900\">Create View</button><button class=\"h-11 rounded-xl border text-sm font-semibold border-primary-1000 text-primary-1000 hover:bg-primary-50\">Clear Filter</button></div></div>`;document.body.appendChild(p);",
+  "protoSel": ".pop2",
+  "storySel": ".pop2",
+  "mismatch": 0.09,
+  "note": "story-defined shell: prototype markup copied for the same content"
+ },
+ {
+  "story": "molecules-popover--body-only",
+  "proto": null,
+  "setup": "const p=document.createElement('div');p.className='pop2 p-2';p.style.cssText='width:260px;left:20px;top:20px';p.setAttribute('role','dialog');p.setAttribute('aria-label','Filter Created');p.innerHTML=`<div class=\"flex flex-col\"><button type=\"button\" class=\"opt \"><span class=\"flex-1 text-left\">Today</span></button><button type=\"button\" class=\"opt on\"><span class=\"flex-1 text-left\">Yesterday</span>${ic('tickCircle',16,'#5B31AA')}</button><button type=\"button\" class=\"opt \"><span class=\"flex-1 text-left\">Last 7 days</span></button><button type=\"button\" class=\"opt \"><span class=\"flex-1 text-left\">Last 30 days</span></button></div>`;document.body.appendChild(p);",
+  "protoSel": ".pop2",
+  "storySel": ".pop2",
+  "mismatch": 0.19,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-popover--padded",
+  "proto": null,
+  "setup": "const p=document.createElement('div');p.className='pop2 p-4';p.style.cssText='width:380px;left:20px;top:20px';p.setAttribute('role','dialog');p.setAttribute('aria-label','Program start and end date');p.innerHTML=`<div class=\"text-sm text-grey-800\">Any content, 16 px inside the border.</div>`;document.body.appendChild(p);",
+  "protoSel": ".pop2",
+  "storySel": ".pop2",
+  "mismatch": 0.39,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-popover--anchored",
+  "proto": null,
+  "setup": "const p=document.createElement('div');p.className='pop2 p-2';p.style.cssText='width:260px;left:20px;top:20px';p.setAttribute('role','dialog');p.setAttribute('aria-label','Filter Created');p.innerHTML=`<div class=\"flex flex-col\"><button type=\"button\" class=\"opt \"><span class=\"flex-1 text-left\">Today</span></button><button type=\"button\" class=\"opt on\"><span class=\"flex-1 text-left\">Yesterday</span>${ic('tickCircle',16,'#5B31AA')}</button><button type=\"button\" class=\"opt \"><span class=\"flex-1 text-left\">Last 7 days</span></button><button type=\"button\" class=\"opt \"><span class=\"flex-1 text-left\">Last 30 days</span></button></div>`;document.body.appendChild(p);",
+  "protoSel": ".pop2",
+  "storySel": ".pop2",
+  "mismatch": 0.19,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-modal--default",
+  "proto": null,
+  "setup": "modal({title:'Meeting Notes',body:`Write what was agreed in the meeting.`,actions:[{label:'Cancel'},{label:'Save',cls:'btn-p'}]});document.activeElement&&document.activeElement.blur();",
+  "protoSel": "#layer .modal",
+  "storySel": ".modal",
+  "mismatch": 0.0,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-modal--wide",
+  "proto": null,
+  "setup": "modal({title:'Add document',body:`Write what was agreed in the meeting.`,actions:[{label:'Cancel'},{label:'Save',cls:'btn-p'}],wide:1});document.activeElement&&document.activeElement.blur();",
+  "protoSel": "#layer .modal",
+  "storySel": ".modal",
+  "mismatch": 0.0,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-modal--one-action",
+  "proto": null,
+  "setup": "modal({title:'Link copied',body:`The link is on your clipboard.`,actions:[{label:'Done',cls:'btn-p'}]});document.activeElement&&document.activeElement.blur();",
+  "protoSel": "#layer .modal",
+  "storySel": ".modal",
+  "mismatch": 0.0,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-modal--two-actions",
+  "proto": null,
+  "setup": "modal({title:'Meeting Notes',body:`Write what was agreed in the meeting.`,actions:[{label:'Cancel'},{label:'Save',cls:'btn-p'}]});document.activeElement&&document.activeElement.blur();",
+  "protoSel": "#layer .modal",
+  "storySel": ".modal",
+  "mismatch": 0.0,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-modal--three-actions",
+  "proto": null,
+  "setup": "modal({title:'This answer has follow-up questions',body:`&quot;Answer 1&quot; shows 2 follow-up questions. What should happen to them?`,actions:[{label:'Cancel'},{label:'Keep as regular questions'},{label:'Delete follow-ups',cls:'btn-p !bg-red-600 hover:!bg-red-800'}],wide:1});document.activeElement&&document.activeElement.blur();",
+  "protoSel": "#layer .modal",
+  "storySel": ".modal",
+  "mismatch": 0.0,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-confirmdialog--neutral",
+  "proto": null,
+  "setup": "modal({title:'Unlock the visa stage?',body:`The student will be able to see and submit the visa stage.`,actions:[{label:'Cancel'},{label:'Unlock Stage',cls:'btn-p'}]});document.activeElement&&document.activeElement.blur();",
+  "protoSel": "#layer .modal",
+  "storySel": ".modal",
+  "mismatch": 0.0,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-confirmdialog--destructive",
+  "proto": null,
+  "setup": "modal({title:'Delete this lead?',body:`<p class=\"text-sm text-grey-800\"><b>Aya Alaa</b> (#L-1042) will be moved to Trash and removed from Leads. You can undo it right after.</p>`,actions:[{label:'Cancel'},{label:'Delete',cls:'btn-p !bg-red-600 hover:!bg-red-800'}]});document.activeElement&&document.activeElement.blur();",
+  "protoSel": "#layer .modal",
+  "storySel": ".modal",
+  "mismatch": 0.0,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-successmodal--animated",
+  "proto": null,
+  "setup": "successModal({title:'Program published',body:'The new exchange program is now live.',actions:[{label:'Back to Programs',cls:'btn-p'}]});document.activeElement&&document.activeElement.blur();",
+  "protoSel": "#layer .modal",
+  "storySel": ".modal",
+  "mismatch": 0.0,
+  "note": "check animation mid-way / done on both sides"
+ },
+ {
+  "story": "molecules-successmodal--reduced-motion",
+  "proto": null,
+  "setup": "successModal({title:'Program published',body:'The new exchange program is now live.',actions:[{label:'Back to Programs',cls:'btn-p'}]});document.querySelector('.okchk').classList.add('still');document.activeElement&&document.activeElement.blur();",
+  "protoSel": "#layer .modal",
+  "storySel": ".modal",
+  "mismatch": 0.0,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-successmodal--two-actions",
+  "proto": null,
+  "setup": "successModal({title:'Core application published',body:'It is now reused across all programs.',actions:[{label:'Close'},{label:'Done',cls:'btn-p'}]});document.querySelector('.okchk').classList.add('still');document.activeElement&&document.activeElement.blur();",
+  "protoSel": "#layer .modal",
+  "storySel": ".modal",
+  "mismatch": 0.0,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-drawer--dim-overlay",
+  "proto": null,
+  "setup": "const t=document.createElement('div');t.id='t';t.style.cssText='position:fixed;left:0;top:0;width:700px;height:560px;z-index:5';t.innerHTML=`<aside class=\"w-[420px] max-w-full h-full bg-white flex flex-col shadow-2xl col-drawer\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Add Column\"><div class=\"h-16 shrink-0 px-5 flex items-center justify-between border-b border-primary-200 bg-primary-50\"><span class=\"text-lg font-semibold text-grey-1000\">Add Column</span><button class=\"iconbtn !w-9 !h-9\" aria-label=\"Close\" data-tip=\"Close (Esc)\">${ic('x',18)}</button></div><div class=\"flex-1 overflow-y-auto px-5 py-5\"><div class=\"flex flex-col gap-5\"><div><label class=\"text-sm font-medium text-grey-1000 mb-2 block\" for=\"dr-n\">Column Name <span class=\"text-red-600\">*</span></label><input id=\"dr-n\" class=\"inp\" placeholder=\"Enter column name\"></div><div class=\"rounded-xl bg-primary-50 px-3 py-2.5 text-xs text-grey-700\">The column is added to this table for every row, empty at first.</div></div></div><div class=\"shrink-0 px-5 py-4 border-t border-primary-200 flex gap-3\"><button class=\"btn btn-w h-11 flex-1 justify-center\">Cancel</button><button class=\"btn btn-p h-11 flex-1 justify-center\">Add Column</button></div></aside>`;document.body.appendChild(t);",
+  "protoSel": "#t aside",
+  "storySel": ".col-drawer",
+  "mismatch": 0.3,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-drawer--light-overlay",
+  "proto": null,
+  "setup": "const t=document.createElement('div');t.id='t';t.style.cssText='position:fixed;left:0;top:0;width:700px;height:560px;z-index:5';t.innerHTML=`<aside class=\"w-[440px] max-w-full h-full bg-white flex flex-col shadow-2xl col-drawer\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Filter\"><div class=\"h-16 shrink-0 px-5 flex items-center justify-between border-b border-primary-200 bg-primary-50\"><span class=\"text-lg font-semibold text-grey-1000\">Filter</span><button class=\"iconbtn !w-9 !h-9\" aria-label=\"Close\" data-tip=\"Close (Esc)\">${ic('x',18)}</button></div><div class=\"flex-1 overflow-y-auto px-5 py-5\"><div class=\"flex flex-col gap-5\"><div><label class=\"text-sm font-medium text-grey-1000 mb-2 block\" for=\"dr-n\">Column Name <span class=\"text-red-600\">*</span></label><input id=\"dr-n\" class=\"inp\" placeholder=\"Enter column name\"></div><div class=\"rounded-xl bg-primary-50 px-3 py-2.5 text-xs text-grey-700\">The column is added to this table for every row, empty at first.</div></div></div><div class=\"shrink-0 px-5 py-4 border-t border-primary-200 flex gap-3\"><button class=\"btn btn-w h-11 flex-1 justify-center\">Cancel</button><button class=\"btn btn-p h-11 flex-1 justify-center\">Add Column</button></div></aside>`;document.body.appendChild(t);",
+  "protoSel": "#t aside",
+  "storySel": ".col-drawer",
+  "mismatch": 0.22,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-drawer--no-overlay",
+  "proto": null,
+  "setup": "const t=document.createElement('div');t.id='t';t.style.cssText='position:fixed;left:0;top:0;width:700px;height:560px;z-index:5;background:var(--c-app-bg)';t.innerHTML=`<aside class=\"pv-drawer\" style=\"position:absolute;width:480px;height:100%\" role=\"dialog\" aria-label=\"Aya Alaa preview\"><div class=\"h-14 shrink-0 px-3 bg-white border-b border-primary-200 flex items-center gap-1\"><span class=\"text-sm text-grey-600 ml-1 tabular-nums\">1 of 24</span><div class=\"ml-auto flex items-center gap-1\"><button class=\"iconbtn !w-9 !h-9\" aria-label=\"Close preview\">${ic('x',18)}</button></div></div><div class=\"flex-1 overflow-y-auto p-4\"><div class=\"text-sm text-grey-800\">Preview content.</div></div></aside>`;document.body.appendChild(t);",
+  "protoSel": "#t aside",
+  "storySel": ".pv-drawer",
+  "mismatch": 0.03,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-drawer--no-footer",
+  "proto": null,
+  "setup": "const t=document.createElement('div');t.id='t';t.style.cssText='position:fixed;left:0;top:0;width:700px;height:560px;z-index:5';t.innerHTML=`<aside class=\"w-[420px] max-w-full h-full bg-white flex flex-col shadow-2xl col-drawer\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Add Column\"><div class=\"h-16 shrink-0 px-5 flex items-center justify-between border-b border-primary-200 bg-primary-50\"><span class=\"text-lg font-semibold text-grey-1000\">Add Column</span><button class=\"iconbtn !w-9 !h-9\" aria-label=\"Close\" data-tip=\"Close (Esc)\">${ic('x',18)}</button></div><div class=\"flex-1 overflow-y-auto px-5 py-5\"><div class=\"flex flex-col gap-5\"><div><label class=\"text-sm font-medium text-grey-1000 mb-2 block\" for=\"dr-n\">Column Name <span class=\"text-red-600\">*</span></label><input id=\"dr-n\" class=\"inp\" placeholder=\"Enter column name\"></div><div class=\"rounded-xl bg-primary-50 px-3 py-2.5 text-xs text-grey-700\">The column is added to this table for every row, empty at first.</div></div></div></aside>`;document.body.appendChild(t);",
+  "protoSel": "#t aside",
+  "storySel": ".col-drawer",
+  "mismatch": 0.71,
+  "note": "same size"
+ },
+ {
+  "story": "organisms-drawerdialog--drawer",
+  "proto": null,
+  "setup": "const s=document.createElement('style');s.textContent='#layer .overlay{height:560px!important;bottom:auto!important}';document.head.appendChild(s);modal({title:'Schedule interview',drawer:1,body:`<div class=\"flex flex-col gap-4\"><div><label class=\"text-sm font-medium text-grey-900 mb-1.5 block\" for=\"dd-i\">Interviewer</label><input id=\"dd-i\" class=\"inp\" placeholder=\"Choose interviewer\"></div><div class=\"text-sm text-grey-700\">The interview is added to the participant timeline once it is scheduled.</div></div>`,actions:[{label:'Cancel'},{label:'Schedule',cls:'btn-p'}]});document.activeElement&&document.activeElement.blur();",
+  "protoSel": "#layer .mdrawer",
+  "storySel": ".mdrawer",
+  "mismatch": 0.0,
+  "note": "same size"
+ },
+ {
+  "story": "organisms-drawerdialog--with-sub-drawer",
+  "proto": null,
+  "setup": "const s=document.createElement('style');s.textContent='#layer .overlay{height:560px!important;bottom:auto!important}';document.head.appendChild(s);modal({title:'Schedule interview',drawer:1,body:`<div class=\"flex flex-col gap-4\"><div><label class=\"text-sm font-medium text-grey-900 mb-1.5 block\" for=\"dd-i\">Interviewer</label><input id=\"dd-i\" class=\"inp\" placeholder=\"Choose interviewer\"></div><div class=\"text-sm text-grey-700\">The interview is added to the participant timeline once it is scheduled.</div></div>`,actions:[{label:'Cancel'},{label:'Schedule',cls:'btn-p'}],sub:{title:'Choose interviewer',body:`<div class=\"flex flex-col gap-1\"><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Mohamed Saeed</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Ahmad Al-Mashaikh</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Saad Mohamed</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Aya Alaa</button></div>`,actions:[{label:'Cancel'},{label:'Select',cls:'btn-p'}]}});document.activeElement&&document.activeElement.blur();",
+  "protoSel": "#layer .mdrawer",
+  "storySel": ".mdrawer",
+  "mismatch": 0.0,
+  "note": "main drawer"
+ },
+ {
+  "story": "organisms-drawerdialog--with-sub-drawer",
+  "proto": null,
+  "setup": "const s=document.createElement('style');s.textContent='#layer .overlay{height:560px!important;bottom:auto!important}';document.head.appendChild(s);modal({title:'Schedule interview',drawer:1,body:`<div class=\"flex flex-col gap-4\"><div><label class=\"text-sm font-medium text-grey-900 mb-1.5 block\" for=\"dd-i\">Interviewer</label><input id=\"dd-i\" class=\"inp\" placeholder=\"Choose interviewer\"></div><div class=\"text-sm text-grey-700\">The interview is added to the participant timeline once it is scheduled.</div></div>`,actions:[{label:'Cancel'},{label:'Schedule',cls:'btn-p'}],sub:{title:'Choose interviewer',body:`<div class=\"flex flex-col gap-1\"><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Mohamed Saeed</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Ahmad Al-Mashaikh</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Saad Mohamed</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Aya Alaa</button></div>`,actions:[{label:'Cancel'},{label:'Select',cls:'btn-p'}]}});document.activeElement&&document.activeElement.blur();",
+  "protoSel": "#layer .msub",
+  "storySel": ".msub",
+  "mismatch": 0.0,
+  "note": "sub-drawer"
+ },
+ {
+  "story": "organisms-drawerdialog--open-motion",
+  "proto": null,
+  "setup": "const s=document.createElement('style');s.textContent='#layer .overlay{height:560px!important;bottom:auto!important}';document.head.appendChild(s);modal({title:'Schedule interview',drawer:1,body:`<div class=\"flex flex-col gap-4\"><div><label class=\"text-sm font-medium text-grey-900 mb-1.5 block\" for=\"dd-i\">Interviewer</label><input id=\"dd-i\" class=\"inp\" placeholder=\"Choose interviewer\"></div><div class=\"text-sm text-grey-700\">The interview is added to the participant timeline once it is scheduled.</div></div>`,actions:[{label:'Cancel'},{label:'Schedule',cls:'btn-p'}],sub:{title:'Choose interviewer',body:`<div class=\"flex flex-col gap-1\"><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Mohamed Saeed</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Ahmad Al-Mashaikh</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Saad Mohamed</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Aya Alaa</button></div>`,actions:[{label:'Cancel'},{label:'Select',cls:'btn-p'}]}});document.activeElement&&document.activeElement.blur();",
+  "protoSel": "#layer .mdrawer",
+  "storySel": ".mdrawer",
+  "mismatch": 0.0,
+  "note": "settled state after slide-in"
+ },
+ {
+  "story": "organisms-drawerdialog--reduced-motion",
+  "proto": null,
+  "setup": "const s=document.createElement('style');s.textContent='#layer .overlay{height:560px!important;bottom:auto!important}';document.head.appendChild(s);modal({title:'Schedule interview',drawer:1,body:`<div class=\"flex flex-col gap-4\"><div><label class=\"text-sm font-medium text-grey-900 mb-1.5 block\" for=\"dd-i\">Interviewer</label><input id=\"dd-i\" class=\"inp\" placeholder=\"Choose interviewer\"></div><div class=\"text-sm text-grey-700\">The interview is added to the participant timeline once it is scheduled.</div></div>`,actions:[{label:'Cancel'},{label:'Schedule',cls:'btn-p'}],sub:{title:'Choose interviewer',body:`<div class=\"flex flex-col gap-1\"><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Mohamed Saeed</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Ahmad Al-Mashaikh</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Saad Mohamed</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Aya Alaa</button></div>`,actions:[{label:'Cancel'},{label:'Select',cls:'btn-p'}]}});document.activeElement&&document.activeElement.blur();",
+  "protoSel": "#layer .mdrawer",
+  "storySel": ".mdrawer",
+  "mismatch": 0.0,
+  "note": "same size"
+ },
+ {
+  "story": "organisms-drawerdialog--close-motion",
+  "proto": null,
+  "setup": "const s=document.createElement('style');s.textContent='#layer .overlay{height:560px!important;bottom:auto!important}';document.head.appendChild(s);modal({title:'Schedule interview',drawer:1,body:`<div class=\"flex flex-col gap-4\"><div><label class=\"text-sm font-medium text-grey-900 mb-1.5 block\" for=\"dd-i\">Interviewer</label><input id=\"dd-i\" class=\"inp\" placeholder=\"Choose interviewer\"></div><div class=\"text-sm text-grey-700\">The interview is added to the participant timeline once it is scheduled.</div></div>`,actions:[{label:'Cancel'},{label:'Schedule',cls:'btn-p'}],sub:{title:'Choose interviewer',body:`<div class=\"flex flex-col gap-1\"><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Mohamed Saeed</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Ahmad Al-Mashaikh</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Saad Mohamed</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Aya Alaa</button></div>`,actions:[{label:'Cancel'},{label:'Select',cls:'btn-p'}]}});document.activeElement&&document.activeElement.blur();",
+  "protoSel": "#layer .mdrawer",
+  "storySel": ".mdrawer",
+  "mismatch": 5.82,
+  "note": "story is frozen half-way through the exit (translateX), proto is the settled drawer: size/mismatch not comparable; same markup and classes as the settled drawer (see 0.00 rows)."
+ }
+]

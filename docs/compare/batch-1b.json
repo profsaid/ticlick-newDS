@@ -1,0 +1,518 @@
+[
+ {
+  "story": "atoms-avatar--initials",
+  "proto": "avatar('Saad Mohamed',24)",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-avatar--photo",
+  "proto": "avatar('Ahmad Al-Mashaikh',32)",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-avatar--sizes",
+  "proto": "`<div class=\"flex items-end gap-3\">${[20,22,24,32].map(s=>avatar('Saad Mohamed',s)).join('')}</div>`",
+  "mismatch": 0.0,
+  "note": "SIZE proto (134, 32) vs story (1480, 32). Size differs only because the story root is a full-width block/flex (padded layout); compared top-left, content identical."
+ },
+ {
+  "story": "atoms-avatar--tones",
+  "proto": null,
+  "mismatch": 0.0,
+  "note": "[expression cut off in batch-1b.md, not recoverable from the file] SIZE proto (208, 32) vs story (1480, 32). Size differs only because the story root is a full-width block/flex (padded layout); compared top-left, content identical."
+ },
+ {
+  "story": "atoms-avatar--fixed-name",
+  "proto": "npAv('Aya Alaa')",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-avatar--assignee",
+  "proto": "asgAv('Ehab Mutaweaa')",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-avatar--assignee-empty",
+  "proto": "`<span>${asgAv('—')}</span>`",
+  "mismatch": 0.0,
+  "note": "SIZE proto (15, 23) vs story (1480, 24). Plain \"—\" text; story root is full-width block, only the glyph compared."
+ },
+ {
+  "story": "atoms-flag--emoji",
+  "proto": "`<span>🇪🇬</span>`",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-flag--emoji-unknown",
+  "proto": "`<span>🏳️</span>`",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-flag--svg",
+  "proto": "flagSvg('DE',40)",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-flag--svg-small",
+  "proto": "flagSvg('UK',24)",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-flag--svg-unknown",
+  "proto": "flagSvg('XX',40)",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-flag--globe",
+  "proto": null,
+  "mismatch": 0.0,
+  "note": "[expression cut off in batch-1b.md, not recoverable from the file] same size."
+ },
+ {
+  "story": "atoms-flag--all-svg",
+  "proto": "`<div class=\"flex gap-3\">${['DE','UK','NL','FR','IT','IE','ES','HU'].map(c=>flagSvg(c,32)).join('')}</div>`",
+  "mismatch": 0.01,
+  "note": "SIZE proto (340, 32) vs story (1480, 32). Size differs only because the story root is a full-width block/flex (padded layout); compared top-left, content identical."
+ },
+ {
+  "story": "atoms-tag--default",
+  "proto": "`<span class=\"pill bg-primary-100 text-primary-1000\">Enrolled</span>`",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-tag--tones",
+  "proto": null,
+  "mismatch": 0.0,
+  "note": "[expression cut off in batch-1b.md, not recoverable from the file] SIZE proto (767, 28) vs story (1480, 28). Size differs only because the story root is a full-width block/flex (padded layout); compared top-left, content identical."
+ },
+ {
+  "story": "atoms-tag--sizes",
+  "proto": null,
+  "mismatch": 0.0,
+  "note": "[expression cut off in batch-1b.md, not recoverable from the file] SIZE proto (163, 32) vs story (1480, 32). Size differs only because the story root is a full-width block/flex (padded layout); compared top-left, content identical."
+ },
+ {
+  "story": "atoms-tag--with-icon",
+  "proto": "`<span class=\"pill !h-6 !px-2 !text-[11px] bg-green-100 text-green-700 gap-1\">${ic('tickCircle',12)}Verified</span>`",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-tag--truncated",
+  "proto": null,
+  "mismatch": 0.0,
+  "note": "[expression cut off in batch-1b.md, not recoverable from the file] same size."
+ },
+ {
+  "story": "atoms-tag--status",
+  "proto": "`<div class=\"flex flex-wrap gap-2\">${Object.keys(SST).map(k=>stC(k)).join('')}</div>`",
+  "mismatch": 24.49,
+  "note": "SIZE proto (1512, 64) vs story (1480, 64). Rerun at --width 1544 (see tag-status-w): wrap width differs by the story padding, not the component."
+ },
+ {
+  "story": "atoms-tag--priority",
+  "proto": "`<div class=\"flex flex-wrap gap-2\">${Object.keys(PRI).map(k=>`<span class=\"pill ${PRI[k]}\">${k}</span>`).join('')}</div>`",
+  "mismatch": 0.0,
+  "note": "SIZE proto (261, 28) vs story (1480, 28). Size differs only because the story root is a full-width block/flex (padded layout); compared top-left, content identical."
+ },
+ {
+  "story": "atoms-tag--follow-up",
+  "proto": "`<div class=\"flex flex-wrap gap-2\">${Object.keys(FU_CLS).map(k=>`<span class=\"pill ${FU_CLS[k]}\">${k}</span>`).join('')}</div>`",
+  "mismatch": 0.0,
+  "note": "SIZE proto (341, 28) vs story (1480, 28). Size differs only because the story root is a full-width block/flex (padded layout); compared top-left, content identical."
+ },
+ {
+  "story": "atoms-tag--application-status",
+  "proto": "`<div class=\"flex flex-wrap gap-2\">${Object.keys(APP_ST).map(k=>`<span class=\"pill ${APP_ST[k]}\">${k}</span>`).join('')}</div>`",
+  "mismatch": 0.0,
+  "note": "SIZE proto (807, 28) vs story (1480, 28). Size differs only because the story root is a full-width block/flex (padded layout); compared top-left, content identical."
+ },
+ {
+  "story": "atoms-tag--label",
+  "proto": null,
+  "mismatch": 0.0,
+  "note": "[expression cut off in batch-1b.md, not recoverable from the file] SIZE proto (448, 24) vs story (1480, 24). Size differs only because the story root is a full-width block/flex (padded layout); compared top-left, content identical."
+ },
+ {
+  "story": "atoms-tag--label-custom-colour",
+  "proto": null,
+  "mismatch": 0.0,
+  "note": "[expression cut off in batch-1b.md, not recoverable from the file] SIZE proto (941, 24) vs story (1480, 24). Size differs only because the story root is a full-width block/flex (padded layout); compared top-left, content identical."
+ },
+ {
+  "story": "atoms-tag--label-shrink",
+  "proto": null,
+  "mismatch": 0.0,
+  "note": "[expression cut off in batch-1b.md, not recoverable from the file] same size."
+ },
+ {
+  "story": "atoms-tag--participant",
+  "proto": null,
+  "mismatch": 0.0,
+  "note": "[expression cut off in batch-1b.md, not recoverable from the file] SIZE proto (261, 20) vs story (1480, 20). Size differs only because the story root is a full-width block/flex (padded layout); compared top-left, content identical."
+ },
+ {
+  "story": "atoms-rank-tag--hot",
+  "proto": "rankTag('Hot')",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-rank-tag--warm",
+  "proto": "rankTag('Warm')",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-rank-tag--cold",
+  "proto": "rankTag('Cold')",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-rank-tag--empty",
+  "proto": "rankTag('—')",
+  "mismatch": 0.0,
+  "note": "SIZE proto (15, 24) vs story (1480, 24). Size differs only because the story root is a full-width block/flex (padded layout); compared top-left, content identical."
+ },
+ {
+  "story": "atoms-rank-tag--unknown",
+  "proto": "rankTag('Other')",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-count-chip--responses",
+  "proto": "cntC(12,'bg-secondary-100 text-secondary-1100')",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-count-chip--partners",
+  "proto": "cntC(5,'bg-primary-100 text-primary-1000')",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-count-chip--zero",
+  "proto": "cntC(0,'bg-secondary-100 text-secondary-1100')",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-count-badge--tab-count",
+  "proto": "`<button class=\"text-sm font-medium text-grey-1000\">Leads${tabN(24)}</button>`",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-count-badge--filter-count",
+  "proto": null,
+  "mismatch": 0.0,
+  "note": "[expression cut off in batch-1b.md, not recoverable from the file] same size."
+ },
+ {
+  "story": "atoms-count-badge--hidden",
+  "proto": "`<span class=\"inline-flex items-center gap-2 text-sm font-medium text-grey-900\">Filter (no badge when 0)</span>`",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-more-chip--default",
+  "proto": "`<span class=\"fc-pill fc-more bg-grey-100 text-grey-700\">+3</span>`",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-more-chip--in-cell",
+  "proto": null,
+  "mismatch": 0.0,
+  "note": "[expression cut off in batch-1b.md, not recoverable from the file] same size."
+ },
+ {
+  "story": "atoms-more-chip--with-tooltip",
+  "proto": "`<span class=\"fc-pill fc-more bg-grey-100 text-grey-700\" data-tip=\"Urgent, Scholarship\">+2</span>`",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-info-tip--default",
+  "proto": "infoTip(\"Ready-made questions linked to the student profile. Students answer them once.\")",
+  "mismatch": 0.0,
+  "note": "same size. Icon only; :hover/:focus bubble is CSS ::after and cannot be forced on either side."
+ },
+ {
+  "story": "atoms-info-tip--beside-label",
+  "proto": null,
+  "mismatch": 0.0,
+  "note": "[expression cut off in batch-1b.md, not recoverable from the file] same size. Icon only (see above)."
+ },
+ {
+  "story": "atoms-skeleton--line",
+  "proto": "`<div style=\"width:320px\"><span class=\"skel block h-3.5\" style=\"width:70%\"></span></div>`",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-skeleton--block",
+  "proto": "`<div style=\"width:320px\"><span class=\"skel inline-block w-[18px] h-[18px]\"></span></div>`",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-skeleton--two-lines",
+  "proto": null,
+  "mismatch": 0.0,
+  "note": "[expression cut off in batch-1b.md, not recoverable from the file] same size."
+ },
+ {
+  "story": "atoms-skeleton--panel",
+  "proto": "`<div style=\"width:320px\">${lpSk()}</div>`",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-skeleton--notifications",
+  "proto": "`<div style=\"width:320px\">${NTF_SK}</div>`",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-progress-bar--default",
+  "proto": "`<div style=\"width:256px\">${bar(45)}</div>`",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-progress-bar--empty",
+  "proto": "`<div style=\"width:256px\">${bar(0)}</div>`",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-progress-bar--full",
+  "proto": "`<div style=\"width:256px\">${bar(100)}</div>`",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-progress-bar--green",
+  "proto": "`<div style=\"width:256px\">${bar(60,'bg-green-500','bg-green-100')}</div>`",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-progress-bar--rows",
+  "proto": null,
+  "mismatch": 3.51,
+  "note": "[expression cut off in batch-1b.md, not recoverable from the file] SIZE proto (420, 132) vs story (256, 132). Story sits inside the meta decorator w-64 (256 px) while proto sample is 420 px wide; bars/labels identical, difference is label truncation width."
+ },
+ {
+  "story": "atoms-progress-bar--steps",
+  "proto": null,
+  "mismatch": 0.0,
+  "note": "[expression cut off in batch-1b.md, not recoverable from the file] same size."
+ },
+ {
+  "story": "atoms-drag-handle--default",
+  "proto": null,
+  "mismatch": 12.24,
+  "note": "[expression cut off in batch-1b.md, not recoverable from the file] same size. Mismatch is a proto-side artefact: the prototype button has -ml-1, so its screenshot is clipped 4 px at the left (dots 4 px apart vs story). Geometry and rows identical."
+ },
+ {
+  "story": "atoms-drag-handle--dragging",
+  "proto": null,
+  "mismatch": 12.24,
+  "note": "[expression cut off in batch-1b.md, not recoverable from the file] same size. Same as drag-default. :active cursor cannot be captured in a screenshot."
+ },
+ {
+  "story": "atoms-drag-handle--dragged",
+  "proto": null,
+  "mismatch": 16.41,
+  "note": "[expression cut off in batch-1b.md, not recoverable from the file] same size. Same left-clip artefact; story uses an approximate pressed look (see gaps)."
+ },
+ {
+  "story": "atoms-color-swatch--off",
+  "proto": "`<button type=\"button\" class=\"lsw \" style=\"background:#F04438\" aria-label=\"Colour red\" aria-pressed=\"false\"></button>`",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-color-swatch--on",
+  "proto": "`<button type=\"button\" class=\"lsw on\" style=\"background:#F04438\" aria-label=\"Colour red\" aria-pressed=\"true\"></button>`",
+  "mismatch": 0.41,
+  "note": "same size. 0.4 % = outline ring anti-aliasing."
+ },
+ {
+  "story": "atoms-color-swatch--picker",
+  "proto": null,
+  "mismatch": 0.01,
+  "note": "[expression cut off in batch-1b.md, not recoverable from the file] same size. rounding of ring"
+ },
+ {
+  "story": "atoms-text-link--default",
+  "proto": null,
+  "mismatch": 0.0,
+  "note": "[expression cut off in batch-1b.md, not recoverable from the file] same size."
+ },
+ {
+  "story": "atoms-text-link--view-all",
+  "proto": "`<button type=\"button\" class=\"text-sm text-primary-1000 hover:underline\">View all</button>`",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-text-link--danger",
+  "proto": null,
+  "mismatch": 0.0,
+  "note": "[expression cut off in batch-1b.md, not recoverable from the file] same size."
+ },
+ {
+  "story": "atoms-text-link--danger-disabled",
+  "proto": null,
+  "mismatch": 0.0,
+  "note": "[expression cut off in batch-1b.md, not recoverable from the file] same size. disabled colour (grey-400)."
+ },
+ {
+  "story": "atoms-channel-icon--whats-app",
+  "proto": "chIcon('WhatsApp',24)",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-channel-icon--facebook",
+  "proto": "chIcon('Facebook',24)",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-channel-icon--instagram",
+  "proto": "chIcon('Instagram',24)",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-channel-icon--email",
+  "proto": "chIcon('Email',24)",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-channel-icon--sms-glyph",
+  "proto": "chIco('SMS')",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-channel-icon--call-glyph",
+  "proto": "chIco('Call')",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-channel-icon--whats-app-glyph",
+  "proto": "chIco('WhatsApp')",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-progress-ring--zero",
+  "proto": "appRing(0,'#5B31AA')",
+  "mismatch": 0.15,
+  "note": "SIZE proto (30, 30) vs story (1480, 30). Size differs only because the story root is a full-width block/flex (padded layout); compared top-left, content identical."
+ },
+ {
+  "story": "atoms-progress-ring--partial",
+  "proto": "appRing(45,'#5B31AA')",
+  "mismatch": 0.28,
+  "note": "SIZE proto (30, 30) vs story (1480, 30). Size differs only because the story root is a full-width block/flex (padded layout); compared top-left, content identical."
+ },
+ {
+  "story": "atoms-progress-ring--full",
+  "proto": "appRing(100,'#5B31AA')",
+  "mismatch": 0.41,
+  "note": "SIZE proto (30, 30) vs story (1480, 30). Size differs only because the story root is a full-width block/flex (padded layout); compared top-left, content identical."
+ },
+ {
+  "story": "atoms-progress-ring--status-colours",
+  "proto": null,
+  "mismatch": 0.02,
+  "note": "[expression cut off in batch-1b.md, not recoverable from the file] SIZE proto (1059, 30) vs story (1480, 30). Size differs only because the story root is a full-width block/flex (padded layout); compared top-left, content identical."
+ },
+ {
+  "story": "atoms-status-dot--placement",
+  "proto": "`<span class=\"pl-dot bg-green-500\"></span>`",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-status-dot--dates-log",
+  "proto": null,
+  "mismatch": 0.0,
+  "note": "[expression cut off in batch-1b.md, not recoverable from the file] SIZE proto (388, 20) vs story (1480, 20). Size differs only because the story root is a full-width block/flex (padded layout); compared top-left, content identical."
+ },
+ {
+  "story": "atoms-status-dot--follow-up-red",
+  "proto": "`<span class=\"fu-dot bg-red-600\" role=\"img\" tabindex=\"0\" aria-label=\"Overdue since 3 Dec\" data-tip=\"Overdue since 3 Dec\"></span>`",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-status-dot--follow-up-blue",
+  "proto": "`<span class=\"fu-dot bg-blue-600\" role=\"img\" tabindex=\"0\" aria-label=\"Due 12 Dec\" data-tip=\"Due 12 Dec\"></span>`",
+  "mismatch": 0.0,
+  "note": "same size."
+ },
+ {
+  "story": "atoms-tooltip--open-above",
+  "proto": null,
+  "mismatch": 2.0,
+  "note": "same size. Bubble element only (hover simulated with a mouseover event on the prototype, story forced open). Sub-pixel left position."
+ },
+ {
+  "story": "atoms-tooltip--open-below",
+  "proto": null,
+  "mismatch": 1.92,
+  "note": "same size. Same; flip-below verified separately by script (bubble top > trigger bottom)."
+ },
+ {
+  "story": "atoms-tooltip--multi-line",
+  "proto": null,
+  "mismatch": 16.09,
+  "note": "SIZE proto (70, 45) vs story (71, 45). Visually identical; bubble is placed on a fractional x in both, giving 1 px box rounding."
+ },
+ {
+  "story": "atoms-tooltip--action",
+  "proto": "`<button class=\"iconbtn\" aria-label=\"Edit\" data-tip=\"Edit\">${ic('edit',20)}</button>`",
+  "mismatch": 0.0,
+  "note": "same size. Trigger only: :hover tooltip cannot be screenshot on the story; hover/focus/Esc/leave behaviour verified by a Playwright script instead."
+ },
+ {
+  "story": "atoms-tooltip--state",
+  "proto": null,
+  "mismatch": 0.0,
+  "note": "same size. Trigger only (see tt-action-trigger)."
+ },
+ {
+  "story": "atoms-tooltip--truncated-value",
+  "proto": null,
+  "mismatch": 0.0,
+  "note": "same size. Trigger only; truncated-only mode verified by script (bubble shows on hover when text is cut)."
+ },
+ {
+  "story": "atoms-tag--status",
+  "proto": null,
+  "mismatch": 0.0,
+  "note": "same size. Same content, wrapper width matched (1512 px): 0.00 %."
+ }
+]

@@ -8,6 +8,7 @@ import { EditableField, type FieldType } from '@/components/molecules/EditableFi
 import { InvoiceCell, type InvoiceState } from '@/components/molecules/InvoiceCell';
 import { PlacementCell, PLACEMENTS, type PlacementState } from '@/components/molecules/PlacementCell';
 import { ApplicationStatusCell, type ApplicationStatus } from '@/components/molecules/ApplicationStatusCell';
+import { FlightCell } from '@/components/molecules/FlightCell';
 import { AppointmentCell, type AppointmentState } from '@/components/organisms/DataTable/cells/AppointmentCell';
 import { NameCell, EmailCell, PhoneCell, AssigneeCell, PartnerCell, LabelsCell, NotesCell, StageCell, ActionsCell, CountryCell, SchoolCell } from '@/components/organisms/DataTable/cells';
 import { DocumentCell, type DocumentStatus } from '@/components/organisms/DataTable/cells/DocumentCell';
@@ -84,6 +85,7 @@ export function renderCell(c: CellDesc): ReactNode {
       return <div className="leading-tight min-w-0"><span className={c.cls}>{c.a}</span><div className={c.cb}>{c.b}</div></div>;
     case 'pill': return tagFrom(c.cls, c.t);
     case 'fc': return fieldCell(c);
+    case 'flight': return <FlightCell kind={c.w} flight={c.fl ?? undefined} rowId={c.id} />;
     case 'app': { const m = /(\d+)% answered, status (.+?) —/.exec(c.a) ?? []; return <ApplicationStatusCell status={(m[2] ?? 'Not started') as ApplicationStatus} percent={Number(m[1] ?? 0)} />; }
     case 'doc': { const m = /^(.+?): (.+?)\. Show/.exec(c.a) ?? []; const [, why] = String(c.tip).split(' · '); const st = (m[2] ?? 'Not uploaded') as DocumentStatus; return <DocumentCell document={m[1] ?? ''} status={st} reason={st === 'Rejected' ? why : undefined} approvedAt={st === 'Approved' ? why : undefined} />; }
     case 'inv': {
@@ -121,7 +123,7 @@ export function fixtureColumns(f: TableFixture): DataTableColumn<FixtureTableRow
       sortable: c.sort,
       filter: i === 0 ? false : undefined,
       render: (r: FixtureTableRow) => renderCell(r.cells[i]),
-      text: (r: FixtureTableRow) => { const x = r.cells[i]; return String(x.t ?? x.name ?? x.a ?? x.v ?? x.names ?? ''); },
+      text: (r: FixtureTableRow) => { const x = r.cells[i]; return String(x.t ?? x.name ?? x.a ?? x.v ?? x.names ?? x.fl?.date ?? ''); },
     } as DataTableColumn<FixtureTableRow>;
   });
 }

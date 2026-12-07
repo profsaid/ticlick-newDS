@@ -18,6 +18,8 @@ type Story = StoryObj<typeof meta>;
 
 /** 264 px, Cultural Exchange open with Applications active (route `#applications`). */
 export const Expanded: Story = {};
+/** Route `#all-participants`: the menu does not list All Participants, so Applications stays highlighted. */
+export const AllParticipantsOpen: Story = { args: { activeSub: 'all' } };
 /** 80 px: labels hidden, icons centred, avatar only. */
 export const Collapsed: Story = { args: { collapsed: true } };
 /** A single module, no group open. */

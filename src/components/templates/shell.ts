@@ -12,6 +12,7 @@ export function menuActive(route: string, from: 'tracker' | 'other' = 'other'): 
   if (b === 'programs' || b.startsWith('create')) return ['programs', sa ? 'sa' : 'ex'];
   if (b === 'profile' && from === 'tracker') return [sa ? 'sa' : 'ce', 'track'];
   if (!sa && (b === 'applications' || b === 'profile')) return ['ce', 'apps'];
+  if (route === 'all-participants') return ['ce', 'all'];
   if (!sa && b === 'placements') return ['ce', 'place'];
   if (!sa && b === 'tracker') return ['ce', 'track'];
   if (!sa && b === 'documents') return ['ce', 'docs'];

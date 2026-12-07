@@ -1,5 +1,5 @@
 import { EditableField } from '@/components/molecules/EditableField';
-import { t12 } from '@/components/molecules/ScreeningInterviewCard';
+import { DateTimeText } from '@/components/molecules/DateTimeText';
 import type { FieldCellProps } from './fieldCellProps';
 
 export interface ScreeningInterviewCellProps extends FieldCellProps {
@@ -9,14 +9,14 @@ export interface ScreeningInterviewCellProps extends FieldCellProps {
   time?: string;
 }
 
-/** Screening Interviews column (prototype `fc(r,'screen')`): the date and, when an appointment exists, its time in 12-hour form. Click opens the Schedule Appointment dialog. */
+/** Screening Interviews column (prototype `fc(r,'screen')`): the date and, when an appointment exists, its time in 12-hour form (`DateTimeText`: date in grey-1000, " · time" in grey). Click opens the Schedule Appointment dialog. */
 export function ScreeningInterviewCell({ value, time, ...rest }: ScreeningInterviewCellProps) {
   return (
     <EditableField
       type="date"
       label="Screening Interviews"
       value={value}
-      after={time ? <span className="text-grey-500 font-normal whitespace-nowrap">&nbsp;·&nbsp;{t12(time)}</span> : undefined}
+      render={time ? (v) => <DateTimeText date={v} time={time} /> : undefined}
       {...rest}
     />
   );

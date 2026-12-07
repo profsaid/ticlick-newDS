@@ -20,14 +20,14 @@ export const MENU: readonly MenuEntry[] = [
 export interface MenuGroup {
   label: string;
   icon: string;
-  /** `[key, label, href]` */
-  subs: ReadonlyArray<readonly [string, string, string]>;
+  /** `[key, label, href]`; a 4th item `'switcher'` marks a page that only the page-title switcher lists (not the side menu). */
+  subs: ReadonlyArray<readonly [string, string, string] | readonly [string, string, string, 'switcher']>;
 }
 
 /** Menu groups (prototype `GROUPS`). */
 export const GROUPS: Record<string, MenuGroup> = {
   programs: { label: 'Programs Management', icon: 'tc-course', subs: [['ex', 'Exchange Programs', 'programs'], ['sa', 'Study Abroad Programs', 'sa/programs']] },
-  ce: { label: 'Cultural Exchange', icon: 'tc-exchange-program', subs: [['track', 'Tracker', 'tracker'], ['docs', 'Documents', 'documents'], ['place', 'Placements', 'placements'], ['apps', 'Applications', 'applications']] },
+  ce: { label: 'Cultural Exchange', icon: 'tc-exchange-program', subs: [['track', 'Tracker', 'tracker'], ['docs', 'Documents', 'documents'], ['place', 'Placements', 'placements'], ['apps', 'Applications', 'applications'], ['all', 'All Participants', 'all-participants', 'switcher']] },
   sa: { label: 'Study Abroad', icon: 'tc-study-abroad-program', subs: [['track', 'Tracker', 'sa/tracker'], ['docs', 'Documents', 'sa/documents'], ['sch', 'Schools applications', 'sa/school-applications'], ['apps', 'Applications', 'sa/applications']] },
   schools: { label: 'Schools & Programs', icon: 'tc-university', subs: [['finder', 'Program Finder', 'sa/finder'], ['schools', 'Schools', 'sa/schools']] },
   plc: { label: 'Placements', icon: 'tc-placement', subs: [['view', 'View Placements', 'all-placements'], ['hosts', 'Host Companies', 'host-companies']] },
@@ -111,9 +111,11 @@ export function SideMenu({
             const on = activeGroup === g;
             return (
               <NavItem key={g} group label={G.label} icon={menuIcon(G.icon, false)} activeIcon={menuIcon(G.icon, true)} active={on} expanded={!!expanded[g]} href={`#${G.subs[0][2]}`} onToggle={() => onToggleGroup?.(g)}>
-                {G.subs.map(([k, l, href]) => (
-                  <NavSubItem key={k} label={l} href={`#${href}`} active={on && activeSub === k} locked={saLocked && href.startsWith('sa/')} />
-                ))}
+                {G.subs.filter((x) => x[3] !== 'switcher').map(([k, l, href]) => {
+                  // All Participants is reached from the page-title switcher only; the menu keeps Applications lit
+                  const lit = on && (activeSub === k || (activeSub === 'all' && k === 'apps'));
+                  return <NavSubItem key={k} label={l} href={`#${href}`} active={lit} locked={saLocked && href.startsWith('sa/')} />;
+                })}
               </NavItem>
             );
           }

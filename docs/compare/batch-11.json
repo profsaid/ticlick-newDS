@@ -1,0 +1,88 @@
+[
+ {
+  "story": "molecules-datetimetext--date-and-time",
+  "proto": "`<div class=\"text-sm\" style=\"width:220px\">${dtView('2026-11-28','15:30')}</div>`"
+ },
+ {
+  "story": "molecules-datetimetext--morning",
+  "proto": "`<div class=\"text-sm\" style=\"width:220px\">${dtView('2026-11-28','09:05')}</div>`"
+ },
+ {
+  "story": "molecules-datetimetext--date-only",
+  "proto": "`<div class=\"text-sm\" style=\"width:220px\">${dtView('2026-11-28','')}</div>`"
+ },
+ {
+  "story": "molecules-flightcell--filled-arrival",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:270px;table-layout:fixed\"><colgroup><col style=\"width:230px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${flCell({id:'P1',fl:{arr:{no:'TK 1002',air:'Istanbul Airport (IST)',date:'2026-11-28',time:'15:30'}}},'arr')}</td><td></td></tr></tbody></table></div>`"
+ },
+ {
+  "story": "molecules-flightcell--filled-return",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:270px;table-layout:fixed\"><colgroup><col style=\"width:230px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${flCell({id:'P1',fl:{ret:{no:'MS 2003',air:'Cairo International (CAI)',date:'2027-09-30',time:'08:30'}}},'ret')}</td><td></td></tr></tbody></table></div>`"
+ },
+ {
+  "story": "molecules-flightcell--empty",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:270px;table-layout:fixed\"><colgroup><col style=\"width:230px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${flCell({id:'P1',fl:{}},'arr')}</td><td></td></tr></tbody></table></div>`"
+ },
+ {
+  "story": "molecules-flightcell--hover-card-open",
+  "setup": "(()=>{const r=findRow('PX0').row;r.fl={arr:{no:'TK 1002',air:'Istanbul Airport (IST)',date:'2026-11-28',time:'15:30'}};const d=document.createElement('div');d.id='fx';d.style.cssText='position:fixed;top:20.75px;left:30px;width:230px';d.innerHTML=`<table class=\"tbl\" style=\"width:230px;table-layout:fixed\"><tbody><tr><td>${flCell(r,'arr')}</td></tr></tbody></table>`;document.body.appendChild(d);d.querySelector('[data-flcard]').dispatchEvent(new MouseEvent('mouseover',{bubbles:true}))})()",
+  "protoSel": ".pl-hover",
+  "storySel": ".pl-hover"
+ },
+ {
+  "story": "organisms-flightdrawer--arrival-filled",
+  "setup": "(()=>{const r={...findRow('PX0').row,name:'Lina Mostafa',fl:{arr:{no:'TK 1002',air:'Istanbul Airport (IST)',date:'2026-11-28',time:'15:30'}}};flDlg(r,'arr');})()",
+  "protoSel": "#layer .mdrawer",
+  "storySel": ".mdrawer",
+  "wait": 900
+ },
+ {
+  "story": "organisms-flightdrawer--return-empty",
+  "setup": "(()=>{const r={...findRow('PX0').row,name:'Lina Mostafa',fl:{}};flDlg(r,'ret');})()",
+  "protoSel": "#layer .mdrawer",
+  "storySel": ".mdrawer",
+  "wait": 900
+ },
+ {
+  "story": "organisms-flightdrawer--with-error",
+  "setup": "(()=>{const r={...findRow('PX0').row,name:'Lina Mostafa',fl:{}};flDlg(r,'arr');setTimeout(()=>{document.querySelector('#layer [data-uf=flno]').value='TK 1002'},100);setTimeout(()=>{[...document.querySelectorAll('#layer .mdrawer button')].find(b=>b.textContent.trim()==='Confirm').click()},300)})()",
+  "protoSel": "#layer .mdrawer",
+  "storySel": ".mdrawer",
+  "wait": 1400
+ },
+ {
+  "story": "organisms-sidemenu--all-participants-open",
+  "setup": "location.hash='#all-participants'",
+  "protoSel": "#sidemenu",
+  "storySel": "#sidemenu",
+  "wait": 1800
+ },
+ {
+  "story": "molecules-sub-page-dropdown--cultural-exchange-menu",
+  "setup": "location.hash='#all-participants';setTimeout(()=>{document.querySelector('[data-act=subMenu]').click();document.activeElement&&document.activeElement.blur();const m=document.querySelector('.popover.ddm');m.style.left='100px';m.style.top='100px'},1200)",
+  "protoSel": ".popover.ddm",
+  "storySel": ".popover.ddm",
+  "wait": 2200
+ },
+ {
+  "story": "organisms-tabletoolbar--group-by-menu-tracker",
+  "setup": "location.hash='#tracker';setTimeout(()=>{document.querySelector('[data-act=grpMenu]').click();document.activeElement&&document.activeElement.blur();const m=document.querySelector('.popover.ddm');m.style.left='100px';m.style.top='100px'},1200)",
+  "protoSel": ".popover.ddm",
+  "storySel": ".popover.ddm",
+  "wait": 2200
+ },
+ {
+  "story": "organisms-tabletoolbar--group-by-menu-placements",
+  "setup": "location.hash='#placements';setTimeout(()=>{document.querySelector('[data-act=grpMenu]').click();document.activeElement&&document.activeElement.blur();const m=document.querySelector('.popover.ddm');m.style.left='100px';m.style.top='100px'},1200)",
+  "protoSel": ".popover.ddm",
+  "storySel": ".popover.ddm",
+  "wait": 2200
+ },
+ {
+  "story": "pages-cultural-exchange-all-participants--default",
+  "setup": "location.hash='#all-participants'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600
+ }
+]

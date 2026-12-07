@@ -94,6 +94,20 @@
 "ico": "note-text"
 },
 {
+"label": "Arrival Flight",
+"w": 230,
+"sort": true,
+"dot": "",
+"ico": "tc-flight-info"
+},
+{
+"label": "Return Flight",
+"w": 230,
+"sort": true,
+"dot": "",
+"ico": "tc-flight-info"
+},
+{
 "label": "Placement",
 "w": 260,
 "sort": false,
@@ -248,6 +262,28 @@
 "cls": "pill !h-7 bg-green-100 text-green-700 hover:ring-2 hover:ring-green-200 whitespace-nowrap"
 },
 {
+"k": "flight",
+"id": "PX0",
+"w": "arr",
+"fl": {
+"no": "TK 1000",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "06:00"
+}
+},
+{
+"k": "flight",
+"id": "PX0",
+"w": "ret",
+"fl": {
+"no": "MS 2000",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "08:00"
+}
+},
+{
 "k": "pl",
 "t": "Unassigned",
 "tip": "No placements assigned yet",
@@ -394,6 +430,23 @@
 "k": "raw",
 "t": "Add dates",
 "html": "<button type=\"button\" class=\"text-sm font-medium text-primary-1000 hover:underline inline-flex items-center gap-1\" data-act=\"dateAct\" data-id=\"PX40\" data-dk=\"start\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 20 20\" fill=\"currentColor\" style=\"color:#5B31AA;\" data-ic=\"add\" aria-hidden=\"true\"><path d=\"M15 10.625H5C4.65833 10.625 4.375 10.3417 4.375 10C4.375 "
+},
+{
+"k": "flight",
+"id": "PX40",
+"w": "arr",
+"fl": {
+"no": "TK 1040",
+"air": "Orlando International (MCO)",
+"date": "2027-05-29",
+"time": "18:00"
+}
+},
+{
+"k": "flight",
+"id": "PX40",
+"w": "ret",
+"fl": null
 },
 {
 "k": "pl",
@@ -543,6 +596,23 @@
 "cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
 },
 {
+"k": "flight",
+"id": "PX50",
+"w": "arr",
+"fl": {
+"no": "UA 1050",
+"air": "Chicago O’Hare (ORD)",
+"date": "2027-05-28",
+"time": "14:30"
+}
+},
+{
+"k": "flight",
+"id": "PX50",
+"w": "ret",
+"fl": null
+},
+{
 "k": "pl",
 "t": "Waiting approval",
 "tip": "3 placements chosen — review and approve one",
@@ -688,6 +758,28 @@
 "k": "pill",
 "t": "01 Jun 2027 – 30 Sep 2027",
 "cls": "pill !h-7 bg-red-100 text-red-600 hover:ring-2 hover:ring-red-200 whitespace-nowrap"
+},
+{
+"k": "flight",
+"id": "PX90",
+"w": "arr",
+"fl": {
+"no": "UA 1090",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "12:30"
+}
+},
+{
+"k": "flight",
+"id": "PX90",
+"w": "ret",
+"fl": {
+"no": "AA 2090",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "14:00"
+}
 },
 {
 "k": "pl",
@@ -838,6 +930,23 @@
 "cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
 },
 {
+"k": "flight",
+"id": "PX100",
+"w": "arr",
+"fl": {
+"no": "TK 1100",
+"air": "Orlando International (MCO)",
+"date": "2027-05-29",
+"time": "08:00"
+}
+},
+{
+"k": "flight",
+"id": "PX100",
+"w": "ret",
+"fl": null
+},
+{
 "k": "pl",
 "t": "Rejected",
 "tip": "All 3 placements were rejected",
@@ -983,6 +1092,28 @@
 "k": "pill",
 "t": "01 Jun 2027 – 30 Sep 2027",
 "cls": "pill !h-7 bg-green-100 text-green-700 hover:ring-2 hover:ring-green-200 whitespace-nowrap"
+},
+{
+"k": "flight",
+"id": "PX150",
+"w": "arr",
+"fl": {
+"no": "UA 1150",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "16:30"
+}
+},
+{
+"k": "flight",
+"id": "PX150",
+"w": "ret",
+"fl": {
+"no": "AA 2150",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "14:00"
+}
 },
 {
 "k": "pl",
@@ -1133,6 +1264,23 @@
 "cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
 },
 {
+"k": "flight",
+"id": "PX200",
+"w": "arr",
+"fl": {
+"no": "TK 1200",
+"air": "Chicago O’Hare (ORD)",
+"date": "2027-05-28",
+"time": "10:00"
+}
+},
+{
+"k": "flight",
+"id": "PX200",
+"w": "ret",
+"fl": null
+},
+{
 "k": "pl",
 "t": "Selecting",
 "tip": "The participant is choosing their 3 preferred placements",
@@ -1280,6 +1428,28 @@
 "cls": "pill !h-7 bg-green-100 text-green-700 hover:ring-2 hover:ring-green-200 whitespace-nowrap"
 },
 {
+"k": "flight",
+"id": "PX210",
+"w": "arr",
+"fl": {
+"no": "UA 1210",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "06:30"
+}
+},
+{
+"k": "flight",
+"id": "PX210",
+"w": "ret",
+"fl": {
+"no": "AA 2210",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "14:00"
+}
+},
+{
 "k": "pl",
 "t": "Approved",
 "tip": "",
@@ -1425,6 +1595,23 @@
 "k": "pill",
 "t": "01 Jun 2027 – 30 Sep 2027",
 "cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
+},
+{
+"k": "flight",
+"id": "PX250",
+"w": "arr",
+"fl": {
+"no": "UA 1250",
+"air": "Orlando International (MCO)",
+"date": "2027-05-29",
+"time": "18:30"
+}
+},
+{
+"k": "flight",
+"id": "PX250",
+"w": "ret",
+"fl": null
 },
 {
 "k": "pl",
@@ -1575,6 +1762,23 @@
 "cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
 },
 {
+"k": "flight",
+"id": "PX260",
+"w": "arr",
+"fl": {
+"no": "TK 1260",
+"air": "Chicago O’Hare (ORD)",
+"date": "2027-05-28",
+"time": "14:00"
+}
+},
+{
+"k": "flight",
+"id": "PX260",
+"w": "ret",
+"fl": null
+},
+{
 "k": "pl",
 "t": "Waiting approval",
 "tip": "3 placements chosen — review and approve one",
@@ -1723,6 +1927,28 @@
 "cls": "pill !h-7 bg-red-100 text-red-600 hover:ring-2 hover:ring-red-200 whitespace-nowrap"
 },
 {
+"k": "flight",
+"id": "PX300",
+"w": "arr",
+"fl": {
+"no": "TK 1300",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "12:00"
+}
+},
+{
+"k": "flight",
+"id": "PX300",
+"w": "ret",
+"fl": {
+"no": "MS 2300",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "08:00"
+}
+},
+{
 "k": "pl",
 "t": "Approved",
 "tip": "",
@@ -1868,6 +2094,23 @@
 "k": "raw",
 "t": "Add dates",
 "html": "<button type=\"button\" class=\"text-sm font-medium text-primary-1000 hover:underline inline-flex items-center gap-1\" data-act=\"dateAct\" data-id=\"PX310\" data-dk=\"start\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 20 20\" fill=\"currentColor\" style=\"color:#5B31AA;\" data-ic=\"add\" aria-hidden=\"true\"><path d=\"M15 10.625H5C4.65833 10.625 4.375 10.3417 4.375 10C4.375"
+},
+{
+"k": "flight",
+"id": "PX310",
+"w": "arr",
+"fl": {
+"no": "UA 1310",
+"air": "Orlando International (MCO)",
+"date": "2027-01-26",
+"time": "08:30"
+}
+},
+{
+"k": "flight",
+"id": "PX310",
+"w": "ret",
+"fl": null
 },
 {
 "k": "pl",
@@ -2018,6 +2261,28 @@
 "cls": "pill !h-7 bg-green-100 text-green-700 hover:ring-2 hover:ring-green-200 whitespace-nowrap"
 },
 {
+"k": "flight",
+"id": "PX360",
+"w": "arr",
+"fl": {
+"no": "TK 1360",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "16:00"
+}
+},
+{
+"k": "flight",
+"id": "PX360",
+"w": "ret",
+"fl": {
+"no": "MS 2360",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "08:00"
+}
+},
+{
 "k": "pl",
 "t": "Unassigned",
 "tip": "No placements assigned yet",
@@ -2163,6 +2428,23 @@
 "k": "pill",
 "t": "01 Jun 2027 – 30 Sep 2027",
 "cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
+},
+{
+"k": "flight",
+"id": "PX410",
+"w": "arr",
+"fl": {
+"no": "UA 1410",
+"air": "Chicago O’Hare (ORD)",
+"date": "2027-05-28",
+"time": "10:30"
+}
+},
+{
+"k": "flight",
+"id": "PX410",
+"w": "ret",
+"fl": null
 },
 {
 "k": "pl",
@@ -2313,6 +2595,28 @@
 "cls": "pill !h-7 bg-green-100 text-green-700 hover:ring-2 hover:ring-green-200 whitespace-nowrap"
 },
 {
+"k": "flight",
+"id": "PX420",
+"w": "arr",
+"fl": {
+"no": "TK 1420",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "06:00"
+}
+},
+{
+"k": "flight",
+"id": "PX420",
+"w": "ret",
+"fl": {
+"no": "MS 2420",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "08:00"
+}
+},
+{
 "k": "pl",
 "t": "Approved",
 "tip": "",
@@ -2459,6 +2763,23 @@
 "k": "pill",
 "t": "01 Jun 2027 – 30 Sep 2027",
 "cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
+},
+{
+"k": "flight",
+"id": "PX460",
+"w": "arr",
+"fl": {
+"no": "TK 1460",
+"air": "Orlando International (MCO)",
+"date": "2027-05-29",
+"time": "18:00"
+}
+},
+{
+"k": "flight",
+"id": "PX460",
+"w": "ret",
+"fl": null
 },
 {
 "k": "pl",
@@ -2608,6 +2929,23 @@
 "cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
 },
 {
+"k": "flight",
+"id": "PX470",
+"w": "arr",
+"fl": {
+"no": "UA 1470",
+"air": "Chicago O’Hare (ORD)",
+"date": "2027-05-28",
+"time": "14:30"
+}
+},
+{
+"k": "flight",
+"id": "PX470",
+"w": "ret",
+"fl": null
+},
+{
 "k": "pl",
 "t": "Waiting approval",
 "tip": "3 placements chosen — review and approve one",
@@ -2753,6 +3091,28 @@
 "k": "pill",
 "t": "01 Jun 2027 – 30 Sep 2027",
 "cls": "pill !h-7 bg-red-100 text-red-600 hover:ring-2 hover:ring-red-200 whitespace-nowrap"
+},
+{
+"k": "flight",
+"id": "PX510",
+"w": "arr",
+"fl": {
+"no": "UA 1510",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "12:30"
+}
+},
+{
+"k": "flight",
+"id": "PX510",
+"w": "ret",
+"fl": {
+"no": "AA 2510",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "14:00"
+}
 },
 {
 "k": "pl",
@@ -2903,6 +3263,23 @@
 "cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
 },
 {
+"k": "flight",
+"id": "PX520",
+"w": "arr",
+"fl": {
+"no": "TK 1520",
+"air": "Orlando International (MCO)",
+"date": "2027-05-29",
+"time": "08:00"
+}
+},
+{
+"k": "flight",
+"id": "PX520",
+"w": "ret",
+"fl": null
+},
+{
 "k": "pl",
 "t": "Unassigned",
 "tip": "No placements assigned yet",
@@ -3048,6 +3425,28 @@
 "k": "pill",
 "t": "01 Jun 2027 – 30 Sep 2027",
 "cls": "pill !h-7 bg-green-100 text-green-700 hover:ring-2 hover:ring-green-200 whitespace-nowrap"
+},
+{
+"k": "flight",
+"id": "PX570",
+"w": "arr",
+"fl": {
+"no": "UA 1570",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "16:30"
+}
+},
+{
+"k": "flight",
+"id": "PX570",
+"w": "ret",
+"fl": {
+"no": "AA 2570",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "14:00"
+}
 },
 {
 "k": "pl",
@@ -3198,6 +3597,23 @@
 "cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
 },
 {
+"k": "flight",
+"id": "PX620",
+"w": "arr",
+"fl": {
+"no": "TK 1620",
+"air": "Chicago O’Hare (ORD)",
+"date": "2027-05-28",
+"time": "10:00"
+}
+},
+{
+"k": "flight",
+"id": "PX620",
+"w": "ret",
+"fl": null
+},
+{
 "k": "pl",
 "t": "Waiting approval",
 "tip": "3 placements chosen — review and approve one",
@@ -3345,6 +3761,28 @@
 "cls": "pill !h-7 bg-green-100 text-green-700 hover:ring-2 hover:ring-green-200 whitespace-nowrap"
 },
 {
+"k": "flight",
+"id": "PX630",
+"w": "arr",
+"fl": {
+"no": "UA 1630",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "06:30"
+}
+},
+{
+"k": "flight",
+"id": "PX630",
+"w": "ret",
+"fl": {
+"no": "AA 2630",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "14:00"
+}
+},
+{
 "k": "pl",
 "t": "Approved",
 "tip": "",
@@ -3490,6 +3928,23 @@
 "k": "raw",
 "t": "Add dates",
 "html": "<button type=\"button\" class=\"text-sm font-medium text-primary-1000 hover:underline inline-flex items-center gap-1\" data-act=\"dateAct\" data-id=\"PX670\" data-dk=\"start\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 20 20\" fill=\"currentColor\" style=\"color:#5B31AA;\" data-ic=\"add\" aria-hidden=\"true\"><path d=\"M15 10.625H5C4.65833 10.625 4.375 10.3417 4.375 10C4.375"
+},
+{
+"k": "flight",
+"id": "PX670",
+"w": "arr",
+"fl": {
+"no": "UA 1670",
+"air": "Orlando International (MCO)",
+"date": "2027-01-26",
+"time": "18:30"
+}
+},
+{
+"k": "flight",
+"id": "PX670",
+"w": "ret",
+"fl": null
 },
 {
 "k": "pl",
@@ -3640,6 +4095,23 @@
 "cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
 },
 {
+"k": "flight",
+"id": "PX680",
+"w": "arr",
+"fl": {
+"no": "TK 1680",
+"air": "Chicago O’Hare (ORD)",
+"date": "2027-05-28",
+"time": "14:00"
+}
+},
+{
+"k": "flight",
+"id": "PX680",
+"w": "ret",
+"fl": null
+},
+{
 "k": "pl",
 "t": "Selecting",
 "tip": "The participant is choosing their 3 preferred placements",
@@ -3786,6 +4258,28 @@
 "k": "pill",
 "t": "01 Jun 2027 – 30 Sep 2027",
 "cls": "pill !h-7 bg-red-100 text-red-600 hover:ring-2 hover:ring-red-200 whitespace-nowrap"
+},
+{
+"k": "flight",
+"id": "PX720",
+"w": "arr",
+"fl": {
+"no": "TK 1720",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "12:00"
+}
+},
+{
+"k": "flight",
+"id": "PX720",
+"w": "ret",
+"fl": {
+"no": "MS 2720",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "08:00"
+}
 },
 {
 "k": "pl",

@@ -45,6 +45,20 @@
   "photo": {
    "status": "Rejected",
    "reason": "Expired passport"
+  },
+  "fl": {
+   "arr": {
+    "no": "TK 1000",
+    "air": "Istanbul Airport (IST)",
+    "date": "2027-05-30",
+    "time": "06:00"
+   },
+   "ret": {
+    "no": "MS 2000",
+    "air": "Cairo International (CAI)",
+    "date": "2027-09-30",
+    "time": "08:00"
+   }
   }
  },
  {
@@ -88,6 +102,14 @@
   },
   "photo": {
    "status": "Pending"
+  },
+  "fl": {
+   "arr": {
+    "no": "TK 1040",
+    "air": "Orlando International (MCO)",
+    "date": "2026-12-27",
+    "time": "18:00"
+   }
   }
  },
  {
@@ -107,7 +129,7 @@
    "by": "Travel Gates"
   },
   "notesFollow": null,
-  "sponsor": "\u2013",
+  "sponsor": "–",
   "enrolled": "15 Oct 2026",
   "labels": [
    "Docs missing"
@@ -140,6 +162,14 @@
   },
   "photo": {
    "status": "Not uploaded"
+  },
+  "fl": {
+   "arr": {
+    "no": "UA 1050",
+    "air": "Chicago O’Hare (ORD)",
+    "date": "2027-05-28",
+    "time": "14:30"
+   }
   }
  },
  {
@@ -156,7 +186,7 @@
   "notes": 0,
   "notesLatest": null,
   "notesFollow": null,
-  "sponsor": "\u2013",
+  "sponsor": "–",
   "enrolled": "15 Oct 2026",
   "labels": [],
   "invoice": {
@@ -188,6 +218,20 @@
   "photo": {
    "status": "Rejected",
    "reason": "Expired passport"
+  },
+  "fl": {
+   "arr": {
+    "no": "UA 1090",
+    "air": "Istanbul Airport (IST)",
+    "date": "2027-05-30",
+    "time": "12:30"
+   },
+   "ret": {
+    "no": "AA 2090",
+    "air": "Cairo International (CAI)",
+    "date": "2027-09-30",
+    "time": "14:00"
+   }
   }
  },
  {
@@ -237,6 +281,14 @@
   "photo": {
    "status": "Approved",
    "approvedAt": "13 Nov 2026"
+  },
+  "fl": {
+   "arr": {
+    "no": "TK 1100",
+    "air": "Orlando International (MCO)",
+    "date": "2027-05-29",
+    "time": "08:00"
+   }
   }
  },
  {
@@ -253,7 +305,7 @@
   "notes": 0,
   "notesLatest": null,
   "notesFollow": null,
-  "sponsor": "\u2013",
+  "sponsor": "–",
   "enrolled": "25 Sept 2026",
   "labels": [],
   "invoice": {
@@ -284,6 +336,20 @@
   "photo": {
    "status": "Approved",
    "approvedAt": "13 Nov 2026"
+  },
+  "fl": {
+   "arr": {
+    "no": "UA 1150",
+    "air": "Istanbul Airport (IST)",
+    "date": "2027-05-30",
+    "time": "16:30"
+   },
+   "ret": {
+    "no": "AA 2150",
+    "air": "Cairo International (CAI)",
+    "date": "2027-09-30",
+    "time": "14:00"
+   }
   }
  },
  {
@@ -335,6 +401,14 @@
   },
   "photo": {
    "status": "Pending"
+  },
+  "fl": {
+   "arr": {
+    "no": "TK 1200",
+    "air": "Chicago O’Hare (ORD)",
+    "date": "2027-05-28",
+    "time": "10:00"
+   }
   }
  },
  {
@@ -351,7 +425,7 @@
   "notes": 0,
   "notesLatest": null,
   "notesFollow": null,
-  "sponsor": "\u2013",
+  "sponsor": "–",
   "enrolled": "15 Oct 2026",
   "labels": [],
   "invoice": {
@@ -381,6 +455,20 @@
   },
   "photo": {
    "status": "Notified"
+  },
+  "fl": {
+   "arr": {
+    "no": "UA 1210",
+    "air": "Istanbul Airport (IST)",
+    "date": "2027-05-30",
+    "time": "06:30"
+   },
+   "ret": {
+    "no": "AA 2210",
+    "air": "Cairo International (CAI)",
+    "date": "2027-09-30",
+    "time": "14:00"
+   }
   }
  },
  {
@@ -397,7 +485,7 @@
   "notes": 0,
   "notesLatest": null,
   "notesFollow": null,
-  "sponsor": "\u2013",
+  "sponsor": "–",
   "enrolled": "15 Oct 2026",
   "labels": [
    "VIP"
@@ -430,6 +518,14 @@
   },
   "photo": {
    "status": "Notified"
+  },
+  "fl": {
+   "arr": {
+    "no": "UA 1250",
+    "air": "Orlando International (MCO)",
+    "date": "2027-05-29",
+    "time": "18:30"
+   }
   }
  },
  {
@@ -483,6 +579,14 @@
   "photo": {
    "status": "Approved",
    "approvedAt": "13 Nov 2026"
+  },
+  "fl": {
+   "arr": {
+    "no": "TK 1260",
+    "air": "Chicago O’Hare (ORD)",
+    "date": "2027-05-28",
+    "time": "14:00"
+   }
   }
  },
  {
@@ -532,6 +636,20 @@
   },
   "photo": {
    "status": "Not uploaded"
+  },
+  "fl": {
+   "arr": {
+    "no": "TK 1300",
+    "air": "Istanbul Airport (IST)",
+    "date": "2027-05-30",
+    "time": "12:00"
+   },
+   "ret": {
+    "no": "MS 2300",
+    "air": "Cairo International (CAI)",
+    "date": "2027-09-30",
+    "time": "08:00"
+   }
   }
  },
  {
@@ -548,7 +666,7 @@
   "notes": 0,
   "notesLatest": null,
   "notesFollow": null,
-  "sponsor": "\u2013",
+  "sponsor": "–",
   "enrolled": "25 Sept 2026",
   "labels": [
    "Returning"
@@ -575,6 +693,14 @@
   },
   "photo": {
    "status": "Pending"
+  },
+  "fl": {
+   "arr": {
+    "no": "UA 1310",
+    "air": "Orlando International (MCO)",
+    "date": "2027-01-26",
+    "time": "08:30"
+   }
   }
  },
  {
@@ -623,6 +749,20 @@
   "photo": {
    "status": "Rejected",
    "reason": "Expired passport"
+  },
+  "fl": {
+   "arr": {
+    "no": "TK 1360",
+    "air": "Istanbul Airport (IST)",
+    "date": "2027-05-30",
+    "time": "16:00"
+   },
+   "ret": {
+    "no": "MS 2360",
+    "air": "Cairo International (CAI)",
+    "date": "2027-09-30",
+    "time": "08:00"
+   }
   }
  },
  {
@@ -642,7 +782,7 @@
    "by": "Travel Gates"
   },
   "notesFollow": null,
-  "sponsor": "\u2013",
+  "sponsor": "–",
   "enrolled": "15 Oct 2026",
   "labels": [
    "Docs missing"
@@ -675,6 +815,14 @@
   },
   "photo": {
    "status": "Not uploaded"
+  },
+  "fl": {
+   "arr": {
+    "no": "UA 1410",
+    "air": "Chicago O’Hare (ORD)",
+    "date": "2027-05-28",
+    "time": "10:30"
+   }
   }
  },
  {
@@ -722,6 +870,20 @@
   "photo": {
    "status": "Approved",
    "approvedAt": "13 Nov 2026"
+  },
+  "fl": {
+   "arr": {
+    "no": "TK 1420",
+    "air": "Istanbul Airport (IST)",
+    "date": "2027-05-30",
+    "time": "06:00"
+   },
+   "ret": {
+    "no": "MS 2420",
+    "air": "Cairo International (CAI)",
+    "date": "2027-09-30",
+    "time": "08:00"
+   }
   }
  },
  {
@@ -771,6 +933,14 @@
   "photo": {
    "status": "Approved",
    "approvedAt": "13 Nov 2026"
+  },
+  "fl": {
+   "arr": {
+    "no": "TK 1460",
+    "air": "Orlando International (MCO)",
+    "date": "2027-05-29",
+    "time": "18:00"
+   }
   }
  },
  {
@@ -793,7 +963,7 @@
    "kind": "overdue",
    "date": "6 Dec 2026"
   },
-  "sponsor": "\u2013",
+  "sponsor": "–",
   "enrolled": "25 Sept 2026",
   "labels": [
    "Docs missing"
@@ -825,6 +995,14 @@
   },
   "photo": {
    "status": "Pending"
+  },
+  "fl": {
+   "arr": {
+    "no": "UA 1470",
+    "air": "Chicago O’Hare (ORD)",
+    "date": "2027-05-28",
+    "time": "14:30"
+   }
   }
  },
  {
@@ -841,7 +1019,7 @@
   "notes": 0,
   "notesLatest": null,
   "notesFollow": null,
-  "sponsor": "\u2013",
+  "sponsor": "–",
   "enrolled": "25 Sept 2026",
   "labels": [],
   "invoice": {
@@ -872,6 +1050,20 @@
   "photo": {
    "status": "Approved",
    "approvedAt": "13 Nov 2026"
+  },
+  "fl": {
+   "arr": {
+    "no": "UA 1510",
+    "air": "Istanbul Airport (IST)",
+    "date": "2027-05-30",
+    "time": "12:30"
+   },
+   "ret": {
+    "no": "AA 2510",
+    "air": "Cairo International (CAI)",
+    "date": "2027-09-30",
+    "time": "14:00"
+   }
   }
  },
  {
@@ -924,6 +1116,14 @@
   },
   "photo": {
    "status": "Notified"
+  },
+  "fl": {
+   "arr": {
+    "no": "TK 1520",
+    "air": "Orlando International (MCO)",
+    "date": "2027-05-29",
+    "time": "08:00"
+   }
   }
  },
  {
@@ -940,7 +1140,7 @@
   "notes": 0,
   "notesLatest": null,
   "notesFollow": null,
-  "sponsor": "\u2013",
+  "sponsor": "–",
   "enrolled": "15 Oct 2026",
   "labels": [],
   "invoice": {
@@ -970,6 +1170,20 @@
   },
   "photo": {
    "status": "Not uploaded"
+  },
+  "fl": {
+   "arr": {
+    "no": "UA 1570",
+    "air": "Istanbul Airport (IST)",
+    "date": "2027-05-30",
+    "time": "16:30"
+   },
+   "ret": {
+    "no": "AA 2570",
+    "air": "Cairo International (CAI)",
+    "date": "2027-09-30",
+    "time": "14:00"
+   }
   }
  },
  {
@@ -1023,6 +1237,14 @@
   "photo": {
    "status": "Approved",
    "approvedAt": "13 Nov 2026"
+  },
+  "fl": {
+   "arr": {
+    "no": "TK 1620",
+    "air": "Chicago O’Hare (ORD)",
+    "date": "2027-05-28",
+    "time": "10:00"
+   }
   }
  },
  {
@@ -1042,7 +1264,7 @@
    "by": "Aya Alaa"
   },
   "notesFollow": null,
-  "sponsor": "\u2013",
+  "sponsor": "–",
   "enrolled": "25 Sept 2026",
   "labels": [],
   "invoice": {
@@ -1074,6 +1296,20 @@
   "photo": {
    "status": "Rejected",
    "reason": "Expired passport"
+  },
+  "fl": {
+   "arr": {
+    "no": "UA 1630",
+    "air": "Istanbul Airport (IST)",
+    "date": "2027-05-30",
+    "time": "06:30"
+   },
+   "ret": {
+    "no": "AA 2630",
+    "air": "Cairo International (CAI)",
+    "date": "2027-09-30",
+    "time": "14:00"
+   }
   }
  },
  {
@@ -1093,7 +1329,7 @@
    "by": "Ahmad Al-Mashaikh"
   },
   "notesFollow": null,
-  "sponsor": "\u2013",
+  "sponsor": "–",
   "enrolled": "25 Sept 2026",
   "labels": [
    "VIP"
@@ -1120,6 +1356,14 @@
   },
   "photo": {
    "status": "Pending"
+  },
+  "fl": {
+   "arr": {
+    "no": "UA 1670",
+    "air": "Orlando International (MCO)",
+    "date": "2027-01-26",
+    "time": "18:30"
+   }
   }
  },
  {
@@ -1172,6 +1416,14 @@
   },
   "photo": {
    "status": "Not uploaded"
+  },
+  "fl": {
+   "arr": {
+    "no": "TK 1680",
+    "air": "Chicago O’Hare (ORD)",
+    "date": "2027-05-28",
+    "time": "14:00"
+   }
   }
  },
  {
@@ -1220,6 +1472,20 @@
   "photo": {
    "status": "Rejected",
    "reason": "Expired passport"
+  },
+  "fl": {
+   "arr": {
+    "no": "TK 1720",
+    "air": "Istanbul Airport (IST)",
+    "date": "2027-05-30",
+    "time": "12:00"
+   },
+   "ret": {
+    "no": "MS 2720",
+    "air": "Cairo International (CAI)",
+    "date": "2027-09-30",
+    "time": "08:00"
+   }
   }
  }
 ]

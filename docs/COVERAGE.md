@@ -7,13 +7,13 @@ Prototype **v1.0.0** (tag `v1.0.0`, `profsaid/ticlick-programs` 68fa731) → Rea
 | Level | Components |
 |---|---|
 | atoms | 36 |
-| molecules | 76 |
-| organisms | 55 |
+| molecules | 78 |
+| organisms | 56 |
 | templates | 7 |
 | study-abroad | 31 |
 | table cells (inside DataTable) | 18 |
 
-**Stories: 1347** — Atoms 181 · Foundations 5 · Molecules 502 · Organisms 450 · Pages 57 · Study Abroad 133 · Templates 19
+**Stories: 1362** — Atoms 181 · Foundations 5 · Molecules 510 · Organisms 456 · Pages 58 · Study Abroad 133 · Templates 19
 
 ## Visual check against the prototype
 
@@ -28,15 +28,16 @@ Every row = one story screenshot compared with the same element drawn by the pro
 | batch-3 | 99 | 95 | 022-molecules-editablefield--saved, 076-molecules-labelform--create-row |
 | batch-4a | 108 | 106 | 072-molecules-followupchip--due-today, 099-molecules-notificationcard--loading |
 | batch-4b | 109 | 109 |  |
-| batch-4c | 142 | 133 | 000-molecules-applicationstatuscell--in-progress, 001-molecules-applicationstatuscell--under-review, 002-molecules-applicationstatuscell--return, 003-molecules-applicationstatuscell--submit-to-partner, 004-molecules-applicationstatuscell--pending-approval, 005-molecules-applicationstatuscell--approve, 006-molecules-applicationstatuscell--withdraw, 123-organisms-datatable-cells--actions-preview-upload, 138-molecules-assigneedropdown--menu-open |
+| batch-4c | 142 | 140 | 123-organisms-datatable-cells--actions-preview-upload, 138-molecules-assigneedropdown--menu-open |
 | batch-5 | 24 | 21 | 006-organisms-datatable--leads, 012-organisms-datatable--follow-ups, 015-organisms-datatable--ce-tracker |
 | batch-6 | 46 | 42 | 024-organisms-proposalstab--programs, 025-organisms-programsinterestedtab--programs-one-enrolled, 029-organisms-universityapplicationstab--default, 044-organisms-resumetab--default |
 | batch-7 | 75 | 54 | 014-organisms-documentrequestdialog--request, 015-organisms-documentrequestdialog--request-filled, 016-organisms-documentrequestdialog--request-name-error, 017-organisms-documentrequestdialog--add-required, 018-organisms-documentrequestdialog--add-provided, 024-organisms-channeldialog--whats-app, 025-organisms-channeldialog--whats-app-error, 026-organisms-channeldialog--email, 027-organisms-channeldialog--email-error, 031-organisms-assignplacementsdialog--several-participants, 059-organisms-createinvoicedrawer--empty, 060-organisms-createinvoicedrawer--no-products-error … |
 | batch-8 | 26 | 18 | 011-organisms-notificationspanel--all, 012-organisms-notificationspanel--unread, 013-organisms-notificationspanel--loading, 018-organisms-programinfoform--exchange, 019-organisms-stagesbuilder--with-rules, 020-organisms-applicationbuilder--program, 022-organisms-wizardframe--four-steps, 023-organisms-coreapplicationintro--not-created |
 | batch-9 | 57 | 55 | 036-pages-study-abroad-schools-applications--default, 053-pages-leads-lead-profile--default |
 | batch-10 | 21 | 12 | 000-study-abroad-programsearchbar--default, 002-study-abroad-recognitiontag--recognised, 003-study-abroad-freshnesstag--fresh, 008-study-abroad-programsearchbar--with-query, 015-study-abroad-mapcard--all-campuses, 016-study-abroad-finderfilterpanel--default, 017-study-abroad-finderfilterpanel--all-sections-open, 018-study-abroad-tiapanel--welcome |
+| batch-11 | 15 | 15 |  |
 
-**Total: 941 / 1009 pass** (93.3 %).
+**Total: 963 / 1024 pass** (94.0 %).
 
 ## Open items
 

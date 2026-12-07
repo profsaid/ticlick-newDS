@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import { DropdownMenu } from '@/components/molecules/DropdownMenu';
 import { TableToolbar } from './TableToolbar';
+import { groupByMenuItems } from './groupBy';
 
 const meta = { title: 'Organisms/TableToolbar', component: TableToolbar, parameters: { layout: 'padded' } } satisfies Meta<typeof TableToolbar>;
 export default meta;
@@ -17,3 +19,8 @@ export const ListNoAdd: Story = { args: { variant: 'list', groupable: false } };
 /** The bar inside `paxPage`. */
 export const Participants: Story = { args: { variant: 'participants', layout: 'table' } };
 export const ParticipantsKanban: Story = { args: { variant: 'participants', layout: 'kanban', filterCount: 1 } };
+
+/** Group by menu of the CE Tracker (7 Dec): None, Stage, Visa status, Assigned to, Placement, Partner, Sponsor. */
+export const GroupByMenuTracker: Story = { render: () => <div><DropdownMenu items={groupByMenuItems('ceTrack')} current="None" /></div> };
+/** Group by menu of the CE Placements (7 Dec): None, Placement status, Sponsor, Assigned to, Visa status. */
+export const GroupByMenuPlacements: Story = { render: () => <div><DropdownMenu items={groupByMenuItems('cePlace')} current="None" /></div> };

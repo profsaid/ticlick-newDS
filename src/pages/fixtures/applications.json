@@ -24,18 +24,25 @@
 "ico": "call"
 },
 {
-"label": "Programs Enrolled",
-"w": 220,
-"sort": false,
-"dot": "",
-"ico": "note-text"
-},
-{
-"label": "Enrolled Date",
-"w": 195,
+"label": "Assigned to",
+"w": 190,
 "sort": true,
 "dot": "",
-"ico": "calendar-tick"
+"ico": "user-tick"
+},
+{
+"label": "Partner",
+"w": 190,
+"sort": true,
+"dot": "",
+"ico": "tc-partner"
+},
+{
+"label": "Age",
+"w": 119,
+"sort": true,
+"dot": "",
+"ico": "cake"
 },
 {
 "label": "Stage",
@@ -45,32 +52,25 @@
 "ico": "tc-stages"
 },
 {
-"label": "Date of Birth",
-"w": 195,
+"label": "Applications Status",
+"w": 241,
 "sort": true,
 "dot": "",
-"ico": "note-text"
+"ico": "status"
 },
 {
-"label": "Gender",
-"w": 142,
-"sort": true,
-"dot": "",
-"ico": "profile-2user"
-},
-{
-"label": "Level of English",
+"label": "Applications Age",
 "w": 218,
 "sort": true,
 "dot": "",
-"ico": "tc-english-level"
+"ico": "chart"
 },
 {
-"label": "Refer",
-"w": 190,
+"label": "Notes",
+"w": 120,
 "sort": false,
 "dot": "",
-"ico": "tc-lead-source"
+"ico": "note-text"
 },
 {
 "label": "Labels",
@@ -80,32 +80,25 @@
 "ico": "tag"
 },
 {
-"label": "Application",
+"label": "Enrolled Date",
+"w": 195,
+"sort": true,
+"dot": "",
+"ico": "calendar-tick"
+},
+{
+"label": "Arrival Flight",
 "w": 230,
 "sort": true,
 "dot": "",
-"ico": "tc-application"
+"ico": "tc-flight-info"
 },
 {
-"label": "Invoice",
-"w": 240,
+"label": "Return Flight",
+"w": 230,
 "sort": true,
 "dot": "",
-"ico": "receipt-item"
-},
-{
-"label": "Payments",
-"w": 157,
-"sort": true,
-"dot": "",
-"ico": "note-text"
-},
-{
-"label": "WhatsApp Number",
-"w": 220,
-"sort": false,
-"dot": "",
-"ico": "message-text"
+"ico": "tc-flight-info"
 },
 {
 "label": "Actions",
@@ -148,15 +141,34 @@
 "copy": true
 },
 {
-"k": "fit",
-"items": [
-"Travel in Turkey"
-]
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
-"k": "txt",
-"t": "1 Nov 2026",
-"cls": "cell"
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "EC Elif Campus German",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "age",
+"ty": "date",
+"lab": "Edit Age",
+"v": "24",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
 "k": "pill",
@@ -164,33 +176,18 @@
 "cls": "pill bg-primary-100 text-primary-1000"
 },
 {
+"k": "app",
+"a": "Application 9% answered, status In progress — change"
+},
+{
 "k": "txt",
-"t": "1 Jan 2002",
+"t": "Today",
 "cls": "cell"
 },
 {
-"k": "fc",
-"fc": "gender",
-"ty": "dd",
-"lab": "Edit Gender",
-"v": "Male",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Beginner",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "dash",
-"t": "—"
+"k": "notes",
+"t": "Add",
+"tip": ""
 },
 {
 "k": "fc",
@@ -203,27 +200,31 @@
 "copy": false
 },
 {
-"k": "app",
-"a": "Application 9% answered, status In progress — change"
+"k": "txt",
+"t": "1 Nov 2026",
+"cls": "cell"
 },
 {
-"k": "inv",
-"tip": "Unpaid · $1,000 due",
-"t": "$1,000"
+"k": "flight",
+"id": "CA0",
+"w": "arr",
+"fl": {
+"no": "TK 1000",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "06:00"
+}
 },
 {
-"k": "dash",
-"t": "—"
-},
-{
-"k": "fc",
-"fc": "wa",
-"ty": "phone",
-"lab": "Edit Whatsapp Number",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
+"k": "flight",
+"id": "CA0",
+"w": "ret",
+"fl": {
+"no": "MS 2000",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "08:00"
+}
 },
 {
 "k": "acts",
@@ -270,15 +271,34 @@
 "copy": true
 },
 {
-"k": "fit",
-"items": [
-"Travel in Turkey"
-]
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "SM Saad Mohamed",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
-"k": "txt",
-"t": "11 Nov 2026",
-"cls": "cell"
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "TG Travel Gates",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "age",
+"ty": "date",
+"lab": "Edit Age",
+"v": "21",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
 "k": "pill",
@@ -286,33 +306,18 @@
 "cls": "pill bg-primary-100 text-primary-1000"
 },
 {
+"k": "app",
+"a": "Application 73% answered, status Archive — change"
+},
+{
 "k": "txt",
-"t": "11 Nov 2005",
+"t": "10 days",
 "cls": "cell"
 },
 {
-"k": "fc",
-"fc": "gender",
-"ty": "dd",
-"lab": "Edit Gender",
-"v": "Male",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Beginner",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "dash",
-"t": "—"
+"k": "inv",
+"tip": "Latest 7 Dec 2026 by Ehab Mutaweaa",
+"t": "2 notes"
 },
 {
 "k": "fc",
@@ -325,27 +330,26 @@
 "copy": false
 },
 {
-"k": "app",
-"a": "Application 73% answered, status Archive — change"
+"k": "txt",
+"t": "11 Nov 2026",
+"cls": "cell"
 },
 {
-"k": "inv",
-"tip": "Partially paid · $1,000 of $2,000 · $1,000 remaining",
-"t": "$1,000 / $2,000"
+"k": "flight",
+"id": "CA10",
+"w": "arr",
+"fl": {
+"no": "UA 1010",
+"air": "Orlando International (MCO)",
+"date": "2027-05-29",
+"time": "16:30"
+}
 },
 {
-"k": "num",
-"t": "$1,000"
-},
-{
-"k": "fc",
-"fc": "wa",
-"ty": "phone",
-"lab": "Copy Whatsapp Number +20 1101237670",
-"v": "+20 1101237670",
-"tags": [],
-"pcls": "",
-"copy": true
+"k": "flight",
+"id": "CA10",
+"w": "ret",
+"fl": null
 },
 {
 "k": "acts",
@@ -392,15 +396,34 @@
 "copy": true
 },
 {
-"k": "fit",
-"items": [
-"Travel in Turkey"
-]
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "EM Ehab Mutaweaa",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
-"k": "txt",
-"t": "21 Nov 2026",
-"cls": "cell"
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "GB Global Bridge",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "age",
+"ty": "date",
+"lab": "Edit Age",
+"v": "18",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
 "k": "pill",
@@ -408,33 +431,18 @@
 "cls": "pill bg-primary-100 text-primary-1000"
 },
 {
+"k": "app",
+"a": "Application 36% answered, status Withdraw — change"
+},
+{
 "k": "txt",
-"t": "21 Sep 2008",
+"t": "20 days",
 "cls": "cell"
 },
 {
-"k": "fc",
-"fc": "gender",
-"ty": "dd",
-"lab": "Edit Gender",
-"v": "Male",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Beginner",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "dash",
-"t": "—"
+"k": "inv",
+"tip": "Latest 4 Dec 2026 by Global Bridge",
+"t": "1 note"
 },
 {
 "k": "fc",
@@ -447,27 +455,26 @@
 "copy": false
 },
 {
-"k": "app",
-"a": "Application 36% answered, status Withdraw — change"
+"k": "txt",
+"t": "21 Nov 2026",
+"cls": "cell"
 },
 {
-"k": "inv",
-"tip": "Partially paid · $700 of $1,000 · $300 remaining",
-"t": "$700 / $1,000"
+"k": "flight",
+"id": "CA20",
+"w": "arr",
+"fl": {
+"no": "TK 1020",
+"air": "Chicago O’Hare (ORD)",
+"date": "2027-05-28",
+"time": "12:00"
+}
 },
 {
-"k": "num",
-"t": "$700"
-},
-{
-"k": "fc",
-"fc": "wa",
-"ty": "phone",
-"lab": "Copy Whatsapp Number +20 1101240780",
-"v": "+20 1101240780",
-"tags": [],
-"pcls": "",
-"copy": true
+"k": "flight",
+"id": "CA20",
+"w": "ret",
+"fl": null
 },
 {
 "k": "acts",
@@ -514,15 +521,34 @@
 "copy": true
 },
 {
-"k": "fit",
-"items": [
-"Travel in Turkey"
-]
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "Ahmad Al-Mashaikh",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
-"k": "txt",
-"t": "3 Nov 2026",
-"cls": "cell"
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "C CIEE",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "age",
+"ty": "date",
+"lab": "Edit Age",
+"v": "22",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
 "k": "pill",
@@ -530,33 +556,18 @@
 "cls": "pill bg-primary-100 text-primary-1000"
 },
 {
+"k": "app",
+"a": "Application 100% answered, status Approve — change"
+},
+{
 "k": "txt",
-"t": "4 Jul 2004",
+"t": "30 days",
 "cls": "cell"
 },
 {
-"k": "fc",
-"fc": "gender",
-"ty": "dd",
-"lab": "Edit Gender",
-"v": "Male",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Beginner",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "dash",
-"t": "—"
+"k": "notes",
+"t": "Add",
+"tip": ""
 },
 {
 "k": "fc",
@@ -569,27 +580,31 @@
 "copy": false
 },
 {
-"k": "app",
-"a": "Application 100% answered, status Approve — change"
+"k": "txt",
+"t": "3 Nov 2026",
+"cls": "cell"
 },
 {
-"k": "inv",
-"tip": "Unpaid · $2,000 due",
-"t": "$2,000"
+"k": "flight",
+"id": "CA30",
+"w": "arr",
+"fl": {
+"no": "UA 1030",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "08:30"
+}
 },
 {
-"k": "dash",
-"t": "—"
-},
-{
-"k": "fc",
-"fc": "wa",
-"ty": "phone",
-"lab": "Edit Whatsapp Number",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
+"k": "flight",
+"id": "CA30",
+"w": "ret",
+"fl": {
+"no": "AA 2030",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "14:00"
+}
 },
 {
 "k": "acts",
@@ -636,15 +651,34 @@
 "copy": true
 },
 {
-"k": "fit",
-"items": [
-"Travel in Turkey"
-]
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "AA Aya Alaa",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
-"k": "txt",
-"t": "13 Nov 2026",
-"cls": "cell"
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "EC Elif Campus German",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "age",
+"ty": "date",
+"lab": "Edit Age",
+"v": "19",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
 "k": "pill",
@@ -652,33 +686,18 @@
 "cls": "pill bg-primary-100 text-primary-1000"
 },
 {
+"k": "app",
+"a": "Application 64% answered, status Approve — change"
+},
+{
 "k": "txt",
-"t": "14 May 2007",
+"t": "40 days",
 "cls": "cell"
 },
 {
-"k": "fc",
-"fc": "gender",
-"ty": "dd",
-"lab": "Edit Gender",
-"v": "Male",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Beginner",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "dash",
-"t": "—"
+"k": "notes",
+"t": "Add",
+"tip": ""
 },
 {
 "k": "fc",
@@ -691,27 +710,26 @@
 "copy": false
 },
 {
-"k": "app",
-"a": "Application 64% answered, status Approve — change"
+"k": "txt",
+"t": "13 Nov 2026",
+"cls": "cell"
 },
 {
-"k": "inv",
-"tip": "Partially paid · $500 of $1,000 · $500 remaining",
-"t": "$500 / $1,000"
+"k": "flight",
+"id": "CA40",
+"w": "arr",
+"fl": {
+"no": "TK 1040",
+"air": "Orlando International (MCO)",
+"date": "2027-05-29",
+"time": "18:00"
+}
 },
 {
-"k": "num",
-"t": "$500"
-},
-{
-"k": "fc",
-"fc": "wa",
-"ty": "phone",
-"lab": "Copy Whatsapp Number +20 1101247000",
-"v": "+20 1101247000",
-"tags": [],
-"pcls": "",
-"copy": true
+"k": "flight",
+"id": "CA40",
+"w": "ret",
+"fl": null
 },
 {
 "k": "acts",
@@ -758,15 +776,34 @@
 "copy": true
 },
 {
-"k": "fit",
-"items": [
-"Travel in Turkey"
-]
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
-"k": "txt",
-"t": "23 Nov 2026",
-"cls": "cell"
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "TG Travel Gates",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "age",
+"ty": "date",
+"lab": "Edit Age",
+"v": "23",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
 "k": "pill",
@@ -774,33 +811,18 @@
 "cls": "pill bg-primary-100 text-primary-1000"
 },
 {
+"k": "app",
+"a": "Application 27% answered, status Pending approval — change"
+},
+{
 "k": "txt",
-"t": "24 Mar 2003",
+"t": "5 days",
 "cls": "cell"
 },
 {
-"k": "fc",
-"fc": "gender",
-"ty": "dd",
-"lab": "Edit Gender",
-"v": "Male",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Beginner",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "dash",
-"t": "—"
+"k": "inv",
+"tip": "Latest 7 Dec 2026 by Travel Gates",
+"t": "2 notes"
 },
 {
 "k": "fc",
@@ -813,27 +835,26 @@
 "copy": false
 },
 {
-"k": "app",
-"a": "Application 27% answered, status Pending approval — change"
+"k": "txt",
+"t": "23 Nov 2026",
+"cls": "cell"
 },
 {
-"k": "inv",
-"tip": "Partially paid · $1,400 of $2,000 · $600 remaining",
-"t": "$1,400 / $2,000"
+"k": "flight",
+"id": "CA50",
+"w": "arr",
+"fl": {
+"no": "UA 1050",
+"air": "Chicago O’Hare (ORD)",
+"date": "2027-05-28",
+"time": "14:30"
+}
 },
 {
-"k": "num",
-"t": "$1,400"
-},
-{
-"k": "fc",
-"fc": "wa",
-"ty": "phone",
-"lab": "Copy Whatsapp Number +20 1101250110",
-"v": "+20 1101250110",
-"tags": [],
-"pcls": "",
-"copy": true
+"k": "flight",
+"id": "CA50",
+"w": "ret",
+"fl": null
 },
 {
 "k": "acts",
@@ -880,15 +901,34 @@
 "copy": true
 },
 {
-"k": "fit",
-"items": [
-"Travel in Turkey"
-]
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
-"k": "txt",
-"t": "5 Nov 2026",
-"cls": "cell"
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "GB Global Bridge",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "age",
+"ty": "date",
+"lab": "Edit Age",
+"v": "20",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
 "k": "pill",
@@ -896,33 +936,18 @@
 "cls": "pill bg-primary-100 text-primary-1000"
 },
 {
+"k": "app",
+"a": "Application 91% answered, status Submit to partner — change"
+},
+{
 "k": "txt",
-"t": "7 Jan 2006",
+"t": "15 days",
 "cls": "cell"
 },
 {
-"k": "fc",
-"fc": "gender",
-"ty": "dd",
-"lab": "Edit Gender",
-"v": "Male",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Beginner",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "dash",
-"t": "—"
+"k": "notes",
+"t": "Add",
+"tip": ""
 },
 {
 "k": "fc",
@@ -935,27 +960,31 @@
 "copy": false
 },
 {
-"k": "app",
-"a": "Application 91% answered, status Submit to partner — change"
+"k": "txt",
+"t": "5 Nov 2026",
+"cls": "cell"
 },
 {
-"k": "inv",
-"tip": "Unpaid · $1,000 due",
-"t": "$1,000"
+"k": "flight",
+"id": "CA60",
+"w": "arr",
+"fl": {
+"no": "TK 1060",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "10:00"
+}
 },
 {
-"k": "dash",
-"t": "—"
-},
-{
-"k": "fc",
-"fc": "wa",
-"ty": "phone",
-"lab": "Edit Whatsapp Number",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
+"k": "flight",
+"id": "CA60",
+"w": "ret",
+"fl": {
+"no": "MS 2060",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "08:00"
+}
 },
 {
 "k": "acts",
@@ -1002,15 +1031,34 @@
 "copy": true
 },
 {
-"k": "fit",
-"items": [
-"Travel in Turkey"
-]
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
-"k": "txt",
-"t": "15 Nov 2026",
-"cls": "cell"
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "C CIEE",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "age",
+"ty": "date",
+"lab": "Edit Age",
+"v": "24",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
 "k": "pill",
@@ -1018,33 +1066,18 @@
 "cls": "pill bg-primary-100 text-primary-1000"
 },
 {
+"k": "app",
+"a": "Application 55% answered, status Return — change"
+},
+{
 "k": "txt",
-"t": "17 Nov 2002",
+"t": "25 days",
 "cls": "cell"
 },
 {
-"k": "fc",
-"fc": "gender",
-"ty": "dd",
-"lab": "Edit Gender",
-"v": "Male",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Beginner",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "dash",
-"t": "—"
+"k": "notes",
+"t": "Add",
+"tip": ""
 },
 {
 "k": "fc",
@@ -1057,27 +1090,26 @@
 "copy": false
 },
 {
-"k": "app",
-"a": "Application 55% answered, status Return — change"
+"k": "txt",
+"t": "15 Nov 2026",
+"cls": "cell"
 },
 {
-"k": "inv",
-"tip": "Partially paid · $1,000 of $2,000 · $1,000 remaining",
-"t": "$1,000 / $2,000"
+"k": "flight",
+"id": "CA70",
+"w": "arr",
+"fl": {
+"no": "UA 1070",
+"air": "Orlando International (MCO)",
+"date": "2027-05-29",
+"time": "06:30"
+}
 },
 {
-"k": "num",
-"t": "$1,000"
-},
-{
-"k": "fc",
-"fc": "wa",
-"ty": "phone",
-"lab": "Copy Whatsapp Number +20 1101256330",
-"v": "+20 1101256330",
-"tags": [],
-"pcls": "",
-"copy": true
+"k": "flight",
+"id": "CA70",
+"w": "ret",
+"fl": null
 },
 {
 "k": "acts",
@@ -1124,15 +1156,34 @@
 "copy": true
 },
 {
-"k": "fit",
-"items": [
-"Travel in Turkey"
-]
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "SM Saad Mohamed",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
-"k": "txt",
-"t": "25 Nov 2026",
-"cls": "cell"
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "EC Elif Campus German",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "age",
+"ty": "date",
+"lab": "Edit Age",
+"v": "21",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
 "k": "pill",
@@ -1140,33 +1191,18 @@
 "cls": "pill bg-primary-100 text-primary-1000"
 },
 {
+"k": "app",
+"a": "Application 18% answered, status Return — change"
+},
+{
 "k": "txt",
-"t": "27 Sep 2005",
+"t": "35 days",
 "cls": "cell"
 },
 {
-"k": "fc",
-"fc": "gender",
-"ty": "dd",
-"lab": "Edit Gender",
-"v": "Male",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Beginner",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "dash",
-"t": "—"
+"k": "inv",
+"tip": "Latest 2 Dec 2026 by Elif Campus German",
+"t": "1 note"
 },
 {
 "k": "fc",
@@ -1179,27 +1215,26 @@
 "copy": false
 },
 {
-"k": "app",
-"a": "Application 18% answered, status Return — change"
+"k": "txt",
+"t": "25 Nov 2026",
+"cls": "cell"
 },
 {
-"k": "inv",
-"tip": "Partially paid · $700 of $1,000 · $300 remaining",
-"t": "$700 / $1,000"
+"k": "flight",
+"id": "CA80",
+"w": "arr",
+"fl": {
+"no": "TK 1080",
+"air": "Chicago O’Hare (ORD)",
+"date": "2027-05-28",
+"time": "16:00"
+}
 },
 {
-"k": "num",
-"t": "$700"
-},
-{
-"k": "fc",
-"fc": "wa",
-"ty": "phone",
-"lab": "Copy Whatsapp Number +20 1101259440",
-"v": "+20 1101259440",
-"tags": [],
-"pcls": "",
-"copy": true
+"k": "flight",
+"id": "CA80",
+"w": "ret",
+"fl": null
 },
 {
 "k": "acts",
@@ -1246,15 +1281,34 @@
 "copy": true
 },
 {
-"k": "fit",
-"items": [
-"Travel in Turkey"
-]
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "EM Ehab Mutaweaa",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
-"k": "txt",
-"t": "7 Nov 2026",
-"cls": "cell"
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "TG Travel Gates",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "age",
+"ty": "date",
+"lab": "Edit Age",
+"v": "18",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
 "k": "pill",
@@ -1262,33 +1316,18 @@
 "cls": "pill bg-primary-100 text-primary-1000"
 },
 {
+"k": "app",
+"a": "Application 82% answered, status Under Review — change"
+},
+{
 "k": "txt",
-"t": "10 Jul 2008",
+"t": "Today",
 "cls": "cell"
 },
 {
-"k": "fc",
-"fc": "gender",
-"ty": "dd",
-"lab": "Edit Gender",
-"v": "Male",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Beginner",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "dash",
-"t": "—"
+"k": "inv",
+"tip": "Latest 3 Dec 2026 by Saad Mohamed",
+"t": "2 notes"
 },
 {
 "k": "fc",
@@ -1301,27 +1340,31 @@
 "copy": false
 },
 {
-"k": "app",
-"a": "Application 82% answered, status Under Review — change"
+"k": "txt",
+"t": "7 Nov 2026",
+"cls": "cell"
 },
 {
-"k": "inv",
-"tip": "Unpaid · $2,000 due",
-"t": "$2,000"
+"k": "flight",
+"id": "CA90",
+"w": "arr",
+"fl": {
+"no": "UA 1090",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "12:30"
+}
 },
 {
-"k": "dash",
-"t": "—"
-},
-{
-"k": "fc",
-"fc": "wa",
-"ty": "phone",
-"lab": "Edit Whatsapp Number",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
+"k": "flight",
+"id": "CA90",
+"w": "ret",
+"fl": {
+"no": "AA 2090",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "14:00"
+}
 },
 {
 "k": "acts",
@@ -1368,15 +1411,34 @@
 "copy": true
 },
 {
-"k": "fit",
-"items": [
-"Travel in Turkey"
-]
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "Ahmad Al-Mashaikh",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
-"k": "txt",
-"t": "17 Nov 2026",
-"cls": "cell"
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "GB Global Bridge",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "age",
+"ty": "date",
+"lab": "Edit Age",
+"v": "22",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
 "k": "pill",
@@ -1384,33 +1446,18 @@
 "cls": "pill bg-primary-100 text-primary-1000"
 },
 {
+"k": "app",
+"a": "Application 45% answered, status In progress — change"
+},
+{
 "k": "txt",
-"t": "20 May 2004",
+"t": "10 days",
 "cls": "cell"
 },
 {
-"k": "fc",
-"fc": "gender",
-"ty": "dd",
-"lab": "Edit Gender",
-"v": "Male",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Beginner",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "dash",
-"t": "—"
+"k": "inv",
+"tip": "Latest 3 Dec 2026 by Saad Mohamed",
+"t": "2 notes"
 },
 {
 "k": "fc",
@@ -1423,27 +1470,26 @@
 "copy": false
 },
 {
-"k": "app",
-"a": "Application 45% answered, status In progress — change"
+"k": "txt",
+"t": "17 Nov 2026",
+"cls": "cell"
 },
 {
-"k": "inv",
-"tip": "Partially paid · $500 of $1,000 · $500 remaining",
-"t": "$500 / $1,000"
+"k": "flight",
+"id": "CA100",
+"w": "arr",
+"fl": {
+"no": "TK 1100",
+"air": "Orlando International (MCO)",
+"date": "2027-05-29",
+"time": "08:00"
+}
 },
 {
-"k": "num",
-"t": "$500"
-},
-{
-"k": "fc",
-"fc": "wa",
-"ty": "phone",
-"lab": "Copy Whatsapp Number +20 1101265660",
-"v": "+20 1101265660",
-"tags": [],
-"pcls": "",
-"copy": true
+"k": "flight",
+"id": "CA100",
+"w": "ret",
+"fl": null
 },
 {
 "k": "acts",
@@ -1490,15 +1536,34 @@
 "copy": true
 },
 {
-"k": "fit",
-"items": [
-"Travel in Turkey"
-]
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "AA Aya Alaa",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
-"k": "txt",
-"t": "27 Nov 2026",
-"cls": "cell"
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "C CIEE",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "age",
+"ty": "date",
+"lab": "Edit Age",
+"v": "19",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
 "k": "pill",
@@ -1506,33 +1571,18 @@
 "cls": "pill bg-primary-100 text-primary-1000"
 },
 {
+"k": "app",
+"a": "Application 9% answered, status Pending approval — change"
+},
+{
 "k": "txt",
-"t": "3 Mar 2007",
+"t": "20 days",
 "cls": "cell"
 },
 {
-"k": "fc",
-"fc": "gender",
-"ty": "dd",
-"lab": "Edit Gender",
-"v": "Male",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Beginner",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "dash",
-"t": "—"
+"k": "inv",
+"tip": "Latest 4 Dec 2026 by CIEE",
+"t": "1 note"
 },
 {
 "k": "fc",
@@ -1545,27 +1595,26 @@
 "copy": false
 },
 {
-"k": "app",
-"a": "Application 9% answered, status Pending approval — change"
+"k": "txt",
+"t": "27 Nov 2026",
+"cls": "cell"
 },
 {
-"k": "inv",
-"tip": "Partially paid · $1,400 of $2,000 · $600 remaining",
-"t": "$1,400 / $2,000"
+"k": "flight",
+"id": "CA110",
+"w": "arr",
+"fl": {
+"no": "UA 1110",
+"air": "Chicago O’Hare (ORD)",
+"date": "2027-05-28",
+"time": "18:30"
+}
 },
 {
-"k": "num",
-"t": "$1,400"
-},
-{
-"k": "fc",
-"fc": "wa",
-"ty": "phone",
-"lab": "Copy Whatsapp Number +20 1101268770",
-"v": "+20 1101268770",
-"tags": [],
-"pcls": "",
-"copy": true
+"k": "flight",
+"id": "CA110",
+"w": "ret",
+"fl": null
 },
 {
 "k": "acts",
@@ -1612,15 +1661,34 @@
 "copy": true
 },
 {
-"k": "fit",
-"items": [
-"Travel in Turkey"
-]
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
-"k": "txt",
-"t": "9 Nov 2026",
-"cls": "cell"
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "EC Elif Campus German",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "age",
+"ty": "date",
+"lab": "Edit Age",
+"v": "23",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
 "k": "pill",
@@ -1628,33 +1696,18 @@
 "cls": "pill bg-primary-100 text-primary-1000"
 },
 {
+"k": "app",
+"a": "Application 73% answered, status Archive — change"
+},
+{
 "k": "txt",
-"t": "13 Jan 2003",
+"t": "30 days",
 "cls": "cell"
 },
 {
-"k": "fc",
-"fc": "gender",
-"ty": "dd",
-"lab": "Edit Gender",
-"v": "Male",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Beginner",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "dash",
-"t": "—"
+"k": "notes",
+"t": "Add",
+"tip": ""
 },
 {
 "k": "fc",
@@ -1667,27 +1720,31 @@
 "copy": false
 },
 {
-"k": "app",
-"a": "Application 73% answered, status Archive — change"
+"k": "txt",
+"t": "9 Nov 2026",
+"cls": "cell"
 },
 {
-"k": "inv",
-"tip": "Unpaid · $1,000 due",
-"t": "$1,000"
+"k": "flight",
+"id": "CA120",
+"w": "arr",
+"fl": {
+"no": "TK 1120",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "14:00"
+}
 },
 {
-"k": "dash",
-"t": "—"
-},
-{
-"k": "fc",
-"fc": "wa",
-"ty": "phone",
-"lab": "Edit Whatsapp Number",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
+"k": "flight",
+"id": "CA120",
+"w": "ret",
+"fl": {
+"no": "MS 2120",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "08:00"
+}
 },
 {
 "k": "acts",
@@ -1734,15 +1791,34 @@
 "copy": true
 },
 {
-"k": "fit",
-"items": [
-"Travel in Turkey"
-]
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
-"k": "txt",
-"t": "19 Nov 2026",
-"cls": "cell"
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "TG Travel Gates",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "age",
+"ty": "date",
+"lab": "Edit Age",
+"v": "20",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
 "k": "pill",
@@ -1750,33 +1826,18 @@
 "cls": "pill bg-primary-100 text-primary-1000"
 },
 {
+"k": "app",
+"a": "Application 36% answered, status Withdraw — change"
+},
+{
 "k": "txt",
-"t": "23 Nov 2006",
+"t": "40 days",
 "cls": "cell"
 },
 {
-"k": "fc",
-"fc": "gender",
-"ty": "dd",
-"lab": "Edit Gender",
-"v": "Male",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Beginner",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "dash",
-"t": "—"
+"k": "notes",
+"t": "Add",
+"tip": ""
 },
 {
 "k": "fc",
@@ -1789,27 +1850,26 @@
 "copy": false
 },
 {
-"k": "app",
-"a": "Application 36% answered, status Withdraw — change"
+"k": "txt",
+"t": "19 Nov 2026",
+"cls": "cell"
 },
 {
-"k": "inv",
-"tip": "Partially paid · $1,000 of $2,000 · $1,000 remaining",
-"t": "$1,000 / $2,000"
+"k": "flight",
+"id": "CA130",
+"w": "arr",
+"fl": {
+"no": "UA 1130",
+"air": "Orlando International (MCO)",
+"date": "2027-05-29",
+"time": "10:30"
+}
 },
 {
-"k": "num",
-"t": "$1,000"
-},
-{
-"k": "fc",
-"fc": "wa",
-"ty": "phone",
-"lab": "Copy Whatsapp Number +20 1101274990",
-"v": "+20 1101274990",
-"tags": [],
-"pcls": "",
-"copy": true
+"k": "flight",
+"id": "CA130",
+"w": "ret",
+"fl": null
 },
 {
 "k": "acts",
@@ -1856,15 +1916,34 @@
 "copy": true
 },
 {
-"k": "fit",
-"items": [
-"Travel in Turkey"
-]
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
-"k": "txt",
-"t": "1 Nov 2026",
-"cls": "cell"
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "GB Global Bridge",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "age",
+"ty": "date",
+"lab": "Edit Age",
+"v": "24",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
 "k": "pill",
@@ -1872,33 +1951,18 @@
 "cls": "pill bg-primary-100 text-primary-1000"
 },
 {
+"k": "app",
+"a": "Application 100% answered, status Approve — change"
+},
+{
 "k": "txt",
-"t": "6 Sep 2002",
+"t": "5 days",
 "cls": "cell"
 },
 {
-"k": "fc",
-"fc": "gender",
-"ty": "dd",
-"lab": "Edit Gender",
-"v": "Male",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Beginner",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "dash",
-"t": "—"
+"k": "inv",
+"tip": "Latest 7 Dec 2026 by Ehab Mutaweaa",
+"t": "2 notes"
 },
 {
 "k": "fc",
@@ -1911,27 +1975,26 @@
 "copy": false
 },
 {
-"k": "app",
-"a": "Application 100% answered, status Approve — change"
+"k": "txt",
+"t": "1 Nov 2026",
+"cls": "cell"
 },
 {
-"k": "inv",
-"tip": "Partially paid · $700 of $1,000 · $300 remaining",
-"t": "$700 / $1,000"
+"k": "flight",
+"id": "CA140",
+"w": "arr",
+"fl": {
+"no": "TK 1140",
+"air": "Chicago O’Hare (ORD)",
+"date": "2027-05-28",
+"time": "06:00"
+}
 },
 {
-"k": "num",
-"t": "$700"
-},
-{
-"k": "fc",
-"fc": "wa",
-"ty": "phone",
-"lab": "Copy Whatsapp Number +20 1101278100",
-"v": "+20 1101278100",
-"tags": [],
-"pcls": "",
-"copy": true
+"k": "flight",
+"id": "CA140",
+"w": "ret",
+"fl": null
 },
 {
 "k": "acts",
@@ -1978,15 +2041,34 @@
 "copy": true
 },
 {
-"k": "fit",
-"items": [
-"Travel in Turkey"
-]
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "SM Saad Mohamed",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
-"k": "txt",
-"t": "11 Nov 2026",
-"cls": "cell"
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "C CIEE",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "age",
+"ty": "date",
+"lab": "Edit Age",
+"v": "21",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
 "k": "pill",
@@ -1994,33 +2076,18 @@
 "cls": "pill bg-primary-100 text-primary-1000"
 },
 {
+"k": "app",
+"a": "Application 64% answered, status Pending approval — change"
+},
+{
 "k": "txt",
-"t": "16 Jul 2005",
+"t": "15 days",
 "cls": "cell"
 },
 {
-"k": "fc",
-"fc": "gender",
-"ty": "dd",
-"lab": "Edit Gender",
-"v": "Male",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Beginner",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "dash",
-"t": "—"
+"k": "notes",
+"t": "Add",
+"tip": ""
 },
 {
 "k": "fc",
@@ -2033,27 +2100,31 @@
 "copy": false
 },
 {
-"k": "app",
-"a": "Application 64% answered, status Pending approval — change"
+"k": "txt",
+"t": "11 Nov 2026",
+"cls": "cell"
 },
 {
-"k": "inv",
-"tip": "Unpaid · $2,000 due",
-"t": "$2,000"
+"k": "flight",
+"id": "CA150",
+"w": "arr",
+"fl": {
+"no": "UA 1150",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "16:30"
+}
 },
 {
-"k": "dash",
-"t": "—"
-},
-{
-"k": "fc",
-"fc": "wa",
-"ty": "phone",
-"lab": "Edit Whatsapp Number",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
+"k": "flight",
+"id": "CA150",
+"w": "ret",
+"fl": {
+"no": "AA 2150",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "14:00"
+}
 },
 {
 "k": "acts",
@@ -2100,15 +2171,34 @@
 "copy": true
 },
 {
-"k": "fit",
-"items": [
-"Travel in Turkey"
-]
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "EM Ehab Mutaweaa",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
-"k": "txt",
-"t": "21 Nov 2026",
-"cls": "cell"
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "EC Elif Campus German",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "age",
+"ty": "date",
+"lab": "Edit Age",
+"v": "18",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
 "k": "pill",
@@ -2116,33 +2206,18 @@
 "cls": "pill bg-primary-100 text-primary-1000"
 },
 {
+"k": "app",
+"a": "Application 27% answered, status Pending approval — change"
+},
+{
 "k": "txt",
-"t": "26 May 2008",
+"t": "25 days",
 "cls": "cell"
 },
 {
-"k": "fc",
-"fc": "gender",
-"ty": "dd",
-"lab": "Edit Gender",
-"v": "Male",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Beginner",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "dash",
-"t": "—"
+"k": "notes",
+"t": "Add",
+"tip": ""
 },
 {
 "k": "fc",
@@ -2155,27 +2230,26 @@
 "copy": false
 },
 {
-"k": "app",
-"a": "Application 27% answered, status Pending approval — change"
+"k": "txt",
+"t": "21 Nov 2026",
+"cls": "cell"
 },
 {
-"k": "inv",
-"tip": "Partially paid · $500 of $1,000 · $500 remaining",
-"t": "$500 / $1,000"
+"k": "flight",
+"id": "CA160",
+"w": "arr",
+"fl": {
+"no": "TK 1160",
+"air": "Orlando International (MCO)",
+"date": "2027-05-29",
+"time": "12:00"
+}
 },
 {
-"k": "num",
-"t": "$500"
-},
-{
-"k": "fc",
-"fc": "wa",
-"ty": "phone",
-"lab": "Copy Whatsapp Number +20 1101284320",
-"v": "+20 1101284320",
-"tags": [],
-"pcls": "",
-"copy": true
+"k": "flight",
+"id": "CA160",
+"w": "ret",
+"fl": null
 },
 {
 "k": "acts",
@@ -2222,15 +2296,34 @@
 "copy": true
 },
 {
-"k": "fit",
-"items": [
-"Travel in Turkey"
-]
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "Ahmad Al-Mashaikh",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
-"k": "txt",
-"t": "3 Nov 2026",
-"cls": "cell"
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "TG Travel Gates",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "age",
+"ty": "date",
+"lab": "Edit Age",
+"v": "22",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
 "k": "pill",
@@ -2238,33 +2331,18 @@
 "cls": "pill bg-primary-100 text-primary-1000"
 },
 {
+"k": "app",
+"a": "Application 91% answered, status Submit to partner — change"
+},
+{
 "k": "txt",
-"t": "9 Mar 2004",
+"t": "35 days",
 "cls": "cell"
 },
 {
-"k": "fc",
-"fc": "gender",
-"ty": "dd",
-"lab": "Edit Gender",
-"v": "Male",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Beginner",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "dash",
-"t": "—"
+"k": "inv",
+"tip": "Latest 2 Dec 2026 by Travel Gates",
+"t": "1 note"
 },
 {
 "k": "fc",
@@ -2277,27 +2355,26 @@
 "copy": false
 },
 {
-"k": "app",
-"a": "Application 91% answered, status Submit to partner — change"
+"k": "txt",
+"t": "3 Nov 2026",
+"cls": "cell"
 },
 {
-"k": "inv",
-"tip": "Partially paid · $1,400 of $2,000 · $600 remaining",
-"t": "$1,400 / $2,000"
+"k": "flight",
+"id": "CA170",
+"w": "arr",
+"fl": {
+"no": "UA 1170",
+"air": "Chicago O’Hare (ORD)",
+"date": "2027-05-28",
+"time": "08:30"
+}
 },
 {
-"k": "num",
-"t": "$1,400"
-},
-{
-"k": "fc",
-"fc": "wa",
-"ty": "phone",
-"lab": "Copy Whatsapp Number +20 1101287430",
-"v": "+20 1101287430",
-"tags": [],
-"pcls": "",
-"copy": true
+"k": "flight",
+"id": "CA170",
+"w": "ret",
+"fl": null
 },
 {
 "k": "acts",
@@ -2344,15 +2421,34 @@
 "copy": true
 },
 {
-"k": "fit",
-"items": [
-"Travel in Turkey"
-]
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "AA Aya Alaa",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
-"k": "txt",
-"t": "13 Nov 2026",
-"cls": "cell"
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "GB Global Bridge",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "age",
+"ty": "date",
+"lab": "Edit Age",
+"v": "19",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
 "k": "pill",
@@ -2360,33 +2456,18 @@
 "cls": "pill bg-primary-100 text-primary-1000"
 },
 {
+"k": "app",
+"a": "Application 55% answered, status Return — change"
+},
+{
 "k": "txt",
-"t": "19 Jan 2007",
+"t": "Today",
 "cls": "cell"
 },
 {
-"k": "fc",
-"fc": "gender",
-"ty": "dd",
-"lab": "Edit Gender",
-"v": "Male",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Beginner",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "dash",
-"t": "—"
+"k": "inv",
+"tip": "Latest 3 Dec 2026 by Ahmad Al-Mashaikh",
+"t": "2 notes"
 },
 {
 "k": "fc",
@@ -2399,27 +2480,31 @@
 "copy": false
 },
 {
-"k": "app",
-"a": "Application 55% answered, status Return — change"
+"k": "txt",
+"t": "13 Nov 2026",
+"cls": "cell"
 },
 {
-"k": "inv",
-"tip": "Unpaid · $1,000 due",
-"t": "$1,000"
+"k": "flight",
+"id": "CA180",
+"w": "arr",
+"fl": {
+"no": "TK 1180",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "18:00"
+}
 },
 {
-"k": "dash",
-"t": "—"
-},
-{
-"k": "fc",
-"fc": "wa",
-"ty": "phone",
-"lab": "Edit Whatsapp Number",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
+"k": "flight",
+"id": "CA180",
+"w": "ret",
+"fl": {
+"no": "MS 2180",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "08:00"
+}
 },
 {
 "k": "acts",
@@ -2466,15 +2551,34 @@
 "copy": true
 },
 {
-"k": "fit",
-"items": [
-"Travel in Turkey"
-]
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
-"k": "txt",
-"t": "23 Nov 2026",
-"cls": "cell"
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "C CIEE",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "age",
+"ty": "date",
+"lab": "Edit Age",
+"v": "23",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
 "k": "pill",
@@ -2482,33 +2586,18 @@
 "cls": "pill bg-primary-100 text-primary-1000"
 },
 {
+"k": "app",
+"a": "Application 18% answered, status Under Review — change"
+},
+{
 "k": "txt",
-"t": "2 Nov 2003",
+"t": "10 days",
 "cls": "cell"
 },
 {
-"k": "fc",
-"fc": "gender",
-"ty": "dd",
-"lab": "Edit Gender",
-"v": "Male",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Beginner",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "dash",
-"t": "—"
+"k": "notes",
+"t": "Add",
+"tip": ""
 },
 {
 "k": "fc",
@@ -2521,27 +2610,26 @@
 "copy": false
 },
 {
-"k": "app",
-"a": "Application 18% answered, status Under Review — change"
+"k": "txt",
+"t": "23 Nov 2026",
+"cls": "cell"
 },
 {
-"k": "inv",
-"tip": "Partially paid · $1,000 of $2,000 · $1,000 remaining",
-"t": "$1,000 / $2,000"
+"k": "flight",
+"id": "CA190",
+"w": "arr",
+"fl": {
+"no": "UA 1190",
+"air": "Orlando International (MCO)",
+"date": "2027-05-29",
+"time": "14:30"
+}
 },
 {
-"k": "num",
-"t": "$1,000"
-},
-{
-"k": "fc",
-"fc": "wa",
-"ty": "phone",
-"lab": "Copy Whatsapp Number +20 1101293650",
-"v": "+20 1101293650",
-"tags": [],
-"pcls": "",
-"copy": true
+"k": "flight",
+"id": "CA190",
+"w": "ret",
+"fl": null
 },
 {
 "k": "acts",
@@ -2588,15 +2676,34 @@
 "copy": true
 },
 {
-"k": "fit",
-"items": [
-"Travel in Turkey"
-]
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
-"k": "txt",
-"t": "5 Nov 2026",
-"cls": "cell"
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "EC Elif Campus German",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "age",
+"ty": "date",
+"lab": "Edit Age",
+"v": "20",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
 "k": "pill",
@@ -2604,33 +2711,18 @@
 "cls": "pill bg-primary-100 text-primary-1000"
 },
 {
+"k": "app",
+"a": "Application 82% answered, status Under Review — change"
+},
+{
 "k": "txt",
-"t": "12 Sep 2006",
+"t": "20 days",
 "cls": "cell"
 },
 {
-"k": "fc",
-"fc": "gender",
-"ty": "dd",
-"lab": "Edit Gender",
-"v": "Male",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Beginner",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "dash",
-"t": "—"
+"k": "inv",
+"tip": "Latest 2 Dec 2026 by Elif Campus German",
+"t": "1 note"
 },
 {
 "k": "fc",
@@ -2643,27 +2735,26 @@
 "copy": false
 },
 {
-"k": "app",
-"a": "Application 82% answered, status Under Review — change"
+"k": "txt",
+"t": "5 Nov 2026",
+"cls": "cell"
 },
 {
-"k": "inv",
-"tip": "Partially paid · $700 of $1,000 · $300 remaining",
-"t": "$700 / $1,000"
+"k": "flight",
+"id": "CA200",
+"w": "arr",
+"fl": {
+"no": "TK 1200",
+"air": "Chicago O’Hare (ORD)",
+"date": "2027-05-28",
+"time": "10:00"
+}
 },
 {
-"k": "num",
-"t": "$700"
-},
-{
-"k": "fc",
-"fc": "wa",
-"ty": "phone",
-"lab": "Copy Whatsapp Number +20 1101296760",
-"v": "+20 1101296760",
-"tags": [],
-"pcls": "",
-"copy": true
+"k": "flight",
+"id": "CA200",
+"w": "ret",
+"fl": null
 },
 {
 "k": "acts",
@@ -2710,15 +2801,34 @@
 "copy": true
 },
 {
-"k": "fit",
-"items": [
-"Travel in Turkey"
-]
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
-"k": "txt",
-"t": "15 Nov 2026",
-"cls": "cell"
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "TG Travel Gates",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "age",
+"ty": "date",
+"lab": "Edit Age",
+"v": "24",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
 "k": "pill",
@@ -2726,33 +2836,18 @@
 "cls": "pill bg-primary-100 text-primary-1000"
 },
 {
+"k": "app",
+"a": "Application 45% answered, status In progress — change"
+},
+{
 "k": "txt",
-"t": "22 Jul 2002",
+"t": "30 days",
 "cls": "cell"
 },
 {
-"k": "fc",
-"fc": "gender",
-"ty": "dd",
-"lab": "Edit Gender",
-"v": "Male",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Beginner",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "dash",
-"t": "—"
+"k": "inv",
+"tip": "Latest 6 Dec 2026 by Ehab Mutaweaa",
+"t": "2 notes"
 },
 {
 "k": "fc",
@@ -2765,27 +2860,31 @@
 "copy": false
 },
 {
-"k": "app",
-"a": "Application 45% answered, status In progress — change"
+"k": "txt",
+"t": "15 Nov 2026",
+"cls": "cell"
 },
 {
-"k": "inv",
-"tip": "Unpaid · $2,000 due",
-"t": "$2,000"
+"k": "flight",
+"id": "CA210",
+"w": "arr",
+"fl": {
+"no": "UA 1210",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "06:30"
+}
 },
 {
-"k": "dash",
-"t": "—"
-},
-{
-"k": "fc",
-"fc": "wa",
-"ty": "phone",
-"lab": "Edit Whatsapp Number",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
+"k": "flight",
+"id": "CA210",
+"w": "ret",
+"fl": {
+"no": "AA 2210",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "14:00"
+}
 },
 {
 "k": "acts",
@@ -2832,15 +2931,34 @@
 "copy": true
 },
 {
-"k": "fit",
-"items": [
-"Travel in Turkey"
-]
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "SM Saad Mohamed",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
-"k": "txt",
-"t": "25 Nov 2026",
-"cls": "cell"
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "GB Global Bridge",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "age",
+"ty": "date",
+"lab": "Edit Age",
+"v": "21",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
 "k": "pill",
@@ -2848,33 +2966,18 @@
 "cls": "pill bg-primary-100 text-primary-1000"
 },
 {
+"k": "app",
+"a": "Application 9% answered, status Archive — change"
+},
+{
 "k": "txt",
-"t": "5 May 2005",
+"t": "40 days",
 "cls": "cell"
 },
 {
-"k": "fc",
-"fc": "gender",
-"ty": "dd",
-"lab": "Edit Gender",
-"v": "Male",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Beginner",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "dash",
-"t": "—"
+"k": "notes",
+"t": "Add",
+"tip": ""
 },
 {
 "k": "fc",
@@ -2887,27 +2990,26 @@
 "copy": false
 },
 {
-"k": "app",
-"a": "Application 9% answered, status Archive — change"
+"k": "txt",
+"t": "25 Nov 2026",
+"cls": "cell"
 },
 {
-"k": "inv",
-"tip": "Partially paid · $500 of $1,000 · $500 remaining",
-"t": "$500 / $1,000"
+"k": "flight",
+"id": "CA220",
+"w": "arr",
+"fl": {
+"no": "TK 1220",
+"air": "Orlando International (MCO)",
+"date": "2027-05-29",
+"time": "16:00"
+}
 },
 {
-"k": "num",
-"t": "$500"
-},
-{
-"k": "fc",
-"fc": "wa",
-"ty": "phone",
-"lab": "Copy Whatsapp Number +20 1101302980",
-"v": "+20 1101302980",
-"tags": [],
-"pcls": "",
-"copy": true
+"k": "flight",
+"id": "CA220",
+"w": "ret",
+"fl": null
 },
 {
 "k": "acts",
@@ -2954,15 +3056,34 @@
 "copy": true
 },
 {
-"k": "fit",
-"items": [
-"Travel in Turkey"
-]
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "EM Ehab Mutaweaa",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
-"k": "txt",
-"t": "7 Nov 2026",
-"cls": "cell"
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "C CIEE",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "age",
+"ty": "date",
+"lab": "Edit Age",
+"v": "18",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
 "k": "pill",
@@ -2970,33 +3091,18 @@
 "cls": "pill bg-primary-100 text-primary-1000"
 },
 {
+"k": "app",
+"a": "Application 73% answered, status Withdraw — change"
+},
+{
 "k": "txt",
-"t": "15 Mar 2008",
+"t": "5 days",
 "cls": "cell"
 },
 {
-"k": "fc",
-"fc": "gender",
-"ty": "dd",
-"lab": "Edit Gender",
-"v": "Male",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Beginner",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "dash",
-"t": "—"
+"k": "inv",
+"tip": "Latest 5 Dec 2026 by CIEE",
+"t": "1 note"
 },
 {
 "k": "fc",
@@ -3009,27 +3115,26 @@
 "copy": false
 },
 {
-"k": "app",
-"a": "Application 73% answered, status Withdraw — change"
+"k": "txt",
+"t": "7 Nov 2026",
+"cls": "cell"
 },
 {
-"k": "inv",
-"tip": "Partially paid · $1,400 of $2,000 · $600 remaining",
-"t": "$1,400 / $2,000"
+"k": "flight",
+"id": "CA230",
+"w": "arr",
+"fl": {
+"no": "UA 1230",
+"air": "Chicago O’Hare (ORD)",
+"date": "2027-05-28",
+"time": "12:30"
+}
 },
 {
-"k": "num",
-"t": "$1,400"
-},
-{
-"k": "fc",
-"fc": "wa",
-"ty": "phone",
-"lab": "Copy Whatsapp Number +20 1101306090",
-"v": "+20 1101306090",
-"tags": [],
-"pcls": "",
-"copy": true
+"k": "flight",
+"id": "CA230",
+"w": "ret",
+"fl": null
 },
 {
 "k": "acts",
@@ -3076,15 +3181,34 @@
 "copy": true
 },
 {
-"k": "fit",
-"items": [
-"Travel in Turkey"
-]
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "Ahmad Al-Mashaikh",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
-"k": "txt",
-"t": "17 Nov 2026",
-"cls": "cell"
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "EC Elif Campus German",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "age",
+"ty": "date",
+"lab": "Edit Age",
+"v": "22",
+"tags": [],
+"pcls": "",
+"copy": false
 },
 {
 "k": "pill",
@@ -3092,33 +3216,18 @@
 "cls": "pill bg-primary-100 text-primary-1000"
 },
 {
+"k": "app",
+"a": "Application 36% answered, status Withdraw — change"
+},
+{
 "k": "txt",
-"t": "25 Jan 2004",
+"t": "15 days",
 "cls": "cell"
 },
 {
-"k": "fc",
-"fc": "gender",
-"ty": "dd",
-"lab": "Edit Gender",
-"v": "Male",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Beginner",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "dash",
-"t": "—"
+"k": "notes",
+"t": "Add",
+"tip": ""
 },
 {
 "k": "fc",
@@ -3131,27 +3240,31 @@
 "copy": false
 },
 {
-"k": "app",
-"a": "Application 36% answered, status Withdraw — change"
+"k": "txt",
+"t": "17 Nov 2026",
+"cls": "cell"
 },
 {
-"k": "inv",
-"tip": "Unpaid · $1,000 due",
-"t": "$1,000"
+"k": "flight",
+"id": "CA240",
+"w": "arr",
+"fl": {
+"no": "TK 1240",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "08:00"
+}
 },
 {
-"k": "dash",
-"t": "—"
-},
-{
-"k": "fc",
-"fc": "wa",
-"ty": "phone",
-"lab": "Edit Whatsapp Number",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
+"k": "flight",
+"id": "CA240",
+"w": "ret",
+"fl": {
+"no": "MS 2240",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "08:00"
+}
 },
 {
 "k": "acts",

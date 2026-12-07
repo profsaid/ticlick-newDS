@@ -1012,7 +1012,7 @@ const S={
   q:{leads:'',parts:'',progs:''},
   sort:{leads:{k:null,d:1},parts:{k:null,d:1},progs:{k:null,d:1}},
   filt:{leads:'All',parts:'All',progs:'All'},
-  leadSource:'All',partProgram:'Programe Name',progName:'Work and Travel',partPill:0,partTab:0,plc:'All',pstage:'All stages',pplace:'All',pboard:false,progTab:0,collapsed:{schools:true,leads:true,parts:true,progs:true,ceApps:true,cePlace:true,ceTrack:true,saApps:true,saSch:true,saTrack:true,follow:true},
+  leadSource:'All',partProgram:'Programe Name',progName:'Work and Travel',partPill:0,partTab:0,plc:'All',pstage:'All stages',pplace:'All',pboard:false,progTab:0,collapsed:{schools:true,leads:true,parts:true,progs:true,ceApps:true,ceAll:true,cePlace:true,ceTrack:true,saApps:true,saSch:true,saTrack:true,follow:true},
   profile:{prop:{cur:0,tab:'Programs',ans:{1:'yes',3:'no'},applied:{1:1}},status:'Interested',tab:'Application',pill:'Core Application',stages:LEAD_ST,cur:5,
     appts:[
       {id:'a1',day:20,mon:'Sept',role:'Restaurant Manager',company:'Company Name',loc:'meet',locText:'Google Meeting',status:'Pending Schedule',action:'Join Meeting',photo:0},
@@ -1150,7 +1150,7 @@ const MENU=[['L','dashboard','Dashboard','tc-dashboard'],['L','leads','Leads','t
 /* IA v3: Leads is one list for every lead (no module split); each module gets its own group */
 const GROUPS={
   programs:{label:'Programs Management',icon:'tc-course',subs:[['ex','Exchange Programs','programs'],['sa','Study Abroad Programs','sa/programs']]},
-  ce:{label:'Cultural Exchange',icon:'tc-exchange-program',subs:[['track','Tracker','tracker'],['docs','Documents','documents'],['place','Placements','placements'],['apps','Applications','applications']]},
+  ce:{label:'Cultural Exchange',icon:'tc-exchange-program',subs:[['track','Tracker','tracker'],['docs','Documents','documents'],['place','Placements','placements'],['apps','Applications','applications'],['all','All Participants','all-participants','switcher']]},
   sa:{label:'Study Abroad',icon:'tc-study-abroad-program',subs:[['track','Tracker','sa/tracker'],['docs','Documents','sa/documents'],['sch','Schools applications','sa/school-applications'],['apps','Applications','sa/applications']]},
   schools:{label:'Schools & Programs',icon:'tc-university',subs:[['finder','Program Finder','sa/finder'],['schools','Schools','sa/schools']]},
   plc:{label:'Placements',icon:'tc-placement',subs:[['view','View Placements','all-placements'],['hosts','Host Companies','host-companies']]},
@@ -1162,7 +1162,7 @@ function menuActive(r){const sa=r.startsWith('sa/'),b=r.replace(/^sa\//,'');
   if(b==='leads'||b==='lead'||b==='leads/follow-ups')return['leads',null];
   if(b==='programs'||b.startsWith('create'))return['programs',sa?'sa':'ex'];
   if(b==='profile'&&S.ppFrom==='tracker')return[sa?'sa':'ce','track'];
-  if(!sa&&(b==='applications'||b==='profile'))return['ce','apps'];if(!sa&&b==='placements')return['ce','place'];if(!sa&&b==='tracker')return['ce','track'];if(!sa&&b==='documents')return['ce','docs'];
+  if(!sa&&(b==='applications'||b==='profile'))return['ce','apps'];if(r==='all-participants')return['ce','all'];if(!sa&&b==='placements')return['ce','place'];if(!sa&&b==='tracker')return['ce','track'];if(!sa&&b==='documents')return['ce','docs'];
   if(sa&&(b==='applications'||b==='profile'))return['sa','apps'];if(sa&&b==='school-applications')return['sa','sch'];if(sa&&b==='documents')return['sa','docs'];if(sa&&b==='tracker')return['sa','track'];
   if(b==='finder')return['schools','finder'];if(sa&&b==='schools')return['schools','schools'];if(sa&&b==='majors')return['schools','schools'];
   if(b.startsWith('core'))return['setup','core'];if(b==='catalog')return['setup','catalog'];if(b==='brand-theme')return['settings',null];return[null,null]}
@@ -1172,7 +1172,7 @@ function renderMenu(r){
   const[ag,as]=menuActive(r);if(ag&&S.lastAg!==ag)menuOnly(ag);S.lastAg=ag;
   const group=g=>{const G=GROUPS[g],on=ag===g,open=S.menuOpen[g],d=on?miB(G.icon):(G.icon==='teacher'&&V['teacher']?`<svg width="20" height="20" viewBox="${V['teacher'][0]}" fill="currentColor" aria-hidden="true">${V['teacher'][1]}</svg>`:mi(G.icon));
     return `<div><a href="#${G.href||G.subs[0][2]}" data-act="menuGroup" data-g="${g}" aria-expanded="${open}" class="menu-tab ${on?'active':''} flex items-center gap-2 h-12 px-3.5 rounded-xl text-sm font-medium ${on?'':'text-sidemenu-body'}" title="${G.label}"><span class="w-5 h-5 shrink-0">${d}</span><span class="tab-label flex-1 min-w-0 truncate">${G.label}</span><button data-act="menuChev" data-g="${g}" aria-expanded="${open}" aria-label="${open?'Collapse':'Expand'} ${G.label}" class="tab-label shrink-0 w-6 h-8 flex items-center justify-center rounded-md hover:bg-white/10"><span style="display:inline-flex;transition:transform .2s;transform:rotate(${open?180:0}deg)">${ic('chevD',16)}</span></button></a>
-      <div class="sub-wrap mt-1" data-subs="${g}" ${open?'':'hidden'}>${G.subs.map(([k,l,href])=>`<a href="#${href}" class="sub-tab ${on&&as===k?'active':''}">${on&&as===k?'<span class="sub-dot"></span>':''}<span class="tab-label">${l}${!S.saSub&&href.startsWith('sa/')?SA_LOCK:''}</span></a>`).join('')}</div></div>`};
+      <div class="sub-wrap mt-1" data-subs="${g}" ${open?'':'hidden'}>${G.subs.filter(x=>x[3]!=='switcher').map(([k,l,href])=>`<a href="#${href}" class="sub-tab ${on&&(as===k||as==='all'&&k==='apps')?'active':''}">${on&&(as===k||as==='all'&&k==='apps')?'<span class="sub-dot"></span>':''}<span class="tab-label">${l}${!S.saSub&&href.startsWith('sa/')?SA_LOCK:''}</span></a>`).join('')}</div></div>`};
   const mh=MENU.map(m=>{
     if(m[0]==='G')return group(m[1]);
     if(m[0]==='L'){const on=ag===m[1];return `<a href="#${m[1]}" class="menu-tab ${on?'active':''} flex items-center gap-2 h-12 px-3.5 rounded-xl text-sm font-medium ${on?'':'text-sidemenu-body'}" title="${esc(m[2])}"><span class="w-5 h-5 shrink-0">${on?miB(m[3]):mi(m[3])}</span><span class="tab-label">${esc(m[2])}</span></a>`}
@@ -1243,7 +1243,7 @@ function toolbar(key,{addLabel,addAct,extraBtn,gear,searchPh}){
       <button class="btn btn-p h-10 px-4" data-act="${addAct}">${ic('plus',18)}${addLabel}</button>${gear?`<button class="iconbtn" data-act="colSet" data-k="${key}" aria-label="Table settings" title="Table settings">${vx('row-horizontal',22)}</button>`:''}</div></div>`;
 }
 const PG={},PS=(()=>{try{return JSON.parse(localStorage.getItem('ticlick.ps'))||{}}catch(e){return {}}})();
-const GRP={leads:['g:assigned','g:status','g:prog','g:src','g:ref','g:rank','g:lbl','g:est','g:nat','g:eng','g:gender','g:uni','g:created','g:nfu','g:screen'],ceApps:['status','assigned','partner','nat'],ceTrack:['assigned','partner','visa','invoice','pstat'],cePlace:['assigned','partner','visa','pstat'],ceDocs:['assigned','partner','pstat'],
+const GRP={leads:['g:assigned','g:status','g:prog','g:src','g:ref','g:rank','g:lbl','g:est','g:nat','g:eng','g:gender','g:uni','g:created','g:nfu','g:screen'],ceApps:['status','assigned','partner','nat'],ceAll:['status'],ceTrack:['assigned','partner','visa','invoice','pstat'],cePlace:['assigned','partner','visa','pstat'],ceDocs:['assigned','partner','pstat'],
  saApps:['status','program','assigned','partner','nat'],saSch:['status','school','cc','program'],saTrack:['assigned','partner','program'],schools:['cc','status'],majors:['school','level','cc'],progEx:['status'],progSa:['status'],follow:['assigned','rank','fstat','program']};
 const GRP_LBL={'g:assigned':'Assigned to','g:status':'Statuses','g:prog':'Programs','g:src':'Sources','g:ref':'Referrals','g:rank':'Ranks','g:lbl':'Labels','g:est':'Enrollment status','g:nat':'Nationality','g:eng':'English level','g:gender':'Gender','g:uni':'University','g:created':'Created date (month)','g:nfu':'Next follow-up date','g:screen':'Screening interview (week)',status:'Status',rank:'Rank',assigned:'Assigned to',refer:'Lead source',partner:'Partner',nat:'Nationality',visa:'Visa status',invoice:'Invoice',pstat:'Participant status',program:'Program',school:'School',cc:'Country',level:'Degree level',fstat:'Follow-up status'};
 S.grp={};S.gcol={};S.calc={};S.tnew=true;
@@ -1258,8 +1258,11 @@ const GORD={nfu:['Overdue','Today','This week','Later','None'],rank:['Hot','Warm
 const gvals=(r,f)=>{if(!f.startsWith('g:'))return [gval(r,f)];const [get,none]=GGET[f.slice(2)];const v=get(r),a=(Array.isArray(v)?v:[v]).filter(x=>x&&x!=='—');return a.length?a:[none||'None']};
 const gval=(r,f)=>{let v=f==='cc'?SA_DATA.c[r.cc]||r.cc:r[f];if(v==null||typeof v==='object'){const c=(COLS[gval.k]||[]).find(x=>x.k===f);if(c){try{v=cellText(c,r)}catch(e){v=''}}}return v&&v!=='—'&&v!=='–'?String(v):f==='assigned'?'Unassigned':'No '+(GRP_LBL[f]||f).toLowerCase()};
 /* 6 Dec: Group by options removed by Saeed (CE Documents: Participant status · CE Placements: Placement status); Nationality goes with its removed column (Leads, CE Applications) */
-const GRP_HIDE={ceDocs:['pstat'],cePlace:['pls'],ceApps:['nat'],leads:['g:nat']};
-const grpList=k=>grpList0(k).filter(f=>!(GRP_HIDE[k]||[]).includes(f));
+const GRP_HIDE={ceDocs:['pstat'],cePlace:['pls'],leads:['g:nat']};
+/* 7 Dec (Saeed): CE Tracker and CE Placements Group by = exactly these options, in this order (Participant status removed) */
+const GRP_FIX={ceTrack:['stage','visa','assigned','plc','partner','sponsor'],cePlace:['pls','sponsor','assigned','visa']};
+Object.assign(GRP_LBL,{stage:'Stage',sponsor:'Sponsor',plc:'Placement',pls:'Placement status'});
+const grpList=k=>GRP_FIX[k]?GRP_FIX[k]:grpList0(k).filter(f=>!(GRP_HIDE[k]||[]).includes(f));
 const grpList0=k=>{const base=GRP[k]||[];if(FSPEC_MANUAL.has(k))return base;const sp=ensureSpec(k)||[];const extra=sp.filter(x=>x.id.startsWith('c_')).map(x=>x.id.slice(2)).filter(f=>!base.includes(f));extra.forEach(f=>{if(!GRP_LBL[f]){const c=(COLS[k]||[]).find(y=>y.k===f);if(c)GRP_LBL[f]=String(c.label).replace(/<[^>]+>/g,'').trim()}});return [...base,...extra]};
 function rankTag(v){if(!v||v==='—')return '<span class="cell text-grey-400">—</span>';const m={Hot:['bg-red-100 text-red-600 border-red-100','🔥'],Warm:['bg-secondary-100 text-secondary-1100 border-secondary-200','😊'],Cold:['bg-blue-100 text-blue-700 border-blue-100','❄️']}[v]||['bg-grey-50 text-grey-700 border-grey-100',''];return `<span class="rank-tag inline-flex items-center gap-1 h-6 px-2 rounded-md border text-xs font-medium whitespace-nowrap ${m[0]}">${esc(v)}${m[1]?`<span aria-hidden="true">${m[1]}</span>`:''}</span>`}
 const LSRC=['Facebook Ads','Instagram','Website','WhatsApp','Referral','Walk-in'];
@@ -1291,7 +1294,7 @@ function bulkBar(key){const n=S.sel[key]?.size;if(!S.tnew||!n)return '';
   <button class="bb" data-act="toast" data-msg="Reminder sent to ${n} (prototype)">${ic('bell',16)}Send reminder</button><button class="bb" data-act="bulkExport" data-k="${key}">${ic('export',16)}Export</button>
   ${key==='leads'?(()=>{const sel=S.leads.filter(r=>S.sel.leads.has(r.id)),all=sel.length&&sel.every(r=>r.archived);return `<button class="bb" data-act="bulkArch" data-k="leads" data-un="${all?1:''}"><span class="inline-flex">${ARCH_ICO}</span>${all?'Unarchive':'Archive'}</button>`})():''}
   <button class="bb !text-red-600 hover:!bg-red-100" data-act="bbDelete" data-k="${key}">${ic('trash',16,'#E02424')}Delete</button>${key==='ceTrack'||key==='cePlace'?`<button class="bb" data-act="paxMore" data-k="${key}" aria-haspopup="menu" aria-expanded="false" aria-label="More" data-tip="More">${kebab(16)}</button>`:`<button class="bb" data-act="toast" data-msg="More actions — not part of this flow" aria-label="More">${kebab(16)}</button>`}</div>`}
-S.colW={};const COLS={};const DEF_HIDE={leads:['wa'],saApps:['partner'],ceApps:[]}; /* 6 Dec: CE Applications = live All Participants columns */S.colHide={leads:new Set(DEF_HIDE.leads),saApps:new Set(DEF_HIDE.saApps),ceApps:new Set(DEF_HIDE.ceApps)};S.colOrd={};S.colPin={leads:new Set(),saApps:new Set(['status'])}; /* 6 Dec: Leads follow Saeed's column order — no default pins (replaces B2) */ /* B2 (29 Nov): Status, Ranks and Assigned to sit next to Lead by default */S.colF={};
+S.colW={};const COLS={};const DEF_HIDE={leads:['wa'],saApps:['partner'],ceApps:['nat'],ceAll:[]}; /* 7 Dec: CE Applications back to the 2 Dec columns (Nationality hidden by default); All Participants = live columns */S.colHide={leads:new Set(DEF_HIDE.leads),saApps:new Set(DEF_HIDE.saApps),ceApps:new Set(DEF_HIDE.ceApps),ceAll:new Set(DEF_HIDE.ceAll)};S.colOrd={};S.colPin={leads:new Set(),saApps:new Set(['status'])}; /* 6 Dec: Leads follow Saeed's column order — no default pins (replaces B2) */ /* B2 (29 Nov): Status, Ranks and Assigned to sit next to Lead by default */S.colF={};
 const ROW_AFTER={};
 const cellText=(c,r)=>{if(c.fv)return String(c.fv(r)??'');const v=r[c.k];if(v!=null&&typeof v!=='object')return String(v);{const t=String(c.r(r)||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim().replace(/^—?\s*\+ Add$/,'').replace(/^Add$/,'');return t}};
 const colFCount=k=>Object.values(S.colF[k]||{}).filter(x=>x&&x.size).length+xfCount(k)+(nfOn(k)?1:0)+(k==='leads'&&S.leadShow!=='Active only'?1:0);
@@ -1769,7 +1772,10 @@ function fcView(k,v){const d=FC_DEF[k];
   default:return `<span class="truncate">${esc(String(v))}</span>`}}
 /* 6 Dec: Screening Interviews shows the time beside the date (12-hour) */
 const t12=t=>{if(!t)return '';const [h,m]=t.split(':').map(Number);return ((h%12)||12)+':'+String(m).padStart(2,'0')+' '+(h<12?'AM':'PM')};
-function fc(r,k){const d=FC_DEF[k],v=fcGet(r,k),view0=fcView(k,v),view=k==='screen'&&view0&&typeof siSeed==='function'?(siSeed(r),r.si?.time?`${view0}<span class="text-grey-500 font-normal whitespace-nowrap">&nbsp;·&nbsp;${t12(r.si.time)}</span>`:view0):view0,menu=['single','multi','country','dd','date'].includes(d.t);
+/* 7 Dec (Saeed): every date column that has a time shows "28 Nov 2026 · 3:30 PM" — date in the cell colour, " · time" in grey */
+const dtTime=t=>t?`<span class="dt-time text-grey-500 font-normal whitespace-nowrap">&nbsp;·&nbsp;${t12(t)}</span>`:'';
+const dtView=(d,t)=>d?`<span class="font-medium text-grey-1000">${esc(fcFmtDate(d))}</span>${dtTime(t)}`:'';
+function fc(r,k){const d=FC_DEF[k],v=fcGet(r,k),view0=fcView(k,v),view=k==='screen'&&view0&&typeof siSeed==='function'?(siSeed(r),r.si?.time?`<span class="font-medium text-grey-1000">${view0}</span>${dtTime(r.si.time)}`:view0):view0,menu=['single','multi','country','dd','date'].includes(d.t);
  const tip=d.t==='long'&&v?` title="${esc(v)}"`:'';
  if(d.lock)return `<div class="fc fc-lock" data-fc="${k}" data-id="${r.id}" tabindex="0" data-act="fcLocked" title="${esc(d.lock)}">${view||'<span class="fc-empty">—</span>'}<span class="fc-aff">${FC_LOCK}</span></div>`;
  if((d.t==='phone'||d.copy)&&view){const p=d.t==='phone'?phParse(v):null,num=p?(p[0]?p[0]+' ':'')+p[1]:String(v);return `<div class="fc fc-phone fc-copy" data-act="fcCopy" data-fc="${k}" data-id="${r.id}" data-num="${esc(num)}" tabindex="0" role="button" aria-label="Copy ${esc(d.label)} ${esc(num)}" title="Click to copy"><span class="fc-v">${view}</span><span class="fc-cp" aria-hidden="true">${COPY_ICO}</span><button type="button" class="fc-pen" data-act="fcEdit" aria-label="Edit ${esc(d.label)}" title="Edit">${FC_PEN}</button></div>`}
@@ -2524,7 +2530,7 @@ const UA_ST=['Shortlisted','Preparing','Submitted','Offer received','Offer accep
 const MAJ=[['MSc Mechanical Engineering','Master'],['BSc Computer Science','Bachelor'],['MBA','Master'],['Doctor of Medicine','Bachelor'],['MA Interior Design','Master'],['BSc Business Management','Bachelor'],['MSc Data Science','Master'],['BEng Civil Engineering','Bachelor']];
 const xmail=n=>n.toLowerCase().replace(/[^a-z]+/g,'.')+'@mail.com',xphone=i=>'+20 10'+String(44331656+i*7919).slice(0,8);
 const xsch=i=>SA_DATA.schools[i%SA_DATA.schools.length];
-const TF={ceApps:{f:'assigned',o:['Assigned','Unassigned']},ceTrack:{f:'stage'},saApps:{f:'assigned',o:['Assigned','Unassigned']},saSch:{f:'status',o:SCH_ST},saTrack:{f:'stage'},schools:{f:'cc'},majors:{f:'cc'},progEx:{f:'status',o:['Active','Draft','Closed']},progSa:{f:'status',o:['Active','Draft','Closed']},follow:{f:'fstat',o:['Overdue','Upcoming']}};
+const TF={ceApps:{f:'assigned',o:['Assigned','Unassigned']},ceAll:{f:'assigned',o:['Assigned','Unassigned']},ceTrack:{f:'stage'},saApps:{f:'assigned',o:['Assigned','Unassigned']},saSch:{f:'status',o:SCH_ST},saTrack:{f:'stage'},schools:{f:'cc'},majors:{f:'cc'},progEx:{f:'status',o:['Active','Draft','Closed']},progSa:{f:'status',o:['Active','Draft','Closed']},follow:{f:'fstat',o:['Overdue','Upcoming']}};
 /* 6 Dec (T-011): CE application statuses = the live system's 8, in its order. In progress purple and Approve green from the live screenshot; the rest from the status palette */
 const APP_STS=['In progress','Under Review','Return','Submit to partner','Pending approval','Approve','Withdraw','Archive'];
 /* 6 Dec 20:21 (T-011): Application cell = progress ring (% of the application form answered) + status word, click → status menu */
@@ -2533,7 +2539,7 @@ const appN=r=>+String(r.id).replace(/\D/g,'')||0;
 const appPcOf=r=>{if(r.appPc==null)r.appPc=Math.round(Math.min(11,1+(appN(r)*7+Math.floor(appN(r)/10)*3)%11)/11*100);return r.appPc};
 const appFld=r=>'status' in r&&APP_STS.includes(r.status)?'status':'appSt';
 const appStOf=r=>{const f=appFld(r);if(!r[f])r[f]=APP_STS[(appN(r)*3+Math.floor(appN(r)/8))%8];return r[f]};
-const appRing=(pc,c)=>{const R=12,C=2*Math.PI*R;return `<span class="app-ring" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="${R}" fill="none" stroke="#EDE9F5" stroke-width="3"/><circle cx="15" cy="15" r="${R}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(C*pc/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 15 15)"/></svg><b>${pc}</b></span>`};
+const appRing=(pc,c)=>{const R=12,C=2*Math.PI*R;return `<span class="app-ring" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="${R}" fill="none" stroke="#EDE9F5" stroke-width="3"/><circle cx="15" cy="15" r="${R}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(C*pc/100).toFixed(1)} ${C.toFixed(1)}" style="transform:rotate(-90deg);transform-origin:15px 15px;transform-box:view-box"/></svg><b>${pc}</b></span>`};
 const appCell=r=>{const st=appStOf(r),pc=appPcOf(r),c=APP_HEX[st]||'#5B31AA';return `<button type="button" class="app-cell" data-act="appSt" data-id="${r.id}" aria-haspopup="menu" aria-expanded="false" aria-label="Application ${pc}% answered, status ${esc(st)} — change" data-tip="${pc}% of the application form answered">${appRing(pc,c)}<span class="app-st" style="color:${c}">${esc(st)}</span>${ic('chevD',12,'#827599')}</button>`};
 const APP_ST={'In progress':'bg-primary-100 text-primary-1000','Under Review':'bg-blue-100 text-blue-700','Return':'bg-secondary-100 text-secondary-1100','Submit to partner':'bg-teal-100 text-teal-700','Pending approval':'bg-yellow-100 text-yellow-800','Approve':'bg-green-100 text-green-700','Withdraw':'bg-red-100 text-red-600','Archive':'bg-grey-100 text-grey-700'};
 function seedT(){
@@ -2601,7 +2607,7 @@ let PAGE_TB='';
 const tbChip=(act,label,cnt)=>`<button class="h-8 px-2.5 rounded-lg border border-primary-200 bg-white hover:bg-primary-50 inline-flex items-center gap-1.5 text-sm font-medium text-grey-900 shrink-0" data-act="${act}" data-v="__menu" data-chip="${act}" aria-haspopup="menu" aria-expanded="false">${ic('filterQ',16,'#FD8100')}<span>${esc(label)}${cnt!=null?` <span class="font-normal text-grey-600">(${cnt})</span>`:''}</span>${ic('chevD',14)}</button>`;
 function crumbHead(mod,page,progs,cur,act,key){
  const cnt=progs?(S.T[key]||[]).filter(r=>cur==='All programs'||r.program===cur).length:0;
- PAGE_TB=(progs?tbChip(act,cur,cnt):'')+(key&&['ceApps','saApps','saSch','follow','leads'].includes(key)?`${dashBtn(key)}`:'');
+ PAGE_TB=(progs?tbChip(act,cur,cnt):'')+(key&&['ceApps','ceAll','saApps','saSch','follow','leads'].includes(key)?`${dashBtn(key)}`:'');
  return ''}
 /* status colours for stat numbers — same meaning as the status tags */
 const STAT_C={Pending:'text-yellow-700',Approved:'text-green-600',Rejected:'text-red-600','Not uploaded':'text-grey-600'};
@@ -2653,7 +2659,16 @@ const appAgeD=r=>r.appAge??(r.appAge=idN(r)%45);
 function pgCeApps(){
  const pre=r=>ceProg(r);
  const rows=tRows('ceApps',pre);LIST.ceApps=()=>tRows('ceApps',pre);const all=S.T.ceApps.filter(ceProg);
- /* 6 Dec (Saeed): same columns as the live system's All Participants table, in its order. Replaces the 2 Dec (b) order. */
+ /* 7 Dec (Saeed): back to the 2 Dec (b) columns; the status column keeps the 8 live statuses + progress ring (T-011). The live All Participants columns moved to the All Participants page. */
+ const cols=[{k:'name',label:'Participant',sort:1,w:200,r:nmC},{k:'email',label:'Email',sort:1,w:230,r:r=>fc(r,'email')},{k:'phone',label:'Phone Number',sort:1,w:220,r:r=>fc(r,'phone')},{k:'assigned',label:'Assigned to',sort:1,w:190,r:asgC},{k:'partner',label:'Partner',sort:1,w:190,r:prtC},{k:'page',label:'Age',sort:1,w:110,fv:r=>fcGet((fcSeed(r),r),'age'),r:r=>fcL(r,'age')},{k:'stage',label:'Stage',sort:1,w:140,r:r=>stgC(r.stage)},{k:'status',label:'Applications Status',sort:1,w:230,fspec:{get:r=>appStOf(r),vals:()=>APP_STS},r:appCell},{k:'appage',label:'Applications Age',sort:1,w:170,dv:null,fv:r=>appAgeD(r),r:r=>{const d=appAgeD(r);return txtC(d===0?'Today':d===1?'1 day':d+' days')}},{k:'n',label:'Notes',w:120,r:noteC},{k:'l',label:'Labels',w:170,r:lblC},{k:'enrolled',label:'Enrolled Date',sort:1,w:150,r:r=>txtC(r.enrolled)},{k:'nat',label:'Nationality',sort:1,w:180,r:r=>fc(r,'nat')},...flCols(),{k:'act',label:'Actions',w:110,r:r=>actDV(r.id,'openPart')}];
+ return `<div class="p-6 pb-8 tbl-page">${crumbHead('Cultural Exchange','Applications',EXP,S.ce.prog,'ceProg','ceApps')}
+  ${S.collapsed.ceApps?'':statCards([['In progress','In progress'],['Under Review','Under review'],['Pending approval','Pending approval'],['Approve','Approved']].map(([v,l])=>[l,all.filter(r=>r.status===v).length,'APPLICATIONS']))}
+  <div class="card mt-6 overflow-hidden">${tbar('ceApps',{saved:1,filter:false,reminder:1,export:1,add:'Add',addAct:'addPart'})}${table('ceApps',cols,rows,'clickable')}</div></div>`}
+/* 7 Dec (Saeed): All Participants — a page under Applications, reached only from the page-title switcher (not in the side menu).
+   Same records as Applications; columns = the live system's All Participants table, in its order (moved here from Applications). */
+function pgCeAll(){
+ const pre=r=>ceProg(r);
+ const rows=tRows('ceAll',pre);LIST.ceAll=()=>tRows('ceAll',pre);
  const dob=r=>{fcSeed(r);return fcGet(r,'age')||''};
  const cols=[{k:'name',label:'Participant',sort:1,w:200,r:nmC},{k:'email',label:'Email',sort:1,w:230,r:r=>fc(r,'email')},{k:'phone',label:'Phone Number',sort:1,w:220,r:r=>fc(r,'phone')},
   {k:'penr',label:'Programs Enrolled',w:220,fv:r=>(r.progs?.length?r.progs:[r.program]).join(', '),r:r=>fitList(r.progs?.length?r.progs:[r.program])},
@@ -2667,11 +2682,10 @@ function pgCeApps(){
   {k:'status',label:'Application',sort:1,w:230,fspec:{get:r=>appStOf(r),vals:()=>APP_STS},r:appCell},
   {k:'invoice',label:'Invoice',sort:1,w:240,fv:r=>r.invoice||'',r:invCell},
   {k:'pay',label:'Payments',sort:1,w:140,fv:r=>invAmt(r).paid,r:r=>{const p=invAmt(r).paid;return r.invoice&&p>0?`<span class="tnum text-sm text-grey-900">${$$m(p)}</span>`:dashC}},
-  {k:'wa',label:'WhatsApp Number',w:220,r:r=>fcL(r,'wa')},
+  {k:'wa',label:'WhatsApp Number',w:220,r:r=>fcL(r,'wa')},...flCols(),
   {k:'act',label:'Actions',w:110,r:r=>actDV(r.id,'openPart')}];
- return `<div class="p-6 pb-8 tbl-page">${crumbHead('Cultural Exchange','Applications',EXP,S.ce.prog,'ceProg','ceApps')}
-  ${S.collapsed.ceApps?'':statCards([['In progress','In progress'],['Under Review','Under review'],['Pending approval','Pending approval'],['Approve','Approved']].map(([v,l])=>[l,all.filter(r=>r.status===v).length,'APPLICATIONS']))}
-  <div class="card mt-6 overflow-hidden">${tbar('ceApps',{saved:1,filter:false,reminder:1,export:1,add:'Add',addAct:'addPart'})}${table('ceApps',cols,rows,'clickable')}</div></div>`}
+ return `<div class="p-6 pb-8 tbl-page">${crumbHead('Cultural Exchange','All Participants',EXP,S.ce.prog,'ceProg','ceAll')}
+  <div class="card mt-6 overflow-hidden">${tbar('ceAll',{saved:1,filter:false,reminder:1,export:1,add:'Add',addAct:'addPart'})}${table('ceAll',cols,rows,'clickable')}</div></div>`}
 function pgCePlace(){
  const pre=r=>ceProg(r)&&r.pl===S.ce.plTab;
  const rows=tRows('cePlace',pre);LIST.cePlace=()=>tRows('cePlace',pre);
@@ -2887,7 +2901,7 @@ function pgFollow(){
  /* 6 Dec: Saeed's Follow-ups order — Name, Email, Phone, Assigned to, Program, Status, Lead Notes, Follow-up status, Meetings Note, Sources, Ranks, Labels, Created date, Last update.
     Not in his list (kept, after Last update): Follow-up Date, Screening Interviews, Channel; on the Resolved tab Resolved By / Resolved At. */
  const cols=[{k:'name',label:'Name',sort:1,w:170,r:r=>`<div class="leading-tight min-w-0"><span class="cell text-grey-900">${esc(r.name)}</span><span class="sub2">LEV-${r.id.slice(2)}</span></div>`},{k:'email',label:'Email',sort:1,w:250,r:r=>fcell(r,'email')},{k:'phone',label:'Phone Number',sort:1,w:230,r:r=>fcell(r,'phone')},
-  {k:'assigned',label:'Assigned to',w:190,r:asgC},{k:'program',label:'Program',w:220,r:r=>fcell(r,'program')},{k:'lstatus',label:'Lead Status',sort:1,w:160,r:r=>fcell(r,'lstatus')},
+  {k:'assigned',label:'Assigned to',w:190,r:asgC},/* 7 Dec (Saeed): Follow-up Date sits before Program */{k:'fdate',label:'Follow-up Date',w:160,fv:r=>r.fdate,dv:r=>r.fdate,r:r=>txtC(fcFmtDate(r.fdate))},{k:'program',label:'Program',w:220,r:r=>fcell(r,'program')},{k:'lstatus',label:'Lead Status',sort:1,w:160,r:r=>fcell(r,'lstatus')},
   {k:'ln',label:'Lead Notes',w:170,dv:r=>pxNotes(r).map(n=>n.on),r:noteC},
   ...(res?[]:[{k:'fst',label:'Follow-up Status',w:160,fv:fuStatus,r:r=>fuChip2(fuStatus(r))}]),
   {k:'mn',label:'Meetings Note',w:150,r:mnC},
@@ -2896,7 +2910,6 @@ function pgFollow(){
   {k:'l',label:'Labels',w:170,r:lblC},
   {k:'created',label:'Created Date',w:160,fv:createdOf,dv:createdOf,r:r=>txtC(fcFmtDate(createdOf(r)))},
   {k:'upd',label:'Last Update',sort:1,w:170,dv:updIso,r:r=>typeof r.upd==='number'?updC(r):txtC(r.upd)},
-  {k:'fdate',label:'Follow-up Date',w:160,fv:r=>r.fdate,dv:r=>r.fdate,r:r=>txtC(fcFmtDate(r.fdate))},
   /* 6 Dec: Screening Interviews removed from Follow-ups only */{k:'channel',label:'Channel',sort:1,w:130,r:r=>txtC(r.channel)},
   ...(res?[{k:'resolvedBy',label:'Resolved By',sort:1,w:180,r:r=>r.resolvedBy&&r.resolvedBy!=='—'?`<span class="flex items-center gap-2">${avatar(r.resolvedBy,20)}<span class="cell">${esc(r.resolvedBy)}</span></span>`:dashC},{k:'resolvedAt',label:'Resolved At',sort:1,w:150,fv:r=>r.resolvedAt,dv:r=>r.resolvedAt,r:r=>txtC(fcFmtDate(r.resolvedAt))}]:[]),
   {k:'act',label:'Actions',w:150,r:r=>`<div class="flex items-center gap-2"><button data-act="fuResolve" data-id="${r.id}" class="p-1 rounded ${r.resolved?'hover:bg-primary-100':'hover:bg-green-100'}" data-tip="${r.resolved?'Reopen':'Mark resolved'}" aria-label="${r.resolved?'Reopen':'Mark resolved'}">${r.resolved?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#584777" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6M3.5 4v4h4"/></svg>':ic('tickCircle',20,'#0E9F6E')}</button><button data-act="openLead" data-id="${r.id}" class="p-1 rounded hover:bg-primary-100" aria-label="View">${ic('eye',20,'#584777')}</button><button data-act="rowDel" data-id="${r.id}" class="p-1 rounded hover:bg-red-100" aria-label="Delete">${ic('trash',20,'#E02424')}</button></div>`}];
@@ -3120,7 +3133,7 @@ function leadPaxEnsure(l){if(!l||!l.progs?.length)return;l.pax=l.pax||{};
   rec.leadId=l.id;l.pax[p]=rec.id})}
 (()=>{const om=(S.leads||[])[0];if(om&&!(om.progs?.length>1))om.progs=['Travel in Turkey','Engineering in Germany']; /* sample: the first lead is enrolled in two programs (CE + SA) */
  (S.leads||[]).forEach(l=>{if(l.progs?.length)leadPaxEnsure(l)})})();
-S.T.ceTrack=PAX;S.T.cePlace=PAX;S.T.ceDocs=PAX;['ceDocs'].forEach(k=>{S.sel[k]=new Set();S.q[k]='';S.sort[k]={k:null,d:1};S.filt[k]='All'});
+S.T.ceTrack=PAX;S.T.cePlace=PAX;S.T.ceDocs=PAX;S.T.ceAll=S.T.ceApps;/* 7 Dec: All Participants = the Applications records */['ceDocs','ceAll'].forEach(k=>{S.sel[k]=new Set();S.q[k]='';S.sort[k]={k:null,d:1};S.filt[k]='All'});
 S.cf={asg:new Set(),chips:new Set(),visa:new Set(),pstat:new Set(),pay:new Set(),place:new Set(),doc:new Set(),ready:new Set(),sp:new Set(),host:new Set(),gender:new Set(),stg:new Set()};
 S.ceStg=S.ceStg||{ceTrack:'Profile',cePlace:'Profile',ceDocs:'Profile'};
 const PV_CARDS=['Main Info','Application','Stages','Documents','Resume','Placements','Appointments','Payments','Visa Info','Flights info','Notes & Tasks','Activity Logs'];
@@ -3377,14 +3390,14 @@ function paxPage(key,title,cols,extra){
 function pgCeTrack(){const k='ceTrack',st=S.ceStg[k];
  const cols=[lc('name','Participant',paxName,240),lc('email','Email',r=>fc(r,'email'),230),lc('phone','Phone Number',r=>fc(r,'phone'),220),lc('assigned','Assigned to',asgC,190),lc('partner','Partner',prtC,190),
   lc('stage','Stage',r=>stageCell(r,k),220),lc('reached','Reached at',r=>tx(r.reached),140),{k:'n',label:tA('Notes'),w:120,r:noteC},lc('sponsor','Sponsor',r=>tx(r.sponsor),130),lc('enrolled','Enrolled date',r=>tx(r.enrolled),140),/* 6 Dec: N Number column removed */
-  {k:'l',label:tA('Labels'),w:170,r:lblC},{k:'invoice',label:tA('Invoice'),sort:1,w:240,fv:r=>r.invoice,r:invCell},/* 6 Dec: Start + End merged into one column the admin controls */{k:'pdates',label:tA('Program Start & End Date'),sort:1,w:280,fv:r=>dateSt(r).s,dv:r=>r.start&&r.start!=='—'?dtIso(r.start):'',r:pdCell},{k:'plc',label:tA('Placement'),w:260,fv:plState,r:plCell},lc('visa','Visa status',r=>visaC(r.visa),150),lc('upd','Last update',updC,200),
+  {k:'l',label:tA('Labels'),w:170,r:lblC},{k:'invoice',label:tA('Invoice'),sort:1,w:240,fv:r=>r.invoice,r:invCell},/* 6 Dec: Start + End merged into one column the admin controls */{k:'pdates',label:tA('Program Start & End Date'),sort:1,w:280,fv:r=>dateSt(r).s,dv:r=>r.start&&r.start!=='—'?dtIso(r.start):'',r:pdCell},...flCols(),{k:'plc',label:tA('Placement'),w:260,fv:plState,r:plCell},lc('visa','Visa status',r=>visaC(r.visa),150),lc('upd','Last update',updC,200),
   ...STEPS[st].map(stepCol),{k:'act',label:tA('Actions'),w:110,r:r=>actPax(r.id)}];
  return paxPage(k,'Tracker',cols,`<button class="btn btn-p h-10 px-4" data-act="addPart">${ic('plus',18)}Add</button>`)}
 function pgCePlace(){const k='cePlace',P=(f)=>r=>r.pl&&r.pl[f]?tx(r.pl[f]):dash;
  const cols=[lc('name','Participant',paxName,240),lc('email','Email',r=>fc(r,'email'),230),lc('phone','Phone Number',r=>fc(r,'phone'),220),lc('gender','Gender',r=>fc(r,'gender'),110),lc('enrolled','Enrolled date',r=>tx(r.enrolled),140),lc('eng','English Level',r=>fc(r,'eng'),150),
   lc('assigned','Assigned to',asgC,190),{k:'l',label:tA('Labels'),w:170,r:lblC},lc('visa','Visa status',r=>visaC(r.visa),150),lc('partner','Partner',prtC,190),lc('stage','Stage',r=>stageCell(r,k),220),{k:'n',label:tA('Notes'),w:120,r:noteC},lc('sponsor','Sponsor',r=>tx(r.sponsor),130),
   {k:'pls',label:tA('Status'),w:260,fv:plState,r:plCell},lc('host','Host company',r=>{const x=plView(r).state==='Approved'&&plView(r).items[0];return x?`<span class="cell cursor-default" data-plcard="${r.id}" tabindex="0">${esc(x.host)}</span>`:dash},170) /* 6 Dec: the approved placement + hover card */,lc('pst','State',P('state'),120),lc('city','City',P('city'),120),lc('country','Country',P('country'),150),
-  lc('ps','Start date',P('start'),130),lc('pe','End date',P('end'),130),lc('wage','Wage',P('wage'),110),lc('rent','Rent',P('rent'),130),lc('slots','Assigned placements',r=>r.pl?r.pl.slots:dash,180),{k:'act',label:tA('Actions'),w:110,r:r=>actPax(r.id)}];
+  lc('ps','Start date',P('start'),130),lc('pe','End date',P('end'),130),...flCols(),lc('wage','Wage',P('wage'),110),lc('rent','Rent',P('rent'),130),lc('slots','Assigned placements',r=>r.pl?r.pl.slots:dash,180),{k:'act',label:tA('Actions'),w:110,r:r=>actPax(r.id)}];
  return paxPage(k,'Placements',cols,'')}
 const DOC_CLS={'Approved':'text-green-500','Pending':'bg-yellow-100 text-yellow-800','Rejected':'bg-red-100 text-red-600','Not uploaded':'text-grey-500','Not sent':'text-grey-500','Sent':'bg-blue-100 text-blue-700','Opened':'bg-primary-100 text-primary-1000','Downloaded':'bg-teal-100 text-teal-700'};
 /* One consistent document cell: same pill shape for every state, date on a second line */
@@ -3439,10 +3452,40 @@ function docInfo(anchor,r,d,admin){closePop();anchor.setAttribute('aria-expanded
   if(k==='remind'){const prev=r.docs[d];r.docs[d]={...prev,rem:daysAgo(0)};r.upd=0;r.updWhat='Reminder sent for '+d;render();return toast(`Reminder sent to ${first} for ${d}`,{undo:()=>{r.docs[d]=prev;render()}})}
   H.docQuick({dataset:{id:r.id,d,v:k}},{stopPropagation(){}})});
  p.addEventListener('keydown',e=>{if(e.key==='Escape'){closePop();anchor.focus()}});p.querySelector('[data-di],[data-priv]')?.focus()}
+/* 7 Dec (Saeed): a program rule of type "Flight info" adds two columns to every Cultural Exchange table — named after the rule:
+   Arrival Flight and Return Flight. Cell = date · time; hover = the flight card; click = a drawer for that flight only.
+   Sample data: about half the participants have an arrival flight, a third a return flight. */
+const FL_AIR=['Istanbul Airport (IST)','JFK International (JFK)','Chicago O’Hare (ORD)','Cairo International (CAI)','Orlando International (MCO)','Los Angeles (LAX)'];
+const FL_DEF={arr:{label:'Arrival Flight',title:'Destination Flight',sub:'Flight that lands you at your destination',air:'Arrival Airport',date:'Arrival Date',time:'Arrival Time'},
+ ret:{label:'Return Flight',title:'Return Home Flight',sub:'The flight that lands you back home',air:'Return Airport',date:'Return Date',time:'Return Time'}};
+function flOf(r){if(r.fl)return r.fl;const n=idN(r),fl={};const pd=(v,k)=>{const x=v&&v!=='—'?dtIso(v):'';if(!x)return uaAdd(k);const d=new Date(x+'T00:00');d.setDate(d.getDate()+(k<100?-(1+n%3):1+n%3));return uaIso(d)};const t=(h,m)=>String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
+ if(n%2===0)fl.arr={no:['TK','MS','UA','AA'][n%4]+' '+(1000+n%900),air:FL_AIR[n%6],date:pd(r.start,20+n%40),time:t(6+n%14,[0,15,30,45][n%4])};
+ if(n%3===0)fl.ret={no:['TK','MS','UA','AA'][(n+1)%4]+' '+(2000+n%900),air:FL_AIR[(n+3)%6],date:pd(r.end,110+n%40),time:t(8+n%12,[0,30][n%2])};
+ return r.fl=fl}
+const flFacts=(f,w)=>{const D=FL_DEF[w];return [['Flight Number',f.no],[D.air,f.air],[D.date,fcFmtDate(f.date)],[D.time,t12(f.time)]].filter(x=>x[1])};
+function flCell(r,w){const f=flOf(r)[w],D=FL_DEF[w];
+ if(!f?.date)return `<div class="fc fc-date" data-act="flEdit" data-id="${r.id}" data-w="${w}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Add ${esc(D.label)}"><span class="fc-empty">—</span><span class="fc-add">+ Add</span><span class="fc-aff">${FC_PEN}</span></div>`;
+ return `<div class="fc fc-date" data-act="flEdit" data-id="${r.id}" data-w="${w}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Edit ${esc(D.label)}"><span class="fc-v" data-flcard="${r.id}" data-w="${w}">${dtView(f.date,f.time)}</span><span class="fc-aff">${FC_PEN}</span></div>`}
+const flCols=()=>['arr','ret'].map(w=>({k:'fl_'+w,label:tA(FL_DEF[w].label),sort:1,w:230,fv:r=>flOf(r)[w]?.date||'',dv:r=>flOf(r)[w]?.date||'',r:r=>flCell(r,w)}));
+const flCardHtml=(f,w)=>`<div class="text-sm font-semibold text-grey-1000 mb-2">${esc(FL_DEF[w].label)}</div><div class="flex flex-col gap-1">${flFacts(f,w).map(([k,v])=>`<div class="flex items-start justify-between gap-3 text-xs"><span class="text-grey-600 shrink-0">${esc(k)}</span><span class="text-grey-1000 font-medium text-right">${esc(v)}</span></div>`).join('')}</div>`;
+let FLH=null;document.addEventListener('mouseover',e=>{const t=e.target.closest?.('[data-flcard]');if(!t){if(FLH){FLH.remove();FLH=null}return}if(FLH&&FLH._t===t)return;FLH?.remove();FLH=null;const r=findRow(t.dataset.flcard).row,w=t.dataset.w,f=r&&flOf(r)[w];if(!f?.date)return;
+ FLH=document.createElement('div');FLH.className='pl-hover pop2 p-3';FLH.style.width='280px';FLH.setAttribute('role','tooltip');FLH._t=t;FLH.innerHTML=flCardHtml(f,w);document.body.appendChild(FLH);const b=t.getBoundingClientRect();FLH.style.left=Math.max(8,Math.min(b.left,innerWidth-288))+'px';const top=b.bottom+6;FLH.style.top=(top+FLH.offsetHeight>innerHeight-8?b.top-FLH.offsetHeight-6:top)+'px'});
+document.addEventListener('focusin',e=>{const t=e.target.closest?.('.fc')?.querySelector?.('[data-flcard]');if(t)t.dispatchEvent(new MouseEvent('mouseover',{bubbles:true}));else if(FLH){FLH.remove();FLH=null}});
+function flDlg(r,w){const D=FL_DEF[w],cur=flOf(r)[w]||{};let st={no:cur.no||'',air:cur.air||'',date:cur.date||'',time:cur.time||''},err='';
+ const head=`<div class="flex items-center gap-3"><span class="w-11 h-11 rounded-full bg-primary-100 inline-flex items-center justify-center text-primary-1000 shrink-0">${vx('tc-flight-info',22)}</span><span class="min-w-0"><span class="block text-base font-medium text-grey-1000">${esc(D.title)}</span><span class="block text-sm text-grey-600">${esc(D.sub)}</span></span></div>`;
+ const draw=()=>{FLH?.remove();FLH=null;modal({drawer:1,title:D.label,wide:1,focus:0,body:`<div class="flex flex-col gap-4">${uaNote(esc(r.name))}<div class="card !rounded-xl p-4 flex flex-col gap-4">${head}
+  ${uaF('<span>Flight Number</span>',uaIn('text',st.no,'data-uf="flno" placeholder="e.g. TK 1234" maxlength="12"'))}
+  ${uaF(`<span>${esc(D.air)}</span>`,uaIn('text',st.air,'data-uf="flair" placeholder="Airport name or code" maxlength="80"'))}
+  ${uaGrid(uaF(`<span>${esc(D.date)} <span class="text-red-600" aria-hidden="true">*</span></span>`,uaIn('date',st.date,`data-uf="fldate" aria-required="true" ${err?'aria-invalid="true"':''}`)),uaF(`<span>${esc(D.time)}</span>`,uaIn('time',st.time,'data-uf="fltime"')))}
+  ${err?`<div class="text-xs text-red-600 -mt-2" role="alert">${esc(err)}</div>`:''}</div></div>`,
+  actions:[{label:'Cancel'},{label:'Confirm',cls:'btn-p',fn:()=>{st={no:uaVal('flno').trim(),air:uaVal('flair').trim(),date:uaVal('fldate'),time:uaVal('fltime')};
+   const any=st.no||st.air||st.time;if(!st.date&&any){err=`Enter the ${D.date.toLowerCase()}`;draw();throw 'keep'}
+   const fl=flOf(r),prev=fl[w]?{...fl[w]}:null;if(st.date)fl[w]=st;else delete fl[w];render();if(S.pv?.open)pvRender();
+   undoToast(st.date?`${D.label} saved for ${r.name}`:`${D.label} removed for ${r.name}`,()=>{if(prev)fl[w]=prev;else delete fl[w];render();if(S.pv?.open)pvRender()})}}]})};draw()}
 function pgCeDocs(){const k='ceDocs';
  const hd=d=>tA(d);
  const cols=[lc('name','Participant',paxName,240),lc('email','Email',r=>fc(r,'email'),230),lc('phone','Phone Number',r=>fc(r,'phone'),220),lc('assigned','Assigned to',asgC,190) /* 6 Dec */,lc('stage','Stage',r=>stageCell(r,k),190),
-  ...DOCS_P.map(d=>({k:'d_'+d,label:hd(d,0),w:150,fv:r=>docSt(r,d,0),r:r=>docCell(r,d,0)})),...DOCS_A.map(d=>({k:'a_'+d,label:hd(d,1),w:150,fv:r=>docSt(r,d,1),r:r=>docCell(r,d,1)})),lc('upd','Last update',updC,200),{k:'act',label:tA('Actions'),w:140,r:r=>actPax(r.id)}];
+  ...DOCS_P.map(d=>({k:'d_'+d,label:hd(d,0),w:150,fv:r=>docSt(r,d,0),r:r=>docCell(r,d,0)})),...DOCS_A.map(d=>({k:'a_'+d,label:hd(d,1),w:150,fv:r=>docSt(r,d,1),r:r=>docCell(r,d,1)})),...flCols(),lc('upd','Last update',updC,200),{k:'act',label:tA('Actions'),w:140,r:r=>actPax(r.id)}];
  const legend=``;
  return paxPage(k,'Documents',cols,legend)}
 
@@ -4297,7 +4340,7 @@ function pgKnowledge(){
 
 const ROUTES={notfound:pgNotFound,dashboard:pgDashboard,reminders:pgReminders,'all-placements':pgAllPlacements,'host-companies':pgAllPlacements,tasks:pgTasks,universities:pgUniversities,announcements:pgAnnouncements,'system-users':pgSysUsers,accounting:pgAccounting,commissions:pgCommissions,settings:pgSettings,'knowledge-center':pgKnowledge,leads:pgLeads,participants:pgParts,programs:pgProgs,profile:pgProfile,'create/info':stepInfo,'create/stages':stepStages,'create/application':stepApp,'create/documents':stepDocs,'core/creation':coreCreation,'core/application':coreApp,'core/documents':coreDocs};
 Object.keys(ROUTES).forEach(k=>{ROUTES['sa/'+k]=ROUTES[k]});ROUTES['sa/create/schools']=stepSchools;ROUTES['sa/catalog']=pgFrame;ROUTES['sa/finder']=pgFrame;ROUTES['brand-theme']=pgBrand;
-Object.assign(ROUTES,{lead:pgLead,'leads/follow-ups':pgFollow,programs:pgProgsEx,'sa/programs':pgProgsSa,applications:pgCeApps,placements:pgCePlace,tracker:pgCeTrack,documents:pgCeDocs,
+Object.assign(ROUTES,{lead:pgLead,'leads/follow-ups':pgFollow,programs:pgProgsEx,'sa/programs':pgProgsSa,applications:pgCeApps,'all-participants':pgCeAll,placements:pgCePlace,tracker:pgCeTrack,documents:pgCeDocs,
  'sa/applications':pgSaApps,'sa/school-applications':pgSaSch,'sa/documents':pgSaDocs,'sa/tracker':pgSaTrack,'sa/schools':pgSchools,'sa/majors':pgMajors});
 ['sa/leads','sa/lead','sa/leads/follow-ups','participants','sa/participants'].forEach(k=>delete ROUTES[k]);
 const REDIR={'sa/leads':'leads','sa/lead':'lead','sa/leads/follow-ups':'leads/follow-ups',participants:'applications','sa/participants':'sa/applications'};
@@ -4894,7 +4937,7 @@ const H={
  ceAppTab:(t)=>{Object.keys(PG).forEach(k=>PG[k]=1);S.ce.appTab=t.dataset.v;render();requestAnimationFrame(animRows)},cePlTab:(t)=>{Object.keys(PG).forEach(k=>PG[k]=1);S.ce.plTab=t.dataset.v;render();requestAnimationFrame(animRows)},
  saAppTab:(t)=>{Object.keys(PG).forEach(k=>PG[k]=1);S.sa.appTab=t.dataset.v;render();requestAnimationFrame(animRows)},fuTab:(t)=>{S.fuTab=t.dataset.v;render();requestAnimationFrame(animRows)},
  ceBoard:()=>{S.ce.board=!S.ce.board;render()},trkStage:(t)=>{Object.keys(PG).forEach(k=>PG[k]=1);S[t.dataset.k].stg=t.dataset.v;render();requestAnimationFrame(animRows)},cvDownload:(t)=>openMenu(t,[{label:'Download PDF',icon:'export'},{label:'Share Link',icon:'link'}],v=>toast(v+' (prototype)'),{right:1}),saBoard:()=>{S.sa.board=!S.sa.board;render()},
- savedViews:(t,e)=>{e?.stopPropagation?.();const sa=isSA(),k=(t.dataset.k&&t.dataset.k!=='${key}'?t.dataset.k:null)||{tracker:sa?'saTrack':'ceTrack',placements:'cePlace',documents:'ceDocs','leads/follow-ups':'follow',leads:'leads',applications:sa?'saApps':'ceApps','school-applications':'saSch',programs:sa?'progSa':'progEx',schools:'schools',majors:'majors'}[rb()]||rb();if($('.pop2[aria-label=Views]')){closePop();return}viewsPop(t,k)},
+ savedViews:(t,e)=>{e?.stopPropagation?.();const sa=isSA(),k=(t.dataset.k&&t.dataset.k!=='${key}'?t.dataset.k:null)||{tracker:sa?'saTrack':'ceTrack',placements:'cePlace',documents:'ceDocs','leads/follow-ups':'follow',leads:'leads',applications:sa?'saApps':'ceApps','all-participants':'ceAll','school-applications':'saSch',programs:sa?'progSa':'progEx',schools:'schools',majors:'majors'}[rb()]||rb();if($('.pop2[aria-label=Views]')){closePop();return}viewsPop(t,k)},
  viewMenu:(t,e)=>{e?.stopPropagation?.();if($('.pop2[aria-label=Views]')){closePop();return}viewsPop(t,t.dataset.k)},
  openPart:(t,e)=>{e?.stopPropagation?.();const id=ppFrom(t);if(id)S.ppId=id;go('profile')},
  openLead:(t,e)=>{e?.stopPropagation?.();navigate('lead/'+(t.dataset.id||S.leadId||S.leads[0].id))},goLeads:()=>navigate('leads'),
@@ -4936,6 +4979,7 @@ const H={
  dateAct:(t,e)=>{e?.stopPropagation?.();const r=docRec(t.dataset.id)||findRow(t.dataset.id).row;if(!r)return;if(t.getAttribute('aria-expanded')==='true'){closePop();return}datePop(t,r)},
  appSt:(t,e)=>{e?.stopPropagation?.();const r=findRow(t.dataset.id).row;if(!r)return;const f=appFld(r),prev=appStOf(r);openMenu(t,APP_STS.map(v=>({label:v})),v=>{if(v===prev)return;r[f]=v;render();S.pv.open&&pvRender();toast('Application status updated',{undo:()=>{r[f]=prev;render();S.pv.open&&pvRender()}})},{cur:prev,field:'application status'})},
  ceAppSt:(t,e)=>{e?.stopPropagation?.();const r=findRow(t.dataset.id).row;if(!r)return;const prev=r.status;openMenu(t,APP_STS.map(v=>({label:v})),v=>{if(v===prev)return;r.status=v;render();toast('Application status updated',{undo:()=>{r.status=prev;render()}})},{cur:prev,field:'application status'})},
+ flEdit:(t,e)=>{e?.stopPropagation?.();const r=findRow(t.dataset.id).row;if(r)flDlg(r,t.dataset.w)},
  invNew:(t,e)=>{e?.stopPropagation?.();const r=docRec(t.dataset.id)||findRow(t.dataset.id).row;if(r)invDlg(r)},
  payAdd:(t,e)=>{e?.stopPropagation?.();const r=docRec(t.dataset.id)||findRow(t.dataset.id).row;if(r)payDlg(r)},
  plAssign1:(t,e)=>{e?.stopPropagation?.();plAssignDlg([t.dataset.id])},
@@ -5444,7 +5488,7 @@ function resetWiz(){const keepHint=S.wiz.coreHint;S.wiz=structuredClone(WIZ0);S.
 document.addEventListener('click',e=>{if(!document.body.classList.contains('m-open'))return;if(e.target.closest('#m-scrim')||(e.target.closest('#menu-tabs a[href^="#"]')&&!e.target.closest('[data-act=menuChev],[data-act=menuGroup]')))document.body.classList.remove('m-open')});
 window.addEventListener('resize',()=>{if(innerWidth>767)document.body.classList.remove('m-open')});
 /* ---- Program switcher (live behaviour: search + radio cards + expand to "All Programs" drawer with Default) */
-const PS_KEY={applications:'ceApps',placements:'cePlace',tracker:'ceTrack',documents:'ceDocs','sa/applications':'saApps','sa/school-applications':'saSch','sa/tracker':'saTrack'};
+const PS_KEY={applications:'ceApps','all-participants':'ceAll',placements:'cePlace',tracker:'ceTrack',documents:'ceDocs','sa/applications':'saApps','sa/school-applications':'saSch','sa/tracker':'saTrack'};
 const DEFP=(()=>{try{return JSON.parse(localStorage.getItem('ticlick.defProg')||'{}')}catch(e){return {}}})();
 const psRadio=on=>`<span class="w-4 h-4 rounded-full border ${on?'border-primary-1000':'border-grey-300'} inline-flex items-center justify-center shrink-0">${on?'<span class="w-2 h-2 rounded-full bg-primary-1000"></span>':''}</span>`;
 const psCard=(p,on,n)=>`<button type="button" class="ps-card w-full min-h-11 px-3 py-2.5 rounded-xl border flex items-center gap-3 text-left text-sm ${on?'border-primary-1000 bg-primary-50 text-grey-1000 font-medium':'border-primary-200 text-grey-800 hover:bg-primary-50'}" data-p="${esc(p)}" role="radio" aria-checked="${on}">${psRadio(on)}<span class="flex-1 min-w-0 truncate">${esc(p)}</span>${n!=null?`<span class="text-xs text-grey-500 shrink-0">${n}</span>`:''}</button>`;

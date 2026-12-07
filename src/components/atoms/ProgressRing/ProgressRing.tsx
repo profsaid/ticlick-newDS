@@ -28,7 +28,8 @@ export function ProgressRing({ percent, color = 'var(--c-primary-1000)' }: Progr
         <circle cx="15" cy="15" r={R} fill="none" stroke="var(--raw-ede9f5)" strokeWidth="3" />
         <circle
           cx="15" cy="15" r={R} fill="none" stroke={color} strokeWidth="3" strokeLinecap="round"
-          strokeDasharray={`${((C * percent) / 100).toFixed(1)} ${C.toFixed(1)}`} transform="rotate(-90 15 15)"
+          strokeDasharray={`${((C * percent) / 100).toFixed(1)} ${C.toFixed(1)}`}
+          style={{ transform: 'rotate(-90deg)', transformOrigin: '15px 15px', transformBox: 'view-box' }}
         />
       </svg>
       <b>{percent}</b>

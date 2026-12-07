@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 root = pathlib.Path(__file__).resolve().parents[3]
 out = root / "src/pages/fixtures"
 ROUTES = ("reminders:All|reminders all-placements host-companies tasks universities announcements system-users:Staff system-users:Partners system-users:Roles "
-          "dashboard:Employee accounting:Invoices accounting:Payments accounting:Products commissions applications placements tracker documents sa/programs programs sa/applications sa/school-applications sa/documents sa/tracker sa/schools sa/majors").split()
+          "dashboard:Employee accounting:Invoices accounting:Payments accounting:Products commissions applications all-participants placements tracker documents sa/programs programs sa/applications sa/school-applications sa/documents sa/tracker sa/schools sa/majors").split()
 JS = r"""
 (opts)=>{
 const T=s=>(s||'').replace(/\s+/g,' ').trim();
@@ -16,6 +16,7 @@ function desc(td){
   if(!f) return t&&t!=='—'?{k:'txt',t}:{k:'dash'};
   const c=f.className&&f.className.baseVal===undefined?f.className:'';
   const q=s=>td.querySelector(s);
+  if(f.matches('.fc')&&f.dataset.act==='flEdit'){const w=f.dataset.w,fl=flOf(findRow(f.dataset.id).row)[w]||null;return {k:'flight',id:f.dataset.id,w,fl}}
   if(f.matches('.fc')){const fc=f.dataset.fc,lab=(f.getAttribute('aria-label')||'').replace(/^(Edit|Copy) /,'').replace(/ [^ ]*@.*$/,'').replace(/ \+?\d[\d ]*$/,'');
     const ty=(c.match(/fc-(dd|single|multi|short|date|country|phone|long|num|link|email)\b/)||[])[1]||'single';
     const v=q('.fc-v')?T(q('.fc-v').innerText):'';

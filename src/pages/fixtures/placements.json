@@ -143,6 +143,20 @@
 "ico": "calendar"
 },
 {
+"label": "Arrival Flight",
+"w": 230,
+"sort": true,
+"dot": "",
+"ico": "tc-flight-info"
+},
+{
+"label": "Return Flight",
+"w": 230,
+"sort": true,
+"dot": "",
+"ico": "tc-flight-info"
+},
+{
 "label": "Wage",
 "w": 127,
 "sort": true,
@@ -316,6 +330,28 @@
 "t": "–"
 },
 {
+"k": "flight",
+"id": "PX0",
+"w": "arr",
+"fl": {
+"no": "TK 1000",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "06:00"
+}
+},
+{
+"k": "flight",
+"id": "PX0",
+"w": "ret",
+"fl": {
+"no": "MS 2000",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "08:00"
+}
+},
+{
 "k": "dash",
 "t": "–"
 },
@@ -486,6 +522,23 @@
 "k": "txt",
 "t": "20 Sep 2027",
 "cls": "cell"
+},
+{
+"k": "flight",
+"id": "PX10",
+"w": "arr",
+"fl": {
+"no": "UA 1010",
+"air": "Orlando International (MCO)",
+"date": "2027-05-29",
+"time": "16:30"
+}
+},
+{
+"k": "flight",
+"id": "PX10",
+"w": "ret",
+"fl": null
 },
 {
 "k": "txt",
@@ -663,6 +716,23 @@
 "cls": "cell"
 },
 {
+"k": "flight",
+"id": "PX20",
+"w": "arr",
+"fl": {
+"no": "TK 1020",
+"air": "Chicago O’Hare (ORD)",
+"date": "2027-05-28",
+"time": "12:00"
+}
+},
+{
+"k": "flight",
+"id": "PX20",
+"w": "ret",
+"fl": null
+},
+{
 "k": "txt",
 "t": "$16/hour",
 "cls": "cell"
@@ -838,6 +908,28 @@
 "cls": "cell"
 },
 {
+"k": "flight",
+"id": "PX30",
+"w": "arr",
+"fl": {
+"no": "UA 1030",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "08:30"
+}
+},
+{
+"k": "flight",
+"id": "PX30",
+"w": "ret",
+"fl": {
+"no": "AA 2030",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "14:00"
+}
+},
+{
 "k": "txt",
 "t": "$14/hour",
 "cls": "cell"
@@ -1006,6 +1098,23 @@
 {
 "k": "dash",
 "t": "–"
+},
+{
+"k": "flight",
+"id": "PX40",
+"w": "arr",
+"fl": {
+"no": "TK 1040",
+"air": "Orlando International (MCO)",
+"date": "2027-05-29",
+"time": "18:00"
+}
+},
+{
+"k": "flight",
+"id": "PX40",
+"w": "ret",
+"fl": null
 },
 {
 "k": "dash",
@@ -1178,6 +1287,23 @@
 "k": "txt",
 "t": "20 Sep 2027",
 "cls": "cell"
+},
+{
+"k": "flight",
+"id": "PX50",
+"w": "arr",
+"fl": {
+"no": "UA 1050",
+"air": "Chicago O’Hare (ORD)",
+"date": "2027-05-28",
+"time": "14:30"
+}
+},
+{
+"k": "flight",
+"id": "PX50",
+"w": "ret",
+"fl": null
 },
 {
 "k": "txt",
@@ -1356,6 +1482,28 @@
 "cls": "cell"
 },
 {
+"k": "flight",
+"id": "PX60",
+"w": "arr",
+"fl": {
+"no": "TK 1060",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "10:00"
+}
+},
+{
+"k": "flight",
+"id": "PX60",
+"w": "ret",
+"fl": {
+"no": "MS 2060",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "08:00"
+}
+},
+{
 "k": "txt",
 "t": "$14/hour",
 "cls": "cell"
@@ -1530,6 +1678,23 @@
 "cls": "cell"
 },
 {
+"k": "flight",
+"id": "PX70",
+"w": "arr",
+"fl": {
+"no": "UA 1070",
+"air": "Orlando International (MCO)",
+"date": "2027-05-29",
+"time": "06:30"
+}
+},
+{
+"k": "flight",
+"id": "PX70",
+"w": "ret",
+"fl": null
+},
+{
 "k": "txt",
 "t": "$18/hour",
 "cls": "cell"
@@ -1698,6 +1863,23 @@
 {
 "k": "dash",
 "t": "–"
+},
+{
+"k": "flight",
+"id": "PX80",
+"w": "arr",
+"fl": {
+"no": "TK 1080",
+"air": "Chicago O’Hare (ORD)",
+"date": "2027-05-28",
+"time": "16:00"
+}
+},
+{
+"k": "flight",
+"id": "PX80",
+"w": "ret",
+"fl": null
 },
 {
 "k": "dash",
@@ -1871,6 +2053,28 @@
 "k": "txt",
 "t": "20 Sep 2027",
 "cls": "cell"
+},
+{
+"k": "flight",
+"id": "PX90",
+"w": "arr",
+"fl": {
+"no": "UA 1090",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "12:30"
+}
+},
+{
+"k": "flight",
+"id": "PX90",
+"w": "ret",
+"fl": {
+"no": "AA 2090",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "14:00"
+}
 },
 {
 "k": "txt",
@@ -2048,6 +2252,23 @@
 "cls": "cell"
 },
 {
+"k": "flight",
+"id": "PX100",
+"w": "arr",
+"fl": {
+"no": "TK 1100",
+"air": "Orlando International (MCO)",
+"date": "2027-05-29",
+"time": "08:00"
+}
+},
+{
+"k": "flight",
+"id": "PX100",
+"w": "ret",
+"fl": null
+},
+{
 "k": "txt",
 "t": "$18/hour",
 "cls": "cell"
@@ -2222,6 +2443,23 @@
 "cls": "cell"
 },
 {
+"k": "flight",
+"id": "PX110",
+"w": "arr",
+"fl": {
+"no": "UA 1110",
+"air": "Chicago O’Hare (ORD)",
+"date": "2027-05-28",
+"time": "18:30"
+}
+},
+{
+"k": "flight",
+"id": "PX110",
+"w": "ret",
+"fl": null
+},
+{
 "k": "txt",
 "t": "$16/hour",
 "cls": "cell"
@@ -2390,6 +2628,28 @@
 {
 "k": "dash",
 "t": "–"
+},
+{
+"k": "flight",
+"id": "PX120",
+"w": "arr",
+"fl": {
+"no": "TK 1120",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "14:00"
+}
+},
+{
+"k": "flight",
+"id": "PX120",
+"w": "ret",
+"fl": {
+"no": "MS 2120",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "08:00"
+}
 },
 {
 "k": "dash",
@@ -2562,6 +2822,23 @@
 "k": "txt",
 "t": "20 Sep 2027",
 "cls": "cell"
+},
+{
+"k": "flight",
+"id": "PX130",
+"w": "arr",
+"fl": {
+"no": "UA 1130",
+"air": "Orlando International (MCO)",
+"date": "2027-05-29",
+"time": "10:30"
+}
+},
+{
+"k": "flight",
+"id": "PX130",
+"w": "ret",
+"fl": null
 },
 {
 "k": "txt",
@@ -2739,6 +3016,23 @@
 "cls": "cell"
 },
 {
+"k": "flight",
+"id": "PX140",
+"w": "arr",
+"fl": {
+"no": "TK 1140",
+"air": "Chicago O’Hare (ORD)",
+"date": "2027-05-28",
+"time": "06:00"
+}
+},
+{
+"k": "flight",
+"id": "PX140",
+"w": "ret",
+"fl": null
+},
+{
 "k": "txt",
 "t": "$16/hour",
 "cls": "cell"
@@ -2914,6 +3208,28 @@
 "cls": "cell"
 },
 {
+"k": "flight",
+"id": "PX150",
+"w": "arr",
+"fl": {
+"no": "UA 1150",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "16:30"
+}
+},
+{
+"k": "flight",
+"id": "PX150",
+"w": "ret",
+"fl": {
+"no": "AA 2150",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "14:00"
+}
+},
+{
 "k": "txt",
 "t": "$14/hour",
 "cls": "cell"
@@ -3082,6 +3398,23 @@
 {
 "k": "dash",
 "t": "–"
+},
+{
+"k": "flight",
+"id": "PX160",
+"w": "arr",
+"fl": {
+"no": "TK 1160",
+"air": "Orlando International (MCO)",
+"date": "2027-05-29",
+"time": "12:00"
+}
+},
+{
+"k": "flight",
+"id": "PX160",
+"w": "ret",
+"fl": null
 },
 {
 "k": "dash",
@@ -3254,6 +3587,23 @@
 "k": "txt",
 "t": "20 Sep 2027",
 "cls": "cell"
+},
+{
+"k": "flight",
+"id": "PX170",
+"w": "arr",
+"fl": {
+"no": "UA 1170",
+"air": "Chicago O’Hare (ORD)",
+"date": "2027-05-28",
+"time": "08:30"
+}
+},
+{
+"k": "flight",
+"id": "PX170",
+"w": "ret",
+"fl": null
 },
 {
 "k": "txt",
@@ -3432,6 +3782,28 @@
 "cls": "cell"
 },
 {
+"k": "flight",
+"id": "PX180",
+"w": "arr",
+"fl": {
+"no": "TK 1180",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "18:00"
+}
+},
+{
+"k": "flight",
+"id": "PX180",
+"w": "ret",
+"fl": {
+"no": "MS 2180",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "08:00"
+}
+},
+{
 "k": "txt",
 "t": "$14/hour",
 "cls": "cell"
@@ -3606,6 +3978,23 @@
 "cls": "cell"
 },
 {
+"k": "flight",
+"id": "PX190",
+"w": "arr",
+"fl": {
+"no": "UA 1190",
+"air": "Orlando International (MCO)",
+"date": "2027-05-29",
+"time": "14:30"
+}
+},
+{
+"k": "flight",
+"id": "PX190",
+"w": "ret",
+"fl": null
+},
+{
 "k": "txt",
 "t": "$18/hour",
 "cls": "cell"
@@ -3774,6 +4163,23 @@
 {
 "k": "dash",
 "t": "–"
+},
+{
+"k": "flight",
+"id": "PX200",
+"w": "arr",
+"fl": {
+"no": "TK 1200",
+"air": "Chicago O’Hare (ORD)",
+"date": "2027-05-28",
+"time": "10:00"
+}
+},
+{
+"k": "flight",
+"id": "PX200",
+"w": "ret",
+"fl": null
 },
 {
 "k": "dash",
@@ -3947,6 +4353,28 @@
 "k": "txt",
 "t": "20 Sep 2027",
 "cls": "cell"
+},
+{
+"k": "flight",
+"id": "PX210",
+"w": "arr",
+"fl": {
+"no": "UA 1210",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "06:30"
+}
+},
+{
+"k": "flight",
+"id": "PX210",
+"w": "ret",
+"fl": {
+"no": "AA 2210",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "14:00"
+}
 },
 {
 "k": "txt",
@@ -4124,6 +4552,23 @@
 "cls": "cell"
 },
 {
+"k": "flight",
+"id": "PX220",
+"w": "arr",
+"fl": {
+"no": "TK 1220",
+"air": "Orlando International (MCO)",
+"date": "2027-05-29",
+"time": "16:00"
+}
+},
+{
+"k": "flight",
+"id": "PX220",
+"w": "ret",
+"fl": null
+},
+{
 "k": "txt",
 "t": "$18/hour",
 "cls": "cell"
@@ -4298,6 +4743,23 @@
 "cls": "cell"
 },
 {
+"k": "flight",
+"id": "PX230",
+"w": "arr",
+"fl": {
+"no": "UA 1230",
+"air": "Chicago O’Hare (ORD)",
+"date": "2027-05-28",
+"time": "12:30"
+}
+},
+{
+"k": "flight",
+"id": "PX230",
+"w": "ret",
+"fl": null
+},
+{
 "k": "txt",
 "t": "$16/hour",
 "cls": "cell"
@@ -4466,6 +4928,28 @@
 {
 "k": "dash",
 "t": "–"
+},
+{
+"k": "flight",
+"id": "PX240",
+"w": "arr",
+"fl": {
+"no": "TK 1240",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "08:00"
+}
+},
+{
+"k": "flight",
+"id": "PX240",
+"w": "ret",
+"fl": {
+"no": "MS 2240",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "08:00"
+}
 },
 {
 "k": "dash",

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { DropdownMenu } from '@/components/molecules/DropdownMenu';
+import { GROUPS } from '@/components/organisms/SideMenu';
 import { SubPageDropdown } from './SubPageDropdown';
 
 const meta = {
@@ -30,6 +31,23 @@ export const WithMenu: Story = {
           <SubPageDropdown {...a} open={open} onClick={() => setOpen(!open)} />
         </span>
         <DropdownMenu items={['Tracker', 'Documents', 'Schools applications', 'Applications']} current="Applications" anchor={anchor} open={open && !!anchor} onClose={() => setOpen(false)} onPick={() => setOpen(false)} />
+      </div>
+    );
+  },
+};
+
+/** Cultural Exchange: the switcher lists All Participants after Applications (7 Dec). The side menu does not list it; it keeps Applications lit. */
+export const CulturalExchangeMenu: Story = {
+  args: { label: 'All Participants', group: 'Cultural Exchange' },
+  render: (a) => {
+    const [anchor, setAnchor] = useState<HTMLElement | null>(null);
+    const [open, setOpen] = useState(true);
+    return (
+      <div style={{ height: 260 }}>
+        <span ref={setAnchor as never} style={{ display: 'inline-block' }}>
+          <SubPageDropdown {...a} open={open} onClick={() => setOpen(!open)} />
+        </span>
+        <DropdownMenu items={GROUPS.ce.subs.map((x) => x[1])} current="All Participants" anchor={anchor} open={open && !!anchor} onClose={() => setOpen(false)} onPick={() => setOpen(false)} />
       </div>
     );
   },

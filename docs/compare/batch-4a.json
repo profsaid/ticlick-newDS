@@ -1,0 +1,552 @@
+[
+ {
+  "story": "molecules-emptystate--no-notes-yet",
+  "proto": "`<div style=\"width:640px\"><div class=\"card !rounded-xl\">${emptyT('No notes yet','Add a note, with an optional follow-up date.')}</div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-emptystate--no-tasks-yet",
+  "proto": "`<div style=\"width:640px\"><div class=\"card !rounded-xl\">${emptyT('No tasks yet','Add a task for this lead.')}</div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-emptystate--no-placements-yet",
+  "proto": "`<div style=\"width:640px\"><div class=\"card !rounded-xl\">${emptyT('No placements yet','Create a placement to assign a host company.')}</div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-emptystate--no-results",
+  "proto": "`<div style=\"width:640px\"><div class=\"tbl-empty py-16 flex flex-col items-center gap-2 text-center fade-in\"><div class=\"w-14 h-14 rounded-full bg-primary-100 flex items-center justify-center text-primary-1000\">${ic('search',24)}</div><div class=\"text-base font-semibold text-grey-1000\">No results for “zzz”</div><div class=\"text-sm text-grey-600\">Check the spelling or try another word.</div><div class=\"flex gap-2 mt-2\"><button class=\"btn btn-w h-10 px-4\">Clear search</button></div></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-emptystate--no-results-with-filters",
+  "proto": "`<div style=\"width:640px\"><div class=\"tbl-empty py-16 flex flex-col items-center gap-2 text-center fade-in\"><div class=\"w-14 h-14 rounded-full bg-primary-100 flex items-center justify-center text-primary-1000\">${ic('search',24)}</div><div class=\"text-base font-semibold text-grey-1000\">No results for “zzz”</div><div class=\"text-sm text-grey-600\">Check the spelling, or clear the filters — they are on too.</div><div class=\"flex gap-2 mt-2\"><button class=\"btn btn-w h-10 px-4\">Clear search</button><button class=\"btn btn-w h-10 px-4\">Clear filters</button></div></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-emptystate--no-records-match-these-filters",
+  "proto": "`<div style=\"width:640px\"><div class=\"tbl-empty py-16 flex flex-col items-center gap-2 text-center fade-in\"><div class=\"w-14 h-14 rounded-full bg-primary-100 flex items-center justify-center text-primary-1000\">${ic('search',24)}</div><div class=\"text-base font-semibold text-grey-1000\">No records match these filters</div><div class=\"text-sm text-grey-600\">Change or clear the filters to see more.</div><div class=\"flex gap-2 mt-2\"><button class=\"btn btn-w h-10 px-4\">Clear filters</button></div></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-emptystate--nothing-here-yet",
+  "proto": "`<div style=\"width:640px\"><div class=\"py-16 flex flex-col items-center gap-2 text-center fade-in\"><div class=\"w-14 h-14 rounded-full bg-primary-100 flex items-center justify-center text-primary-1000\">${ic('note',24)}</div><div class=\"text-base font-semibold text-grey-1000\">Nothing here yet</div><div class=\"text-sm text-grey-600\">Records added to this list will appear here.</div></div></div>`",
+  "mismatch": 0.0,
+  "note": "prototype uses the `py-16` block without `tbl-empty` here; the story adds `tbl-empty` (same look)."
+ },
+ {
+  "story": "molecules-emptystate--no-stages-yet",
+  "proto": "`<div style=\"width:640px\"><div class=\"wcard py-16 flex flex-col items-center gap-2 text-center\"><div class=\"w-14 h-14 rounded-full bg-primary-100 flex items-center justify-center\">${ic('layers',24,'#5B31AA')}</div><div class=\"font-semibold text-grey-1000\">No stages yet</div><div class=\"text-sm text-grey-600 max-w-[420px]\">Stages are the steps your participants go through in this program. Add your first stage to start building the journey.</div><button class=\"btn btn-p h-11 px-4 mt-2\">${ic('plus',16,'currentColor',2)}Add Stage</button></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-emptystate--no-upcoming-meeting-found",
+  "proto": "`<div style=\"width:640px\"><div class=\"card py-14 flex flex-col items-center gap-2 text-center\"><div class=\"w-14 h-14 rounded-full bg-primary-100 flex items-center justify-center\">${ic('calendar',24,'#5B31AA')}</div><div class=\"font-semibold text-grey-1000\">No upcoming meeting found!</div><button class=\"btn btn-p h-9 px-4 mt-1 !text-sm\">${ic('plus',16,'#fff')}Add Appointment</button></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-emptystate--no-meeting-in-date-range",
+  "proto": "`<div style=\"width:640px\"><div class=\"card py-14 flex flex-col items-center gap-2 text-center\"><div class=\"w-14 h-14 rounded-full bg-primary-100 flex items-center justify-center\">${ic('calendar',24,'#5B31AA')}</div><div class=\"font-semibold text-grey-1000\">No upcoming meeting found!</div><div class=\"text-sm text-grey-600\">Nothing in the selected date range.</div><button class=\"btn btn-w h-9 px-4 mt-1 !text-sm\">Clear date range</button></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-emptystate--no-notifications-yet",
+  "proto": "`<div style=\"width:360px;height:420px;display:flex;flex-direction:column\">${NTF_EMPTY}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-emptystate--visa-stage-locked",
+  "proto": "`<div style=\"width:1000px\"><div class=\"py-16 flex flex-col items-center text-center\"><div class=\"relative w-[140px] h-[140px] rounded-full flex items-center justify-center\" style=\"background:#FFF2E5\"><span class=\"w-14 h-14 rounded-xl bg-secondary-1000 flex items-center justify-center\"><svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 11V7a4 4 0 0 1 8 0v4\"/><circle cx=\"12\" cy=\"16\" r=\"1.4\" fill=\"#fff\"/></svg></span><span class=\"absolute -top-1 right-2 text-grey-300\">✦</span><span class=\"absolute bottom-6 -left-1 text-grey-300 text-xs\">✦</span></div><div class=\"text-base font-semibold text-grey-1000 mt-4\">Visa stage hasn’t been unlocked yet</div><div class=\"text-sm text-grey-700 max-w-[340px] mt-1\">This stage is currently unavailable to the student. Unlock it when you’re ready for them to proceed.</div><button class=\"btn btn-p h-10 px-4 mt-3\">Unlock Stage</button></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-banner--hint",
+  "proto": "`<div style=\"width:720px\">${hintBox('Add a stage first. Rules and reminders belong to a stage.')}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-banner--success-approved",
+  "proto": "`<div style=\"width:720px\"><div class=\"rounded-xl bg-green-50 border border-green-100 px-4 py-3 mb-4 flex items-center gap-3\">${ic('tickCircle',20,'#0E9F6E')}<div class=\"flex-1 text-sm\"><div class=\"font-medium text-green-800\">Approved by Saeed Gamal · 5 days ago</div><div class=\"text-green-800/80\">All 3 school applications are approved, and any the student adds later with the same application.</div></div><button class=\"btn btn-w h-9 px-3 !text-sm\">Revoke approval</button></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-banner--danger-rejected",
+  "proto": "`<div style=\"width:720px\"><div class=\"rounded-xl bg-red-50 border border-red-100 px-4 py-3 mb-4 flex items-center gap-3\">${ic('closeC',20,'#E02424')}<div class=\"flex-1 text-sm\"><div class=\"font-medium text-red-700\">Rejected by Saeed Gamal · 3 days ago</div><div class=\"text-grey-800\">Does not meet requirements</div></div><button class=\"btn btn-w h-9 px-3 !text-sm\">Reopen review</button></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-banner--danger-alert",
+  "proto": "`<div style=\"width:720px\"><div class=\"mt-4 rounded-xl bg-red-50 border border-red-100 px-4 py-3 text-sm text-red-700 flex items-center gap-2\">${ic('info',18,'#E02424')}1,605 failed reminders need attention — resend to avoid missed follow-ups.<button class=\"ml-auto font-medium underline\">Failed Reminders</button></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-banner--success-strip",
+  "proto": "`<div style=\"width:720px\"><div class=\"rounded-xl bg-green-50 border-green-100 text-green-800 border px-3 py-2.5 text-sm\">Approved by Saeed Gamal · 5 days ago</div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-banner--danger-strip",
+  "proto": "`<div style=\"width:720px\"><div class=\"rounded-xl bg-red-50 border-red-100 text-red-700 border px-3 py-2.5 text-sm\">Rejected · Does not meet requirements</div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-statcard--value-and-sub",
+  "proto": "`<div style=\"width:260px\">${npKpi('Total Leads','1,500','+12% vs last month','profile-2user')}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-statcard--value-only",
+  "proto": "`<div style=\"width:260px\">${npKpi('Participants','350','','profile-2user')}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-statcard--without-icon",
+  "proto": "`<div style=\"width:260px\">${npKpi('Total Leads','1,500','+12% vs last month','')}</div>`",
+  "mismatch": 0.0,
+  "note": "prototype always draws the icon tile; the story with no `icon` omits it (tile is near-white, so the compare does not see it)."
+ },
+ {
+  "story": "molecules-statcard--pending-tone",
+  "proto": "`<div style=\"width:260px\">${npKpi('Pending','12','','clock')}</div>`",
+  "mismatch": 0.37,
+  "note": "0.4 %: `clock` icon anti-aliasing only."
+ },
+ {
+  "story": "molecules-statcard--group",
+  "proto": "`<div style=\"width:880px\">${statCards([['Pending',12,'DOCUMENTS'],['Approved',48,'DOCUMENTS'],['Rejected',3,'DOCUMENTS'],['Not uploaded',9,'DOCUMENTS']])}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-statcard--group-primary",
+  "proto": "`<div style=\"width:880px\">${statCards([['In progress',14,'APPLICATIONS'],['Under review',9,'APPLICATIONS'],['Pending approval',5,'APPLICATIONS'],['Approved',21,'APPLICATIONS']])}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-barlist--coloured-rows",
+  "proto": "`<div style=\"width:400px\"><div class=\"flex flex-col gap-3\">${npBars([['Upper Intermediate',140,'#5B31AA'],['Intermediate',101,'#8C6FC3'],['Advanced',36,'#AD98D4'],['Lower Intermediate',25,'#FD8100'],['Beginner',4,'#FEC080']],140)}</div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-barlist--default-tone",
+  "proto": "`<div style=\"width:400px\"><div class=\"flex flex-col gap-3\">${npBars([['No Answer',742],['Qualified',246],['Contacted',231],['Enrolled',26,'#0E9F6E']],742)}</div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-barlist--legend",
+  "proto": "`<div style=\"width:400px\">${legend([['#0E9F6E','Qualified','150 (50%)'],['#FDBA8C','Contacted','400 (30%)'],['#F05252','Not Qualified','250 (20%)']])}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-gauge--leads-status",
+  "proto": "`<div style=\"width:360px\">${gauge([{p:50,c:'#0E9F6E'},{p:20,c:'#F05252'},{p:30,c:'#FDBA8C'}])}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-gauge--leads-sources",
+  "proto": "`<div style=\"width:360px\">${gauge([{p:50,c:'#5B31AA'},{p:20,c:'#3F83F8'},{p:30,c:'#FD8100'}])}</div>`",
+  "mismatch": 0.14
+ },
+ {
+  "story": "molecules-gauge--with-legend-in-card",
+  "proto": "`<div style=\"width:360px\">${dcard(ic('flame',24,'#5B31AA',1.8),'Leads Status',gauge([{p:50,c:'#0E9F6E'},{p:20,c:'#F05252'},{p:30,c:'#FDBA8C'}])+legend([['#0E9F6E','Qualified','150 (50%)'],['#FDBA8C','Contacted','400 (30%)'],['#F05252','Not Qualified','250 (20%)']]))}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-card--plain",
+  "proto": "`<div style=\"width:420px\"><div class=\"card p-4\"><div class=\"text-sm text-grey-900\">Card content</div></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-card--wcard",
+  "proto": "`<div style=\"width:420px\"><div class=\"wcard p-4\"><div class=\"text-sm text-grey-900\">Card content</div></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-card--titled",
+  "proto": "`<div style=\"width:420px\">${npCard('English Level','<div class=\"text-sm text-grey-900\">Card content</div>')}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-card--titled-with-right-action",
+  "proto": "`<div style=\"width:420px\">${npCard('Need Attention','<div class=\"text-sm text-grey-900\">Card content</div>','<button class=\"btn btn-w h-8 px-3 !text-xs\">View all</button>')}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-card--dashboard",
+  "proto": "`<div style=\"width:420px\">${dcard(ic('flame',24,'#5B31AA',1.8),'Lead Priority','<div class=\"text-sm text-grey-900\">Card content</div>')}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-card--field",
+  "proto": "`<div style=\"width:420px\">${fcard('Full name','<div class=\"text-sm text-grey-900\">Card content</div>')}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-collapsiblepanel--open",
+  "proto": "`<div style=\"width:360px\">${panel('Fixed Questions','<div class=\"shrink-0 text-sm text-grey-900\">Full name</div><div class=\"shrink-0 text-sm text-grey-900\">Date of birth</div><div class=\"shrink-0 text-sm text-grey-900\">Nationality</div><div class=\"shrink-0 text-sm text-grey-900\">Passport number</div>',0,0)}</div>`",
+  "mismatch": 0.1,
+  "note": "prototype `PANEL_TIPS` adds the ⓘ for this title; the story has no `tip` (see WithInfoTip for the ⓘ)."
+ },
+ {
+  "story": "molecules-collapsiblepanel--closed",
+  "proto": "`<div style=\"width:360px\">${(S.pcol['Fixed Questions']=1,panel('Fixed Questions','<div class=\"shrink-0 text-sm text-grey-900\">Full name</div><div class=\"shrink-0 text-sm text-grey-900\">Date of birth</div><div class=\"shrink-0 text-sm text-grey-900\">Nationality</div><div class=\"shrink-0 text-sm text-grey-900\">Passport number</div>',0,0))}</div>`",
+  "mismatch": 0.38
+ },
+ {
+  "story": "molecules-collapsiblepanel--with-info-tip",
+  "proto": "`<div style=\"width:360px\">${panel('Fixed Questions','<div class=\"shrink-0 text-sm text-grey-900\">Full name</div><div class=\"shrink-0 text-sm text-grey-900\">Date of birth</div><div class=\"shrink-0 text-sm text-grey-900\">Nationality</div><div class=\"shrink-0 text-sm text-grey-900\">Passport number</div>',0,0)}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-collapsiblepanel--with-search-button",
+  "proto": "`<div style=\"width:360px\">${panel('Fixed Questions','<div class=\"shrink-0 text-sm text-grey-900\">Full name</div><div class=\"shrink-0 text-sm text-grey-900\">Date of birth</div><div class=\"shrink-0 text-sm text-grey-900\">Nationality</div><div class=\"shrink-0 text-sm text-grey-900\">Passport number</div>',1,1)}</div>`",
+  "mismatch": 0.1,
+  "note": "prototype adds the ⓘ tip for this title; the story has none."
+ },
+ {
+  "story": "molecules-collapsiblepanel--search-open",
+  "proto": "`<div style=\"width:360px\">${(S.psr['Fixed Questions']='',panel('Fixed Questions','<div class=\"shrink-0 text-sm text-grey-900\">Full name</div><div class=\"shrink-0 text-sm text-grey-900\">Date of birth</div><div class=\"shrink-0 text-sm text-grey-900\">Nationality</div><div class=\"shrink-0 text-sm text-grey-900\">Passport number</div>',1,1))}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-collapsiblepanel--searchable-list",
+  "proto": "`<div style=\"width:360px\">${lpanel('Custom Questions',[['Full name'],['Date of birth'],['Nationality'],['Passport number']],it=>'<div class=\"text-sm text-grey-900\">'+it[0]+'</div>')}</div>`",
+  "mismatch": 0.1,
+  "note": "prototype adds the ⓘ tip for \"Custom Questions\"; the story has none."
+ },
+ {
+  "story": "molecules-collapsiblepanel--with-hint",
+  "proto": "`<div style=\"width:360px\">${lpanel('Content',[['Add Rule']],it=>'<div class=\"text-sm\">'+it[0]+'</div>',hintBox('Add a stage first. Rules and reminders belong to a stage.'))}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-infofield--stacked",
+  "proto": "`<div style=\"width:320px\"><div class=\"min-w-0\"><div class=\"text-xs text-grey-600\">Assigned to</div><div class=\"text-sm font-medium text-grey-1000 truncate\">Mohamed Ali</div></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-infofield--stacked-empty",
+  "proto": "`<div style=\"width:320px\"><div class=\"min-w-0\"><div class=\"text-xs text-grey-600\">Partner</div><div class=\"text-sm font-medium text-grey-1000 truncate\">—</div></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-infofield--row",
+  "proto": "`<div style=\"width:320px\"><div class=\"flex items-center justify-between gap-3 text-sm py-1\"><span class=\"text-grey-600 shrink-0\">Source</span><div class=\"pv-fc\">Instagram Ads</div></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-infofield--detail",
+  "proto": "`<div style=\"width:320px\"><div><div class=\"text-sm text-grey-600\">Nationality</div><div class=\"text-sm font-medium text-grey-1000\">Egyptian</div></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-infofield--detail-empty",
+  "proto": "`<div style=\"width:320px\"><div><div class=\"text-sm text-grey-600\">Passport number</div><div class=\"text-sm font-medium text-grey-1000\">—</div></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-infofield--section-open",
+  "proto": "`<div style=\"width:320px\">${appSection({open:{}},'k1','Personal details',[['Full name','Aya Alaa'],['Date of birth','12 May 2001'],['Passport number','']])}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-infofield--section-closed",
+  "proto": "`<div style=\"width:320px\">${appSection({open:{k1:false}},'k1','Personal details',[['Full name','Aya Alaa']])}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-pager--first-page",
+  "proto": "`<div style=\"width:1100px\">${(PG['t']=1,PS['t']=25,pager(500,'t'))}</div>`",
+  "mismatch": 0.03
+ },
+ {
+  "story": "molecules-pager--middle-page",
+  "proto": "`<div style=\"width:1100px\">${(PG['t']=10,PS['t']=25,pager(500,'t'))}</div>`",
+  "mismatch": 0.05
+ },
+ {
+  "story": "molecules-pager--last-page",
+  "proto": "`<div style=\"width:1100px\">${(PG['t']=20,PS['t']=25,pager(500,'t'))}</div>`",
+  "mismatch": 0.01
+ },
+ {
+  "story": "molecules-pager--few-pages",
+  "proto": "`<div style=\"width:1100px\">${(PG['t']=2,PS['t']=25,pager(80,'t'))}</div>`",
+  "mismatch": 0.03
+ },
+ {
+  "story": "molecules-pager--single-page",
+  "proto": "`<div style=\"width:1100px\">${(PG['t']=1,PS['t']=25,pager(12,'t'))}</div>`",
+  "mismatch": 0.03
+ },
+ {
+  "story": "molecules-pager--ten-per-page",
+  "proto": "`<div style=\"width:1100px\">${(PG['t']=4,PS['t']=10,pager(500,'t'))}</div>`",
+  "mismatch": 0.06
+ },
+ {
+  "story": "molecules-pager--interactive",
+  "proto": "`<div style=\"width:1100px\">${(PG['t']=1,PS['t']=25,pager(500,'t'))}</div>`",
+  "mismatch": 0.03
+ },
+ {
+  "story": "molecules-notecomposer--form",
+  "proto": "`<div style=\"width:480px\">${noteComposer('x')}</div>`",
+  "mismatch": 0.31
+ },
+ {
+  "story": "molecules-notecomposer--popover",
+  "proto": "`<div style=\"width:328px\"><div><div class=\"ne-box np-box\">${NOTE_TB}<div class=\"ne-ed\" contenteditable=\"true\" data-ned=\"pop\" aria-label=\"Write a note\" role=\"textbox\" aria-multiline=\"true\" data-ph=\"Write a note… (⌘↵ to save)\"></div></div><button class=\"btn btn-p h-9 w-full justify-center !text-sm whitespace-nowrap mt-2\">Save note</button><button class=\"mt-2 h-9 w-full rounded-lg border border-dashed border-primary-300 text-sm text-primary-1000 hover:bg-primary-50\" aria-expanded=\"false\">+ Follow-up</button></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-notecomposer--popover-with-follow-up",
+  "proto": "`<div style=\"width:328px\"><div><div class=\"ne-box np-box\">${NOTE_TB}<div class=\"ne-ed\" contenteditable=\"true\" data-ned=\"pop\" aria-label=\"Write a note\" role=\"textbox\" aria-multiline=\"true\" data-ph=\"Write a note… (⌘↵ to save)\"></div></div><button class=\"btn btn-p h-9 w-full justify-center !text-sm whitespace-nowrap mt-2\">Save note + follow-up</button><div class=\"np-fusel mt-2 h-9 w-full rounded-lg bg-primary-100 text-primary-1000 text-sm px-3 flex items-center gap-1.5\">${ic('calendar',14)}<button class=\"flex-1 text-left truncate\" aria-expanded=\"false\" aria-label=\"Change follow-up\">Follow-up · Thu 26 Nov · Call</button><button class=\"inline-flex w-6 h-6 items-center justify-center rounded-md hover:bg-white\" aria-label=\"Remove follow-up\">${ic('x',12)}</button></div></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-notecard--admin-note",
+  "proto": "`<div style=\"width:640px\"><div class=\"card !rounded-xl p-4 fade-in\"><div class=\"flex items-center gap-2 text-sm\">${avatar('Mohamed Saeed',28)}<span class=\"font-medium text-grey-1000\">Mohamed Saeed</span>${noteRole({})}<span class=\"text-grey-500\">·</span><span class=\"text-grey-600\">22 Nov</span><span class=\"ml-auto\"><button class=\"iconbtn !w-8 !h-8\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Note actions\">${kebab(18)}</button></span></div><p class=\"text-sm text-grey-900 mt-2 whitespace-pre-line\">Called the student, wants a visa call next week.</p></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-notecard--partner-note",
+  "proto": "`<div style=\"width:640px\"><div class=\"card !rounded-xl p-4 fade-in\"><div class=\"flex items-center gap-2 text-sm\">${avatar('Travel Gates',28)}<span class=\"font-medium text-grey-1000\">Travel Gates</span>${noteRole({role:'partner'})}<span class=\"text-grey-500\">·</span><span class=\"text-grey-600\">22 Nov</span><span class=\"ml-auto\"></span></div><p class=\"text-sm text-grey-900 mt-2 whitespace-pre-line\">Student confirmed the documents with our office.</p></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-notecard--edited",
+  "proto": "`<div style=\"width:640px\"><div class=\"card !rounded-xl p-4 fade-in\"><div class=\"flex items-center gap-2 text-sm\">${avatar('Mohamed Saeed',28)}<span class=\"font-medium text-grey-1000\">Mohamed Saeed</span>${noteRole({})}<span class=\"text-grey-500\">·</span><span class=\"text-grey-600\">22 Nov · edited</span><span class=\"ml-auto\"><button class=\"iconbtn !w-8 !h-8\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Note actions\">${kebab(18)}</button></span></div><p class=\"text-sm text-grey-900 mt-2 whitespace-pre-line\">Called the student, wants a visa call next week.</p></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-notecard--with-follow-up",
+  "proto": "`<div style=\"width:640px\"><div class=\"card !rounded-xl p-4 fade-in\"><div class=\"flex items-center gap-2 text-sm\">${avatar('Mohamed Saeed',28)}<span class=\"font-medium text-grey-1000\">Mohamed Saeed</span>${noteRole({})}<span class=\"text-grey-500\">·</span><span class=\"text-grey-600\">22 Nov</span><span class=\"ml-auto\"><button class=\"iconbtn !w-8 !h-8\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Note actions\">${kebab(18)}</button></span></div><p class=\"text-sm text-grey-900 mt-2 whitespace-pre-line\">Called the student, wants a visa call next week.</p><div class=\"flex items-center gap-2 mt-3\">${fuChip({date:'2026-11-26',ch:'WhatsApp'})}<button class=\"btn btn-w h-8 px-3 !text-xs\">${ic('tickCircle',14,'#0E9F6E')}Mark done</button></div></div></div>`",
+  "mismatch": 0.14
+ },
+ {
+  "story": "molecules-notecard--with-overdue-follow-up",
+  "proto": "`<div style=\"width:640px\"><div class=\"card !rounded-xl p-4 fade-in\"><div class=\"flex items-center gap-2 text-sm\">${avatar('Mohamed Saeed',28)}<span class=\"font-medium text-grey-1000\">Mohamed Saeed</span>${noteRole({})}<span class=\"text-grey-500\">·</span><span class=\"text-grey-600\">22 Nov</span><span class=\"ml-auto\"><button class=\"iconbtn !w-8 !h-8\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Note actions\">${kebab(18)}</button></span></div><p class=\"text-sm text-grey-900 mt-2 whitespace-pre-line\">Called the student, wants a visa call next week.</p><div class=\"flex items-center gap-2 mt-3\">${fuChip({date:'2026-11-20',ch:'Call'})}<button class=\"btn btn-w h-8 px-3 !text-xs\">${ic('tickCircle',14,'#0E9F6E')}Mark done</button></div></div></div>`",
+  "mismatch": 0.13
+ },
+ {
+  "story": "molecules-notecard--follow-up-done",
+  "proto": "`<div style=\"width:640px\"><div class=\"card !rounded-xl p-4 fade-in\"><div class=\"flex items-center gap-2 text-sm\">${avatar('Mohamed Saeed',28)}<span class=\"font-medium text-grey-1000\">Mohamed Saeed</span>${noteRole({})}<span class=\"text-grey-500\">·</span><span class=\"text-grey-600\">22 Nov</span><span class=\"ml-auto\"><button class=\"iconbtn !w-8 !h-8\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Note actions\">${kebab(18)}</button></span></div><p class=\"text-sm text-grey-900 mt-2 whitespace-pre-line\">Called the student, wants a visa call next week.</p><div class=\"flex items-center gap-2 mt-3\"><span class=\"pill !h-6 !px-2 !text-[11px] bg-green-100 text-green-700\">Follow-up done</span></div></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-notecard--popover-row",
+  "proto": "`<div style=\"width:328px\"><div class=\"nrow relative flex gap-2.5 py-2\">${avatar('Mohamed Saeed',24)}<div class=\"min-w-0 flex-1\"><div class=\"flex items-center gap-1.5 text-xs min-w-0\"><b class=\"font-medium text-grey-900 truncate min-w-0\">Mohamed Saeed</b>${noteRole({})}<span class=\"text-grey-500 shrink-0 whitespace-nowrap\">· 22 Nov</span><button class=\"nmore ml-auto w-6 h-6 rounded-md inline-flex items-center justify-center text-grey-600 hover:bg-primary-100\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Note actions\">${kebab(14)}</button></div><div class=\"text-sm text-grey-900 mt-0.5 np-t\">Called the student, wants a visa call next week.</div></div></div></div>`",
+  "mismatch": 0.06
+ },
+ {
+  "story": "molecules-notecard--popover-row-partner",
+  "proto": "`<div style=\"width:328px\"><div class=\"nrow relative flex gap-2.5 py-2\">${avatar('Travel Gates',24)}<div class=\"min-w-0 flex-1\"><div class=\"flex items-center gap-1.5 text-xs min-w-0\"><b class=\"font-medium text-grey-900 truncate min-w-0\">Travel Gates</b>${noteRole({role:'partner'})}<span class=\"text-grey-500 shrink-0 whitespace-nowrap\">· 22 Nov</span></div><div class=\"text-sm text-grey-900 mt-0.5 np-t\">We met the student; ready for the next step.</div><div class=\"mt-1\">${fuChip({date:'2026-11-26',ch:'Email'})}</div></div></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-noterolebadge--admin",
+  "proto": "`${noteRole({})}`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-noterolebadge--partner",
+  "proto": "`${noteRole({role:'partner'})}`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-followupchip--upcoming",
+  "proto": "`${fuChip({date:'2026-11-26',ch:'WhatsApp'})}`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-followupchip--overdue",
+  "proto": "`${fuChip({date:'2026-11-20',ch:'Call'})}`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-followupchip--due-today",
+  "proto": "`${fuChip({date:'2026-11-25',ch:'Email'})}`",
+  "mismatch": 0.91,
+  "note": "story chip 1 px wider (137 vs 136): the Email chip uses the registry `vx:sms` glyph; same icon, sub-pixel stroke difference."
+ },
+ {
+  "story": "molecules-followupchip--resolved",
+  "proto": "`${fuChip({date:'2026-11-22',ch:'Call',done:true})}`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-followupchip--without-channel",
+  "proto": "`${fuChip({date:'2026-11-26'})}`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-followupchip--status-overdue",
+  "proto": "`${fuChip2('Overdue')}`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-followupchip--status-due-today",
+  "proto": "`${fuChip2('Due today')}`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-followupchip--status-upcoming",
+  "proto": "`${fuChip2('Upcoming')}`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-followupchip--status-resolved",
+  "proto": "`${fuChip2('Resolved')}`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-followupchip--status-none",
+  "proto": "`${fuChip2('')}`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-appointmentcard--upcoming-join-meeting",
+  "proto": "`<div style=\"width:960px\">${apptCard({id:'a1',day:'26',mon:'Nov',loc:'meet',locText:'meet.google.com/abc-defg-hij',status:'Pending Schedule',action:'Join Meeting'})}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-appointmentcard--upcoming-go-location",
+  "proto": "`<div style=\"width:960px\">${apptCard({id:'a1',day:'26',mon:'Nov',loc:'place',locText:'US Embassy, Cairo',status:'Confirmed Schedule',action:'Go Location',role:'Visa Officer',company:'US Embassy'})}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-appointmentcard--past-done",
+  "proto": "`<div style=\"width:960px\">${apptCard({id:'a1',day:'12',mon:'Nov',loc:'meet',locText:'meet.google.com/abc-defg-hij',status:'Done',action:'Meeting Notes'})}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-appointmentcard--declined",
+  "proto": "`<div style=\"width:960px\">${apptCard({id:'a1',day:'26',mon:'Nov',loc:'meet',locText:'meet.google.com/abc-defg-hij',status:'Declined Schedule',action:'Reschedule'})}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-appointmentcard--no-show",
+  "proto": "`<div style=\"width:960px\">${apptCard({id:'a1',day:'08',mon:'Nov',loc:'meet',locText:'meet.google.com/abc-defg-hij',status:'No Show',action:'Reschedule'})}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-taskrow--open",
+  "proto": "`<div style=\"width:640px\"><div class=\"card !rounded-xl p-4 flex items-center gap-3 fade-in\"><input type=\"checkbox\" class=\"ck\"  aria-label=\"x\"><div class=\"flex-1 min-w-0\"><div class=\"text-sm font-medium truncate text-grey-1000\">Send the visa checklist</div><div class=\"text-xs text-grey-600\">Due ${fcFmtDate('2026-11-26')}</div></div>${avatar('Ahmad Al-Mashaikh',24)}<button class=\"iconbtn !w-8 !h-8\" aria-label=\"Delete task\">${ic('trash',16,'#E02424')}</button></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-taskrow--overdue",
+  "proto": "`<div style=\"width:640px\"><div class=\"card !rounded-xl p-4 flex items-center gap-3 fade-in\"><input type=\"checkbox\" class=\"ck\"  aria-label=\"x\"><div class=\"flex-1 min-w-0\"><div class=\"text-sm font-medium truncate text-grey-1000\">Send the visa checklist</div><div class=\"text-xs text-grey-600\">Due ${fcFmtDate('2026-11-20')}</div></div><span class=\"pill !h-6 !px-2 !text-[11px] bg-red-100 text-red-600\">Overdue</span>${avatar('Ahmad Al-Mashaikh',24)}<button class=\"iconbtn !w-8 !h-8\" aria-label=\"Delete task\">${ic('trash',16,'#E02424')}</button></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-taskrow--done",
+  "proto": "`<div style=\"width:640px\"><div class=\"card !rounded-xl p-4 flex items-center gap-3 fade-in\"><input type=\"checkbox\" class=\"ck\" checked aria-label=\"x\"><div class=\"flex-1 min-w-0\"><div class=\"text-sm font-medium truncate text-grey-500 line-through\">Collect the signed contract</div><div class=\"text-xs text-grey-600\">Resolved by Ahmad Al-Mashaikh · 22 Nov</div></div>${avatar('Ahmad Al-Mashaikh',24)}<button class=\"iconbtn !w-8 !h-8\" aria-label=\"Delete task\">${ic('trash',16,'#E02424')}</button></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-activitylogrow--row",
+  "proto": "`<div style=\"width:720px\"><div class=\"card !rounded-xl p-4 text-sm text-grey-900 flex items-center gap-2\">${avatar('Ahmad Al-Mashaikh',24)}<b class=\"font-medium\">Ahmad Al-Mashaikh</b> changed the status to <b class=\"font-medium\">Contacted</b><span class=\"ml-auto text-grey-500 text-xs\">20 Nov · 2:11 PM</span></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-activitylogrow--grouped",
+  "proto": "`<div style=\"width:720px\">${actLogs('lead')}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-activitylogrow--empty-period",
+  "proto": "`<div style=\"width:720px\"><div class=\"mb-4\"><div class=\"text-sm font-semibold text-grey-700 mb-2\">Today</div><div class=\"card !rounded-xl p-4 text-sm text-grey-600\">No activity for this lead yet.</div></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-notificationcard--read",
+  "proto": "`<div style=\"width:360px\">${ntfCard({id:1,ic:'prog',t:'New program available',s:'A new opportunity has just been added. Take a look before applications close.',tm:'12:30 AM',un:0})}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-notificationcard--unread",
+  "proto": "`<div style=\"width:360px;margin:24px\">${ntfCard({id:1,ic:'user',t:'Complete your profile',s:'A few more details are needed before you can continue.',tm:'12:30 AM',un:1})}</div>`",
+  "mismatch": 0.0,
+  "note": "proto wrapped in a 24 px margin so the mouse at (0,0) does not hover the card (hover tints the unread card)."
+ },
+ {
+  "story": "molecules-notificationcard--read-user-icon",
+  "proto": "`<div style=\"width:360px\">${ntfCard({id:1,ic:'user',t:'Complete your profile',s:'A few more details are needed before you can continue.',tm:'12:30 AM',un:0})}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-notificationcard--emoji-unread",
+  "proto": "`<div style=\"width:360px;margin:24px\">${ntfCard({id:1,ic:'👋',t:'Welcome to Ticlick!',s:'Your journeys start here. Complete your profile to unlock everything.',tm:'Now',un:1})}</div>`",
+  "mismatch": 0.0,
+  "note": "as above."
+ },
+ {
+  "story": "molecules-notificationcard--emoji-read",
+  "proto": "`<div style=\"width:360px\">${ntfCard({id:1,ic:'🎉',t:'Application approved',s:'Congratulations! You can now move to the next step.',tm:'12:30 AM',un:0})}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-notificationcard--avatar-icon",
+  "proto": "`<div style=\"width:360px\">${ntfCard({id:1,ic:'avatar',t:'Invite your friends',s:'Help someone start their journey and earn rewards together.',tm:'12:30 AM',un:0})}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-notificationcard--long-title",
+  "proto": "`<div style=\"width:360px\">${ntfCard({id:1,ic:'ask',t:'Action required for your application',s:'Some sections need to be updated before we can continue.',tm:'12:30 AM',un:0})}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-notificationcard--list",
+  "proto": "`<div style=\"width:360px\"><div class=\"flex flex-col\"><div class=\"ntf-g\">Today</div>${ntfCard({id:1,ic:'👋',t:'Welcome to Ticlick!',s:'Your journeys start here. Complete your profile to unlock everything.',tm:'Now',un:0})}${ntfCard({id:1,ic:'user',t:'Complete your profile',s:'A few more details are needed before you can continue.',tm:'12:30 AM',un:1})}<div class=\"ntf-g\">Yesterday</div>${ntfCard({id:1,ic:'prog',t:'New program available',s:'A new opportunity has just been added. Take a look before applications close.',tm:'12:30 AM',un:0})}</div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-notificationcard--loading",
+  "proto": "`<div style=\"width:360px\">${NTF_SK}</div>`",
+  "mismatch": 0.0,
+  "note": "layout identical (6 rows, same pitch); crop size differs only because `animate-pulse` fades the bars to different opacities in the two screenshots."
+ },
+ {
+  "story": "molecules-notificationcard--empty",
+  "proto": "`<div style=\"width:360px\"><div style=\"height:420px;display:flex;flex-direction:column\">${NTF_EMPTY}</div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-kanbancard--next-step",
+  "proto": "`<div style=\"width:300px\">${(S.pv={open:null},kbCard({id:'k1',name:'Aya Alaa',code:'P-1001',stage:'Visa',steps:{Visa:1},pstat:'Active',partner:'Travel Gates',assigned:'Mohamed Saeed'}))}</div>`",
+  "mismatch": 0.02
+ },
+ {
+  "story": "molecules-kanbancard--ready-to-move",
+  "proto": "`<div style=\"width:300px\">${(S.pv={open:null},kbCard({id:'k1',name:'Aya Alaa',code:'P-1001',stage:'Visa',steps:{Visa:3},pstat:'Active',partner:'Travel Gates',assigned:'Mohamed Saeed'}))}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-kanbancard--all-steps-done",
+  "proto": "`<div style=\"width:300px\">${(S.pv={open:null},kbCard({id:'k1',name:'Aya Alaa',code:'P-1001',stage:'Travel',steps:{Travel:2},pstat:'Active',partner:'Travel Gates',assigned:'Mohamed Saeed'}))}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-kanbancard--selected",
+  "proto": "`<div style=\"width:300px\">${(S.pv={open:'k1'},kbCard({id:'k1',name:'Aya Alaa',code:'P-1001',stage:'Visa',steps:{Visa:1},pstat:'Active',partner:'Travel Gates',assigned:'Mohamed Saeed'}))}</div>`",
+  "mismatch": 0.02
+ },
+ {
+  "story": "molecules-kanbancard--unassigned",
+  "proto": "`<div style=\"width:300px\">${(S.pv={open:null},kbCard({id:'k1',name:'Aya Alaa',code:'P-1001',stage:'Profile',steps:{Profile:0},pstat:'Active',partner:'',assigned:''}))}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-kanbancard--withdrawal",
+  "proto": "`<div style=\"width:300px\">${(S.pv={open:null},kbCard({id:'k1',name:'Aya Alaa',code:'P-1001',stage:'Interview',steps:{Interview:1},pstat:'Withdrawal',partner:'Travel Gates',assigned:'Mohamed Saeed'}))}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-kanbancard--other-status",
+  "proto": "`<div style=\"width:300px\">${(S.pv={open:null},kbCard({id:'k1',name:'Aya Alaa',code:'P-1001',stage:'Ticket',steps:{Ticket:1},pstat:'On hold',partner:'Travel Gates',assigned:'Mohamed Saeed'}))}</div>`",
+  "mismatch": 0.0
+ }
+]

@@ -5,7 +5,6 @@ const config: StorybookConfig = {
   addons: ['@storybook/addon-essentials', '@storybook/addon-a11y', '@storybook/addon-interactions'],
   framework: { name: '@storybook/react-vite', options: {} },
   docs: { autodocs: 'tag' },
-  staticDirs: ['../public'],
   core: { disableTelemetry: true },
 };
 export default config;

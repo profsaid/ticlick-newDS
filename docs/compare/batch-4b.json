@@ -1,0 +1,603 @@
+[
+ {
+  "story": "molecules-documentstatusicon--approved",
+  "proto": "docCell({id:'1',docs:{Passport:{s:'Approved',at:'12 Nov 2026'}}},'Passport',0)",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-documentstatusicon--pending",
+  "proto": "docCell({id:'1',docs:{Passport:{s:'Pending'}}},'Passport',0)",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-documentstatusicon--rejected",
+  "proto": "docCell({id:'1',docs:{Passport:{s:'Rejected',why:'Photo is blurry'}}},'Passport',0)",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-documentstatusicon--notified",
+  "proto": "docCell({id:'1',docs:{Passport:{s:'Not uploaded',rem:'16 Nov 2026'}}},'Passport',0)",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-documentstatusicon--not-uploaded",
+  "proto": "docCell({id:'1',docs:{Passport:{s:'Not uploaded'}}},'Passport',0)",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-documentinfopopover--approved",
+  "setup": "const b=document.createElement('button');b.style.cssText='position:fixed;left:20px;top:20px';document.body.appendChild(b);docInfo(b,{id:'1',name:'Aya Alaa',docs:{Passport:{s:'Approved',at:'12 Nov 2026'}}},'Passport',0);document.activeElement&&document.activeElement.blur();",
+  "protoSel": ".pop2",
+  "mismatch": 0.13,
+  "note": "Prototype pop-up is focused (ring on first button) — setup blurs it; story pop-up is placed in the flow."
+ },
+ {
+  "story": "molecules-documentinfopopover--pending",
+  "setup": "const b=document.createElement('button');b.style.cssText='position:fixed;left:20px;top:20px';document.body.appendChild(b);docInfo(b,{id:'1',name:'Aya Alaa',docs:{Passport:{s:'Pending',at:'14 Nov 2026'}}},'Passport',0);document.activeElement&&document.activeElement.blur();",
+  "protoSel": ".pop2",
+  "mismatch": 0.13,
+  "note": "Prototype pop-up is focused (ring on first button) — setup blurs it; story pop-up is placed in the flow."
+ },
+ {
+  "story": "molecules-documentinfopopover--rejected",
+  "setup": "const b=document.createElement('button');b.style.cssText='position:fixed;left:20px;top:20px';document.body.appendChild(b);docInfo(b,{id:'1',name:'Aya Alaa',docs:{Passport:{s:'Rejected',at:'15 Nov 2026',why:'Photo is blurry',by:'Saeed Gamal'}}},'Passport',0);document.activeElement&&document.activeElement.blur();",
+  "protoSel": ".pop2",
+  "mismatch": 0.12,
+  "note": "Prototype pop-up is focused (ring on first button) — setup blurs it; story pop-up is placed in the flow."
+ },
+ {
+  "story": "molecules-documentinfopopover--notified",
+  "setup": "const b=document.createElement('button');b.style.cssText='position:fixed;left:20px;top:20px';document.body.appendChild(b);docInfo(b,{id:'1',name:'Aya Alaa',docs:{Passport:{s:'Not uploaded',rem:'16 Nov 2026'}}},'Passport',0);document.activeElement&&document.activeElement.blur();",
+  "protoSel": ".pop2",
+  "mismatch": 0.22,
+  "note": "Prototype pop-up is focused (ring on first button) — setup blurs it; story pop-up is placed in the flow."
+ },
+ {
+  "story": "molecules-documentinfopopover--not-uploaded",
+  "setup": "const b=document.createElement('button');b.style.cssText='position:fixed;left:20px;top:20px';document.body.appendChild(b);docInfo(b,{id:'1',name:'Aya Alaa',docs:{Passport:{s:'Not uploaded'}}},'Passport',0);document.activeElement&&document.activeElement.blur();",
+  "protoSel": ".pop2",
+  "mismatch": 0.22,
+  "note": "Prototype pop-up is focused (ring on first button) — setup blurs it; story pop-up is placed in the flow."
+ },
+ {
+  "story": "molecules-documentinfopopover--provided-visible",
+  "setup": "const b=document.createElement('button');b.style.cssText='position:fixed;left:20px;top:20px';document.body.appendChild(b);docInfo(b,{id:'1',name:'Aya Alaa',docs:{Passport:{s:'Visible',at:'10 Nov 2026',by:'Saeed Gamal'}}},'Passport',1);document.activeElement&&document.activeElement.blur();",
+  "protoSel": ".pop2",
+  "mismatch": 0.1,
+  "note": "Prototype pop-up is focused (ring on first button) — setup blurs it; story pop-up is placed in the flow."
+ },
+ {
+  "story": "molecules-documentinfopopover--provided-internal",
+  "setup": "const b=document.createElement('button');b.style.cssText='position:fixed;left:20px;top:20px';document.body.appendChild(b);docInfo(b,{id:'1',name:'Aya Alaa',docs:{Passport:{s:'Internal',at:'10 Nov 2026'}}},'Passport',1);document.activeElement&&document.activeElement.blur();",
+  "protoSel": ".pop2",
+  "mismatch": 0.1,
+  "note": "Prototype pop-up is focused (ring on first button) — setup blurs it; story pop-up is placed in the flow."
+ },
+ {
+  "story": "molecules-documentinfopopover--provided-empty",
+  "setup": "const b=document.createElement('button');b.style.cssText='position:fixed;left:20px;top:20px';document.body.appendChild(b);docInfo(b,{id:'1',name:'Aya Alaa',docs:{Passport:{s:'Not uploaded'}}},'Passport',1);document.activeElement&&document.activeElement.blur();",
+  "protoSel": ".pop2",
+  "mismatch": 0.16,
+  "note": "Prototype pop-up is focused (ring on first button) — setup blurs it; story pop-up is placed in the flow."
+ },
+ {
+  "story": "molecules-documentrow--required-approved",
+  "proto": "`<div style=\"width:760px\"><div class=\"card !rounded-xl p-4 flex items-center gap-3\"><span class=\"w-10 h-10 rounded-xl bg-primary-50 text-primary-1000 flex items-center justify-center shrink-0\">${ic('file',20)}</span><div class=\"flex-1 min-w-0\"><div class=\"text-sm font-medium text-grey-1000 truncate\">Passport</div><div class=\"text-xs text-grey-600\">Required by the program · 12 Nov 2026</div></div>${docCell({id:'1',docs:{'Passport':{s:'Approved',at:'12 Nov 2026'}}},'Passport',0)}</div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-documentrow--required-pending",
+  "proto": "`<div style=\"width:760px\"><div class=\"card !rounded-xl p-4 flex items-center gap-3\"><span class=\"w-10 h-10 rounded-xl bg-primary-50 text-primary-1000 flex items-center justify-center shrink-0\">${ic('file',20)}</span><div class=\"flex-1 min-w-0\"><div class=\"text-sm font-medium text-grey-1000 truncate\">Photo</div><div class=\"text-xs text-grey-600\">Required by the program · 14 Nov 2026</div></div>${docCell({id:'1',docs:{'Photo':{s:'Pending',at:'14 Nov 2026'}}},'Photo',0)}</div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-documentrow--required-rejected",
+  "proto": "`<div style=\"width:760px\"><div class=\"card !rounded-xl p-4 flex items-center gap-3\"><span class=\"w-10 h-10 rounded-xl bg-primary-50 text-primary-1000 flex items-center justify-center shrink-0\">${ic('file',20)}</span><div class=\"flex-1 min-w-0\"><div class=\"text-sm font-medium text-grey-1000 truncate\">CV</div><div class=\"text-xs text-grey-600\">Required by the program · 15 Nov 2026</div></div>${docCell({id:'1',docs:{'CV':{s:'Rejected',at:'15 Nov 2026',why:'Photo is blurry'}}},'CV',0)}</div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-documentrow--required-not-uploaded",
+  "proto": "`<div style=\"width:760px\"><div class=\"card !rounded-xl p-4 flex items-center gap-3\"><span class=\"w-10 h-10 rounded-xl bg-primary-50 text-primary-1000 flex items-center justify-center shrink-0\">${ic('file',20)}</span><div class=\"flex-1 min-w-0\"><div class=\"text-sm font-medium text-grey-1000 truncate\">Bank Statement</div><div class=\"text-xs text-grey-600\">Required by the program</div></div>${docCell({id:'1',docs:{'Bank Statement':{s:'Not uploaded'}}},'Bank Statement',0)}</div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-documentrow--required-notified",
+  "proto": "`<div style=\"width:760px\"><div class=\"card !rounded-xl p-4 flex items-center gap-3\"><span class=\"w-10 h-10 rounded-xl bg-primary-50 text-primary-1000 flex items-center justify-center shrink-0\">${ic('file',20)}</span><div class=\"flex-1 min-w-0\"><div class=\"text-sm font-medium text-grey-1000 truncate\">Medical Certificate</div><div class=\"text-xs text-grey-600\">Required by the program</div></div>${docCell({id:'1',docs:{'Medical Certificate':{s:'Not uploaded',rem:'16 Nov 2026'}}},'Medical Certificate',0)}</div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-documentrow--provided-visible",
+  "proto": "(()=>{const r={id:'1'},first='Aya',x={id:'x1',name:'Flight ticket',kind:'prov',s:'Visible',by:'Saeed Gamal',at:'10 Nov 2026'};const ico=`<span class=\"w-10 h-10 rounded-xl bg-primary-50 text-primary-1000 flex items-center justify-center shrink-0\">${ic('file',20)}</span>`;const xtag=x=>x.kind==='prov'?`<span class=\"doc-pill ${DOC_PILL[x.s][0]}\">${docGlyph(x.s==='Visible'?'eye':'lock',DOC_PILL[x.s][1])}${x.s}</span>`:x.s==='Uploaded'?`<span class=\"doc-pill bg-green-100 text-green-700\">${docGlyph('tick','#057A55')}Uploaded</span>`:x.rem?`<span class=\"doc-pill bg-blue-100 text-blue-700\">${docGlyph('dot','#1A56DB')}Notified</span>`:`<span class=\"doc-pill border border-dashed border-grey-300 text-grey-500\">Not uploaded</span>`;const xb=(op,x,label,icon,col='#584777')=>`<button class=\"iconbtn !w-9 !h-9\" data-act=\"xdoc\" data-op=\"${op}\" data-x=\"${x.id}\" data-id=\"${r.id}\" aria-label=\"${esc(label)}\" data-tip=\"${esc(label)}\">${icon(col)}</button>`;return `<div style=\"width:760px\"><div class=\"card !rounded-xl p-4 flex items-center gap-3\">${ico}<div class=\"flex-1 min-w-0\"><div class=\"text-sm font-medium text-grey-1000 truncate\">${esc(x.name)}</div><div class=\"text-xs text-grey-600 truncate\">${x.kind==='prov'?`Provided to ${esc(first)} · uploaded by ${esc(x.by)} · ${esc(x.at)}`:x.s==='Uploaded'?`Requested from ${esc(first)} · uploaded ${esc(x.at)}${x.upBy?' by '+esc(x.upBy)+' (admin)':''}`:`Requested from ${esc(first)}${x.rem?' · reminder sent '+esc(x.rem):''}`}</div></div>${xtag(x)}<span class=\"flex items-center gap-1\">${x.kind==='prov'?xb('priv',x,x.s==='Visible'?'Make internal':'Show to '+first,c=>docGlyph(x.s==='Visible'?'lock':'eye',c).replace(/width=\"12\" height=\"12\"/,'width=\"18\" height=\"18\"')):x.s==='Uploaded'?'':xb('remind',x,'Send reminder',c=>ic('bell',18,c))+xb('up',x,'Upload for '+first,c=>`<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"${c}\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 15V4M8 8l4-4 4 4M4 14v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3\"/></svg>`)}${xb('del',x,'Delete',c=>ic('trash',18,c),'#E02424')}</span></div></div>`})()",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-documentrow--provided-internal",
+  "proto": "(()=>{const r={id:'1'},first='Aya',x={id:'x1',name:'Visa letter',kind:'prov',s:'Internal',by:'Saeed Gamal',at:'10 Nov 2026'};const ico=`<span class=\"w-10 h-10 rounded-xl bg-primary-50 text-primary-1000 flex items-center justify-center shrink-0\">${ic('file',20)}</span>`;const xtag=x=>x.kind==='prov'?`<span class=\"doc-pill ${DOC_PILL[x.s][0]}\">${docGlyph(x.s==='Visible'?'eye':'lock',DOC_PILL[x.s][1])}${x.s}</span>`:x.s==='Uploaded'?`<span class=\"doc-pill bg-green-100 text-green-700\">${docGlyph('tick','#057A55')}Uploaded</span>`:x.rem?`<span class=\"doc-pill bg-blue-100 text-blue-700\">${docGlyph('dot','#1A56DB')}Notified</span>`:`<span class=\"doc-pill border border-dashed border-grey-300 text-grey-500\">Not uploaded</span>`;const xb=(op,x,label,icon,col='#584777')=>`<button class=\"iconbtn !w-9 !h-9\" data-act=\"xdoc\" data-op=\"${op}\" data-x=\"${x.id}\" data-id=\"${r.id}\" aria-label=\"${esc(label)}\" data-tip=\"${esc(label)}\">${icon(col)}</button>`;return `<div style=\"width:760px\"><div class=\"card !rounded-xl p-4 flex items-center gap-3\">${ico}<div class=\"flex-1 min-w-0\"><div class=\"text-sm font-medium text-grey-1000 truncate\">${esc(x.name)}</div><div class=\"text-xs text-grey-600 truncate\">${x.kind==='prov'?`Provided to ${esc(first)} · uploaded by ${esc(x.by)} · ${esc(x.at)}`:x.s==='Uploaded'?`Requested from ${esc(first)} · uploaded ${esc(x.at)}${x.upBy?' by '+esc(x.upBy)+' (admin)':''}`:`Requested from ${esc(first)}${x.rem?' · reminder sent '+esc(x.rem):''}`}</div></div>${xtag(x)}<span class=\"flex items-center gap-1\">${x.kind==='prov'?xb('priv',x,x.s==='Visible'?'Make internal':'Show to '+first,c=>docGlyph(x.s==='Visible'?'lock':'eye',c).replace(/width=\"12\" height=\"12\"/,'width=\"18\" height=\"18\"')):x.s==='Uploaded'?'':xb('remind',x,'Send reminder',c=>ic('bell',18,c))+xb('up',x,'Upload for '+first,c=>`<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"${c}\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 15V4M8 8l4-4 4 4M4 14v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3\"/></svg>`)}${xb('del',x,'Delete',c=>ic('trash',18,c),'#E02424')}</span></div></div>`})()",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-documentrow--requested-not-uploaded",
+  "proto": "(()=>{const r={id:'1'},first='Aya',x={id:'x1',name:'Birth certificate',kind:'req',s:'Not uploaded'};const ico=`<span class=\"w-10 h-10 rounded-xl bg-primary-50 text-primary-1000 flex items-center justify-center shrink-0\">${ic('file',20)}</span>`;const xtag=x=>x.kind==='prov'?`<span class=\"doc-pill ${DOC_PILL[x.s][0]}\">${docGlyph(x.s==='Visible'?'eye':'lock',DOC_PILL[x.s][1])}${x.s}</span>`:x.s==='Uploaded'?`<span class=\"doc-pill bg-green-100 text-green-700\">${docGlyph('tick','#057A55')}Uploaded</span>`:x.rem?`<span class=\"doc-pill bg-blue-100 text-blue-700\">${docGlyph('dot','#1A56DB')}Notified</span>`:`<span class=\"doc-pill border border-dashed border-grey-300 text-grey-500\">Not uploaded</span>`;const xb=(op,x,label,icon,col='#584777')=>`<button class=\"iconbtn !w-9 !h-9\" data-act=\"xdoc\" data-op=\"${op}\" data-x=\"${x.id}\" data-id=\"${r.id}\" aria-label=\"${esc(label)}\" data-tip=\"${esc(label)}\">${icon(col)}</button>`;return `<div style=\"width:760px\"><div class=\"card !rounded-xl p-4 flex items-center gap-3\">${ico}<div class=\"flex-1 min-w-0\"><div class=\"text-sm font-medium text-grey-1000 truncate\">${esc(x.name)}</div><div class=\"text-xs text-grey-600 truncate\">${x.kind==='prov'?`Provided to ${esc(first)} · uploaded by ${esc(x.by)} · ${esc(x.at)}`:x.s==='Uploaded'?`Requested from ${esc(first)} · uploaded ${esc(x.at)}${x.upBy?' by '+esc(x.upBy)+' (admin)':''}`:`Requested from ${esc(first)}${x.rem?' · reminder sent '+esc(x.rem):''}`}</div></div>${xtag(x)}<span class=\"flex items-center gap-1\">${x.kind==='prov'?xb('priv',x,x.s==='Visible'?'Make internal':'Show to '+first,c=>docGlyph(x.s==='Visible'?'lock':'eye',c).replace(/width=\"12\" height=\"12\"/,'width=\"18\" height=\"18\"')):x.s==='Uploaded'?'':xb('remind',x,'Send reminder',c=>ic('bell',18,c))+xb('up',x,'Upload for '+first,c=>`<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"${c}\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 15V4M8 8l4-4 4 4M4 14v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3\"/></svg>`)}${xb('del',x,'Delete',c=>ic('trash',18,c),'#E02424')}</span></div></div>`})()",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-documentrow--requested-notified",
+  "proto": "(()=>{const r={id:'1'},first='Aya',x={id:'x1',name:'Birth certificate',kind:'req',s:'Not uploaded',rem:'16 Nov 2026'};const ico=`<span class=\"w-10 h-10 rounded-xl bg-primary-50 text-primary-1000 flex items-center justify-center shrink-0\">${ic('file',20)}</span>`;const xtag=x=>x.kind==='prov'?`<span class=\"doc-pill ${DOC_PILL[x.s][0]}\">${docGlyph(x.s==='Visible'?'eye':'lock',DOC_PILL[x.s][1])}${x.s}</span>`:x.s==='Uploaded'?`<span class=\"doc-pill bg-green-100 text-green-700\">${docGlyph('tick','#057A55')}Uploaded</span>`:x.rem?`<span class=\"doc-pill bg-blue-100 text-blue-700\">${docGlyph('dot','#1A56DB')}Notified</span>`:`<span class=\"doc-pill border border-dashed border-grey-300 text-grey-500\">Not uploaded</span>`;const xb=(op,x,label,icon,col='#584777')=>`<button class=\"iconbtn !w-9 !h-9\" data-act=\"xdoc\" data-op=\"${op}\" data-x=\"${x.id}\" data-id=\"${r.id}\" aria-label=\"${esc(label)}\" data-tip=\"${esc(label)}\">${icon(col)}</button>`;return `<div style=\"width:760px\"><div class=\"card !rounded-xl p-4 flex items-center gap-3\">${ico}<div class=\"flex-1 min-w-0\"><div class=\"text-sm font-medium text-grey-1000 truncate\">${esc(x.name)}</div><div class=\"text-xs text-grey-600 truncate\">${x.kind==='prov'?`Provided to ${esc(first)} · uploaded by ${esc(x.by)} · ${esc(x.at)}`:x.s==='Uploaded'?`Requested from ${esc(first)} · uploaded ${esc(x.at)}${x.upBy?' by '+esc(x.upBy)+' (admin)':''}`:`Requested from ${esc(first)}${x.rem?' · reminder sent '+esc(x.rem):''}`}</div></div>${xtag(x)}<span class=\"flex items-center gap-1\">${x.kind==='prov'?xb('priv',x,x.s==='Visible'?'Make internal':'Show to '+first,c=>docGlyph(x.s==='Visible'?'lock':'eye',c).replace(/width=\"12\" height=\"12\"/,'width=\"18\" height=\"18\"')):x.s==='Uploaded'?'':xb('remind',x,'Send reminder',c=>ic('bell',18,c))+xb('up',x,'Upload for '+first,c=>`<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"${c}\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 15V4M8 8l4-4 4 4M4 14v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3\"/></svg>`)}${xb('del',x,'Delete',c=>ic('trash',18,c),'#E02424')}</span></div></div>`})()",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-documentrow--requested-uploaded",
+  "proto": "(()=>{const r={id:'1'},first='Aya',x={id:'x1',name:'Birth certificate',kind:'req',s:'Uploaded',at:'17 Nov 2026',upBy:'Saeed Gamal'};const ico=`<span class=\"w-10 h-10 rounded-xl bg-primary-50 text-primary-1000 flex items-center justify-center shrink-0\">${ic('file',20)}</span>`;const xtag=x=>x.kind==='prov'?`<span class=\"doc-pill ${DOC_PILL[x.s][0]}\">${docGlyph(x.s==='Visible'?'eye':'lock',DOC_PILL[x.s][1])}${x.s}</span>`:x.s==='Uploaded'?`<span class=\"doc-pill bg-green-100 text-green-700\">${docGlyph('tick','#057A55')}Uploaded</span>`:x.rem?`<span class=\"doc-pill bg-blue-100 text-blue-700\">${docGlyph('dot','#1A56DB')}Notified</span>`:`<span class=\"doc-pill border border-dashed border-grey-300 text-grey-500\">Not uploaded</span>`;const xb=(op,x,label,icon,col='#584777')=>`<button class=\"iconbtn !w-9 !h-9\" data-act=\"xdoc\" data-op=\"${op}\" data-x=\"${x.id}\" data-id=\"${r.id}\" aria-label=\"${esc(label)}\" data-tip=\"${esc(label)}\">${icon(col)}</button>`;return `<div style=\"width:760px\"><div class=\"card !rounded-xl p-4 flex items-center gap-3\">${ico}<div class=\"flex-1 min-w-0\"><div class=\"text-sm font-medium text-grey-1000 truncate\">${esc(x.name)}</div><div class=\"text-xs text-grey-600 truncate\">${x.kind==='prov'?`Provided to ${esc(first)} · uploaded by ${esc(x.by)} · ${esc(x.at)}`:x.s==='Uploaded'?`Requested from ${esc(first)} · uploaded ${esc(x.at)}${x.upBy?' by '+esc(x.upBy)+' (admin)':''}`:`Requested from ${esc(first)}${x.rem?' · reminder sent '+esc(x.rem):''}`}</div></div>${xtag(x)}<span class=\"flex items-center gap-1\">${x.kind==='prov'?xb('priv',x,x.s==='Visible'?'Make internal':'Show to '+first,c=>docGlyph(x.s==='Visible'?'lock':'eye',c).replace(/width=\"12\" height=\"12\"/,'width=\"18\" height=\"18\"')):x.s==='Uploaded'?'':xb('remind',x,'Send reminder',c=>ic('bell',18,c))+xb('up',x,'Upload for '+first,c=>`<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"${c}\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 15V4M8 8l4-4 4 4M4 14v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3\"/></svg>`)}${xb('del',x,'Delete',c=>ic('trash',18,c),'#E02424')}</span></div></div>`})()",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-proposalcard--default",
+  "proto": "`<div style=\"width:760px\">${propCard({id:1,asks:2,views:1},{ans:{},applied:{}})}</div>`",
+  "mismatch": 1.47,
+  "note": "Only the \"x\" icon of \"Not for me\" differs (prototype draws `ic('x',16,col,2)` at stroke 2; `Icon` has no stroke-width prop, `p:x` is 1.5) plus anti-aliasing."
+ },
+ {
+  "story": "molecules-proposalcard--recommended-with-note",
+  "proto": "`<div style=\"width:760px\">${propCard({id:1,asks:2,views:1,rec:1,note:1},{ans:{},applied:{}})}</div>`",
+  "mismatch": 1.05,
+  "note": "Only the \"x\" icon of \"Not for me\" differs (prototype draws `ic('x',16,col,2)` at stroke 2; `Icon` has no stroke-width prop, `p:x` is 1.5) plus anti-aliasing."
+ },
+ {
+  "story": "molecules-proposalcard--interested",
+  "proto": "`<div style=\"width:760px\">${propCard({id:1,asks:2,views:1},{ans:{1:'yes'},applied:{}})}</div>`",
+  "mismatch": 1.53,
+  "note": "Only the \"x\" icon of \"Not for me\" differs (prototype draws `ic('x',16,col,2)` at stroke 2; `Icon` has no stroke-width prop, `p:x` is 1.5) plus anti-aliasing."
+ },
+ {
+  "story": "molecules-proposalcard--not-for-me",
+  "proto": "`<div style=\"width:760px\">${propCard({id:1,asks:2,views:1},{ans:{1:'no'},applied:{}})}</div>`",
+  "mismatch": 1.48,
+  "note": "Only the \"x\" icon of \"Not for me\" differs (prototype draws `ic('x',16,col,2)` at stroke 2; `Icon` has no stroke-width prop, `p:x` is 1.5) plus anti-aliasing."
+ },
+ {
+  "story": "molecules-proposalcard--applied",
+  "proto": "`<div style=\"width:760px\">${propCard({id:1},{ans:{1:'yes'},applied:{1:true}})}</div>`",
+  "mismatch": 0.04
+ },
+ {
+  "story": "molecules-addrow--default",
+  "proto": "`<div style=\"width:360px\">${addRow('ruleF','Add Rule','addRule','',0)}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-addrow--disabled",
+  "proto": "`<div style=\"width:360px\">${addRow('remF','Add Reminder','addReminder','',1)}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-sortablelistitem--default",
+  "proto": "`<div style=\"width:360px\">${sortableList('stage',[{id:'a',name:'Application'}],-1,(s,i,on)=>`<div class=\"flex-1 h-11 rounded-xl border ${on?'border-secondary-1000 ring-1 ring-secondary-1000/20':'border-primary-200 hover:bg-primary-50'} bg-white flex items-center px-3 text-sm text-grey-800 cursor-pointer transition\" data-act=\"selStage\" data-i=\"${i}\"><span class=\"flex-1 truncate\">${esc(s.name)}</span><button class=\"p-1 rounded hover:bg-red-100\" data-act=\"delStage\" data-i=\"${i}\" aria-label=\"Delete stage\">${ic('trash',18,'#584777')}</button></div>`)}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-sortablelistitem--selected",
+  "proto": "`<div style=\"width:360px\">${sortableList('stage',[{id:'a',name:'Application'}],0,(s,i,on)=>`<div class=\"flex-1 h-11 rounded-xl border ${on?'border-secondary-1000 ring-1 ring-secondary-1000/20':'border-primary-200 hover:bg-primary-50'} bg-white flex items-center px-3 text-sm text-grey-800 cursor-pointer transition\" data-act=\"selStage\" data-i=\"${i}\"><span class=\"flex-1 truncate\">${esc(s.name)}</span><button class=\"p-1 rounded hover:bg-red-100\" data-act=\"delStage\" data-i=\"${i}\" aria-label=\"Delete stage\">${ic('trash',18,'#584777')}</button></div>`)}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-sortablelistitem--dragging",
+  "proto": "`<div style=\"width:360px\">${sortableList('stage',[{id:'a',name:'Application'}],-1,(s,i,on)=>`<div class=\"flex-1 h-11 rounded-xl border ${on?'border-secondary-1000 ring-1 ring-secondary-1000/20':'border-primary-200 hover:bg-primary-50'} bg-white flex items-center px-3 text-sm text-grey-800 cursor-pointer transition\" data-act=\"selStage\" data-i=\"${i}\"><span class=\"flex-1 truncate\">${esc(s.name)}</span><button class=\"p-1 rounded hover:bg-red-100\" data-act=\"delStage\" data-i=\"${i}\" aria-label=\"Delete stage\">${ic('trash',18,'#584777')}</button></div>`)}</div>`.replace('class=\"flex items-center gap-1\"','class=\"flex items-center gap-1 dragging\"')",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-sortablelistitem--with-core-tag",
+  "proto": "`<div style=\"width:360px\">${sortableList('sec',[{id:'a',name:'Personal Information',badge:'Core'}],-1,(s,i,on)=>`<div class=\"flex-1 h-11 rounded-xl border ${on?'border-secondary-1000 ring-1 ring-secondary-1000/20':'border-primary-200 hover:bg-primary-50'} bg-white flex items-center px-3 text-sm text-grey-800 cursor-pointer transition\" data-act=\"selSec\" data-i=\"${i}\"><span class=\"flex-1 truncate outline-none rounded px-1 -mx-1\" data-secrn=\"${i}\" title=\"Double-click to rename\">${esc(s.name)}</span>${s.badge?`<span class=\"pill !h-6 !px-2 !text-[11px] ${s.badge==='Core'?'bg-grey-100 text-grey-700':'bg-secondary-100 text-secondary-1100'} mr-2\">${s.badge}</span>`:''}${s.st?`<span class=\"pill !h-6 !px-2 !text-[11px] bg-secondary-100 text-secondary-1100 mr-2 max-w-[130px] truncate\" title=\"Appears at ${esc(s.st)}\">${esc(s.st)}</span>`:''}<button class=\"p-1 rounded hover:bg-red-100\" data-act=\"delSec\" data-i=\"${i}\" aria-label=\"Delete section\">${ic('trash',18,'#584777')}</button></div>`)}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-sortablelistitem--with-stage-tag",
+  "proto": "`<div style=\"width:360px\">${sortableList('sec',[{id:'a',name:'Visa',st:'Visa interview'}],-1,(s,i,on)=>`<div class=\"flex-1 h-11 rounded-xl border ${on?'border-secondary-1000 ring-1 ring-secondary-1000/20':'border-primary-200 hover:bg-primary-50'} bg-white flex items-center px-3 text-sm text-grey-800 cursor-pointer transition\" data-act=\"selSec\" data-i=\"${i}\"><span class=\"flex-1 truncate outline-none rounded px-1 -mx-1\" data-secrn=\"${i}\" title=\"Double-click to rename\">${esc(s.name)}</span>${s.badge?`<span class=\"pill !h-6 !px-2 !text-[11px] ${s.badge==='Core'?'bg-grey-100 text-grey-700':'bg-secondary-100 text-secondary-1100'} mr-2\">${s.badge}</span>`:''}${s.st?`<span class=\"pill !h-6 !px-2 !text-[11px] bg-secondary-100 text-secondary-1100 mr-2 max-w-[130px] truncate\" title=\"Appears at ${esc(s.st)}\">${esc(s.st)}</span>`:''}<button class=\"p-1 rounded hover:bg-red-100\" data-act=\"delSec\" data-i=\"${i}\" aria-label=\"Delete section\">${ic('trash',18,'#584777')}</button></div>`)}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-rulecard--payment",
+  "proto": "`<div style=\"width:640px\">${ruleCard({id:'r1',kind:'rule',name:'First installment',type:'Payment',cond:'=',amount:'300',opts:[]},0)}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-rulecard--true-false",
+  "proto": "`<div style=\"width:640px\">${ruleCard({id:'r2',kind:'rule',name:'Visa Result',type:'True/False',cond:'=',amount:'',opts:['Approved','Reject','Hold'],pick:0},0)}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-rulecard--reminder",
+  "proto": "`<div style=\"width:640px\">${ruleCard({id:'r3',kind:'reminder',name:'Send passport copy',msg:'Please upload a copy of your passport.'},0)}</div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-questioncard--collapsed",
+  "proto": "(()=>{const qs=[{id:'q1',type:'Short Answer',title:'Which languages do you speak?',required:false,answers:[]}];S.wiz.sections=[{id:'s1',name:'S',badge:'',qs}];S.wiz.secIdx=0;S.wiz.qSel=null;return `<div style=\"width:640px\">${qs.map((q,i)=>i===0?qCard(q,'wiz',0,i):'').join('')}</div>`})()",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-questioncard--all-types-collapsed",
+  "proto": "(()=>{const T=[\"Short Answer\", \"Paragraph\", \"Checklist\", \"Radio\", \"Dropdown\", \"Date\", \"Phone Number\", \"URL Link\", \"Email\", \"Number\", \"Time\", \"Date Range\", \"Yes / No\", \"Rating\", \"Linear Scale\", \"Country\", \"Address\", \"Full Name\", \"Signature\", \"File Upload\", \"Countries Multi-select\"];const qs=T.map((t,i)=>({id:'q'+i,type:t,title:t+' question',required:false,answers:['Checklist','Radio','Dropdown','Yes / No'].includes(t)?['Yes','No']:[]}));S.wiz.sections=[{id:'s1',name:'S',badge:'',qs}];S.wiz.secIdx=0;S.wiz.qSel=null;return `<div style=\"width:640px\">${qs.map((q,i)=>qCard(q,'wiz',0,i)).join('')}</div>`})()",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-questioncard--collapsed-required",
+  "proto": "(()=>{const qs=[{id:'q1',type:'Short Answer',title:'Which languages do you speak?',required:true,answers:[]}];S.wiz.sections=[{id:'s1',name:'S',badge:'',qs}];S.wiz.secIdx=0;S.wiz.qSel=null;return `<div style=\"width:640px\">${qs.map((q,i)=>i===0?qCard(q,'wiz',0,i):'').join('')}</div>`})()",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-questioncard--untitled",
+  "proto": "(()=>{const qs=[{id:'q1',type:'Short Answer',title:'',required:false,answers:[]}];S.wiz.sections=[{id:'s1',name:'S',badge:'',qs}];S.wiz.secIdx=0;S.wiz.qSel=null;return `<div style=\"width:640px\">${qs.map((q,i)=>i===0?qCard(q,'wiz',0,i):'').join('')}</div>`})()",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-questioncard--collapsed-with-answers",
+  "proto": "(()=>{const qs=[{id:'q1',type:'Checklist',title:'Which languages do you speak?',required:false,answers:['Arabic','English','German']}];S.wiz.sections=[{id:'s1',name:'S',badge:'',qs}];S.wiz.secIdx=0;S.wiz.qSel=null;return `<div style=\"width:640px\">${qs.map((q,i)=>i===0?qCard(q,'wiz',0,i):'').join('')}</div>`})()",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-questioncard--collapsed-with-follow-ups",
+  "proto": "(()=>{const qs=[{id:'q1',type:'Radio',title:'Which languages do you speak?',required:false,answers:['Yes','No']},{id:'k1',parent:'q1',when:0,type:'Short Answer',title:'a',required:false,answers:[]},{id:'k2',parent:'q1',when:1,type:'Short Answer',title:'b',required:false,answers:[]}];S.wiz.sections=[{id:'s1',name:'S',badge:'',qs}];S.wiz.secIdx=0;S.wiz.qSel=null;return `<div style=\"width:640px\">${qs.map((q,i)=>i===0?qCard(q,'wiz',0,i):'').join('')}</div>`})()",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-questioncard--selected",
+  "proto": "(()=>{const qs=[{id:'q1',type:'Short Answer',title:'Which languages do you speak?',required:false,answers:[]}];S.wiz.sections=[{id:'s1',name:'S',badge:'',qs}];S.wiz.secIdx=0;S.wiz.qSel=qs[0].id;return `<div style=\"width:640px\">${qs.map((q,i)=>i===0?qCard(q,'wiz',0,i):'').join('')}</div>`})()",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-questioncard--selected-paragraph",
+  "proto": "(()=>{const qs=[{id:'q1',type:'Paragraph',title:'Which languages do you speak?',required:true,answers:[]}];S.wiz.sections=[{id:'s1',name:'S',badge:'',qs}];S.wiz.secIdx=0;S.wiz.qSel=qs[0].id;return `<div style=\"width:640px\">${qs.map((q,i)=>i===0?qCard(q,'wiz',0,i):'').join('')}</div>`})()",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-questioncard--selected-choice",
+  "proto": "(()=>{const qs=[{id:'q1',type:'Checklist',title:'Which languages do you speak?',required:false,answers:['Arabic','English','German']},{id:'k1',parent:'q1',when:1,type:'Short Answer',title:'a',required:false,answers:[]},{id:'k2',parent:'q1',when:1,type:'Short Answer',title:'b',required:false,answers:[]}];S.wiz.sections=[{id:'s1',name:'S',badge:'',qs}];S.wiz.secIdx=0;S.wiz.qSel=qs[0].id;return `<div style=\"width:640px\">${qs.map((q,i)=>i===0?qCard(q,'wiz',0,i):'').join('')}</div>`})()",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-questioncard--selected-with-note",
+  "proto": "(()=>{const qs=[{id:'q1',type:'Date',title:'Which languages do you speak?',required:false,answers:[],noteOpen:true,note:'Use the date on your passport.'}];S.wiz.sections=[{id:'s1',name:'S',badge:'',qs}];S.wiz.secIdx=0;S.wiz.qSel=qs[0].id;return `<div style=\"width:640px\">${qs.map((q,i)=>i===0?qCard(q,'wiz',0,i):'').join('')}</div>`})()",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-questioncard--fixed-collapsed",
+  "proto": "(()=>{const qs=[{id:'q1',type:'Short Answer',title:'Full name as in your passport',required:false,answers:[],fixed:true,sysName:'Passport Full Name'}];S.wiz.sections=[{id:'s1',name:'S',badge:'',qs}];S.wiz.secIdx=0;S.wiz.qSel=null;return `<div style=\"width:640px\">${qs.map((q,i)=>i===0?qCard(q,'wiz',0,i):'').join('')}</div>`})()",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-questioncard--fixed-selected",
+  "proto": "(()=>{const qs=[{id:'q1',type:'Short Answer',title:'Full name as in your passport',required:false,answers:[],fixed:true,sysName:'Passport Full Name'}];S.wiz.sections=[{id:'s1',name:'S',badge:'',qs}];S.wiz.secIdx=0;S.wiz.qSel=qs[0].id;return `<div style=\"width:640px\">${qs.map((q,i)=>i===0?qCard(q,'wiz',0,i):'').join('')}</div>`})()",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-questioncard--follow-up-child",
+  "proto": "(()=>{const qs=[{id:'p1',type:'Radio',title:'Which languages do you speak?',required:false,answers:['Yes','No']},{id:'q1',type:'Radio',title:'Which university?',required:false,answers:['Yes','No'],parent:'p1'}];S.wiz.sections=[{id:'s1',name:'S',badge:'',qs}];S.wiz.secIdx=0;S.wiz.qSel=qs[1].id;return `<div style=\"width:640px\">${qs.map((q,i)=>i===1?qCard(q,'wiz',0,i):'').join('')}</div>`})()",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-questioncard--core-collapsed",
+  "proto": "(()=>{const qs=[{id:'q1',type:'Short Answer',title:'Date of Birth',required:true,answers:[],kind:'core'}];S.wiz.sections=[{id:'s1',name:'S',badge:'',qs}];S.wiz.secIdx=0;S.wiz.qSel=null;return `<div style=\"width:640px\">${qs.map((q,i)=>i===0?qCard(q,'wiz',0,i):'').join('')}</div>`})()",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-questioncard--core-selected",
+  "proto": "(()=>{const qs=[{id:'q1',type:'Short Answer',title:'Date of Birth',required:false,answers:[],kind:'core'}];S.wiz.sections=[{id:'s1',name:'S',badge:'',qs}];S.wiz.secIdx=0;S.wiz.qSel=qs[0].id;return `<div style=\"width:640px\">${qs.map((q,i)=>i===0?qCard(q,'wiz',0,i):'').join('')}</div>`})()",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-questioncard--core-hidden",
+  "proto": "(()=>{const qs=[{id:'q1',type:'Short Answer',title:'Date of Birth',required:false,answers:[],kind:'core',hidden:true}];S.wiz.sections=[{id:'s1',name:'S',badge:'',qs}];S.wiz.secIdx=0;S.wiz.qSel=qs[0].id;return `<div style=\"width:640px\">${qs.map((q,i)=>i===0?qCard(q,'wiz',0,i):'').join('')}</div>`})()",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-paymentplan--installments",
+  "proto": "(()=>{S.wiz.stages=[{id:'st1',name:'Visa'}];const i={amount:'2000',allYear:true,plan:{mode:'inst',unit:'amt',items:[{id:'a',name:'Deposit',val:'1000',due:'enroll',days:'30',date:'',stage:''},{id:'b',name:'Final payment',val:'1000',due:'days',days:'30',date:'',stage:''}]}};const e={};return `<div style=\"width:760px\">${planBlock(i,e)}</div>`})()",
+  "mismatch": 0.05
+ },
+ {
+  "story": "molecules-paymentplan--due-rules",
+  "proto": "(()=>{S.wiz.stages=[{id:'st1',name:'Visa'}];const i={amount:'2000',allYear:true,plan:{mode:'inst',unit:'amt',items:[{id:'a',name:'Deposit',val:'700',due:'enroll',days:'30',date:'',stage:''},{id:'b',name:'Installment 2',val:'700',due:'date',days:'30',date:'2027-03-01',stage:''},{id:'c',name:'Final payment',val:'600',due:'stage',days:'30',date:'',stage:'st1'}]}};const e={};return `<div style=\"width:760px\">${planBlock(i,e)}</div>`})()",
+  "mismatch": 0.06
+ },
+ {
+  "story": "molecules-paymentplan--percent",
+  "proto": "(()=>{S.wiz.stages=[{id:'st1',name:'Visa'}];const i={amount:'2000',allYear:true,plan:{mode:'inst',unit:'pct',items:[{id:'a',name:'Deposit',val:'50',due:'enroll',days:'30',date:'',stage:''},{id:'b',name:'Final payment',val:'50',due:'days',days:'30',date:'',stage:''}]}};const e={};return `<div style=\"width:760px\">${planBlock(i,e)}</div>`})()",
+  "mismatch": 0.05
+ },
+ {
+  "story": "molecules-paymentplan--sum-does-not-add-up",
+  "proto": "(()=>{S.wiz.stages=[{id:'st1',name:'Visa'}];const i={amount:'2000',allYear:true,plan:{mode:'inst',unit:'amt',items:[{id:'a',name:'Deposit',val:'1000',due:'enroll',days:'30',date:'',stage:''},{id:'b',name:'Final payment',val:'600',due:'days',days:'30',date:'',stage:''}]}};const e={planSum:1};return `<div style=\"width:760px\">${planBlock(i,e)}</div>`})()",
+  "mismatch": 0.04
+ },
+ {
+  "story": "molecules-paymentplan--field-errors",
+  "proto": "(()=>{S.wiz.stages=[{id:'st1',name:'Visa'}];const i={amount:'2000',allYear:true,plan:{mode:'inst',unit:'amt',items:[{id:'a',name:'',val:'',due:'enroll',days:'30',date:'',stage:''},{id:'b',name:'Final payment',val:'1000',due:'stage',days:'30',date:'',stage:''}]}};const e={planSum:1,plan:{a:{name:1,val:1},b:{stage:1}}};return `<div style=\"width:760px\">${planBlock(i,e)}</div>`})()",
+  "mismatch": 0.05
+ },
+ {
+  "story": "molecules-paymentplan--no-amount",
+  "proto": "(()=>{S.wiz.stages=[{id:'st1',name:'Visa'}];const i={amount:'',allYear:true,plan:{mode:'inst',unit:'amt',items:[{id:'a',name:'Deposit',val:'1000',due:'enroll',days:'30',date:'',stage:''},{id:'b',name:'Final payment',val:'1000',due:'days',days:'30',date:'',stage:''}]}};const e={};return `<div style=\"width:760px\">${planBlock(i,e)}</div>`})()",
+  "mismatch": 0.04
+ },
+ {
+  "story": "molecules-paymentplan--mode-segment",
+  "proto": "planSeg({noPay:false,plan:{mode:'inst',unit:'amt',items:[]}})",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-savedviewrow--own",
+  "proto": "`<div style=\"width:324px\"><div class=\"vrow \" role=\"menuitemradio\" aria-checked=\"false\"><button class=\"flex-1 min-w-0 flex items-center gap-2.5 text-left h-full\"><span class=\"vico\">${SV_ICON}</span><span class=\"truncate\">Facebook leads</span></button><span class=\"relative\"><button class=\"vbadge vmore bg-grey-50 text-grey-700 hover:bg-primary-100\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"More for Facebook leads\">${kebab(14)}</button></span></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-savedviewrow--own-current",
+  "proto": "`<div style=\"width:324px\"><div class=\"vrow on\" role=\"menuitemradio\" aria-checked=\"true\"><button class=\"flex-1 min-w-0 flex items-center gap-2.5 text-left h-full\"><span class=\"vico\">${SV_ICON}</span><span class=\"truncate\">Facebook leads</span></button><span class=\"relative\"><button class=\"vbadge vmore bg-grey-50 text-grey-700 hover:bg-primary-100\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"More for Facebook leads\">${kebab(14)}</button></span></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-savedviewrow--own-default",
+  "proto": "`<div style=\"width:324px\"><div class=\"vrow \" role=\"menuitemradio\" aria-checked=\"false\"><button class=\"flex-1 min-w-0 flex items-center gap-2.5 text-left h-full\"><span class=\"vico\">${SV_ICON}</span><span class=\"truncate\">Facebook leads</span></button><span class=\"vbadge bg-secondary-100 text-secondary-1100\" data-tip=\"Default view · opens first\">${VI.pin(true)}</span><span class=\"relative\"><button class=\"vbadge vmore bg-grey-50 text-grey-700 hover:bg-primary-100\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"More for Facebook leads\">${kebab(14)}</button></span></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-savedviewrow--own-shared",
+  "proto": "`<div style=\"width:324px\"><div class=\"vrow \" role=\"menuitemradio\" aria-checked=\"false\"><button class=\"flex-1 min-w-0 flex items-center gap-2.5 text-left h-full\"><span class=\"vico\">${SV_ICON}</span><span class=\"truncate\">Facebook leads</span></button><span class=\"vbadge bg-blue-100 text-blue-700\" data-tip=\"Shared with the team\">${VI.globe}</span><span class=\"relative\"><button class=\"vbadge vmore bg-grey-50 text-grey-700 hover:bg-primary-100\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"More for Facebook leads\">${kebab(14)}</button></span></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-savedviewrow--own-menu-open",
+  "proto": "`<div style=\"width:324px;height:120px\"><div class=\"vrow \" role=\"menuitemradio\" aria-checked=\"false\"><button class=\"flex-1 min-w-0 flex items-center gap-2.5 text-left h-full\"><span class=\"vico\">${SV_ICON}</span><span class=\"truncate\">Facebook leads</span></button><span class=\"relative\"><button class=\"vbadge vmore bg-grey-50 text-grey-700 hover:bg-primary-100\" aria-haspopup=\"menu\" aria-expanded=\"true\" aria-label=\"More for Facebook leads\">${kebab(14)}</button><div class=\"vmenu\" role=\"menu\"><button class=\"opt !h-9\" role=\"menuitem\">${vx('edit-2',16)||ic('edit',16)}Edit<span class=\"ml-auto text-[11px] text-grey-500\">Name, privacy, default</span></button><button class=\"opt !h-9 !text-red-600\" role=\"menuitem\">${ic('trash',16,'#E02424')}Delete</button></div></span></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-savedviewrow--renaming",
+  "proto": "`<div style=\"width:324px\"><div class=\"vrow on\"><input class=\"inp !h-8 !text-sm flex-1\" value=\"Facebook leads\" aria-label=\"Rename view\"><button class=\"btn btn-p h-8 px-3 !text-xs\">Save</button></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-savedviewrow--system",
+  "proto": "`<div style=\"width:324px\"><div class=\"vrow \" role=\"menuitemradio\" aria-checked=\"false\"><button class=\"flex-1 min-w-0 flex items-center gap-2.5 text-left h-full\"><span class=\"vico\">${SV_ICON}</span><span class=\"truncate\">Facebook</span></button><span class=\"text-[11px] text-grey-500 mr-1\">System</span><button class=\"vbadge vpin-off text-secondary-400 hover:text-secondary-1100\" aria-pressed=\"false\" aria-label=\"Set as default: Facebook\" data-tip=\"Set as default (opens first)\">${VI.pin(false)}</button></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-savedviewrow--system-default",
+  "proto": "`<div style=\"width:324px\"><div class=\"vrow \" role=\"menuitemradio\" aria-checked=\"false\"><button class=\"flex-1 min-w-0 flex items-center gap-2.5 text-left h-full\"><span class=\"vico\">${SV_ICON}</span><span class=\"truncate\">Facebook</span></button><span class=\"text-[11px] text-grey-500 mr-1\">System</span><button class=\"vbadge bg-secondary-100 text-secondary-1100\" aria-pressed=\"true\" aria-label=\"Remove default: Facebook\" data-tip=\"Opens first · click to remove\">${VI.pin(true)}</button></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-savedviewrow--system-current",
+  "proto": "`<div style=\"width:324px\"><div class=\"vrow on\" role=\"menuitemradio\" aria-checked=\"true\"><button class=\"flex-1 min-w-0 flex items-center gap-2.5 text-left h-full\"><span class=\"vico\">${SV_ICON}</span><span class=\"truncate\">Facebook</span></button><span class=\"text-[11px] text-grey-500 mr-1\">System</span><button class=\"vbadge vpin-off text-secondary-400 hover:text-secondary-1100\" aria-pressed=\"false\" aria-label=\"Set as default: Facebook\" data-tip=\"Set as default (opens first)\">${VI.pin(false)}</button></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-columnrow--visible",
+  "proto": "(()=>{const cr=o=>{const {k='phone',l='Phone',hide=0,pin=0,cx=0,ren=0,dis=0,cls=''}=o;return `<div style=\"width:376px\"><div class=\"col-row h-11 px-2 rounded-lg flex items-center gap-3 text-sm ${hide?'text-grey-500':'text-grey-1000'} ${cls}\" draggable=\"${!dis}\" data-ck=\"${k}\"><button class=\"drag-h w-5 h-7 inline-flex items-center justify-center text-grey-400 ${dis?'opacity-30 pointer-events-none':''}\" data-dh aria-label=\"Reorder ${esc(l)}: use arrow keys\" title=\"Drag to reorder\"><svg width=\"12\" height=\"16\" viewBox=\"0 0 12 16\" fill=\"currentColor\" aria-hidden=\"true\"><circle cx=\"3\" cy=\"3\" r=\"1.4\"/><circle cx=\"9\" cy=\"3\" r=\"1.4\"/><circle cx=\"3\" cy=\"8\" r=\"1.4\"/><circle cx=\"9\" cy=\"8\" r=\"1.4\"/><circle cx=\"3\" cy=\"13\" r=\"1.4\"/><circle cx=\"9\" cy=\"13\" r=\"1.4\"/></svg></button><input type=\"checkbox\" class=\"ck\" data-ch ${hide?'':'checked'} aria-label=\"Show ${esc(l)}\">${o.rening?`<input data-crni value=\"${esc(l)}\" class=\"flex-1 min-w-0 h-8 rounded-lg border border-primary-1000 px-2 text-sm focus:ring-0\" aria-label=\"Column name on this view\">`:`<span class=\"flex-1 min-w-0 leading-tight\"><span class=\"block truncate\">${esc(l)}</span>${ren?`<span class=\"block truncate text-[11px] text-grey-500\">Original: ${esc(ren)}</span>`:''}</span>`}${ren&&!o.rening?`<button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-primary-1000 hover:bg-primary-50 shrink-0\" data-crr aria-label=\"Reset the name of ${esc(l)}\" data-tip=\"Reset name\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.11 5.08A9.05 9.05 0 0 1 12 4.64c4.79 0 8.67 3.88 8.67 8.67S16.79 21.98 12 21.98 3.33 18.1 3.33 13.31c0-1.78.54-3.44 1.46-4.82\"/><path d=\"M7.87 5.32 10.76 2M7.87 5.32l3.37 2.46\"/></svg></button>`:''}${!cx&&!o.rening?`<button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-primary-1000 hover:bg-primary-50 shrink-0\" data-crn aria-label=\"Rename ${esc(l)} on this view\" data-tip=\"Rename on this view only\">${ic('edit',16)}</button>`:''}${cx?`<span class=\"pill !h-5 !px-1.5 !text-[10px] bg-primary-100 text-primary-1000 shrink-0\">Custom</span><button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-primary-1000 hover:bg-primary-50 shrink-0\" data-cxe aria-label=\"Edit ${esc(l)}\" data-tip=\"Edit column\">${ic('edit',16)}</button><button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-red-600 hover:bg-red-50 shrink-0\" data-cxd aria-label=\"Delete ${esc(l)}\" data-tip=\"Delete column\">${ic('trash',16)}</button>`:''}<button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center ${pin?'text-primary-1000 bg-primary-100':'text-grey-400 hover:text-grey-700 hover:bg-primary-50'}\" data-cp aria-pressed=\"${!!pin}\" aria-label=\"${pin?'Unpin':'Pin'} ${esc(l)}\" title=\"${pin?'Unpin':'Pin to the left'}\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"${pin?'currentColor':'none'}\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 3h6l-1 6 4 3v2H6v-2l4-3-1-6zM12 14v7\"/></svg></button></div></div>`};return cr({})})()",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-columnrow--hidden",
+  "proto": "(()=>{const cr=o=>{const {k='phone',l='Phone',hide=0,pin=0,cx=0,ren=0,dis=0,cls=''}=o;return `<div style=\"width:376px\"><div class=\"col-row h-11 px-2 rounded-lg flex items-center gap-3 text-sm ${hide?'text-grey-500':'text-grey-1000'} ${cls}\" draggable=\"${!dis}\" data-ck=\"${k}\"><button class=\"drag-h w-5 h-7 inline-flex items-center justify-center text-grey-400 ${dis?'opacity-30 pointer-events-none':''}\" data-dh aria-label=\"Reorder ${esc(l)}: use arrow keys\" title=\"Drag to reorder\"><svg width=\"12\" height=\"16\" viewBox=\"0 0 12 16\" fill=\"currentColor\" aria-hidden=\"true\"><circle cx=\"3\" cy=\"3\" r=\"1.4\"/><circle cx=\"9\" cy=\"3\" r=\"1.4\"/><circle cx=\"3\" cy=\"8\" r=\"1.4\"/><circle cx=\"9\" cy=\"8\" r=\"1.4\"/><circle cx=\"3\" cy=\"13\" r=\"1.4\"/><circle cx=\"9\" cy=\"13\" r=\"1.4\"/></svg></button><input type=\"checkbox\" class=\"ck\" data-ch ${hide?'':'checked'} aria-label=\"Show ${esc(l)}\">${o.rening?`<input data-crni value=\"${esc(l)}\" class=\"flex-1 min-w-0 h-8 rounded-lg border border-primary-1000 px-2 text-sm focus:ring-0\" aria-label=\"Column name on this view\">`:`<span class=\"flex-1 min-w-0 leading-tight\"><span class=\"block truncate\">${esc(l)}</span>${ren?`<span class=\"block truncate text-[11px] text-grey-500\">Original: ${esc(ren)}</span>`:''}</span>`}${ren&&!o.rening?`<button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-primary-1000 hover:bg-primary-50 shrink-0\" data-crr aria-label=\"Reset the name of ${esc(l)}\" data-tip=\"Reset name\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.11 5.08A9.05 9.05 0 0 1 12 4.64c4.79 0 8.67 3.88 8.67 8.67S16.79 21.98 12 21.98 3.33 18.1 3.33 13.31c0-1.78.54-3.44 1.46-4.82\"/><path d=\"M7.87 5.32 10.76 2M7.87 5.32l3.37 2.46\"/></svg></button>`:''}${!cx&&!o.rening?`<button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-primary-1000 hover:bg-primary-50 shrink-0\" data-crn aria-label=\"Rename ${esc(l)} on this view\" data-tip=\"Rename on this view only\">${ic('edit',16)}</button>`:''}${cx?`<span class=\"pill !h-5 !px-1.5 !text-[10px] bg-primary-100 text-primary-1000 shrink-0\">Custom</span><button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-primary-1000 hover:bg-primary-50 shrink-0\" data-cxe aria-label=\"Edit ${esc(l)}\" data-tip=\"Edit column\">${ic('edit',16)}</button><button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-red-600 hover:bg-red-50 shrink-0\" data-cxd aria-label=\"Delete ${esc(l)}\" data-tip=\"Delete column\">${ic('trash',16)}</button>`:''}<button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center ${pin?'text-primary-1000 bg-primary-100':'text-grey-400 hover:text-grey-700 hover:bg-primary-50'}\" data-cp aria-pressed=\"${!!pin}\" aria-label=\"${pin?'Unpin':'Pin'} ${esc(l)}\" title=\"${pin?'Unpin':'Pin to the left'}\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"${pin?'currentColor':'none'}\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 3h6l-1 6 4 3v2H6v-2l4-3-1-6zM12 14v7\"/></svg></button></div></div>`};return cr({hide:1})})()",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-columnrow--pinned",
+  "proto": "(()=>{const cr=o=>{const {k='phone',l='Phone',hide=0,pin=0,cx=0,ren=0,dis=0,cls=''}=o;return `<div style=\"width:376px\"><div class=\"col-row h-11 px-2 rounded-lg flex items-center gap-3 text-sm ${hide?'text-grey-500':'text-grey-1000'} ${cls}\" draggable=\"${!dis}\" data-ck=\"${k}\"><button class=\"drag-h w-5 h-7 inline-flex items-center justify-center text-grey-400 ${dis?'opacity-30 pointer-events-none':''}\" data-dh aria-label=\"Reorder ${esc(l)}: use arrow keys\" title=\"Drag to reorder\"><svg width=\"12\" height=\"16\" viewBox=\"0 0 12 16\" fill=\"currentColor\" aria-hidden=\"true\"><circle cx=\"3\" cy=\"3\" r=\"1.4\"/><circle cx=\"9\" cy=\"3\" r=\"1.4\"/><circle cx=\"3\" cy=\"8\" r=\"1.4\"/><circle cx=\"9\" cy=\"8\" r=\"1.4\"/><circle cx=\"3\" cy=\"13\" r=\"1.4\"/><circle cx=\"9\" cy=\"13\" r=\"1.4\"/></svg></button><input type=\"checkbox\" class=\"ck\" data-ch ${hide?'':'checked'} aria-label=\"Show ${esc(l)}\">${o.rening?`<input data-crni value=\"${esc(l)}\" class=\"flex-1 min-w-0 h-8 rounded-lg border border-primary-1000 px-2 text-sm focus:ring-0\" aria-label=\"Column name on this view\">`:`<span class=\"flex-1 min-w-0 leading-tight\"><span class=\"block truncate\">${esc(l)}</span>${ren?`<span class=\"block truncate text-[11px] text-grey-500\">Original: ${esc(ren)}</span>`:''}</span>`}${ren&&!o.rening?`<button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-primary-1000 hover:bg-primary-50 shrink-0\" data-crr aria-label=\"Reset the name of ${esc(l)}\" data-tip=\"Reset name\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.11 5.08A9.05 9.05 0 0 1 12 4.64c4.79 0 8.67 3.88 8.67 8.67S16.79 21.98 12 21.98 3.33 18.1 3.33 13.31c0-1.78.54-3.44 1.46-4.82\"/><path d=\"M7.87 5.32 10.76 2M7.87 5.32l3.37 2.46\"/></svg></button>`:''}${!cx&&!o.rening?`<button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-primary-1000 hover:bg-primary-50 shrink-0\" data-crn aria-label=\"Rename ${esc(l)} on this view\" data-tip=\"Rename on this view only\">${ic('edit',16)}</button>`:''}${cx?`<span class=\"pill !h-5 !px-1.5 !text-[10px] bg-primary-100 text-primary-1000 shrink-0\">Custom</span><button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-primary-1000 hover:bg-primary-50 shrink-0\" data-cxe aria-label=\"Edit ${esc(l)}\" data-tip=\"Edit column\">${ic('edit',16)}</button><button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-red-600 hover:bg-red-50 shrink-0\" data-cxd aria-label=\"Delete ${esc(l)}\" data-tip=\"Delete column\">${ic('trash',16)}</button>`:''}<button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center ${pin?'text-primary-1000 bg-primary-100':'text-grey-400 hover:text-grey-700 hover:bg-primary-50'}\" data-cp aria-pressed=\"${!!pin}\" aria-label=\"${pin?'Unpin':'Pin'} ${esc(l)}\" title=\"${pin?'Unpin':'Pin to the left'}\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"${pin?'currentColor':'none'}\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 3h6l-1 6 4 3v2H6v-2l4-3-1-6zM12 14v7\"/></svg></button></div></div>`};return cr({pin:1})})()",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-columnrow--renamed",
+  "proto": "(()=>{const cr=o=>{const {k='phone',l='Phone',hide=0,pin=0,cx=0,ren=0,dis=0,cls=''}=o;return `<div style=\"width:376px\"><div class=\"col-row h-11 px-2 rounded-lg flex items-center gap-3 text-sm ${hide?'text-grey-500':'text-grey-1000'} ${cls}\" draggable=\"${!dis}\" data-ck=\"${k}\"><button class=\"drag-h w-5 h-7 inline-flex items-center justify-center text-grey-400 ${dis?'opacity-30 pointer-events-none':''}\" data-dh aria-label=\"Reorder ${esc(l)}: use arrow keys\" title=\"Drag to reorder\"><svg width=\"12\" height=\"16\" viewBox=\"0 0 12 16\" fill=\"currentColor\" aria-hidden=\"true\"><circle cx=\"3\" cy=\"3\" r=\"1.4\"/><circle cx=\"9\" cy=\"3\" r=\"1.4\"/><circle cx=\"3\" cy=\"8\" r=\"1.4\"/><circle cx=\"9\" cy=\"8\" r=\"1.4\"/><circle cx=\"3\" cy=\"13\" r=\"1.4\"/><circle cx=\"9\" cy=\"13\" r=\"1.4\"/></svg></button><input type=\"checkbox\" class=\"ck\" data-ch ${hide?'':'checked'} aria-label=\"Show ${esc(l)}\">${o.rening?`<input data-crni value=\"${esc(l)}\" class=\"flex-1 min-w-0 h-8 rounded-lg border border-primary-1000 px-2 text-sm focus:ring-0\" aria-label=\"Column name on this view\">`:`<span class=\"flex-1 min-w-0 leading-tight\"><span class=\"block truncate\">${esc(l)}</span>${ren?`<span class=\"block truncate text-[11px] text-grey-500\">Original: ${esc(ren)}</span>`:''}</span>`}${ren&&!o.rening?`<button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-primary-1000 hover:bg-primary-50 shrink-0\" data-crr aria-label=\"Reset the name of ${esc(l)}\" data-tip=\"Reset name\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.11 5.08A9.05 9.05 0 0 1 12 4.64c4.79 0 8.67 3.88 8.67 8.67S16.79 21.98 12 21.98 3.33 18.1 3.33 13.31c0-1.78.54-3.44 1.46-4.82\"/><path d=\"M7.87 5.32 10.76 2M7.87 5.32l3.37 2.46\"/></svg></button>`:''}${!cx&&!o.rening?`<button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-primary-1000 hover:bg-primary-50 shrink-0\" data-crn aria-label=\"Rename ${esc(l)} on this view\" data-tip=\"Rename on this view only\">${ic('edit',16)}</button>`:''}${cx?`<span class=\"pill !h-5 !px-1.5 !text-[10px] bg-primary-100 text-primary-1000 shrink-0\">Custom</span><button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-primary-1000 hover:bg-primary-50 shrink-0\" data-cxe aria-label=\"Edit ${esc(l)}\" data-tip=\"Edit column\">${ic('edit',16)}</button><button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-red-600 hover:bg-red-50 shrink-0\" data-cxd aria-label=\"Delete ${esc(l)}\" data-tip=\"Delete column\">${ic('trash',16)}</button>`:''}<button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center ${pin?'text-primary-1000 bg-primary-100':'text-grey-400 hover:text-grey-700 hover:bg-primary-50'}\" data-cp aria-pressed=\"${!!pin}\" aria-label=\"${pin?'Unpin':'Pin'} ${esc(l)}\" title=\"${pin?'Unpin':'Pin to the left'}\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"${pin?'currentColor':'none'}\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 3h6l-1 6 4 3v2H6v-2l4-3-1-6zM12 14v7\"/></svg></button></div></div>`};return cr({l:'Mobile',ren:'Phone'})})()",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-columnrow--renaming",
+  "proto": "(()=>{const cr=o=>{const {k='phone',l='Phone',hide=0,pin=0,cx=0,ren=0,dis=0,cls=''}=o;return `<div style=\"width:376px\"><div class=\"col-row h-11 px-2 rounded-lg flex items-center gap-3 text-sm ${hide?'text-grey-500':'text-grey-1000'} ${cls}\" draggable=\"${!dis}\" data-ck=\"${k}\"><button class=\"drag-h w-5 h-7 inline-flex items-center justify-center text-grey-400 ${dis?'opacity-30 pointer-events-none':''}\" data-dh aria-label=\"Reorder ${esc(l)}: use arrow keys\" title=\"Drag to reorder\"><svg width=\"12\" height=\"16\" viewBox=\"0 0 12 16\" fill=\"currentColor\" aria-hidden=\"true\"><circle cx=\"3\" cy=\"3\" r=\"1.4\"/><circle cx=\"9\" cy=\"3\" r=\"1.4\"/><circle cx=\"3\" cy=\"8\" r=\"1.4\"/><circle cx=\"9\" cy=\"8\" r=\"1.4\"/><circle cx=\"3\" cy=\"13\" r=\"1.4\"/><circle cx=\"9\" cy=\"13\" r=\"1.4\"/></svg></button><input type=\"checkbox\" class=\"ck\" data-ch ${hide?'':'checked'} aria-label=\"Show ${esc(l)}\">${o.rening?`<input data-crni value=\"${esc(l)}\" class=\"flex-1 min-w-0 h-8 rounded-lg border border-primary-1000 px-2 text-sm focus:ring-0\" aria-label=\"Column name on this view\">`:`<span class=\"flex-1 min-w-0 leading-tight\"><span class=\"block truncate\">${esc(l)}</span>${ren?`<span class=\"block truncate text-[11px] text-grey-500\">Original: ${esc(ren)}</span>`:''}</span>`}${ren&&!o.rening?`<button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-primary-1000 hover:bg-primary-50 shrink-0\" data-crr aria-label=\"Reset the name of ${esc(l)}\" data-tip=\"Reset name\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.11 5.08A9.05 9.05 0 0 1 12 4.64c4.79 0 8.67 3.88 8.67 8.67S16.79 21.98 12 21.98 3.33 18.1 3.33 13.31c0-1.78.54-3.44 1.46-4.82\"/><path d=\"M7.87 5.32 10.76 2M7.87 5.32l3.37 2.46\"/></svg></button>`:''}${!cx&&!o.rening?`<button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-primary-1000 hover:bg-primary-50 shrink-0\" data-crn aria-label=\"Rename ${esc(l)} on this view\" data-tip=\"Rename on this view only\">${ic('edit',16)}</button>`:''}${cx?`<span class=\"pill !h-5 !px-1.5 !text-[10px] bg-primary-100 text-primary-1000 shrink-0\">Custom</span><button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-primary-1000 hover:bg-primary-50 shrink-0\" data-cxe aria-label=\"Edit ${esc(l)}\" data-tip=\"Edit column\">${ic('edit',16)}</button><button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-red-600 hover:bg-red-50 shrink-0\" data-cxd aria-label=\"Delete ${esc(l)}\" data-tip=\"Delete column\">${ic('trash',16)}</button>`:''}<button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center ${pin?'text-primary-1000 bg-primary-100':'text-grey-400 hover:text-grey-700 hover:bg-primary-50'}\" data-cp aria-pressed=\"${!!pin}\" aria-label=\"${pin?'Unpin':'Pin'} ${esc(l)}\" title=\"${pin?'Unpin':'Pin to the left'}\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"${pin?'currentColor':'none'}\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 3h6l-1 6 4 3v2H6v-2l4-3-1-6zM12 14v7\"/></svg></button></div></div>`};return cr({rening:1})})()",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-columnrow--custom",
+  "proto": "(()=>{const cr=o=>{const {k='phone',l='Phone',hide=0,pin=0,cx=0,ren=0,dis=0,cls=''}=o;return `<div style=\"width:376px\"><div class=\"col-row h-11 px-2 rounded-lg flex items-center gap-3 text-sm ${hide?'text-grey-500':'text-grey-1000'} ${cls}\" draggable=\"${!dis}\" data-ck=\"${k}\"><button class=\"drag-h w-5 h-7 inline-flex items-center justify-center text-grey-400 ${dis?'opacity-30 pointer-events-none':''}\" data-dh aria-label=\"Reorder ${esc(l)}: use arrow keys\" title=\"Drag to reorder\"><svg width=\"12\" height=\"16\" viewBox=\"0 0 12 16\" fill=\"currentColor\" aria-hidden=\"true\"><circle cx=\"3\" cy=\"3\" r=\"1.4\"/><circle cx=\"9\" cy=\"3\" r=\"1.4\"/><circle cx=\"3\" cy=\"8\" r=\"1.4\"/><circle cx=\"9\" cy=\"8\" r=\"1.4\"/><circle cx=\"3\" cy=\"13\" r=\"1.4\"/><circle cx=\"9\" cy=\"13\" r=\"1.4\"/></svg></button><input type=\"checkbox\" class=\"ck\" data-ch ${hide?'':'checked'} aria-label=\"Show ${esc(l)}\">${o.rening?`<input data-crni value=\"${esc(l)}\" class=\"flex-1 min-w-0 h-8 rounded-lg border border-primary-1000 px-2 text-sm focus:ring-0\" aria-label=\"Column name on this view\">`:`<span class=\"flex-1 min-w-0 leading-tight\"><span class=\"block truncate\">${esc(l)}</span>${ren?`<span class=\"block truncate text-[11px] text-grey-500\">Original: ${esc(ren)}</span>`:''}</span>`}${ren&&!o.rening?`<button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-primary-1000 hover:bg-primary-50 shrink-0\" data-crr aria-label=\"Reset the name of ${esc(l)}\" data-tip=\"Reset name\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.11 5.08A9.05 9.05 0 0 1 12 4.64c4.79 0 8.67 3.88 8.67 8.67S16.79 21.98 12 21.98 3.33 18.1 3.33 13.31c0-1.78.54-3.44 1.46-4.82\"/><path d=\"M7.87 5.32 10.76 2M7.87 5.32l3.37 2.46\"/></svg></button>`:''}${!cx&&!o.rening?`<button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-primary-1000 hover:bg-primary-50 shrink-0\" data-crn aria-label=\"Rename ${esc(l)} on this view\" data-tip=\"Rename on this view only\">${ic('edit',16)}</button>`:''}${cx?`<span class=\"pill !h-5 !px-1.5 !text-[10px] bg-primary-100 text-primary-1000 shrink-0\">Custom</span><button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-primary-1000 hover:bg-primary-50 shrink-0\" data-cxe aria-label=\"Edit ${esc(l)}\" data-tip=\"Edit column\">${ic('edit',16)}</button><button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-red-600 hover:bg-red-50 shrink-0\" data-cxd aria-label=\"Delete ${esc(l)}\" data-tip=\"Delete column\">${ic('trash',16)}</button>`:''}<button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center ${pin?'text-primary-1000 bg-primary-100':'text-grey-400 hover:text-grey-700 hover:bg-primary-50'}\" data-cp aria-pressed=\"${!!pin}\" aria-label=\"${pin?'Unpin':'Pin'} ${esc(l)}\" title=\"${pin?'Unpin':'Pin to the left'}\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"${pin?'currentColor':'none'}\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 3h6l-1 6 4 3v2H6v-2l4-3-1-6zM12 14v7\"/></svg></button></div></div>`};return cr({l:'Visa interview date',cx:1})})()",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-columnrow--dragging",
+  "proto": "(()=>{const cr=o=>{const {k='phone',l='Phone',hide=0,pin=0,cx=0,ren=0,dis=0,cls=''}=o;return `<div style=\"width:376px\"><div class=\"col-row h-11 px-2 rounded-lg flex items-center gap-3 text-sm ${hide?'text-grey-500':'text-grey-1000'} ${cls}\" draggable=\"${!dis}\" data-ck=\"${k}\"><button class=\"drag-h w-5 h-7 inline-flex items-center justify-center text-grey-400 ${dis?'opacity-30 pointer-events-none':''}\" data-dh aria-label=\"Reorder ${esc(l)}: use arrow keys\" title=\"Drag to reorder\"><svg width=\"12\" height=\"16\" viewBox=\"0 0 12 16\" fill=\"currentColor\" aria-hidden=\"true\"><circle cx=\"3\" cy=\"3\" r=\"1.4\"/><circle cx=\"9\" cy=\"3\" r=\"1.4\"/><circle cx=\"3\" cy=\"8\" r=\"1.4\"/><circle cx=\"9\" cy=\"8\" r=\"1.4\"/><circle cx=\"3\" cy=\"13\" r=\"1.4\"/><circle cx=\"9\" cy=\"13\" r=\"1.4\"/></svg></button><input type=\"checkbox\" class=\"ck\" data-ch ${hide?'':'checked'} aria-label=\"Show ${esc(l)}\">${o.rening?`<input data-crni value=\"${esc(l)}\" class=\"flex-1 min-w-0 h-8 rounded-lg border border-primary-1000 px-2 text-sm focus:ring-0\" aria-label=\"Column name on this view\">`:`<span class=\"flex-1 min-w-0 leading-tight\"><span class=\"block truncate\">${esc(l)}</span>${ren?`<span class=\"block truncate text-[11px] text-grey-500\">Original: ${esc(ren)}</span>`:''}</span>`}${ren&&!o.rening?`<button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-primary-1000 hover:bg-primary-50 shrink-0\" data-crr aria-label=\"Reset the name of ${esc(l)}\" data-tip=\"Reset name\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.11 5.08A9.05 9.05 0 0 1 12 4.64c4.79 0 8.67 3.88 8.67 8.67S16.79 21.98 12 21.98 3.33 18.1 3.33 13.31c0-1.78.54-3.44 1.46-4.82\"/><path d=\"M7.87 5.32 10.76 2M7.87 5.32l3.37 2.46\"/></svg></button>`:''}${!cx&&!o.rening?`<button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-primary-1000 hover:bg-primary-50 shrink-0\" data-crn aria-label=\"Rename ${esc(l)} on this view\" data-tip=\"Rename on this view only\">${ic('edit',16)}</button>`:''}${cx?`<span class=\"pill !h-5 !px-1.5 !text-[10px] bg-primary-100 text-primary-1000 shrink-0\">Custom</span><button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-primary-1000 hover:bg-primary-50 shrink-0\" data-cxe aria-label=\"Edit ${esc(l)}\" data-tip=\"Edit column\">${ic('edit',16)}</button><button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-red-600 hover:bg-red-50 shrink-0\" data-cxd aria-label=\"Delete ${esc(l)}\" data-tip=\"Delete column\">${ic('trash',16)}</button>`:''}<button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center ${pin?'text-primary-1000 bg-primary-100':'text-grey-400 hover:text-grey-700 hover:bg-primary-50'}\" data-cp aria-pressed=\"${!!pin}\" aria-label=\"${pin?'Unpin':'Pin'} ${esc(l)}\" title=\"${pin?'Unpin':'Pin to the left'}\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"${pin?'currentColor':'none'}\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 3h6l-1 6 4 3v2H6v-2l4-3-1-6zM12 14v7\"/></svg></button></div></div>`};return cr({cls:'dragging'})})()",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-columnrow--drop-above",
+  "proto": "(()=>{const cr=o=>{const {k='phone',l='Phone',hide=0,pin=0,cx=0,ren=0,dis=0,cls=''}=o;return `<div style=\"width:376px\"><div class=\"col-row h-11 px-2 rounded-lg flex items-center gap-3 text-sm ${hide?'text-grey-500':'text-grey-1000'} ${cls}\" draggable=\"${!dis}\" data-ck=\"${k}\"><button class=\"drag-h w-5 h-7 inline-flex items-center justify-center text-grey-400 ${dis?'opacity-30 pointer-events-none':''}\" data-dh aria-label=\"Reorder ${esc(l)}: use arrow keys\" title=\"Drag to reorder\"><svg width=\"12\" height=\"16\" viewBox=\"0 0 12 16\" fill=\"currentColor\" aria-hidden=\"true\"><circle cx=\"3\" cy=\"3\" r=\"1.4\"/><circle cx=\"9\" cy=\"3\" r=\"1.4\"/><circle cx=\"3\" cy=\"8\" r=\"1.4\"/><circle cx=\"9\" cy=\"8\" r=\"1.4\"/><circle cx=\"3\" cy=\"13\" r=\"1.4\"/><circle cx=\"9\" cy=\"13\" r=\"1.4\"/></svg></button><input type=\"checkbox\" class=\"ck\" data-ch ${hide?'':'checked'} aria-label=\"Show ${esc(l)}\">${o.rening?`<input data-crni value=\"${esc(l)}\" class=\"flex-1 min-w-0 h-8 rounded-lg border border-primary-1000 px-2 text-sm focus:ring-0\" aria-label=\"Column name on this view\">`:`<span class=\"flex-1 min-w-0 leading-tight\"><span class=\"block truncate\">${esc(l)}</span>${ren?`<span class=\"block truncate text-[11px] text-grey-500\">Original: ${esc(ren)}</span>`:''}</span>`}${ren&&!o.rening?`<button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-primary-1000 hover:bg-primary-50 shrink-0\" data-crr aria-label=\"Reset the name of ${esc(l)}\" data-tip=\"Reset name\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.11 5.08A9.05 9.05 0 0 1 12 4.64c4.79 0 8.67 3.88 8.67 8.67S16.79 21.98 12 21.98 3.33 18.1 3.33 13.31c0-1.78.54-3.44 1.46-4.82\"/><path d=\"M7.87 5.32 10.76 2M7.87 5.32l3.37 2.46\"/></svg></button>`:''}${!cx&&!o.rening?`<button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-primary-1000 hover:bg-primary-50 shrink-0\" data-crn aria-label=\"Rename ${esc(l)} on this view\" data-tip=\"Rename on this view only\">${ic('edit',16)}</button>`:''}${cx?`<span class=\"pill !h-5 !px-1.5 !text-[10px] bg-primary-100 text-primary-1000 shrink-0\">Custom</span><button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-primary-1000 hover:bg-primary-50 shrink-0\" data-cxe aria-label=\"Edit ${esc(l)}\" data-tip=\"Edit column\">${ic('edit',16)}</button><button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-red-600 hover:bg-red-50 shrink-0\" data-cxd aria-label=\"Delete ${esc(l)}\" data-tip=\"Delete column\">${ic('trash',16)}</button>`:''}<button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center ${pin?'text-primary-1000 bg-primary-100':'text-grey-400 hover:text-grey-700 hover:bg-primary-50'}\" data-cp aria-pressed=\"${!!pin}\" aria-label=\"${pin?'Unpin':'Pin'} ${esc(l)}\" title=\"${pin?'Unpin':'Pin to the left'}\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"${pin?'currentColor':'none'}\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 3h6l-1 6 4 3v2H6v-2l4-3-1-6zM12 14v7\"/></svg></button></div></div>`};return cr({cls:'drop-a'})})()",
+  "mismatch": 0.01
+ },
+ {
+  "story": "molecules-columnrow--reorder-disabled",
+  "proto": "(()=>{const cr=o=>{const {k='phone',l='Phone',hide=0,pin=0,cx=0,ren=0,dis=0,cls=''}=o;return `<div style=\"width:376px\"><div class=\"col-row h-11 px-2 rounded-lg flex items-center gap-3 text-sm ${hide?'text-grey-500':'text-grey-1000'} ${cls}\" draggable=\"${!dis}\" data-ck=\"${k}\"><button class=\"drag-h w-5 h-7 inline-flex items-center justify-center text-grey-400 ${dis?'opacity-30 pointer-events-none':''}\" data-dh aria-label=\"Reorder ${esc(l)}: use arrow keys\" title=\"Drag to reorder\"><svg width=\"12\" height=\"16\" viewBox=\"0 0 12 16\" fill=\"currentColor\" aria-hidden=\"true\"><circle cx=\"3\" cy=\"3\" r=\"1.4\"/><circle cx=\"9\" cy=\"3\" r=\"1.4\"/><circle cx=\"3\" cy=\"8\" r=\"1.4\"/><circle cx=\"9\" cy=\"8\" r=\"1.4\"/><circle cx=\"3\" cy=\"13\" r=\"1.4\"/><circle cx=\"9\" cy=\"13\" r=\"1.4\"/></svg></button><input type=\"checkbox\" class=\"ck\" data-ch ${hide?'':'checked'} aria-label=\"Show ${esc(l)}\">${o.rening?`<input data-crni value=\"${esc(l)}\" class=\"flex-1 min-w-0 h-8 rounded-lg border border-primary-1000 px-2 text-sm focus:ring-0\" aria-label=\"Column name on this view\">`:`<span class=\"flex-1 min-w-0 leading-tight\"><span class=\"block truncate\">${esc(l)}</span>${ren?`<span class=\"block truncate text-[11px] text-grey-500\">Original: ${esc(ren)}</span>`:''}</span>`}${ren&&!o.rening?`<button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-primary-1000 hover:bg-primary-50 shrink-0\" data-crr aria-label=\"Reset the name of ${esc(l)}\" data-tip=\"Reset name\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.11 5.08A9.05 9.05 0 0 1 12 4.64c4.79 0 8.67 3.88 8.67 8.67S16.79 21.98 12 21.98 3.33 18.1 3.33 13.31c0-1.78.54-3.44 1.46-4.82\"/><path d=\"M7.87 5.32 10.76 2M7.87 5.32l3.37 2.46\"/></svg></button>`:''}${!cx&&!o.rening?`<button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-primary-1000 hover:bg-primary-50 shrink-0\" data-crn aria-label=\"Rename ${esc(l)} on this view\" data-tip=\"Rename on this view only\">${ic('edit',16)}</button>`:''}${cx?`<span class=\"pill !h-5 !px-1.5 !text-[10px] bg-primary-100 text-primary-1000 shrink-0\">Custom</span><button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-primary-1000 hover:bg-primary-50 shrink-0\" data-cxe aria-label=\"Edit ${esc(l)}\" data-tip=\"Edit column\">${ic('edit',16)}</button><button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center text-grey-500 hover:text-red-600 hover:bg-red-50 shrink-0\" data-cxd aria-label=\"Delete ${esc(l)}\" data-tip=\"Delete column\">${ic('trash',16)}</button>`:''}<button class=\"w-8 h-8 rounded-md inline-flex items-center justify-center ${pin?'text-primary-1000 bg-primary-100':'text-grey-400 hover:text-grey-700 hover:bg-primary-50'}\" data-cp aria-pressed=\"${!!pin}\" aria-label=\"${pin?'Unpin':'Pin'} ${esc(l)}\" title=\"${pin?'Unpin':'Pin to the left'}\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"${pin?'currentColor':'none'}\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 3h6l-1 6 4 3v2H6v-2l4-3-1-6zM12 14v7\"/></svg></button></div></div>`};return cr({dis:1})})()",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-chatmessage--incoming",
+  "proto": "`<div style=\"width:508px;display:flex;flex-direction:column;gap:16px\"><div class=\"cp-msg\"><div class=\"flex items-end gap-1 max-w-[400px]\"><span class=\"cp-av\">AA</span><div class=\"cp-b cp-inc\"><div>Hi, I saw your post about the summer programs. What are the dates and the total cost?</div></div></div><div class=\"cp-meta pl-[44px]\"><span>Aya Alaa</span><span>|</span><span>12:30 AM</span></div></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-chatmessage--outgoing-seen",
+  "proto": "`<div style=\"width:508px;display:flex;flex-direction:column;gap:16px\"><div class=\"cp-msg items-end\"><div class=\"cp-b cp-out\"><div>Hi Aya! Happy to help. The next intake starts in June. Could you share your email and your university year so I can send the full details?</div></div><div class=\"cp-meta\"><span>Saeed Gamal</span><span>|</span><span>12:34 AM</span>${(st=>`<span class=\"inline-flex\" style=\"color:${st==='seen'?'#5B31AA':'#ABA3BB'}\" role=\"img\" aria-label=\"${st==='seen'?'Seen':st==='delivered'?'Delivered':'Sent'}\">${st==='sent'?CI.check:fgi('seen',16)}</span>`)('seen')}</div></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-chatmessage--outgoing-sent",
+  "proto": "`<div style=\"width:508px;display:flex;flex-direction:column;gap:16px\"><div class=\"cp-msg items-end\"><div class=\"cp-b cp-out\"><div>Thanks, I will send it now.</div></div><div class=\"cp-meta\"><span>Saeed Gamal</span><span>|</span><span>12:34 AM</span>${(st=>`<span class=\"inline-flex\" style=\"color:${st==='seen'?'#5B31AA':'#ABA3BB'}\" role=\"img\" aria-label=\"${st==='seen'?'Seen':st==='delivered'?'Delivered':'Sent'}\">${st==='sent'?CI.check:fgi('seen',16)}</span>`)('sent')}</div></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-chatmessage--outgoing-delivered",
+  "proto": "`<div style=\"width:508px;display:flex;flex-direction:column;gap:16px\"><div class=\"cp-msg items-end\"><div class=\"cp-b cp-out\"><div>Thanks, I will send it now.</div></div><div class=\"cp-meta\"><span>Saeed Gamal</span><span>|</span><span>12:34 AM</span>${(st=>`<span class=\"inline-flex\" style=\"color:${st==='seen'?'#5B31AA':'#ABA3BB'}\" role=\"img\" aria-label=\"${st==='seen'?'Seen':st==='delivered'?'Delivered':'Sent'}\">${st==='sent'?CI.check:fgi('seen',16)}</span>`)('delivered')}</div></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-chatmessage--comment",
+  "proto": "`<div style=\"width:508px;display:flex;flex-direction:column;gap:16px\"><div class=\"cp-msg items-end\"><div class=\"cp-b cp-cm\"><span class=\"cp-tag cp-tag-cm\">${fgi('cmt',20)}Comment</span><div>I need to call him today, he asked for a call after 6 PM.</div></div><div class=\"cp-meta\"><span>Saeed Gamal</span><span>|</span><span>10:05 AM</span></div></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-chatmessage--summary",
+  "proto": "`<div style=\"width:508px;display:flex;flex-direction:column;gap:16px\"><div class=\"cp-msg items-end\"><div class=\"cp-b cp-cm\"><span class=\"cp-tag cp-tag-sum\">${fgi('sum',20)}Summary</span><div>Aya asked about the summer program dates and the total cost. A call is planned today after 6 PM.</div></div><div class=\"cp-meta\"><span>Saeed Gamal</span><span>|</span><span>10:10 AM</span></div></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-chatmessage--template",
+  "proto": "`<div style=\"width:508px;display:flex;flex-direction:column;gap:16px\"><div class=\"cp-msg items-end\"><div class=\"cp-b cp-out\"><span class=\"cp-tag cp-tag-tpl ch-WhatsApp\">${fgi('WhatsApp',20)}Program details</span><div>Hi Aya, here are the program details and the payment plan. Reply to this message if you have any questions.</div></div><div class=\"cp-meta\"><span>Saeed Gamal</span><span>|</span><span>11:20 AM</span>${(st=>`<span class=\"inline-flex\" style=\"color:${st==='seen'?'#5B31AA':'#ABA3BB'}\" role=\"img\" aria-label=\"${st==='seen'?'Seen':st==='delivered'?'Delivered':'Sent'}\">${st==='sent'?CI.check:fgi('seen',16)}</span>`)('delivered')}</div></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-chatmessage--email-template",
+  "proto": "`<div style=\"width:508px;display:flex;flex-direction:column;gap:16px\"><div class=\"cp-msg items-end\"><div class=\"cp-b cp-out\"><span class=\"cp-tag cp-tag-tpl ch-Email\">${fgi('tpl',20,'#5B31AA')}Documents needed</span><div>Hi Aya, please send a copy of your passport.</div></div><div class=\"cp-meta\"><span>Saeed Gamal</span><span>|</span><span>11:20 AM</span>${(st=>`<span class=\"inline-flex\" style=\"color:${st==='seen'?'#5B31AA':'#ABA3BB'}\" role=\"img\" aria-label=\"${st==='seen'?'Seen':st==='delivered'?'Delivered':'Sent'}\">${st==='sent'?CI.check:fgi('seen',16)}</span>`)('sent')}</div></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-chatmessage--ai-assistant",
+  "proto": "`<div style=\"width:508px;display:flex;flex-direction:column;gap:16px\"><div class=\"cp-msg items-end\"><div class=\"cp-b cp-out\"><span class=\"cp-tag cp-tag-ai\">${fgi('magic',20)}AI Assistant</span><div>Hi Aya! The next intake starts in June. The total cost is EGP 145,000, and you can pay it in 3 installments.</div></div><div class=\"cp-meta\"><span>Saeed Gamal</span><span>|</span><span>11:22 AM</span>${(st=>`<span class=\"inline-flex\" style=\"color:${st==='seen'?'#5B31AA':'#ABA3BB'}\" role=\"img\" aria-label=\"${st==='seen'?'Seen':st==='delivered'?'Delivered':'Sent'}\">${st==='sent'?CI.check:fgi('seen',16)}</span>`)('sent')}</div></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-chatmessage--voice-note",
+  "proto": "`<div style=\"width:508px;display:flex;flex-direction:column;gap:16px\"><div class=\"cp-msg\"><div class=\"flex items-end gap-1 max-w-[400px]\"><span class=\"cp-av\">AA</span><div class=\"cp-b cp-inc\">${(()=>{const m={id:'v',dur:14};const on=false;return `<div class=\"cp-voice\"><button class=\"cp-play\" data-ca=\"play\" data-m=\"${m.id}\" aria-label=\"${on?'Pause':'Play'} voice note\">${on?CI.pause:CI.play}</button><span class=\"cp-wave ${on?'on':''}\" style=\"--d:${m.dur}s\">${Array.from({length:26},(_,i)=>`<i style=\"height:${6+((i*7+m.dur*3)%14)}px\"></i>`).join('')}</span><span class=\"text-xs tnum\">${mmss(m.dur)}</span></div>`})()}</div></div><div class=\"cp-meta pl-[44px]\"><span>Aya Alaa</span><span>|</span><span>12:41 AM</span></div></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-chatmessage--voice-note-playing",
+  "proto": "`<div style=\"width:508px;display:flex;flex-direction:column;gap:16px\"><div class=\"cp-msg\"><div class=\"flex items-end gap-1 max-w-[400px]\"><span class=\"cp-av\">AA</span><div class=\"cp-b cp-inc\">${(()=>{const m={id:'v',dur:14};const on=true;return `<div class=\"cp-voice\"><button class=\"cp-play\" data-ca=\"play\" data-m=\"${m.id}\" aria-label=\"${on?'Pause':'Play'} voice note\">${on?CI.pause:CI.play}</button><span class=\"cp-wave ${on?'on':''}\" style=\"--d:${m.dur}s\">${Array.from({length:26},(_,i)=>`<i style=\"height:${6+((i*7+m.dur*3)%14)}px\"></i>`).join('')}</span><span class=\"text-xs tnum\">${mmss(m.dur)}</span></div>`})()}</div></div><div class=\"cp-meta pl-[44px]\"><span>Aya Alaa</span><span>|</span><span>12:41 AM</span></div></div></div>`",
+  "mismatch": 2.15,
+  "note": "Playing waveform bars are animated (`wv` keyframes); the two screenshots catch different phases (0.9-2.2 % between runs). Static markup is identical."
+ },
+ {
+  "story": "molecules-chatmessage--with-file",
+  "proto": "`<div style=\"width:508px;display:flex;flex-direction:column;gap:16px\"><div class=\"cp-msg items-end\"><div class=\"cp-b cp-out\"><div class=\"cp-file\"><span class=\"cp-fico\">${CI.file}</span><div class=\"min-w-0\"><div class=\"text-sm font-medium truncate\">Summer-programs-2027.pdf</div><div class=\"text-xs opacity-70\">${fsz(2411724)}</div></div></div><div>Here is the brochure.</div></div><div class=\"cp-meta\"><span>Saeed Gamal</span><span>|</span><span>11:30 AM</span>${(st=>`<span class=\"inline-flex\" style=\"color:${st==='seen'?'#5B31AA':'#ABA3BB'}\" role=\"img\" aria-label=\"${st==='seen'?'Seen':st==='delivered'?'Delivered':'Sent'}\">${st==='sent'?CI.check:fgi('seen',16)}</span>`)('seen')}</div></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-chatmessage--day-divider",
+  "proto": "`<div style=\"width:508px;display:flex;flex-direction:column;gap:16px\"><div class=\"cp-day\"><i></i><span>YESTERDAY</span><i></i></div></div>`",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-chatcomposer--empty",
+  "setup": "const r=S.leads[0];S.leads[0].chat=[{id:'m1',d:0,who:'in',t:'Hi',at:'4:12 PM',ch:'WhatsApp'}];chatOpen(r);Object.assign(S.chat,{ch:'WhatsApp',cm:false,ai:false,draft:'',att:[],tpl:null,aiS:null,sumS:null,rec:null,});chatDraw(r);",
+  "protoSel": ".cp-send",
+  "storySel": ".cp-send",
+  "mismatch": 0.01
+ },
+ {
+  "story": "molecules-chatcomposer--with-text",
+  "setup": "const r=S.leads[0];chatOpen(r);Object.assign(S.chat,{ch:'WhatsApp',cm:false,ai:false,draft:'',att:[],tpl:null,aiS:null,sumS:null,rec:null,draft:'Hi Aya, thanks for your message.'});chatDraw(r);",
+  "protoSel": ".cp-send",
+  "storySel": ".cp-send",
+  "mismatch": 0.01
+ },
+ {
+  "story": "molecules-chatcomposer--email",
+  "setup": "const r=S.leads[0];chatOpen(r);Object.assign(S.chat,{ch:'WhatsApp',cm:false,ai:false,draft:'',att:[],tpl:null,aiS:null,sumS:null,rec:null,ch:'Email'});chatDraw(r);",
+  "protoSel": ".cp-send",
+  "storySel": ".cp-send",
+  "mismatch": 0.01
+ },
+ {
+  "story": "molecules-chatcomposer--as-comment",
+  "setup": "const r=S.leads[0];chatOpen(r);Object.assign(S.chat,{ch:'WhatsApp',cm:false,ai:false,draft:'',att:[],tpl:null,aiS:null,sumS:null,rec:null,cm:true,draft:'Call after 6 PM.'});chatDraw(r);",
+  "protoSel": ".cp-send",
+  "storySel": ".cp-send",
+  "mismatch": 0.02
+ },
+ {
+  "story": "molecules-chatcomposer--ai-reply",
+  "setup": "const r=S.leads[0];chatOpen(r);Object.assign(S.chat,{ch:'WhatsApp',cm:false,ai:false,draft:'',att:[],tpl:null,aiS:null,sumS:null,rec:null,ai:true});chatDraw(r);",
+  "protoSel": ".cp-send",
+  "storySel": ".cp-send",
+  "mismatch": 0.01
+ },
+ {
+  "story": "molecules-chatcomposer--ai-assisting",
+  "setup": "const r=S.leads[0];chatOpen(r);Object.assign(S.chat,{ch:'WhatsApp',cm:false,ai:false,draft:'',att:[],tpl:null,aiS:null,sumS:null,rec:null,aiS:'busy'});chatDraw(r);",
+  "protoSel": ".cp-send",
+  "storySel": ".cp-send",
+  "mismatch": 0.73
+ },
+ {
+  "story": "molecules-chatcomposer--ai-draft-ready",
+  "setup": "const r=S.leads[0];chatOpen(r);Object.assign(S.chat,{ch:'WhatsApp',cm:false,ai:false,draft:'',att:[],tpl:null,aiS:null,sumS:null,rec:null,aiS:'done',aiFb:'like',draft:'Hi Aya! The next intake starts in June.'});chatDraw(r);",
+  "protoSel": ".cp-send",
+  "storySel": ".cp-send",
+  "mismatch": 0.01
+ },
+ {
+  "story": "molecules-chatcomposer--summary-ready",
+  "setup": "const r=S.leads[0];chatOpen(r);Object.assign(S.chat,{ch:'WhatsApp',cm:false,ai:false,draft:'',att:[],tpl:null,aiS:null,sumS:null,rec:null,sumS:'done',draft:'Aya asked about the summer program dates.'});chatDraw(r);",
+  "protoSel": ".cp-send",
+  "storySel": ".cp-send",
+  "mismatch": 0.0
+ },
+ {
+  "story": "molecules-chatcomposer--summarizing",
+  "setup": "const r=S.leads[0];chatOpen(r);Object.assign(S.chat,{ch:'WhatsApp',cm:false,ai:false,draft:'',att:[],tpl:null,aiS:null,sumS:null,rec:null,sumS:'busy'});chatDraw(r);",
+  "protoSel": ".cp-send",
+  "storySel": ".cp-send",
+  "mismatch": 0.79
+ },
+ {
+  "story": "molecules-chatcomposer--with-template",
+  "setup": "const r=S.leads[0];chatOpen(r);Object.assign(S.chat,{ch:'WhatsApp',cm:false,ai:false,draft:'',att:[],tpl:null,aiS:null,sumS:null,rec:null,tpl:'Program details'});chatDraw(r);",
+  "protoSel": ".cp-send",
+  "storySel": ".cp-send",
+  "mismatch": 0.01
+ },
+ {
+  "story": "molecules-chatcomposer--with-files",
+  "setup": "const r=S.leads[0];chatOpen(r);Object.assign(S.chat,{ch:'WhatsApp',cm:false,ai:false,draft:'',att:[],tpl:null,aiS:null,sumS:null,rec:null,att:[{name:'Summer-programs-2027.pdf',size:2411724,type:'application/pdf'},{name:'passport.jpg',size:481234,type:'application/octet-stream'}]});chatDraw(r);",
+  "protoSel": ".cp-send",
+  "storySel": ".cp-send",
+  "mismatch": 0.01
+ },
+ {
+  "story": "molecules-chatcomposer--recording",
+  "setup": "const r=S.leads[0];chatOpen(r);Object.assign(S.chat,{ch:'WhatsApp',cm:false,ai:false,draft:'',att:[],tpl:null,aiS:null,sumS:null,rec:null,rec:{s:7,tm:0}});chatDraw(r);",
+  "protoSel": ".cp-send",
+  "storySel": ".cp-send",
+  "mismatch": 0.6
+ },
+ {
+  "story": "molecules-chatcomposer--expired",
+  "setup": "const r=S.leads[0];S.leads[0].chat=[{id:'m1',d:-3,who:'in',t:'Hi',at:'4:12 PM',ch:'WhatsApp'}];chatOpen(r);Object.assign(S.chat,{ch:'WhatsApp',cm:false,ai:false,draft:'',att:[],tpl:null,aiS:null,sumS:null,rec:null,});chatDraw(r);",
+  "protoSel": ".cp-send",
+  "storySel": ".cp-send",
+  "mismatch": 0.01
+ },
+ {
+  "story": "molecules-chatcomposer--no-messages",
+  "setup": "const r=S.leads[0];S.leads[0].chat=[];chatOpen(r);Object.assign(S.chat,{ch:'WhatsApp',cm:false,ai:false,draft:'',att:[],tpl:null,aiS:null,sumS:null,rec:null,});chatDraw(r);",
+  "protoSel": ".cp-send",
+  "storySel": ".cp-send",
+  "mismatch": 0.0
+ },
+ {
+  "story": "atoms-tooltipprovider--data-tip",
+  "setup": "document.body.style.background='#fff';[...document.body.children].forEach(c=>{if(c.id!=='ttip')c.style.visibility='hidden'});const b=document.createElement('button');b.className='btn btn-w h-10 px-4';b.textContent='Hover me';b.dataset.tip='Saved with the lead\\nShown on hover or focus';b.style.cssText='position:fixed;left:16px;top:16px;z-index:9999;visibility:visible';document.body.appendChild(b);setTimeout(()=>b.dispatchEvent(new MouseEvent('mouseover',{bubbles:true})),100);",
+  "protoSel": ".ttip",
+  "storySel": ".ttip",
+  "note": "Bubble needs a hover: the story has a play function that dispatches mouseover; both sides screenshot the .ttip bubble.",
+  "mismatch": 0.0
+ },
+ {
+  "story": "atoms-tooltipprovider--icon-only-button",
+  "setup": "document.body.style.background='#fff';[...document.body.children].forEach(c=>{if(c.id!=='ttip')c.style.visibility='hidden'});const b=document.createElement('button');b.className='iconbtn !w-8 !h-8';b.setAttribute('aria-label','Delete task');b.innerHTML=ic('trash',16);b.style.cssText='position:fixed;left:16px;top:16px;z-index:9999;visibility:visible';document.body.appendChild(b);setTimeout(()=>b.dispatchEvent(new MouseEvent('mouseover',{bubbles:true})),100);",
+  "protoSel": ".ttip",
+  "storySel": ".ttip",
+  "mismatch": 0.0
+ },
+ {
+  "story": "atoms-tooltipprovider--truncated-value",
+  "setup": "document.body.style.background='#fff';[...document.body.children].forEach(c=>{if(c.id!=='ttip')c.style.visibility='hidden'});const d=document.createElement('div');d.style.cssText='position:fixed;left:16px;top:16px;width:140px;z-index:9999;visibility:visible';d.innerHTML='<div class=\"truncate text-sm text-grey-1000\">Bachelor of Science in Computer Science and Engineering</div>';document.body.appendChild(d);setTimeout(()=>d.firstChild.dispatchEvent(new MouseEvent('mouseover',{bubbles:true})),100);",
+  "protoSel": ".ttip",
+  "storySel": ".ttip",
+  "mismatch": 0.0
+ }
+]

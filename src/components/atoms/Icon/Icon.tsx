@@ -18,11 +18,13 @@ export interface IconProps {
   color?: string;
   /** Accessible label. Without it the icon is decorative (`aria-hidden`). */
   label?: string;
+  /** Stroke width override for outline icons (the prototype passes e.g. 2 to `ic(name, size, colour, 2)`). */
+  strokeWidth?: number;
   className?: string;
 }
 
 /** One icon component for every icon registry of the prototype (`ic`, `mi`, `vx`, `tci`, `fgi`, `fcIcon`). */
-export function Icon({ name, size = 20, color, label, className }: IconProps) {
+export function Icon({ name, size = 20, color, label, strokeWidth, className }: IconProps) {
   const alias = ALIASES[name];
   const key = alias ? alias.to : name;
   const entry = ICONS[key];
@@ -36,7 +38,7 @@ export function Icon({ name, size = 20, color, label, className }: IconProps) {
       viewBox={viewBox}
       fill={rest.fill ?? 'none'}
       stroke={rest.stroke}
-      strokeWidth={rest['stroke-width']}
+      strokeWidth={strokeWidth ?? rest['stroke-width']}
       strokeLinecap={rest['stroke-linecap'] as 'round' | undefined}
       strokeLinejoin={rest['stroke-linejoin'] as 'round' | undefined}
       className={clsx('shrink-0', className)}

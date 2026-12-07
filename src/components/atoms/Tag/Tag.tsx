@@ -34,11 +34,13 @@ export const TAG_SIZES = {
 
 export type TagSize = keyof typeof TAG_SIZES;
 
-/** Status wording to tone, from the prototype's `SST` palette (`stC(value)`). */
+/** Status wording to tone, from the prototype's `SST` palette after its later `Object.assign` overrides (`stC(value)`). */
 export const STATUS_TONES: Record<string, TagTone> = {
   Shortlisted: 'grey', Preparing: 'yellow', 'Offer received': 'secondary', 'Offer accepted': 'primary', Confirmed: 'green-dark', Active: 'green',
   Draft: 'grey', Closed: 'red', Submitted: 'blue', 'Under review': 'yellow', Offer: 'green', Rejected: 'red', Enrolled: 'primary', Connected: 'green',
-  Pending: 'yellow', Approved: 'green', Others: 'grey', 'Partially Paid': 'yellow', Open: 'blue', Paid: 'green', Overdue: 'red', Upcoming: 'secondary',
+  Pending: 'yellow', Approved: 'green', Others: 'grey', 'Partially Paid': 'secondary', Open: 'grey', Paid: 'green', Overdue: 'red', Upcoming: 'secondary',
+  'In progress': 'blue', Delivered: 'green', Failed: 'red', Read: 'primary', Scheduled: 'secondary', Unpaid: 'red', Inactive: 'grey', Available: 'green',
+  Full: 'grey', Earned: 'green', 'Pending payout': 'secondary', Published: 'green',
 };
 
 /** Priority wording to tone (prototype `PRI`). */

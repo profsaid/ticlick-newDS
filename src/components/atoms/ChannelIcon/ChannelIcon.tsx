@@ -23,7 +23,7 @@ export function ChannelIcon({ channel, variant = 'brand', size }: ChannelIconPro
       );
     }
     // vx icons carry no stroke of their own in the registry; the prototype's vx() draws them with stroke=currentColor.
-    return <Icon name={channel === 'Call' ? 'vx:call' : 'vx:sms'} size={s} className="[stroke:currentColor]" />;
+    return <Icon name={channel === 'Call' ? 'vx:call' : 'vx:sms'} size={s} />;
   }
   const s = size ?? 18;
   if (channel === 'Email') {

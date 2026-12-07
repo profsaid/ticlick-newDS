@@ -58,7 +58,6 @@ icons, seen, dups = {}, {}, {}
 for k, svg in data["icons"].items():
     b_ = body(svg)
     a = attrs(svg)
-    a.pop("stroke", None) if a.get("stroke") == "currentColor" else None
     h = hashlib.sha1((json.dumps(a, sort_keys=True) + b_).encode()).hexdigest()[:12]
     if h in seen:
         dups.setdefault(seen[h], []).append(k)

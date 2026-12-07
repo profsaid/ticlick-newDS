@@ -1,0 +1,534 @@
+[
+ {
+  "story": "organisms-uploaddialog--single",
+  "setup": "uploadDlg({id:'PX0'});",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 0.02
+ },
+ {
+  "story": "organisms-uploaddialog--document-menu-open",
+  "setup": "uploadDlg({id:'PX0'});document.querySelector('[data-uopen]').click();",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 0.01
+ },
+ {
+  "story": "organisms-uploaddialog--document-menu-search",
+  "setup": "uploadDlg({id:'PX0'});document.querySelector('[data-uopen]').click();const q=document.querySelector('[data-uq]');q.value='pass';q.dispatchEvent(new Event('input',{bubbles:true}));",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 0.02
+ },
+ {
+  "story": "organisms-uploaddialog--required-not-uploaded",
+  "setup": "uploadDlg({id:'PX0',doc:'Bank Statement'});",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 0.0
+ },
+ {
+  "story": "organisms-uploaddialog--replace-existing",
+  "setup": "uploadDlg({id:'PX0',doc:'Passport'});const f=new File([new Uint8Array(245*1024)],'passport-scan.pdf');const dt=new DataTransfer();dt.items.add(f);const i=document.querySelector('[data-ufile]');i.files=dt.files;i.dispatchEvent(new Event('change',{bubbles:true}));",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 0.01
+ },
+ {
+  "story": "organisms-uploaddialog--file-chosen",
+  "setup": "uploadDlg({id:'PX0'});const f=new File([new Uint8Array(245*1024)],'passport-scan.pdf');const dt=new DataTransfer();dt.items.add(f);const i=document.querySelector('[data-ufile]');i.files=dt.files;i.dispatchEvent(new Event('change',{bubbles:true}));const n=document.querySelector('[data-uon]');n.value='Flight ticket';n.dispatchEvent(new Event('input',{bubbles:true}));",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 0.01
+ },
+ {
+  "story": "organisms-uploaddialog--privacy-internal",
+  "setup": "uploadDlg({id:'PX0'});const f=new File([new Uint8Array(245*1024)],'passport-scan.pdf');const dt=new DataTransfer();dt.items.add(f);const i=document.querySelector('[data-ufile]');i.files=dt.files;i.dispatchEvent(new Event('change',{bubbles:true}));const n=document.querySelector('[data-uon]');n.value='Flight ticket';n.dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('[data-upriv=Internal]').click();",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 0.02
+ },
+ {
+  "story": "organisms-uploaddialog--progress",
+  "setup": "const st0=window.setTimeout;let c=0;window.setTimeout=(f,ms,...a)=>{if(ms===180&&++c>2)return 0;return st0(f,ms,...a)};uploadDlg({id:'PX0'});const f=new File([new Uint8Array(245*1024)],'passport-scan.pdf');const dt=new DataTransfer();dt.items.add(f);const i=document.querySelector('[data-ufile]');i.files=dt.files;i.dispatchEvent(new Event('change',{bubbles:true}));const n=document.querySelector('[data-uon]');n.value='Flight ticket';n.dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('[data-ugo]').click();",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 0.01
+ },
+ {
+  "story": "organisms-uploaddialog--upload-failed",
+  "storySel": ".modal",
+  "note": "Not reachable in the prototype: st.fail is never set to true. Same file card is compared in FileDropzone."
+ },
+ {
+  "story": "organisms-uploaddialog--name-missing",
+  "setup": "uploadDlg({id:'PX0'});const f=new File([new Uint8Array(245*1024)],'passport-scan.pdf');const dt=new DataTransfer();dt.items.add(f);const i=document.querySelector('[data-ufile]');i.files=dt.files;i.dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('[data-ugo]').click();",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 1.83,
+  "note": "Prototype name input is focused (ring)."
+ },
+ {
+  "story": "organisms-uploaddialog--file-error",
+  "setup": "uploadDlg({id:'PX0'});const f=new File([new Uint8Array(245*1024)],'notes.txt');const dt=new DataTransfer();dt.items.add(f);const i=document.querySelector('[data-ufile]');i.files=dt.files;i.dispatchEvent(new Event('change',{bubbles:true}));",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 0.01
+ },
+ {
+  "story": "organisms-uploaddialog--drag-over",
+  "setup": "uploadDlg({id:'PX0'});document.querySelector('[data-uzone]').dispatchEvent(new DragEvent('dragover',{bubbles:true,cancelable:true}));",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 0.02
+ },
+ {
+  "story": "organisms-uploaddialog--bulk",
+  "setup": "uploadDlg({ids:new Set(['PX0','PX1','PX2'])});",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 0.02
+ },
+ {
+  "story": "organisms-uploaddialog--bulk-file-chosen",
+  "setup": "uploadDlg({ids:new Set(['PX0','PX1','PX2'])});const f=new File([new Uint8Array(245*1024)],'visa.pdf');const dt=new DataTransfer();dt.items.add(f);const i=document.querySelector('[data-ufile]');i.files=dt.files;i.dispatchEvent(new Event('change',{bubbles:true}));const n=document.querySelector('[data-uon]');n.value='Visa guide';n.dispatchEvent(new Event('input',{bubbles:true}));",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 0.28
+ },
+ {
+  "story": "organisms-documentrequestdialog--request",
+  "setup": "xdocReqDlg('PX0')",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 3.14,
+  "note": "Prototype input is focused on open (focus ring); the story is not (inline, no autofocus)."
+ },
+ {
+  "story": "organisms-documentrequestdialog--request-filled",
+  "setup": "xdocReqDlg('PX0');const i=document.querySelector('[data-xrn]');i.value='Birth certificate';i.dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('[data-xrnt]').click();",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 3.14,
+  "note": "Prototype input is focused on open (focus ring); the story is not (inline, no autofocus)."
+ },
+ {
+  "story": "organisms-documentrequestdialog--request-name-error",
+  "setup": "xdocReqDlg('PX0');document.querySelector('#layer .btn-p').click();",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 2.95,
+  "note": "Prototype input is focused on open (focus ring); the story is not (inline, no autofocus)."
+ },
+ {
+  "story": "organisms-documentrequestdialog--add-required",
+  "setup": "docAddDlg()",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 3.8,
+  "note": "Prototype input is focused on open (focus ring); the story is not (inline, no autofocus)."
+ },
+ {
+  "story": "organisms-documentrequestdialog--add-provided",
+  "setup": "docAddDlg();document.querySelector('[data-dat=prov]').click();const i=document.querySelector('[data-dan]');i.value='Flight ticket';i.dispatchEvent(new Event('input',{bubbles:true}));",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 2.57,
+  "note": "Prototype input is focused on open (focus ring); the story is not (inline, no autofocus)."
+ },
+ {
+  "story": "organisms-rejectdialog--default",
+  "setup": "saRejectDlg(S.T.saApps.find(x=>x.id==='SA3'))",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 0.29
+ },
+ {
+  "story": "organisms-rejectdialog--reason-chosen",
+  "setup": "saRejectDlg(S.T.saApps.find(x=>x.id==='SA3'));document.querySelector('[data-sarej=\"Documents incomplete\"]').click();document.querySelector('[data-sanote]').value='Please send a clear copy of the passport.';",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 0.29
+ },
+ {
+  "story": "organisms-rejectdialog--other-needs-note",
+  "setup": "saRejectDlg(S.T.saApps.find(x=>x.id==='SA3'));document.querySelector('[data-sarej=Other]').click();",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 0.28
+ },
+ {
+  "story": "organisms-rejectdialog--no-reason-error",
+  "setup": "saRejectDlg(S.T.saApps.find(x=>x.id==='SA3'));document.querySelector('#layer .btn-p').click();",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 0.28
+ },
+ {
+  "story": "organisms-rejectdialog--single-application",
+  "setup": "saRejectDlg(S.T.saApps.find(x=>x.id==='SA0'));document.querySelector('[data-sarej=\"Duplicate application\"]').click();",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 0.27
+ },
+ {
+  "story": "organisms-channeldialog--whats-app",
+  "setup": "S.leadId='L1';lpChannel('WhatsApp')",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 2.99,
+  "note": "Prototype input is focused on open (focus ring); the story is not (inline, no autofocus)."
+ },
+ {
+  "story": "organisms-channeldialog--whats-app-error",
+  "setup": "S.leadId='L1';lpChannel('WhatsApp');document.querySelector('#layer .btn-p').click();",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 2.99,
+  "note": "Prototype input is focused on open (focus ring); the story is not (inline, no autofocus)."
+ },
+ {
+  "story": "organisms-channeldialog--email",
+  "setup": "S.leadId='L1';lpChannel('Email')",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 2.87,
+  "note": "Prototype input is focused on open (focus ring); the story is not (inline, no autofocus)."
+ },
+ {
+  "story": "organisms-channeldialog--email-error",
+  "setup": "S.leadId='L1';lpChannel('Email');document.querySelector('[data-lpm]').value='Hi Mona, thank you for your interest.';document.querySelector('#layer .btn-p').click();",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 2.77,
+  "note": "Prototype input is focused on open (focus ring); the story is not (inline, no autofocus)."
+ },
+ {
+  "story": "organisms-channeldialog--call",
+  "setup": "S.leadId='L1';lpChannel('Call')",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 0.92
+ },
+ {
+  "story": "organisms-channeldialog--call-logged",
+  "setup": "S.leadId='L1';lpChannel('Call');const o=document.querySelector('[data-lpo]');o.value='No answer';document.querySelector('[data-lpn]').value='Will try again tomorrow.';",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 0.92
+ },
+ {
+  "story": "organisms-assignplacementsdialog--one-participant",
+  "setup": "plAssignDlg(['PX0']);",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 0.24
+ },
+ {
+  "story": "organisms-assignplacementsdialog--several-participants",
+  "setup": "plAssignDlg(['PX0','PX1','PX2','PX3']);",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 7.76,
+  "note": "Prototype run skips 2 of the 4 selected rows (waiting approval), adding the skipped notice; the story has none. Same markup otherwise."
+ },
+ {
+  "story": "organisms-documentviewer--approved",
+  "setup": "docViewer(docRec('PX0'),'Passport');setTimeout(()=>{document.activeElement&&document.activeElement.blur()},420);",
+  "protoSel": ".dv",
+  "storySel": ".dv",
+  "mismatch": 0.03
+ },
+ {
+  "story": "organisms-documentviewer--pending",
+  "setup": "docViewer(docRec('PX1'),'Passport');setTimeout(()=>{document.activeElement&&document.activeElement.blur()},420);",
+  "protoSel": ".dv",
+  "storySel": ".dv",
+  "mismatch": 0.11
+ },
+ {
+  "story": "organisms-documentviewer--pending-last",
+  "setup": "docViewer(docRec('PX1'),'CV');setTimeout(()=>{document.activeElement&&document.activeElement.blur()},420);",
+  "protoSel": ".dv",
+  "storySel": ".dv",
+  "mismatch": 0.11
+ },
+ {
+  "story": "organisms-documentviewer--rejected",
+  "setup": "docViewer(docRec('PX0'),'Photo');setTimeout(()=>{document.activeElement&&document.activeElement.blur()},420);",
+  "protoSel": ".dv",
+  "storySel": ".dv",
+  "mismatch": 0.03
+ },
+ {
+  "story": "organisms-documentviewer--not-uploaded",
+  "setup": "docViewer(docRec('PX0'),'Bank Statement');setTimeout(()=>{document.activeElement&&document.activeElement.blur()},420);",
+  "protoSel": ".dv",
+  "storySel": ".dv",
+  "mismatch": 0.03
+ },
+ {
+  "story": "organisms-documentviewer--notified",
+  "setup": "PAX[0].docs['Bank Statement'].rem='16 Nov 2026';docViewer(docRec('PX0'),'Bank Statement');setTimeout(()=>{document.activeElement&&document.activeElement.blur()},420);",
+  "protoSel": ".dv",
+  "storySel": ".dv",
+  "mismatch": 0.03
+ },
+ {
+  "story": "organisms-documentviewer--second-version",
+  "setup": "Object.assign(PAX[1].docs.Passport,{ver:2,prevWhy:'Photo is blurry',prevAt:'18 Nov 2026'});docViewer(docRec('PX1'),'Passport');setTimeout(()=>{document.activeElement&&document.activeElement.blur()},420);",
+  "protoSel": ".dv",
+  "storySel": ".dv",
+  "mismatch": 0.11
+ },
+ {
+  "story": "organisms-documentviewer--previous-version",
+  "setup": "Object.assign(PAX[1].docs.Passport,{ver:2,prevWhy:'Photo is blurry',prevAt:'18 Nov 2026'});docViewer(docRec('PX1'),'Passport');setTimeout(()=>{document.querySelector('[data-dv=ver]').click();document.activeElement&&document.activeElement.blur()},420);",
+  "protoSel": ".dv",
+  "storySel": ".dv",
+  "mismatch": 0.11
+ },
+ {
+  "story": "organisms-documentviewer--zoomed-and-rotated",
+  "setup": "docViewer(docRec('PX0'),'CV');setTimeout(()=>{document.querySelector('[data-dv=zin]').click();document.querySelector('[data-dv=rot]').click();document.activeElement&&document.activeElement.blur()},420);",
+  "protoSel": ".dv",
+  "storySel": ".dv",
+  "mismatch": 0.03
+ },
+ {
+  "story": "organisms-documentviewer--rejecting-pending",
+  "setup": "docViewer(docRec('PX1'),'Passport');setTimeout(()=>{document.querySelector('[data-dv=rej]').click();document.querySelector('[data-dvq=\"Blurry or unreadable\"]').click();document.activeElement&&document.activeElement.blur()},420);",
+  "protoSel": ".dv",
+  "storySel": ".dv",
+  "mismatch": 0.19,
+  "note": "Story shows two reasons on two lines (task note s); prototype v1.0.0 joins with \"; \" — compared with one reason."
+ },
+ {
+  "story": "organisms-documentviewer--revoking-approval",
+  "setup": "docViewer(docRec('PX0'),'Passport');setTimeout(()=>{document.querySelector('[data-dv=rej]').click();document.activeElement&&document.activeElement.blur()},420);",
+  "protoSel": ".dv",
+  "storySel": ".dv",
+  "mismatch": 0.04
+ },
+ {
+  "story": "organisms-documentviewer--provided-visible",
+  "setup": "DOCS_A.push('Flight ticket','Contract','Visa guide');Object.assign(PAX[0].docs,{'Flight ticket':{s:'Visible',at:'24 Nov 2026',by:'Saad Mohamed'},'Contract':{s:'Internal',at:'20 Nov 2026',by:'Aya Alaa'},'Visa guide':{s:'Not uploaded'}});docViewer(docRec('PX0'),'Flight ticket');setTimeout(()=>{document.activeElement&&document.activeElement.blur()},420);",
+  "protoSel": ".dv",
+  "storySel": ".dv",
+  "mismatch": 0.03
+ },
+ {
+  "story": "organisms-documentviewer--provided-internal",
+  "setup": "DOCS_A.push('Flight ticket','Contract','Visa guide');Object.assign(PAX[0].docs,{'Flight ticket':{s:'Visible',at:'24 Nov 2026',by:'Saad Mohamed'},'Contract':{s:'Internal',at:'20 Nov 2026',by:'Aya Alaa'},'Visa guide':{s:'Not uploaded'}});docViewer(docRec('PX0'),'Contract');setTimeout(()=>{document.activeElement&&document.activeElement.blur()},420);",
+  "protoSel": ".dv",
+  "storySel": ".dv",
+  "mismatch": 0.03
+ },
+ {
+  "story": "organisms-documentviewer--provided-empty",
+  "setup": "DOCS_A.push('Flight ticket','Contract','Visa guide');Object.assign(PAX[0].docs,{'Flight ticket':{s:'Visible',at:'24 Nov 2026',by:'Saad Mohamed'},'Contract':{s:'Internal',at:'20 Nov 2026',by:'Aya Alaa'},'Visa guide':{s:'Not uploaded'}});docViewer(docRec('PX0'),'Visa guide');setTimeout(()=>{document.activeElement&&document.activeElement.blur()},420);",
+  "protoSel": ".dv",
+  "storySel": ".dv",
+  "mismatch": 0.02
+ },
+ {
+  "story": "organisms-universityapplicationssubtable--in-progress",
+  "proto": "(()=>{const r=S.T.saApps.find(x=>x.id==='SA3');return '<div style=\"width:1300px\"><table class=\"tbl\" style=\"width:1300px\"><tbody>'+saSubRows(r,3)+'</tbody></table></div>'})()",
+  "setup": "const P=[{\"detail\": \"Collecting documents\", \"school\": \"University of Florence\", \"major\": \"Doctor of Medicine\", \"cc\": \"IT\", \"level\": \"Bachelor\", \"intake\": \"Sep 2027\", \"fee\": \"€50\", \"feeSt\": \"\", \"ch\": \"ApplyBoard\", \"sub\": \"\", \"upd\": \"1w ago\", \"cur\": \"€\", \"dep\": 0, \"depPaid\": 0, \"depDue\": \"\", \"offer\": \"\", \"met\": null, \"appDl\": \"2026-12-12\", \"next\": null, \"nextT\": null, \"acceptBy\": \"\", \"doc\": \"\", \"docNo\": \"\", \"deferTo\": null, \"_await\": false, \"status\": \"Preparing\", \"id\": \"SS30\", \"prio\": 1}, {\"detail\": \"Waiting for school\", \"school\": \"University of Bologna\", \"major\": \"MA Interior Design\", \"cc\": \"IT\", \"level\": \"Master\", \"intake\": \"Feb 2027\", \"fee\": \"€70\", \"feeSt\": \"\", \"ch\": \"Edvoy\", \"sub\": \"2026-11-29\", \"upd\": \"Today\", \"cur\": \"€\", \"dep\": 0, \"depPaid\": 0, \"depDue\": \"\", \"offer\": \"\", \"met\": null, \"appDl\": \"2026-12-07\", \"next\": \"2026-12-20\", \"nextT\": \"Expected response\", \"acceptBy\": \"\", \"doc\": \"\", \"docNo\": \"\", \"deferTo\": null, \"_await\": false, \"status\": \"Submitted\", \"id\": \"SS31\", \"prio\": 2}, {\"detail\": \"Waiting for student\", \"school\": \"University of Genoa\", \"major\": \"BSc Business Management\", \"cc\": \"IT\", \"level\": \"Bachelor\", \"intake\": \"Oct 2027\", \"fee\": \"\", \"feeSt\": \"\", \"ch\": \"Direct\", \"sub\": \"2026-11-28\", \"upd\": \"Yesterday\", \"cur\": \"€\", \"dep\": 2500, \"depPaid\": 0, \"depDue\": \"\", \"offer\": \"Conditional\", \"met\": \"1 of 3 met\", \"appDl\": \"2026-12-08\", \"next\": null, \"nextT\": null, \"acceptBy\": \"2026-12-12\", \"doc\": \"\", \"docNo\": \"\", \"deferTo\": null, \"_await\": false, \"status\": \"Offer received\", \"id\": \"SS32\", \"prio\": 3}];P.forEach(p=>Object.assign(S.T.saSch.find(u=>u.id===p.id),p));saAppsOf(S.T.saApps.find(x=>x.id==='SA3')).forEach(u=>Object.assign(u,P.find(p=>p.id===u.id)));S.saOpen=S.saOpen||new Set();S.saOpen.add('SA3');",
+  "mismatch": 0.04
+ },
+ {
+  "story": "organisms-universityapplicationssubtable--won-applications",
+  "proto": "(()=>{const r=S.T.saApps.find(x=>x.id==='SA3');return '<div style=\"width:1300px\"><table class=\"tbl\" style=\"width:1300px\"><tbody>'+saSubRows(r,3)+'</tbody></table></div>'})()",
+  "setup": "const P=[{\"detail\": \"Deposit due\", \"school\": \"University of Florence\", \"major\": \"Doctor of Medicine\", \"cc\": \"IT\", \"level\": \"Bachelor\", \"intake\": \"Sep 2027\", \"fee\": \"€50\", \"feeSt\": \"\", \"ch\": \"ApplyBoard\", \"sub\": \"2026-11-20\", \"upd\": \"2d ago\", \"cur\": \"€\", \"dep\": 2200, \"depPaid\": 0, \"depDue\": \"2026-12-05\", \"offer\": \"Unconditional\", \"met\": null, \"appDl\": \"\", \"next\": null, \"nextT\": null, \"acceptBy\": \"\", \"doc\": \"\", \"docNo\": \"\", \"deferTo\": null, \"_await\": false, \"status\": \"Offer accepted\", \"id\": \"SS30\", \"prio\": 1}, {\"detail\": \"Confirmation document received\", \"school\": \"University of Bologna\", \"major\": \"MA Interior Design\", \"cc\": \"IT\", \"level\": \"Master\", \"intake\": \"Feb 2027\", \"fee\": \"€70\", \"feeSt\": \"\", \"ch\": \"Edvoy\", \"sub\": \"2026-11-18\", \"upd\": \"1w ago\", \"cur\": \"€\", \"dep\": 2200, \"depPaid\": 2200, \"depDue\": \"\", \"offer\": \"Conditional\", \"met\": \"3 of 3 met\", \"appDl\": \"\", \"next\": null, \"nextT\": null, \"acceptBy\": \"\", \"doc\": \"Letter of acceptance\", \"docNo\": \"\", \"deferTo\": null, \"_await\": false, \"status\": \"Confirmed\", \"id\": \"SS31\", \"prio\": 2}, {\"detail\": \"Enrolment confirmed\", \"school\": \"University of Genoa\", \"major\": \"BSc Business Management\", \"cc\": \"IT\", \"level\": \"Bachelor\", \"intake\": \"Oct 2027\", \"fee\": \"\", \"feeSt\": \"\", \"ch\": \"Direct\", \"sub\": \"2026-10-30\", \"upd\": \"5d ago\", \"cur\": \"€\", \"dep\": 2500, \"depPaid\": 2500, \"depDue\": \"\", \"offer\": \"Unconditional\", \"met\": null, \"appDl\": \"\", \"next\": null, \"nextT\": null, \"acceptBy\": \"\", \"doc\": \"Letter of acceptance\", \"docNo\": \"\", \"deferTo\": null, \"_await\": false, \"status\": \"Enrolled\", \"id\": \"SS32\", \"prio\": 3}];P.forEach(p=>Object.assign(S.T.saSch.find(u=>u.id===p.id),p));saAppsOf(S.T.saApps.find(x=>x.id==='SA3')).forEach(u=>Object.assign(u,P.find(p=>p.id===u.id)));S.saOpen=S.saOpen||new Set();S.saOpen.add('SA3');",
+  "mismatch": 0.05
+ },
+ {
+  "story": "organisms-universityapplicationssubtable--mixed-with-closed",
+  "proto": "(()=>{const r=S.T.saApps.find(x=>x.id==='SA3');return '<div style=\"width:1300px\"><table class=\"tbl\" style=\"width:1300px\"><tbody>'+saSubRows(r,3)+'</tbody></table></div>'})()",
+  "setup": "const P=[{\"detail\": \"Not started\", \"school\": \"University of Florence\", \"major\": \"Doctor of Medicine\", \"cc\": \"IT\", \"level\": \"Bachelor\", \"intake\": \"Sep 2027\", \"fee\": \"€50\", \"feeSt\": \"\", \"ch\": \"ApplyBoard\", \"sub\": \"\", \"upd\": \"Today\", \"cur\": \"€\", \"dep\": 0, \"depPaid\": 0, \"depDue\": \"\", \"offer\": \"\", \"met\": null, \"appDl\": \"2026-12-30\", \"next\": null, \"nextT\": null, \"acceptBy\": \"\", \"doc\": \"\", \"docNo\": \"\", \"deferTo\": null, \"_await\": false, \"status\": \"Shortlisted\", \"id\": \"SS30\", \"prio\": 1}, {\"detail\": \"Deferral requested\", \"school\": \"University of Bologna\", \"major\": \"MA Interior Design\", \"cc\": \"IT\", \"level\": \"Master\", \"intake\": \"Feb 2027\", \"fee\": \"\", \"feeSt\": \"\", \"ch\": \"Edvoy\", \"sub\": \"2026-11-12\", \"upd\": \"Yesterday\", \"cur\": \"€\", \"dep\": 1800, \"depPaid\": 0, \"depDue\": \"\", \"offer\": \"Conditional\", \"met\": \"1 of 3 met\", \"appDl\": \"\", \"next\": null, \"nextT\": null, \"acceptBy\": \"2026-12-09\", \"doc\": \"\", \"docNo\": \"\", \"deferTo\": \"Jan 2028\", \"_await\": false, \"status\": \"Offer received\", \"id\": \"SS31\", \"prio\": 2}, {\"detail\": \"Rejected by school\", \"school\": \"University of Genoa\", \"major\": \"BSc Business Management\", \"cc\": \"IT\", \"level\": \"Bachelor\", \"intake\": \"Oct 2027\", \"fee\": \"\", \"feeSt\": \"\", \"ch\": \"Direct\", \"sub\": \"2026-11-01\", \"upd\": \"1w ago\", \"cur\": \"€\", \"dep\": 0, \"depPaid\": 0, \"depDue\": \"\", \"offer\": \"\", \"met\": null, \"appDl\": \"\", \"next\": null, \"nextT\": null, \"acceptBy\": \"\", \"doc\": \"\", \"docNo\": \"\", \"deferTo\": null, \"_await\": false, \"status\": \"Closed\", \"id\": \"SS32\", \"prio\": 3}];P.forEach(p=>Object.assign(S.T.saSch.find(u=>u.id===p.id),p));saAppsOf(S.T.saApps.find(x=>x.id==='SA3')).forEach(u=>Object.assign(u,P.find(p=>p.id===u.id)));S.saOpen=S.saOpen||new Set();S.saOpen.add('SA3');",
+  "mismatch": 0.04
+ },
+ {
+  "story": "organisms-universityapplicationssubtable--awaiting-review",
+  "proto": "(()=>{const r=S.T.saApps.find(x=>x.id==='SA3');return '<div style=\"width:1300px\"><table class=\"tbl\" style=\"width:1300px\"><tbody>'+saSubRows(r,3)+'</tbody></table></div>'})()",
+  "setup": "const P=[{\"detail\": \"Collecting documents\", \"school\": \"University of Florence\", \"major\": \"Doctor of Medicine\", \"cc\": \"IT\", \"level\": \"Bachelor\", \"intake\": \"Sep 2027\", \"fee\": \"€50\", \"feeSt\": \"\", \"ch\": \"ApplyBoard\", \"sub\": \"\", \"upd\": \"Today\", \"cur\": \"€\", \"dep\": 0, \"depPaid\": 0, \"depDue\": \"\", \"offer\": \"\", \"met\": null, \"appDl\": \"2026-12-12\", \"next\": null, \"nextT\": null, \"acceptBy\": \"\", \"doc\": \"\", \"docNo\": \"\", \"deferTo\": null, \"_await\": true, \"status\": \"Preparing\", \"id\": \"SS30\", \"prio\": 1}, {\"detail\": \"Waiting for school\", \"school\": \"University of Bologna\", \"major\": \"MA Interior Design\", \"cc\": \"IT\", \"level\": \"Master\", \"intake\": \"Feb 2027\", \"fee\": \"€70\", \"feeSt\": \"\", \"ch\": \"Edvoy\", \"sub\": \"2026-11-29\", \"upd\": \"Today\", \"cur\": \"€\", \"dep\": 0, \"depPaid\": 0, \"depDue\": \"\", \"offer\": \"\", \"met\": null, \"appDl\": \"2026-12-07\", \"next\": \"2026-12-20\", \"nextT\": \"Expected response\", \"acceptBy\": \"\", \"doc\": \"\", \"docNo\": \"\", \"deferTo\": null, \"_await\": false, \"status\": \"Submitted\", \"id\": \"SS31\", \"prio\": 2}, {\"detail\": \"Rejected by school\", \"school\": \"University of Genoa\", \"major\": \"BSc Business Management\", \"cc\": \"IT\", \"level\": \"Bachelor\", \"intake\": \"Oct 2027\", \"fee\": \"\", \"feeSt\": \"\", \"ch\": \"Direct\", \"sub\": \"2026-11-01\", \"upd\": \"1w ago\", \"cur\": \"€\", \"dep\": 0, \"depPaid\": 0, \"depDue\": \"\", \"offer\": \"\", \"met\": null, \"appDl\": \"\", \"next\": null, \"nextT\": null, \"acceptBy\": \"\", \"doc\": \"\", \"docNo\": \"\", \"deferTo\": null, \"_await\": false, \"status\": \"Closed\", \"id\": \"SS32\", \"prio\": 3}];P.forEach(p=>Object.assign(S.T.saSch.find(u=>u.id===p.id),p));saAppsOf(S.T.saApps.find(x=>x.id==='SA3')).forEach(u=>Object.assign(u,P.find(p=>p.id===u.id)));S.saOpen=S.saOpen||new Set();S.saOpen.add('SA3');",
+  "mismatch": 0.04
+ },
+ {
+  "story": "organisms-universityapplicationssubtable--mark-submitted",
+  "setup": "const P=[{\"detail\": \"Collecting documents\", \"school\": \"University of Florence\", \"major\": \"Doctor of Medicine\", \"cc\": \"IT\", \"level\": \"Bachelor\", \"intake\": \"Sep 2027\", \"fee\": \"€50\", \"feeSt\": \"\", \"ch\": \"ApplyBoard\", \"sub\": \"\", \"upd\": \"1w ago\", \"cur\": \"€\", \"dep\": 0, \"depPaid\": 0, \"depDue\": \"\", \"offer\": \"\", \"met\": null, \"appDl\": \"2026-12-12\", \"next\": null, \"nextT\": null, \"acceptBy\": \"\", \"doc\": \"\", \"docNo\": \"\", \"deferTo\": null, \"_await\": false, \"status\": \"Preparing\", \"id\": \"SS30\", \"prio\": 1}, {\"detail\": \"Waiting for school\", \"school\": \"University of Bologna\", \"major\": \"MA Interior Design\", \"cc\": \"IT\", \"level\": \"Master\", \"intake\": \"Feb 2027\", \"fee\": \"€70\", \"feeSt\": \"\", \"ch\": \"Edvoy\", \"sub\": \"2026-11-29\", \"upd\": \"Today\", \"cur\": \"€\", \"dep\": 0, \"depPaid\": 0, \"depDue\": \"\", \"offer\": \"\", \"met\": null, \"appDl\": \"2026-12-07\", \"next\": \"2026-12-20\", \"nextT\": \"Expected response\", \"acceptBy\": \"\", \"doc\": \"\", \"docNo\": \"\", \"deferTo\": null, \"_await\": false, \"status\": \"Submitted\", \"id\": \"SS31\", \"prio\": 2}, {\"detail\": \"Waiting for student\", \"school\": \"University of Genoa\", \"major\": \"BSc Business Management\", \"cc\": \"IT\", \"level\": \"Bachelor\", \"intake\": \"Oct 2027\", \"fee\": \"\", \"feeSt\": \"\", \"ch\": \"Direct\", \"sub\": \"2026-11-28\", \"upd\": \"Yesterday\", \"cur\": \"€\", \"dep\": 2500, \"depPaid\": 0, \"depDue\": \"\", \"offer\": \"Conditional\", \"met\": \"1 of 3 met\", \"appDl\": \"2026-12-08\", \"next\": null, \"nextT\": null, \"acceptBy\": \"2026-12-12\", \"doc\": \"\", \"docNo\": \"\", \"deferTo\": null, \"_await\": false, \"status\": \"Offer received\", \"id\": \"SS32\", \"prio\": 3}];P.forEach(p=>Object.assign(S.T.saSch.find(u=>u.id===p.id),p));saAppsOf(S.T.saApps.find(x=>x.id==='SA3')).forEach(u=>Object.assign(u,P.find(p=>p.id===u.id)));S.saOpen=S.saOpen||new Set();S.saOpen.add('SA3');uaNext(S.T.saSch.find(u=>u.id==='SS30'));",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 0.88
+ },
+ {
+  "story": "organisms-universityapplicationssubtable--school-decision-offer",
+  "setup": "const P=[{\"detail\": \"Collecting documents\", \"school\": \"University of Florence\", \"major\": \"Doctor of Medicine\", \"cc\": \"IT\", \"level\": \"Bachelor\", \"intake\": \"Sep 2027\", \"fee\": \"€50\", \"feeSt\": \"\", \"ch\": \"ApplyBoard\", \"sub\": \"\", \"upd\": \"1w ago\", \"cur\": \"€\", \"dep\": 0, \"depPaid\": 0, \"depDue\": \"\", \"offer\": \"\", \"met\": null, \"appDl\": \"2026-12-12\", \"next\": null, \"nextT\": null, \"acceptBy\": \"\", \"doc\": \"\", \"docNo\": \"\", \"deferTo\": null, \"_await\": false, \"status\": \"Preparing\", \"id\": \"SS30\", \"prio\": 1}, {\"detail\": \"Waiting for school\", \"school\": \"University of Bologna\", \"major\": \"MA Interior Design\", \"cc\": \"IT\", \"level\": \"Master\", \"intake\": \"Feb 2027\", \"fee\": \"€70\", \"feeSt\": \"\", \"ch\": \"Edvoy\", \"sub\": \"2026-11-29\", \"upd\": \"Today\", \"cur\": \"€\", \"dep\": 0, \"depPaid\": 0, \"depDue\": \"\", \"offer\": \"\", \"met\": null, \"appDl\": \"2026-12-07\", \"next\": \"2026-12-20\", \"nextT\": \"Expected response\", \"acceptBy\": \"\", \"doc\": \"\", \"docNo\": \"\", \"deferTo\": null, \"_await\": false, \"status\": \"Submitted\", \"id\": \"SS31\", \"prio\": 2}, {\"detail\": \"Waiting for student\", \"school\": \"University of Genoa\", \"major\": \"BSc Business Management\", \"cc\": \"IT\", \"level\": \"Bachelor\", \"intake\": \"Oct 2027\", \"fee\": \"\", \"feeSt\": \"\", \"ch\": \"Direct\", \"sub\": \"2026-11-28\", \"upd\": \"Yesterday\", \"cur\": \"€\", \"dep\": 2500, \"depPaid\": 0, \"depDue\": \"\", \"offer\": \"Conditional\", \"met\": \"1 of 3 met\", \"appDl\": \"2026-12-08\", \"next\": null, \"nextT\": null, \"acceptBy\": \"2026-12-12\", \"doc\": \"\", \"docNo\": \"\", \"deferTo\": null, \"_await\": false, \"status\": \"Offer received\", \"id\": \"SS32\", \"prio\": 3}];P.forEach(p=>Object.assign(S.T.saSch.find(u=>u.id===p.id),p));saAppsOf(S.T.saApps.find(x=>x.id==='SA3')).forEach(u=>Object.assign(u,P.find(p=>p.id===u.id)));S.saOpen=S.saOpen||new Set();S.saOpen.add('SA3');uaNext(S.T.saSch.find(u=>u.id==='SS31'));",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 0.14
+ },
+ {
+  "story": "organisms-universityapplicationssubtable--student-decision-accept",
+  "setup": "const P=[{\"detail\": \"Collecting documents\", \"school\": \"University of Florence\", \"major\": \"Doctor of Medicine\", \"cc\": \"IT\", \"level\": \"Bachelor\", \"intake\": \"Sep 2027\", \"fee\": \"€50\", \"feeSt\": \"\", \"ch\": \"ApplyBoard\", \"sub\": \"\", \"upd\": \"1w ago\", \"cur\": \"€\", \"dep\": 0, \"depPaid\": 0, \"depDue\": \"\", \"offer\": \"\", \"met\": null, \"appDl\": \"2026-12-12\", \"next\": null, \"nextT\": null, \"acceptBy\": \"\", \"doc\": \"\", \"docNo\": \"\", \"deferTo\": null, \"_await\": false, \"status\": \"Preparing\", \"id\": \"SS30\", \"prio\": 1}, {\"detail\": \"Waiting for school\", \"school\": \"University of Bologna\", \"major\": \"MA Interior Design\", \"cc\": \"IT\", \"level\": \"Master\", \"intake\": \"Feb 2027\", \"fee\": \"€70\", \"feeSt\": \"\", \"ch\": \"Edvoy\", \"sub\": \"2026-11-29\", \"upd\": \"Today\", \"cur\": \"€\", \"dep\": 0, \"depPaid\": 0, \"depDue\": \"\", \"offer\": \"\", \"met\": null, \"appDl\": \"2026-12-07\", \"next\": \"2026-12-20\", \"nextT\": \"Expected response\", \"acceptBy\": \"\", \"doc\": \"\", \"docNo\": \"\", \"deferTo\": null, \"_await\": false, \"status\": \"Submitted\", \"id\": \"SS31\", \"prio\": 2}, {\"detail\": \"Waiting for student\", \"school\": \"University of Genoa\", \"major\": \"BSc Business Management\", \"cc\": \"IT\", \"level\": \"Bachelor\", \"intake\": \"Oct 2027\", \"fee\": \"\", \"feeSt\": \"\", \"ch\": \"Direct\", \"sub\": \"2026-11-28\", \"upd\": \"Yesterday\", \"cur\": \"€\", \"dep\": 2500, \"depPaid\": 0, \"depDue\": \"\", \"offer\": \"Conditional\", \"met\": \"1 of 3 met\", \"appDl\": \"2026-12-08\", \"next\": null, \"nextT\": null, \"acceptBy\": \"2026-12-12\", \"doc\": \"\", \"docNo\": \"\", \"deferTo\": null, \"_await\": false, \"status\": \"Offer received\", \"id\": \"SS32\", \"prio\": 3}];P.forEach(p=>Object.assign(S.T.saSch.find(u=>u.id===p.id),p));saAppsOf(S.T.saApps.find(x=>x.id==='SA3')).forEach(u=>Object.assign(u,P.find(p=>p.id===u.id)));S.saOpen=S.saOpen||new Set();S.saOpen.add('SA3');uaNext(S.T.saSch.find(u=>u.id==='SS32'));",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 0.45
+ },
+ {
+  "story": "organisms-universityapplicationssubtable--record-deposit",
+  "setup": "const P=[{\"detail\": \"Deposit due\", \"school\": \"University of Florence\", \"major\": \"Doctor of Medicine\", \"cc\": \"IT\", \"level\": \"Bachelor\", \"intake\": \"Sep 2027\", \"fee\": \"€50\", \"feeSt\": \"\", \"ch\": \"ApplyBoard\", \"sub\": \"2026-11-20\", \"upd\": \"2d ago\", \"cur\": \"€\", \"dep\": 2200, \"depPaid\": 0, \"depDue\": \"2026-12-05\", \"offer\": \"Unconditional\", \"met\": null, \"appDl\": \"\", \"next\": null, \"nextT\": null, \"acceptBy\": \"\", \"doc\": \"\", \"docNo\": \"\", \"deferTo\": null, \"_await\": false, \"status\": \"Offer accepted\", \"id\": \"SS30\", \"prio\": 1}, {\"detail\": \"Confirmation document received\", \"school\": \"University of Bologna\", \"major\": \"MA Interior Design\", \"cc\": \"IT\", \"level\": \"Master\", \"intake\": \"Feb 2027\", \"fee\": \"€70\", \"feeSt\": \"\", \"ch\": \"Edvoy\", \"sub\": \"2026-11-18\", \"upd\": \"1w ago\", \"cur\": \"€\", \"dep\": 2200, \"depPaid\": 2200, \"depDue\": \"\", \"offer\": \"Conditional\", \"met\": \"3 of 3 met\", \"appDl\": \"\", \"next\": null, \"nextT\": null, \"acceptBy\": \"\", \"doc\": \"Letter of acceptance\", \"docNo\": \"\", \"deferTo\": null, \"_await\": false, \"status\": \"Confirmed\", \"id\": \"SS31\", \"prio\": 2}, {\"detail\": \"Enrolment confirmed\", \"school\": \"University of Genoa\", \"major\": \"BSc Business Management\", \"cc\": \"IT\", \"level\": \"Bachelor\", \"intake\": \"Oct 2027\", \"fee\": \"\", \"feeSt\": \"\", \"ch\": \"Direct\", \"sub\": \"2026-10-30\", \"upd\": \"5d ago\", \"cur\": \"€\", \"dep\": 2500, \"depPaid\": 2500, \"depDue\": \"\", \"offer\": \"Unconditional\", \"met\": null, \"appDl\": \"\", \"next\": null, \"nextT\": null, \"acceptBy\": \"\", \"doc\": \"Letter of acceptance\", \"docNo\": \"\", \"deferTo\": null, \"_await\": false, \"status\": \"Enrolled\", \"id\": \"SS32\", \"prio\": 3}];P.forEach(p=>Object.assign(S.T.saSch.find(u=>u.id===p.id),p));saAppsOf(S.T.saApps.find(x=>x.id==='SA3')).forEach(u=>Object.assign(u,P.find(p=>p.id===u.id)));S.saOpen=S.saOpen||new Set();S.saOpen.add('SA3');uaNext(S.T.saSch.find(u=>u.id==='SS30'));",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 0.35
+ },
+ {
+  "story": "organisms-universityapplicationssubtable--mark-enrolled",
+  "setup": "const P=[{\"detail\": \"Deposit due\", \"school\": \"University of Florence\", \"major\": \"Doctor of Medicine\", \"cc\": \"IT\", \"level\": \"Bachelor\", \"intake\": \"Sep 2027\", \"fee\": \"€50\", \"feeSt\": \"\", \"ch\": \"ApplyBoard\", \"sub\": \"2026-11-20\", \"upd\": \"2d ago\", \"cur\": \"€\", \"dep\": 2200, \"depPaid\": 0, \"depDue\": \"2026-12-05\", \"offer\": \"Unconditional\", \"met\": null, \"appDl\": \"\", \"next\": null, \"nextT\": null, \"acceptBy\": \"\", \"doc\": \"\", \"docNo\": \"\", \"deferTo\": null, \"_await\": false, \"status\": \"Offer accepted\", \"id\": \"SS30\", \"prio\": 1}, {\"detail\": \"Confirmation document received\", \"school\": \"University of Bologna\", \"major\": \"MA Interior Design\", \"cc\": \"IT\", \"level\": \"Master\", \"intake\": \"Feb 2027\", \"fee\": \"€70\", \"feeSt\": \"\", \"ch\": \"Edvoy\", \"sub\": \"2026-11-18\", \"upd\": \"1w ago\", \"cur\": \"€\", \"dep\": 2200, \"depPaid\": 2200, \"depDue\": \"\", \"offer\": \"Conditional\", \"met\": \"3 of 3 met\", \"appDl\": \"\", \"next\": null, \"nextT\": null, \"acceptBy\": \"\", \"doc\": \"Letter of acceptance\", \"docNo\": \"\", \"deferTo\": null, \"_await\": false, \"status\": \"Confirmed\", \"id\": \"SS31\", \"prio\": 2}, {\"detail\": \"Enrolment confirmed\", \"school\": \"University of Genoa\", \"major\": \"BSc Business Management\", \"cc\": \"IT\", \"level\": \"Bachelor\", \"intake\": \"Oct 2027\", \"fee\": \"\", \"feeSt\": \"\", \"ch\": \"Direct\", \"sub\": \"2026-10-30\", \"upd\": \"5d ago\", \"cur\": \"€\", \"dep\": 2500, \"depPaid\": 2500, \"depDue\": \"\", \"offer\": \"Unconditional\", \"met\": null, \"appDl\": \"\", \"next\": null, \"nextT\": null, \"acceptBy\": \"\", \"doc\": \"Letter of acceptance\", \"docNo\": \"\", \"deferTo\": null, \"_await\": false, \"status\": \"Enrolled\", \"id\": \"SS32\", \"prio\": 3}];P.forEach(p=>Object.assign(S.T.saSch.find(u=>u.id===p.id),p));saAppsOf(S.T.saApps.find(x=>x.id==='SA3')).forEach(u=>Object.assign(u,P.find(p=>p.id===u.id)));S.saOpen=S.saOpen||new Set();S.saOpen.add('SA3');uaNext(S.T.saSch.find(u=>u.id==='SS31'));",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 0.47
+ },
+ {
+  "story": "organisms-universityapplicationssubtable--deferral-answer",
+  "setup": "const P=[{\"detail\": \"Not started\", \"school\": \"University of Florence\", \"major\": \"Doctor of Medicine\", \"cc\": \"IT\", \"level\": \"Bachelor\", \"intake\": \"Sep 2027\", \"fee\": \"€50\", \"feeSt\": \"\", \"ch\": \"ApplyBoard\", \"sub\": \"\", \"upd\": \"Today\", \"cur\": \"€\", \"dep\": 0, \"depPaid\": 0, \"depDue\": \"\", \"offer\": \"\", \"met\": null, \"appDl\": \"2026-12-30\", \"next\": null, \"nextT\": null, \"acceptBy\": \"\", \"doc\": \"\", \"docNo\": \"\", \"deferTo\": null, \"_await\": false, \"status\": \"Shortlisted\", \"id\": \"SS30\", \"prio\": 1}, {\"detail\": \"Deferral requested\", \"school\": \"University of Bologna\", \"major\": \"MA Interior Design\", \"cc\": \"IT\", \"level\": \"Master\", \"intake\": \"Feb 2027\", \"fee\": \"\", \"feeSt\": \"\", \"ch\": \"Edvoy\", \"sub\": \"2026-11-12\", \"upd\": \"Yesterday\", \"cur\": \"€\", \"dep\": 1800, \"depPaid\": 0, \"depDue\": \"\", \"offer\": \"Conditional\", \"met\": \"1 of 3 met\", \"appDl\": \"\", \"next\": null, \"nextT\": null, \"acceptBy\": \"2026-12-09\", \"doc\": \"\", \"docNo\": \"\", \"deferTo\": \"Jan 2028\", \"_await\": false, \"status\": \"Offer received\", \"id\": \"SS31\", \"prio\": 2}, {\"detail\": \"Rejected by school\", \"school\": \"University of Genoa\", \"major\": \"BSc Business Management\", \"cc\": \"IT\", \"level\": \"Bachelor\", \"intake\": \"Oct 2027\", \"fee\": \"\", \"feeSt\": \"\", \"ch\": \"Direct\", \"sub\": \"2026-11-01\", \"upd\": \"1w ago\", \"cur\": \"€\", \"dep\": 0, \"depPaid\": 0, \"depDue\": \"\", \"offer\": \"\", \"met\": null, \"appDl\": \"\", \"next\": null, \"nextT\": null, \"acceptBy\": \"\", \"doc\": \"\", \"docNo\": \"\", \"deferTo\": null, \"_await\": false, \"status\": \"Closed\", \"id\": \"SS32\", \"prio\": 3}];P.forEach(p=>Object.assign(S.T.saSch.find(u=>u.id===p.id),p));saAppsOf(S.T.saApps.find(x=>x.id==='SA3')).forEach(u=>Object.assign(u,P.find(p=>p.id===u.id)));S.saOpen=S.saOpen||new Set();S.saOpen.add('SA3');uaNext(S.T.saSch.find(u=>u.id==='SS31'));",
+  "protoSel": ".modal",
+  "storySel": ".modal",
+  "mismatch": 0.37
+ },
+ {
+  "story": "organisms-addpaymentdrawer--default",
+  "setup": "payDlg(PAX[1])",
+  "protoSel": "#layer .mdrawer",
+  "storySel": ".mdrawer",
+  "mismatch": 0.14
+ },
+ {
+  "story": "organisms-addpaymentdrawer--part-payment",
+  "setup": "payDlg(PAX[1]);const a=document.querySelector('[data-uf=amt]');a.value='500';document.querySelector('[data-ug=pm] [data-v=Cash]').click();document.querySelector('[data-uf=pnote]').value='second installment';",
+  "protoSel": "#layer .mdrawer",
+  "storySel": ".mdrawer",
+  "mismatch": 0.14
+ },
+ {
+  "story": "organisms-addpaymentdrawer--amount-missing",
+  "setup": "payDlg(PAX[1]);document.querySelector('[data-uf=amt]').value='';document.querySelector('#layer .btn-p').click();",
+  "protoSel": "#layer .mdrawer",
+  "storySel": ".mdrawer",
+  "mismatch": 0.14
+ },
+ {
+  "story": "organisms-createinvoicedrawer--empty",
+  "setup": "invDlg(PAX[0])",
+  "protoSel": "#layer .mdrawer",
+  "storySel": ".mdrawer",
+  "mismatch": 0.24,
+  "note": "4 px height: overlay edge in the crop; drawer content identical."
+ },
+ {
+  "story": "organisms-createinvoicedrawer--no-products-error",
+  "setup": "invDlg(PAX[0]);document.querySelector('#layer .btn-p').click();",
+  "protoSel": "#layer .mdrawer",
+  "storySel": ".mdrawer",
+  "mismatch": 0.24,
+  "note": "4 px height: overlay edge in the crop; drawer content identical."
+ },
+ {
+  "story": "organisms-createinvoicedrawer--no-email",
+  "setup": "invDlg(PAX[2]);",
+  "protoSel": "#layer .mdrawer",
+  "storySel": ".mdrawer",
+  "mismatch": 3.21,
+  "note": "Story shows \"No email\"; the prototype record has an e-mail. 4 px height is the overlay edge in the crop."
+ },
+ {
+  "story": "organisms-scheduleappointmentdrawer--online",
+  "setup": "siDlg(null,{title:'Schedule Appointment',ok:'Schedule',init:{date:'2026-12-10',time:'11:30'},save:()=>{}});",
+  "protoSel": "#layer .mdrawer",
+  "storySel": ".mdrawer",
+  "mismatch": 0.23,
+  "note": "4 px height: overlay edge in the crop; drawer content identical."
+ },
+ {
+  "story": "organisms-scheduleappointmentdrawer--onsite",
+  "setup": "siDlg(null,{title:'Schedule Appointment',ok:'Schedule',init:{type:'Onsite',title:'Visa Appointment',date:'2026-12-10',time:'11:30',country:'Egypt',city:'Cairo',loc:'https://maps.google.com/?q=cairo'},save:()=>{}});",
+  "protoSel": "#layer .mdrawer",
+  "storySel": ".mdrawer",
+  "mismatch": 0.23,
+  "note": "4 px height: overlay edge in the crop; drawer content identical."
+ },
+ {
+  "story": "organisms-scheduleappointmentdrawer--online-errors",
+  "setup": "siDlg(null,{title:'Schedule Appointment',ok:'Schedule',init:{},save:()=>{}});document.querySelector('#layer .btn-p').click();",
+  "protoSel": "#layer .mdrawer",
+  "storySel": ".mdrawer",
+  "mismatch": 0.23,
+  "note": "4 px height: overlay edge in the crop; drawer content identical."
+ },
+ {
+  "story": "organisms-scheduleappointmentdrawer--choose-external",
+  "setup": "siDlg(null,{title:'Schedule Appointment',ok:'Schedule',init:{title:'Screening interview',desc:'Bring your passport.',date:'2026-12-10',time:'11:30',link:'https://meet.google.com/abc-defg-hij'},save:()=>{}});document.querySelector('[data-siview=choose]').click();",
+  "protoSel": "#layer .mdrawer",
+  "storySel": ".mdrawer",
+  "mismatch": 0.0
+ },
+ {
+  "story": "organisms-scheduleappointmentdrawer--choose-external",
+  "setup": "siDlg(null,{title:'Schedule Appointment',ok:'Schedule',init:{title:'Screening interview',desc:'Bring your passport.',date:'2026-12-10',time:'11:30',link:'https://meet.google.com/abc-defg-hij'},save:()=>{}});document.querySelector('[data-siview=choose]').click();setTimeout(()=>document.activeElement&&document.activeElement.blur(),420);",
+  "protoSel": "#layer .msub",
+  "storySel": ".msub",
+  "mismatch": 0.0,
+  "note": "sub-drawer"
+ },
+ {
+  "story": "organisms-scheduleappointmentdrawer--choose-member",
+  "setup": "siDlg(null,{title:'Schedule Appointment',ok:'Schedule',init:{title:'Screening interview',desc:'Bring your passport.',date:'2026-12-10',time:'11:30',link:'https://meet.google.com/abc-defg-hij'},save:()=>{}});document.querySelector('[data-siview=choose]').click();document.querySelector('[data-sitab=Member]').click();",
+  "protoSel": "#layer .mdrawer",
+  "storySel": ".mdrawer",
+  "mismatch": 0.0
+ },
+ {
+  "story": "organisms-scheduleappointmentdrawer--choose-member",
+  "setup": "siDlg(null,{title:'Schedule Appointment',ok:'Schedule',init:{title:'Screening interview',desc:'Bring your passport.',date:'2026-12-10',time:'11:30',link:'https://meet.google.com/abc-defg-hij'},save:()=>{}});document.querySelector('[data-siview=choose]').click();document.querySelector('[data-sitab=Member]').click();setTimeout(()=>document.activeElement&&document.activeElement.blur(),420);",
+  "protoSel": "#layer .msub",
+  "storySel": ".msub",
+  "mismatch": 0.0,
+  "note": "sub-drawer"
+ },
+ {
+  "story": "organisms-scheduleappointmentdrawer--add-interviewer",
+  "setup": "siDlg(null,{title:'Schedule Appointment',ok:'Schedule',init:{title:'Screening interview',desc:'Bring your passport.',date:'2026-12-10',time:'11:30',link:'https://meet.google.com/abc-defg-hij'},save:()=>{}});document.querySelector('[data-siview=choose]').click();document.querySelector('[data-siview=add]').click();",
+  "protoSel": "#layer .mdrawer",
+  "storySel": ".mdrawer",
+  "mismatch": 0.0
+ },
+ {
+  "story": "organisms-scheduleappointmentdrawer--add-interviewer",
+  "setup": "siDlg(null,{title:'Schedule Appointment',ok:'Schedule',init:{title:'Screening interview',desc:'Bring your passport.',date:'2026-12-10',time:'11:30',link:'https://meet.google.com/abc-defg-hij'},save:()=>{}});document.querySelector('[data-siview=choose]').click();document.querySelector('[data-siview=add]').click();setTimeout(()=>document.activeElement&&document.activeElement.blur(),420);",
+  "protoSel": "#layer .msub",
+  "storySel": ".msub",
+  "mismatch": 0.0,
+  "note": "sub-drawer"
+ },
+ {
+  "story": "organisms-rejectdialog--document-reject",
+  "mismatch": null,
+  "note": "Panel of the document viewer; the viewer stories (rejecting-pending, revoking-approval) compare it inside the live viewer."
+ },
+ {
+  "story": "organisms-rejectdialog--document-revoke",
+  "mismatch": null,
+  "note": "Panel of the document viewer; the viewer stories (rejecting-pending, revoking-approval) compare it inside the live viewer."
+ },
+ {
+  "story": "organisms-rejectdialog--document-reject-error",
+  "mismatch": null,
+  "note": "Panel of the document viewer; the viewer stories (rejecting-pending, revoking-approval) compare it inside the live viewer."
+ },
+ {
+  "story": "organisms-screeninginterviewnotes--*",
+  "mismatch": null,
+  "note": "Not compared: notePop needs a table-cell anchor and record proxy in the prototype. See gaps."
+ }
+]

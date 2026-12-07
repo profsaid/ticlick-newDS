@@ -1,0 +1,14 @@
+/* Order follows the prototype page: Flowbite CSS → prototype stylesheet → Tailwind utilities. */
+@import '@fontsource/poppins/400.css';
+@import '@fontsource/poppins/400-italic.css';
+@import '@fontsource/poppins/500.css';
+@import '@fontsource/poppins/600.css';
+@import 'flowbite/dist/flowbite.min.css';
+@import './tokens.css';
+@tailwind base;
+@tailwind components;
+@import './prototype.css';
+@tailwind utilities;
+
+/* Same as the prototype <body class="bg-app-bg text-grey-800"> (stories keep a white canvas). */
+body { font-family: var(--font-sans); color: var(--c-grey-800); }

@@ -46,16 +46,16 @@ export const NoStagesYet: Story = {
   args: {
     surface: 'wcard', size: 'lg', icon: 'v:layers', titleSize: 'plain', title: 'No stages yet', descriptionMaxWidth: 420,
     description: 'Stages are the steps your participants go through in this program. Add your first stage to start building the journey.',
-    actions: <Button size="44" iconLeft="v:plus" iconSize={16} className="mt-2">Add Stage</Button>,
+    actions: <Button size="48" iconLeft="v:plus" iconSize={16} className="mt-2">Add Stage</Button>,
   },
 };
 /** Appointments tab with no upcoming meeting. */
 export const NoUpcomingMeetingFound: Story = {
-  args: { surface: 'card', icon: 'v:calendar', titleSize: 'plain', title: 'No upcoming meeting found!', description: undefined, actions: <Button size="36" iconLeft="v:plus" iconSize={16} className="mt-1">Add Appointment</Button> },
+  args: { surface: 'card', icon: 'v:calendar', titleSize: 'plain', title: 'No upcoming meeting found!', description: undefined, actions: <Button size="40" iconLeft="v:plus" iconSize={16} className="mt-1">Add Appointment</Button> },
 };
 /** Appointments tab with a date range that has nothing. */
 export const NoMeetingInDateRange: Story = {
-  args: { surface: 'card', icon: 'v:calendar', titleSize: 'plain', title: 'No upcoming meeting found!', description: 'Nothing in the selected date range.', actions: <Button variant="white" size="36" className="mt-1">Clear date range</Button> },
+  args: { surface: 'card', icon: 'v:calendar', titleSize: 'plain', title: 'No upcoming meeting found!', description: 'Nothing in the selected date range.', actions: <Button variant="white" size="40" className="mt-1">Clear date range</Button> },
 };
 /** Notifications panel (`.ntf-e`): bell illustration. */
 export const NoNotificationsYet: Story = { render: () => <div style={{ width: 360, height: 420, display: 'flex', flexDirection: 'column' }}><NotificationEmpty /></div> };

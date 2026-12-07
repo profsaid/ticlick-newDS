@@ -161,5 +161,5 @@ export function DatesLogPopover({ name, start, end, state = 'Waiting', log = [],
       </>
     );
   }
-  return <Popover width={380} className={clsx('p-4', className)} aria-label={`${name}'s program start and end date`} anchor={anchor} onClose={onClose}>{body}</Popover>;
+  return <Popover data-v1="" width={380} className={clsx('p-4', className)} aria-label={`${name}'s program start and end date`} anchor={anchor} onClose={onClose}>{body}</Popover>;
 }

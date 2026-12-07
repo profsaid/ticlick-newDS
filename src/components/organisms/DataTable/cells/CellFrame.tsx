@@ -17,7 +17,7 @@ export function CellFrame({ width = 220, last = false, children }: CellFrameProp
     return () => document.body.classList.remove('tnew');
   }, []);
   return (
-    <table className="tbl" style={{ width: last ? width : width + 40, tableLayout: 'fixed' }}>
+    <table data-v1="" className="tbl" style={{ width: last ? width : width + 40, tableLayout: 'fixed' }}>
       <colgroup><col style={{ width }} />{last ? null : <col style={{ width: 40 }} />}</colgroup>
       <tbody>
         <tr>

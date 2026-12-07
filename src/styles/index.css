@@ -6,6 +6,7 @@
 @import '@fontsource/poppins/600.css';
 @import 'flowbite/dist/flowbite.min.css';
 @import './tokens.css';
+@import './ds-tokens.css';
 @import 'tailwindcss/base';
 @import 'tailwindcss/components';
 @import './prototype.css';

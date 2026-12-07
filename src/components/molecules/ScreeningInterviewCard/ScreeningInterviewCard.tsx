@@ -99,7 +99,7 @@ export function ScreeningInterviewCard({ date, interview, notes = [], onSchedule
     </>
   );
   return (
-    <div className={className}>
+    <div data-v1="" className={className}>
       {head}
       {has ? (
         <div className="mt-3 pt-3 border-t border-primary-100">

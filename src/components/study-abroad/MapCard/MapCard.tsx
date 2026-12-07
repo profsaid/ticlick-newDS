@@ -35,7 +35,7 @@ export function MapCard({ school, campus }: MapCardProps) {
           <b>{campus && campus !== 'All' ? campus + ' campus' : school.city}</b>
           <span className="mut">{school.city}, {COUNTRIES[school.country].name}</span>
         </span>
-        <a className="btn btn-w h-9 px-4 !text-sm" href={'https://www.google.com/maps/search/?api=1&query=' + q} target="_blank" rel="noopener noreferrer">Open in Maps</a>
+        <a className="btn btn-w h-10 px-4 !text-sm" href={'https://www.google.com/maps/search/?api=1&query=' + q} target="_blank" rel="noopener noreferrer">Open in Maps</a>
       </div>
     </div>
   );

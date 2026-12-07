@@ -27,6 +27,7 @@ export function ApplicationStatusCell({ status, percent, open = false, className
     <Tooltip content={`${percent}% of the application form answered`}>
       <button
         type={type}
+        data-v1=""
         className={clsx('app-cell', className)}
         aria-haspopup="menu"
         aria-expanded={open}

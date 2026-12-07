@@ -119,7 +119,7 @@ export function UaNextAction({ u, onNext, onMenu }: { u: UniversityApplication; 
   const label = u.status === 'Offer received' && u.detail === 'Deferral requested' ? 'Deferral answer' : u.status === 'Confirmed' && u.doc ? 'Mark enrolled' : UA_NEXT[u.status];
   return (
     <span className="inline-flex items-center gap-1">
-      <button type="button" className={`btn ${u.status === 'Enrolled' || u.status === 'Closed' ? 'btn-w' : 'btn-p'} h-9 px-3 text-sm whitespace-nowrap`} onClick={(e) => { e.stopPropagation(); onNext?.(u.id); }}>{label}</button>
+      <button type="button" className={`btn ${u.status === 'Enrolled' || u.status === 'Closed' ? 'btn-w' : 'btn-p'} h-10 px-3 text-sm whitespace-nowrap`} onClick={(e) => { e.stopPropagation(); onNext?.(u.id); }}>{label}</button>
       <button type="button" className="iconbtn !w-9 !h-9 !rounded-lg" aria-label="More actions for this application" aria-haspopup="menu" aria-expanded="false" onClick={(e) => { e.stopPropagation(); onMenu?.(u.id, e.currentTarget); }}>
         <Icon name="v:kebab" size={18} />
       </button>
@@ -176,7 +176,7 @@ export function UniversityApplicationsSubTable({ applications, documents, counse
     ['Channel', 130, (u) => <Txt v={u.ch} />],
     ['Submitted', 140, (u) => <Txt v={fmt(u.sub)} />],
     ['Last activity', 130, (u) => <Txt v={u.upd} />],
-    ['Next action', 230, (u) => (u.awaiting ? <button type="button" className="btn btn-sor h-9 px-3 text-sm whitespace-nowrap" onClick={(e) => { e.stopPropagation(); onReview?.(u.id); }}>Review application</button> : <UaNextAction u={u} onNext={onNext} onMenu={onMenu} />)],
+    ['Next action', 230, (u) => (u.awaiting ? <button type="button" className="btn btn-sor h-10 px-3 text-sm whitespace-nowrap" onClick={(e) => { e.stopPropagation(); onReview?.(u.id); }}>Review application</button> : <UaNextAction u={u} onNext={onNext} onMenu={onMenu} />)],
   ];
   const w = cols.reduce((a, c) => a + c[1], 0);
   return (

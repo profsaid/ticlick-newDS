@@ -28,7 +28,7 @@ export function AppointmentsTab({ title = 'Appointments', items, total, upcoming
     <>
       <div className="flex items-center justify-between">
         <h2 className="text-xl font-medium text-grey-1000">{title} ({total})</h2>
-        <button type="button" className="btn btn-g !bg-grey-100 !text-secondary-1100 h-11 px-4" onClick={onAdd}>Add Appointment</button>
+        <button type="button" className="btn btn-g !bg-grey-100 !text-secondary-1100 h-12 px-4" onClick={onAdd}>Add Appointment</button>
       </div>
       <div className="flex gap-2 mt-4">
         <PillTabs tabs={[{ label: `Upcoming (${upcomingCount})`, value: 'Upcoming' }, { label: `Past (${pastCount})`, value: 'Past' }]} value={tab} onChange={(v) => onTabChange?.(v as 'Upcoming' | 'Past')} />

@@ -50,7 +50,7 @@ export function ProposalsTab({ proposalCount = 5, current, onProposalChange, tit
         <div className="flex items-center gap-2 mb-4">
           <PillTabs tabs={Array.from({ length: proposalCount }, (_, i) => ({ label: `Proposal ${i + 1}`, value: String(i) }))} value={String(current)} onChange={(v) => onProposalChange?.(Number(v))} />
           <span className="flex-1" />
-          <button type="button" className="btn btn-o h-9 px-3 !text-sm" onClick={onNewProposal}><Icon name="v:note" size={16} color="var(--c-secondary-1000)" />New Proposal</button>
+          <button type="button" className="btn btn-o h-10 px-3 !text-sm" onClick={onNewProposal}><Icon name="v:note" size={16} color="var(--c-secondary-1000)" />New Proposal</button>
           <button type="button" className="iconbtn" aria-label="More" onClick={onMore}><Icon name="v:kebab" size={18} /></button>
         </div>
         <h2 className="text-3xl font-semibold text-grey-1000 mb-3">{title}</h2>

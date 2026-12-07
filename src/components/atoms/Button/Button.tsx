@@ -8,8 +8,8 @@ export type ButtonVariant =
   | 'primary' | 'white' | 'orange' | 'grey' | 'outline' | 'success' | 'softOrange'
   | 'text' | 'danger' | 'dangerSoft' | 'successSoft';
 
-/** Heights used by the prototype (Tailwind h-8 … h-12). */
-export type ButtonSize = '32' | '36' | '40' | '44' | '48';
+/** Official button heights (7 Dec): 32 / 40 / 48 / 56 px (Tailwind h-8, h-10, h-12, h-14). */
+export type ButtonSize = '32' | '40' | '48' | '56';
 
 const VARIANT: Record<ButtonVariant, string> = {
   primary: 'btn-p',
@@ -27,16 +27,15 @@ const VARIANT: Record<ButtonVariant, string> = {
 
 const SIZE: Record<ButtonSize, string> = {
   '32': 'h-8 px-3 !text-xs',
-  '36': 'h-9 px-4 !text-sm',
   '40': 'h-10 px-4',
-  '44': 'h-11 px-4',
   '48': 'h-12 px-5',
+  '56': 'h-14 px-6',
 };
 
 export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   /** Visual variant. Default `primary` (`btn btn-p`). */
   variant?: ButtonVariant;
-  /** Height: 32 / 36 / 40 / 44 / 48 px. Default 40. */
+  /** Height: 32 / 40 / 48 / 56 px. Default 40. */
   size?: ButtonSize;
   /** Icon name from the icon registry, shown before the label (e.g. `v:add`). */
   iconLeft?: string;

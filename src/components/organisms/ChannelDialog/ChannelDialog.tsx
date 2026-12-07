@@ -60,7 +60,7 @@ export function ChannelDialog({
           <div className="rounded-xl border border-primary-200 p-3 flex items-center gap-3">
             <span className="w-10 h-10 rounded-xl bg-green-100 flex items-center justify-center"><Icon name="v:phone" size={20} color="var(--c-green-500)" strokeWidth={2} /></span>
             <div className="flex-1 min-w-0"><div className="text-xs text-grey-600">Phone number</div><div className="text-base font-medium text-grey-1000">{phone}</div></div>
-            <button type="button" className="btn btn-w h-9 px-3 !text-sm" onClick={onCopy}><Icon name="v:copy" size={16} />Copy</button>
+            <button type="button" className="btn btn-w h-10 px-3 !text-sm" onClick={onCopy}><Icon name="v:copy" size={16} />Copy</button>
           </div>
           <label className="text-sm font-medium text-grey-900">Call outcome
             <select className="inp mt-1.5" value={outcome} onChange={(e) => setOutcome(e.target.value)}>{CALL_OUTCOMES.map((o) => <option key={o}>{o}</option>)}</select>

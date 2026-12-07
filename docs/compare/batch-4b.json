@@ -28,57 +28,57 @@
   "story": "molecules-documentinfopopover--approved",
   "setup": "const b=document.createElement('button');b.style.cssText='position:fixed;left:20px;top:20px';document.body.appendChild(b);docInfo(b,{id:'1',name:'Aya Alaa',docs:{Passport:{s:'Approved',at:'12 Nov 2026'}}},'Passport',0);document.activeElement&&document.activeElement.blur();",
   "protoSel": ".pop2",
-  "mismatch": 0.13,
-  "note": "Prototype pop-up is focused (ring on first button) — setup blurs it; story pop-up is placed in the flow."
+  "mismatch": 3.13,
+  "note": "intentional (7 Dec: Flowbite size / DS colour) — Prototype pop-up is focused (ring on first button) — setup blurs it; story pop-up is placed in the flow. — SIZE proto (300, 197) vs story (300, 201)"
  },
  {
   "story": "molecules-documentinfopopover--pending",
   "setup": "const b=document.createElement('button');b.style.cssText='position:fixed;left:20px;top:20px';document.body.appendChild(b);docInfo(b,{id:'1',name:'Aya Alaa',docs:{Passport:{s:'Pending',at:'14 Nov 2026'}}},'Passport',0);document.activeElement&&document.activeElement.blur();",
   "protoSel": ".pop2",
-  "mismatch": 0.13,
-  "note": "Prototype pop-up is focused (ring on first button) — setup blurs it; story pop-up is placed in the flow."
+  "mismatch": 3.76,
+  "note": "intentional (7 Dec: Flowbite size / DS colour) — Prototype pop-up is focused (ring on first button) — setup blurs it; story pop-up is placed in the flow. — SIZE proto (300, 197) vs story (300, 201)"
  },
  {
   "story": "molecules-documentinfopopover--rejected",
   "setup": "const b=document.createElement('button');b.style.cssText='position:fixed;left:20px;top:20px';document.body.appendChild(b);docInfo(b,{id:'1',name:'Aya Alaa',docs:{Passport:{s:'Rejected',at:'15 Nov 2026',why:'Photo is blurry',by:'Saeed Gamal'}}},'Passport',0);document.activeElement&&document.activeElement.blur();",
   "protoSel": ".pop2",
-  "mismatch": 0.12,
-  "note": "Prototype pop-up is focused (ring on first button) — setup blurs it; story pop-up is placed in the flow."
+  "mismatch": 2.75,
+  "note": "intentional (7 Dec: Flowbite size / DS colour) — Prototype pop-up is focused (ring on first button) — setup blurs it; story pop-up is placed in the flow. — SIZE proto (300, 225) vs story (300, 229)"
  },
  {
   "story": "molecules-documentinfopopover--notified",
   "setup": "const b=document.createElement('button');b.style.cssText='position:fixed;left:20px;top:20px';document.body.appendChild(b);docInfo(b,{id:'1',name:'Aya Alaa',docs:{Passport:{s:'Not uploaded',rem:'16 Nov 2026'}}},'Passport',0);document.activeElement&&document.activeElement.blur();",
   "protoSel": ".pop2",
-  "mismatch": 0.22,
-  "note": "Prototype pop-up is focused (ring on first button) — setup blurs it; story pop-up is placed in the flow."
+  "mismatch": 3.22,
+  "note": "intentional (7 Dec: Flowbite size / DS colour) — Prototype pop-up is focused (ring on first button) — setup blurs it; story pop-up is placed in the flow. — SIZE proto (300, 197) vs story (300, 201)"
  },
  {
   "story": "molecules-documentinfopopover--not-uploaded",
   "setup": "const b=document.createElement('button');b.style.cssText='position:fixed;left:20px;top:20px';document.body.appendChild(b);docInfo(b,{id:'1',name:'Aya Alaa',docs:{Passport:{s:'Not uploaded'}}},'Passport',0);document.activeElement&&document.activeElement.blur();",
   "protoSel": ".pop2",
-  "mismatch": 0.22,
-  "note": "Prototype pop-up is focused (ring on first button) — setup blurs it; story pop-up is placed in the flow."
+  "mismatch": 4.73,
+  "note": "intentional (7 Dec: Flowbite size / DS colour) — Prototype pop-up is focused (ring on first button) — setup blurs it; story pop-up is placed in the flow. — SIZE proto (300, 169) vs story (300, 173)"
  },
  {
   "story": "molecules-documentinfopopover--provided-visible",
   "setup": "const b=document.createElement('button');b.style.cssText='position:fixed;left:20px;top:20px';document.body.appendChild(b);docInfo(b,{id:'1',name:'Aya Alaa',docs:{Passport:{s:'Visible',at:'10 Nov 2026',by:'Saeed Gamal'}}},'Passport',1);document.activeElement&&document.activeElement.blur();",
   "protoSel": ".pop2",
-  "mismatch": 0.1,
-  "note": "Prototype pop-up is focused (ring on first button) — setup blurs it; story pop-up is placed in the flow."
+  "mismatch": 2.31,
+  "note": "intentional (7 Dec: Flowbite size / DS colour) — Prototype pop-up is focused (ring on first button) — setup blurs it; story pop-up is placed in the flow. — SIZE proto (300, 261) vs story (300, 265)"
  },
  {
   "story": "molecules-documentinfopopover--provided-internal",
   "setup": "const b=document.createElement('button');b.style.cssText='position:fixed;left:20px;top:20px';document.body.appendChild(b);docInfo(b,{id:'1',name:'Aya Alaa',docs:{Passport:{s:'Internal',at:'10 Nov 2026'}}},'Passport',1);document.activeElement&&document.activeElement.blur();",
   "protoSel": ".pop2",
-  "mismatch": 0.1,
-  "note": "Prototype pop-up is focused (ring on first button) — setup blurs it; story pop-up is placed in the flow."
+  "mismatch": 2.31,
+  "note": "intentional (7 Dec: Flowbite size / DS colour) — Prototype pop-up is focused (ring on first button) — setup blurs it; story pop-up is placed in the flow. — SIZE proto (300, 261) vs story (300, 265)"
  },
  {
   "story": "molecules-documentinfopopover--provided-empty",
   "setup": "const b=document.createElement('button');b.style.cssText='position:fixed;left:20px;top:20px';document.body.appendChild(b);docInfo(b,{id:'1',name:'Aya Alaa',docs:{Passport:{s:'Not uploaded'}}},'Passport',1);document.activeElement&&document.activeElement.blur();",
   "protoSel": ".pop2",
-  "mismatch": 0.16,
-  "note": "Prototype pop-up is focused (ring on first button) — setup blurs it; story pop-up is placed in the flow."
+  "mismatch": 4.04,
+  "note": "intentional (7 Dec: Flowbite size / DS colour) — Prototype pop-up is focused (ring on first button) — setup blurs it; story pop-up is placed in the flow. — SIZE proto (300, 169) vs story (300, 173)"
  },
  {
   "story": "molecules-documentrow--required-approved",

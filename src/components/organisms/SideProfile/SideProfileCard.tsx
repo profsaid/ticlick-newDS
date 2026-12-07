@@ -35,6 +35,7 @@ export function SideProfileCard({ name, count, children, setup, hidden, dropMark
   };
   return (
     <div
+      data-v1=""
       className={clsx('rounded-xl border bg-white p-4 flex flex-col', setup && hidden ? 'border-dashed border-primary-200 opacity-50' : 'border-primary-200', dropMark && `drop-${dropMark}`)}
       data-card={name}
       draggable={setup || undefined}

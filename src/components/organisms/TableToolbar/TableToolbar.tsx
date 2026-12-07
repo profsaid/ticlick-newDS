@@ -103,7 +103,7 @@ export function TableToolbar({
     </span>
   ) : null;
   return (
-    <div className={clsx('p-4 flex items-center gap-3', className)}>
+    <div data-v1="" className={clsx('p-4 flex items-center gap-3', className)}>
       {search}
       {pax ? <>{sv}{sw}{group}</> : variant === 'list' ? <>{group}{sv}</> : <>{group}{sv}</>}
       <div className="ml-auto flex items-center gap-3 shrink-0">

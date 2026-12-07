@@ -1,0 +1,562 @@
+{
+ "ds": {
+  "primary-50": "#F7F5FB",
+  "primary-100": "#EFEAF6",
+  "primary-200": "#DED6EE",
+  "primary-300": "#CEC1E5",
+  "primary-400": "#BDADDD",
+  "primary-500": "#AD98D4",
+  "primary-600": "#9D83CC",
+  "primary-700": "#8C6FC3",
+  "primary-800": "#7C5ABB",
+  "primary-900": "#6B46B2",
+  "primary-1000": "#5B31AA",
+  "secondary-50": "#FFF9F2",
+  "secondary-100": "#FFF2E5",
+  "secondary-200": "#FFE6CC",
+  "secondary-300": "#FED9B2",
+  "secondary-400": "#FECD99",
+  "secondary-500": "#FEC080",
+  "secondary-600": "#FEB366",
+  "secondary-700": "#FEA74D",
+  "secondary-800": "#FD9A33",
+  "secondary-900": "#FD8E1A",
+  "secondary-1000": "#FD8100",
+  "secondary-1100": "#AA5600",
+  "grey-50": "#F5F3F6",
+  "grey-100": "#EAE8EE",
+  "grey-200": "#D5D1DD",
+  "grey-300": "#C0BACC",
+  "grey-400": "#ABA3BB",
+  "grey-500": "#968CAA",
+  "grey-600": "#827599",
+  "grey-700": "#6D5E88",
+  "grey-800": "#584777",
+  "grey-900": "#433066",
+  "grey-1000": "#2E1955",
+  "sidemenu-bg": "#2E1955",
+  "sidemenu-body": "#DED6EE",
+  "sidemenu-active": "#FAFFC5",
+  "app-bg": "#F9F8FA",
+  "app-input": "#FAF9FC",
+  "blue-50": "#EBF5FF",
+  "blue-100": "#E1EFFE",
+  "blue-200": "#C3DDFD",
+  "blue-300": "#A4CAFE",
+  "blue-400": "#76A9FA",
+  "blue-500": "#3F83F8",
+  "blue-600": "#1C64F2",
+  "blue-700": "#1A56DB",
+  "blue-800": "#1E429F",
+  "blue-900": "#233876",
+  "red-50": "#FDF2F2",
+  "red-100": "#FDE8E8",
+  "red-200": "#FBD5D5",
+  "red-300": "#F8B4B4",
+  "red-400": "#F98080",
+  "red-500": "#F05252",
+  "red-600": "#E02424",
+  "red-700": "#C81E1E",
+  "red-800": "#9B1C1C",
+  "red-900": "#771D1D",
+  "orange-50": "#FFF8F1",
+  "orange-100": "#FEECDC",
+  "orange-200": "#FCD9BD",
+  "orange-300": "#FDBA8C",
+  "orange-400": "#FF8A4C",
+  "orange-500": "#FF5A1F",
+  "orange-600": "#D03801",
+  "orange-700": "#B43403",
+  "orange-800": "#8A2C0D",
+  "orange-900": "#771D1D",
+  "yellow-50": "#FDFDEA",
+  "yellow-100": "#FDF6B2",
+  "yellow-200": "#FCE96A",
+  "yellow-300": "#FACA15",
+  "yellow-400": "#E3A008",
+  "yellow-500": "#C27803",
+  "yellow-600": "#9F580A",
+  "yellow-700": "#8E4B10",
+  "yellow-800": "#723B13",
+  "yellow-900": "#633112",
+  "green-50": "#F3FAF7",
+  "green-100": "#DEF7EC",
+  "green-200": "#BCF0DA",
+  "green-300": "#84E1BC",
+  "green-400": "#31C48D",
+  "green-500": "#0E9F6E",
+  "green-600": "#057A55",
+  "green-700": "#046C4E",
+  "green-800": "#03543F",
+  "green-900": "#014737",
+  "teal-50": "#EDFAFA",
+  "teal-100": "#D5F5F6",
+  "teal-200": "#AFECEF",
+  "teal-300": "#7EDCE2",
+  "teal-400": "#16BDCA",
+  "teal-500": "#0694A2",
+  "teal-600": "#047481",
+  "teal-700": "#036672",
+  "teal-800": "#05505C",
+  "teal-900": "#014451",
+  "indigo-50": "#F0F5FF",
+  "indigo-100": "#E5EDFF",
+  "indigo-200": "#CDDBFE",
+  "indigo-300": "#B4C6FC",
+  "indigo-400": "#8DA2FB",
+  "indigo-500": "#6875F5",
+  "indigo-600": "#5850EC",
+  "indigo-700": "#5145CD",
+  "indigo-800": "#42389D",
+  "indigo-900": "#362F78",
+  "purple-50": "#F6F5FF",
+  "purple-100": "#EDEBFE",
+  "purple-200": "#DCD7FE",
+  "purple-300": "#CABFFD",
+  "purple-400": "#AC94FA",
+  "purple-500": "#9061F9",
+  "purple-600": "#7E3AF2",
+  "purple-700": "#6C2BD9",
+  "purple-800": "#5521B5",
+  "purple-900": "#4A1D96",
+  "pink-50": "#FDF2F8",
+  "pink-100": "#FCE8F3",
+  "pink-200": "#FAD1E8",
+  "pink-300": "#F8B4D9",
+  "pink-400": "#F17EB8",
+  "pink-500": "#E74694",
+  "pink-600": "#D61F69",
+  "pink-700": "#BF125D",
+  "pink-800": "#99154B",
+  "pink-900": "#751A3D",
+  "white": "#FFFFFF",
+  "black": "#000000"
+ },
+ "map": {
+  "002395": {
+   "token": "purple-900",
+   "hex": "#4A1D96",
+   "deltaE": 12.1
+  },
+  "00732f": {
+   "token": "green-600",
+   "hex": "#057A55",
+   "deltaE": 18.4
+  },
+  "009246": {
+   "token": "green-500",
+   "hex": "#0E9F6E",
+   "deltaE": 16.3
+  },
+  "00aff0": {
+   "token": "blue-400",
+   "hex": "#76A9FA",
+   "deltaE": 20.2
+  },
+  "00b637": {
+   "token": "green-400",
+   "hex": "#31C48D",
+   "deltaE": 37.5
+  },
+  "010066": {
+   "token": "purple-900",
+   "hex": "#4A1D96",
+   "deltaE": 18.4
+  },
+  "012169": {
+   "token": "indigo-900",
+   "hex": "#362F78",
+   "deltaE": 9.6
+  },
+  "036672": {
+   "token": "teal-700",
+   "hex": "#036672",
+   "deltaE": 0.0
+  },
+  "046c4e": {
+   "token": "green-700",
+   "hex": "#046C4E",
+   "deltaE": 0.0
+  },
+  "057a55": {
+   "token": "green-600",
+   "hex": "#057A55",
+   "deltaE": 0.0
+  },
+  "0694a2": {
+   "token": "teal-500",
+   "hex": "#0694A2",
+   "deltaE": 0.0
+  },
+  "06b6d4": {
+   "token": "teal-400",
+   "hex": "#16BDCA",
+   "deltaE": 10.4
+  },
+  "0ea5e9": {
+   "token": "blue-400",
+   "hex": "#76A9FA",
+   "deltaE": 17.4
+  },
+  "14b8a6": {
+   "token": "teal-400",
+   "hex": "#16BDCA",
+   "deltaE": 18.2
+  },
+  "169b62": {
+   "token": "green-500",
+   "hex": "#0E9F6E",
+   "deltaE": 4.9
+  },
+  "1877f2": {
+   "token": "blue-500",
+   "hex": "#3F83F8",
+   "deltaE": 6.4
+  },
+  "1c64f2": {
+   "token": "blue-600",
+   "hex": "#1C64F2",
+   "deltaE": 0.0
+  },
+  "1f1235": {
+   "token": "grey-1000",
+   "hex": "#2E1955",
+   "deltaE": 16.7
+  },
+  "1f6fb8": {
+   "token": "blue-400",
+   "hex": "#76A9FA",
+   "deltaE": 23.2
+  },
+  "21468b": {
+   "token": "blue-900",
+   "hex": "#233876",
+   "deltaE": 7.1
+  },
+  "22c55e": {
+   "token": "green-400",
+   "hex": "#31C48D",
+   "deltaE": 25.8
+  },
+  "25d366": {
+   "token": "green-400",
+   "hex": "#31C48D",
+   "deltaE": 29.0
+  },
+  "2ea844": {
+   "token": "green-500",
+   "hex": "#0E9F6E",
+   "deltaE": 26.7
+  },
+  "3b82f6": {
+   "token": "blue-500",
+   "hex": "#3F83F8",
+   "deltaE": 0.8
+  },
+  "3c3b6e": {
+   "token": "grey-900",
+   "hex": "#433066",
+   "deltaE": 7.5
+  },
+  "477050": {
+   "token": "green-700",
+   "hex": "#046C4E",
+   "deltaE": 13.6
+  },
+  "4a2790": {
+   "token": "indigo-800",
+   "hex": "#42389D",
+   "deltaE": 8.4
+  },
+  "4b4063": {
+   "token": "grey-800",
+   "hex": "#584777",
+   "deltaE": 9.0
+  },
+  "4f5bd5": {
+   "token": "blue-700",
+   "hex": "#1A56DB",
+   "deltaE": 8.9
+  },
+  "6366f1": {
+   "token": "indigo-500",
+   "hex": "#6875F5",
+   "deltaE": 9.2
+  },
+  "84e1bc": {
+   "token": "green-300",
+   "hex": "#84E1BC",
+   "deltaE": 0.0
+  },
+  "8b5cf6": {
+   "token": "purple-500",
+   "hex": "#9061F9",
+   "deltaE": 2.2
+  },
+  "8e4b10": {
+   "token": "yellow-700",
+   "hex": "#8E4B10",
+   "deltaE": 0.0
+  },
+  "aa151b": {
+   "token": "red-800",
+   "hex": "#9B1C1C",
+   "deltaE": 7.7
+  },
+  "ae1c28": {
+   "token": "red-800",
+   "hex": "#9B1C1C",
+   "deltaE": 7.4
+  },
+  "b22234": {
+   "token": "red-800",
+   "hex": "#9B1C1C",
+   "deltaE": 10.7
+  },
+  "b7afc6": {
+   "token": "grey-400",
+   "hex": "#ABA3BB",
+   "deltaE": 4.5
+  },
+  "bcf0da": {
+   "token": "green-200",
+   "hex": "#BCF0DA",
+   "deltaE": 0.0
+  },
+  "c8102e": {
+   "token": "red-700",
+   "hex": "#C81E1E",
+   "deltaE": 10.0
+  },
+  "c81e1e": {
+   "token": "red-700",
+   "hex": "#C81E1E",
+   "deltaE": 0.0
+  },
+  "c9bce3": {
+   "token": "primary-300",
+   "hex": "#CEC1E5",
+   "deltaE": 2.4
+  },
+  "cc0001": {
+   "token": "red-600",
+   "hex": "#E02424",
+   "deltaE": 9.8
+  },
+  "ce2939": {
+   "token": "red-500",
+   "hex": "#F05252",
+   "deltaE": 11.9
+  },
+  "ce2b37": {
+   "token": "red-700",
+   "hex": "#C81E1E",
+   "deltaE": 11.1
+  },
+  "d6066a": {
+   "token": "pink-600",
+   "hex": "#D61F69",
+   "deltaE": 4.1
+  },
+  "d62976": {
+   "token": "pink-600",
+   "hex": "#D61F69",
+   "deltaE": 6.5
+  },
+  "dd0000": {
+   "token": "red-600",
+   "hex": "#E02424",
+   "deltaE": 12.3
+  },
+  "e30a17": {
+   "token": "red-600",
+   "hex": "#E02424",
+   "deltaE": 7.1
+  },
+  "e5def2": {
+   "token": "primary-200",
+   "hex": "#DED6EE",
+   "deltaE": 3.4
+  },
+  "e5e1ec": {
+   "token": "primary-100",
+   "hex": "#EFEAF6",
+   "deltaE": 3.3
+  },
+  "e5e5e5": {
+   "token": "grey-100",
+   "hex": "#EAE8EE",
+   "deltaE": 3.5
+  },
+  "e5f8eb": {
+   "token": "green-100",
+   "hex": "#DEF7EC",
+   "deltaE": 2.4
+  },
+  "e6def3": {
+   "token": "primary-200",
+   "hex": "#DED6EE",
+   "deltaE": 3.2
+  },
+  "e6f8ec": {
+   "token": "green-100",
+   "hex": "#DEF7EC",
+   "deltaE": 2.6
+  },
+  "e7e1f2": {
+   "token": "purple-100",
+   "hex": "#EDEBFE",
+   "deltaE": 3.7
+  },
+  "ec4899": {
+   "token": "pink-500",
+   "hex": "#E74694",
+   "deltaE": 2.0
+  },
+  "ed2939": {
+   "token": "red-600",
+   "hex": "#E02424",
+   "deltaE": 8.5
+  },
+  "ede9f5": {
+   "token": "primary-100",
+   "hex": "#EFEAF6",
+   "deltaE": 0.6
+  },
+  "efedf2": {
+   "token": "grey-100",
+   "hex": "#EAE8EE",
+   "deltaE": 1.8
+  },
+  "f04438": {
+   "token": "red-600",
+   "hex": "#E02424",
+   "deltaE": 8.1
+  },
+  "f1bf00": {
+   "token": "yellow-300",
+   "hex": "#FACA15",
+   "deltaE": 4.1
+  },
+  "f3eff9": {
+   "token": "primary-100",
+   "hex": "#EFEAF6",
+   "deltaE": 2.0
+  },
+  "f3faf7": {
+   "token": "green-50",
+   "hex": "#F3FAF7",
+   "deltaE": 0.0
+  },
+  "f3fbf9": {
+   "token": "green-50",
+   "hex": "#F3FAF7",
+   "deltaE": 0.7
+  },
+  "f43f5e": {
+   "token": "red-500",
+   "hex": "#F05252",
+   "deltaE": 12.4
+  },
+  "f6f5f8": {
+   "token": "grey-50",
+   "hex": "#F5F3F6",
+   "deltaE": 0.7
+  },
+  "f8b4b4": {
+   "token": "red-300",
+   "hex": "#F8B4B4",
+   "deltaE": 0.0
+  },
+  "f97316": {
+   "token": "secondary-1000",
+   "hex": "#FD8100",
+   "deltaE": 8.9
+  },
+  "f98080": {
+   "token": "red-400",
+   "hex": "#F98080",
+   "deltaE": 0.0
+  },
+  "f9f0e9": {
+   "token": "orange-50",
+   "hex": "#FFF8F1",
+   "deltaE": 2.7
+  },
+  "fb7185": {
+   "token": "red-400",
+   "hex": "#F98080",
+   "deltaE": 10.6
+  },
+  "fbbf24": {
+   "token": "yellow-300",
+   "hex": "#FACA15",
+   "deltaE": 8.4
+  },
+  "fbf9fe": {
+   "token": "app-input",
+   "hex": "#FAF9FC",
+   "deltaE": 1.1
+  },
+  "fbfafd": {
+   "token": "app-input",
+   "hex": "#FAF9FC",
+   "deltaE": 0.3
+  },
+  "fdba3b": {
+   "token": "yellow-400",
+   "hex": "#E3A008",
+   "deltaE": 10.2
+  },
+  "fdf2f2": {
+   "token": "red-50",
+   "hex": "#FDF2F2",
+   "deltaE": 0.0
+  },
+  "fe067b": {
+   "token": "pink-600",
+   "hex": "#D61F69",
+   "deltaE": 15.3
+  },
+  "feda75": {
+   "token": "yellow-200",
+   "hex": "#FCE96A",
+   "deltaE": 13.3
+  },
+  "ff0000": {
+   "token": "orange-500",
+   "hex": "#FF5A1F",
+   "deltaE": 21.4
+  },
+  "ff5a1f": {
+   "token": "orange-500",
+   "hex": "#FF5A1F",
+   "deltaE": 0.0
+  },
+  "ff883e": {
+   "token": "orange-400",
+   "hex": "#FF8A4C",
+   "deltaE": 6.0
+  },
+  "ffb366": {
+   "token": "secondary-600",
+   "hex": "#FEB366",
+   "deltaE": 0.4
+  },
+  "ffce00": {
+   "token": "yellow-300",
+   "hex": "#FACA15",
+   "deltaE": 3.8
+  },
+  "fff2cc": {
+   "token": "secondary-200",
+   "hex": "#FFE6CC",
+   "deltaE": 8.0
+  },
+  "fffbf2": {
+   "token": "secondary-50",
+   "hex": "#FFF9F2",
+   "deltaE": 1.3
+  }
+ }
+}

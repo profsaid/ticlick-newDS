@@ -81,7 +81,7 @@ export function ColumnFilterPopover({
     const Tk = <Icon name="v:tickCircle" size={16} color="var(--c-primary-1000)" />;
     const pick = (v: string) => { setDateState(v); onDateChange?.(v); };
     return (
-      <Popover width={260} className="p-2" aria-label={`Filter ${title}`} anchor={anchor} onClose={onClose}>
+      <Popover data-v1="" width={260} className="p-2" aria-label={`Filter ${title}`} anchor={anchor} onClose={onClose}>
         <div className="flex flex-col">
           {DATE_PRESETS.map(([t, l]) => (
             <button key={t} type="button" className={clsx('opt', cur === t && 'on')} onClick={() => pick(cur === t ? '' : t)}>
@@ -126,7 +126,7 @@ export function ColumnFilterPopover({
   const showQ = options.length + (noneCount ? 1 : 0) > 5;
   const toggle = (v: string, on: boolean) => set(on ? [...sel, v] : sel.filter((x) => x !== v));
   return (
-    <Popover width={260} className="p-2" aria-label={`Filter ${title}`} anchor={anchor} onClose={onClose}>
+    <Popover data-v1="" width={260} className="p-2" aria-label={`Filter ${title}`} anchor={anchor} onClose={onClose}>
       {showQ ? (
         <div className="px-1 pb-2">
           <div className="h-9 px-2.5 rounded-lg border border-primary-200 bg-app-input flex items-center gap-2 focus-within:border-primary-1000">

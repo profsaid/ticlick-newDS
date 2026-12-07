@@ -116,7 +116,7 @@ export function ScreeningInterviewNotes({
         </div>
         <div className="px-4">
           <NoteEditor key={editor} compact label="Write a note" placeholder="Write a note… (⌘↵ to save)" value={html} onInput={setHtml} />
-          <button type="button" className="btn btn-p h-9 w-full justify-center !text-sm whitespace-nowrap mt-2" onClick={save}>Save note</button>
+          <button type="button" className="btn btn-p h-10 w-full justify-center !text-sm whitespace-nowrap mt-2" onClick={save}>Save note</button>
         </div>
         <div className="mt-3 border-t border-primary-100 max-h-[240px] overflow-y-auto px-4 py-2">
           {list.length ? (

@@ -67,13 +67,14 @@ export function Pager({ total, page, pageSize, pageSizes = PAGE_SIZES, onPageCha
     el.value = String(to);
   };
   return (
-    <div className={clsx('pgr px-4 py-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-grey-600 border-t border-primary-100', className)} {...rest}>
+    <div data-v1="" className={clsx('pgr px-4 py-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-grey-600 border-t border-primary-100', className)} {...rest}>
       <span>Showing <b className="text-grey-900 font-medium">{a}-{b}</b> of <b className="text-grey-900 font-medium">{total}</b></span>
       <button ref={sizeBtn} type="button" className="h-10 px-3 rounded-xl border border-primary-200 bg-white inline-flex items-center gap-2 hover:bg-primary-50" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
         {size} per page <Icon name="v:chevD" size={16} />
       </button>
       {menu && (
         <DropdownMenu
+          data-v1=""
           anchor={sizeBtn.current}
           items={pageSizes.map((n) => `${n} per page`)}
           current={`${size} per page`}

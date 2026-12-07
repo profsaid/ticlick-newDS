@@ -110,7 +110,7 @@ export function DrawerDialog({ title, children, actions = [], sub, open = true, 
       <div className="flex-1 overflow-y-auto px-5 py-5 text-sm text-grey-800">{s.children}</div>
       {s.actions?.length ? (
         <div className="shrink-0 px-5 py-4 border-t border-primary-200 flex gap-3">
-          {s.actions.map((a, i) => <ModalButton key={i} action={a} size="44" className="flex-1 justify-center" />)}
+          {s.actions.map((a, i) => <ModalButton key={i} action={a} size="48" className="flex-1 justify-center" />)}
         </div>
       ) : null}
     </aside>
@@ -132,7 +132,7 @@ export function DrawerDialog({ title, children, actions = [], sub, open = true, 
         </div>
         <div className="mdrawer-b flex-1 overflow-y-auto px-5 py-5 text-sm text-grey-800">{children}</div>
         <div className="shrink-0 px-5 py-4 border-t border-primary-200 flex gap-3">
-          {actions.map((a, i) => <ModalButton key={i} action={a} size="44" className="flex-1 justify-center" />)}
+          {actions.map((a, i) => <ModalButton key={i} action={a} size="48" className="flex-1 justify-center" />)}
         </div>
       </aside>
     </div>

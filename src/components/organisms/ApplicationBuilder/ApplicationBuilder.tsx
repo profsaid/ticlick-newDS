@@ -178,7 +178,7 @@ export function ApplicationBuilder({
       <div className="w-14 h-14 rounded-full bg-primary-100 flex items-center justify-center"><Icon name="v:cardList" size={24} color="var(--c-primary-1000)" /></div>
       <div className="font-semibold text-lg text-grey-1000">No section of questions yet</div>
       <div className="text-sm text-grey-600 max-w-[420px]">{context === 'core' ? 'Add the questions every program shares.' : 'Add the questions students answer only for this program.'} Start with a section to group related questions.</div>
-      <button type="button" className="btn btn-p h-11 px-4 mt-2" onClick={onAddSection}><Icon name="v:plus" size={16} strokeWidth={2} />Add Section</button>
+      <button type="button" className="btn btn-p h-12 px-4 mt-2" onClick={onAddSection}><Icon name="v:plus" size={16} strokeWidth={2} />Add Section</button>
       <div className="mt-5 text-xs text-grey-500">Or start from a recommended section</div>
       <div className="flex flex-wrap justify-center gap-2 mt-2 max-w-[560px]" data-tpl-chips>
         {RECOMMENDED_SECTIONS.map(([n]) => (

@@ -14,7 +14,7 @@ export interface ModalAction {
 }
 
 /** Footer button for the dialog family (Modal, SuccessModal, ConfirmDialog). */
-export function ModalButton({ action, className, size = '48' }: { action: ModalAction; className?: string; size?: '44' | '48' }) {
+export function ModalButton({ action, className, size = '48' }: { action: ModalAction; className?: string; size?: '40' | '48' }) {
   const danger = action.variant === 'danger';
   return (
     <Button

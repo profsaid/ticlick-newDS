@@ -42,7 +42,7 @@ export function ProgramTags({ tabs, currentId, max = 4, onSelect, defaultMoreOpe
     vis = [...vis.slice(0, max - 1), sel];
   }
   return (
-    <div className={clsx('pv-ptags', className)} role="tablist" aria-label="Enrolled programs">
+    <div data-v1="" className={clsx('pv-ptags', className)} role="tablist" aria-label="Enrolled programs">
       {vis.map((t) => {
         const on = t.id === currentId;
         const tag = (
@@ -59,6 +59,7 @@ export function ProgramTags({ tabs, currentId, max = 4, onSelect, defaultMoreOpe
           </button>
           {moreOpen && btn ? (
             <DropdownMenu
+              data-v1=""
               anchor={btn}
               items={rest.map((x) => x.label)}
               search

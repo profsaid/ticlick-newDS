@@ -50,13 +50,15 @@ export interface DropdownMenuProps {
   /** Initial search text (stories: shows the "No matches" state). */
   defaultQuery?: string;
   className?: string;
+  /** Frozen v1.0.0 colour scope (`data-v1`): set by the frozen table components so the portalled menu keeps the v1.0.0 colours. */
+  'data-v1'?: string;
 }
 
 const isGroup = (x: DropdownItem): x is DropdownGroup => typeof x !== 'string' && 'group' in x && x.group !== undefined;
 const labelOf = (x: DropdownItem) => (typeof x === 'string' ? x : (x as DropdownOption).label);
 
 /** Prototype `openMenu()` — `.popover.ddm`: optional search (fixed), scrolling list (T-005), groups, tick, danger and disabled rows. */
-export function DropdownMenu({ items, onPick, current, search, field, fit, right, anchor, open = true, onClose, autoFocus, defaultQuery, className }: DropdownMenuProps) {
+export function DropdownMenu({ items, onPick, current, search, field, fit, right, anchor, open = true, onClose, autoFocus, defaultQuery, className, 'data-v1': dataV1 }: DropdownMenuProps) {
   const ref = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const [q, setQ] = useState(defaultQuery ?? '');
@@ -116,7 +118,7 @@ export function DropdownMenu({ items, onPick, current, search, field, fit, right
   if (!open) return null;
   const style: CSSProperties | undefined = anchor ? undefined : { position: 'static', width: 'fit-content' };
   const node = (
-    <div ref={ref} className={clsx('popover ddm', className)} role="menu" style={style} onKeyDown={onKey}>
+    <div ref={ref} data-v1={dataV1} className={clsx('popover ddm', className)} role="menu" style={style} onKeyDown={onKey}>
       {showSearch ? (
         <div className="ddm-s">
           <input

@@ -14,14 +14,14 @@
  {
   "story": "atoms-button--orange",
   "proto": "`<button class=\"btn btn-o h-11 px-4\">Review</button>`",
-  "mismatch": 0.0,
-  "note": "ok"
+  "mismatch": 24.7,
+  "note": "intentional (7 Dec: Flowbite size / DS colour) — ok — SIZE proto (81, 44) vs story (89, 48)"
  },
  {
   "story": "atoms-button--grey",
   "proto": "`<button class=\"btn btn-g h-11 px-4\">Cancel</button>`",
-  "mismatch": 0.0,
-  "note": "ok"
+  "mismatch": 9.03,
+  "note": "intentional (7 Dec: Flowbite size / DS colour) — ok — SIZE proto (82, 44) vs story (90, 48)"
  },
  {
   "story": "atoms-button--outline",
@@ -32,8 +32,8 @@
  {
   "story": "atoms-button--success",
   "proto": "`<button class=\"btn btn-gr h-11 px-4\">Approve &amp; next</button>`",
-  "mismatch": 0.0,
-  "note": "ok"
+  "mismatch": 28.32,
+  "note": "intentional (7 Dec: Flowbite size / DS colour) — ok — SIZE proto (142, 44) vs story (150, 48)"
  },
  {
   "story": "atoms-button--soft-orange",
@@ -56,24 +56,18 @@
  {
   "story": "atoms-button--danger-soft",
   "proto": "`<button class=\"btn h-9 px-4 !text-sm bg-red-100 text-red-700 hover:bg-red-200\">Reject</button>`",
-  "mismatch": 0.0,
-  "note": "ok"
+  "mismatch": 10.8,
+  "note": "intentional (7 Dec: Flowbite size / DS colour) — ok — SIZE proto (75, 36) vs story (75, 40)"
  },
  {
   "story": "atoms-button--success-soft",
   "proto": "`<button class=\"btn h-9 px-4 !text-sm bg-green-100 text-green-700 hover:bg-green-200\">Accept</button>`",
-  "mismatch": 0.0,
-  "note": "ok"
+  "mismatch": 20.49,
+  "note": "intentional (7 Dec: Flowbite size / DS colour) — ok — SIZE proto (82, 36) vs story (82, 40)"
  },
  {
   "story": "atoms-button--height-32",
   "proto": "`<button class=\"btn btn-w h-8 px-3 !text-xs\">Height 32</button>`",
-  "mismatch": 0.0,
-  "note": "ok"
- },
- {
-  "story": "atoms-button--height-36",
-  "proto": "`<button class=\"btn btn-w h-9 px-4 !text-sm\">Height 36</button>`",
   "mismatch": 0.0,
   "note": "ok"
  },
@@ -84,16 +78,16 @@
   "note": "ok"
  },
  {
-  "story": "atoms-button--height-44",
-  "proto": "`<button class=\"btn btn-w h-11 px-4\">Height 44</button>`",
-  "mismatch": 0.0,
-  "note": "ok"
- },
- {
   "story": "atoms-button--height-48",
   "proto": "`<button class=\"btn btn-w h-12 px-5\">Height 48</button>`",
   "mismatch": 0.0,
   "note": "ok"
+ },
+ {
+  "story": "atoms-button--height-56",
+  "proto": "`<button class=\"btn btn-w h-14 px-6\">Height 56</button>`",
+  "mismatch": 0.0,
+  "note": "new size (7 Dec: official heights 32/40/48/56); no prototype equivalent, proto markup uses h-14 px-6"
  },
  {
   "story": "atoms-button--left-icon",
@@ -512,14 +506,14 @@
  {
   "story": "atoms-logo--wordmark",
   "proto": "`<div class=\"bg-sidemenu-bg\" style=\"padding:16px;display:inline-flex\">${document.getElementById('logo').outerHTML}</div>`",
-  "mismatch": 0.0,
-  "note": "ok"
+  "mismatch": 0.217,
+  "note": "intentional (7 Dec: official logo PNG replaces the prototype's redrawn SVG wordmark)"
  },
  {
   "story": "atoms-logo--mark",
   "proto": "`<div class=\"bg-sidemenu-bg\" style=\"padding:16px;display:inline-flex\">${document.getElementById('logo-mark').outerHTML}</div>`",
   "mismatch": 0.0,
-  "note": "ok"
+  "note": "intentional (7 Dec: official logo PNG replaces the prototype's redrawn SVG mark)"
  },
  {
   "story": "atoms-spinner--default",

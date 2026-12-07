@@ -38,17 +38,20 @@
  {
   "story": "molecules-emptystate--no-stages-yet",
   "proto": "`<div style=\"width:640px\"><div class=\"wcard py-16 flex flex-col items-center gap-2 text-center\"><div class=\"w-14 h-14 rounded-full bg-primary-100 flex items-center justify-center\">${ic('layers',24,'#5B31AA')}</div><div class=\"font-semibold text-grey-1000\">No stages yet</div><div class=\"text-sm text-grey-600 max-w-[420px]\">Stages are the steps your participants go through in this program. Add your first stage to start building the journey.</div><button class=\"btn btn-p h-11 px-4 mt-2\">${ic('plus',16,'currentColor',2)}Add Stage</button></div></div>`",
-  "mismatch": 0.0
+  "mismatch": 0.73,
+  "note": "intentional (7 Dec: Flowbite size / DS colour) — SIZE proto (640, 326) vs story (640, 330)"
  },
  {
   "story": "molecules-emptystate--no-upcoming-meeting-found",
   "proto": "`<div style=\"width:640px\"><div class=\"card py-14 flex flex-col items-center gap-2 text-center\"><div class=\"w-14 h-14 rounded-full bg-primary-100 flex items-center justify-center\">${ic('calendar',24,'#5B31AA')}</div><div class=\"font-semibold text-grey-1000\">No upcoming meeting found!</div><button class=\"btn btn-p h-9 px-4 mt-1 !text-sm\">${ic('plus',16,'#fff')}Add Appointment</button></div></div>`",
-  "mismatch": 0.0
+  "mismatch": 1.76,
+  "note": "intentional (7 Dec: Flowbite size / DS colour) — SIZE proto (640, 250) vs story (640, 254)"
  },
  {
   "story": "molecules-emptystate--no-meeting-in-date-range",
   "proto": "`<div style=\"width:640px\"><div class=\"card py-14 flex flex-col items-center gap-2 text-center\"><div class=\"w-14 h-14 rounded-full bg-primary-100 flex items-center justify-center\">${ic('calendar',24,'#5B31AA')}</div><div class=\"font-semibold text-grey-1000\">No upcoming meeting found!</div><div class=\"text-sm text-grey-600\">Nothing in the selected date range.</div><button class=\"btn btn-w h-9 px-4 mt-1 !text-sm\">Clear date range</button></div></div>`",
-  "mismatch": 0.0
+  "mismatch": 1.29,
+  "note": "intentional (7 Dec: Flowbite size / DS colour) — SIZE proto (640, 278) vs story (640, 282)"
  },
  {
   "story": "molecules-emptystate--no-notifications-yet",
@@ -298,12 +301,14 @@
  {
   "story": "molecules-notecomposer--popover",
   "proto": "`<div style=\"width:328px\"><div><div class=\"ne-box np-box\">${NOTE_TB}<div class=\"ne-ed\" contenteditable=\"true\" data-ned=\"pop\" aria-label=\"Write a note\" role=\"textbox\" aria-multiline=\"true\" data-ph=\"Write a note… (⌘↵ to save)\"></div></div><button class=\"btn btn-p h-9 w-full justify-center !text-sm whitespace-nowrap mt-2\">Save note</button><button class=\"mt-2 h-9 w-full rounded-lg border border-dashed border-primary-300 text-sm text-primary-1000 hover:bg-primary-50\" aria-expanded=\"false\">+ Follow-up</button></div></div>`",
-  "mismatch": 0.0
+  "mismatch": 6.19,
+  "note": "intentional (7 Dec: Flowbite size / DS colour) — SIZE proto (328, 154) vs story (328, 158)"
  },
  {
   "story": "molecules-notecomposer--popover-with-follow-up",
   "proto": "`<div style=\"width:328px\"><div><div class=\"ne-box np-box\">${NOTE_TB}<div class=\"ne-ed\" contenteditable=\"true\" data-ned=\"pop\" aria-label=\"Write a note\" role=\"textbox\" aria-multiline=\"true\" data-ph=\"Write a note… (⌘↵ to save)\"></div></div><button class=\"btn btn-p h-9 w-full justify-center !text-sm whitespace-nowrap mt-2\">Save note + follow-up</button><div class=\"np-fusel mt-2 h-9 w-full rounded-lg bg-primary-100 text-primary-1000 text-sm px-3 flex items-center gap-1.5\">${ic('calendar',14)}<button class=\"flex-1 text-left truncate\" aria-expanded=\"false\" aria-label=\"Change follow-up\">Follow-up · Thu 26 Nov · Call</button><button class=\"inline-flex w-6 h-6 items-center justify-center rounded-md hover:bg-white\" aria-label=\"Remove follow-up\">${ic('x',12)}</button></div></div></div>`",
-  "mismatch": 0.0
+  "mismatch": 6.89,
+  "note": "intentional (7 Dec: Flowbite size / DS colour) — SIZE proto (328, 154) vs story (328, 158)"
  },
  {
   "story": "molecules-notecard--admin-note",

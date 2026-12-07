@@ -32,7 +32,7 @@ export function NoteComposer({ variant = 'form', minDate, followUpLabel, onSave,
     return (
       <div className={className}>
         <NoteEditor compact label="Write a note" placeholder="Write a note… (⌘↵ to save)" value={value} onInput={onInput} askLink={askLink} />
-        <Button size="36" className="w-full justify-center whitespace-nowrap mt-2" onClick={onSave}>{followUpLabel ? 'Save note + follow-up' : 'Save note'}</Button>
+        <Button size="40" className="w-full justify-center whitespace-nowrap mt-2" onClick={onSave}>{followUpLabel ? 'Save note + follow-up' : 'Save note'}</Button>
         {followUpLabel ? (
           <div className="np-fusel mt-2 h-9 w-full rounded-lg bg-primary-100 text-primary-1000 text-sm px-3 flex items-center gap-1.5">
             <Icon name="v:calendar" size={14} />

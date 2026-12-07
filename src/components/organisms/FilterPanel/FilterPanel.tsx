@@ -82,7 +82,7 @@ export function FilterBody({ fields, openField, onOpenFieldChange, onToggle, onS
   const rest = fields.filter((f) => f.id !== 'chips');
   const rankView = (id: string, v: string) => (renderOption ? renderOption(id, v) : (/rank$/.test(id) && ['Hot', 'Warm', 'Cold'].includes(v) ? <RankTag value={v as 'Hot'} /> : <span className="truncate">{v === '__none' ? 'None' : v}</span>));
   return (
-    <>
+    <div data-v1="" style={{ display: 'contents' }}>
       {qf ? (
         <div className="mb-5">
           <div className="ff-lbl">{qf.label}</div>
@@ -213,7 +213,7 @@ export function FilterBody({ fields, openField, onOpenFieldChange, onToggle, onS
           </div>
         );
       }) : <div className="py-6 text-sm text-grey-500 text-center">No filters for this table.</div>}
-    </>
+    </div>
   );
 }
 
@@ -228,7 +228,7 @@ interface HeadProps { count: number; expanded?: boolean; onExpand?: () => void; 
 /** Header of the panel: "Filter", the count, expand / collapse and close (prototype `fHead`). */
 export function FilterHeader({ count, expanded, onExpand, onCollapse, onClose }: HeadProps) {
   return (
-    <div className="ff-head">
+    <div data-v1="" className="ff-head">
       <span className="text-base font-semibold text-grey-1000">Filter</span>
       {count ? <span className="tab-n ml-1.5">{count}</span> : null}
       <span className="ml-auto flex items-center gap-1">
@@ -246,7 +246,7 @@ interface FootProps { count: number; onCreateView?: () => void; onClearAll?: () 
 export function FilterFooter({ count, onCreateView, onClearAll }: FootProps) {
   const n = count > 0;
   return (
-    <div className="grid grid-cols-2 gap-3">
+    <div data-v1="" className="grid grid-cols-2 gap-3">
       <button type="button" className={clsx('h-11 rounded-xl text-sm font-semibold', n ? 'bg-primary-1000 text-white hover:bg-primary-900' : 'bg-grey-100 text-grey-400 cursor-not-allowed')} disabled={!n} aria-disabled={!n ? true : undefined} onClick={onCreateView}>Create View</button>
       <button type="button" className={clsx('h-11 rounded-xl border text-sm font-semibold', n ? 'border-primary-1000 text-primary-1000 hover:bg-primary-50' : 'border-grey-200 text-grey-400 cursor-not-allowed')} disabled={!n} aria-disabled={!n ? true : undefined} onClick={onClearAll}>Clear Filter</button>
     </div>
@@ -281,7 +281,7 @@ export function FilterPanel({ variant = 'popover', count = 0, anchor, onExpand, 
   if (variant === 'drawer') {
     return (
       <div
-        className="overlay fdrawer !items-stretch !justify-end !p-0" data-fmodal=""
+        data-v1="" className="overlay fdrawer !items-stretch !justify-end !p-0" data-fmodal=""
         style={inline ? { position: 'relative', inset: 'auto', zIndex: 0, height: inlineHeight, overflow: 'hidden' } : undefined}
         onMouseDown={(e) => { if (e.target === e.currentTarget) onClose?.(); }}
         onKeyDown={(e) => { if (e.key === 'Escape') onClose?.(); }}
@@ -295,7 +295,7 @@ export function FilterPanel({ variant = 'popover', count = 0, anchor, onExpand, 
     );
   }
   return (
-    <Popover width={400} maxHeight="min(640px,calc(100vh - 140px))" aria-label="Filters" anchor={anchor} onClose={onClose}
+    <Popover data-v1="" width={400} maxHeight="min(640px,calc(100vh - 140px))" aria-label="Filters" anchor={anchor} onClose={onClose}
       header={<FilterHeader count={count} onExpand={onExpand} onClose={onClose} />}
       footer={<FilterFooter count={count} onCreateView={onCreateView} onClearAll={onClearAll} />}
     >

@@ -81,6 +81,7 @@ export function CustomColumnDrawer({ mode = 'add', value, existingNames = [], er
   };
 
   return (
+    <div data-v1="" style={{ display: 'contents' }}>
     <Drawer
       title={ed ? 'Edit Column' : 'Add Column'} width={420} overlay="dim" inline={inline} inlineHeight={inlineHeight} onClose={onClose} bodyClassName="px-5 py-5 flex flex-col gap-5"
       footer={<><button type="button" className="btn btn-w h-11 flex-1 justify-center" onClick={onClose}>Cancel</button><button type="button" className="btn btn-p h-11 flex-1 justify-center" onClick={save}>{ed ? 'Save' : 'Add Column'}</button></>}
@@ -104,6 +105,7 @@ export function CustomColumnDrawer({ mode = 'add', value, existingNames = [], er
             </button>
             {menu ? (
               <DropdownMenu
+                data-v1=""
                 anchor={typeBtn.current} fit current={T.label} items={CUSTOM_COLUMN_TYPES.map((x) => ({ label: x.label, icon: x.icon }))}
                 onClose={() => setMenu(false)} onPick={(l) => { const ty = CUSTOM_COLUMN_TYPES.find((x) => x.label === l); if (ty) { setType(ty.id); setErr({ ...err, options: '' }); } }}
               />
@@ -135,5 +137,6 @@ export function CustomColumnDrawer({ mode = 'add', value, existingNames = [], er
         </div>
       )}
     </Drawer>
+    </div>
   );
 }

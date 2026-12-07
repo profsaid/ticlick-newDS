@@ -41,7 +41,7 @@ const has = (v?: string) => !!v && v !== '—';
 export function ProgramDatesCell({ start, end, state = 'Waiting', why, byAdmin, open = false, className, type = 'button', ...rest }: ProgramDatesCellProps) {
   if (!has(start) || !has(end)) {
     return (
-      <button type={type} className={clsx('text-sm font-medium text-primary-1000 hover:underline inline-flex items-center gap-1', className)} aria-haspopup="dialog" aria-expanded={open} {...rest}>
+      <button type={type} data-v1="" className={clsx('text-sm font-medium text-primary-1000 hover:underline inline-flex items-center gap-1', className)} aria-haspopup="dialog" aria-expanded={open} {...rest}>
         <Icon name="v:plus" size={14} color="var(--c-primary-1000)" />Add dates
       </button>
     );
@@ -51,6 +51,7 @@ export function ProgramDatesCell({ start, end, state = 'Waiting', why, byAdmin, 
     <Tooltip content={lab}>
       <button
         type={type}
+        data-v1=""
         className={clsx('pill !h-7', DATES_CLASS[state], 'hover:ring-2', HOVER_RING[state], 'whitespace-nowrap', className)}
         aria-haspopup="dialog"
         aria-expanded={open}
@@ -75,12 +76,13 @@ export interface DateStatePillProps extends Omit<ButtonHTMLAttributes<HTMLButton
 
 /** One date of the pair as a pill (prototype `dateCell`: Actual start date / Actual end date columns). */
 export function DateStatePill({ which = 'start', date, state = 'Waiting', why, open = false, className, type = 'button', ...rest }: DateStatePillProps) {
-  if (!has(date)) return <span className="text-grey-500">–</span>;
+  if (!has(date)) return <span data-v1="" className="text-grey-500">–</span>;
   const lab = datesTip(state, why);
   return (
     <Tooltip content={lab}>
       <button
         type={type}
+        data-v1=""
         className={clsx('pill !h-7', DATES_CLASS[state], 'hover:ring-2', HOVER_RING[state], className)}
         aria-haspopup="dialog"
         aria-expanded={open}

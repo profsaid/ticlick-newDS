@@ -21,7 +21,7 @@ export interface LeadStatusRankRowProps {
 export function LeadStatusRankRow({ status, rank, onOpenStatus, onOpenRank, className }: LeadStatusRankRowProps) {
   return (
     <Tooltip content="Lead status and rank">
-      <div className={clsx('pv-tags mt-1 text-sm min-w-0', className)}>
+      <div data-v1="" className={clsx('pv-tags mt-1 text-sm min-w-0', className)}>
         <span className="pv-fc"><EditableField type="single" label="Status" value={status} cls={{ [status]: NEU }} onOpen={onOpenStatus} /></span>
         <span className="text-grey-400">•</span>
         <span className="pv-fc"><EditableField type="single" label="Ranks" value={rank} render={(v) => <RankTag value={v} />} onOpen={onOpenRank} /></span>

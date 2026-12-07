@@ -99,8 +99,8 @@ export function CoreApplicationIntro({ created = false, stats = { sections: 0, q
       </div>
       <div className="grid grid-cols-3 gap-2 mt-3"><Stat n={stats.sections} l="Sections" /><Stat n={stats.questions} l="Questions" /><Stat n={stats.documents} l="Documents" /></div>
       <div className="flex flex-col gap-2 mt-3">
-        <button type="button" className="btn btn-p h-11" onClick={onStart}>Edit Application</button>
-        <button type="button" className="btn btn-w h-11" onClick={onEditDocuments}>Edit Documents</button>
+        <button type="button" className="btn btn-p h-12" onClick={onStart}>Edit Application</button>
+        <button type="button" className="btn btn-w h-12" onClick={onEditDocuments}>Edit Documents</button>
       </div>
     </div>
   ) : (

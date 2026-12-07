@@ -223,8 +223,8 @@ export function UploadDialog({
           )}
         </div>
         <div className="flex justify-end gap-3 px-6 pb-6 pt-4">
-          <button type="button" className="btn btn-w h-11 px-5" onClick={onClose}>Cancel</button>
-          <button type="button" className={`btn btn-p h-11 px-5 ${!file || busy ? 'opacity-50 pointer-events-none' : ''}`} aria-disabled={!file || busy ? 'true' : undefined} onClick={go}>
+          <button type="button" className="btn btn-w h-12 px-5" onClick={onClose}>Cancel</button>
+          <button type="button" className={`btn btn-p h-12 px-5 ${!file || busy ? 'opacity-50 pointer-events-none' : ''}`} aria-disabled={!file || busy ? 'true' : undefined} onClick={go}>
             {busy ? 'Uploading…' : one ? 'Upload' : `Upload to ${n}`}
           </button>
         </div>

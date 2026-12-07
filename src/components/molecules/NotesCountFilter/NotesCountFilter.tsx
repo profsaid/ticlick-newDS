@@ -59,7 +59,7 @@ export function NotesCountFilter({ counts, selected: selectedProp, date: datePro
   const labels = [...new Set([...counts, ...selected.map((l) => (l === 'No notes' ? 0 : parseInt(l, 10)))])].filter(Number.isFinite).sort((a, b) => a - b).map(ncLab);
   const summary = [cur ? dateLabel(cur) : '', selected.length ? selected.join(', ') : ''].filter(Boolean).join(' · ');
   return (
-    <Popover width={showDates ? 280 : 260} className={clsx('p-2', className)} aria-label="Filter Lead Notes" anchor={anchor} onClose={onClose}>
+    <Popover data-v1="" width={showDates ? 280 : 260} className={clsx('p-2', className)} aria-label="Filter Lead Notes" anchor={anchor} onClose={onClose}>
       <div className="flex flex-col">
         {showDates ? (
           <>

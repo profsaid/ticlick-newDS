@@ -34,7 +34,7 @@ export function BulkActionBar({ count, table, allArchived, inline, onClear, onAc
   const menu = { 'aria-haspopup': 'menu' as const, 'aria-expanded': false };
   const style: CSSProperties | undefined = inline ? { position: 'static', transform: 'none', margin: '0 auto', width: 'max-content', animation: 'none' } : undefined;
   return (
-    <div id="bulkbar" className={className} role="toolbar" aria-label="Bulk actions" style={style}>
+    <div data-v1="" id="bulkbar" className={className} role="toolbar" aria-label="Bulk actions" style={style}>
       <span className="h-9 px-3 rounded-lg bg-primary-100 text-primary-1000 text-sm font-semibold inline-flex items-center gap-2">
         {count} selected
         <button type="button" className="text-primary-1000/70 hover:text-primary-1000" aria-label="Clear Selection" onClick={onClear}><Icon name="v:x" size={14} /></button>

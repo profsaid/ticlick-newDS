@@ -5,8 +5,8 @@ import { Drawer } from './Drawer';
 
 const FOOT = (
   <>
-    <Button variant="white" size="44" className="flex-1 justify-center">Cancel</Button>
-    <Button variant="primary" size="44" className="flex-1 justify-center">Add Column</Button>
+    <Button variant="white" size="48" className="flex-1 justify-center">Cancel</Button>
+    <Button variant="primary" size="48" className="flex-1 justify-center">Add Column</Button>
   </>
 );
 const BODY = (

@@ -15,11 +15,11 @@ type Story = StoryObj<typeof meta>;
 export const Hint: Story = { args: { tone: 'hint', children: 'Add a stage first. Rules and reminders belong to a stage.' } };
 /** Study Abroad review: approved header with Revoke. */
 export const SuccessApproved: Story = {
-  args: { tone: 'success', layout: 'card', title: 'Approved by Saeed Gamal · 5 days ago', children: 'All 3 school applications are approved, and any the student adds later with the same application.', action: <Button variant="white" size="36" className="!px-3">Revoke approval</Button>, className: 'mb-4' },
+  args: { tone: 'success', layout: 'card', title: 'Approved by Saeed Gamal · 5 days ago', children: 'All 3 school applications are approved, and any the student adds later with the same application.', action: <Button variant="white" size="40" className="!px-3">Revoke approval</Button>, className: 'mb-4' },
 };
 /** Study Abroad review: rejected header with Reopen. */
 export const DangerRejected: Story = {
-  args: { tone: 'danger', layout: 'card', title: 'Rejected by Saeed Gamal · 3 days ago', children: 'Does not meet requirements', action: <Button variant="white" size="36" className="!px-3">Reopen review</Button>, className: 'mb-4' },
+  args: { tone: 'danger', layout: 'card', title: 'Rejected by Saeed Gamal · 3 days ago', children: 'Does not meet requirements', action: <Button variant="white" size="40" className="!px-3">Reopen review</Button>, className: 'mb-4' },
 };
 /** Failed reminders notice with a link at the end. */
 export const DangerAlert: Story = {

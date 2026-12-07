@@ -29,7 +29,7 @@ export interface InvoiceCellProps {
 export function InvoiceCell({ invoice = '', total = 0, paid = 0, name = '', onAdd, className }: InvoiceCellProps) {
   const add = (label: string, tip: string) => (
     <Tooltip content={tip}>
-      <button type="button" className="inv-add" aria-haspopup="dialog" aria-label={label} onClick={onAdd}><Icon name="v:plus" size={14} /></button>
+      <button type="button" data-v1="" className="inv-add" aria-haspopup="dialog" aria-label={label} onClick={onAdd}><Icon name="v:plus" size={14} /></button>
     </Tooltip>
   );
   if (!invoice) return add(`Create an invoice for ${name}`, 'Create invoice');
@@ -40,7 +40,7 @@ export function InvoiceCell({ invoice = '', total = 0, paid = 0, name = '', onAd
         ? ['text-secondary-1100', `${invoiceMoney(paid)} / ${invoiceMoney(total)}`, `Partially paid · ${invoiceMoney(paid)} of ${invoiceMoney(total)} · ${invoiceMoney(total - paid)} remaining`]
         : ['text-red-600', invoiceMoney(total), `Unpaid · ${invoiceMoney(total)} due`];
   return (
-    <span className={clsx('inline-flex items-center gap-2 min-w-0', className)}>
+    <span data-v1="" className={clsx('inline-flex items-center gap-2 min-w-0', className)}>
       <Tooltip content={tip}><span className={clsx('text-sm font-medium truncate', cls)} tabIndex={0}>{txt}</span></Tooltip>
       {paid < total ? add(`Add a payment for ${name}`, 'Add payment') : null}
     </span>

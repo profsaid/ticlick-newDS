@@ -77,6 +77,7 @@ export function ColumnSettingsDrawer({
   const showFooter = changed || saving;
 
   return (
+    <div data-v1="" style={{ display: 'contents' }}>
     <Drawer title="Columns" width={420} overlay="dim" inline={inline} inlineHeight={inlineHeight} onClose={onClose} bodyClassName="flex flex-col !overflow-hidden">
       <div className="px-5 pt-4 pb-2">
         <div className="h-10 px-3 rounded-xl border border-primary-200 bg-app-input flex items-center gap-2 focus-within:border-primary-1000">
@@ -146,5 +147,6 @@ export function ColumnSettingsDrawer({
         </div>
       ) : null}
     </Drawer>
+    </div>
   );
 }

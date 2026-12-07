@@ -58,7 +58,7 @@ const Chev = ({ open, turn }: { open: boolean; turn: 'up' | 'down' }) => (
  * Sections collapse; the caller owns which are open.
  */
 export function ApplicationTab({ layout = 'fields', sections, summary, statusPill, submitted, banner, aside, decisionBar, onToggle, onEditSection, onDownload, onMore }: ApplicationTabProps) {
-  const dl = <button type="button" className={clsx('btn btn-o px-4', layout === 'review' ? 'h-10' : 'h-11')} onClick={onDownload}>{layout === 'review' ? 'Download' : 'Download Application'}</button>;
+  const dl = <button type="button" className={clsx('btn btn-o px-4', layout === 'review' ? 'h-10' : 'h-12')} onClick={onDownload}>{layout === 'review' ? 'Download' : 'Download Application'}</button>;
   const more = <button type="button" className="iconbtn" aria-label="More" onClick={onMore}><Icon name="v:kebab" size={20} /></button>;
   const body = sections.map((s) => {
     const open = s.open !== false;

@@ -13,7 +13,7 @@ Prototype **v1.0.0** (tag `v1.0.0`, `profsaid/ticlick-programs` 68fa731) → Rea
 | study-abroad | 31 |
 | table cells (inside DataTable) | 18 |
 
-**Stories: 1348** — Atoms 182 · Foundations 5 · Molecules 502 · Organisms 450 · Pages 57 · Study Abroad 133 · Templates 19
+**Stories: 1347** — Atoms 181 · Foundations 5 · Molecules 502 · Organisms 450 · Pages 57 · Study Abroad 133 · Templates 19
 
 ## Visual check against the prototype
 

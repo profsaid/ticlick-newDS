@@ -434,8 +434,8 @@ export function DataTable<R extends TableRow = TableRow>({
 
   const table = (
     <>
-      <FilterChips filters={chips} onRemove={(id) => { if (extraChips.some((c) => c.id === id)) onRemoveChip?.(id); else setFilter(id, []); }} onClearAll={clearFilters} />
-      <div className="tbl-wrap" data-tw ref={wrap} onScroll={shadows}>
+      <FilterChips data-v1="" filters={chips} onRemove={(id) => { if (extraChips.some((c) => c.id === id)) onRemoveChip?.(id); else setFilter(id, []); }} onClearAll={clearFilters} />
+      <div data-v1="" className="tbl-wrap" data-tw ref={wrap} onScroll={shadows}>
         <table ref={tbl} className={clsx('tbl', stk2 && 'stk2')} style={{ minWidth: minW } as CSSProperties}>
           <colgroup><col style={{ width: 56 }} />{cols.map((c) => <col key={c.key} style={{ width: cw(c) }} />)}</colgroup>
           <thead>
@@ -494,7 +494,7 @@ export function DataTable<R extends TableRow = TableRow>({
 
   /** `page` = no wrapper: the wrap, pager and bulk bar are direct children of the page card, as in the prototype's list pages (`.tbl-page>.card:last-child>.tbl-wrap`). */
   if (variant === 'page') return table;
-  if (variant === 'bare') return <div className={className}>{table}</div>;
-  if (variant === 'compact') return <div className={clsx('card !rounded-xl overflow-hidden tbl-compact', className)}>{table}</div>;
-  return <div className={clsx('card !rounded-xl overflow-hidden np-tcard', className)}>{toolbar}{table}</div>;
+  if (variant === 'bare') return <div data-v1="" className={className}>{table}</div>;
+  if (variant === 'compact') return <div data-v1="" className={clsx('card !rounded-xl overflow-hidden tbl-compact', className)}>{table}</div>;
+  return <div data-v1="" className={clsx('card !rounded-xl overflow-hidden np-tcard', className)}>{toolbar}{table}</div>;
 }

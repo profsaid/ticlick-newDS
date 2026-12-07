@@ -86,7 +86,7 @@ export function StagesBuilder({ stages, stageIdx = 0, rules = [], onStageNav, on
             <div className="w-14 h-14 rounded-full bg-primary-100 flex items-center justify-center"><Icon name="v:layers" size={24} color="var(--c-primary-1000)" /></div>
             <div className="font-semibold text-grey-1000">No stages yet</div>
             <div className="text-sm text-grey-600 max-w-[420px]">Stages are the steps your participants go through in this program. Add your first stage to start building the journey.</div>
-            <button type="button" className="btn btn-p h-11 px-4 mt-2" onClick={onAddStage}><Icon name="v:plus" size={16} strokeWidth={2} />Add Stage</button>
+            <button type="button" className="btn btn-p h-12 px-4 mt-2" onClick={onAddStage}><Icon name="v:plus" size={16} strokeWidth={2} />Add Stage</button>
           </div>
         )}
       </div>

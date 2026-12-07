@@ -32,7 +32,7 @@ export interface NameLineProps {
 export function NameLine({ name, code, archived, duplicate, className }: NameLineProps) {
   const mk = (archived ? 1 : 0) + (duplicate ? 1 : 0);
   return (
-    <div className={clsx('leading-tight', className)}>
+    <div data-v1="" className={clsx('leading-tight', className)}>
       <span className="nm-line">
         {archived ? <Tooltip content="Archived"><span className="nm-mk text-grey-600" aria-label="Archived" role="img" tabIndex={0}>{ARCH_ICO}</span></Tooltip> : null}
         {duplicate ? <Tooltip content="Duplicate · same email or phone as another lead"><span className="nm-mk text-secondary-1100" aria-label="Duplicate lead" role="img" tabIndex={0}>{DUP_ICO}</span></Tooltip> : null}

@@ -410,8 +410,8 @@
   "setup": "const s=document.createElement('style');s.textContent='#layer .overlay{height:560px!important;bottom:auto!important}';document.head.appendChild(s);modal({title:'Schedule interview',drawer:1,body:`<div class=\"flex flex-col gap-4\"><div><label class=\"text-sm font-medium text-grey-900 mb-1.5 block\" for=\"dd-i\">Interviewer</label><input id=\"dd-i\" class=\"inp\" placeholder=\"Choose interviewer\"></div><div class=\"text-sm text-grey-700\">The interview is added to the participant timeline once it is scheduled.</div></div>`,actions:[{label:'Cancel'},{label:'Schedule',cls:'btn-p'}],sub:{title:'Choose interviewer',body:`<div class=\"flex flex-col gap-1\"><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Mohamed Saeed</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Ahmad Al-Mashaikh</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Saad Mohamed</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Aya Alaa</button></div>`,actions:[{label:'Cancel'},{label:'Select',cls:'btn-p'}]}});document.activeElement&&document.activeElement.blur();",
   "protoSel": "#layer .mdrawer",
   "storySel": ".mdrawer",
-  "mismatch": 0.0,
-  "note": "main drawer"
+  "mismatch": 1.76,
+  "note": "intentional (7 Dec: Flowbite size / DS colour) — main drawer — SIZE proto (440, 355) vs story (440, 359)"
  },
  {
   "story": "organisms-drawerdialog--with-sub-drawer",
@@ -419,8 +419,8 @@
   "setup": "const s=document.createElement('style');s.textContent='#layer .overlay{height:560px!important;bottom:auto!important}';document.head.appendChild(s);modal({title:'Schedule interview',drawer:1,body:`<div class=\"flex flex-col gap-4\"><div><label class=\"text-sm font-medium text-grey-900 mb-1.5 block\" for=\"dd-i\">Interviewer</label><input id=\"dd-i\" class=\"inp\" placeholder=\"Choose interviewer\"></div><div class=\"text-sm text-grey-700\">The interview is added to the participant timeline once it is scheduled.</div></div>`,actions:[{label:'Cancel'},{label:'Schedule',cls:'btn-p'}],sub:{title:'Choose interviewer',body:`<div class=\"flex flex-col gap-1\"><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Mohamed Saeed</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Ahmad Al-Mashaikh</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Saad Mohamed</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Aya Alaa</button></div>`,actions:[{label:'Cancel'},{label:'Select',cls:'btn-p'}]}});document.activeElement&&document.activeElement.blur();",
   "protoSel": "#layer .msub",
   "storySel": ".msub",
-  "mismatch": 0.0,
-  "note": "sub-drawer"
+  "mismatch": 1.76,
+  "note": "intentional (7 Dec: Flowbite size / DS colour) — sub-drawer — SIZE proto (440, 355) vs story (440, 359)"
  },
  {
   "story": "organisms-drawerdialog--open-motion",
@@ -446,7 +446,7 @@
   "setup": "const s=document.createElement('style');s.textContent='#layer .overlay{height:560px!important;bottom:auto!important}';document.head.appendChild(s);modal({title:'Schedule interview',drawer:1,body:`<div class=\"flex flex-col gap-4\"><div><label class=\"text-sm font-medium text-grey-900 mb-1.5 block\" for=\"dd-i\">Interviewer</label><input id=\"dd-i\" class=\"inp\" placeholder=\"Choose interviewer\"></div><div class=\"text-sm text-grey-700\">The interview is added to the participant timeline once it is scheduled.</div></div>`,actions:[{label:'Cancel'},{label:'Schedule',cls:'btn-p'}],sub:{title:'Choose interviewer',body:`<div class=\"flex flex-col gap-1\"><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Mohamed Saeed</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Ahmad Al-Mashaikh</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Saad Mohamed</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Aya Alaa</button></div>`,actions:[{label:'Cancel'},{label:'Select',cls:'btn-p'}]}});document.activeElement&&document.activeElement.blur();",
   "protoSel": "#layer .mdrawer",
   "storySel": ".mdrawer",
-  "mismatch": 5.82,
-  "note": "story is frozen half-way through the exit (translateX), proto is the settled drawer: size/mismatch not comparable; same markup and classes as the settled drawer (see 0.00 rows)."
+  "mismatch": 6.69,
+  "note": "intentional (7 Dec: Flowbite size / DS colour) — story is frozen half-way through the exit (translateX), proto is the settled drawer: size/mismatch not comparable; same markup and classes as the settled drawer (see 0.00 rows). — SIZE proto (440, 544) vs story (441, 560)"
  }
 ]

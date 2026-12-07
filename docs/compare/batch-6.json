@@ -203,8 +203,8 @@
   "wait": 1800,
   "protoSel": ".prof-body",
   "storySel": ".prof-body",
-  "mismatch": 10.58,
-  "note": "organisms-proposalstab--programs: mismatch 10.58% \u00b7 SIZE proto (1224, 902) vs story (1200, 1644)"
+  "mismatch": 10.37,
+  "note": "intentional (7 Dec: Flowbite size / DS colour) \u2014 organisms-proposalstab--programs: mismatch 10.58% \u00b7 SIZE proto (1224, 902) vs story (1200, 1644) \u2014 SIZE proto (1224, 902) vs story (1200, 1644)"
  },
  {
   "proto": "''",
@@ -240,7 +240,8 @@
   "wait": 1800,
   "protoSel": ".pop2.np",
   "storySel": ".pop2.np",
-  "mismatch": 0.06
+  "mismatch": 8.87,
+  "note": "intentional (7 Dec: Flowbite size / DS colour) \u2014 SIZE proto (360, 430) vs story (360, 434)"
  },
  {
   "proto": "''",
@@ -273,7 +274,8 @@
   "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Appointments';go('profile');",
   "protoSel": ".prof-body",
   "storySel": ".prof-body",
-  "mismatch": 1.42
+  "mismatch": 9.31,
+  "note": "intentional (7 Dec: Flowbite size / DS colour) \u2014 SIZE proto (1200, 852) vs story (1200, 856)"
  },
  {
   "story": "organisms-appointmentstab--past-empty",
@@ -281,7 +283,8 @@
   "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Appointments';S.pp.apTab='Past';go('profile');",
   "protoSel": ".prof-body",
   "storySel": ".prof-body",
-  "mismatch": 0.0
+  "mismatch": 2.97,
+  "note": "intentional (7 Dec: Flowbite size / DS colour) \u2014 SIZE proto (1200, 314) vs story (1200, 318)"
  },
  {
   "story": "organisms-documentstab--required",
@@ -305,7 +308,8 @@
   "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Tasks';S.pp.ntab='Notes';go('profile');",
   "protoSel": ".prof-body",
   "storySel": ".prof-body",
-  "mismatch": 0.0
+  "mismatch": 6.57,
+  "note": "intentional (7 Dec: Flowbite size / DS colour) \u2014 SIZE proto (1200, 346) vs story (1200, 350)"
  },
  {
   "story": "organisms-notestaskstab--tasks",
@@ -313,7 +317,8 @@
   "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Tasks';S.pp.ntab='Tasks';go('profile');",
   "protoSel": ".prof-body",
   "storySel": ".prof-body",
-  "mismatch": 0.65
+  "mismatch": 6.87,
+  "note": "intentional (7 Dec: Flowbite size / DS colour) \u2014 SIZE proto (1200, 204) vs story (1200, 208)"
  },
  {
   "story": "organisms-activitylogstab--default",
@@ -378,6 +383,7 @@
   "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Application';go('profile');",
   "protoSel": ".prof-body",
   "storySel": ".prof-body",
-  "mismatch": 0.3
+  "mismatch": 3.08,
+  "note": "intentional (7 Dec: Flowbite size / DS colour) \u2014 SIZE proto (1200, 716) vs story (1200, 720)"
  }
 ]

@@ -22,7 +22,7 @@ export function NotesTasksTab({ tab, onTabChange, notes, tasks, onAdd }: NotesTa
     <>
       <div className="flex items-center gap-2 mb-4">
         <PillTabs tabs={[{ label: 'Notes' }, { label: 'Tasks' }]} value={tab} onChange={(v) => onTabChange?.(v as 'Notes' | 'Tasks')} />
-        <button type="button" className="btn btn-p h-9 px-4 ml-auto !text-sm" onClick={onAdd}><Icon name="v:plus" size={16} />Add</button>
+        <button type="button" className="btn btn-p h-10 px-4 ml-auto !text-sm" onClick={onAdd}><Icon name="v:plus" size={16} />Add</button>
       </div>
       <div className="flex flex-col gap-3">
         {tab === 'Notes' ? notes.map((n) => (

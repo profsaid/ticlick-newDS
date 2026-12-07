@@ -35,7 +35,7 @@ export function AssigneeDropdown({ value, options = ASSIGNEES, open: openProp, d
   const open = openProp ?? inner;
   const set = (o: boolean) => { setInner(o); onOpenChange?.(o); };
   return (
-    <>
+    <div data-v1="" style={{ display: 'contents' }}>
       <span className={clsx('pv-asg', className)}>
         <div
           ref={setCell}
@@ -69,6 +69,6 @@ export function AssigneeDropdown({ value, options = ASSIGNEES, open: openProp, d
           onCancel={() => set(false)}
         />
       ) : null}
-    </>
+    </div>
   );
 }

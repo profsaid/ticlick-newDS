@@ -52,7 +52,7 @@ export interface SideProfileNotesData {
 export function SideProfileNotes({ next, notes, openTasks, tab: tab0 = 'fu' }: SideProfileNotesData) {
   const [tab, setTab] = useState<'fu' | 'last'>(tab0);
   return (
-    <>
+    <div data-v1="" style={{ display: 'contents' }}>
       {next ? (
         <div className={clsx('flex items-center gap-2 rounded-lg px-2.5 py-2 mb-2 text-[12px]', next.overdue ? 'bg-red-50' : 'bg-primary-50')}>
           <span className="text-grey-600">Next follow-up</span>
@@ -84,17 +84,17 @@ export function SideProfileNotes({ next, notes, openTasks, tab: tab0 = 'fu' }: S
         </div>
       )}
       <PvTasksLine>{openTasks}</PvTasksLine>
-    </>
+    </div>
   );
 }
 
 /** "Open ›" style pill list that shows every value (`fcAll`): the Programs / Majors Interested cards. */
 export function PvAllTags({ values, emptyText, pill = () => NEU, onOpen }: { values: string[]; emptyText: string; pill?: (v: string) => string; /** The cell was pressed. */ onOpen?: (cell: HTMLDivElement) => void }) {
   if (!values.length) {
-    return <EditableField type="multi" label="Programs" value={[]} className="fc-all" onOpen={onOpen} after={<span className="sr-only">{emptyText}</span>} />;
+    return <div data-v1="" style={{ display: 'contents' }}><EditableField type="multi" label="Programs" value={[]} className="fc-all" onOpen={onOpen} after={<span className="sr-only">{emptyText}</span>} /></div>;
   }
   return (
-    <div className="fc fc-multi fc-all" data-fc="Programs" tabIndex={0} role="button" aria-label="Edit Programs" aria-haspopup="listbox" onClick={(e) => onOpen?.(e.currentTarget)}>
+    <div data-v1="" className="fc fc-multi fc-all" data-fc="Programs" tabIndex={0} role="button" aria-label="Edit Programs" aria-haspopup="listbox" onClick={(e) => onOpen?.(e.currentTarget)}>
       <span className="fc-v">{values.map((x) => <span key={x} className={clsx('fc-pill', pill(x))}><span className="truncate">{x}</span></span>)}</span>
       <span className="fc-aff"><Icon name="v:chevD" size={16} /></span>
     </div>

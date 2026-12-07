@@ -164,7 +164,7 @@ export function SideProfile({
   );
   const allHidden = ordered.length > 0 && ordered.every((c) => hidden.includes(c.name));
   return (
-    <aside className={clsx('pv-drawer', inlineHeight && 'pv-still')} role="dialog" aria-label={`${name} preview`} style={inlineHeight ? { position: 'relative', height: inlineHeight, animation: 'none' } : undefined}>
+    <aside data-v1="" className={clsx('pv-drawer', inlineHeight && 'pv-still')} role="dialog" aria-label={`${name} preview`} style={inlineHeight ? { position: 'relative', height: inlineHeight, animation: 'none' } : undefined}>
       <div className="h-14 shrink-0 px-3 bg-white border-b border-primary-200 flex items-center gap-1">
         <IconButton icon="v:chevU" iconSize={18} size="36" aria-label={`Previous ${what}`} title="Previous (←)" disabled={position <= 1} onClick={() => onNav?.(-1)} />
         <IconButton icon="v:chevD" iconSize={18} size="36" aria-label={`Next ${what}`} title="Next (→)" disabled={position < 1 || position >= total} onClick={() => onNav?.(1)} />

@@ -48,7 +48,7 @@ export function DocumentInfoPopover({ doc, status, first, admin = false, at, by,
   const [cls, c, g] = notif ? ['bg-blue-100 text-blue-700', 'var(--c-blue-700)', 'dot' as const] : (DOC_PILL[s as keyof typeof DOC_PILL] ?? ['border border-dashed border-grey-300 text-grey-500', 'var(--c-grey-700)', 'none' as const]);
   const act = (k: DocInfoAction) => () => onAction?.(k);
   const Btn = ({ k, l, cl = 'btn-w' }: { k: DocInfoAction; l: string; cl?: string }) => (
-    <button type="button" className={`btn ${cl} h-9 flex-1 justify-center !text-sm !px-2`} data-di={k} onClick={act(k)}>{l}</button>
+    <button type="button" className={`btn ${cl} h-10 flex-1 justify-center !text-sm !px-2`} data-di={k} onClick={act(k)}>{l}</button>
   );
 
   let body: ReactNode;
@@ -87,8 +87,8 @@ export function DocumentInfoPopover({ doc, status, first, admin = false, at, by,
   else if (s === 'Pending') actions = (
     <>
       <Btn k="view" l="Preview" />
-      <button type="button" className="btn h-9 px-3 !text-sm bg-green-100 text-green-700 hover:bg-green-200" data-di="ok" onClick={act('ok')}>Approve</button>
-      <button type="button" className="btn h-9 px-3 !text-sm bg-red-100 text-red-700 hover:bg-red-200" data-di="no" onClick={act('no')}>Reject</button>
+      <button type="button" className="btn h-10 px-3 !text-sm bg-green-100 text-green-700 hover:bg-green-200" data-di="ok" onClick={act('ok')}>Approve</button>
+      <button type="button" className="btn h-10 px-3 !text-sm bg-red-100 text-red-700 hover:bg-red-200" data-di="no" onClick={act('no')}>Reject</button>
     </>
   );
   else if (s === 'Rejected') actions = (<><Btn k="view" l="Open" /><Btn k="remind" l="Ask again" /></>);

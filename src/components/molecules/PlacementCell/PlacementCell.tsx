@@ -57,7 +57,7 @@ const facts = (x: Placement): [string, string][] =>
 /** The placement card (prototype `plCardHtml`): position, host company and its facts. Hover card on "Approved". */
 export function PlacementCard({ placement }: { placement: Placement }) {
   return (
-    <>
+    <div data-v1="" style={{ display: 'contents' }}>
       <div className="text-sm font-semibold text-grey-1000">{placement.pos}</div>
       <div className="text-xs text-grey-600 mb-2">{placement.host}</div>
       <div className="flex flex-col gap-1">
@@ -65,7 +65,7 @@ export function PlacementCard({ placement }: { placement: Placement }) {
           <div key={k} className="flex items-start justify-between gap-3 text-xs"><span className="text-grey-600 shrink-0">{k}</span><span className="text-grey-1000 font-medium text-right">{v}</span></div>
         ))}
       </div>
-    </>
+    </div>
   );
 }
 
@@ -123,7 +123,7 @@ export function PlacementCell({ state, count = 3, approved, open = false, showCa
           onBlur={() => setHover(false)}
         >Approved</span>
         {approved && shown && anchor ? (
-          <Popover anchor={anchor} width={280} className="pl-hover p-3" role="tooltip"><PlacementCard placement={approved} /></Popover>
+          <Popover data-v1="" anchor={anchor} width={280} className="pl-hover p-3" role="tooltip"><PlacementCard placement={approved} /></Popover>
         ) : null}
       </>
     );
@@ -134,7 +134,7 @@ export function PlacementCell({ state, count = 3, approved, open = false, showCa
       </Tooltip>
     );
   }
-  return <div className="pl-cell">{top}</div>;
+  return <div data-v1="" className="pl-cell">{top}</div>;
 }
 
 export interface PlacementReviewPopoverProps {
@@ -155,7 +155,7 @@ export interface PlacementReviewPopoverProps {
 /** Review popover of "Waiting approval" (prototype `plPop`): the chosen placements with their status; Approve / Reject on the pending ones. */
 export function PlacementReviewPopover({ name, items, state = 'Waiting approval', onApprove, onReject, onClose, anchor }: PlacementReviewPopoverProps) {
   return (
-    <Popover width={440} className="p-0 overflow-hidden" aria-label={`${name}'s chosen placements`} anchor={anchor} onClose={onClose}>
+    <Popover data-v1="" width={440} className="p-0 overflow-hidden" aria-label={`${name}'s chosen placements`} anchor={anchor} onClose={onClose}>
       <div className="flex items-start justify-between gap-2 px-4 pt-4 pb-3 border-b border-primary-100">
         <div className="min-w-0">
           <div className="text-sm font-semibold text-grey-1000 truncate">{name}&apos;s chosen placements</div>

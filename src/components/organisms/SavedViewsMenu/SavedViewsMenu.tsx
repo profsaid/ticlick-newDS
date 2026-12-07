@@ -64,7 +64,7 @@ export function SavedViewsButton({ viewName, dirty, filtersOn, system, open = fa
     const isDirty = saved && !!dirty;
     const keepSource = !!viewName && !!system;
     return (
-      <span className={clsx('inline-flex h-10 shrink-0 rounded-xl border border-primary-200 bg-primary-50 overflow-hidden', className)} role="group" aria-label={isDirty ? 'Unsaved view changes' : 'Filters'}>
+      <span data-v1="" className={clsx('inline-flex h-10 shrink-0 rounded-xl border border-primary-200 bg-primary-50 overflow-hidden', className)} role="group" aria-label={isDirty ? 'Unsaved view changes' : 'Filters'}>
         <button type="button" className="w-10 inline-flex items-center justify-center text-grey-600 hover:text-red-600 hover:bg-red-50" aria-label={isDirty ? 'Discard changes' : keepSource ? 'Discard filters and go back to the view' : 'Clear all filters'} title={isDirty ? 'Discard changes and go back to the view' : 'Clear all filters'} onClick={onDiscard}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9 9l6 6M15 9l-6 6" /></svg>
         </button>
@@ -81,7 +81,7 @@ export function SavedViewsButton({ viewName, dirty, filtersOn, system, open = fa
   }
   if (viewName) {
     return (
-      <span className={clsx('inline-flex h-10 shrink-0 rounded-xl border border-primary-200 bg-primary-50 overflow-hidden', className)} role="group" aria-label="Current view">
+      <span data-v1="" className={clsx('inline-flex h-10 shrink-0 rounded-xl border border-primary-200 bg-primary-50 overflow-hidden', className)} role="group" aria-label="Current view">
         <button type="button" className="w-10 inline-flex items-center justify-center text-primary-1000 hover:text-red-600 hover:bg-red-50 border-r border-primary-200" aria-label={`Clear view ${viewName}`} data-tip="Clear view" onClick={onClearView}><Icon name="v:x" size={16} /></button>
         <button type="button" className="px-3 inline-flex items-center gap-2 text-sm font-medium text-primary-1000 hover:bg-primary-100" aria-haspopup="menu" aria-expanded={open} aria-label={`Saved views — current: ${viewName}`} onClick={(e) => onOpen?.(e.currentTarget)}>
           <SavedViewIcon /><span className="max-w-[180px] truncate">{viewName}</span><span className="inline-flex"><Icon name="v:chevD" size={16} /></span>
@@ -90,7 +90,7 @@ export function SavedViewsButton({ viewName, dirty, filtersOn, system, open = fa
     );
   }
   return (
-    <button type="button" className={clsx('h-10 px-4 shrink-0 rounded-xl border border-primary-200 bg-primary-50 hover:bg-primary-100 inline-flex items-center gap-2 text-sm font-medium text-grey-900 transition', className)} aria-haspopup="menu" aria-expanded={open} onClick={(e) => onOpen?.(e.currentTarget)}>
+    <button type="button" data-v1="" className={clsx('h-10 px-4 shrink-0 rounded-xl border border-primary-200 bg-primary-50 hover:bg-primary-100 inline-flex items-center gap-2 text-sm font-medium text-grey-900 transition', className)} aria-haspopup="menu" aria-expanded={open} onClick={(e) => onOpen?.(e.currentTarget)}>
       <SavedViewIcon />Saved Views<span className="text-grey-600 inline-flex"><Icon name="v:chevD" size={16} /></span>
     </button>
   );
@@ -137,7 +137,7 @@ export interface SavedViewFormProps {
 /** The "Save current view" form (prototype `vForm`): privacy, View Name, Set as default view, Save View. */
 export function SavedViewForm({ privacy = 'Private', isDefault = false, name = '', error = '', privacyOpen = false, onPrivacyToggle, onPrivacyChange, onDefaultToggle, onNameChange, onSave, onCancel }: SavedViewFormProps) {
   return (
-    <div className="p-1.5 flex flex-col gap-3">
+    <div data-v1="" className="p-1.5 flex flex-col gap-3">
       <div className="relative self-start">
         <button type="button" className="h-8 px-3 rounded-lg bg-primary-50 border border-primary-100 text-sm font-medium text-grey-900 inline-flex items-center gap-1.5" aria-haspopup="listbox" aria-expanded={privacyOpen} onClick={onPrivacyToggle}>{PRIV_ICO[privacy]}{privacy}<Icon name="v:chevD" size={14} /></button>
         {privacyOpen ? <PrivacyMenu priv={privacy} align="left" onPick={(p) => onPrivacyChange?.(p)} /> : null}
@@ -221,7 +221,7 @@ export function SavedViewsMenu({
     setName('');
   };
   return (
-    <Popover width={340} className="p-2" role="menu" aria-label="Views" anchor={anchor} onClose={onClose}>
+    <Popover data-v1="" width={340} className="p-2" role="menu" aria-label="Views" anchor={anchor} onClose={onClose}>
       <div className="p-1 pb-2">
         <div className="h-10 px-3 rounded-xl border border-primary-200 bg-app-input flex items-center gap-2 focus-within:border-primary-1000">
           <Icon name="v:search" size={16} color="var(--c-grey-600)" />
@@ -289,7 +289,7 @@ export function SavedViewEditDrawer({
 }: SavedViewEditDrawerProps) {
   return (
     <div
-      className="overlay fdrawer !items-stretch !justify-end !p-0" data-fmodal=""
+      data-v1="" className="overlay fdrawer !items-stretch !justify-end !p-0" data-fmodal=""
       style={inline ? { position: 'relative', inset: 'auto', zIndex: 0, height: inlineHeight, overflow: 'hidden' } : undefined}
       onMouseDown={(e) => { if (e.target === e.currentTarget) onCancel?.(); }}
       onKeyDown={(e) => { if (e.key === 'Escape') onCancel?.(); }}

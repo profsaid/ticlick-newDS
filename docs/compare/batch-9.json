@@ -295,8 +295,8 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 2.09,
-  "note": "2.09%: column-header icons and tab icons of the prototype are not drawn; pager totals differ (fixture holds 25 rows)."
+  "mismatch": 2.84,
+  "note": "intentional (7 Dec: Flowbite size / DS colour) \u2014 2.09%: column-header icons and tab icons of the prototype are not drawn; pager totals differ (fixture holds 25 rows)."
  },
  {
   "story": "pages-study-abroad-documents--default",
@@ -434,8 +434,8 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 2.04,
-  "note": "2.04%: ~1 px vertical offsets in the info row and field spacing; Assigned-to name truncation."
+  "mismatch": 2.28,
+  "note": "intentional (7 Dec: Flowbite size / DS colour) \u2014 2.04%: ~1 px vertical offsets in the info row and field spacing; Assigned-to name truncation."
  },
  {
   "story": "pages-study-abroad-not-in-plan--default",

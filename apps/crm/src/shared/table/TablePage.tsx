@@ -1,0 +1,37 @@
+import type { ReactNode } from 'react';
+import { DataTable } from '@/components/organisms/DataTable';
+import { TableToolbar, type TableToolbarProps } from '@/components/organisms/TableToolbar';
+import { Button } from '@/components/atoms/Button';
+import { Icon } from '@/components/atoms/Icon';
+import { fixtureColumns, fixtureRows, type TableFixture, type FixtureTableRow } from './cells';
+import { useTableFixture, LOADING_COLUMNS } from './useTableFixture';
+import { LoadError } from '@crm/shared/states/LoadError';
+import type { ResourceKey } from '@crm/data';
+
+export interface FixtureTableProps {
+  /** The table's resource (read through the data layer, with loading / error / empty states) or the rows and columns themselves. */
+  fixture: ResourceKey | TableFixture;
+  /** Add button label (the prototype's `opts.add`). */
+  add?: string;
+  /** Export button before Add. */
+  exportBtn?: boolean;
+  /** Overrides for the toolbar. */
+  toolbar?: Partial<TableToolbarProps>;
+}
+
+/** The table card of an `npTbl` / `objTbl` list: `TableToolbar` (leads variant) + `DataTable`. */
+export function FixtureTable({ fixture, add, exportBtn, toolbar }: FixtureTableProps) {
+  const T = DataTable as unknown as (p: Record<string, unknown>) => JSX.Element;
+  const q = useTableFixture(fixture);
+  if (q.error) return <div className="card"><LoadError what="this table" table onRetry={q.retry} /></div>;
+  return (
+    <T
+      variant="full"
+      loading={!q.fixture}
+      columns={q.fixture ? fixtureColumns(q.fixture) : LOADING_COLUMNS}
+      rows={q.fixture ? (fixtureRows(q.fixture) as FixtureTableRow[]) : []}
+      toolbar={<TableToolbar variant="leads" addLabel={add ?? ''} extra={exportBtn ? <Button variant="white"><Icon name="v:export" size={18} color="var(--c-secondary-1000)" />Export</Button> : undefined} {...toolbar} />}
+    />
+  );
+}
+export type { ReactNode };

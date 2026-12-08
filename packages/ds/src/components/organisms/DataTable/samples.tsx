@@ -1,0 +1,141 @@
+import programsFixture from '@ticlick/mocks/data/sample__programs.json';
+import { Icon } from '@/components/atoms/Icon';
+import leadsFixture from '@ticlick/mocks/data/sample__leads.json';
+import followFixture from '@ticlick/mocks/data/sample__followups.json';
+import trackerFixture from '@ticlick/mocks/data/sample__ce-tracker.json';
+import { InvoiceCell, type InvoiceState } from '@/components/molecules/InvoiceCell';
+import { PlacementCell, PLACEMENTS, type PlacementState } from '@/components/molecules/PlacementCell';
+import { ProgramDatesCell, type DatesState } from '@/components/molecules/ProgramDatesCell';
+import { ApplicationStatusCell, type ApplicationStatus } from '@/components/molecules/ApplicationStatusCell';
+import { DocumentCell, type DocumentStatus } from './cells/DocumentCell';
+import { StageCell } from './cells/StageCell';
+import { EditableField, fcFmtDate } from '@/components/molecules/EditableField';
+import { RankTag } from '@/components/atoms/RankTag';
+import { FlightCell, type Flight } from '@/components/molecules/FlightCell';
+import { NameCell, EmailCell, PhoneCell, AssigneeCell, ProgramsCell, LabelsCell, NotesCell, StatusCell, ActionsCell, EnrollCell, ScreeningInterviewCell, DateCell, PartnerCell } from './cells';
+import { FitList } from './FitList';
+import type { DataTableColumn, TableRow } from './types';
+
+/** The first 25 leads of the prototype's Leads table (`fixtures/leads.json`, extracted from the prototype page). */
+export interface LeadRow extends TableRow {
+  name: string; code: string; email: string; assigned: string; status: string; rank: 'Hot' | 'Warm' | 'Cold'; prog: string[]; labels: string[]; progs: string[];
+  src: string; created: string; upd: string; ln: number; mn: number; ref: string; si: { time: string } | null;
+  lnLatest: { on: string; by: string; at: string } | null;
+  f: { eng: string; uni: string; age: string; phone: [string, string]; wa: [string, string] | null; screen: string; gender: string; partner: string };
+}
+export const LEADS = leadsFixture as unknown as LeadRow[];
+const LEAD_ICON = (n: string) => (n.startsWith('tc-') ? `tc:${n.slice(3)}` : `vx:${n}`);
+const T = (c: DataTableColumn<LeadRow>) => c;
+/** Leads columns in the prototype's order, widths and header icons. `wa` (Whatsapp Number) is hidden by default. */
+export const LEAD_COLUMNS: DataTableColumn<LeadRow>[] = [
+  T({ key: 'name', label: 'Lead', sortable: true, icon: LEAD_ICON('tc-lead'), render: (r) => <NameCell name={r.name} code={r.code} archived={r.archived} duplicate={r.dup} />, text: (r) => r.name }),
+  T({ key: 'email', label: 'Email', width: 250, sortable: true, icon: 'vx:sms', copy: (r) => r.email, render: (r) => <EmailCell value={r.email} /> }),
+  T({ key: 'phone', label: 'Phone Number', width: 230, icon: 'vx:call', render: (r) => <PhoneCell value={r.f.phone} />, text: (r) => r.f.phone.join(' ') }),
+  T({ key: 'wa', label: 'Whatsapp Number', width: 230, hidden: true, icon: 'vx:call', render: (r) => <PhoneCell value={r.f.wa} label="Whatsapp Number" /> }),
+  T({ key: 'assigned', label: 'Assigned to', sortable: true, icon: 'vx:user-tick', render: (r) => <AssigneeCell value={r.assigned} /> }),
+  T({ key: 'gender', label: 'Gender', width: 120, icon: 'vx:profile-2user', render: (r) => <EditableField type="dd" label="Gender" value={r.f.gender} /> , text: (r) => r.f.gender }),
+  T({ key: 'eng', label: 'English Level', width: 180, icon: LEAD_ICON('tc-english-level'), render: (r) => <EditableField type="dd" label="English Level" value={r.f.eng} />, text: (r) => r.f.eng }),
+  T({ key: 'uni', label: 'University', width: 220, icon: LEAD_ICON('tc-university'), render: (r) => <EditableField type="dd" label="University" value={r.f.uni} />, text: (r) => r.f.uni }),
+  T({ key: 'age', label: 'Age', width: 100, icon: 'vx:cake', filter: { kind: 'date', date: (r: LeadRow) => r.f.age }, render: (r) => <EditableField type="date" label="Age" value={r.f.age} age />, text: (r) => r.f.age }),
+  T({ key: 'screen', label: 'Screening Interviews', width: 190, icon: LEAD_ICON('tc-embassy-interview'), filter: { kind: 'date', date: (r: LeadRow) => r.f.screen }, render: (r) => <ScreeningInterviewCell value={r.f.screen} time={r.si?.time} />, text: (r) => r.f.screen }),
+  T({ key: 'mn', label: 'Meetings Note', width: 150, icon: 'vx:note-text', render: (r) => <NotesCell count={r.mn} />, text: (r) => String(r.mn) }),
+  T({ key: 'ln', label: 'Lead Notes', width: 170, icon: 'vx:note-text', filter: { kind: 'notes', dates: (r: LeadRow) => (r.lnLatest ? [r.lnLatest.on] : []), count: (r: LeadRow) => r.ln }, render: (r) => <NotesCell count={r.ln} latest={r.lnLatest ? { on: r.lnLatest.at, by: r.lnLatest.by } : undefined} />, text: (r) => String(r.ln) }),
+  T({ key: 'status', label: 'Status', width: 150, sortable: true, icon: 'vx:status', render: (r) => <StatusCell variant="editable" value={r.status} />, text: (r) => r.status }),
+  T({ key: 'prog', label: 'Programs', width: 240, sortable: true, icon: 'vx:note-text', render: (r) => <ProgramsCell value={r.prog} />, text: (r) => r.prog.join(', '), filter: { kind: 'choice', values: (r: LeadRow) => r.prog } }),
+  T({ key: 'rank', label: 'Ranks', width: 130, sortable: true, icon: LEAD_ICON('tc-ranking'), render: (r) => <EditableField type="single" label="Ranks" value={r.rank} render={(v) => <RankTag value={v as LeadRow['rank']} />} />, text: (r) => r.rank, groupLabel: (g) => (['Hot', 'Warm', 'Cold'].includes(g) ? <RankTag value={g as LeadRow['rank']} /> : g), groupOrder: ['Hot', 'Warm', 'Cold'] }),
+  T({ key: 'lbl', label: 'Labels', icon: 'vx:tag', render: (r) => <LabelsCell value={r.labels} />, text: (r) => r.labels.join(', ') }),
+  T({ key: 'ref', label: 'Referral', width: 210, icon: LEAD_ICON('tc-lead-source'), render: (r) => (r.ref ? <span className="cell">{r.ref}</span> : <span className="text-grey-500">—</span>), text: (r) => r.ref }),
+  T({ key: 'src', label: 'Source', width: 150, sortable: true, icon: LEAD_ICON('tc-lead-source'), render: (r) => <EditableField type="short" label="Source" value={r.src} lock="Source is set automatically from the lead form" />, text: (r) => r.src }),
+  T({ key: 'created', label: 'Created Date', width: 160, icon: 'vx:note-text', filter: { kind: 'date', date: (r: LeadRow) => r.created }, render: (r) => <span className="cell">{fcFmtDate(r.created)}</span>, text: (r) => r.created }),
+  T({ key: 'upd', label: 'Last Update', width: 170, sortable: true, icon: 'vx:clock', filter: { kind: 'choice' }, render: (r) => <DateCell days={+r.upd} what="" />, text: (r) => r.upd }),
+  T({ key: 'partner', label: 'Partner', width: 180, icon: LEAD_ICON('tc-partner'), render: (r) => <PartnerCell value={r.f.partner} />, text: (r) => r.f.partner }),
+  T({ key: 'penr', label: 'Program Enrolled', width: 200, icon: LEAD_ICON('tc-enrolled'), render: (r) => (r.progs.length ? <FitList items={r.progs} /> : <span className="text-grey-500">—</span>), text: (r) => r.progs.join(', ') }),
+  T({ key: 'est', label: 'Enroll Status', width: 150, icon: LEAD_ICON('tc-enrolled'), render: (r) => <span className={r.progs.length ? 'pill !h-7 bg-green-100 text-green-700' : 'pill !h-7 bg-grey-100 text-grey-700'}>{r.progs.length ? 'Enrolled' : 'Not Enrolled'}</span>, text: (r) => (r.progs.length ? 'Enrolled' : 'Not Enrolled') }),
+  T({ key: 'enr', label: 'Enroll', sortable: true, icon: LEAD_ICON('tc-lead-convert'), render: (r) => <EnrollCell enrolled={!!r.progs.length} />, text: (r) => (r.progs.length ? 'Enrolled' : '') }),
+  T({ key: 'act', label: 'Actions', sortable: true, render: () => <ActionsCell variant="full" /> }),
+];
+
+/** The prototype's Programs (Exchange) table, 40 rows (`fixtures/programs.json`). */
+export interface ProgramRow extends TableRow { name: string; code: string; status: string; start: string; deadline: string; stages: number; responses: number; partners: number }
+export const PROGRAMS = programsFixture as unknown as ProgramRow[];
+const dash = <span className="text-grey-500">—</span>;
+const countPill = (n: number, cls: string) => <span className={`pill !h-8 !px-3 !text-sm ${cls}`}>{n} <Icon name="v:p2u" size={16} /></span>;
+export const PROGRAM_COLUMNS: DataTableColumn<ProgramRow>[] = [
+  { key: 'name', label: 'Program', width: 230, sortable: true, filter: false, icon: 'tc:program-catalog', render: (r) => <NameCell variant="plain" name={r.name} code={r.code} />, text: (r) => r.name },
+  { key: 'status', label: 'Status', sortable: true, icon: 'vx:status', render: (r) => <StatusCell value={r.status} /> },
+  { key: 'start', label: 'Start Date', sortable: true, icon: 'vx:calendar', render: (r) => (r.start ? <span className="cell">{r.start}</span> : dash) },
+  { key: 'deadline', label: 'Deadline', sortable: true, icon: 'tc:deadline', render: (r) => (r.deadline ? <span className="cell">{r.deadline}</span> : dash) },
+  { key: 'stages', label: 'Num of Stages', sortable: true, icon: 'tc:stages', render: (r) => <>{r.stages}</> },
+  { key: 'responses', label: 'Responses', sortable: true, icon: 'vx:message-question', render: (r) => countPill(r.responses, 'bg-secondary-100 text-secondary-1100') },
+  { key: 'partners', label: 'Partners', sortable: true, icon: 'tc:partner', render: (r) => countPill(r.partners, 'bg-primary-100 text-primary-1000') },
+  { key: 'act', label: 'Actions', width: 140, render: () => <ActionsCell variant="program" /> },
+];
+
+/** The first 25 Follow-ups (Unresolved tab) of the prototype's `leads/follow-ups` table (`fixtures/followups.json`). */
+export interface FollowRow extends TableRow {
+  name: string; code: string; email: string; phone: string; assigned: string; program: string; lstatus: string; ln: number;
+  lnLatest: { at: string; by: string } | null; lnFollow: { kind: 'overdue' | 'upcoming' | 'today'; date: string } | null;
+  fst: string; mn: number; src: string; rank: 'Hot' | 'Warm' | 'Cold'; labels: string[]; created: string; upd: string; fdate: string; channel: string;
+}
+export const FOLLOWUPS = followFixture as unknown as FollowRow[];
+const F = (c: DataTableColumn<FollowRow>) => c;
+const FU_ST: Record<string, string> = { Overdue: 'bg-red-100 text-red-600', 'Due today': 'bg-secondary-100 text-secondary-1100', Upcoming: 'bg-blue-100 text-blue-700' };
+/** Follow-ups columns in the prototype's order and widths (6 Dec order, 7 Dec: Follow-up Date moved right after Assigned to: Name, Email, Phone, Assigned to, Follow-up Date, Program, Lead Status, Lead Notes, Follow-up Status, Meetings Note, Source, Ranks, Labels, Created, Last Update, Channel, Actions). */
+export const FOLLOWUP_COLUMNS: DataTableColumn<FollowRow>[] = [
+  F({ key: 'name', label: 'Name', width: 170, sortable: true, icon: 'vx:profile', render: (r) => <div className="leading-tight min-w-0"><span className="cell text-grey-900">{r.name}</span><span className="sub2">{r.code}</span></div>, text: (r) => r.name }),
+  F({ key: 'email', label: 'Email', width: 250, sortable: true, icon: 'vx:sms', copy: (r) => r.email, render: (r) => <EmailCell value={r.email} /> }),
+  F({ key: 'phone', label: 'Phone Number', width: 230, sortable: true, icon: 'vx:call', render: (r) => <PhoneCell value={r.phone} />, text: (r) => r.phone }),
+  F({ key: 'assigned', label: 'Assigned to', width: 190, icon: 'vx:user-tick', render: (r) => <AssigneeCell value={r.assigned} />, text: (r) => r.assigned }),
+  F({ key: 'fdate', label: 'Follow-up Date', width: 160, icon: 'vx:note-text', render: (r) => <span className="cell">{r.fdate}</span>, text: (r) => r.fdate }),
+  F({ key: 'program', label: 'Program', width: 220, icon: 'tc:program-catalog', render: (r) => <EditableField type="single" label="Program" value={r.program} />, text: (r) => r.program }),
+  F({ key: 'lstatus', label: 'Lead Status', width: 160, sortable: true, icon: 'vx:status', render: (r) => <EditableField type="single" label="Lead Status" value={r.lstatus} />, text: (r) => r.lstatus }),
+  F({ key: 'ln', label: 'Lead Notes', width: 170, icon: 'vx:note-text', render: (r) => <NotesCell count={r.ln} latest={r.lnLatest ? { on: r.lnLatest.at, by: r.lnLatest.by } : undefined} followUp={r.lnFollow} />, text: (r) => String(r.ln) }),
+  F({ key: 'fst', label: 'Follow-up Status', width: 160, icon: 'vx:note-text', render: (r) => <span className={`pill !h-7 ${FU_ST[r.fst] ?? 'bg-grey-100 text-grey-700'}`}>{r.fst}</span>, text: (r) => r.fst }),
+  F({ key: 'mn', label: 'Meetings Note', width: 150, icon: 'vx:note-text', render: (r) => <NotesCell count={r.mn} />, text: (r) => String(r.mn) }),
+  F({ key: 'src', label: 'Source', width: 150, sortable: true, icon: LEAD_ICON('tc-lead-source'), render: (r) => <span className="cell">{r.src}</span>, text: (r) => r.src }),
+  F({ key: 'rank', label: 'Ranks', width: 130, sortable: true, icon: LEAD_ICON('tc-ranking'), render: (r) => <EditableField type="single" label="Ranks" value={r.rank} render={(v) => <RankTag value={v as FollowRow['rank']} />} />, text: (r) => r.rank }),
+  F({ key: 'lbl', label: 'Labels', width: 170, icon: 'vx:tag', render: (r) => <LabelsCell value={r.labels} />, text: (r) => r.labels.join(', ') }),
+  F({ key: 'created', label: 'Created Date', width: 160, icon: 'vx:note-text', render: (r) => <span className="cell">{r.created}</span>, text: (r) => r.created }),
+  F({ key: 'upd', label: 'Last Update', width: 170, sortable: true, icon: 'vx:clock', render: (r) => <span className="cell">{r.upd}</span>, text: (r) => r.upd }),
+  F({ key: 'channel', label: 'Channel', width: 130, sortable: true, icon: 'vx:message-text', render: (r) => <span className="cell">{r.channel}</span>, text: (r) => r.channel }),
+  F({ key: 'act', label: 'Actions', width: 150, render: () => <ActionsCell variant="follow" /> }),
+];
+
+/** The first 25 rows of the prototype's Cultural Exchange Tracker (`#tracker`, `fixtures/ce-tracker.json`). */
+export interface TrackerRow extends TableRow {
+  name: string; code: string; email: string; phone: string; assigned: string; partner: string; stage: string; ready: boolean; reached: string;
+  notes: number; notesLatest: { on: string; by: string } | null; notesFollow: { kind: 'overdue' | 'upcoming' | 'today'; date: string } | null;
+  sponsor: string; enrolled: string; labels: string[]; invoice: { state: InvoiceState; total: number; paid: number };
+  dates: { start: string; end: string; state: DatesState; why: string | null } | null; placement: { state: PlacementState; count: number };
+  visa: string; updDays: number; updWhat: string; app: { percent: number; status: ApplicationStatus };
+  /** Arrival / Return flight (prototype `flOf(r)`); a flight without a date is not added. */
+  fl: { arr?: Flight; ret?: Flight };
+  passport: { status: DocumentStatus; reason?: string; approvedAt?: string }; photo: { status: DocumentStatus; reason?: string; approvedAt?: string };
+}
+export const TRACKER = trackerFixture as unknown as TrackerRow[];
+const K = (c: DataTableColumn<TrackerRow>) => c;
+/** CE Tracker columns in the prototype's order and widths. */
+export const TRACKER_COLUMNS: DataTableColumn<TrackerRow>[] = [
+  K({ key: 'name', label: 'Participant', width: 240, sortable: true, icon: 'tc:student', render: (r) => <NameCell variant="participant" name={r.name} code={r.code} />, text: (r) => r.name }),
+  K({ key: 'email', label: 'Email', width: 230, sortable: true, icon: 'vx:sms', copy: (r) => r.email, render: (r) => <EmailCell value={r.email} /> }),
+  K({ key: 'phone', label: 'Phone Number', width: 220, sortable: true, icon: 'vx:call', render: (r) => <PhoneCell value={r.phone} />, text: (r) => r.phone }),
+  K({ key: 'assigned', label: 'Assigned to', width: 190, sortable: true, icon: 'vx:user-tick', render: (r) => <AssigneeCell value={r.assigned} />, text: (r) => r.assigned }),
+  K({ key: 'partner', label: 'Partner', width: 190, sortable: true, icon: 'tc:partner', render: (r) => <PartnerCell value={r.partner} />, text: (r) => r.partner }),
+  K({ key: 'stage', label: 'Stage', width: 220, sortable: true, icon: 'tc:stages', render: (r) => <StageCell stage={r.stage} ready={r.ready} />, text: (r) => r.stage }),
+  K({ key: 'reached', label: 'Reached at', width: 172, sortable: true, icon: 'vx:calendar-tick', render: (r) => <span className="cell">{r.reached}</span>, text: (r) => r.reached }),
+  K({ key: 'notes', label: 'Notes', width: 120, icon: 'vx:note-text', render: (r) => <NotesCell count={r.notes} latest={r.notesLatest ?? undefined} followUp={r.notesFollow} />, text: (r) => String(r.notes) }),
+  K({ key: 'sponsor', label: 'Sponsor', width: 150, sortable: true, icon: 'tc:sponsor', render: (r) => <span className="cell">{r.sponsor}</span>, text: (r) => r.sponsor }),
+  K({ key: 'enrolled', label: 'Enrolled date', width: 195, sortable: true, icon: 'vx:calendar-tick', render: (r) => <span className="cell">{r.enrolled}</span>, text: (r) => r.enrolled }),
+  K({ key: 'lbl', label: 'Labels', width: 170, icon: 'vx:tag', render: (r) => <LabelsCell value={r.labels} />, text: (r) => r.labels.join(', ') }),
+  K({ key: 'invoice', label: 'Invoice', width: 240, sortable: true, icon: 'vx:receipt-item', render: (r) => <InvoiceCell invoice={r.invoice.state} total={r.invoice.total} paid={r.invoice.paid} name={r.name} />, text: (r) => r.invoice.state }),
+  K({ key: 'dates', label: 'Program Start & End Date', width: 280, sortable: true, icon: 'vx:note-text', render: (r) => (r.dates ? <ProgramDatesCell start={r.dates.start} end={r.dates.end} state={r.dates.state} why={r.dates.why ?? undefined} /> : <ProgramDatesCell />), text: (r) => r.dates?.start ?? '' }),
+  K({ key: 'fl_arr', label: 'Arrival Flight', width: 230, sortable: true, icon: 'tc:flight-info', render: (r) => <FlightCell kind="arr" flight={r.fl.arr} rowId={String(r.id)} />, text: (r) => r.fl.arr?.date ?? '' }),
+  K({ key: 'fl_ret', label: 'Return Flight', width: 230, sortable: true, icon: 'tc:flight-info', render: (r) => <FlightCell kind="ret" flight={r.fl.ret} rowId={String(r.id)} />, text: (r) => r.fl.ret?.date ?? '' }),
+  K({ key: 'placement', label: 'Placement', width: 260, icon: 'tc:placement', render: (r) => <PlacementCell state={r.placement.state} count={r.placement.count} approved={PLACEMENTS[0]} />, text: (r) => r.placement.state }),
+  K({ key: 'visa', label: 'Visa status', width: 180, sortable: true, icon: 'tc:visa', render: (r) => <span className="text-grey-600 text-sm">{r.visa}</span>, text: (r) => r.visa }),
+  K({ key: 'upd', label: 'Last update', width: 200, sortable: true, icon: 'vx:clock', render: (r) => <DateCell days={r.updDays} what={r.updWhat} />, text: (r) => String(r.updDays) }),
+  K({ key: 'app', label: 'Application', width: 230, icon: 'tc:application', render: (r) => <ApplicationStatusCell status={r.app.status} percent={r.app.percent} />, text: (r) => r.app.status }),
+  K({ key: 'passport', label: 'Passport', width: 150, icon: 'tc:passport', render: (r) => <DocumentCell document="Passport" status={r.passport.status} reason={r.passport.reason} approvedAt={r.passport.approvedAt} />, text: (r) => r.passport.status }),
+  K({ key: 'photo', label: 'Photo', width: 150, icon: 'vx:gallery', render: (r) => <DocumentCell document="Photo" status={r.photo.status} reason={r.photo.reason} approvedAt={r.photo.approvedAt} />, text: (r) => r.photo.status }),
+  K({ key: 'act', label: 'Actions', width: 110, render: () => <ActionsCell variant="preview" /> }),
+];

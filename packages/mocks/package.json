@@ -1,0 +1,12 @@
+{
+  "name": "@ticlick/mocks",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Sample data for the Ticlick CRM: the approved prototype's own rows, one JSON file per resource. Read only through the app's data layer.",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./data/*": "./data/*"
+  }
+}

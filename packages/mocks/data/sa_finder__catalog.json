@@ -1,0 +1,744 @@
+{
+"catalog":{
+"tum":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-01-10"
+},
+"rwth":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-02-11"
+},
+"tub":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-03-12"
+},
+"kit":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-04-13"
+},
+"lmu":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-05-14"
+},
+"heid":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-06-15"
+},
+"man":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-07-16"
+},
+"imp":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-08-17"
+},
+"leeds":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-09-18"
+},
+"cov":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-01-10"
+},
+"delft":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-02-11"
+},
+"uva":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-03-12"
+},
+"tue":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-04-13"
+},
+"sorb":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-05-14"
+},
+"saclay":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-06-15"
+},
+"polimi":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-07-16"
+},
+"sap":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-08-17"
+},
+"tcd":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-09-18"
+},
+"ucd":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-01-10"
+},
+"uab":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-02-11"
+},
+"deb":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-03-12"
+},
+"um":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-04-13"
+},
+"tay":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-05-14"
+},
+"bau":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-06-15"
+},
+"uowd":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-07-16"
+},
+"asu":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-08-17"
+},
+"neu":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-09-18"
+},
+"xDE0":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-01-10"
+},
+"xDE1":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-02-11"
+},
+"xDE2":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-03-12"
+},
+"xDE3":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-04-13"
+},
+"xDE4":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-05-14"
+},
+"xDE5":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-06-15"
+},
+"xDE6":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-07-16"
+},
+"xDE7":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-08-17"
+},
+"xDE8":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-09-18"
+},
+"xDE9":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-01-10"
+},
+"xDE10":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-02-11"
+},
+"xDE12":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-03-12"
+},
+"xDE13":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-04-13"
+},
+"xUK2":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-05-14"
+},
+"xUK3":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-06-15"
+},
+"xUK4":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-07-16"
+},
+"xUK5":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-08-17"
+},
+"xUK6":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-09-18"
+},
+"xUK7":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-01-10"
+},
+"xUK8":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-02-11"
+},
+"xUK9":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-03-12"
+},
+"xUK11":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-04-13"
+},
+"xUK12":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-05-14"
+},
+"xUK13":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-06-15"
+},
+"xNL1":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-07-16"
+},
+"xNL2":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-08-17"
+},
+"xNL3":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-09-18"
+},
+"xNL4":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-01-10"
+},
+"xNL6":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-02-11"
+},
+"xNL7":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-03-12"
+},
+"xNL8":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-04-13"
+},
+"xNL9":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-05-14"
+},
+"xFR0":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-06-15"
+},
+"xFR1":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-07-16"
+},
+"xFR2":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-08-17"
+},
+"xFR3":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-09-18"
+},
+"xFR4":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-01-10"
+},
+"xFR5":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-02-11"
+},
+"xFR6":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-03-12"
+},
+"xFR7":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-04-13"
+},
+"xFR9":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-05-14"
+},
+"xIT0":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-06-15"
+},
+"xIT1":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-07-16"
+},
+"xIT2":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-08-17"
+},
+"xIT3":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-09-18"
+},
+"xIT4":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-01-10"
+},
+"xIT5":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-02-11"
+},
+"xIT7":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-03-12"
+},
+"xIT8":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-04-13"
+},
+"xIT9":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-05-14"
+},
+"xIE0":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-06-15"
+},
+"xIE1":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-07-16"
+},
+"xIE2":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-08-17"
+},
+"xIE3":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-09-18"
+},
+"xIE4":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-01-10"
+},
+"xIE5":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-02-11"
+},
+"xES0":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-03-12"
+},
+"xES1":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-04-13"
+},
+"xES2":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-05-14"
+},
+"xES3":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-06-15"
+},
+"xES4":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-07-16"
+},
+"xES5":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-08-17"
+},
+"xES6":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-09-18"
+},
+"xES7":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-01-10"
+},
+"xES8":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-02-11"
+},
+"xHU0":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-03-12"
+},
+"xHU2":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-04-13"
+},
+"xHU3":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-05-14"
+},
+"xHU4":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-06-15"
+},
+"xHU5":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-07-16"
+},
+"xUK14":{
+"source":"Linked",
+"visibility":"+ Student App",
+"addedAt":"2026-08-17"
+},
+"xDE14":{
+"source":"Uploaded",
+"visibility":"+ Website",
+"addedAt":"2026-09-18"
+},
+"xES9":{
+"source":"Linked",
+"visibility":"CRM Only",
+"addedAt":"2026-01-10"
+}
+},
+"agreements":{
+"tum":{
+"type":"Aggregator",
+"aggregator":"Levntura",
+"status":"Active",
+"start":"2026-02-01",
+"end":"2028-01-31",
+"rem":"60 days before",
+"comm":"Percentage",
+"rate":"15",
+"calc":"First-year tuition, after scholarship",
+"term":"On enrolment",
+"docs":[
+{
+"name":"TUM cooperation agreement 2026–2028.pdf",
+"size":"1.2 MB",
+"date":"2026-01-14"
+},
+{
+"name":"Commission schedule 2026.pdf",
+"size":"340 KB",
+"date":"2026-01-14"
+},
+{
+"name":"Marketing guidelines.pdf",
+"size":"2.4 MB",
+"date":"2026-02-03"
+}
+],
+"contact":{
+"name":"Saeed Gamal",
+"pos":"International Office Manager",
+"email":"saeed@tum.de",
+"phone":"00201234567890"
+},
+"terms":"Commission is paid once per student after enrolment is confirmed by the university.",
+"notes":"Meeting note: TUM prefers complete applications with APS certificate attached before submission.",
+"updated":"2026-09-12"
+},
+"man":{
+"type":"Direct Agreement",
+"aggregator":"",
+"status":"Active",
+"start":"2025-09-01",
+"end":"2027-08-31",
+"rem":"60 days before",
+"comm":"Percentage",
+"rate":"12",
+"calc":"First-year tuition, after scholarship",
+"term":"On enrolment",
+"docs":[],
+"contact":{
+"name":"",
+"pos":"",
+"email":"",
+"phone":""
+},
+"terms":"",
+"notes":"",
+"updated":"2026-08-20"
+},
+"imp":{
+"type":"Aggregator",
+"aggregator":"Levntura",
+"status":"Active",
+"start":"2026-01-01",
+"end":"2026-12-15",
+"rem":"60 days before",
+"comm":"Percentage",
+"rate":"10",
+"calc":"First-year tuition, after scholarship",
+"term":"On enrolment",
+"docs":[],
+"contact":{
+"name":"",
+"pos":"",
+"email":"",
+"phone":""
+},
+"terms":"",
+"notes":"",
+"updated":"2026-08-20"
+},
+"cov":{
+"type":"Direct Agreement",
+"aggregator":"",
+"status":"Active",
+"start":"2025-06-01",
+"end":"2027-05-31",
+"rem":"60 days before",
+"comm":"Percentage",
+"rate":"18",
+"calc":"First-year tuition, after scholarship",
+"term":"On enrolment",
+"docs":[],
+"contact":{
+"name":"",
+"pos":"",
+"email":"",
+"phone":""
+},
+"terms":"",
+"notes":"",
+"updated":"2026-08-20"
+},
+"delft":{
+"type":"Sub-agent",
+"aggregator":"",
+"status":"Pending signature",
+"start":"2026-11-01",
+"end":"2028-10-31",
+"rem":"60 days before",
+"comm":"Percentage",
+"rate":"8",
+"calc":"First-year tuition, after scholarship",
+"term":"On enrolment",
+"docs":[],
+"contact":{
+"name":"",
+"pos":"",
+"email":"",
+"phone":""
+},
+"terms":"",
+"notes":"",
+"updated":"2026-08-20"
+},
+"tay":{
+"type":"Direct Agreement",
+"aggregator":"",
+"status":"Active",
+"start":"2026-03-01",
+"end":"2028-02-28",
+"rem":"60 days before",
+"comm":"Percentage",
+"rate":"20",
+"calc":"First-year tuition, after scholarship",
+"term":"On enrolment",
+"docs":[],
+"contact":{
+"name":"",
+"pos":"",
+"email":"",
+"phone":""
+},
+"terms":"",
+"notes":"",
+"updated":"2026-08-20"
+},
+"asu":{
+"type":"Aggregator",
+"aggregator":"Levntura",
+"status":"Expired",
+"start":"2024-09-01",
+"end":"2026-08-31",
+"rem":"60 days before",
+"comm":"Percentage",
+"rate":"12",
+"calc":"First-year tuition, after scholarship",
+"term":"On enrolment",
+"docs":[],
+"contact":{
+"name":"",
+"pos":"",
+"email":"",
+"phone":""
+},
+"terms":"",
+"notes":"",
+"updated":"2026-08-20"
+},
+"uowd":{
+"type":"Direct Agreement",
+"aggregator":"",
+"status":"Active",
+"start":"2026-01-15",
+"end":"2027-01-14",
+"rem":"60 days before",
+"comm":"Percentage",
+"rate":"15",
+"calc":"First-year tuition, after scholarship",
+"term":"On enrolment",
+"docs":[],
+"contact":{
+"name":"",
+"pos":"",
+"email":"",
+"phone":""
+},
+"terms":"",
+"notes":"",
+"updated":"2026-08-20"
+}
+},
+"participants":[
+{
+"id":"saeed",
+"applying":"tum-msc-mechanical-engineering"
+},
+{
+"id":"layla",
+"applying":"imp-msc-computer-science"
+},
+{
+"id":"mariam",
+"applying":"man-mba"
+},
+{
+"id":"youssef",
+"applying":"deb-beng-civil-engineering"
+},
+{
+"id":"hana",
+"applying":"tcd-ma-international-relations"
+},
+{
+"id":"karim",
+"applying":"cov-foundation-year-in-engineering"
+},
+{
+"id":"salma",
+"applying":"polimi-ba-architecture"
+},
+{
+"id":"ahmedf",
+"applying":"rwth-msc-electrical-engineering"
+},
+{
+"id":"farida",
+"applying":"imp-msc-finance"
+},
+{
+"id":"mostafa",
+"applying":"tue-msc-data-science"
+},
+{
+"id":"nour",
+"applying":null
+}
+]
+}

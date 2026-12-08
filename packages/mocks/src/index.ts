@@ -18,6 +18,10 @@ import reminder_templates from '../data/reminder-templates.json';
 import reminders__all_reminders from '../data/reminders__all-reminders.json';
 import sa_applications from '../data/sa_applications.json';
 import sa_documents from '../data/sa_documents.json';
+import sa_finder__catalog from '../data/sa_finder__catalog.json';
+import sa_finder__programs from '../data/sa_finder__programs.json';
+import sa_finder__schools from '../data/sa_finder__schools.json';
+import sa_finder__students from '../data/sa_finder__students.json';
 import sa_majors from '../data/sa_majors.json';
 import sa_programs from '../data/sa_programs.json';
 import sa_school_applications from '../data/sa_school-applications.json';
@@ -56,6 +60,10 @@ export const RESOURCES = {
   'reminders__all-reminders': reminders__all_reminders,
   'sa_applications': sa_applications,
   'sa_documents': sa_documents,
+  'sa_finder__catalog': sa_finder__catalog,
+  'sa_finder__programs': sa_finder__programs,
+  'sa_finder__schools': sa_finder__schools,
+  'sa_finder__students': sa_finder__students,
   'sa_majors': sa_majors,
   'sa_programs': sa_programs,
   'sa_school-applications': sa_school_applications,

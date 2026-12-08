@@ -1,0 +1,125 @@
+[
+{
+"id":"omar",
+"name":"Omar Hassan",
+"kind":"lead",
+"degree":"BSc Mechanical Engineering, Cairo University",
+"gpa":3.1,
+"ielts":6,
+"budget":600000,
+"nationality":"Egyptian",
+"field":"Engineering",
+"gap":1,
+"backlogs":0
+},
+{
+"id":"layla",
+"name":"Layla Hassan",
+"kind":"participant",
+"degree":"BSc Computer Science, Ain Shams University",
+"gpa":3.6,
+"ielts":7,
+"budget":1200000,
+"nationality":"Egyptian"
+},
+{
+"id":"saeed",
+"name":"Saeed Gamal",
+"kind":"participant",
+"degree":"BSc Mechanical Engineering, Alexandria University",
+"gpa":3.3,
+"ielts":6.5,
+"budget":900000,
+"nationality":"Egyptian"
+},
+{
+"id":"mariam",
+"name":"Mariam Adel",
+"kind":"participant",
+"degree":"BCom Accounting, Cairo University",
+"gpa":3.4,
+"ielts":6.5,
+"budget":2500000,
+"nationality":"Egyptian"
+},
+{
+"id":"youssef",
+"name":"Youssef Tarek",
+"kind":"participant",
+"degree":"BSc Civil Engineering, Helwan University",
+"gpa":2.9,
+"ielts":6,
+"budget":500000,
+"nationality":"Egyptian"
+},
+{
+"id":"hana",
+"name":"Hana Mostafa",
+"kind":"participant",
+"degree":"BA Political Science, AUC",
+"gpa":3.7,
+"ielts":7.5,
+"budget":1800000,
+"nationality":"Egyptian"
+},
+{
+"id":"karim",
+"name":"Karim Said",
+"kind":"participant",
+"degree":"Thanaweya Amma · 88%",
+"gpa":3.2,
+"ielts":5.5,
+"budget":700000,
+"nationality":"Egyptian"
+},
+{
+"id":"salma",
+"name":"Salma Ibrahim",
+"kind":"participant",
+"degree":"BSc Architecture, Ain Shams University",
+"gpa":3.5,
+"ielts":6.5,
+"budget":1100000,
+"nationality":"Egyptian"
+},
+{
+"id":"ahmedf",
+"name":"Ahmed Fawzy",
+"kind":"participant",
+"degree":"BSc Electrical Engineering, Mansoura University",
+"gpa":3,
+"ielts":6.5,
+"budget":450000,
+"nationality":"Egyptian"
+},
+{
+"id":"farida",
+"name":"Farida Nabil",
+"kind":"participant",
+"degree":"IGCSE · A-levels AAB",
+"gpa":3.6,
+"ielts":7,
+"budget":3000000,
+"nationality":"Egyptian"
+},
+{
+"id":"mostafa",
+"name":"Mostafa Ali",
+"kind":"participant",
+"degree":"BSc Computer Engineering, Cairo University",
+"gpa":3.2,
+"ielts":6.5,
+"budget":800000,
+"nationality":"Egyptian"
+},
+{
+"id":"nour",
+"name":"Nour El-Din Samir",
+"kind":"participant",
+"degree":"BBA, German University in Cairo",
+"gpa":3.1,
+"ielts":6,
+"budget":650000,
+"nationality":"Egyptian"
+}
+]

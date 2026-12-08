@@ -34,9 +34,9 @@
  {
   "story": "study-abroad-freshnesstag--outdated",
   "setup": "location.hash='#sa/finder'",
-  "protoSel": ".fresh:has-text(\"Outdated: 12 Dec 2025\") >> nth=0",
+  "protoSel": ".fresh:has-text(\"Outdated\") >> nth=0",
   "wait": 2500,
-  "note": "Tiny element: sub-pixel position, and the dot colour is mapped to the nearest token. Inside a full card it matches at 0.02%."
+  "note": "Not measurable: since the v1.2.0 data the first 10 finder cards show no \"Outdated\" tag, so the prototype element does not exist on the page. Same tag: see Fresh (row 003)."
  },
  {
   "story": "study-abroad-eligibilitychip--check-eligibility",

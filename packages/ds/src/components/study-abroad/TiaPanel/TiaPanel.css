@@ -86,3 +86,10 @@
 @keyframes tk-chip{to{opacity:1;transform:none}}
 @keyframes tk-up{from{opacity:0;transform:translateY(6px)}}
 @keyframes tk-aurora{0%{transform:translate(0,0) rotate(0deg) scale(1)}33%{transform:translate(6%,-4%) rotate(40deg) scale(1.08)}66%{transform:translate(-5%,5%) rotate(-30deg) scale(.96)}100%{transform:translate(3%,3%) rotate(80deg) scale(1.05)}}
+.tk-panel.busy::before{opacity:1}
+.tk-panel.busy[data-phase=doing]::before{animation-duration:5s;opacity:1}
+.tk-panel.busy[data-phase=success]::before{animation:tk-aurora 14s ease-in-out infinite alternate,tk-flash 1s ease-out 1}
+@keyframes tk-flash{0%{filter:saturate(1.8) brightness(1.05)}100%{filter:none}}
+.tk-leave{animation:tk-out .4s cubic-bezier(.4,0,1,1) forwards!important;pointer-events:none}
+@keyframes tk-out{to{opacity:0;transform:translateY(-28px)}}
+@media (prefers-reduced-motion:reduce){.tk-panel.busy{animation:none!important}.tk-leave{animation:none!important;opacity:0}}

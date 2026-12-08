@@ -108,9 +108,20 @@ Add `?mock=` to the URL, **before** the `#`:
 5. Screens → `apps/crm/src/features/<feature>/pages`, routes in its `routes.ts`, behind a flag in `app/flags.ts` until approved.
 6. Every screen: default, loading, empty, error, success, and permissions where they apply (check with `?mock=` and `?plan=`).
 7. `npm run check` passes; stories added; compare re-run for the pages touched.
-8. "اعتمد" → flag on, merge to `main`.
+8. "اعتمد" → flag on, pull request into `staging`; `main` only after "merge into production" (§9).
 
-## 9. Ask Tia
+## 9. Environments and release
+
+| Environment | URL | Branch | Cloudflare Pages project |
+|---|---|---|---|
+| Staging | https://ticlick-stage.saeed.design | `staging` | `ticlick-stage` |
+| Production | https://ticlick-production.saeed.design | `main` | `ticlick-production` |
+
+- Both build with `npm ci && npm run build` and serve `apps/crm/dist` (Node 22). A push to the branch deploys it.
+- **Release rule (Saeed, 8 Dec 21:57):** every change goes to `staging` first. It is merged into `main` (production) only after Saeed checks it on staging and says "merge into production".
+- Work branches → pull request into `staging` → check on ticlick-stage → Saeed's word → merge `staging` into `main`.
+
+## 10. Ask Tia
 
 - **DS:** `packages/ds/src/components/organisms/AskTia/` (panel, header, composer, messages, views, 3D avatar, stories under `Organisms/AskTia/`). The panel plugs into the shell through `ShellSlotsProvider` / `useShellSlots` (`organisms/AppShell/ShellSlots.tsx`), read by `PageFrame` and `StatusBar` (`onAskTia`, `askTiaOpen`, `askTiaListening`).
 - **App:** `apps/crm/src/features/tia/` (`TiaProvider`, intents, messages, sample-data helpers, sounds). Mounted by `WithAskTia` in `app/providers.tsx`, inside the router root. No feature flag.
@@ -121,7 +132,7 @@ Add `?mock=` to the URL, **before** the `#`:
 - Compare and gaps: `packages/ds/docs/compare/ask-tia.md`, `packages/ds/docs/gaps/ask-tia.md`.
 - **TableToolbar** now fits one line (three compaction levels, ResizeObserver, `/` opens search, icon-only buttons get tooltips).
 
-## 10. Not done yet (open)
+## 11. Not done yet (open)
 
 - **Ask Tia:** notes and follow-ups are written to row fields, not note records; the lead profile ignores `:id` (see gaps file).
 - **Interactions.** Tables filter, sort and page on their own; the participant profile changes status (complete, exit, move back, archive, delete, withdrawal requests) and sets the next follow-up date with Undo. Other edits are not saved through the data layer yet, and the shell's side-menu collapse / group toggles and the notifications panel are not wired to app state.
@@ -131,5 +142,4 @@ Add `?mock=` to the URL, **before** the `#`:
 - Wizard pages start from the prototype's default state (`shared/wizard-samples.ts`), not from data.
 - Error and no-access copy is a placeholder (**[OUT OF SCOPE – suggestion]**): the prototype has no error state.
 - Navigations made by the router write `#/leads` (with a slash); prototype links `#leads` work too.
-- Environments (production / staging / preview deploys) are not set up.
 - Package name: `@ticlick/ds` here and `@ticlick/ui` in `profsaid/ticlick-ui` — which one stays is an open decision.

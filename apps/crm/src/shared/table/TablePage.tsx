@@ -30,7 +30,7 @@ export function FixtureTable({ fixture, add, exportBtn, toolbar }: FixtureTableP
       loading={!q.fixture}
       columns={q.fixture ? fixtureColumns(q.fixture) : LOADING_COLUMNS}
       rows={q.fixture ? (fixtureRows(q.fixture) as FixtureTableRow[]) : []}
-      toolbar={<TableToolbar variant="leads" addLabel={add ?? ''} extra={exportBtn ? <Button variant="white"><Icon name="v:export" size={18} color="var(--c-secondary-1000)" />Export</Button> : undefined} {...toolbar} />}
+      toolbar={<TableToolbar variant="leads" addLabel={add ?? ''} showAdd={!!add} extra={exportBtn ? <Button variant="white"><Icon name="v:export" size={18} color="var(--c-secondary-1000)" />Export</Button> : undefined} {...toolbar} />}
     />
   );
 }

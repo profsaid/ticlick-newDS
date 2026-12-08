@@ -5,7 +5,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 1800,
-  "mismatch": 0.21
+  "mismatch": 0.14
  },
  {
   "story": "pages-admin-local-universities--default",
@@ -13,7 +13,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 1800,
-  "mismatch": 0.94
+  "mismatch": 0.13
  },
  {
   "story": "pages-admin-announcements--default",
@@ -21,7 +21,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 1800,
-  "mismatch": 0.36
+  "mismatch": 0.13
  },
  {
   "story": "pages-placements-view-placements--default",
@@ -29,7 +29,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 1800,
-  "mismatch": 0.22
+  "mismatch": 0.13
  },
  {
   "story": "pages-placements-view-placements--host-companies",
@@ -37,7 +37,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 1800,
-  "mismatch": 0.22
+  "mismatch": 0.13
  },
  {
   "story": "pages-admin-system-users--staff",
@@ -45,7 +45,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.25
+  "mismatch": 0.19
  },
  {
   "story": "pages-admin-system-users--partners",
@@ -53,7 +53,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.34
+  "mismatch": 0.27
  },
  {
   "story": "pages-admin-system-users--roles-and-permissions",
@@ -61,7 +61,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.26
+  "mismatch": 0.27
  },
  {
   "story": "pages-admin-accounting--invoices",
@@ -69,7 +69,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.2
+  "mismatch": 0.13
  },
  {
   "story": "pages-admin-accounting--payments",
@@ -77,7 +77,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.32
+  "mismatch": 0.27
  },
  {
   "story": "pages-admin-accounting--products",
@@ -85,7 +85,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.3
+  "mismatch": 0.27
  },
  {
   "story": "pages-admin-commissions--default",
@@ -93,7 +93,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.2
+  "mismatch": 0.13
  },
  {
   "story": "pages-admin-commissions--dashboard-open",
@@ -101,7 +101,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 5500,
-  "mismatch": 0.2
+  "mismatch": 0.13
  },
  {
   "story": "pages-dashboard-dashboard--lead-management-tab",
@@ -109,7 +109,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 5500,
-  "mismatch": 0.18
+  "mismatch": 0.3
  },
  {
   "story": "pages-dashboard-dashboard--programs-tab",
@@ -117,7 +117,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 5500,
-  "mismatch": 0.16
+  "mismatch": 0.28
  },
  {
   "story": "pages-dashboard-dashboard--accounting-tab-story",
@@ -125,7 +125,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 5500,
-  "mismatch": 0.27
+  "mismatch": 0.39
  },
  {
   "story": "pages-dashboard-dashboard--employee-tab-story",
@@ -133,7 +133,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 5500,
-  "mismatch": 0.59
+  "mismatch": 0.25
  },
  {
   "story": "pages-help-knowledge-center--default",
@@ -141,7 +141,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 1800,
-  "mismatch": 0.0
+  "mismatch": 0.13
  },
  {
   "story": "pages-system-not-found--default",
@@ -149,7 +149,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 1800,
-  "mismatch": 1.0,
+  "mismatch": 1.13,
   "note": "1.00%: not explained (layout and copy match)."
  },
  {
@@ -158,7 +158,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 1800,
-  "mismatch": 0.0
+  "mismatch": 0.13
  },
  {
   "story": "pages-admin-reminders--overview",
@@ -166,7 +166,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 5500,
-  "mismatch": 0.14
+  "mismatch": 0.27
  },
  {
   "story": "pages-admin-reminders--all-reminders-tab",
@@ -174,7 +174,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 5500,
-  "mismatch": 0.22
+  "mismatch": 0.13
  },
  {
   "story": "pages-admin-reminders--templates-tab",
@@ -182,7 +182,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 5500,
-  "mismatch": 0.03
+  "mismatch": 0.16
  },
  {
   "story": "pages-settings-settings--organization-info",
@@ -190,7 +190,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.08
+  "mismatch": 0.2
  },
  {
   "story": "pages-settings-settings--integration",
@@ -198,7 +198,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.08
+  "mismatch": 0.2
  },
  {
   "story": "pages-settings-settings--brand-theme-tab",
@@ -206,7 +206,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.08
+  "mismatch": 0.2
  },
  {
   "story": "pages-settings-settings--not-designed",
@@ -214,7 +214,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.08
+  "mismatch": 0.2
  },
  {
   "story": "pages-cultural-exchange-applications--default",
@@ -222,7 +222,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.41
+  "mismatch": 0.4
  },
  {
   "story": "pages-cultural-exchange-documents--default",
@@ -230,7 +230,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.38
+  "mismatch": 0.34
  },
  {
   "story": "pages-cultural-exchange-placements--default",
@@ -238,7 +238,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.35
+  "mismatch": 0.28
  },
  {
   "story": "pages-cultural-exchange-tracker--default",
@@ -246,7 +246,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.44
+  "mismatch": 0.31
  },
  {
   "story": "pages-programs-exchange-programs--default",
@@ -254,7 +254,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.01
+  "mismatch": 0.14
  },
  {
   "story": "pages-programs-study-abroad-programs--default",
@@ -262,7 +262,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 1.46,
+  "mismatch": 0.22,
   "note": "1.46%: pager totals (fixture holds 25 rows)."
  },
  {
@@ -271,7 +271,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.76
+  "mismatch": 0.33
  },
  {
   "story": "pages-leads-leads--default",
@@ -287,7 +287,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.88
+  "mismatch": 0.3
  },
  {
   "story": "pages-study-abroad-schools-applications--default",
@@ -295,8 +295,8 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 2.84,
-  "note": "intentional (7 Dec: Flowbite size / DS colour) — 2.09%: column-header icons and tab icons of the prototype are not drawn; pager totals differ (fixture holds 25 rows)."
+  "mismatch": 2.22,
+  "note": "intentional (7 Dec: Flowbite size / DS colour). Remaining 2.2%: prototype tab icons; pager totals differ (fixture holds 25 rows)."
  },
  {
   "story": "pages-study-abroad-documents--default",
@@ -304,7 +304,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.65
+  "mismatch": 0.46
  },
  {
   "story": "pages-study-abroad-tracker--default",
@@ -312,7 +312,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.94
+  "mismatch": 0.31
  },
  {
   "story": "pages-schools-programs-schools--default",
@@ -320,7 +320,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 1.64,
+  "mismatch": 0.44,
   "note": "1.64%: pager totals (fixture holds 25 rows)."
  },
  {
@@ -329,7 +329,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.45
+  "mismatch": 0.27
  },
  {
   "story": "pages-programs-new-program-info--default",
@@ -337,7 +337,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.0
+  "mismatch": 0.13
  },
  {
   "story": "pages-programs-new-program-stages--default",
@@ -345,7 +345,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.0
+  "mismatch": 0.13
  },
  {
   "story": "pages-programs-new-program-application--default",
@@ -353,7 +353,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.0
+  "mismatch": 0.13
  },
  {
   "story": "pages-programs-new-program-documents--default",
@@ -361,7 +361,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.0
+  "mismatch": 0.13
  },
  {
   "story": "pages-system-setup-core-application-creation--default",
@@ -369,7 +369,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.13
+  "mismatch": 0.26
  },
  {
   "story": "pages-system-setup-core-application-application--default",
@@ -377,7 +377,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.0
+  "mismatch": 0.95
  },
  {
   "story": "pages-system-setup-core-application-documents--default",
@@ -385,7 +385,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.01
+  "mismatch": 0.13
  },
  {
   "story": "pages-study-abroad-new-program-schools--default",
@@ -393,7 +393,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.39
+  "mismatch": 0.58
  },
  {
   "story": "pages-leads-leads--sidebar-collapsed",
@@ -401,7 +401,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.35
+  "mismatch": 0.22
  },
  {
   "story": "pages-cultural-exchange-participant-profile--default",
@@ -409,7 +409,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.0
+  "mismatch": 1.58
  },
  {
   "story": "pages-cultural-exchange-participant-profile--stages-tab-selected",
@@ -417,7 +417,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.0
+  "mismatch": 0.14
  },
  {
   "story": "pages-study-abroad-student-profile--default",
@@ -425,7 +425,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.83,
+  "mismatch": 0.97,
   "note": "0.83%: side cards (Documents, School applications) are plain markup."
  },
  {
@@ -434,7 +434,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 2.28,
+  "mismatch": 0.19,
   "note": "intentional (7 Dec: Flowbite size / DS colour) — 2.04%: ~1 px vertical offsets in the info row and field spacing; Assigned-to name truncation."
  },
  {
@@ -443,7 +443,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.0
+  "mismatch": 0.13
  },
  {
   "story": "templates-listpage--default",
@@ -459,7 +459,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.37
+  "mismatch": 0.24
  },
  {
   "story": "pages-study-abroad-program-finder--default",

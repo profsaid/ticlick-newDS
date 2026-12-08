@@ -21,7 +21,7 @@
   "setup": "S.pv.base=null;S.pv.alt=null;S.pv.key='leads';S.pv.kind='lead';const c=S.pv.cfg.lead;S.pv.order=c.order;S.pv.hidden=c.hidden;S.pv.open='L9';S.pv.setup=false;pvRender();const st=document.createElement('style');st.textContent='.pv-drawer{height:2400px!important;bottom:auto!important}';document.head.appendChild(st);",
   "protoSel": ".pv-drawer",
   "storySel": ".pv-drawer",
-  "mismatch": 0.15
+  "mismatch": 0.21
  },
  {
   "story": "organisms-sideprofile--lead-no-university-full-height",
@@ -37,7 +37,7 @@
   "setup": "S.pv.base=null;S.pv.alt=null;S.pv.key='ceTrack';S.pv.kind='pax';const c=S.pv.cfg.pax;S.pv.order=c.order;S.pv.hidden=c.hidden;S.pv.open='PX13';S.pv.setup=false;pvRender();const st=document.createElement('style');st.textContent='.pv-drawer{height:2400px!important;bottom:auto!important}';document.head.appendChild(st);",
   "protoSel": ".pv-drawer",
   "storySel": ".pv-drawer",
-  "mismatch": 1.31
+  "mismatch": 1.47
  },
  {
   "story": "organisms-sideprofile--participant-from-lead-full-height",
@@ -53,7 +53,7 @@
   "setup": "S.pv.base=null;S.pv.alt=null;S.pv.key='ceTrack';S.pv.kind='pax';const c=S.pv.cfg.pax;S.pv.order=c.order;S.pv.hidden=c.hidden;S.pv.open='PX13';S.pv.setup=false;pvRender();",
   "protoSel": ".pv-drawer",
   "storySel": ".pv-drawer",
-  "mismatch": 0.05
+  "mismatch": 0.28
  },
  {
   "story": "organisms-sideprofile--participant-from-lead",
@@ -150,7 +150,7 @@
   "wait": 1800,
   "protoSel": ".pv-drawer",
   "storySel": ".pv-drawer",
-  "mismatch": 0.2
+  "mismatch": 0.25
  },
  {
   "proto": "''",
@@ -177,7 +177,7 @@
   "wait": 1800,
   "protoSel": ".pv-drawer",
   "storySel": ".pv-drawer",
-  "mismatch": 1.68
+  "mismatch": 1.73
  },
  {
   "proto": "''",
@@ -186,7 +186,7 @@
   "wait": 1800,
   "protoSel": "#page > div",
   "storySel": "#page > div",
-  "mismatch": 0.12
+  "mismatch": 0.14
  },
  {
   "proto": "''",
@@ -195,8 +195,8 @@
   "wait": 1800,
   "protoSel": ".prof-body",
   "storySel": ".prof-body",
-  "mismatch": 10.37,
-  "note": "intentional (7 Dec: Flowbite size / DS colour) — organisms-proposalstab--programs: mismatch 10.58% · SIZE proto (1224, 902) vs story (1200, 1644) — SIZE proto (1224, 902) vs story (1200, 1644)"
+  "mismatch": 10.42,
+  "note": "Capture artifact: the prototype .prof-body crop is clipped to the scroll container (902 px); the story renders the full list (1644 px). Visible cards match."
  },
  {
   "proto": "''",
@@ -205,7 +205,7 @@
   "wait": 1800,
   "protoSel": ".prof-body",
   "storySel": ".prof-body",
-  "mismatch": 3.31
+  "mismatch": 0.01
  },
  {
   "proto": "''",
@@ -223,7 +223,7 @@
   "wait": 1800,
   "protoSel": ".chat-p",
   "storySel": ".chat-p",
-  "mismatch": 0.0
+  "mismatch": 0.08
  },
  {
   "proto": "''",
@@ -232,7 +232,7 @@
   "wait": 1800,
   "protoSel": ".pop2.np",
   "storySel": ".pop2.np",
-  "mismatch": 8.87,
+  "mismatch": 9.03,
   "note": "intentional (7 Dec: Flowbite size / DS colour) — SIZE proto (360, 430) vs story (360, 434)"
  },
  {
@@ -242,7 +242,7 @@
   "wait": 1800,
   "protoSel": ".prof-body",
   "storySel": ".prof-body",
-  "mismatch": 5.0
+  "mismatch": 0.02
  },
  {
   "story": "organisms-stagestab--empty",
@@ -326,7 +326,7 @@
   "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Payments';S.pp.payTab='Invoices';go('profile');",
   "protoSel": ".prof-body",
   "storySel": ".prof-body",
-  "mismatch": 1.75
+  "mismatch": 1.97
  },
  {
   "story": "organisms-paymentstab--payments-empty",
@@ -375,7 +375,7 @@
   "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Application';go('profile');",
   "protoSel": ".prof-body",
   "storySel": ".prof-body",
-  "mismatch": 3.08,
+  "mismatch": 3.25,
   "note": "intentional (7 Dec: Flowbite size / DS colour) — SIZE proto (1200, 716) vs story (1200, 720)"
  }
 ]

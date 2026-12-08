@@ -6,7 +6,8 @@ import json, pathlib, sys
 from playwright.sync_api import sync_playwright
 repo = pathlib.Path(__file__).resolve().parents[3]
 root = repo / "packages/ds"  # the offline prototype copy lives in packages/ds/scripts/ref
-out = repo / "packages/mocks/data"
+import os
+out = pathlib.Path(os.environ.get("OUT") or repo / "packages/mocks/data")
 ROUTES = ("reminders:All|reminders all-placements host-companies tasks universities announcements system-users:Staff system-users:Partners system-users:Roles "
           "tracker:Completed tracker:Exited tracker:Archived dashboard:Employee accounting:Invoices accounting:Payments accounting:Products commissions applications all-participants placements tracker documents sa/programs programs sa/applications sa/school-applications sa/documents sa/tracker sa/schools sa/majors").split()
 JS = r"""
@@ -41,7 +42,7 @@ function desc(td){
   if(av&&f.matches('div')&&f.querySelector('.leading-tight')){const lt=f.querySelector('.leading-tight');const nm=T(lt.children[0].innerText);const sub=lt.children[1]?T(lt.children[1].innerText):'';
     const w=av.style.width; return {k:w?'pax':'who',name:nm,sub,w:w||'32px',tone:av.className};}
   if(f.matches('div.leading-tight')&&f.children.length>=2){return {k:'two',a:T(f.children[0].innerText),b:T(f.children[1].innerText),cls:f.children[0].className,cb:f.children[1].className}}
-  if(f.matches('.pill')&&td.children.length===1){return {k:'pill',t,cls:f.className}}
+  if(f.matches('.pill')&&td.children.length===1){return {k:'pill',t,cls:f.className,ico:(f.querySelector('svg')||{dataset:{}}).dataset.ic||''}}
   if(f.matches('.tnum')&&td.children.length===1){return {k:'num',t}}
   if(f.matches('.cell')&&td.children.length===1&&!f.children.length){return {k:'txt',t,cls:f.className}}
   if(f.matches('.text-grey-500')&&(t==='—'||t==='–'))return {k:'dash',t};

@@ -437,7 +437,7 @@
   "setup": "(()=>{const b=document.createElement('button');b.style.cssText='position:fixed;left:20px;top:20px';document.body.appendChild(b);openMenu(b,['Tracker','Documents','Schools applications','Applications'].map(l=>({label:l})),()=>{},{cur:'Applications'})})()",
   "protoSel": ".popover.ddm",
   "storySel": ".popover.ddm",
-  "mismatch": 1.18,
+  "mismatch": 1.19,
   "note": "menu text/tick anti-aliasing"
  }
 ]

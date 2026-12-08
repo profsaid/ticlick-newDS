@@ -88,7 +88,7 @@
   "protoSel": "#page .tbl-wrap",
   "storySel": ".tbl-wrap",
   "wait": 1800,
-  "mismatch": 0.59,
+  "mismatch": 0.1,
   "note": "follow table area"
  },
  {
@@ -118,7 +118,7 @@
   "protoSel": "#page .tbl-wrap",
   "storySel": ".tbl-wrap",
   "wait": 1800,
-  "mismatch": 0.11,
+  "mismatch": 0.02,
   "note": "tracker table area · v1.1.0: prototype has the Participant status column and the ⋮ actions; sample rows PX50 / PX510 / PX570 exited in the v1.1.0 seed, so the setup puts every row back to Active"
  },
  {

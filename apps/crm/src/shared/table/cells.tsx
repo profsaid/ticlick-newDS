@@ -4,13 +4,16 @@ import { Tag, TAG_TONES, type TagTone } from '@/components/atoms/Tag';
 import { NameAvatar } from '@/components/atoms/Avatar';
 import { IconButton } from '@/components/atoms/IconButton';
 import { Button } from '@/components/atoms/Button';
+import { Icon } from '@/components/atoms/Icon';
 import { EditableField, type FieldType } from '@/components/molecules/EditableField';
 import { InvoiceCell, type InvoiceState } from '@/components/molecules/InvoiceCell';
 import { PlacementCell, PLACEMENTS, type PlacementState } from '@/components/molecules/PlacementCell';
 import { ApplicationStatusCell, type ApplicationStatus } from '@/components/molecules/ApplicationStatusCell';
+import { ProgramDatesCell } from '@/components/molecules/ProgramDatesCell';
 import { FlightCell } from '@/components/molecules/FlightCell';
 import { AppointmentCell, type AppointmentState } from '@/components/organisms/DataTable/cells/AppointmentCell';
 import { NameCell, EmailCell, PhoneCell, AssigneeCell, PartnerCell, LabelsCell, NotesCell, StageCell, ActionsCell, CountryCell, SchoolCell } from '@/components/organisms/DataTable/cells';
+import { ScreeningInterviewCell } from '@/components/organisms/DataTable/cells/ScreeningInterviewCell';
 import { DocumentCell, type DocumentStatus } from '@/components/organisms/DataTable/cells/DocumentCell';
 import { ParticipantStatusCell } from '@/components/organisms/DataTable/cells/ParticipantStatusCell';
 import { ParticipantActionsCell } from '@/components/organisms/DataTable/cells/ParticipantActionsCell';
@@ -25,15 +28,23 @@ export interface FixtureRow { id: string; cls: string; cells: CellDesc[] }
 export interface TableFixture { route: string; tab: string; cols: FixtureCol[]; rows: FixtureRow[]; pager: string; btns: string[] }
 
 const dash = (t = '—') => <span className="text-grey-500">{t}</span>;
-const COUNTRY: Record<string, string> = { France: 'FR', Germany: 'DE', Hungary: 'HU', Ireland: 'IE', Italy: 'IT', Netherlands: 'NL', Spain: 'ES', 'United Kingdom': 'GB' };
+const COUNTRY: Record<string, string> = { France: 'FR', Germany: 'DE', Hungary: 'HU', Ireland: 'IE', Italy: 'IT', Netherlands: 'NL', Spain: 'ES', 'United Kingdom': 'UK' };
 
 /** Tone of a Tag from the prototype's classes (`pill bg-green-100 text-green-500 …`) and the leftovers (`!h-7` …). */
-export function tagFrom(cls: string, text: ReactNode): ReactNode {
+export function tagFrom(cls: string, text: ReactNode, ico?: string): ReactNode {
   const toks = cls.split(/\s+/).filter(Boolean);
   const tone = (Object.keys(TAG_TONES) as TagTone[]).find((t) => TAG_TONES[t].split(' ').every((x) => toks.includes(x)));
   const used = new Set(['pill', ...(tone ? TAG_TONES[tone].split(' ') : [])]);
-  return <Tag tone={tone ?? 'grey'} className={toks.filter((x) => !used.has(x)).join(' ') || undefined}>{text}</Tag>;
+  return <Tag tone={tone ?? 'grey'} className={toks.filter((x) => !used.has(x)).join(' ') || undefined}>{text}{ico ? <> <Icon name={`v:${ico}`} size={16} /></> : null}</Tag>;
 }
+
+/** Pill colours of the single-select fields that carry their own (`FC_DEF[k].cls` in the prototype). */
+const FC_CLS: Record<string, Record<string, string>> = {
+  ustatus: { Active: 'bg-green-100 text-green-700', Partner: 'bg-primary-100 text-primary-1000', Inactive: 'bg-grey-100 text-grey-700' },
+  astatus: { Scheduled: 'bg-blue-100 text-blue-700', Active: 'bg-green-100 text-green-700', Expired: 'bg-grey-100 text-grey-700' },
+};
+/** Short-text fields that copy on click (`copy:1`); the extractor recorded them as phone cells because the cell class is `fc-phone`. */
+const COPY_SHORT = new Set(['website', 'alink']);
 
 function fieldCell(c: CellDesc): ReactNode {
   const v: string = c.v === '—' ? '' : c.v;
@@ -41,14 +52,25 @@ function fieldCell(c: CellDesc): ReactNode {
     case 'email': return <EmailCell value={v} />;
     case 'phone': return <PhoneCell value={v || null} />;
     case 'wa': return <PhoneCell value={v || null} label="Whatsapp Number" />;
-    case 'assigned': return <AssigneeCell value={v.replace(/^[A-Z]{2}\s/, '') || null} />;
-    case 'partner': return <PartnerCell value={v.replace(/^[A-Z]{2}\s/, '') || null} />;
+    case 'assigned': return <AssigneeCell value={v.replace(/^[A-Z]{1,2}\s/, '') || null} />;
+    case 'partner': return <PartnerCell value={v.replace(/^[A-Z]{1,2}\s/, '') || null} />;
     case 'stage': return <StageCell stage={v} variant="editable" />;
     case 'labels': return <LabelsCell value={v ? v.split(/\s*,\s*/) : []} />;
     default: {
       const label = String(c.lab || '').replace(/^(Edit|Copy) /, '');
       const render = c.pcls ? () => tagFrom(c.pcls, v) : undefined;
-      return <EditableField type={c.ty as FieldType} label={label} value={v} render={render} />;
+      if (c.fc === 'screen' && v) {
+        const m = /^(\d{1,2}) (\w{3}) (\d{4})(?: · (\d{1,2}):(\d{2}) (AM|PM))?$/.exec(v);
+        const mon = m ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].indexOf(m[2]) + 1 : 0;
+        if (m && mon) {
+          const hh = m[4] ? String((Number(m[4]) % 12) + (m[6] === 'PM' ? 12 : 0)).padStart(2, '0') : '';
+          return <ScreeningInterviewCell value={`${m[3]}-${String(mon).padStart(2, '0')}-${m[1].padStart(2, '0')}`} time={hh ? `${hh}:${m[5]}` : undefined} />;
+        }
+      }
+      if (c.fc === 'age' && v) return <EditableField type="date" label={label} value={v} render={() => <span className="tnum">{v}</span>} />;
+      if (COPY_SHORT.has(c.fc)) return <EditableField type="short" label={label} value={v} copy />;
+      if (c.ty === 'country') return <EditableField type="country" label={label} value={v.replace(/^\p{Regional_Indicator}{2}\s*/u, '')} />;
+      return <EditableField type={c.ty as FieldType} label={label} value={v} render={render} cls={FC_CLS[c.fc]} />;
     }
   }
 }
@@ -99,7 +121,7 @@ export function renderCell(c: CellDesc): ReactNode {
     case 'two':
       if (c.cls === 'cell text-grey-900' && c.cb === 'sub2') return <NameCell variant="plain" name={c.a} code={c.b} />;
       return <div className="leading-tight min-w-0"><span className={c.cls}>{c.a}</span><div className={c.cb}>{c.b}</div></div>;
-    case 'pill': return tagFrom(c.cls, c.t);
+    case 'pill': return tagFrom(c.cls, c.t, c.ico);
     case 'fc': return fieldCell(c);
     case 'flight': return <FlightCell kind={c.w} flight={c.fl ?? undefined} rowId={c.id} />;
     case 'app': { const m = /(\d+)% answered, status (.+?) —/.exec(c.a) ?? []; return <ApplicationStatusCell status={(m[2] ?? 'Not started') as ApplicationStatus} percent={Number(m[1] ?? 0)} />; }
@@ -115,7 +137,11 @@ export function renderCell(c: CellDesc): ReactNode {
     case 'fit': return <FitList items={c.items} />;
     case 'notes': { const n = parseInt(c.t, 10) || 0; const m = /Latest (.+) by (.+)$/.exec(c.tip ?? ''); return <NotesCell count={n} latest={m ? { on: m[1], by: m[2] } : undefined} />; }
     case 'acts': return actions(c);
-    case 'raw': return /\bpst-tag\b/.test(c.html ?? '') ? <ParticipantStatusCell {...statusOf(c.t)} program={/Status in ([^"]+)"/.exec(c.html)?.[1]} /> : <span className="cell">{c.t}</span>;
+    case 'raw':
+      if (/\bcell-edit\b/.test(c.html ?? '')) return <button type="button" className="cell-edit text-grey-500" aria-label="Assign"><Icon name="v:add" size={16} /></button>;
+      if (/data-act="dateAct"/.test(c.html ?? '')) return <ProgramDatesCell />;
+      if (/^<span class="flex items-center gap-2 min-w-0"><svg/.test(c.html ?? '')) { const code = /viewBox="0 0 30 30"/.test(c.html) ? 'UK' : /viewBox="0 0 4 4"/.test(c.html) ? 'ES' : ''; if (code) return <CountryCell code={code} />; }
+      return /\bpst-tag\b/.test(c.html ?? '') ? <ParticipantStatusCell {...statusOf(c.t)} program={/Status in ([^"]+)"/.exec(c.html)?.[1]} /> : <span className="cell">{c.t}</span>;
     case 'flags': return <CountryCell codes={(c.names as string[]).map((n) => COUNTRY[n]).filter(Boolean)} />;
     case 'cc': return <CountryCell code={COUNTRY[c.t]} />;
     case 'school': return <SchoolCell school={c.name} city={String(c.city)} />;

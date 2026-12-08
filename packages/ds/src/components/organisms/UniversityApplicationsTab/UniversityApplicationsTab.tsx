@@ -18,11 +18,11 @@ export interface UniversityApplicationsTabProps {
 const T = DataTable as unknown as <R extends TableRow>(p: React.ComponentProps<typeof DataTable<R>>) => JSX.Element;
 const txt = (v: string) => <span className="cell">{v}</span>;
 const COLUMNS: DataTableColumn<UniversityApplicationsTabRow>[] = [
-  { key: 'school', icon: 'vx:building', label: 'School', width: 290, render: (r) => <SchoolCell school={r.school} city={r.city} /> },
-  { key: 'major', width: 212, icon: 'vx:book', label: 'Major', render: (r) => txt(r.major) },
-  { key: 'intake', width: 213, icon: 'vx:calendar', label: 'Intake', render: (r) => <>{r.intake}</> },
-  { key: 'status', width: 211, icon: 'vx:status', label: 'Status', render: (r) => <StatusCell value={r.status} />, text: (r) => r.status },
-  { key: 'submitted', icon: 'vx:calendar', label: 'Submitted', render: (r) => <>{r.submitted}</> },
+  { key: 'school', icon: 'tc:schools-catalog', label: 'School', width: 220, render: (r) => <SchoolCell school={r.school} city={r.city} /> },
+  { key: 'major', width: 170, icon: 'tc:course', label: 'Major', render: (r) => txt(r.major) },
+  { key: 'intake', width: 170, icon: 'tc:intake', label: 'Intake', render: (r) => <>{r.intake}</> },
+  { key: 'status', width: 170, icon: 'vx:note-text', label: 'Status', render: (r) => <StatusCell value={r.status} />, text: (r) => r.status },
+  { key: 'submitted', width: 170, icon: 'vx:note-text', label: 'Submitted', render: (r) => <>{r.submitted}</> },
 ];
 
 /** Universities Applications tab (Study Abroad profile, `saProfBody`): title with count, Add, and the bare table of school applications. */

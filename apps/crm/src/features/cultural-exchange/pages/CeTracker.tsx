@@ -1,6 +1,7 @@
 // Page `CeTracker` — one component per state; ../routes.ts says which one each route renders.
 import { useState } from 'react';
 import { ListPage } from '@/components/templates/ListPage';
+import { Icon } from '@/components/atoms/Icon';
 import { ProgramChip } from '@/components/molecules/ProgramChip';
 import { TableToolbar } from '@/components/organisms/TableToolbar';
 import { TrackerStatusTabs, type TrackerView } from '@/components/organisms/TrackerStatusTabs';
@@ -23,7 +24,7 @@ const Page = ({ view: first }: { view: TrackerView }) => {
         {/* A stage tab = the Active view. Only the Profile stage's rows are in the sample data (gap). */}
         <TrackerStatusTabs stages={stages} stage="Profile" view={view} counts={{ Completed: n('Completed'), Exited: n('Exited'), Archived: n('Archived') }}
           onStageChange={() => setView('Active')} onViewChange={setView} />
-        <TableToolbar variant="participants" layout="table" addLabel="Add" />
+        <TableToolbar variant="participants" layout="table" extra={<button type="button" className="btn btn-p h-10 px-4" aria-label="Add"><Icon name="v:plus" size={18} />Add</button>} />
         <FixturePageTable key={view} fixture={VIEWS[view]} />
       </PaxCard>
     </ListPage>

@@ -91,7 +91,8 @@
 {
 "k": "pill",
 "t": "1",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "building"
 },
 {
 "k": "flags",
@@ -175,7 +176,8 @@
 {
 "k": "pill",
 "t": "3",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "building"
 },
 {
 "k": "flags",
@@ -259,7 +261,8 @@
 {
 "k": "pill",
 "t": "3",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "building"
 },
 {
 "k": "flags",
@@ -343,7 +346,8 @@
 {
 "k": "pill",
 "t": "2",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "building"
 },
 {
 "k": "flags",
@@ -427,7 +431,8 @@
 {
 "k": "pill",
 "t": "1",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "building"
 },
 {
 "k": "flags",
@@ -511,7 +516,8 @@
 {
 "k": "pill",
 "t": "1",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "building"
 },
 {
 "k": "flags",
@@ -595,7 +601,8 @@
 {
 "k": "pill",
 "t": "3",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "building"
 },
 {
 "k": "flags",
@@ -679,7 +686,8 @@
 {
 "k": "pill",
 "t": "2",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "building"
 },
 {
 "k": "flags",
@@ -763,7 +771,8 @@
 {
 "k": "pill",
 "t": "1",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "building"
 },
 {
 "k": "flags",
@@ -847,7 +856,8 @@
 {
 "k": "pill",
 "t": "3",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "building"
 },
 {
 "k": "flags",
@@ -931,7 +941,8 @@
 {
 "k": "pill",
 "t": "2",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "building"
 },
 {
 "k": "flags",
@@ -1015,7 +1026,8 @@
 {
 "k": "pill",
 "t": "2",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "building"
 },
 {
 "k": "flags",
@@ -1099,7 +1111,8 @@
 {
 "k": "pill",
 "t": "3",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "building"
 },
 {
 "k": "flags",
@@ -1183,7 +1196,8 @@
 {
 "k": "pill",
 "t": "3",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "building"
 },
 {
 "k": "flags",
@@ -1267,7 +1281,8 @@
 {
 "k": "pill",
 "t": "1",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "building"
 },
 {
 "k": "flags",
@@ -1351,7 +1366,8 @@
 {
 "k": "pill",
 "t": "1",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "building"
 },
 {
 "k": "flags",
@@ -1435,7 +1451,8 @@
 {
 "k": "pill",
 "t": "2",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "building"
 },
 {
 "k": "flags",
@@ -1519,7 +1536,8 @@
 {
 "k": "pill",
 "t": "2",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "building"
 },
 {
 "k": "flags",
@@ -1603,7 +1621,8 @@
 {
 "k": "pill",
 "t": "1",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "building"
 },
 {
 "k": "flags",
@@ -1687,7 +1706,8 @@
 {
 "k": "pill",
 "t": "3",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "building"
 },
 {
 "k": "flags",
@@ -1771,7 +1791,8 @@
 {
 "k": "pill",
 "t": "2",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "building"
 },
 {
 "k": "flags",
@@ -1855,7 +1876,8 @@
 {
 "k": "pill",
 "t": "1",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "building"
 },
 {
 "k": "flags",
@@ -1939,7 +1961,8 @@
 {
 "k": "pill",
 "t": "3",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "building"
 },
 {
 "k": "flags",
@@ -2023,7 +2046,8 @@
 {
 "k": "pill",
 "t": "3",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "building"
 },
 {
 "k": "flags",
@@ -2107,7 +2131,8 @@
 {
 "k": "pill",
 "t": "1",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200"
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "building"
 },
 {
 "k": "flags",

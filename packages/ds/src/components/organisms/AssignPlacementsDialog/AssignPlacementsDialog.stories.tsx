@@ -30,7 +30,7 @@ type Story = StoryObj<typeof meta>;
 /** One participant, nothing ticked: the primary button is disabled and says "Assign placements". */
 export const OneParticipant: Story = {};
 /** Several participants. */
-export const SeveralParticipants: Story = { args: { participant: undefined, count: 4 } };
+export const SeveralParticipants: Story = { args: { participant: undefined, count: 4, skipped: 2 } };
 /** Two ticked: ticked rows turn purple and the button counts them. */
 export const Chosen: Story = { args: { selected: ['PLC1', 'PLC3'] } };
 /** Some selected rows were skipped (waiting approval or approved): the notice under the intro line. */

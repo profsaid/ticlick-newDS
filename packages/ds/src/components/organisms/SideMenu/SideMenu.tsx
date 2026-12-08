@@ -34,14 +34,15 @@ export const GROUPS: Record<string, MenuGroup> = {
   setup: { label: 'System Setup', icon: 'tc-system-setup', subs: [['core', 'Core Application', 'core/creation'], ['catalog', 'Catalog Setup', 'sa/catalog']] },
 };
 
-/** Prototype icon name (`tc-x`, `x`) to a registry key; the bold (active) variant falls back to the outline one when no bold icon exists. */
+/** Prototype icon name (`tc-x`, `x`) to a registry key; the bold (active) variant (`tcb:` / `mb:`, prototype `miB`) falls back to the outline one when no bold icon exists. */
 function menuIcon(name: string, bold: boolean): string {
   if (name.startsWith('tc-')) {
     const k = name.slice(3);
     return bold && iconNames.includes(`tcb:${k}`) ? `tcb:${k}` : `tc:${k}`;
   }
   const alias: Record<string, string> = { taskSquare: 'tsq', personalcard: 'pcard', setting: 'set2' };
-  return `v:${alias[name] ?? name}`;
+  const k = alias[name] ?? name;
+  return bold && iconNames.includes(`mb:${k}`) ? `mb:${k}` : `v:${k}`;
 }
 
 export interface SideMenuProps {

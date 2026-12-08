@@ -76,6 +76,7 @@ export function DocumentRequestDialog({
             value={name}
             placeholder={add ? (kind === 'req' ? 'e.g. Birth certificate' : 'e.g. Flight ticket') : 'e.g. Birth certificate'}
             maxLength={60}
+            autoFocus
             error={!!err}
             onChange={(e) => { setName(e.target.value); if (err) setErr(''); }}
             onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); submit(); } }}

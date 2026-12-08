@@ -95,7 +95,7 @@
   "setup": "bigToast('3 moved to Interview',()=>{},{ms:6000});",
   "protoSel": ".tst-b",
   "storySel": ".tst-b",
-  "mismatch": 0.54,
+  "mismatch": 0.45,
   "note": "timer bar mid-animation on both sides"
  },
  {
@@ -365,7 +365,7 @@
   "setup": "const t=document.createElement('div');t.id='t';t.style.cssText='position:fixed;left:0;top:0;width:700px;height:560px;z-index:5';t.innerHTML=`<aside class=\"w-[420px] max-w-full h-full bg-white flex flex-col shadow-2xl col-drawer\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Add Column\"><div class=\"h-16 shrink-0 px-5 flex items-center justify-between border-b border-primary-200 bg-primary-50\"><span class=\"text-lg font-semibold text-grey-1000\">Add Column</span><button class=\"iconbtn !w-9 !h-9\" aria-label=\"Close\" data-tip=\"Close (Esc)\">${ic('x',18)}</button></div><div class=\"flex-1 overflow-y-auto px-5 py-5\"><div class=\"flex flex-col gap-5\"><div><label class=\"text-sm font-medium text-grey-1000 mb-2 block\" for=\"dr-n\">Column Name <span class=\"text-red-600\">*</span></label><input id=\"dr-n\" class=\"inp\" placeholder=\"Enter column name\"></div><div class=\"rounded-xl bg-primary-50 px-3 py-2.5 text-xs text-grey-700\">The column is added to this table for every row, empty at first.</div></div></div><div class=\"shrink-0 px-5 py-4 border-t border-primary-200 flex gap-3\"><button class=\"btn btn-w h-11 flex-1 justify-center\">Cancel</button><button class=\"btn btn-p h-11 flex-1 justify-center\">Add Column</button></div></aside>`;document.body.appendChild(t);",
   "protoSel": "#t aside",
   "storySel": ".col-drawer",
-  "mismatch": 0.3,
+  "mismatch": 1.53,
   "note": "same size"
  },
  {
@@ -374,7 +374,7 @@
   "setup": "const t=document.createElement('div');t.id='t';t.style.cssText='position:fixed;left:0;top:0;width:700px;height:560px;z-index:5';t.innerHTML=`<aside class=\"w-[440px] max-w-full h-full bg-white flex flex-col shadow-2xl col-drawer\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Filter\"><div class=\"h-16 shrink-0 px-5 flex items-center justify-between border-b border-primary-200 bg-primary-50\"><span class=\"text-lg font-semibold text-grey-1000\">Filter</span><button class=\"iconbtn !w-9 !h-9\" aria-label=\"Close\" data-tip=\"Close (Esc)\">${ic('x',18)}</button></div><div class=\"flex-1 overflow-y-auto px-5 py-5\"><div class=\"flex flex-col gap-5\"><div><label class=\"text-sm font-medium text-grey-1000 mb-2 block\" for=\"dr-n\">Column Name <span class=\"text-red-600\">*</span></label><input id=\"dr-n\" class=\"inp\" placeholder=\"Enter column name\"></div><div class=\"rounded-xl bg-primary-50 px-3 py-2.5 text-xs text-grey-700\">The column is added to this table for every row, empty at first.</div></div></div><div class=\"shrink-0 px-5 py-4 border-t border-primary-200 flex gap-3\"><button class=\"btn btn-w h-11 flex-1 justify-center\">Cancel</button><button class=\"btn btn-p h-11 flex-1 justify-center\">Add Column</button></div></aside>`;document.body.appendChild(t);",
   "protoSel": "#t aside",
   "storySel": ".col-drawer",
-  "mismatch": 0.22,
+  "mismatch": 1.44,
   "note": "same size"
  },
  {
@@ -401,7 +401,7 @@
   "setup": "const s=document.createElement('style');s.textContent='#layer .overlay{height:560px!important;bottom:auto!important}';document.head.appendChild(s);modal({title:'Schedule interview',drawer:1,body:`<div class=\"flex flex-col gap-4\"><div><label class=\"text-sm font-medium text-grey-900 mb-1.5 block\" for=\"dd-i\">Interviewer</label><input id=\"dd-i\" class=\"inp\" placeholder=\"Choose interviewer\"></div><div class=\"text-sm text-grey-700\">The interview is added to the participant timeline once it is scheduled.</div></div>`,actions:[{label:'Cancel'},{label:'Schedule',cls:'btn-p'}]});document.activeElement&&document.activeElement.blur();",
   "protoSel": "#layer .mdrawer",
   "storySel": ".mdrawer",
-  "mismatch": 0.0,
+  "mismatch": 1.18,
   "note": "same size"
  },
  {
@@ -410,7 +410,7 @@
   "setup": "const s=document.createElement('style');s.textContent='#layer .overlay{height:560px!important;bottom:auto!important}';document.head.appendChild(s);modal({title:'Schedule interview',drawer:1,body:`<div class=\"flex flex-col gap-4\"><div><label class=\"text-sm font-medium text-grey-900 mb-1.5 block\" for=\"dd-i\">Interviewer</label><input id=\"dd-i\" class=\"inp\" placeholder=\"Choose interviewer\"></div><div class=\"text-sm text-grey-700\">The interview is added to the participant timeline once it is scheduled.</div></div>`,actions:[{label:'Cancel'},{label:'Schedule',cls:'btn-p'}],sub:{title:'Choose interviewer',body:`<div class=\"flex flex-col gap-1\"><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Mohamed Saeed</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Ahmad Al-Mashaikh</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Saad Mohamed</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Aya Alaa</button></div>`,actions:[{label:'Cancel'},{label:'Select',cls:'btn-p'}]}});document.activeElement&&document.activeElement.blur();",
   "protoSel": "#layer .mdrawer",
   "storySel": ".mdrawer",
-  "mismatch": 1.76,
+  "mismatch": 1.18,
   "note": "intentional (7 Dec: Flowbite size / DS colour) — main drawer — SIZE proto (440, 355) vs story (440, 359)"
  },
  {
@@ -428,7 +428,7 @@
   "setup": "const s=document.createElement('style');s.textContent='#layer .overlay{height:560px!important;bottom:auto!important}';document.head.appendChild(s);modal({title:'Schedule interview',drawer:1,body:`<div class=\"flex flex-col gap-4\"><div><label class=\"text-sm font-medium text-grey-900 mb-1.5 block\" for=\"dd-i\">Interviewer</label><input id=\"dd-i\" class=\"inp\" placeholder=\"Choose interviewer\"></div><div class=\"text-sm text-grey-700\">The interview is added to the participant timeline once it is scheduled.</div></div>`,actions:[{label:'Cancel'},{label:'Schedule',cls:'btn-p'}],sub:{title:'Choose interviewer',body:`<div class=\"flex flex-col gap-1\"><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Mohamed Saeed</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Ahmad Al-Mashaikh</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Saad Mohamed</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Aya Alaa</button></div>`,actions:[{label:'Cancel'},{label:'Select',cls:'btn-p'}]}});document.activeElement&&document.activeElement.blur();",
   "protoSel": "#layer .mdrawer",
   "storySel": ".mdrawer",
-  "mismatch": 0.0,
+  "mismatch": 1.18,
   "note": "settled state after slide-in"
  },
  {
@@ -437,7 +437,7 @@
   "setup": "const s=document.createElement('style');s.textContent='#layer .overlay{height:560px!important;bottom:auto!important}';document.head.appendChild(s);modal({title:'Schedule interview',drawer:1,body:`<div class=\"flex flex-col gap-4\"><div><label class=\"text-sm font-medium text-grey-900 mb-1.5 block\" for=\"dd-i\">Interviewer</label><input id=\"dd-i\" class=\"inp\" placeholder=\"Choose interviewer\"></div><div class=\"text-sm text-grey-700\">The interview is added to the participant timeline once it is scheduled.</div></div>`,actions:[{label:'Cancel'},{label:'Schedule',cls:'btn-p'}],sub:{title:'Choose interviewer',body:`<div class=\"flex flex-col gap-1\"><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Mohamed Saeed</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Ahmad Al-Mashaikh</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Saad Mohamed</button><button type=\"button\" class=\"h-10 px-3 rounded-lg text-left text-sm text-grey-900 hover:bg-primary-50\">Aya Alaa</button></div>`,actions:[{label:'Cancel'},{label:'Select',cls:'btn-p'}]}});document.activeElement&&document.activeElement.blur();",
   "protoSel": "#layer .mdrawer",
   "storySel": ".mdrawer",
-  "mismatch": 0.0,
+  "mismatch": 1.18,
   "note": "same size"
  },
  {

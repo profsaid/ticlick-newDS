@@ -16,7 +16,7 @@ export const Default = () => {
     <ListPage route="sa/tracker" chips={<ProgramChip variant="toolbar" label="All programs" count={2488} />}>
       <PaxCard>
         <Tabs tabs={t.items} value={t.active} autoIcons={false} />
-        <TableToolbar variant="participants" addLabel="" showAdd={false} />
+        <TableToolbar variant="list" addLabel="" />
         <FixturePageTable fixture={f} />
       </PaxCard>
     </ListPage>

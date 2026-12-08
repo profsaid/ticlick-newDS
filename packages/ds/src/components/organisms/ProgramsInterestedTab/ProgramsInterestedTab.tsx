@@ -41,12 +41,12 @@ export function ProgramsInterestedTab(props: ProgramsInterestedTabProps) {
   if (props.kind === 'majors') {
     const { rows, first, onAdd, onRemove } = props;
     const cols: DataTableColumn<InterestedMajorRow>[] = [
-      { key: 'name', label: 'Major', width: 240, render: (r) => <span className="cell text-grey-900 font-medium">{r.name}</span> },
-      { key: 'school', label: 'School', width: 240, render: (r) => txt(r.school) },
-      { key: 'country', label: 'Country', width: 140, render: (r) => txt(r.country) },
-      { key: 'level', label: 'Level', width: 120, render: (r) => txt(r.level) },
-      { key: 'intake', label: 'Next intake', width: 140, render: (r) => txt(r.intake) },
-      { key: 'act', label: 'Actions', render: (r) => <Remove name={r.name} onClick={() => onRemove?.(r.id)} /> },
+      { key: 'name', label: 'Major', icon: 'tc:course', width: 240, render: (r) => <span className="cell text-grey-900 font-medium">{r.name}</span> },
+      { key: 'school', label: 'School', icon: 'tc:schools-catalog', width: 240, render: (r) => txt(r.school) },
+      { key: 'country', label: 'Country', icon: 'vx:note-text', width: 150, render: (r) => txt(r.country) },
+      { key: 'level', label: 'Level', icon: 'tc:degree-level', width: 134, render: (r) => txt(r.level) },
+      { key: 'intake', label: 'Next intake', icon: 'tc:intake', width: 180, render: (r) => txt(r.intake) },
+      { key: 'act', label: 'Actions', width: 130, render: (r) => <Remove name={r.name} onClick={() => onRemove?.(r.id)} /> },
     ];
     return (
       <div className="card !rounded-xl overflow-hidden">
@@ -60,12 +60,12 @@ export function ProgramsInterestedTab(props: ProgramsInterestedTabProps) {
   }
   const { rows, first, onAdd, onExport, onRemove } = props;
   const cols: DataTableColumn<InterestedProgramRow>[] = [
-    { key: 'name', label: 'Program', width: 240, render: (r) => <NameCell variant="plain" name={r.name} code={r.code ?? ""} />, text: (r) => r.name },
-    { key: 'status', label: 'Status', width: 120, render: (r) => <StatusCell value={r.status} />, text: (r) => r.status },
-    { key: 'start', label: 'Start Date', width: 130, render: (r) => txt(r.start) },
-    { key: 'end', label: 'End Date', width: 130, render: (r) => txt(r.end) },
-    { key: 'stages', label: 'Stages Number', width: 160, render: (r) => <span className="tnum">{r.stages}</span> },
-    { key: 'responses', label: 'Responses', width: 150, render: (r) => <span className="pill bg-secondary-100 text-secondary-1100">{r.responses}</span> },
+    { key: 'name', label: 'Program', icon: 'tc:program-catalog', width: 240, render: (r) => <NameCell variant="plain" name={r.name} code={r.code ?? ""} />, text: (r) => r.name },
+    { key: 'status', label: 'Status', icon: 'vx:note-text', width: 142, render: (r) => <StatusCell value={r.status} />, text: (r) => r.status },
+    { key: 'start', label: 'Start Date', icon: 'vx:note-text', width: 172, render: (r) => txt(r.start) },
+    { key: 'end', label: 'End Date', icon: 'vx:note-text', width: 157, render: (r) => txt(r.end) },
+    { key: 'stages', label: 'Stages Number', icon: 'vx:note-text', width: 195, render: (r) => <span className="tnum">{r.stages}</span> },
+    { key: 'responses', label: 'Responses', icon: 'vx:message-question', width: 165, render: (r) => <span className="pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100">{r.responses} <Icon name="v:p2u" size={16} /></span> },
     { key: 'act', label: 'Actions', render: (r) => (r.enrolled
       ? <span className="pill !h-7 bg-green-100 text-green-700 gap-1" data-tip="Enrolled — can’t be removed"><Icon name="v:tickCircle" size={14} color="var(--c-green-500)" />Enrolled</span>
       : <Remove name={r.name} onClick={() => onRemove?.(r.id)} />) },

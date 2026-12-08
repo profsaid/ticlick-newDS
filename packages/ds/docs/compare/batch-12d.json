@@ -5,7 +5,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.56,
+  "mismatch": 0.13,
   "note": "v1.1.0 page state (lead, 8 Dec)"
  },
  {
@@ -14,7 +14,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.62,
+  "mismatch": 0.13,
   "note": "v1.1.0 page state (lead, 8 Dec)"
  },
  {
@@ -23,7 +23,7 @@
   "protoSel": "body",
   "storySel": "#storybook-root",
   "wait": 2600,
-  "mismatch": 0.53,
+  "mismatch": 0.14,
   "note": "v1.1.0 page state (lead, 8 Dec)"
  },
  {

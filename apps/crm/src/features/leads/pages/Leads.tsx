@@ -8,7 +8,7 @@ import { LEAD_COLUMNS, type LeadRow } from '@/components/organisms/DataTable/sam
 import { ResourceDataTable } from '@crm/shared/table/ResourceDataTable';
 
 
-const LeadsTabs = ({ route = 'leads' }: { route?: string }) => <Tabs value={route} tabs={[{ label: 'Leads', value: 'leads', count: '1,385' }, { label: 'Follow-ups', value: 'leads/follow-ups', count: 800 }]} />;
+const LeadsTabs = ({ route = 'leads' }: { route?: string }) => <Tabs value={route} tabs={[{ label: 'Leads', value: 'leads', count: '1385' }, { label: 'Follow-ups', value: 'leads/follow-ups', count: 800 }]} />;
 
 const Page = ({ collapsed = false, stats = false }: { collapsed?: boolean; stats?: boolean }) => {
   const [open, setOpen] = useState(stats);

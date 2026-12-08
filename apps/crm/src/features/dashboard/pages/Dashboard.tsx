@@ -82,7 +82,7 @@ const EmployeeTab = () => (
   <>
     <Chips />
     <Kpis cols={4} items={[['Staff', '19', undefined, 'vx:profile-2user'], ['Tasks Open', '38', undefined, 'vx:task-square'], ['Tasks Overdue', '7', undefined, 'vx:clock'], ['Avg Response', '1.4d', undefined, 'vx:chart']]} />
-    <div className="mt-4"><FixtureTable fixture={'dashboard__employee' satisfies ResourceKey} add="" /></div>
+    <div className="mt-4"><FixtureTable fixture={'dashboard__employee' satisfies ResourceKey} add="" toolbar={{ groupable: false }} /></div>
   </>
 );
 const BODY: Record<string, () => JSX.Element> = { 'Lead Management': LeadManagement, Programs, Accounting: AccountingTab, Employee: EmployeeTab };

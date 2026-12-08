@@ -20,3 +20,11 @@ Differences from the prototype:
 
 Waiting for batch 10:
 - `sa/finder` and `sa/catalog` (`pgFrame`, embedded Study Abroad app) are placeholder stories (`Pages/Study Abroad/Embedded App`).
+
+## v1.2.0 re-run (9 Dec)
+- Count-up animation of the prototype (`data-count`, `countUp`/`countAll`) is not ported to React; stats show the final value at once.
+- Prototype-only "fill with sample data" link is not in the production pages.
+- Pager totals differ on table pages: fixtures hold 25 rows, the prototype counts its full sample data.
+- Prototype sub-pixel capture artifacts: one pixel row/column differences on page crops are not tracked.
+- CE documents page (028): a small green tick after some Notified/Approved pills in the prototype could not be traced to a cell; not changed.
+- Schools applications: prototype column-header and tab icons are not drawn in the story (2.2 %).

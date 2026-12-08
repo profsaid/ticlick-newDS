@@ -114,7 +114,7 @@
   "story": "molecules-editablefield--saved",
   "proto": "`<div style=\"width:220px;padding:0 8px;box-sizing:content-box\">${(fc({id:'X1',f:{\"city\": \"Cairo\"}},'city')).replace('class=\"fc ','class=\"fc fc-saved ')}</div>`",
   "note": "fcSaved is a 900 ms animation: the two sides are captured at different frames",
-  "mismatch": 5.71
+  "mismatch": 0.49
  },
  {
   "story": "molecules-editablefield--multiple-labels",
@@ -316,7 +316,7 @@
   "setup": "S.fOpen='x:status';const d=document.createElement('div');d.style.cssText='position:absolute;left:300px;top:60px;width:260px;background:#fff';filterFields('leads').find(f=>f.id==='x:status').set.add('Price');d.innerHTML=filterBody('leads');document.body.appendChild(d);S.fOpen=null;",
   "protoSel": ".ff-menu",
   "storySel": ".ff-menu",
-  "mismatch": 0.08
+  "mismatch": 0.07
  },
  {
   "story": "molecules-optionlist--filter-single",
@@ -331,7 +331,7 @@
   "protoSel": ".ff-menu",
   "storySel": ".ff-menu",
   "note": "interactive story; initial state = filter-with-search without a pick",
-  "mismatch": 0.08
+  "mismatch": 0.07
  },
  {
   "story": "molecules-optionlist--no-results",
@@ -465,35 +465,35 @@
   "setup": "const r=S.leads[0];fcSeed(r);Object.assign(r.f,{});const h=document.createElement('div');h.style.cssText='position:absolute;left:300px;top:150px;width:220px;padding:0 8px;box-sizing:content-box;background:#fff';h.innerHTML=fc(r,'labels');document.body.appendChild(h);fcOpen(h.querySelector('.fc'));r.labels=[];fcClose(false);fcOpen(h.querySelector('.fc'));const q=document.querySelector('.fc-ed .fc-srch input');q.value='Priority';q.dispatchEvent(new Event('input'));document.querySelector('.fc-create').click();",
   "protoSel": ".fc-ed",
   "storySel": ".fc-ed",
-  "mismatch": 0.04
+  "mismatch": 3.48
  },
  {
   "story": "molecules-labelform--empty-name",
   "setup": "const r=S.leads[0];fcSeed(r);Object.assign(r.f,{});const h=document.createElement('div');h.style.cssText='position:absolute;left:300px;top:150px;width:220px;padding:0 8px;box-sizing:content-box;background:#fff';h.innerHTML=fc(r,'labels');document.body.appendChild(h);fcOpen(h.querySelector('.fc'));r.labels=[];fcClose(false);fcOpen(h.querySelector('.fc'));document.querySelector('.fc-newl button').click();",
   "protoSel": ".fc-ed",
   "storySel": ".fc-ed",
-  "mismatch": 0.04
+  "mismatch": 3.25
  },
  {
   "story": "molecules-labelform--colour",
   "setup": "const r=S.leads[0];fcSeed(r);Object.assign(r.f,{});const h=document.createElement('div');h.style.cssText='position:absolute;left:300px;top:150px;width:220px;padding:0 8px;box-sizing:content-box;background:#fff';h.innerHTML=fc(r,'labels');document.body.appendChild(h);fcOpen(h.querySelector('.fc'));r.labels=[];fcClose(false);fcOpen(h.querySelector('.fc'));document.querySelector('.fc-newl button').click();const i=document.querySelector('[data-ln]');i.value='VIP';i.dispatchEvent(new Event('input'));document.querySelector('[data-sw=\"#14B8A6\"]').click();",
   "protoSel": ".fc-ed",
   "storySel": ".fc-ed",
-  "mismatch": 0.04
+  "mismatch": 2.97
  },
  {
   "story": "molecules-labelform--already-exists",
   "setup": "const r=S.leads[0];fcSeed(r);Object.assign(r.f,{});const h=document.createElement('div');h.style.cssText='position:absolute;left:300px;top:150px;width:220px;padding:0 8px;box-sizing:content-box;background:#fff';h.innerHTML=fc(r,'labels');document.body.appendChild(h);fcOpen(h.querySelector('.fc'));r.labels=[];fcClose(false);fcOpen(h.querySelector('.fc'));document.querySelector('.fc-newl button').click();const i=document.querySelector('[data-ln]');i.value='vip';i.dispatchEvent(new Event('input'));document.querySelector('[data-lok]').click();",
   "protoSel": ".fc-ed",
   "storySel": ".fc-ed",
-  "mismatch": 0.04
+  "mismatch": 2.76
  },
  {
   "story": "molecules-labelform--create-row",
   "setup": "const r=S.leads[0];fcSeed(r);Object.assign(r.f,{});const h=document.createElement('div');h.style.cssText='position:absolute;left:300px;top:150px;width:220px;padding:0 8px;box-sizing:content-box;background:#fff';h.innerHTML=fc(r,'labels');document.body.appendChild(h);fcOpen(h.querySelector('.fc'));r.labels=[];fcClose(false);fcOpen(h.querySelector('.fc'));const q=document.querySelector('.fc-ed .fc-srch input');q.value='Priority';q.dispatchEvent(new Event('input'));",
   "protoSel": ".fc-create",
   "storySel": ".fc-create",
-  "mismatch": 22.22,
+  "mismatch": 22.11,
   "note": "images identical; the story capture has a faint 1-px tint on the button edge (transition frame) that stretches the content crop, so size / mismatch read 22 %"
  },
  {
@@ -582,7 +582,7 @@
  {
   "story": "molecules-filedropzone--document-chosen",
   "proto": "`<div class=\"flex flex-col gap-4\" style=\"width:512px\">${(()=>{const f={name:'passport-scan.pdf',size:2411724},st={prog:-1,fail:false},busy=st.prog>=0&&st.prog<100;return `<div class=\"rounded-xl border ${st.fail?'border-red-300 bg-red-50':'border-primary-200'} p-3 flex items-center gap-3\"><span class=\"w-9 h-9 rounded-lg ${/\\.(jpe?g|png)$/i.test(f.name)?'bg-blue-100 text-blue-700':'bg-red-100 text-red-600'} inline-flex items-center justify-center text-[10px] font-bold shrink-0\">${(f.name.split('.').pop()||'').toUpperCase()}</span><div class=\"min-w-0 flex-1\"><div class=\"text-sm font-medium text-grey-1000 truncate\">${f.name}</div><div class=\"text-xs text-grey-600\">${f.size<104858?Math.max(1,Math.round(f.size/1024))+' KB':(f.size/1048576).toFixed(1)+' MB'}${st.fail?' · <span class=\"text-red-600\">Upload failed. Try again.</span>':''}</div>${busy?`<div class=\"h-1.5 rounded-full bg-primary-100 mt-1.5 overflow-hidden\"><div class=\"h-full bg-primary-1000 rounded-full transition-[width] duration-200\" style=\"width:${st.prog}%\"></div></div>`:''}</div>${busy?'':`<button class=\"btn btn-w h-8 px-2.5 !text-xs\" data-ubrowse>Replace</button><button class=\"iconbtn !w-8 !h-8 !rounded-lg\" data-uremove aria-label=\"Remove file\">${ic('x',14)}</button>`}</div>`})()}</div>`",
-  "mismatch": 0.05
+  "mismatch": 0.0
  },
  {
   "story": "molecules-filedropzone--document-uploading",
@@ -592,12 +592,12 @@
  {
   "story": "molecules-filedropzone--document-done",
   "proto": "`<div class=\"flex flex-col gap-4\" style=\"width:512px\">${(()=>{const f={name:'transcript.jpg',size:524288},st={prog:100,fail:false},busy=st.prog>=0&&st.prog<100;return `<div class=\"rounded-xl border ${st.fail?'border-red-300 bg-red-50':'border-primary-200'} p-3 flex items-center gap-3\"><span class=\"w-9 h-9 rounded-lg ${/\\.(jpe?g|png)$/i.test(f.name)?'bg-blue-100 text-blue-700':'bg-red-100 text-red-600'} inline-flex items-center justify-center text-[10px] font-bold shrink-0\">${(f.name.split('.').pop()||'').toUpperCase()}</span><div class=\"min-w-0 flex-1\"><div class=\"text-sm font-medium text-grey-1000 truncate\">${f.name}</div><div class=\"text-xs text-grey-600\">${f.size<104858?Math.max(1,Math.round(f.size/1024))+' KB':(f.size/1048576).toFixed(1)+' MB'}${st.fail?' · <span class=\"text-red-600\">Upload failed. Try again.</span>':''}</div>${busy?`<div class=\"h-1.5 rounded-full bg-primary-100 mt-1.5 overflow-hidden\"><div class=\"h-full bg-primary-1000 rounded-full transition-[width] duration-200\" style=\"width:${st.prog}%\"></div></div>`:''}</div>${busy?'':`<button class=\"btn btn-w h-8 px-2.5 !text-xs\" data-ubrowse>Replace</button><button class=\"iconbtn !w-8 !h-8 !rounded-lg\" data-uremove aria-label=\"Remove file\">${ic('x',14)}</button>`}</div>`})()}</div>`",
-  "mismatch": 0.05
+  "mismatch": 0.0
  },
  {
   "story": "molecules-filedropzone--document-failed",
   "proto": "`<div class=\"flex flex-col gap-4\" style=\"width:512px\">${(()=>{const f={name:'passport-scan.pdf',size:2411724},st={prog:-1,fail:true},busy=st.prog>=0&&st.prog<100;return `<div class=\"rounded-xl border ${st.fail?'border-red-300 bg-red-50':'border-primary-200'} p-3 flex items-center gap-3\"><span class=\"w-9 h-9 rounded-lg ${/\\.(jpe?g|png)$/i.test(f.name)?'bg-blue-100 text-blue-700':'bg-red-100 text-red-600'} inline-flex items-center justify-center text-[10px] font-bold shrink-0\">${(f.name.split('.').pop()||'').toUpperCase()}</span><div class=\"min-w-0 flex-1\"><div class=\"text-sm font-medium text-grey-1000 truncate\">${f.name}</div><div class=\"text-xs text-grey-600\">${f.size<104858?Math.max(1,Math.round(f.size/1024))+' KB':(f.size/1048576).toFixed(1)+' MB'}${st.fail?' · <span class=\"text-red-600\">Upload failed. Try again.</span>':''}</div>${busy?`<div class=\"h-1.5 rounded-full bg-primary-100 mt-1.5 overflow-hidden\"><div class=\"h-full bg-primary-1000 rounded-full transition-[width] duration-200\" style=\"width:${st.prog}%\"></div></div>`:''}</div>${busy?'':`<button class=\"btn btn-w h-8 px-2.5 !text-xs\" data-ubrowse>Replace</button><button class=\"iconbtn !w-8 !h-8 !rounded-lg\" data-uremove aria-label=\"Remove file\">${ic('x',14)}</button>`}</div>`})()}</div>`",
-  "mismatch": 0.05
+  "mismatch": 0.0
  },
  {
   "story": "molecules-filedropzone--images-empty",
@@ -607,6 +607,6 @@
  {
   "story": "molecules-filedropzone--images-chosen",
   "proto": "`<div style=\"width:512px\">${imgDrop({images:[{name:'campus.png',url:\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96'><rect width='96' height='96' fill='rgb(222,214,238)'/></svg>\"},{name:'assets.zip',zip:true}]})}</div>`",
-  "mismatch": 0.02
+  "mismatch": 0.0
  }
 ]

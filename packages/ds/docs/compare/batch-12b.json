@@ -5,7 +5,7 @@
   "protoSel": "#page .tbl-page .card > .tabrow",
   "storySel": ".tabrow",
   "wait": 1800,
-  "mismatch": null,
+  "mismatch": 0.0,
   "note": "tracker tab row (pstTabs)"
  },
  {
@@ -14,7 +14,7 @@
   "protoSel": "#page .tbl-page .card > .tabrow",
   "storySel": ".tabrow",
   "wait": 1800,
-  "mismatch": null,
+  "mismatch": 0.0,
   "note": "tracker tab row (pstTabs)"
  },
  {
@@ -23,7 +23,7 @@
   "protoSel": "#page .tbl-page .card > .tabrow",
   "storySel": ".tabrow",
   "wait": 1800,
-  "mismatch": null,
+  "mismatch": 0.0,
   "note": "tracker tab row (pstTabs)"
  },
  {
@@ -32,7 +32,7 @@
   "protoSel": "#page .tbl-page .card > .tabrow",
   "storySel": ".tabrow",
   "wait": 1800,
-  "mismatch": null,
+  "mismatch": 0.0,
   "note": "tracker tab row (pstTabs)"
  },
  {
@@ -41,7 +41,7 @@
   "protoSel": "#page .tbl-page .card > .tabrow",
   "storySel": ".tabrow",
   "wait": 1800,
-  "mismatch": null,
+  "mismatch": 0.0,
   "note": "tracker tab row (pstTabs)"
  },
  {
@@ -50,7 +50,7 @@
   "protoSel": "#page .tbl-page .card > .tabrow",
   "storySel": ".tabrow",
   "wait": 1800,
-  "mismatch": null,
+  "mismatch": 0.0,
   "note": "tracker tab row (pstTabs)"
  },
  {
@@ -59,7 +59,7 @@
   "protoSel": "#page .tbl-wrap",
   "storySel": ".tbl-wrap",
   "wait": 1800,
-  "mismatch": null,
+  "mismatch": 0.02,
   "note": "Active view, 2 withdrawal requests"
  },
  {
@@ -68,7 +68,7 @@
   "protoSel": "#page .tbl-wrap",
   "storySel": ".tbl-wrap",
   "wait": 1800,
-  "mismatch": null,
+  "mismatch": 0.01,
   "note": "Completed tab rows (sample statuses set on the same row ids)"
  },
  {
@@ -77,7 +77,7 @@
   "protoSel": "#page .tbl-wrap",
   "storySel": ".tbl-wrap",
   "wait": 1800,
-  "mismatch": null,
+  "mismatch": 0.0,
   "note": "Exited tab rows (sample statuses set on the same row ids)"
  },
  {
@@ -86,7 +86,7 @@
   "protoSel": "#page .tbl-wrap",
   "storySel": ".tbl-wrap",
   "wait": 1800,
-  "mismatch": null,
+  "mismatch": 0.04,
   "note": "Archived tab rows (sample statuses set on the same row ids)"
  },
  {
@@ -95,7 +95,7 @@
   "protoSel": ".pst-pop",
   "storySel": ".pst-pop",
   "wait": 3200,
-  "mismatch": null,
+  "mismatch": 0.0,
   "note": "⋮ menu of an Active row"
  },
  {
@@ -104,7 +104,7 @@
   "protoSel": ".pst-pop",
   "storySel": ".pst-pop",
   "wait": 3200,
-  "mismatch": null,
+  "mismatch": 0.0,
   "note": "menu opened from the row button"
  },
  {
@@ -113,7 +113,7 @@
   "protoSel": ".pst-pop",
   "storySel": ".pst-pop",
   "wait": 3200,
-  "mismatch": null,
+  "mismatch": 0.01,
   "note": "menu opened from the row button"
  },
  {
@@ -122,73 +122,73 @@
   "protoSel": ".pst-pop",
   "storySel": ".pst-pop",
   "wait": 3500,
-  "mismatch": null,
+  "mismatch": 0.02,
   "note": "menu opened from the row button"
  },
  {
   "story": "organisms-datatable-cells--name-participant-withdrawal-requested",
   "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:360px;table-layout:fixed\"><colgroup><col style=\"width:320px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${paxName({name:'Hana Adel',code:'#APP-2610125',pstat:'Active',wreq:{at:'23 Nov 2026',why:'I want to join next year instead.'}})}</td><td></td></tr></tbody></table></div>`",
-  "mismatch": null
+  "mismatch": 0.0
  },
  {
   "story": "organisms-datatable-cells--name-participant-completed",
   "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:360px;table-layout:fixed\"><colgroup><col style=\"width:320px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${paxName({name:'Hana Adel',code:'#APP-2610125',pstat:'Completed',done:{at:'20 Nov 2026',by:'Saeed Gamal'}})}</td><td></td></tr></tbody></table></div>`",
-  "mismatch": null
+  "mismatch": 0.0
  },
  {
   "story": "organisms-datatable-cells--name-participant-exited",
   "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:360px;table-layout:fixed\"><colgroup><col style=\"width:320px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${paxName({name:'Hana Adel',code:'#APP-2610125',pstat:'Exited',exit:{reason:'canceled',sub:'Rejected by the partner'}})}</td><td></td></tr></tbody></table></div>`",
-  "mismatch": null
+  "mismatch": 0.0
  },
  {
   "story": "organisms-datatable-cells--name-participant-exited-archived",
   "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:400px;table-layout:fixed\"><colgroup><col style=\"width:360px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${paxName({name:'Hana Adel',code:'#APP-2610125',pstat:'Exited',exit:{reason:'visa'},arch:true})}</td><td></td></tr></tbody></table></div>`",
-  "mismatch": null
+  "mismatch": 0.0
  },
  {
   "story": "organisms-datatable-cells--name-participant-status-hidden",
   "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:300px;table-layout:fixed\"><colgroup><col style=\"width:260px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${(S.pst={view:'Exited',arch:false},paxName({name:'Hana Adel',code:'#APP-2610125',pstat:'Exited',exit:{reason:'visa'}}))}</td><td></td></tr></tbody></table></div>`",
   "setup": "location.hash='#tracker'",
   "wait": 1800,
-  "mismatch": null,
+  "mismatch": 0.0,
   "note": "the tab hides the pill: needs the Tracker route (rb()) and the Exited view"
  },
  {
   "story": "organisms-datatable-cells--participant-status-active",
   "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:280px;table-layout:fixed\"><colgroup><col style=\"width:240px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${pstTag({id:'PXC',program:'Travel in Turkey',stage:'Profile',pstat:'Active'})}</td><td></td></tr></tbody></table></div>`",
-  "mismatch": null
+  "mismatch": 0.0
  },
  {
   "story": "organisms-datatable-cells--participant-status-withdrawal-requested",
   "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:280px;table-layout:fixed\"><colgroup><col style=\"width:240px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${pstTag({id:'PXC',program:'Travel in Turkey',stage:'Profile',pstat:'Active',wreq:{at:'23 Nov 2026',why:'I want to join next year instead.'}})}</td><td></td></tr></tbody></table></div>`",
-  "mismatch": null
+  "mismatch": 0.0
  },
  {
   "story": "organisms-datatable-cells--participant-status-completed",
   "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:280px;table-layout:fixed\"><colgroup><col style=\"width:240px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${pstTag({id:'PXC',program:'Travel in Turkey',stage:'Profile',pstat:'Completed',done:{at:'20 Nov 2026',by:'Saeed Gamal'}})}</td><td></td></tr></tbody></table></div>`",
-  "mismatch": null
+  "mismatch": 0.0
  },
  {
   "story": "organisms-datatable-cells--participant-status-exited",
   "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:280px;table-layout:fixed\"><colgroup><col style=\"width:240px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${pstTag({id:'PXC',program:'Travel in Turkey',stage:'Profile',pstat:'Exited',exit:{reason:'withdrawn',sub:'Stopped responding',at:'18 Nov 2026',by:'Saad Mohamed'}})}</td><td></td></tr></tbody></table></div>`",
-  "mismatch": null
+  "mismatch": 0.45
  },
  {
   "story": "organisms-datatable-cells--participant-status-exited-archived",
   "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:320px;table-layout:fixed\"><colgroup><col style=\"width:280px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${pstTag({id:'PXC',program:'Travel in Turkey',stage:'Profile',pstat:'Exited',arch:true,exit:{reason:'canceled',sub:'Rejected by the agency',at:'18 Nov 2026',by:'Saad Mohamed'}})}</td><td></td></tr></tbody></table></div>`",
-  "mismatch": null
+  "mismatch": 0.25
  },
  {
   "story": "organisms-datatable-cells--participant-status-completed-archived",
   "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:280px;table-layout:fixed\"><colgroup><col style=\"width:240px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${pstTag({id:'PXC',program:'Travel in Turkey',stage:'Profile',pstat:'Completed',arch:true,done:{at:'20 Nov 2026',by:'Saeed Gamal'}})}</td><td></td></tr></tbody></table></div>`",
-  "mismatch": null
+  "mismatch": 0.0
  },
  {
   "story": "organisms-datatable-cells--participant-status-menu-open",
   "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Completed',exit:null,done:{at:'20 Nov 2026',by:'Saeed Gamal'},arch:false,wreq:null});document.body.innerHTML='<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:280px;table-layout:fixed\"><colgroup><col style=\"width:240px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>'+pstTag(r)+'</td><td></td></tr></tbody></table></div>';document.body.classList.add('tnew');document.querySelector('.pst-tag').click();{const p=document.querySelector('.pst-pop');p.style.top=Math.round(parseFloat(p.style.top))+'px';}",
   "protoSel": ".pst-pop",
   "storySel": ".pst-pop",
-  "mismatch": null,
+  "mismatch": 3.95,
   "note": "status menu as opened from the cell"
  },
  {
@@ -196,7 +196,7 @@
   "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null},{pstat:'Active'});const a=document.createElement('button');a.style.cssText='position:fixed;left:40px;top:40px';a.textContent='x';document.body.appendChild(a);pstPop(a,r,{table:1,right:1});document.activeElement.blur();",
   "protoSel": ".pst-pop",
   "storySel": ".pst-pop",
-  "mismatch": null,
+  "mismatch": 0.19,
   "note": "status menu as opened from the cell"
  },
  {
@@ -204,7 +204,7 @@
   "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null},{pstat:'Completed',done:{at:'20 Nov 2026',by:'Saeed Gamal'}});const a=document.createElement('button');a.style.cssText='position:fixed;left:40px;top:40px';a.textContent='x';document.body.appendChild(a);pstPop(a,r,{table:1,right:1});document.activeElement.blur();",
   "protoSel": ".pst-pop",
   "storySel": ".pst-pop",
-  "mismatch": null,
+  "mismatch": 0.15,
   "note": "status menu as opened from the cell"
  },
  {
@@ -212,7 +212,7 @@
   "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null},{pstat:'Exited',exit:{reason:'withdrawn',sub:'Stopped responding',at:'18 Nov 2026',by:'Saad Mohamed'}});const a=document.createElement('button');a.style.cssText='position:fixed;left:40px;top:40px';a.textContent='x';document.body.appendChild(a);pstPop(a,r,{table:1,right:1});document.activeElement.blur();",
   "protoSel": ".pst-pop",
   "storySel": ".pst-pop",
-  "mismatch": null,
+  "mismatch": 0.11,
   "note": "status menu as opened from the cell"
  },
  {
@@ -220,13 +220,13 @@
   "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null},{pstat:'Exited',arch:true,exit:{reason:'withdrawn',sub:'Stopped responding',at:'18 Nov 2026',by:'Saad Mohamed'}});const a=document.createElement('button');a.style.cssText='position:fixed;left:40px;top:40px';a.textContent='x';document.body.appendChild(a);pstPop(a,r,{table:1,right:1});document.activeElement.blur();",
   "protoSel": ".pst-pop",
   "storySel": ".pst-pop",
-  "mismatch": null,
+  "mismatch": 0.14,
   "note": "status menu as opened from the cell"
  },
  {
   "story": "organisms-datatable-cells--participant-actions-closed",
   "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:150px;table-layout:fixed\"><colgroup><col style=\"width:150px\"></colgroup><tbody><tr><td>${actPax('L1')}</td></tr></tbody></table></div>`",
-  "mismatch": null,
+  "mismatch": 0.0,
   "note": "actPax"
  },
  {
@@ -235,7 +235,7 @@
   "protoSel": ".ntf",
   "storySel": ".ntf",
   "wait": 1500,
-  "mismatch": null
+  "mismatch": 0.04
  },
  {
   "story": "organisms-notificationspanel--tasks",
@@ -243,7 +243,7 @@
   "protoSel": ".ntf",
   "storySel": ".ntf",
   "wait": 1500,
-  "mismatch": null
+  "mismatch": 0.26
  },
  {
   "story": "organisms-notificationspanel--withdrawals",
@@ -251,7 +251,7 @@
   "protoSel": ".ntf",
   "storySel": ".ntf",
   "wait": 1500,
-  "mismatch": null
+  "mismatch": 0.27
  },
  {
   "story": "organisms-notificationspanel--tasks-empty",
@@ -259,7 +259,7 @@
   "protoSel": ".ntf",
   "storySel": ".ntf",
   "wait": 1500,
-  "mismatch": null
+  "mismatch": 0.15
  },
  {
   "story": "organisms-notificationspanel--withdrawals-empty",
@@ -267,7 +267,7 @@
   "protoSel": ".ntf",
   "storySel": ".ntf",
   "wait": 1500,
-  "mismatch": null
+  "mismatch": 0.2
  },
  {
   "story": "organisms-notificationspanel--mark-all-disabled",
@@ -275,7 +275,7 @@
   "protoSel": ".ntf",
   "storySel": ".ntf",
   "wait": 1500,
-  "mismatch": null
+  "mismatch": 0.02
  },
  {
   "story": "organisms-notificationspanel--empty",
@@ -283,7 +283,7 @@
   "protoSel": ".ntf",
   "storySel": ".ntf",
   "wait": 1500,
-  "mismatch": null
+  "mismatch": 0.02
  },
  {
   "story": "organisms-statusbar--bell-tasks",
@@ -291,7 +291,7 @@
   "protoSel": "#statusbar",
   "storySel": "#statusbar",
   "wait": 1800,
-  "mismatch": null
+  "mismatch": 0.21
  },
  {
   "story": "organisms-statusbar--bell-withdrawals",
@@ -299,7 +299,7 @@
   "protoSel": "#statusbar",
   "storySel": "#statusbar",
   "wait": 1800,
-  "mismatch": null
+  "mismatch": 0.21
  },
  {
   "story": "organisms-statusbar--bell-nothing-waiting",
@@ -307,7 +307,7 @@
   "protoSel": "#statusbar",
   "storySel": "#statusbar",
   "wait": 1800,
-  "mismatch": null
+  "mismatch": 0.22
  },
  {
   "story": "organisms-statusbar--bell-reduced-motion",
@@ -315,6 +315,6 @@
   "protoSel": "#statusbar",
   "storySel": "#statusbar",
   "wait": 1800,
-  "mismatch": null
+  "mismatch": 0.38
  }
 ]

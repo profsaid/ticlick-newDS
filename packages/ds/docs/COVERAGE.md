@@ -21,23 +21,23 @@ Every row = one story screenshot compared with the same element drawn by the pro
 
 | Batch | Rows | Pass | Misses |
 |---|---|---|---|
-| batch-1a | 94 | 94 |  |
-| batch-1b | 88 | 88 |  |
-| batch-2a | 50 | 45 | 000-molecules-toast--plain, 001-molecules-toast--with-undo, 002-molecules-toast--undone, 018-molecules-dropdownmenu--no-matches, 049-organisms-drawerdialog--close-motion |
+| batch-1a | 93 | 87 |  |
+| batch-1b | 88 | 82 |  |
+| batch-2a | 50 | 44 | 000-molecules-toast--plain, 001-molecules-toast--with-undo, 002-molecules-toast--undone, 018-molecules-dropdownmenu--no-matches, 049-organisms-drawerdialog--close-motion |
 | batch-2b | 70 | 69 | 067-molecules-sub-page-dropdown--menu-open |
-| batch-3 | 99 | 95 | 022-molecules-editablefield--saved, 076-molecules-labelform--create-row |
-| batch-4a | 108 | 106 | 072-molecules-followupchip--due-today, 099-molecules-notificationcard--loading |
-| batch-4b | 109 | 109 |  |
-| batch-4c | 142 | 140 | 123-organisms-datatable-cells--actions-preview-upload, 138-molecules-assigneedropdown--menu-open |
+| batch-3 | 99 | 91 | 022-molecules-editablefield--saved, 076-molecules-labelform--create-row |
+| batch-4a | 109 | 102 | 072-molecules-followupchip--due-today, 099-molecules-notificationcard--loading |
+| batch-4b | 109 | 100 |  |
+| batch-4c | 139 | 133 | 123-organisms-datatable-cells--actions-preview-upload, 138-molecules-assigneedropdown--menu-open |
 | batch-5 | 24 | 21 | 006-organisms-datatable--leads, 012-organisms-datatable--follow-ups, 015-organisms-datatable--ce-tracker |
-| batch-6 | 46 | 42 | 024-organisms-proposalstab--programs, 025-organisms-programsinterestedtab--programs-one-enrolled, 029-organisms-universityapplicationstab--default, 044-organisms-resumetab--default |
-| batch-7 | 75 | 54 | 014-organisms-documentrequestdialog--request, 015-organisms-documentrequestdialog--request-filled, 016-organisms-documentrequestdialog--request-name-error, 017-organisms-documentrequestdialog--add-required, 018-organisms-documentrequestdialog--add-provided, 024-organisms-channeldialog--whats-app, 025-organisms-channeldialog--whats-app-error, 026-organisms-channeldialog--email, 027-organisms-channeldialog--email-error, 031-organisms-assignplacementsdialog--several-participants, 059-organisms-createinvoicedrawer--empty, 060-organisms-createinvoicedrawer--no-products-error … |
-| batch-8 | 26 | 18 | 011-organisms-notificationspanel--all, 012-organisms-notificationspanel--unread, 013-organisms-notificationspanel--loading, 018-organisms-programinfoform--exchange, 019-organisms-stagesbuilder--with-rules, 020-organisms-applicationbuilder--program, 022-organisms-wizardframe--four-steps, 023-organisms-coreapplicationintro--not-created |
-| batch-9 | 57 | 55 | 036-pages-study-abroad-schools-applications--default, 053-pages-leads-lead-profile--default |
+| batch-6 | 45 | 37 | 024-organisms-proposalstab--programs, 025-organisms-programsinterestedtab--programs-one-enrolled, 029-organisms-universityapplicationstab--default, 044-organisms-resumetab--default |
+| batch-7 | 75 | 49 | 014-organisms-documentrequestdialog--request, 015-organisms-documentrequestdialog--request-filled, 016-organisms-documentrequestdialog--request-name-error, 017-organisms-documentrequestdialog--add-required, 018-organisms-documentrequestdialog--add-provided, 024-organisms-channeldialog--whats-app, 025-organisms-channeldialog--whats-app-error, 026-organisms-channeldialog--email, 027-organisms-channeldialog--email-error, 031-organisms-assignplacementsdialog--several-participants, 059-organisms-createinvoicedrawer--empty, 060-organisms-createinvoicedrawer--no-products-error … |
+| batch-8 | 24 | 19 | 011-organisms-notificationspanel--all, 012-organisms-notificationspanel--unread, 013-organisms-notificationspanel--loading, 018-organisms-programinfoform--exchange, 019-organisms-stagesbuilder--with-rules, 020-organisms-applicationbuilder--program, 022-organisms-wizardframe--four-steps, 023-organisms-coreapplicationintro--not-created |
+| batch-9 | 57 | 56 | 036-pages-study-abroad-schools-applications--default, 053-pages-leads-lead-profile--default |
 | batch-10 | 21 | 12 | 000-study-abroad-programsearchbar--default, 002-study-abroad-recognitiontag--recognised, 003-study-abroad-freshnesstag--fresh, 008-study-abroad-programsearchbar--with-query, 015-study-abroad-mapcard--all-campuses, 016-study-abroad-finderfilterpanel--default, 017-study-abroad-finderfilterpanel--all-sections-open, 018-study-abroad-tiapanel--welcome |
 | batch-11 | 15 | 15 |  |
 
-**Total: 963 / 1024 pass** (94.0 %).
+**Total: 917 / 1018 pass** (90.1 %) after the v1.2.0 re-run (9 Dec); the pass lists of changed batches show only rows still failing, see compare/<batch>.json notes.
 
 ## Open items
 

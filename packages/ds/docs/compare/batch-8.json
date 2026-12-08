@@ -4,35 +4,40 @@
   "setup": "location.hash='#applications'",
   "protoSel": "#sidemenu",
   "storySel": "#sidemenu",
-  "wait": 1800
+  "wait": 1800,
+  "mismatch": 0.73
  },
  {
   "story": "organisms-sidemenu--collapsed",
   "setup": "location.hash='#applications';document.getElementById('menu-toggle').click()",
   "protoSel": "#sidemenu",
   "storySel": "#sidemenu",
-  "wait": 1800
+  "wait": 1800,
+  "mismatch": 0.0
  },
  {
   "story": "organisms-sidemenu--active-link",
   "setup": "location.hash='#leads'",
   "protoSel": "#sidemenu",
   "storySel": "#sidemenu",
-  "wait": 1800
+  "wait": 1800,
+  "mismatch": 0.73
  },
  {
   "story": "organisms-sidemenu--dashboard",
   "setup": "location.hash='#dashboard'",
   "protoSel": "#sidemenu",
   "storySel": "#sidemenu",
-  "wait": 1800
+  "wait": 1800,
+  "mismatch": 0.73
  },
  {
   "story": "organisms-sidemenu--account-open",
   "setup": "location.hash='#applications';document.querySelector('#side-user button').click()",
   "protoSel": "#sidemenu",
   "storySel": "#sidemenu",
-  "wait": 1800
+  "wait": 1800,
+  "mismatch": 0.74
  },
  {
   "story": "organisms-statusbar--default",
@@ -40,7 +45,8 @@
   "protoSel": "#statusbar",
   "storySel": "#statusbar",
   "wait": 1800,
-  "note": "v1.1.0: bell with badge (first phase), Tasks icon removed from the header"
+  "note": "v1.1.0: bell with badge (first phase), Tasks icon removed from the header",
+  "mismatch": 0.21
  },
  {
   "story": "organisms-statusbar--sub-page-dropdown",
@@ -48,7 +54,8 @@
   "protoSel": "#statusbar",
   "storySel": "#statusbar",
   "wait": 1800,
-  "note": "v1.1.0: bell with badge (first phase), Tasks icon removed from the header"
+  "note": "v1.1.0: bell with badge (first phase), Tasks icon removed from the header",
+  "mismatch": 1.75
  },
  {
   "story": "organisms-statusbar--notifications-open",
@@ -56,26 +63,30 @@
   "protoSel": "#statusbar",
   "storySel": "#statusbar",
   "wait": 1800,
-  "note": "v1.1.0: bell with badge (first phase), Tasks icon removed from the header"
+  "note": "v1.1.0: bell with badge (first phase), Tasks icon removed from the header",
+  "mismatch": 1.18
  },
  {
   "story": "organisms-appshell--default",
   "setup": "location.hash='#leads';document.querySelector('#page').innerHTML='<div class=\"p-6 text-sm text-grey-700\">Page content goes in <code>&lt;main id=&quot;page&quot;&gt;</code>.</div>'",
   "protoSel": "body > div.flex",
   "storySel": "#storybook-root > *",
-  "wait": 1800
+  "wait": 1800,
+  "mismatch": 0.14
  },
  {
   "story": "organisms-usermenu--default",
   "setup": "userPop(document.querySelector('#side-user button'))",
   "protoSel": ".pop2",
-  "storySel": ".pop2"
+  "storySel": ".pop2",
+  "mismatch": 1.87
  },
  {
   "story": "organisms-usermenu--second-organization",
   "setup": "S.org=1;userPop(document.querySelector('#side-user button'))",
   "protoSel": ".pop2",
-  "storySel": ".pop2"
+  "storySel": ".pop2",
+  "mismatch": 1.16
  },
  {
   "story": "organisms-notificationspanel--loading",
@@ -83,25 +94,29 @@
   "protoSel": ".ntf",
   "storySel": ".ntf",
   "wait": 100,
-  "note": "skeleton held by pausing the 450 ms load timer · v1.1.0: new tabs row and header; the \"All\" / \"Unread\" stories were replaced by Notifications / Tasks / Withdrawals (batch-12b)"
+  "note": "skeleton held by pausing the 450 ms load timer · v1.1.0: new tabs row and header; the \"All\" / \"Unread\" stories were replaced by Notifications / Tasks / Withdrawals (batch-12b)",
+  "mismatch": 0.04
  },
  {
   "story": "organisms-commandpalette--default",
   "setup": "openCmdk()",
   "protoSel": "#layer [role=dialog]",
-  "storySel": "[role=dialog]"
+  "storySel": "[role=dialog]",
+  "mismatch": 0.0
  },
  {
   "story": "organisms-commandpalette--no-results",
   "setup": "openCmdk();const q=document.querySelector('[data-cmdq]');q.value='zzz';q.dispatchEvent(new Event('input'))",
   "protoSel": "#layer [role=dialog]",
-  "storySel": "[role=dialog]"
+  "storySel": "[role=dialog]",
+  "mismatch": 0.01
  },
  {
   "story": "organisms-commandpalette--pages-only",
   "setup": "openCmdk();const q=document.querySelector('[data-cmdq]');q.value='tracker';q.dispatchEvent(new Event('input'))",
   "protoSel": "#layer [role=dialog]",
-  "storySel": "[role=dialog]"
+  "storySel": "[role=dialog]",
+  "mismatch": 0.01
  },
  {
   "story": "organisms-kanbanboard--default",
@@ -109,58 +124,67 @@
   "protoSel": ".kb-board",
   "storySel": ".kb-board",
   "wait": 1800,
-  "note": "v1.1.0: Kanban lists Active participants only (kbBoard); sample regenerated from the prototype"
+  "note": "v1.1.0: Kanban lists Active participants only (kbBoard); sample regenerated from the prototype",
+  "mismatch": 0.0
  },
  {
   "story": "organisms-programinfoform--exchange",
   "setup": "resetWiz();location.hash='#create/info';setTimeout(()=>{document.getElementById('sidemenu').style.visibility='hidden';document.getElementById('statusbar').style.visibility='hidden';document.querySelectorAll('body>div,body>div>div:last-child,#page,#page>div,#wiz-scroll').forEach(e=>{e.style.overflow='visible';e.style.height='auto';e.style.maxHeight='none';e.style.background='#fff'})},900)",
   "protoSel": "#wiz-scroll > div",
   "storySel": "#storybook-root > *",
-  "wait": 2400
+  "wait": 2400,
+  "mismatch": 1.39
  },
  {
   "story": "organisms-stagesbuilder--with-rules",
   "setup": "resetWiz();location.hash='#create/stages';setTimeout(()=>{document.getElementById('sidemenu').style.visibility='hidden';document.getElementById('statusbar').style.visibility='hidden';document.querySelectorAll('body>div,body>div>div:last-child,#page,#page>div,#wiz-scroll').forEach(e=>{e.style.overflow='visible';e.style.height='auto';e.style.maxHeight='none';e.style.background='#fff'})},900)",
   "protoSel": "#wiz-scroll > div",
-  "wait": 2400
+  "wait": 2400,
+  "mismatch": 1.83
  },
  {
   "story": "organisms-applicationbuilder--program",
   "setup": "resetWiz();location.hash='#create/application';setTimeout(()=>{document.getElementById('sidemenu').style.visibility='hidden';document.getElementById('statusbar').style.visibility='hidden';document.querySelectorAll('body>div,body>div>div:last-child,#page,#page>div,#wiz-scroll').forEach(e=>{e.style.overflow='visible';e.style.height='auto';e.style.maxHeight='none';e.style.background='#fff'})},900)",
   "protoSel": "#wiz-scroll > div",
-  "wait": 2400
+  "wait": 2400,
+  "mismatch": 1.98
  },
  {
   "story": "organisms-documentsbuilder--custom-selected",
   "setup": "resetWiz();location.hash='#create/documents';setTimeout(()=>{document.getElementById('sidemenu').style.visibility='hidden';document.getElementById('statusbar').style.visibility='hidden';document.querySelectorAll('body>div,body>div>div:last-child,#page,#page>div,#wiz-scroll').forEach(e=>{e.style.overflow='visible';e.style.height='auto';e.style.maxHeight='none';e.style.background='#fff'})},900)",
   "protoSel": "#wiz-scroll > div",
-  "wait": 2400
+  "wait": 2400,
+  "mismatch": 0.0
  },
  {
   "story": "organisms-wizardframe--four-steps",
   "setup": "resetWiz();location.hash='#create/stages'",
   "protoSel": "#page > div",
   "wait": 1800,
-  "note": "not like for like: the live frame grows with the Stages step body (939 px); the story body is a placeholder. Header, stepper and footer markup checked on the side image"
+  "note": "not like for like: the live frame grows with the Stages step body (939 px); the story body is a placeholder. Header, stepper and footer markup checked on the side image",
+  "mismatch": 4.81
  },
  {
   "story": "organisms-coreapplicationintro--not-created",
   "setup": "location.hash='#core/creation'",
   "protoSel": "#page > div",
   "wait": 1800,
-  "note": "prototype's extra 'Prototype only: fill with sample data' link under the empty-state button is not built"
+  "note": "prototype's extra 'Prototype only: fill with sample data' link under the empty-state button is not built",
+  "mismatch": 0.18
  },
  {
   "story": "organisms-templatedialog--preview",
   "setup": "tplOpen('Education Information')",
   "protoSel": "#layer aside",
   "storySel": "[role=dialog]",
-  "wait": 800
+  "wait": 800,
+  "mismatch": 0.01
  },
  {
   "story": "organisms-templatedialog--add-section",
   "setup": "addSecModal()",
   "protoSel": "#layer .modal",
-  "storySel": ".modal"
+  "storySel": ".modal",
+  "mismatch": 1.77
  }
 ]

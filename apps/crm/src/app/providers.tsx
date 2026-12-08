@@ -4,6 +4,7 @@ import { ApiContext, createMockApi, mockModeFromUrl, type TiclickApi } from '@cr
 import { FLAGS, flagsFromUrl, type FlagKey } from './flags';
 import { sessionFromUrl, type Session } from './session';
 import { can, type Permission } from './permissions';
+import { TiaProvider } from '@crm/features/tia/TiaProvider';
 
 const SessionContext = createContext<Session | null>(null);
 const FlagsContext = createContext<Record<FlagKey, boolean>>({ ...FLAGS });
@@ -46,3 +47,8 @@ export function useSession(): Session {
 export const useFlags = () => useContext(FlagsContext);
 export const useFlag = (flag: FlagKey) => !!useContext(FlagsContext)[flag];
 export const useCan = (permission: Permission) => can(useSession().user.role, permission);
+
+/** Ask Tia needs the router (it navigates and reads the route), so it is mounted inside it: `app/router.tsx` wraps the routes in this. */
+export function WithAskTia({ children }: { children: ReactNode }) {
+  return <TiaProvider userName={useSession().user.name}>{children}</TiaProvider>;
+}

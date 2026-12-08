@@ -87,11 +87,11 @@ export function ChannelDialog({
         <div className="rounded-xl bg-grey-50 px-3 py-2 text-sm text-grey-900 -mt-2">{mail ? email : whatsapp}</div>
         {mail ? (
           <label className="text-sm font-medium text-grey-900">Subject <span className="text-red-600">*</span>
-            <input className="inp mt-1.5" maxLength={120} placeholder="Subject" value={subject} onChange={(e) => setSubject(e.target.value)} />
+            <input className="inp mt-1.5" autoFocus maxLength={120} placeholder="Subject" value={subject} onChange={(e) => setSubject(e.target.value)} />
           </label>
         ) : null}
         <label className="text-sm font-medium text-grey-900">Message <span className="text-red-600">*</span>
-          <textarea className="inp !h-32 py-2 mt-1.5" placeholder={`Hi ${first}, …`} value={message} onChange={(e) => setMessage(e.target.value)} />
+          <textarea className="inp !h-32 py-2 mt-1.5" autoFocus={!mail} placeholder={`Hi ${first}, …`} value={message} onChange={(e) => setMessage(e.target.value)} />
         </label>
         <div role="alert" className="text-xs text-red-600 min-h-[16px]">{err}</div>
       </div>

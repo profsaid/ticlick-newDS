@@ -25,7 +25,7 @@ export function DashboardPage({ route = 'dashboard', menuCollapsed, tabs, value,
   return (
     <PageFrame route={route} menuCollapsed={menuCollapsed}>
       <div className="p-6 pb-8">
-        <Tabs tabs={tabs} value={value} onChange={onChange} />
+        <Tabs tabs={tabs} value={value} onChange={onChange} autoIcons={false} />
         <h2 className="text-xl font-medium text-grey-1000 mb-4">{heading ?? `${value} Dashboard`}{beta && <> <Tag tone="secondary" size="sm" className="align-middle">Beta</Tag></>}</h2>
         {children}
       </div>

@@ -47,7 +47,7 @@ const Pre = () => (
 const Page = ({ tab: first }: { tab: string }) => {
   const [tab, setTab] = useState(first);
   const body = tab === 'Organization Info' ? <Org /> : tab === 'Integration' ? <Integration /> : tab === 'Brand Theme' ? <BrandLink /> : <Empty tab={tab} />;
-  return <SettingsPage pre={<Pre />} tabs={<Tabs tabs={TABS} value={tab} onChange={setTab} />}>{body}</SettingsPage>;
+  return <SettingsPage pre={<Pre />} tabs={<Tabs tabs={TABS} value={tab} onChange={setTab} autoIcons={false} />}>{body}</SettingsPage>;
 };
 
 /** `#settings` — `pgSettings`, Organization Info tab. */

@@ -14,7 +14,7 @@ export const Default = () => (
       route="leads/follow-ups"
       dashboardToggle
       statsOpen={false}
-      tabs={<Tabs value="leads/follow-ups" tabs={[{ label: 'Leads', value: 'leads', count: '1,385' }, { label: 'Follow-ups', value: 'leads/follow-ups', count: 800 }]}><PillTabs variant="chip" value="Unresolved" tabs={[{ label: 'Unresolved', count: 700 }, { label: 'Resolved', count: 100 }]} /></Tabs>}
+      tabs={<Tabs value="leads/follow-ups" tabs={[{ label: 'Leads', value: 'leads', count: '1385' }, { label: 'Follow-ups', value: 'leads/follow-ups', count: 800 }]}><PillTabs variant="chip" value="Unresolved" tabs={[{ label: 'Unresolved', count: 700 }, { label: 'Resolved', count: 100 }]} /></Tabs>}
     >
       <Card className="mt-4 overflow-hidden">
         <TableToolbar variant="leads" showAdd={false} />

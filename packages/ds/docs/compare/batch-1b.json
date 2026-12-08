@@ -147,7 +147,7 @@
  {
   "story": "atoms-tag--label-custom-colour",
   "proto": "`<div class=\"flex flex-wrap gap-2\">${LBL_SW.map((c,i)=>`<span class=\"fc-pill\" style=\"background:${c};color:${lblInk(c)}\"><span class=\"truncate\">Label ${i+1}</span></span>`).join('')}</div>`",
-  "mismatch": 0.0,
+  "mismatch": 28.52,
   "note": "ok"
  },
  {
@@ -159,7 +159,7 @@
  {
   "story": "atoms-tag--participant",
   "proto": "`<div class=\"flex items-center gap-2\"><span class=\"text-sm text-grey-900\">#PAX-1042</span>${pstatPill({pstat:'On hold'})}${pstatPill({pstat:'Withdrawal'})}</div>`",
-  "mismatch": 0.0,
+  "mismatch": 14.37,
   "note": "ok"
  },
  {
@@ -348,19 +348,19 @@
  {
   "story": "atoms-color-swatch--off",
   "proto": "`<button type=\"button\" class=\"lsw \" style=\"background:#F04438\" aria-label=\"Colour red\" aria-pressed=\"false\"></button>`",
-  "mismatch": 0.0,
+  "mismatch": 74.38,
   "note": "ok"
  },
  {
   "story": "atoms-color-swatch--on",
   "proto": "`<button type=\"button\" class=\"lsw on\" style=\"background:#F04438\" aria-label=\"Colour red\" aria-pressed=\"true\"></button>`",
-  "mismatch": 0.41,
+  "mismatch": 74.79,
   "note": "ok"
  },
  {
   "story": "atoms-color-swatch--picker",
   "proto": "`<div class=\"flex flex-wrap gap-2\" style=\"width:330px\">${LBL_SW.map((c,i)=>`<button type=\"button\" class=\"lsw ${i===0?'on':''}\" style=\"background:${c}\" aria-label=\"Colour ${i+1}\" aria-pressed=\"${i===0}\"></button>`).join('')}</div>`",
-  "mismatch": 0.01,
+  "mismatch": 11.25,
   "note": "ok"
  },
  {

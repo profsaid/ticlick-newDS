@@ -71,12 +71,12 @@
  {
   "story": "molecules-banner--success-approved",
   "proto": "`<div style=\"width:720px\"><div class=\"rounded-xl bg-green-50 border border-green-100 px-4 py-3 mb-4 flex items-center gap-3\">${ic('tickCircle',20,'#0E9F6E')}<div class=\"flex-1 text-sm\"><div class=\"font-medium text-green-800\">Approved by Saeed Gamal · 5 days ago</div><div class=\"text-green-800/80\">All 3 school applications are approved, and any the student adds later with the same application.</div></div><button class=\"btn btn-w h-9 px-3 !text-sm\">Revoke approval</button></div></div>`",
-  "mismatch": 0.0
+  "mismatch": 0.9
  },
  {
   "story": "molecules-banner--danger-rejected",
   "proto": "`<div style=\"width:720px\"><div class=\"rounded-xl bg-red-50 border border-red-100 px-4 py-3 mb-4 flex items-center gap-3\">${ic('closeC',20,'#E02424')}<div class=\"flex-1 text-sm\"><div class=\"font-medium text-red-700\">Rejected by Saeed Gamal · 3 days ago</div><div class=\"text-grey-800\">Does not meet requirements</div></div><button class=\"btn btn-w h-9 px-3 !text-sm\">Reopen review</button></div></div>`",
-  "mismatch": 0.0
+  "mismatch": 1.0
  },
  {
   "story": "molecules-banner--danger-alert",

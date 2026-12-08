@@ -7,6 +7,7 @@ Registry keys are namespaced by source:
   vx:<name>   Vuesax stroke set (prototype `VX`, drawn by vx())
   tc:<name>   Ticlick iconset, linear (prototype `TCL`, tci())
   tcb:<name>  Ticlick iconset, bold (prototype `TCB`, tci(..., bold))
+  mb:<name>   Vuesax bold icons of the active side-menu item (prototype `MB`, miB())
   fg:<name>   chat icons (prototype `FGI`, fgi())
   ft:<name>   field-type icons (prototype `FC_ICO`, fcIcon())
   p:<name>    legacy fallback set (prototype `P`, icOld()) — only names not covered above
@@ -28,6 +29,7 @@ JS = r"""
   Object.keys(VX).forEach(n => add('vx:' + n, vx(n, 24)));
   Object.keys(TCL).forEach(n => add('tc:' + n, tci(n, 24)));
   Object.keys(TCB).forEach(n => add('tcb:' + n, tci(n, 24, 'currentColor', true)));
+  Object.keys(MB).forEach(n => add('mb:' + n, miB(n, 24)));
   Object.keys(FGI).forEach(n => add('fg:' + n, fgi(n, 24)));
   Object.keys(FC_ICO).forEach(n => add('ft:' + n, fcIcon(n, 24)));
   Object.keys(P).forEach(n => add('p:' + n, icOld(n, 24)));

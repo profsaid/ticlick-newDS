@@ -19,7 +19,7 @@ const Table = () => (
     <T<LeadRow> variant="page" columns={LEAD_COLUMNS} rows={LEADS} />
   </Card>
 );
-const Tabs2 = <Tabs value="leads" tabs={[{ label: 'Leads', value: 'leads', count: '1,385' }, { label: 'Follow-ups', value: 'leads/follow-ups', count: 800 }]} />;
+const Tabs2 = <Tabs value="leads" tabs={[{ label: 'Leads', value: 'leads', count: '1385' }, { label: 'Follow-ups', value: 'leads/follow-ups', count: 800 }]} />;
 const Kpis = (
   <div className="grid grid-cols-4 gap-4">
     <StatCard label="Total Leads" value="1,385" icon="vx:profile-2user" />

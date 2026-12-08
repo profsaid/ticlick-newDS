@@ -8,7 +8,7 @@ Source: embedded app in `scripts/ref/proto-src.html`, mounted in the shadow root
 | programcard--default | 0.02% | same |  |
 | recognitiontag--recognised | 7.9% | same | Tiny element (about 100 x 24 px): 7.9% comes from sub-pixel position and approximated flag colours. Same tag inside a full card matches at 0.02%. |
 | freshnesstag--fresh | 8.51% | same | Tiny element: sub-pixel position, and the dot colour is mapped to the nearest token. Inside a full card it matches at 0.02%. |
-| freshnesstag--outdated | None% | same | Tiny element: sub-pixel position, and the dot colour is mapped to the nearest token. Inside a full card it matches at 0.02%. |
+| freshnesstag--outdated | not measurable | same | The first 10 finder cards of v1.2.0 data show no Outdated tag, so the prototype element does not exist. See freshnesstag--fresh. |
 | eligibilitychip--check-eligibility | 0.0% | same |  |
 | numstepper--default | 0.45% | same |  |
 | rangeslider--any | 0.0% | same |  |
@@ -33,3 +33,14 @@ Source: embedded app in `scripts/ref/proto-src.html`, mounted in the shadow root
 - Tia avatar is an image, not the 3D engine.
 - Colours with no token were mapped to the nearest token.
 - Stories not compared (no way to reach them without UI clicks): GlobalSearch, TiaModal, TiaSearching, ProposalView, ProposalBuilderForm, AddSchoolMenu, AddSchoolsDrawer, SchoolAgreement, VisibilityStep, ReportDialog, StartApplicationDialog, CrmProposalCard, ProgramHeaderCard, IntakesTable, RequirementsCard, CountryCard, SchoolRow, EligibilityChip (other states), Outdated freshness.
+
+## Pages (rows in compare/batch-9.json)
+
+| Story | Mismatch | Size |
+|---|---|---|
+| program-finder--default | 0.77% | same |
+| program-finder--with-query | 0.75% | same |
+| program-finder--filters-applied | 0.91% | same |
+| catalog-setup--default | 0.90% | same |
+
+Component rows: 12 of 21 within 2% and same size (unchanged from before).

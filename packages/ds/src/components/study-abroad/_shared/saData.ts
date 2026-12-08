@@ -296,3 +296,18 @@ export function compareRows(ps: Program[], st: EligStudent | null): CompareRow[]
   if (st) rows.push({ k: 'Eligibility · ' + st.name.split(' ')[0], elig: ps.map((p) => eligibility(p, st)), vals: ps.map((p) => eligibility(p, st).k), diff: new Set(ps.map((p) => eligibility(p, st).k)).size > 1 });
   return rows;
 }
+
+/** Replaces the app's school, program and student lists with the ones the data layer delivers (the Finder and Catalog pages show the whole 100-school list of the prototype, not only the 27 hand-written schools). Helpers such as `eligibility` and `yearlyCost` read these registries. */
+export function registerSaCatalog(data: { schools: School[]; programs: Program[]; students?: Student[] }): void {
+  SCHOOLS.splice(0, SCHOOLS.length, ...data.schools);
+  for (const k of Object.keys(SCHOOL)) delete SCHOOL[k];
+  SCHOOLS.forEach((s) => { SCHOOL[s.id] = s; });
+  PROGRAMS.splice(0, PROGRAMS.length, ...data.programs);
+  for (const k of Object.keys(PROGRAM)) delete PROGRAM[k];
+  PROGRAMS.forEach((p) => { PROGRAM[p.id] = p; });
+  if (data.students) {
+    STUDENTS.splice(0, STUDENTS.length, ...data.students);
+    for (const k of Object.keys(STUDENT)) delete STUDENT[k];
+    STUDENTS.forEach((s) => { STUDENT[s.id] = s; });
+  }
+}

@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { TypeText } from '../TypeText';
 import { EligibilityChip } from '../EligibilityChip';
 import { SaLogo } from '../_shared/SaLogo';
 import type { Eligibility, School } from '../_shared/saData';
@@ -28,6 +29,10 @@ export interface TiaMessage {
   steps?: string[];
   /** Tia's text. */
   text?: string;
+  /** Tia's question or answer, typed out when the panel has `typing` on. */
+  reply?: string;
+  /** The message is leaving (fades out before the next question). */
+  leaving?: boolean;
   /** Matching programs shown as cards. */
   results?: TiaResult[];
   /** Total shown on the "Show all" button. */
@@ -54,6 +59,16 @@ export interface TiaPanelProps {
   onShowAll?: () => void;
   /** Draw in the story frame instead of fixed to the right edge. */
   inline?: boolean;
+  /** Type the greeting and replies out (the Tia kit's `TypeText`) and fade the welcome content in after 1.5 s. Off: text is shown final. */
+  typing?: boolean;
+  /** Called by the call-to-action button of a message (its label). */
+  onAction?: (label: string) => void;
+  /** Tia is helping: the panel background shifts colour (aurora). */
+  working?: boolean;
+  /** Phase of Tia's work (`asking`, `doing`, `success`): the aurora speeds up while she searches. */
+  phase?: string;
+  /** Distance from the top in px when the panel is fixed to the page (under the search bar). */
+  top?: number;
   children?: ReactNode;
 }
 
@@ -65,33 +80,45 @@ const ATTACH = <svg width="26" height="26" viewBox="0 0 24 24" fill="none" strok
 const SEND = <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--c-primary-1000)" aria-hidden="true"><path d="M7.4 6.3 15.9 3.5c3.8-1.3 5.9.8 4.6 4.6l-2.8 8.5c-1.9 5.7-5 5.7-6.9 0l-.8-2.5-2.5-.8c-5.7-1.9-5.7-5 0-6.9Z" /><path d="M10.6 13.6 14.2 10" stroke="var(--c-white)" strokeWidth="1.5" strokeLinecap="round" /></svg>;
 
 /** Tia chat panel on the right of the Finder: welcome view with "Find programs", the conversation, and the input bar (`TiaPanel`). */
-export function TiaPanel({ messages = [], input = '', busy, onInput, onSend, onClose, onNewChat, onChip, onShowAll, inline }: TiaPanelProps) {
+export function TiaPanel({ messages = [], input = '', busy, onInput, onSend, onClose, onNewChat, onChip, onShowAll, inline, typing, onAction, top, working, phase }: TiaPanelProps) {
   const empty = messages.length === 0;
+  const [ready, setReady] = useState(!typing);
+  const [go, setGo] = useState(!typing);
+  const body = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (!typing || !empty || ready) return; const t = setTimeout(() => setReady(true), 1500); return () => clearTimeout(t); }, [typing, empty, ready]);
+  useEffect(() => { if (!typing || !ready) return; const t = setTimeout(() => setGo(true), 550); return () => clearTimeout(t); }, [typing, ready]);
+  useEffect(() => {
+    const b = body.current;
+    if (!b || typeof b.scrollTo !== 'function') return;
+    const rm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    b.scrollTo({ top: b.scrollHeight, behavior: rm ? 'auto' : 'smooth' });
+  }, [messages]);
   return (
-    <aside className="sa-root tk-panel" style={inline ? { position: 'static', width: '100%', height: '100%', animation: 'none' } : undefined} aria-label="Tia - Your Ai Assistant">
+    <aside className={'sa-root tk-panel' + (working ? ' busy' : '')} data-phase={phase || ''} style={inline ? { position: 'static', width: '100%', height: '100%', animation: 'none' } : top ? { top } : undefined} aria-label="Tia - Your Ai Assistant">
       <header className="tk-head">
         <button type="button" className="tk-ib" aria-label="Menu">{MENU}</button>
         <h2>Tia - Your Ai Assistant</h2>
         <button type="button" className="tk-ib" aria-label="New chat" onClick={onNewChat}>{PLUS}</button>
         <button type="button" className="tk-ib" aria-label="Close" onClick={onClose}>{CLOSE}</button>
       </header>
-      <div className="tk-body">
+      <div className="tk-body" ref={body}>
         {empty ? (
           <div className="tk-empty">
             <div className="tk-hero"><img src={fullImg} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain' }} /></div>
-            <p className="tk-greet">I’m here to find the best program for you</p>
-            <p className="tk-sub in">Answer a few quick questions and I’ll set the filters and find the best programs.</p>
-            <div className="tk-chips in"><button type="button" className="tk-sug go start" onClick={() => onChip?.('Find programs')}>Find programs</button></div>
+            <p className="tk-greet" role="status" aria-label="I’m here to find the best program for you">{typing ? (go ? <TypeText text="I’m here to find the best program for you" speed={32} /> : ' ') : 'I’m here to find the best program for you'}</p>
+            <p className={'tk-sub' + (ready ? ' in' : '')}>Answer a few quick questions and I’ll set the filters and find the best programs.</p>
+            <div className={'tk-chips' + (ready ? ' in' : '')}><button type="button" className="tk-sug go start" onClick={() => onChip?.('Find programs')}>Find programs</button></div>
           </div>
         ) : (
           <div className="tk-chat" aria-live="polite">
             {messages.map((m, i) => m.from === 'user' ? (
-              <div key={i} className="tk-u">{(m.lines ?? []).map((l, j) => <div key={j}>{l}</div>)}</div>
+              <div key={i} className={'tk-u' + (m.leaving ? ' tk-leave' : '')}>{(m.lines ?? []).map((l, j) => <div key={j}>{l}</div>)}</div>
             ) : (
-              <div key={i} className="tk-t">
+              <div key={i} className={'tk-t' + (m.leaving ? ' tk-leave' : '')}>
                 {m.label && <TiaStatus state={m.state} label={m.label} tone={m.tone} />}
                 {m.steps && m.steps.length > 0 && <ul className="tk-steps">{m.steps.map((st, j) => <li key={j}><span className="tk-ok">{TICK}</span>{st}</li>)}</ul>}
-                {m.text && <p>{m.text}</p>}
+                {m.reply && <p>{typing ? <TypeText text={m.reply} speed={45} /> : m.reply}</p>}
+                {m.text && <p>{typing ? <TypeText text={m.text} caret={false} /> : m.text}</p>}
                 {m.results && (
                   <div className="tk-res">
                     {m.results.map((r, j) => (
@@ -103,7 +130,7 @@ export function TiaPanel({ messages = [], input = '', busy, onInput, onSend, onC
                     <button type="button" className="tk-all" onClick={onShowAll}>Show all {m.total ?? m.results.length} results</button>
                   </div>
                 )}
-                {m.action && <div><button type="button" className="tk-all inline">{m.action}</button></div>}
+                {m.action && <div><button type="button" className="tk-all inline" onClick={() => onAction?.(m.action as string)}>{m.action}</button></div>}
                 {m.chips && <div className="tk-follow">{m.chips.map((c) => <button type="button" key={c} className="tk-sug go sm" onClick={() => onChip?.(c)}>{c}</button>)}</div>}
               </div>
             ))}

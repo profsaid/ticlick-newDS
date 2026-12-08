@@ -47,6 +47,10 @@ export interface AddSchoolsDrawerProps {
   found?: School | null;
   /** Number of programs of the found school. */
   foundPrograms?: number;
+  /** The found school is already in the catalog: the button reads "Already in catalog" and is disabled. */
+  alreadyAdded?: boolean;
+  /** Called with the text typed in the link field. Without it the field is read-only (stories). */
+  onUrl?: (value: string) => void;
   /** Called by "Import" / "Get Details" / "Add to catalog". */
   onSubmit?: () => void;
   /** Draw inside the story frame instead of over the page. */
@@ -56,14 +60,14 @@ export interface AddSchoolsDrawerProps {
 
 /** Drawer "Add Schools": upload an Excel list or import a school from its website (`AddSchoolsDrawer`). */
 export function AddSchoolsDrawer({
-  tab, onTab, open = true, onClose, fileName, rows, error, busy, onPickRow, onToggleAll, url = '', urlError, found, foundPrograms = 0, onSubmit, inline,
+  tab, onTab, open = true, onClose, fileName, rows, error, busy, onPickRow, onToggleAll, url = '', urlError, found, foundPrograms = 0, alreadyAdded, onUrl, onSubmit, inline,
 }: AddSchoolsDrawerProps) {
   const web = tab === 'web';
   const picked = (rows ?? []).filter((r) => r.picked).length;
   const footer = (
     <div className="flex gap-3">
       {web ? (found
-        ? <Button disabled={!!found && !!rows?.length} onClick={onSubmit}>Add to catalog</Button>
+        ? <Button disabled={alreadyAdded} onClick={onSubmit}>{alreadyAdded ? 'Already in catalog' : 'Add to catalog'}</Button>
         : <Button disabled={!url.trim()} onClick={onSubmit}>Get Details</Button>)
         : <Button disabled={!picked} onClick={onSubmit}>Import{picked ? ' ' + picked : ''}</Button>}
       <Button variant="white" onClick={onClose}>Cancel</Button>
@@ -77,7 +81,7 @@ export function AddSchoolsDrawer({
           <div className="col g16">
             <div className="col g4">
               <label className="lbl14" htmlFor="sa-url">School website link</label>
-              <TextInput id="sa-url" value={url} readOnly placeholder="e.g. https://www.tum.de" error={!!urlError} />
+              <TextInput id="sa-url" value={url} readOnly={!onUrl} onChange={onUrl ? (e) => onUrl(e.target.value) : undefined} onKeyDown={onUrl ? (e) => { if (e.key === 'Enter') onSubmit?.(); } : undefined} placeholder="e.g. https://www.tum.de" error={!!urlError} />
               {urlError ? <span className="ferr" role="alert">{urlError}</span> : <span className="fhelp">Paste a school’s website and we’ll match it to the Ticlick database so you can review the details.</span>}
             </div>
             {found && (

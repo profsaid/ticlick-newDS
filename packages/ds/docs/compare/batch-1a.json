@@ -110,7 +110,7 @@
  {
   "story": "atoms-button--loading",
   "proto": "`<button class=\"btn btn-p h-12 px-5\"><span class=\"spin\" aria-hidden=\"true\"></span>Enrolling…</button>`",
-  "mismatch": 0.88,
+  "mismatch": 1.11,
   "note": "ok"
  },
  {
@@ -506,7 +506,7 @@
  {
   "story": "atoms-logo--wordmark",
   "proto": "`<div class=\"bg-sidemenu-bg\" style=\"padding:16px;display:inline-flex\">${document.getElementById('logo').outerHTML}</div>`",
-  "mismatch": 0.217,
+  "mismatch": 21.69,
   "note": "intentional (7 Dec: official logo PNG replaces the prototype's redrawn SVG wordmark)"
  },
  {
@@ -518,7 +518,7 @@
  {
   "story": "atoms-spinner--default",
   "proto": null,
-  "mismatch": 1.25,
+  "mismatch": 1.38,
   "note": "Animated (spin .7s linear infinite): the prototype spinner is paused at the story capture phase (animation-delay -650 ms); residual 1-2 % is the angle jitter between runs.",
   "setup": "document.body.style.background='#fff';document.body.innerHTML='<div id=\"__p\" style=\"display:inline-block\"><div style=\"background:#5B31AA;padding:12px;border-radius:12px;display:inline-flex\"><span class=\"spin\" aria-hidden=\"true\"></span></div></div>';var s=document.querySelector('#__p .spin');s.style.animationPlayState='paused';s.style.animationDelay='-650ms';",
   "protoSel": "#__p > *"

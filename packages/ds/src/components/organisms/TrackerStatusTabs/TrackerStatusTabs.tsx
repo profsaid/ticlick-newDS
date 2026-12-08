@@ -38,7 +38,7 @@ const CHIPS: Array<{ view: Exclude<TrackerView, 'Active'>; tone: 'is-g' | 'is-r'
 export function TrackerStatusTabs({ stages, stage, view = 'Active', counts = {}, onStageChange, onViewChange, className, ...rest }: TrackerStatusTabsProps) {
   const tabs: TabItem[] = stages.map((s) => ({ label: s.stage, count: s.count }));
   return (
-    <Tabs tabs={tabs} value={view === 'Active' ? stage : undefined} onChange={onStageChange} className={clsx(className)} {...rest}>
+    <Tabs tabs={tabs} value={view === 'Active' ? stage : undefined} onChange={onStageChange} autoIcons={false} className={clsx(className)} {...rest}>
       <span className="pst-div" aria-hidden="true" />
       {CHIPS.map((c) => {
         const n = counts[c.view];

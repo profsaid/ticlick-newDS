@@ -1,6 +1,7 @@
 import { createHashRouter, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { toRouteObject, type AppRoute } from './routes';
 import { RouteError } from './RouteError';
+import { TiaDock } from './TiaDock';
 import * as NotFound from './pages/NotFound';
 import { leadsRoutes } from '@crm/features/leads/routes';
 import { culturalExchangeRoutes } from '@crm/features/cultural-exchange/routes';
@@ -27,7 +28,7 @@ export const ROUTES: AppRoute[] = [
 ];
 
 function Root() {
-  return <Outlet />;
+  return <TiaDock><Outlet /></TiaDock>;
 }
 function Unknown() {
   return <NotFound.Default path={useLocation().pathname.replace(/^\//, '')} />;

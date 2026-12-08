@@ -110,7 +110,18 @@ Add `?mock=` to the URL, **before** the `#`:
 7. `npm run check` passes; stories added; compare re-run for the pages touched.
 8. "اعتمد" → flag on, merge to `main`.
 
-## 9. Not done yet (open)
+## 9. Environments and release
+
+| Environment | URL | Branch | Cloudflare Pages project |
+|---|---|---|---|
+| Staging | https://ticlick-stage.saeed.design | `staging` | `ticlick-stage` |
+| Production | https://ticlick-production.saeed.design | `main` | `ticlick-production` |
+
+- Both build with `npm ci && npm run build` and serve `apps/crm/dist` (Node 22). A push to the branch deploys it.
+- **Release rule (Saeed, 8 Dec 21:57):** every change goes to `staging` first. It is merged into `main` (production) only after Saeed checks it on staging and says "merge into production".
+- Work branches → pull request into `staging` → check on ticlick-stage → Saeed's word → merge `staging` into `main`.
+
+## 10. Not done yet (open)
 
 - **Interactions.** Tables filter, sort and page on their own; the participant profile changes status (complete, exit, move back, archive, delete, withdrawal requests) and sets the next follow-up date with Undo. Other edits are not saved through the data layer yet, and the shell's side-menu collapse / group toggles and the notifications panel are not wired to app state.
 - **CE Tracker:** only the Profile stage's rows and the Completed / Exited / Archived rows are in the sample data; a stage tab returns to the Active view.
@@ -119,5 +130,4 @@ Add `?mock=` to the URL, **before** the `#`:
 - Wizard pages start from the prototype's default state (`shared/wizard-samples.ts`), not from data.
 - Error and no-access copy is a placeholder (**[OUT OF SCOPE – suggestion]**): the prototype has no error state.
 - Navigations made by the router write `#/leads` (with a slash); prototype links `#leads` work too.
-- Environments (production / staging / preview deploys) are not set up.
 - Package name: `@ticlick/ds` here and `@ticlick/ui` in `profsaid/ticlick-ui` — which one stays is an open decision.

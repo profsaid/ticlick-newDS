@@ -24,3 +24,12 @@ export const ParticipantsKanban: Story = { args: { variant: 'participants', layo
 export const GroupByMenuTracker: Story = { render: () => <div><DropdownMenu items={groupByMenuItems('ceTrack')} current="None" /></div> };
 /** Group by menu of the CE Placements (7 Dec): None, Placement status, Sponsor, Assigned to, Visa status. */
 export const GroupByMenuPlacements: Story = { render: () => <div><DropdownMenu items={groupByMenuItems('cePlace')} current="None" /></div> };
+
+/** v1.2.0 fit: the toolbar never wraps. Step 1 — the search folds to its icon (click it or press / to open; it stays open while it has text). */
+export const FitSearchFolded: Story = { parameters: { layout: 'fullscreen' }, render: () => <div style={{ width: 700 }}><TableToolbar variant="leads" addLabel="Add Leads" /></div> };
+/** Step 2 — Group by and Saved Views also show only their icon (tooltip = label). */
+export const FitGroupAndViewsIcon: Story = { parameters: { layout: 'fullscreen' }, render: () => <div style={{ width: 590 }}><TableToolbar variant="leads" addLabel="Add Leads" /></div> };
+/** Step 3 — Filter and the buttons on the right show only their icon. */
+export const FitAllIcons: Story = { parameters: { layout: 'fullscreen' }, render: () => <div style={{ width: 480 }}><TableToolbar variant="leads" addLabel="Add Leads" /></div> };
+/** Searching keeps the search open even when the toolbar is tight. */
+export const FitSearchOpenWithText: Story = { parameters: { layout: 'fullscreen' }, render: () => <div style={{ width: 700 }}><TableToolbar variant="leads" addLabel="Add Leads" query="omar" /></div> };

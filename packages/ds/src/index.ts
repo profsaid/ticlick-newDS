@@ -126,6 +126,7 @@ export * from './components/organisms/ApplicationBuilder';
 export * from './components/organisms/ApplicationReviewPeek';
 export * from './components/organisms/ApplicationTab';
 export * from './components/organisms/AppointmentsTab';
+export * from './components/organisms/AskTia';
 export * from './components/organisms/AssignPlacementsDialog';
 export * from './components/organisms/BulkActionBar';
 export * from './components/organisms/ChannelDialog';

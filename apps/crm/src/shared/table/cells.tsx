@@ -12,6 +12,9 @@ import { FlightCell } from '@/components/molecules/FlightCell';
 import { AppointmentCell, type AppointmentState } from '@/components/organisms/DataTable/cells/AppointmentCell';
 import { NameCell, EmailCell, PhoneCell, AssigneeCell, PartnerCell, LabelsCell, NotesCell, StageCell, ActionsCell, CountryCell, SchoolCell } from '@/components/organisms/DataTable/cells';
 import { DocumentCell, type DocumentStatus } from '@/components/organisms/DataTable/cells/DocumentCell';
+import { ParticipantStatusCell } from '@/components/organisms/DataTable/cells/ParticipantStatusCell';
+import { ParticipantActionsCell } from '@/components/organisms/DataTable/cells/ParticipantActionsCell';
+import { EXIT_REASONS, type ExitRecord, type ProgramStatus } from '@/components/molecules/ParticipantStatusTag';
 import { FitList } from '@/components/organisms/DataTable/FitList';
 import type { DataTableColumn, TableRow } from '@/components/organisms/DataTable';
 
@@ -53,6 +56,8 @@ function fieldCell(c: CellDesc): ReactNode {
 function actions(c: CellDesc): ReactNode {
   const a: string[] = c.a;
   const key = a.join('|');
+  if (key === 'Preview|More actions') return <ParticipantActionsCell />;
+  if (key === 'Upload a document|Preview|More actions') return <ParticipantActionsCell upload />;
   if (key === 'Preview|Delete') return <ActionsCell variant="preview" />;
   if (key === 'Upload a document|Preview|Delete') return <ActionsCell variant="preview" upload />;
   if (key === 'Duplicate|Edit|Delete') return <ActionsCell variant="program" />;
@@ -64,6 +69,17 @@ function actions(c: CellDesc): ReactNode {
       {a.map((n) => <IconButton key={n} variant="ghost" icon={ICON[n] ?? 'v:eye'} iconSize={18} iconColor={n === 'trash' ? 'var(--c-red-600)' : undefined} danger={n === 'trash'} aria-label={n} className="!p-1.5 !rounded-lg hover:!bg-primary-100 text-grey-700" />)}
     </div>
   );
+}
+
+/** A participant's status in this program from the prototype's text: `Exited · Withdrawn · Archived`, `Completed`, `Active` … (v1.1.0). */
+function statusOf(text = ''): { status: ProgramStatus; exit?: ExitRecord; archived?: boolean } {
+  const parts = text.split(' · ').map((x) => x.trim()).filter(Boolean);
+  const archived = parts.includes('Archived');
+  if (parts[0] === 'Exited') {
+    const r = EXIT_REASONS.find((x) => x.label === parts[1]);
+    return { status: 'Exited', exit: { reason: r?.id ?? 'other', other: r ? undefined : parts[1] }, archived };
+  }
+  return { status: parts[0] === 'Completed' ? 'Completed' : 'Active', archived };
 }
 
 /** Renders one extracted cell with the library's cell components. */
@@ -79,7 +95,7 @@ export function renderCell(c: CellDesc): ReactNode {
         <div className="leading-tight min-w-0"><div className="cell text-grey-900 truncate">{c.name}</div>{c.sub && <div className="text-xs text-grey-600">{c.sub}</div>}</div>
       </div>
     );
-    case 'pax': { const [code, ...st] = String(c.sub).split(' '); return <NameCell variant="participant" name={c.name} code={code} participantStatus={st.join(' ') || undefined} />; }
+    case 'pax': { const [code, ...st] = String(c.sub).split(' '); return <NameCell variant="participant" name={c.name} code={code} {...statusOf(st.join(' '))} />; }
     case 'two':
       if (c.cls === 'cell text-grey-900' && c.cb === 'sub2') return <NameCell variant="plain" name={c.a} code={c.b} />;
       return <div className="leading-tight min-w-0"><span className={c.cls}>{c.a}</span><div className={c.cb}>{c.b}</div></div>;
@@ -99,6 +115,7 @@ export function renderCell(c: CellDesc): ReactNode {
     case 'fit': return <FitList items={c.items} />;
     case 'notes': { const n = parseInt(c.t, 10) || 0; const m = /Latest (.+) by (.+)$/.exec(c.tip ?? ''); return <NotesCell count={n} latest={m ? { on: m[1], by: m[2] } : undefined} />; }
     case 'acts': return actions(c);
+    case 'raw': return /\bpst-tag\b/.test(c.html ?? '') ? <ParticipantStatusCell {...statusOf(c.t)} program={/Status in ([^"]+)"/.exec(c.html)?.[1]} /> : <span className="cell">{c.t}</span>;
     case 'flags': return <CountryCell codes={(c.names as string[]).map((n) => COUNTRY[n]).filter(Boolean)} />;
     case 'cc': return <CountryCell code={COUNTRY[c.t]} />;
     case 'school': return <SchoolCell school={c.name} city={String(c.city)} />;

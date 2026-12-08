@@ -214,12 +214,12 @@
 "a": [
 "Upload a document",
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "rowUpload",
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -331,12 +331,12 @@
 "a": [
 "Upload a document",
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "rowUpload",
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -448,12 +448,12 @@
 "a": [
 "Upload a document",
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "rowUpload",
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -570,12 +570,12 @@
 "a": [
 "Upload a document",
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "rowUpload",
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -687,12 +687,12 @@
 "a": [
 "Upload a document",
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "rowUpload",
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -704,7 +704,7 @@
 {
 "k": "pax",
 "name": "Yara Lotfy",
-"sub": "#12649 Withdrawal",
+"sub": "#12649 Exited · Withdrawn · Archived",
 "w": "32px",
 "tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-primary-100 text-primary-1000"
 },
@@ -804,12 +804,12 @@
 "a": [
 "Upload a document",
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "rowUpload",
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -926,12 +926,12 @@
 "a": [
 "Upload a document",
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "rowUpload",
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -1043,12 +1043,12 @@
 "a": [
 "Upload a document",
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "rowUpload",
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -1160,12 +1160,12 @@
 "a": [
 "Upload a document",
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "rowUpload",
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -1282,12 +1282,12 @@
 "a": [
 "Upload a document",
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "rowUpload",
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -1399,12 +1399,12 @@
 "a": [
 "Upload a document",
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "rowUpload",
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -1416,7 +1416,7 @@
 {
 "k": "pax",
 "name": "Yara Shawky",
-"sub": "#12589 Canceled",
+"sub": "#12589 Exited · Canceled",
 "w": "32px",
 "tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-primary-100 text-primary-1000"
 },
@@ -1516,12 +1516,12 @@
 "a": [
 "Upload a document",
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "rowUpload",
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -1638,12 +1638,12 @@
 "a": [
 "Upload a document",
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "rowUpload",
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -1755,12 +1755,12 @@
 "a": [
 "Upload a document",
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "rowUpload",
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -1872,12 +1872,12 @@
 "a": [
 "Upload a document",
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "rowUpload",
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -1994,12 +1994,12 @@
 "a": [
 "Upload a document",
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "rowUpload",
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -2111,12 +2111,12 @@
 "a": [
 "Upload a document",
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "rowUpload",
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -2228,12 +2228,12 @@
 "a": [
 "Upload a document",
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "rowUpload",
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -2350,12 +2350,12 @@
 "a": [
 "Upload a document",
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "rowUpload",
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -2467,12 +2467,12 @@
 "a": [
 "Upload a document",
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "rowUpload",
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -2584,12 +2584,12 @@
 "a": [
 "Upload a document",
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "rowUpload",
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -2706,12 +2706,12 @@
 "a": [
 "Upload a document",
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "rowUpload",
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -2823,12 +2823,12 @@
 "a": [
 "Upload a document",
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "rowUpload",
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -2940,12 +2940,12 @@
 "a": [
 "Upload a document",
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "rowUpload",
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -3062,12 +3062,12 @@
 "a": [
 "Upload a document",
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "rowUpload",
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]

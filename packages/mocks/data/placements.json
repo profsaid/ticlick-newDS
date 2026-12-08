@@ -367,11 +367,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -558,11 +558,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -672,7 +672,7 @@
 },
 {
 "k": "inv",
-"tip": "Latest 2 Dec 2026 by Global Bridge",
+"tip": "Latest 3 Dec 2026 by Global Bridge",
 "t": "1 note"
 },
 {
@@ -750,11 +750,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -864,7 +864,7 @@
 },
 {
 "k": "inv",
-"tip": "Latest 3 Dec 2026 by Saad Mohamed",
+"tip": "Latest 4 Dec 2026 by Saad Mohamed",
 "t": "2 notes"
 },
 {
@@ -947,11 +947,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -1132,11 +1132,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -1148,7 +1148,7 @@
 {
 "k": "pax",
 "name": "Yara Lotfy",
-"sub": "#12649 Withdrawal",
+"sub": "#12649 Exited · Withdrawn · Archived",
 "w": "32px",
 "tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-primary-100 text-primary-1000"
 },
@@ -1246,7 +1246,7 @@
 },
 {
 "k": "inv",
-"tip": "Latest 5 Dec 2026 by Travel Gates",
+"tip": "Latest 6 Dec 2026 by Travel Gates",
 "t": "1 note"
 },
 {
@@ -1323,11 +1323,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -1521,11 +1521,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -1635,7 +1635,7 @@
 },
 {
 "k": "inv",
-"tip": "Latest 7 Dec 2026 by Ehab Mutaweaa",
+"tip": "Latest 8 Dec 2026 by Ehab Mutaweaa",
 "t": "2 notes"
 },
 {
@@ -1712,11 +1712,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -1826,7 +1826,7 @@
 },
 {
 "k": "inv",
-"tip": "Latest 30 Nov 2026 by Elif Campus German",
+"tip": "Latest 1 Dec 2026 by Elif Campus German",
 "t": "1 note"
 },
 {
@@ -1897,11 +1897,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -2094,11 +2094,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -2286,11 +2286,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -2302,7 +2302,7 @@
 {
 "k": "pax",
 "name": "Yara Shawky",
-"sub": "#12589 Canceled",
+"sub": "#12589 Exited · Canceled",
 "w": "32px",
 "tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-primary-100 text-primary-1000"
 },
@@ -2400,7 +2400,7 @@
 },
 {
 "k": "inv",
-"tip": "Latest 6 Dec 2026 by CIEE",
+"tip": "Latest 7 Dec 2026 by CIEE",
 "t": "1 note"
 },
 {
@@ -2477,11 +2477,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -2591,7 +2591,7 @@
 },
 {
 "k": "inv",
-"tip": "Latest 7 Dec 2026 by Ehab Mutaweaa",
+"tip": "Latest 8 Dec 2026 by Ehab Mutaweaa",
 "t": "2 notes"
 },
 {
@@ -2667,11 +2667,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -2858,11 +2858,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -2972,7 +2972,7 @@
 },
 {
 "k": "inv",
-"tip": "Latest 1 Dec 2026 by Global Bridge",
+"tip": "Latest 2 Dec 2026 by Global Bridge",
 "t": "1 note"
 },
 {
@@ -3050,11 +3050,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -3247,11 +3247,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -3361,7 +3361,7 @@
 },
 {
 "k": "inv",
-"tip": "Latest 3 Dec 2026 by Aya Alaa",
+"tip": "Latest 4 Dec 2026 by Aya Alaa",
 "t": "2 notes"
 },
 {
@@ -3432,11 +3432,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -3546,7 +3546,7 @@
 },
 {
 "k": "inv",
-"tip": "Latest 4 Dec 2026 by Travel Gates",
+"tip": "Latest 5 Dec 2026 by Travel Gates",
 "t": "1 note"
 },
 {
@@ -3623,11 +3623,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -3821,11 +3821,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -4012,11 +4012,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -4126,7 +4126,7 @@
 },
 {
 "k": "inv",
-"tip": "Latest 4 Dec 2026 by Elif Campus German",
+"tip": "Latest 5 Dec 2026 by Elif Campus German",
 "t": "1 note"
 },
 {
@@ -4197,11 +4197,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -4394,11 +4394,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -4586,11 +4586,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -4700,7 +4700,7 @@
 },
 {
 "k": "inv",
-"tip": "Latest 7 Dec 2026 by Saad Mohamed",
+"tip": "Latest 8 Dec 2026 by Saad Mohamed",
 "t": "2 notes"
 },
 {
@@ -4777,11 +4777,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -4967,11 +4967,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]

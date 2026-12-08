@@ -1,4 +1,4 @@
-// Page `Settings` — one component per state; ../routes.tsx says which one each route renders.
+// Page `Settings` — one component per state; ../routes.ts says which one each route renders.
 import { useState } from 'react';
 import { SettingsPage } from '@/components/templates/SettingsPage';
 import { Tabs } from '@/components/molecules/Tabs';

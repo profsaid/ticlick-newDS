@@ -21,9 +21,11 @@ Decision (Saeed, 7 Dec): use the colours of the previous Ticlick design system. 
 | `#4A2790` | `indigo-800` `#42389D` | 8.4 |
 | `#FBBF24` | `yellow-300` `#FACA15` | 8.4 · label swatch |
 | `#F04438` | `red-600` `#E02424` | 8.1 · label swatch |
+| `#4A2690` | `purple-900` `#4A1D96` | 8.0 |
 | `#FFF2CC` | `secondary-200` `#FFE6CC` | 8.0 |
 | `#B7AFC6` | `grey-400` `#ABA3BB` | 4.5 |
 | `#E7E1F2` | `purple-100` `#EDEBFE` | 3.7 |
+| `#C9BFDD` | `primary-300` `#CEC1E5` | 3.5 |
 | `#E5E5E5` | `grey-100` `#EAE8EE` | 3.5 |
 | `#E5DEF2` | `primary-200` `#DED6EE` | 3.4 |
 | `#E5E1EC` | `primary-100` `#EFEAF6` | 3.3 |
@@ -36,6 +38,7 @@ Decision (Saeed, 7 Dec): use the colours of the previous Ticlick design system. 
 | `#EC4899` | `pink-500` `#E74694` | 2.0 · label swatch |
 | `#F3EFF9` | `primary-100` `#EFEAF6` | 2.0 |
 | `#EFEDF2` | `grey-100` `#EAE8EE` | 1.8 |
+| `#F3F0F7` | `primary-50` `#F7F5FB` | 1.8 |
 | `#FFFBF2` | `secondary-50` `#FFF9F2` | 1.3 |
 | `#FBF9FE` | `app-input` `#FAF9FC` | 1.1 |
 | `#3B82F6` | `blue-500` `#3F83F8` | 0.8 · label swatch |
@@ -52,11 +55,16 @@ Decision (Saeed, 7 Dec): use the colours of the previous Ticlick design system. 
 | `#84E1BC` | `green-300` `#84E1BC` | 0.0 |
 | `#8E4B10` | `yellow-700` `#8E4B10` | 0.0 |
 | `#BCF0DA` | `green-200` `#BCF0DA` | 0.0 |
+| `#C3DDFD` | `blue-200` `#C3DDFD` | 0.0 |
 | `#C81E1E` | `red-700` `#C81E1E` | 0.0 |
+| `#EBF5FF` | `blue-50` `#EBF5FF` | 0.0 |
 | `#F3FAF7` | `green-50` `#F3FAF7` | 0.0 |
 | `#F8B4B4` | `red-300` `#F8B4B4` | 0.0 |
 | `#F98080` | `red-400` `#F98080` | 0.0 |
+| `#FBD5D5` | `red-200` `#FBD5D5` | 0.0 |
+| `#FCE96A` | `yellow-200` `#FCE96A` | 0.0 |
 | `#FDF2F2` | `red-50` `#FDF2F2` | 0.0 |
+| `#FDFDEA` | `yellow-50` `#FDFDEA` | 0.0 |
 | `#FF5A1F` | `orange-500` `#FF5A1F` | 0.0 |
 
 ## Kept as they are

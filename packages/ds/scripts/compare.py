@@ -51,6 +51,8 @@ with sync_playwright() as p:
     errs = []
     pg.on("pageerror", lambda e: errs.append("proto: " + str(e)))
     pg.route("**/*", offline)
+    # v1.1.0: the status-bar bell cycles bell → tasks → exits every second (bellTick). Keep it on the first phase so captures are stable.
+    pg.add_init_script("(() => { const si = window.setInterval; window.setInterval = (f, t, ...a) => (f && f.name === 'bellTick') ? 0 : si(f, t, ...a); })()")
     pg.goto(proto_url + "#leads")
     pg.wait_for_timeout(1800)
     if a.setup:
@@ -67,6 +69,8 @@ with sync_playwright() as p:
     sp = b.new_page(viewport={"width": a.width, "height": 982})
     sp.on("pageerror", lambda e: errs.append("story: " + str(e)))
     sp.route("**/*", offline)
+    # Same for the story: the React bell (NotificationBell) cycles with a 1 s interval; no other component uses one.
+    sp.add_init_script("(() => { const si = window.setInterval; window.setInterval = (f, t, ...a) => t === 1000 ? 0 : si(f, t, ...a); })()")
     sp.goto(story_url)
     sp.wait_for_selector(a.story_sel, timeout=15000)
     sp.wait_for_timeout(500)

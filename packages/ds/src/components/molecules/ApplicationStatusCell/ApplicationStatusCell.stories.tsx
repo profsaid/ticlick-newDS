@@ -23,11 +23,9 @@ export const Return: Story = { args: { status: 'Return', percent: 82 } };
 export const SubmitToPartner: Story = { args: { status: 'Submit to partner', percent: 100 } };
 export const PendingApproval: Story = { args: { status: 'Pending approval', percent: 91 } };
 export const Approve: Story = { args: { status: 'Approve', percent: 100 } };
-export const Withdraw: Story = { args: { status: 'Withdraw', percent: 27 } };
-export const Archive: Story = { args: { status: 'Archive', percent: 9 } };
 /** Nothing answered yet. */
 export const ZeroPercent: Story = { args: { percent: 0 } };
-/** Menu open: all 8 statuses, the current one ticked. The menu is `DropdownMenu`. */
+/** Menu open: all 6 statuses, the current one ticked. The menu is `DropdownMenu`. */
 export const MenuOpen: Story = {
   args: { open: true },
   render: (args) => (

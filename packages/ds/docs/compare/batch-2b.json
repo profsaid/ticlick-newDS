@@ -37,27 +37,39 @@
  },
  {
   "story": "molecules-profile-tabs--default",
-  "proto": "`<div style=\"width:1000px\"><div class=\"ptabs-f\" role=\"tablist\">${['Application','Programs Interested','Appointments','Documents','Notes & Tasks','Activity Logs'].map(t=>{const on=t==='Application';return `<button role=\"tab\" data-tico=\"1\" aria-selected=\"${on}\" class=\"${on?'on':''}\">${(VX[PT_ICO[t]]?vx(PT_ICO[t],20):ic(PT_ICO[t]||'note',20))}<span>${t}</span></button>`}).join('')}</div></div>`",
   "mismatch": 0.0,
-  "note": ""
+  "note": "v1.1.0: the prototype strip now carries the scroll arrows (ptabsFix); the proto side is built in the page and ptabsFix() runs.",
+  "proto": "''",
+  "setup": "document.body.innerHTML='';document.body.style.background='#fff';const w=document.createElement('div');w.id='__t';w.style.cssText='position:relative;margin:20px;width:1000px;background:#fff';w.innerHTML='<div class=\"ptabs-f\" role=\"tablist\">'+[\"Application\", \"Programs Interested\", \"Appointments\", \"Documents\", \"Notes & Tasks\", \"Activity Logs\"].map(t=>{const on=t===\"Application\";return `<button role=\"tab\" data-tico=\"1\" aria-selected=\"${on}\" class=\"${on?'on':''}\">${(VX[PT_ICO[t]]?vx(PT_ICO[t],20):ic(PT_ICO[t]||'note',20))}<span>${t}</span></button>`}).join('')+'</div>';document.body.appendChild(w);ptabsFix();",
+  "protoSel": "#__t",
+  "storySel": "#storybook-root > *"
  },
  {
   "story": "molecules-profile-tabs--active-documents",
-  "proto": "`<div style=\"width:1000px\"><div class=\"ptabs-f\" role=\"tablist\">${['Application','Programs Interested','Appointments','Documents','Notes & Tasks','Activity Logs'].map(t=>{const on=t==='Documents';return `<button role=\"tab\" data-tico=\"1\" aria-selected=\"${on}\" class=\"${on?'on':''}\">${(VX[PT_ICO[t]]?vx(PT_ICO[t],20):ic(PT_ICO[t]||'note',20))}<span>${t}</span></button>`}).join('')}</div></div>`",
   "mismatch": 0.0,
-  "note": ""
+  "note": "v1.1.0: the prototype strip now carries the scroll arrows (ptabsFix); the proto side is built in the page and ptabsFix() runs.",
+  "proto": "''",
+  "setup": "document.body.innerHTML='';document.body.style.background='#fff';const w=document.createElement('div');w.id='__t';w.style.cssText='position:relative;margin:20px;width:1000px;background:#fff';w.innerHTML='<div class=\"ptabs-f\" role=\"tablist\">'+[\"Application\", \"Programs Interested\", \"Appointments\", \"Documents\", \"Notes & Tasks\", \"Activity Logs\"].map(t=>{const on=t===\"Documents\";return `<button role=\"tab\" data-tico=\"1\" aria-selected=\"${on}\" class=\"${on?'on':''}\">${(VX[PT_ICO[t]]?vx(PT_ICO[t],20):ic(PT_ICO[t]||'note',20))}<span>${t}</span></button>`}).join('')+'</div>';document.body.appendChild(w);ptabsFix();",
+  "protoSel": "#__t",
+  "storySel": "#storybook-root > *"
  },
  {
   "story": "molecules-profile-tabs--student-profile",
-  "proto": "`<div style=\"width:1000px\"><div class=\"ptabs-f\" role=\"tablist\">${['Application','Universities Applications','Documents','Payments','Visa Info','Flights info','Notes & Tasks'].map(t=>{const on=t==='Payments';return `<button role=\"tab\" data-tico=\"1\" aria-selected=\"${on}\" class=\"${on?'on':''}\">${(VX[PT_ICO[t]]?vx(PT_ICO[t],20):ic(PT_ICO[t]||'note',20))}<span>${t}</span></button>`}).join('')}</div></div>`",
   "mismatch": 0.0,
-  "note": ""
+  "note": "v1.1.0: the prototype strip now carries the scroll arrows (ptabsFix); the proto side is built in the page and ptabsFix() runs.",
+  "proto": "''",
+  "setup": "document.body.innerHTML='';document.body.style.background='#fff';const w=document.createElement('div');w.id='__t';w.style.cssText='position:relative;margin:20px;width:1000px;background:#fff';w.innerHTML='<div class=\"ptabs-f\" role=\"tablist\">'+[\"Application\", \"Universities Applications\", \"Documents\", \"Payments\", \"Visa Info\", \"Flights info\", \"Notes & Tasks\"].map(t=>{const on=t===\"Payments\";return `<button role=\"tab\" data-tico=\"1\" aria-selected=\"${on}\" class=\"${on?'on':''}\">${(VX[PT_ICO[t]]?vx(PT_ICO[t],20):ic(PT_ICO[t]||'note',20))}<span>${t}</span></button>`}).join('')+'</div>';document.body.appendChild(w);ptabsFix();",
+  "protoSel": "#__t",
+  "storySel": "#storybook-root > *"
  },
  {
   "story": "molecules-profile-tabs--overflow",
-  "proto": "`<div style=\"width:480px\"><div class=\"ptabs-f\" role=\"tablist\">${['Application','Programs Interested','Appointments','Documents','Notes & Tasks','Activity Logs'].map(t=>{const on=t==='Application';return `<button role=\"tab\" data-tico=\"1\" aria-selected=\"${on}\" class=\"${on?'on':''}\">${(VX[PT_ICO[t]]?vx(PT_ICO[t],20):ic(PT_ICO[t]||'note',20))}<span>${t}</span></button>`}).join('')}</div></div>`",
   "mismatch": 0.0,
-  "note": ""
+  "note": "v1.1.0: the prototype strip now carries the scroll arrows (ptabsFix); the proto side is built in the page and ptabsFix() runs.",
+  "proto": "''",
+  "setup": "document.body.innerHTML='';document.body.style.background='#fff';const w=document.createElement('div');w.id='__t';w.style.cssText='position:relative;margin:20px;width:480px;background:#fff';w.innerHTML='<div class=\"ptabs-f\" role=\"tablist\">'+[\"Application\", \"Programs Interested\", \"Appointments\", \"Documents\", \"Notes & Tasks\", \"Activity Logs\"].map(t=>{const on=t===\"Application\";return `<button role=\"tab\" data-tico=\"1\" aria-selected=\"${on}\" class=\"${on?'on':''}\">${(VX[PT_ICO[t]]?vx(PT_ICO[t],20):ic(PT_ICO[t]||'note',20))}<span>${t}</span></button>`}).join('')+'</div>';document.body.appendChild(w);ptabsFix();",
+  "protoSel": "#__t",
+  "storySel": "#storybook-root > *"
  },
  {
   "story": "molecules-pill-tabs--upcoming-past",

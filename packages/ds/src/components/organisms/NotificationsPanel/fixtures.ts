@@ -1,4 +1,4 @@
-import type { NotificationItem } from './NotificationsPanel';
+import type { NotificationItem, NotificationTask, NotificationWithdrawal } from './NotificationsPanel';
 
 /** The prototype's sample notifications (`NTF_SEED`). */
 export const NOTIFICATIONS: NotificationItem[] = [
@@ -27,7 +27,7 @@ export const NOTIFICATIONS: NotificationItem[] = [
   "body": "A new opportunity has just been added. Take a look before applications close.",
   "time": "12:30 AM",
   "day": "y",
-  "unread": false
+  "unread": true
  },
  {
   "id": 3,
@@ -36,7 +36,7 @@ export const NOTIFICATIONS: NotificationItem[] = [
   "body": "Don’t miss your chance. Submit your application before the deadline.",
   "time": "12:30 AM",
   "day": "y",
-  "unread": false
+  "unread": true
  },
  {
   "id": 4,
@@ -218,4 +218,23 @@ export const NOTIFICATIONS: NotificationItem[] = [
   "day": "y",
   "unread": false
  }
+];
+
+/** The prototype's open tasks (`bellTasks()`: `S.T.tasks` that are not Closed). */
+export const NOTIFICATION_TASKS: NotificationTask[] = [
+  { id: 'TK0', name: 'Review application', code: 'TSK-26-0034', due: '30 Nov 2026', priority: 'Low', status: 'In progress' },
+  { id: 'TK2', name: 'Call back about fees', code: 'TSK-26-0031', due: '23 Oct 2026', priority: 'Urgent', status: 'Overdue' },
+  { id: 'TK3', name: 'Send contract', code: 'TSK-26-0030', due: '25 Oct 2026', priority: 'Medium', status: 'Open' },
+  { id: 'TK4', name: 'Interview prep', code: 'TSK-26-0029', due: '14 Oct 2026', priority: 'High', status: 'Overdue' },
+];
+
+/** The prototype's withdrawal requests (`bellWd()`: Active participants with a request, from every program). */
+export const NOTIFICATION_WITHDRAWALS: NotificationWithdrawal[] = [
+  { id: 'PX8', name: 'Salma Helmy', program: 'Volunteer in Spain', why: 'I want to join next year instead.', at: '23 Nov 2026' },
+  { id: 'PX429', name: 'Adam Ramadan', program: 'Hospitality in Dubai', why: 'I got a job offer and can’t travel this summer.', at: '22 Nov 2026' },
+  { id: 'PX850', name: 'Rana Hussein', program: 'Travel in Turkey', why: 'My family can’t cover the program fees.', at: '21 Nov 2026' },
+  { id: 'PX1271', name: 'Tamer Wagdy', program: 'WT USA', why: 'I want to join next year instead.', at: '20 Nov 2026' },
+  { id: 'PX1692', name: 'Farah Yassin', program: 'English in UK', why: 'I got a job offer and can’t travel this summer.', at: '23 Nov 2026' },
+  { id: 'PX2113', name: 'Mostafa Said', program: 'Internship', why: 'My family can’t cover the program fees.', at: '22 Nov 2026' },
+  { id: 'PX2955', name: 'Ali Shawky', program: 'Summer Work & Travel', why: 'I got a job offer and can’t travel this summer.', at: '20 Nov 2026' },
 ];

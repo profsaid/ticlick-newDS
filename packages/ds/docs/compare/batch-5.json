@@ -114,32 +114,32 @@
  {
   "story": "organisms-datatable--ce-tracker",
   "proto": "",
-  "setup": "location.hash='#tracker'",
+  "setup": "location.hash='#tracker';PAX.forEach(r=>{r.pstat='Active';r.exit=null;r.done=null;r.arch=false;r.wreq=null});",
   "protoSel": "#page .tbl-wrap",
   "storySel": ".tbl-wrap",
   "wait": 1800,
   "mismatch": 0.11,
-  "note": "tracker table area"
+  "note": "tracker table area · v1.1.0: prototype has the Participant status column and the ⋮ actions; sample rows PX50 / PX510 / PX570 exited in the v1.1.0 seed, so the setup puts every row back to Active"
  },
  {
   "story": "organisms-datatable--ce-tracker",
   "proto": "",
-  "setup": "location.hash='#tracker'",
+  "setup": "location.hash='#tracker';PAX.forEach(r=>{r.pstat='Active';r.exit=null;r.done=null;r.arch=false;r.wreq=null});",
   "protoSel": "#page .tbl-page .card > div:nth-child(2)",
   "storySel": ".card > div:first-child",
   "wait": 1800,
   "mismatch": 0.0,
-  "note": "tracker toolbar row"
+  "note": "tracker toolbar row · v1.1.0: prototype has the Participant status column and the ⋮ actions; sample rows PX50 / PX510 / PX570 exited in the v1.1.0 seed, so the setup puts every row back to Active"
  },
  {
   "story": "organisms-datatable--ce-tracker",
   "proto": "",
-  "setup": "location.hash='#tracker'",
+  "setup": "location.hash='#tracker';PAX.forEach(r=>{r.pstat='Active';r.exit=null;r.done=null;r.arch=false;r.wreq=null});",
   "protoSel": "#page .pgr",
   "storySel": ".pgr",
   "wait": 1800,
   "mismatch": 3.28,
-  "note": "tracker pager - DATA: prototype shows the server total and Go-to-page, story has the 25 fixture rows"
+  "note": "tracker pager - DATA: prototype shows the server total and Go-to-page, story has the 25 fixture rows · v1.1.0: prototype has the Participant status column and the ⋮ actions; sample rows PX50 / PX510 / PX570 exited in the v1.1.0 seed, so the setup puts every row back to Active"
  },
  {
   "story": "organisms-columnfilterpopover--choice-leads-assigned-to",

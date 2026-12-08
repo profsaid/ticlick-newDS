@@ -1,4 +1,4 @@
-// Page `Dashboard` — one component per state; ../routes.tsx says which one each route renders.
+// Page `Dashboard` — one component per state; ../routes.ts says which one each route renders.
 import { useState } from 'react';
 import { DashboardPage } from '@/components/templates/DashboardPage';
 import { StatCard } from '@/components/molecules/StatCard';

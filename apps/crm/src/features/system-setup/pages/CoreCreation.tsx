@@ -1,4 +1,4 @@
-// Page `CoreCreation` — one component per state; ../routes.tsx says which one each route renders.
+// Page `CoreCreation` — one component per state; ../routes.ts says which one each route renders.
 import { PageFrame } from '@/components/templates';
 import { CoreApplicationIntro } from '@/components/organisms/CoreApplicationIntro';
 

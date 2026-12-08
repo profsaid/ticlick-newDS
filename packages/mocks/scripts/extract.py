@@ -8,7 +8,7 @@ repo = pathlib.Path(__file__).resolve().parents[3]
 root = repo / "packages/ds"  # the offline prototype copy lives in packages/ds/scripts/ref
 out = repo / "packages/mocks/data"
 ROUTES = ("reminders:All|reminders all-placements host-companies tasks universities announcements system-users:Staff system-users:Partners system-users:Roles "
-          "dashboard:Employee accounting:Invoices accounting:Payments accounting:Products commissions applications all-participants placements tracker documents sa/programs programs sa/applications sa/school-applications sa/documents sa/tracker sa/schools sa/majors").split()
+          "tracker:Completed tracker:Exited tracker:Archived dashboard:Employee accounting:Invoices accounting:Payments accounting:Products commissions applications all-participants placements tracker documents sa/programs programs sa/applications sa/school-applications sa/documents sa/tracker sa/schools sa/majors").split()
 JS = r"""
 (opts)=>{
 const T=s=>(s||'').replace(/\s+/g,' ').trim();
@@ -64,7 +64,7 @@ if __name__ == "__main__":
         b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1512, "height": 982})
         pg.route("**/*", lambda r: r.continue_() if r.request.url.startswith("file:") else r.abort())
         pg.goto((root / "scripts/ref/proto-offline.html").as_uri() + "#leads"); pg.wait_for_timeout(1800)
-        for spec in ROUTES:
+        for spec in (sys.argv[1:] or ROUTES):  # pass route specs to extract only those
             route, _, tab = spec.partition(":")
             tab = tab.replace("|", " ")
             pg.evaluate(f"location.hash='#{route}'"); pg.wait_for_timeout(1800)

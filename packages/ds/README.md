@@ -4,8 +4,8 @@ Part of the Ticlick monorepo — see the [root README](../../README.md) and [doc
 
 Every element of the approved Ticlick CRM prototype **v1.0.0** as a typed React component, documented in Storybook, and checked story by story against the prototype.
 
-- Source of truth: prototype v1.0.0 — repo `profsaid/ticlick-programs`, tag `v1.0.0` (commit 68fa731), live at ticlick-programs0.saeed.design. A copy is in `scripts/ref/proto-src.html`.
-- **Frozen at v1.0.0:** the Table system (`organisms/DataTable`, `TableToolbar`, `BulkActionBar`, `FilterPanel`, `ColumnFilterPopover`, `SavedViewsMenu`, `ColumnSettingsDrawer`, `CustomColumnDrawer`, `DataTable/cells`) and the Side Profile (`organisms/SideProfile`). They copy v1.0.0 exactly; changes need Saeed's approval and a new version.
+- Source: prototype **v1.1.0** + the 8 Dec profile application-status dropdown — repo `profsaid/ticlick-programs`, source `4cb1a0c` (`main` 60177e4), live at ticlick-programs0.saeed.design. A copy is in `scripts/ref/proto-src.html`. Built first from v1.0.0 (source 664f525); the v1.1.0 port is described in `docs/PORT-v1.1.0.md`. From 8 Dec new features are built in this repo first; the HTML prototype is frozen.
+- **Frozen at v1.1.0:** the Table system (`organisms/DataTable`, `TableToolbar`, `BulkActionBar`, `FilterPanel`, `ColumnFilterPopover`, `SavedViewsMenu`, `ColumnSettingsDrawer`, `CustomColumnDrawer`, `DataTable/cells`) and the Side Profile (`organisms/SideProfile`). They copy the prototype exactly (v1.1.0 changes ported with his approval); changes need Saeed's approval and a new version.
 - Decisions: React components written from scratch · one library (the embedded Study Abroad app's generic components are replaced by this library's; only its 31 domain components are added) · English, LTR, light mode only.
 
 ## Run

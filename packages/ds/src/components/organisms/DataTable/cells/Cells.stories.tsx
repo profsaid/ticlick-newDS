@@ -14,6 +14,8 @@ import { DateCell } from './DateCell';
 import { DocumentCell } from './DocumentCell';
 import { EnrollCell } from './EnrollCell';
 import { ActionsCell } from './ActionsCell';
+import { ParticipantStatusCell } from './ParticipantStatusCell';
+import { ParticipantActionsCell } from './ParticipantActionsCell';
 import { PhoneCell } from './PhoneCell';
 import { EmailCell } from './EmailCell';
 import { ScreeningInterviewCell } from './ScreeningInterviewCell';
@@ -39,12 +41,18 @@ export const NameLeadDuplicate: Story = { render: () => <CellFrame width={240}><
 export const NameLeadArchivedDuplicate: Story = { render: () => <CellFrame width={240}><NameCell name="Hana Adel" code="#LD-26979" archived duplicate /></CellFrame> };
 /** Application and tracking tables: name over the code, no markers. */
 export const NamePlain: Story = { render: () => <CellFrame width={240}><NameCell variant="plain" name="Hana Adel" code="#APP-2610125" /></CellFrame> };
-/** Participant tables: avatar, name, code. */
+/** Participant tables: avatar, name, code (an Active participant has no status pill). */
 export const NameParticipant: Story = { render: () => <CellFrame width={260}><NameCell variant="participant" name="Hana Adel" code="#APP-2610125" /></CellFrame> };
-/** Participant who withdrew: the status shows beside the code in red. */
-export const NameParticipantWithdrawal: Story = { render: () => <CellFrame width={280}><NameCell variant="participant" name="Hana Adel" code="#APP-2610125" participantStatus="Withdrawal" /></CellFrame> };
-/** Participant who canceled. */
-export const NameParticipantCanceled: Story = { render: () => <CellFrame width={280}><NameCell variant="participant" name="Hana Adel" code="#APP-2610125" participantStatus="Canceled" /></CellFrame> };
+/** Active with a withdrawal request (v1.1.0): orange "Withdrawal requested" beside the code. An Active participant without a request shows nothing. */
+export const NameParticipantWithdrawalRequested: Story = { render: () => <CellFrame width={320}><NameCell variant="participant" name="Hana Adel" code="#APP-2610125" withdrawalRequested /></CellFrame> };
+/** Completed: blue "Completed" beside the code. */
+export const NameParticipantCompleted: Story = { render: () => <CellFrame width={320}><NameCell variant="participant" name="Hana Adel" code="#APP-2610125" status="Completed" /></CellFrame> };
+/** Exited: red "Exited · <reason>" beside the code (the tooltip adds the sub-reason). */
+export const NameParticipantExited: Story = { render: () => <CellFrame width={320}><NameCell variant="participant" name="Hana Adel" code="#APP-2610125" status="Exited" exit={{ reason: 'canceled', sub: 'Rejected by the partner' }} /></CellFrame> };
+/** Exited and archived: " · Archived" after the reason. */
+export const NameParticipantExitedArchived: Story = { render: () => <CellFrame width={360}><NameCell variant="participant" name="Hana Adel" code="#APP-2610125" status="Exited" exit={{ reason: 'visa' }} archived /></CellFrame> };
+/** Tracker's Completed / Exited / Archived tab: the tab already says it, so the pill is left out. */
+export const NameParticipantStatusHidden: Story = { render: () => <CellFrame width={260}><NameCell variant="participant" name="Hana Adel" code="#APP-2610125" status="Exited" exit={{ reason: 'visa' }} statusHidden /></CellFrame> };
 
 /* ----- Assigned to */
 /** Assigned to: avatar and name; hover shows the chevron. */
@@ -145,9 +153,40 @@ export const ActionsEditDeleteView: Story = { render: () => <CellFrame width={15
 export const ActionsDeleteView: Story = { render: () => <CellFrame width={150} last><ActionsCell variant="delete-view" /></CellFrame> };
 /** Programs table: Duplicate, Edit, Delete with tooltips. */
 export const ActionsProgram: Story = { render: () => <CellFrame width={150} last><ActionsCell variant="program" /></CellFrame> };
-export const ActionsPreviewDelete: Story = { render: () => <CellFrame width={150} last><ActionsCell variant="preview" /></CellFrame> };
-/** Documents view: an Upload button comes first. */
+/** Participants tables (v1.1.0): Preview and the ⋮ button; the trash icon moved into the Exited status menu. */
+export const ActionsPreviewMore: Story = { render: () => <CellFrame width={150} last><ActionsCell variant="preview" /></CellFrame> };
+/** The ⋮ menu is open (`aria-expanded`, the button keeps its hover tint in the prototype only on hover). */
+export const ActionsPreviewMoreOpen: Story = { render: () => <CellFrame width={150} last><ActionsCell variant="preview" moreOpen /></CellFrame> };
+/** Documents page: an Upload button before Preview. */
 export const ActionsPreviewUpload: Story = { render: () => <CellFrame width={170} last><ActionsCell variant="preview" upload /></CellFrame> };
+
+/* ----- Participant status column (Tracker, v1.1.0) */
+/** Active: green tag, the chevron always shows in a table. */
+export const ParticipantStatusActive: Story = { render: () => <CellFrame width={240}><ParticipantStatusCell status="Active" program="Travel in Turkey" /></CellFrame> };
+/** Active with a withdrawal request: amber dot after the status. */
+export const ParticipantStatusWithdrawalRequested: Story = { render: () => <CellFrame width={240}><ParticipantStatusCell status="Active" program="Travel in Turkey" withdrawalRequest={{ at: '23 Nov 2026', why: 'I want to join next year instead.' }} /></CellFrame> };
+/** Completed: blue tag. */
+export const ParticipantStatusCompleted: Story = { render: () => <CellFrame width={240}><ParticipantStatusCell status="Completed" program="Travel in Turkey" done={{ at: '20 Nov 2026', by: 'Saeed Gamal' }} /></CellFrame> };
+/** Exited: red tag with the reason. */
+export const ParticipantStatusExited: Story = { render: () => <CellFrame width={240}><ParticipantStatusCell status="Exited" program="Travel in Turkey" exit={{ reason: 'withdrawn', sub: 'Stopped responding', at: '18 Nov 2026', by: 'Saad Mohamed' }} /></CellFrame> };
+/** Exited and archived: archive-box mark after the reason. */
+export const ParticipantStatusExitedArchived: Story = { render: () => <CellFrame width={280}><ParticipantStatusCell status="Exited" program="Travel in Turkey" archived exit={{ reason: 'canceled', sub: 'Rejected by the agency', at: '18 Nov 2026', by: 'Saad Mohamed' }} /></CellFrame> };
+/** Completed and archived. */
+export const ParticipantStatusCompletedArchived: Story = { render: () => <CellFrame width={240}><ParticipantStatusCell status="Completed" program="Travel in Turkey" archived done={{ at: '20 Nov 2026', by: 'Saeed Gamal' }} /></CellFrame> };
+/** Pressed: the status menu under the tag. */
+export const ParticipantStatusMenuOpen: Story = { render: () => <CellFrame width={240}><ParticipantStatusCell status="Completed" program="Travel in Turkey" done={{ at: '20 Nov 2026', by: 'Saeed Gamal' }} defaultOpen /></CellFrame> };
+
+/* ----- Participants actions column: the ⋮ menu by status (table menu, right-aligned under the button) */
+/** Active row: Mark as complete · Mark as exit. */
+export const ParticipantActionsActive: Story = { render: () => <CellFrame width={150} last><ParticipantActionsCell status="Active" program="Travel in Turkey" defaultOpen /></CellFrame> };
+/** Completed row: Move back to active · Archive. */
+export const ParticipantActionsCompleted: Story = { render: () => <CellFrame width={150} last><ParticipantActionsCell status="Completed" program="Travel in Turkey" done={{ at: '20 Nov 2026', by: 'Saeed Gamal' }} defaultOpen /></CellFrame> };
+/** Exited row: Move back to active · Archive · Delete (the trash icon moved here). */
+export const ParticipantActionsExited: Story = { render: () => <CellFrame width={150} last><ParticipantActionsCell status="Exited" program="Travel in Turkey" exit={{ reason: 'withdrawn', sub: 'Stopped responding', at: '18 Nov 2026', by: 'Saad Mohamed' }} defaultOpen /></CellFrame> };
+/** Archived Exited row: Unarchive · Delete. */
+export const ParticipantActionsArchived: Story = { render: () => <CellFrame width={150} last><ParticipantActionsCell status="Exited" archived program="Travel in Turkey" exit={{ reason: 'withdrawn', sub: 'Stopped responding', at: '18 Nov 2026', by: 'Saad Mohamed' }} defaultOpen /></CellFrame> };
+/** Closed ⋮ menu: Preview and the kebab. */
+export const ParticipantActionsClosed: Story = { render: () => <CellFrame width={150} last><ParticipantActionsCell status="Active" program="Travel in Turkey" /></CellFrame> };
 
 /* ----- Phone / Email */
 /** Phone: flag, code and number; click copies, the pen edits. */

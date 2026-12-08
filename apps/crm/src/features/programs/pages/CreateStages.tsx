@@ -1,4 +1,4 @@
-// Page `CreateStages` — one component per state; ../routes.tsx says which one each route renders.
+// Page `CreateStages` — one component per state; ../routes.ts says which one each route renders.
 import { WizardPage } from '@/components/templates/WizardPage';
 import { WizardStepper, WizardPrevious, WizardNext } from '@/components/organisms/WizardFrame';
 import { StagesBuilder } from '@/components/organisms/StagesBuilder';

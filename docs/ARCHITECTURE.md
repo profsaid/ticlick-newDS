@@ -2,7 +2,7 @@
 
 **Production** is the React app in `apps/crm`. It is the reference the developers build the real Ticlick CRM from (Saeed, 8 Dec 2026): every new feature is added here, and in the end it holds the whole system. It does not replace the live CRM front end (crm.ticlickcrm.com), and it has no real backend or login: it runs on sample data.
 
-The HTML prototype (`profsaid/ticlick-programs`, ticlick-programs0.saeed.design) stays the visual reference until Production matches its last approved version. See "Not done yet" at the end.
+**Build order (Saeed, 8 Dec 16:51):** Production now matches the last approved HTML prototype — v1.1.0 + the profile application-status dropdown (source `4cb1a0c`, `main` 60177e4 of `profsaid/ticlick-programs`). From now on **every new feature is built here first**. The HTML prototype is frozen at that version: it stays online as a record, and nothing new is built in it.
 
 ## 1. Repo layout
 
@@ -83,14 +83,15 @@ Add `?mock=` to the URL, **before** the `#`:
 | `/?mock=empty#tasks` | empty state (every list has no rows) |
 | `/?mock=error#tasks` | error state with "Try again" |
 | `/?plan=no-sa#sa/tracker` | an agency without Study Abroad |
-| `/?flags=exitStatus#…` | a feature that is behind a flag |
+| `/?flags=<name>#…` | a feature that is behind a flag (none right now) |
 
 ## 6. Session, plan, flags, permissions (`apps/crm/src/app`)
 
 - `session.ts` — signed-in user + the agency's plan. Today a fixed sample: one Admin (the CRM's users are agency Admins), Study Abroad in the plan.
-- `flags.ts` — features built but not approved. `exitStatus: false` (the Exit feature is approved in the HTML prototype, not built here yet). "اعتمد" = set the flag to `true`; later delete the flag and the old path.
+- `flags.ts` — features built but not approved: each new feature ships behind a flag that is off. "اعتمد" = turn it on; later delete the flag and the old path. No flag is open now (the Exit feature, approved as v1.1.0, shipped without one).
 - `permissions.ts` — one `view:<module>` permission per module; Admin has all. Finer permissions (e.g. the commission column of Schools applications, rules doc) are added when the feature that needs them is built.
-- Hooks: `useSession()`, `useFlag('exitStatus')`, `useCan('view:accounting')`.
+- Hooks: `useSession()`, `useFlag('<name>')`, `useCan('view:accounting')`.
+- Status changes of a participant's program record (Exit feature): `shared/status/useStatusFlow.tsx` — menu row → confirm / exit dialog → save → toast with Undo. Local state today; it becomes a data-layer mutation when the backend exists.
 
 ## 7. Pages and stories
 
@@ -111,8 +112,9 @@ Add `?mock=` to the URL, **before** the `#`:
 
 ## 9. Not done yet (open)
 
-- **Parity with the HTML prototype.** This app matches prototype v1.0.0 (7 Dec). Not in it: the Exit feature and its tracker tabs, bell tabs and dialogs (v1.1.0, 8 Dec), and the participant profile application-status dropdown (8 Dec 16:09).
-- **Interactions.** The pages are the design-system compositions: tables filter, sort and page on their own, but edits are not saved through the data layer yet, and the shell's side-menu collapse / group toggles and the status-bar panels are not wired to app state.
+- **Interactions.** Tables filter, sort and page on their own; the participant profile changes status (complete, exit, move back, archive, delete, withdrawal requests) and sets the next follow-up date with Undo. Other edits are not saved through the data layer yet, and the shell's side-menu collapse / group toggles and the notifications panel are not wired to app state.
+- **CE Tracker:** only the Profile stage's rows and the Completed / Exited / Archived rows are in the sample data; a stage tab returns to the Active view.
+- **Profile tabs** Documents, Resume, Appointments, Payments and Activity Logs show the Application body (no sample data for them in the app yet).
 - Profile routes accept `:id` but show the sample person.
 - Wizard pages start from the prototype's default state (`shared/wizard-samples.ts`), not from data.
 - Error and no-access copy is a placeholder (**[OUT OF SCOPE – suggestion]**): the prototype has no error state.

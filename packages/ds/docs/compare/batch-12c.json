@@ -1,0 +1,237 @@
+[
+ {
+  "story": "organisms-sideprofile--participant",
+  "proto": "''",
+  "setup": "Object.assign(findRow('PX13').row,{pstat:'Active',exit:null,done:null,arch:false,wreq:null},{});S.pv.base=null;S.pv.alt=null;S.pv.key='ceTrack';S.pv.kind='pax';const c=S.pv.cfg.pax;S.pv.order=c.order;S.pv.hidden=c.hidden;S.pv.open='PX13';S.pv.setup=false;pvRender();",
+  "protoSel": ".pv-drawer",
+  "storySel": ".pv-drawer"
+ },
+ {
+  "story": "organisms-sideprofile--participant-completed",
+  "proto": "''",
+  "setup": "Object.assign(findRow('PX13').row,{pstat:'Active',exit:null,done:null,arch:false,wreq:null},{pstat:'Completed',done:{at:'20 Nov 2026',by:'Ahmad Al-Mashaikh'}});S.pv.base=null;S.pv.alt=null;S.pv.key='ceTrack';S.pv.kind='pax';const c=S.pv.cfg.pax;S.pv.order=c.order;S.pv.hidden=c.hidden;S.pv.open='PX13';S.pv.setup=false;pvRender();",
+  "protoSel": ".pv-drawer",
+  "storySel": ".pv-drawer"
+ },
+ {
+  "story": "organisms-sideprofile--participant-exited",
+  "proto": "''",
+  "setup": "Object.assign(findRow('PX13').row,{pstat:'Active',exit:null,done:null,arch:false,wreq:null},{pstat:'Exited',exit:{reason:'withdrawn',sub:'Stopped responding',at:'12 Nov 2026',by:'Saeed Gamal'}});S.pv.base=null;S.pv.alt=null;S.pv.key='ceTrack';S.pv.kind='pax';const c=S.pv.cfg.pax;S.pv.order=c.order;S.pv.hidden=c.hidden;S.pv.open='PX13';S.pv.setup=false;pvRender();",
+  "protoSel": ".pv-drawer",
+  "storySel": ".pv-drawer"
+ },
+ {
+  "story": "organisms-sideprofile--participant-exited-archived",
+  "proto": "''",
+  "setup": "Object.assign(findRow('PX13').row,{pstat:'Active',exit:null,done:null,arch:false,wreq:null},{pstat:'Exited',arch:true,exit:{reason:'visa',at:'12 Nov 2026',by:'Saeed Gamal'}});S.pv.base=null;S.pv.alt=null;S.pv.key='ceTrack';S.pv.kind='pax';const c=S.pv.cfg.pax;S.pv.order=c.order;S.pv.hidden=c.hidden;S.pv.open='PX13';S.pv.setup=false;pvRender();",
+  "protoSel": ".pv-drawer",
+  "storySel": ".pv-drawer"
+ },
+ {
+  "story": "organisms-sideprofile--participant-withdrawal-requested",
+  "proto": "''",
+  "setup": "Object.assign(findRow('PX13').row,{pstat:'Active',exit:null,done:null,arch:false,wreq:null},{wreq:{at:'21 Nov 2026',why:'I got a job offer and can’t travel this summer.'}});S.pv.base=null;S.pv.alt=null;S.pv.key='ceTrack';S.pv.kind='pax';const c=S.pv.cfg.pax;S.pv.order=c.order;S.pv.hidden=c.hidden;S.pv.open='PX13';S.pv.setup=false;pvRender();",
+  "protoSel": ".pv-drawer",
+  "storySel": ".pv-drawer"
+ },
+ {
+  "story": "organisms-sideprofile--participant-withdrawal-menu",
+  "proto": "''",
+  "setup": "Object.assign(findRow('PX13').row,{pstat:'Active',exit:null,done:null,arch:false,wreq:null},{wreq:{at:'21 Nov 2026',why:'I got a job offer and can’t travel this summer.'}});S.pv.base=null;S.pv.alt=null;S.pv.key='ceTrack';S.pv.kind='pax';const c=S.pv.cfg.pax;S.pv.order=c.order;S.pv.hidden=c.hidden;S.pv.open='PX13';S.pv.setup=false;pvRender();document.querySelector('.pv-drawer .pst-tag').click();",
+  "protoSel": ".pst-pop",
+  "storySel": ".pst-pop",
+  "note": "menu element only (position is not compared)"
+ },
+ {
+  "story": "organisms-sideprofile--participant-status-menu-open",
+  "proto": "''",
+  "setup": "Object.assign(findRow('PX13').row,{pstat:'Active',exit:null,done:null,arch:false,wreq:null},{});S.pv.base=null;S.pv.alt=null;S.pv.key='ceTrack';S.pv.kind='pax';const c=S.pv.cfg.pax;S.pv.order=c.order;S.pv.hidden=c.hidden;S.pv.open='PX13';S.pv.setup=false;pvRender();document.querySelector('.pv-drawer .pst-tag').click();",
+  "protoSel": ".pst-pop",
+  "storySel": ".pst-pop",
+  "note": "menu element only (position is not compared)"
+ },
+ {
+  "story": "molecules-applicationhead--in-progress",
+  "proto": "(()=>{const r={id:'A0',status:'In progress',appPc:9};return `<div class=\"flex items-center\" style=\"width:520px\"><h2 class=\"text-xl font-medium text-grey-1000\">Application</h2>${appHead(r)}</div>`})()"
+ },
+ {
+  "story": "molecules-applicationhead--under-review",
+  "proto": "(()=>{const r={id:'A3',status:'Under Review',appPc:64};return `<div class=\"flex items-center\" style=\"width:520px\"><h2 class=\"text-xl font-medium text-grey-1000\">Application</h2>${appHead(r)}</div>`})()"
+ },
+ {
+  "story": "molecules-applicationhead--return",
+  "proto": "(()=>{const r={id:'A7',status:'Return',appPc:82};return `<div class=\"flex items-center\" style=\"width:520px\"><h2 class=\"text-xl font-medium text-grey-1000\">Application</h2>${appHead(r)}</div>`})()"
+ },
+ {
+  "story": "molecules-applicationhead--submit-to-partner",
+  "proto": "(()=>{const r={id:'A12',status:'Submit to partner',appPc:100};return `<div class=\"flex items-center\" style=\"width:520px\"><h2 class=\"text-xl font-medium text-grey-1000\">Application</h2>${appHead(r)}</div>`})()"
+ },
+ {
+  "story": "molecules-applicationhead--pending-approval",
+  "proto": "(()=>{const r={id:'A15',status:'Pending approval',appPc:91};return `<div class=\"flex items-center\" style=\"width:520px\"><h2 class=\"text-xl font-medium text-grey-1000\">Application</h2>${appHead(r)}</div>`})()"
+ },
+ {
+  "story": "molecules-applicationhead--approve",
+  "proto": "(()=>{const r={id:'A21',status:'Approve',appPc:100};return `<div class=\"flex items-center\" style=\"width:520px\"><h2 class=\"text-xl font-medium text-grey-1000\">Application</h2>${appHead(r)}</div>`})()"
+ },
+ {
+  "story": "molecules-applicationhead--menu-open",
+  "setup": "window.__a=document.createElement('button');__a.style.cssText='position:fixed;top:20px;left:20px';__a.textContent='x';document.body.appendChild(__a);openMenu(__a,APP_STS.map(v=>({label:v})),()=>{},{cur:'In progress',field:'application status'});",
+  "protoSel": ".popover.ddm",
+  "storySel": ".popover.ddm"
+ },
+ {
+  "story": "organisms-applicationtab--fields-with-head",
+  "proto": "''",
+  "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Application';go('profile');",
+  "wait": 1800,
+  "protoSel": ".prof-body",
+  "storySel": "#storybook-root > *",
+  "note": "SIZE: Download Application button is 48 px high in the DS (Flowbite size, 7 Dec) vs h-11 in the prototype — same note as organisms-applicationtab--fields"
+ },
+ {
+  "story": "organisms-applicationtab--main-info-only",
+  "proto": "''",
+  "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Main Info';go('profile');",
+  "wait": 1800,
+  "protoSel": ".prof-body",
+  "storySel": "#storybook-root > *"
+ },
+ {
+  "story": "organisms-applicationtab--questions",
+  "proto": "''",
+  "setup": "location.hash='#tracker';S.ppId='PX5';S.progName='Summer Work & Travel';S.profile.tab='Application';go('profile');",
+  "wait": 1800,
+  "protoSel": ".prof-body > div:first-child > div:first-child",
+  "storySel": "#storybook-root > * > div:first-child > div:first-child",
+  "note": "title block only (Work & Travel header: title + (n%) + code + status, then \"11 sections · 141 questions\"); the 11 sections are sample text"
+ },
+ {
+  "story": "organisms-profileheader--participant",
+  "proto": "''",
+  "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Stages';go('profile');",
+  "wait": 1800,
+  "protoSel": "#page > div",
+  "storySel": "#page > div"
+ },
+ {
+  "story": "organisms-profileheader--participant-application-tab",
+  "proto": "''",
+  "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Application';go('profile');",
+  "wait": 1800,
+  "protoSel": "#page > div",
+  "storySel": "#page > div",
+  "note": "proto page capture is clipped at the 982 px viewport, the story is the full height (2 sections); header, pipeline, info card and tab strip match; the body is compared in organisms-applicationtab--fields-with-head"
+ },
+ {
+  "story": "organisms-profileheader--participant-main-info-tab",
+  "proto": "''",
+  "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Main Info';go('profile');",
+  "wait": 1800,
+  "protoSel": "#page > div",
+  "storySel": "#page > div"
+ },
+ {
+  "story": "organisms-profileheader--participant-notes-tasks-tab",
+  "proto": "''",
+  "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Notes & Tasks';go('profile');",
+  "wait": 1800,
+  "protoSel": "#page > div",
+  "storySel": "#page > div",
+  "note": "tab body: Notes list drawn by NotesTasksTab (same size note as organisms-notestaskstab--notes, 7 Dec Flowbite size)"
+ },
+ {
+  "story": "organisms-profileheader--participant-flights-info-tab",
+  "proto": "''",
+  "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Flights info';go('profile');",
+  "wait": 1800,
+  "protoSel": "#page > div",
+  "storySel": "#page > div"
+ },
+ {
+  "story": "organisms-profileheader--participant-next-follow-up-set",
+  "proto": "''",
+  "setup": "findRow('PX0').row.nfu='12 Dec 2026';location.hash='#tracker';S.ppId='PX0';S.profile.tab='Stages';go('profile');",
+  "wait": 1800,
+  "protoSel": "#page > div",
+  "storySel": "#page > div"
+ },
+ {
+  "story": "organisms-profileheader--participant-completed",
+  "proto": "''",
+  "setup": "Object.assign(findRow('PX0').row,{pstat:'Completed',done:{at:'20 Nov 2026',by:'Ahmad Al-Mashaikh'}});location.hash='#tracker';S.ppId='PX0';S.profile.tab='Stages';go('profile');",
+  "wait": 1800,
+  "protoSel": "#page > div",
+  "storySel": "#page > div"
+ },
+ {
+  "story": "organisms-profileheader--participant-exited",
+  "proto": "''",
+  "setup": "Object.assign(findRow('PX0').row,{pstat:'Exited',exit:{reason:'withdrawn',sub:'Stopped responding',at:'12 Nov 2026',by:'Saeed Gamal'}});location.hash='#tracker';S.ppId='PX0';S.profile.tab='Stages';go('profile');",
+  "wait": 1800,
+  "protoSel": "#page > div",
+  "storySel": "#page > div"
+ },
+ {
+  "story": "organisms-profileheader--participant-withdrawal-requested",
+  "proto": "''",
+  "setup": "findRow('PX0').row.wreq={at:'21 Nov 2026',why:'I got a job offer and can’t travel this summer.'};location.hash='#tracker';S.ppId='PX0';S.profile.tab='Stages';go('profile');",
+  "wait": 1800,
+  "protoSel": "#page > div",
+  "storySel": "#page > div"
+ },
+ {
+  "story": "organisms-profileheader--participant-kebab-menu",
+  "proto": "''",
+  "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Stages';go('profile');setTimeout(()=>document.querySelector('[data-act=profKebab]').click(),1000);",
+  "wait": 2200,
+  "protoSel": ".pst-pop",
+  "storySel": ".pst-pop",
+  "note": "menu element only: status rows + Edit participant + Add label (no Delete)"
+ },
+ {
+  "story": "organisms-nextfollowupdialog--set-a-date",
+  "proto": "''",
+  "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Stages';go('profile');setTimeout(()=>document.querySelector('[data-act=nfuSet]').click(),1000);",
+  "wait": 2200,
+  "protoSel": "#layer .modal",
+  "storySel": ".modal"
+ },
+ {
+  "story": "organisms-nextfollowupdialog--change-date",
+  "proto": "''",
+  "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Stages';findRow('PX0').row.nfuIso='2026-12-12';findRow('PX0').row.nfu='12 Dec 2026';go('profile');setTimeout(()=>document.querySelector('[data-act=nfuSet]').click(),1000);",
+  "wait": 2200,
+  "protoSel": "#layer .modal",
+  "storySel": ".modal"
+ },
+ {
+  "story": "organisms-nextfollowupdialog--error-no-date",
+  "proto": "''",
+  "setup": "location.hash='#tracker';S.ppId='PX0';S.profile.tab='Stages';go('profile');setTimeout(()=>document.querySelector('[data-act=nfuSet]').click(),1000);setTimeout(()=>{document.querySelector('#layer [data-nfu]').value='';document.querySelector('#layer [data-nfu]').classList.add('!border-red-500')},1500);",
+  "wait": 2600,
+  "protoSel": "#layer .modal",
+  "storySel": ".modal"
+ },
+ {
+  "story": "molecules-profile-tabs--participant-tabs",
+  "proto": "''",
+  "setup": "document.body.innerHTML='';document.body.style.background='#fff';const w=document.createElement('div');w.id='__t';w.style.cssText='position:relative;margin:20px;width:1000px;background:#fff';w.innerHTML='<div class=\"ptabs-f\" role=\"tablist\">'+[\"Application\", \"Documents\", \"Resume\", \"Stages\", \"Placements\", \"Appointments\", \"Payments\", \"Visa Info\", \"Flights info\", \"Notes & Tasks\", \"Activity Logs\", \"Main Info\"].map(t=>{const on=t===\"Application\";return `<button role=\"tab\" data-tico=\"1\" aria-selected=\"${on}\" class=\"${on?'on':''}\">${(VX[PT_ICO[t]]?vx(PT_ICO[t],20):ic(PT_ICO[t]||'note',20))}<span>${t}</span></button>`}).join('')+'</div>';document.body.appendChild(w);ptabsFix();",
+  "protoSel": "#__t",
+  "storySel": "#storybook-root > *"
+ },
+ {
+  "story": "molecules-profile-tabs--active-tab-kept-in-view",
+  "proto": "''",
+  "setup": "document.body.innerHTML='';document.body.style.background='#fff';const w=document.createElement('div');w.id='__t';w.style.cssText='position:relative;margin:20px;width:1000px;background:#fff';w.innerHTML='<div class=\"ptabs-f\" role=\"tablist\">'+[\"Application\", \"Documents\", \"Resume\", \"Stages\", \"Placements\", \"Appointments\", \"Payments\", \"Visa Info\", \"Flights info\", \"Notes & Tasks\", \"Activity Logs\", \"Main Info\"].map(t=>{const on=t===\"Main Info\";return `<button role=\"tab\" data-tico=\"1\" aria-selected=\"${on}\" class=\"${on?'on':''}\">${(VX[PT_ICO[t]]?vx(PT_ICO[t],20):ic(PT_ICO[t]||'note',20))}<span>${t}</span></button>`}).join('')+'</div>';document.body.appendChild(w);ptabsFix();",
+  "protoSel": "#__t",
+  "storySel": "#storybook-root > *"
+ },
+ {
+  "story": "molecules-profile-tabs--no-arrow-when-they-fit",
+  "proto": "''",
+  "setup": "document.body.innerHTML='';document.body.style.background='#fff';const w=document.createElement('div');w.id='__t';w.style.cssText='position:relative;margin:20px;width:1500px;background:#fff';w.innerHTML='<div class=\"ptabs-f\" role=\"tablist\">'+[\"Application\", \"Documents\", \"Resume\", \"Stages\", \"Placements\", \"Appointments\", \"Payments\", \"Visa Info\", \"Flights info\", \"Notes & Tasks\", \"Activity Logs\", \"Main Info\"].map(t=>{const on=t===\"Application\";return `<button role=\"tab\" data-tico=\"1\" aria-selected=\"${on}\" class=\"${on?'on':''}\">${(VX[PT_ICO[t]]?vx(PT_ICO[t],20):ic(PT_ICO[t]||'note',20))}<span>${t}</span></button>`}).join('')+'</div>';document.body.appendChild(w);ptabsFix();",
+  "protoSel": "#__t",
+  "storySel": "#storybook-root > *"
+ }
+]

@@ -1,0 +1,56 @@
+[
+ {
+  "story": "pages-cultural-exchange-tracker--completed",
+  "setup": "location.hash='#tracker';setTimeout(()=>{document.querySelector('[data-act=\"pstView\"][data-v=\"Completed\"]').click()},1200)",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.56,
+  "note": "v1.1.0 page state (lead, 8 Dec)"
+ },
+ {
+  "story": "pages-cultural-exchange-tracker--exited",
+  "setup": "location.hash='#tracker';setTimeout(()=>{document.querySelector('[data-act=\"pstView\"][data-v=\"Exited\"]').click()},1200)",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.62,
+  "note": "v1.1.0 page state (lead, 8 Dec)"
+ },
+ {
+  "story": "pages-cultural-exchange-tracker--archived",
+  "setup": "location.hash='#tracker';setTimeout(()=>{document.querySelector('[data-act=\"pstView\"][data-v=\"Archived\"]').click()},1200)",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 0.53,
+  "note": "v1.1.0 page state (lead, 8 Dec)"
+ },
+ {
+  "story": "pages-cultural-exchange-participant-profile--completed",
+  "setup": "const r=findRow('PX0').row;r.pstat='Completed';r.done={at:'20 Nov 2026',by:'Saeed Gamal'};r.exit=null;r.wreq=null;location.hash='#profile'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 1.58,
+  "note": "v1.1.0 page state (lead, 8 Dec)"
+ },
+ {
+  "story": "pages-cultural-exchange-participant-profile--exited",
+  "setup": "const r=findRow('PX0').row;r.pstat='Exited';r.exit={reason:'withdrawn',sub:'Stopped responding',other:'',note:'',at:'12 Nov 2026',by:'Saeed Gamal'};r.wreq=null;location.hash='#profile'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 1.58,
+  "note": "v1.1.0 page state (lead, 8 Dec)"
+ },
+ {
+  "story": "pages-cultural-exchange-participant-profile--withdrawal-requested",
+  "setup": "const r=findRow('PX0').row;r.pstat='Active';r.exit=null;r.wreq={at:'24 Nov 2026',why:'I got a job offer and can’t travel this summer.'};location.hash='#profile'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 2600,
+  "mismatch": 1.58,
+  "note": "v1.1.0 page state (lead, 8 Dec)"
+ }
+]

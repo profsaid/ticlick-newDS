@@ -10,6 +10,8 @@ import { CopyText } from '@/components/molecules/CopyText';
 import { EditableField, NEU } from '@/components/molecules/EditableField';
 import { EmptyState } from '@/components/molecules/EmptyState';
 import { LeadStatusRankRow } from '@/components/molecules/LeadStatusRankRow';
+import { ParticipantStatusTag } from '@/components/molecules/ParticipantStatusTag';
+import type { ExitRecord, ProgramStatus } from '@/components/molecules/ParticipantStatusTag';
 import { ProgramTags } from '@/components/molecules/ProgramTags';
 import type { ProgramTagItem } from '@/components/molecules/ProgramTags';
 import { SideProfileCard } from './SideProfileCard';
@@ -52,12 +54,22 @@ export interface SideProfileProps {
   source?: string;
   /** Participant: "Partner" value. */
   partner?: string;
-  /** Participant status other than Active (Canceled, Withdrawal) shows beside the name (`pstat`). */
-  participantStatus?: string;
+  /** Participant: status in this program, drawn beside the name as the status tag (`pstTag`, v1.1.0). Default `Active`. */
+  status?: ProgramStatus;
+  /** Participant: the exit record (Exited shows `· <reason>` in the tag). */
+  exit?: ExitRecord | null;
+  /** Participant: archived record (archive mark in the tag). */
+  archived?: boolean;
+  /** Participant: a withdrawal request is waiting (amber dot on the Active tag). The request card itself is inside the status menu (`ParticipantStatusMenu`). */
+  withdrawalRequested?: boolean;
+  /** Participant: the status menu is open (tag `aria-expanded`). */
+  statusMenuOpen?: boolean;
+  /** Participant: the status tag was pressed. Open `ParticipantStatusMenu` with the tag (`event.currentTarget`) as `anchor`. */
+  onOpenStatusMenu?: (anchor: HTMLButtonElement) => void;
   /** Lead: Status and Rank in the header (editable cells). */
   lead?: { status: string; rank: string };
-  /** Participant: program name and stage in the header line. */
-  participant?: { program: string; stage: string; /** The stage is an editable cell (an Exchange stage). Otherwise a plain pill. */ stageEditable?: boolean };
+  /** Participant: program name and current stage in the header line. The stage is read-only ("Current stage <stage>"; it changes in the Stages section). The program name is hidden when the program tags show (`programs`). */
+  participant?: { program: string; stage: string; /** @deprecated v1.1.0: the stage is always read-only. Ignored. */ stageEditable?: boolean };
   /** Participant that came from a lead: the lead Status • Rank row under the program line (`pvLeadOf`). */
   leadOf?: { status: string; rank: string };
   /** Enrolled programs (2 or more): program tags at the top (`pvTabs`). */
@@ -106,24 +118,22 @@ export interface SideProfileProps {
   onAssignedChange?: (value: string | null) => void;
   /** The lead Status / Rank cell was pressed (editor opens in the host). */
   onOpenLeadField?: (field: 'status' | 'rank', cell: HTMLDivElement) => void;
-  /** The participant stage cell was pressed. */
+  /** @deprecated v1.1.0: the stage is read-only. Never called. */
   onOpenStage?: (cell: HTMLDivElement) => void;
   /** Copy toast: text and label of a copied value. */
   onCopy?: (text: string, label: string) => void;
 }
 
-const STAGE_PILL = (v: string) => <span className="pill !h-7 bg-primary-100 text-primary-1000">{v}</span>;
-
 /**
- * The side profile (prototype `pvHtml`, FROZEN at v1.0.0): a 480 px panel at the right edge with prev / next, settings, expand and close,
+ * The side profile (prototype `pvHtml`, re-locked at v1.1.0): a 480 px panel at the right edge with prev / next, settings, expand and close,
  * the program tags (2+ programs), a header card (name with copy, code, Status • Rank or program • stage, e-mail, phone, Assigned to, Source / Partner,
  * Send message · Open full profile · Enroll) and the summary cards, each with a count, "Open ›" and an add action when empty.
  * Settings mode: drag the cards or use the arrow keys to reorder, the eye shows or hides them.
  */
 export function SideProfile({
-  kind, name, code, email, phone, assigned, source, partner, participantStatus, lead, participant, leadOf, programs, currentProgramId, position, total, enrolledPrograms, chatOpen,
+  kind, name, code, email, phone, assigned, source, partner, status, exit, archived, withdrawalRequested, statusMenuOpen, onOpenStatusMenu, lead, participant, leadOf, programs, currentProgramId, position, total, enrolledPrograms, chatOpen,
   cards, order: orderProp, hidden: hiddenProp, setup: setupProp, inlineHeight, onNav, onSetupChange, onOrderChange, onHiddenChange, onOpenFull, onClose, onOpenCard, onSendMessage, onEnroll,
-  onProgramSelect, onAssignedChange, onOpenLeadField, onOpenStage, onCopy,
+  onProgramSelect, onAssignedChange, onOpenLeadField, onCopy,
 }: SideProfileProps) {
   const [orderIn, setOrderIn] = useState<string[]>(cards.map((c) => c.name));
   const [hiddenIn, setHiddenIn] = useState<string[]>([]);
@@ -195,8 +205,8 @@ export function SideProfile({
               <div className="cp-row">
                 <span className="flex items-center gap-2 min-w-0">
                   <span className="text-base font-semibold text-grey-1000 truncate">{name}</span>
-                  {kind === 'participant' && participantStatus && participantStatus !== 'Active' ? (
-                    <span className={clsx('pstat', participantStatus === 'Withdrawal' && 'is-red')} title={`Participant status: ${participantStatus}`}><i aria-hidden="true" />{participantStatus}</span>
+                  {kind === 'participant' ? (
+                    <ParticipantStatusTag status={status} program={participant?.program} exit={exit} archived={archived} withdrawalRequested={withdrawalRequested} open={statusMenuOpen} onClick={(e) => onOpenStatusMenu?.(e.currentTarget)} />
                   ) : null}
                 </span>
                 <CopyText variant="button" value={copyAll} label="Name, phone and email" onCopy={onCopy} />
@@ -212,11 +222,14 @@ export function SideProfile({
                 ) : null}
                 {kind === 'participant' && participant ? (
                   <>
-                    <span className="text-secondary-1100 font-medium truncate">{participant.program}</span>
-                    <span className="text-grey-400">•</span>
-                    {participant.stageEditable
-                      ? <span className="pv-fc"><EditableField type="single" label="Stage" value={participant.stage} render={STAGE_PILL} onOpen={onOpenStage} /></span>
-                      : <span className="pill !h-6 bg-primary-100 text-primary-1000 shrink-0">{participant.stage}</span>}
+                    {programs?.length ? null : (
+                      <>
+                        <span className="text-secondary-1100 font-medium truncate">{participant.program}</span>
+                        <span className="text-grey-400">•</span>
+                      </>
+                    )}
+                    <span className="text-grey-600">Current stage</span>
+                    <span className="font-medium text-grey-1000">{participant.stage || '—'}</span>
                   </>
                 ) : null}
               </div>

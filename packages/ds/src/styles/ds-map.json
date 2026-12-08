@@ -263,6 +263,11 @@
    "hex": "#046C4E",
    "deltaE": 13.6
   },
+  "4a2690": {
+   "token": "purple-900",
+   "hex": "#4A1D96",
+   "deltaE": 8.0
+  },
   "4a2790": {
    "token": "indigo-800",
    "hex": "#42389D",
@@ -323,6 +328,11 @@
    "hex": "#BCF0DA",
    "deltaE": 0.0
   },
+  "c3ddfd": {
+   "token": "blue-200",
+   "hex": "#C3DDFD",
+   "deltaE": 0.0
+  },
   "c8102e": {
    "token": "red-700",
    "hex": "#C81E1E",
@@ -337,6 +347,11 @@
    "token": "primary-300",
    "hex": "#CEC1E5",
    "deltaE": 2.4
+  },
+  "c9bfdd": {
+   "token": "primary-300",
+   "hex": "#CEC1E5",
+   "deltaE": 3.5
   },
   "cc0001": {
    "token": "red-600",
@@ -408,6 +423,11 @@
    "hex": "#EDEBFE",
    "deltaE": 3.7
   },
+  "ebf5ff": {
+   "token": "blue-50",
+   "hex": "#EBF5FF",
+   "deltaE": 0.0
+  },
   "ec4899": {
    "token": "pink-500",
    "hex": "#E74694",
@@ -442,6 +462,11 @@
    "token": "primary-100",
    "hex": "#EFEAF6",
    "deltaE": 2.0
+  },
+  "f3f0f7": {
+   "token": "primary-50",
+   "hex": "#F7F5FB",
+   "deltaE": 1.8
   },
   "f3faf7": {
    "token": "green-50",
@@ -493,6 +518,11 @@
    "hex": "#FACA15",
    "deltaE": 8.4
   },
+  "fbd5d5": {
+   "token": "red-200",
+   "hex": "#FBD5D5",
+   "deltaE": 0.0
+  },
   "fbf9fe": {
    "token": "app-input",
    "hex": "#FAF9FC",
@@ -503,6 +533,11 @@
    "hex": "#FAF9FC",
    "deltaE": 0.3
   },
+  "fce96a": {
+   "token": "yellow-200",
+   "hex": "#FCE96A",
+   "deltaE": 0.0
+  },
   "fdba3b": {
    "token": "yellow-400",
    "hex": "#E3A008",
@@ -511,6 +546,11 @@
   "fdf2f2": {
    "token": "red-50",
    "hex": "#FDF2F2",
+   "deltaE": 0.0
+  },
+  "fdfdea": {
+   "token": "yellow-50",
+   "hex": "#FDFDEA",
    "deltaE": 0.0
   },
   "fe067b": {

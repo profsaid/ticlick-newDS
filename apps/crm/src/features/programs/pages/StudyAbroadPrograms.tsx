@@ -1,4 +1,4 @@
-// Page `StudyAbroadPrograms` — one component per state; ../routes.tsx says which one each route renders.
+// Page `StudyAbroadPrograms` — one component per state; ../routes.ts says which one each route renders.
 import { ListPage } from '@/components/templates/ListPage';
 import { Card } from '@/components/molecules/Card';
 import { Button } from '@/components/atoms/Button';

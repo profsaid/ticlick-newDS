@@ -1,4 +1,4 @@
-// Page `Announcements` — one component per state; ../routes.tsx says which one each route renders.
+// Page `Announcements` — one component per state; ../routes.ts says which one each route renders.
 import { ListPage } from '@/components/templates/ListPage';
 import { FixtureTable } from '@crm/shared/table/TablePage';
 import type { ResourceKey } from '@crm/data';

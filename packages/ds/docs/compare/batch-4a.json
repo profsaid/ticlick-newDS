@@ -545,13 +545,21 @@
   "mismatch": 0.0
  },
  {
-  "story": "molecules-kanbancard--withdrawal",
-  "proto": "`<div style=\"width:300px\">${(S.pv={open:null},kbCard({id:'k1',name:'Aya Alaa',code:'P-1001',stage:'Interview',steps:{Interview:1},pstat:'Withdrawal',partner:'Travel Gates',assigned:'Mohamed Saeed'}))}</div>`",
-  "mismatch": 0.0
+  "story": "molecules-kanbancard--withdrawal-requested",
+  "proto": "`<div style=\"width:300px\">${(S.pv={open:null},kbCard({id:'k1',name:'Aya Alaa',code:'P-1001',stage:'Interview',steps:{Interview:1},pstat:'Active',wreq:{at:'23 Nov 2026',why:'x'},partner:'Travel Gates',assigned:'Mohamed Saeed'}))}</div>`",
+  "mismatch": 0.0,
+  "note": "v1.1.0: orange \"Withdrawal requested\" pill (Active + request)"
  },
  {
-  "story": "molecules-kanbancard--other-status",
-  "proto": "`<div style=\"width:300px\">${(S.pv={open:null},kbCard({id:'k1',name:'Aya Alaa',code:'P-1001',stage:'Ticket',steps:{Ticket:1},pstat:'On hold',partner:'Travel Gates',assigned:'Mohamed Saeed'}))}</div>`",
-  "mismatch": 0.0
+  "story": "molecules-kanbancard--completed",
+  "proto": "`<div style=\"width:300px\">${(S.pv={open:null},kbCard({id:'k1',name:'Aya Alaa',code:'P-1001',stage:'Ticket',steps:{Ticket:1},pstat:'Completed',partner:'Travel Gates',assigned:'Mohamed Saeed'}))}</div>`",
+  "mismatch": 0.0,
+  "note": "v1.1.0: blue \"Completed\" pill"
+ },
+ {
+  "story": "molecules-kanbancard--exited",
+  "proto": "`<div style=\"width:300px\">${(S.pv={open:null},kbCard({id:'k1',name:'Aya Alaa',code:'P-1001',stage:'Ticket',steps:{Ticket:1},pstat:'Exited',exit:{reason:'withdrawn',sub:'Stopped responding'},partner:'Travel Gates',assigned:'Mohamed Saeed'}))}</div>`",
+  "mismatch": 0.0,
+  "note": "v1.1.0: red \"Exited · Withdrawn\" pill"
  }
 ]

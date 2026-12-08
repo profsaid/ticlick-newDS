@@ -2,6 +2,8 @@
 import type { ReactNode } from 'react';
 import { Avatar } from '@/components/atoms/Avatar';
 import { Icon } from '@/components/atoms/Icon';
+import { ParticipantStatusTag } from '@/components/molecules/ParticipantStatusTag';
+import type { ParticipantStatusTagProps } from '@/components/molecules/ParticipantStatusTag';
 
 /** Channel button of the profile header (`profChan`). */
 export const ChannelBtn = ({ label, children }: { label: string; children: ReactNode }) => (
@@ -14,7 +16,13 @@ const WhatsApp = () => (
   <svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="var(--raw-25d366)" /><path d="M8 8.5c0 4 3.5 7.5 7.5 7.5l1-1.6-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2Z" fill="var(--c-white)" /></svg>
 );
 /** Channel buttons + kebab (right end of the header); `lead` slot goes before the divider. */
-export const ChannelActions = ({ skype, lead, end }: { skype?: boolean; lead?: ReactNode; end?: ReactNode }) => (
+export const ChannelActions = ({ skype, lead, end, onMore, moreOpen }: {
+  skype?: boolean; lead?: ReactNode; end?: ReactNode;
+  /** v1.1.0 participant profile: the ⋮ button opens the profile menu (`profKebab`) — the status rows plus Edit participant and Add label (Delete is gone). Build it with `ParticipantStatusMenu` (`extra`, `right`) anchored to the button. */
+  onMore?: (anchor: HTMLButtonElement) => void;
+  /** The ⋮ menu is open (`aria-expanded`). */
+  moreOpen?: boolean;
+}) => (
   <>
     {lead}
     <span className="w-px h-10 bg-primary-200" />
@@ -23,7 +31,7 @@ export const ChannelActions = ({ skype, lead, end }: { skype?: boolean; lead?: R
     <ChannelBtn label="Email"><Icon name="v:mail" size={24} color="var(--raw-fdba3b)" strokeWidth={2} /></ChannelBtn>
     <ChannelBtn label="Call"><Icon name="v:phone" size={24} color="var(--c-green-500)" strokeWidth={2} /></ChannelBtn>
     {end}
-    <button type="button" className="w-10 h-10 rounded-xl border border-primary-200 bg-white flex items-center justify-center hover:bg-primary-50" aria-haspopup="menu" aria-expanded="false" aria-label="More"><Icon name="v:kebab" size={20} /></button>
+    <button type="button" className="w-10 h-10 rounded-xl border border-primary-200 bg-white flex items-center justify-center hover:bg-primary-50" aria-haspopup="menu" aria-expanded={!!moreOpen} aria-label="More" onClick={(e) => onMore?.(e.currentTarget)}><Icon name="v:kebab" size={20} /></button>
   </>
 );
 export const AddLabel = () => (
@@ -53,4 +61,19 @@ export const Initials = ({ text, badge }: { text: string; badge?: boolean }) => 
 );
 export const AssignedTo = ({ name }: { name: string }) => (
   <span className="ml-auto text-xs text-grey-600">Assigned to <span className="inline-flex items-center gap-1.5 align-middle"><Avatar name={name} size={20} /><b className="font-semibold text-grey-900">{name}</b></span></span>
+);
+
+/** Program dropdown + divider + the participant status tag, the grey line under the name of the participant profile (prototype `profProgram` button + `pstTag`, v1.1.0). */
+export const ProgramWithStatus = ({ program, onProgram, ...status }: { program: string; onProgram?: () => void } & ParticipantStatusTagProps) => (
+  <>
+    <button type="button" className="inline-flex items-center gap-1 text-sm font-medium text-secondary-1100" aria-haspopup="menu" aria-expanded="false" onClick={onProgram}>{program}<Icon name="vx:arrow-square-down" size={16} /></button>
+    <span className="w-px h-5 bg-primary-200 mx-1" aria-hidden="true" />
+    <ParticipantStatusTag program={program} {...status} />
+  </>
+);
+/** Value of the "Next Follow Up" info card (prototype `nfuView`): the date with a pencil, or a "Set a date" link. Pressing either opens `NextFollowUpDialog`. */
+export const NextFollowUp = ({ date, onClick }: { date?: string; onClick?: () => void }) => (
+  date
+    ? <button type="button" className="inline-flex items-center gap-1.5 hover:text-primary-1000" aria-label="Change next follow-up date" onClick={onClick}>{date}<Icon name="v:edit" size={14} /></button>
+    : <button type="button" className="text-primary-1000 hover:underline" onClick={onClick}>Set a date</button>
 );

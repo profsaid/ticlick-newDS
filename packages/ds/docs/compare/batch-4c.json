@@ -36,17 +36,6 @@
   "mismatch": null
  },
  {
-  "story": "molecules-applicationstatuscell--withdraw",
-  "proto": "`<div style=\"margin:30px\"><div style=\"width:230px\">${appCell({id:'A1',status:'Withdraw',appPc:27})}</div></div>`",
-  "note": "prototype v1.0.0 hides the ring arc (svg[data-ic]>* transform-box rule vs rotate attribute); story draws it as designed. Only arc pixels differ.",
-  "mismatch": null
- },
- {
-  "story": "molecules-applicationstatuscell--archive",
-  "proto": "`<div style=\"margin:30px\"><div style=\"width:230px\">${appCell({id:'A1',status:'Archive',appPc:9})}</div></div>`",
-  "mismatch": null
- },
- {
   "story": "molecules-applicationstatuscell--zero-percent",
   "proto": "`<div style=\"margin:30px\"><div style=\"width:230px\">${appCell({id:'A1',status:'In progress',appPc:0})}</div></div>`",
   "mismatch": null
@@ -367,16 +356,6 @@
   "mismatch": null
  },
  {
-  "story": "organisms-datatable-cells--name-participant-withdrawal",
-  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:320px;table-layout:fixed\"><colgroup><col style=\"width:280px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${paxName({name:'Hana Adel',code:'#APP-2610125',pstat:'Withdrawal'})}</td><td></td></tr></tbody></table></div>`",
-  "mismatch": null
- },
- {
-  "story": "organisms-datatable-cells--name-participant-canceled",
-  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:320px;table-layout:fixed\"><colgroup><col style=\"width:280px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${paxName({name:'Hana Adel',code:'#APP-2610125',pstat:'Canceled'})}</td><td></td></tr></tbody></table></div>`",
-  "mismatch": null
- },
- {
   "story": "organisms-datatable-cells--assignee-assigned",
   "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:260px;table-layout:fixed\"><colgroup><col style=\"width:220px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${fc({id:'L1',assigned:'Aya Alaa'},'assigned')}</td><td></td></tr></tbody></table></div>`",
   "mismatch": null
@@ -634,15 +613,21 @@
   "mismatch": null
  },
  {
-  "story": "organisms-datatable-cells--actions-preview-delete",
+  "story": "organisms-datatable-cells--actions-preview-more",
   "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:150px;table-layout:fixed\"><colgroup><col style=\"width:150px\"></colgroup><tbody><tr><td>${actPax('L1')}</td></tr></tbody></table></div>`",
-  "note": "actPax reads rb() (route) to decide the Upload button; compared with the non-document route",
+  "note": "actPax (v1.1.0: Preview + ⋮; the trash icon moved into the Exited menu); compared with the non-document route",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--actions-preview-more-open",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:150px;table-layout:fixed\"><colgroup><col style=\"width:150px\"></colgroup><tbody><tr><td>${actPax('L1').replace('aria-expanded=\"false\"','aria-expanded=\"true\"')}</td></tr></tbody></table></div>`",
+  "note": "same as the closed ⋮ (aria-expanded only; no visual change in the prototype either) · v1.1.0",
   "mismatch": null
  },
  {
   "story": "organisms-datatable-cells--actions-preview-upload",
   "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:170px;table-layout:fixed\"><colgroup><col style=\"width:170px\"></colgroup><tbody><tr><td>${(()=>{const o=rb;window.rb=()=>'documents';const h=actPax('L1');window.rb=o;return h})()}</td></tr></tbody></table></div>`",
-  "note": "prototype stub of rb() does not take effect (const); the Upload button exists only in the story. Rest of the row identical (see preview-delete).",
+  "note": "prototype stub of rb() does not take effect (const); the Upload button exists only in the story. Rest of the row identical (see preview-delete). · v1.1.0: Preview + ⋮",
   "mismatch": null
  },
  {

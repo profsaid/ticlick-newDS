@@ -13,7 +13,7 @@ export default meta;
 type Story = StoryObj<typeof ApplicationTab>;
 
 const MAIN = { key: 'pmain', title: 'Main Information', fields: [
-  { label: 'Full Name', value: 'Malak Sabry' }, { label: 'Email', value: 'malak.sabry@mail.com' }, { label: 'Phone Number', value: '+20 1044458360' }, { label: 'Whatsapp Number', value: '+20 1044458360' },
+  { label: 'Full Name', value: 'Omar Khaled' }, { label: 'Email', value: 'omar.khaled@mail.com' }, { label: 'Phone Number', value: '+20 1044331656' }, { label: 'Whatsapp Number', value: '+20 1044331656' },
   { label: 'Date of Birth', value: '12 Dec 1991' }, { label: 'Gender', value: 'Male' }, { label: 'English Level', value: 'Beginner' }] };
 const PERS = { key: 'ppers', title: 'Personal Information', fields: [{ label: 'Nationality', value: 'Egypt' }, { label: 'Country of Residence', value: 'Egypt' }, { label: 'City', value: 'Cairo' }] };
 
@@ -21,10 +21,14 @@ const PERS = { key: 'ppers', title: 'Personal Information', fields: [{ label: 'N
 export const Fields: Story = { args: { layout: 'fields', sections: [MAIN, PERS] } };
 /** A section collapsed. */
 export const FieldsCollapsed: Story = { args: { layout: 'fields', sections: [MAIN, { ...PERS, open: false }] } };
+/** v1.1.0: the title is followed by (answered %), the application code and the status pill. */
+export const FieldsWithHead: Story = { args: { layout: 'fields', sections: [MAIN, PERS], head: { percent: 9, code: 'APP-2611000', status: 'In progress' } } };
+/** The Main Info tab: the Main Information card alone, no title row. */
+export const MainInfoOnly: Story = { args: { layout: 'fields', hideHeader: true, sections: [MAIN] } };
 /** Work & Travel: the program's own questions (`wtAppTab`), first section open. */
 export const Questions: Story = {
   args: {
-    layout: 'questions', summary: '11 sections · 140 questions',
+    layout: 'questions', head: { percent: 27, code: 'APP-2611005', status: 'Submit to partner' }, summary: '11 sections · 141 questions',
     sections: [
       { key: 'wt0', title: 'Personal Information', count: '24 questions', fields: [
         { label: 'Surnames" اسم العائلة" كما هو بجواز السفر', value: 'GAMAL', required: true }, { label: 'Given Name "الاسم واسم الاب واسم الجد باللغة الانجليزية" كما هو بجواز السفر', value: 'SAEED AHMED', required: true, wide: true },

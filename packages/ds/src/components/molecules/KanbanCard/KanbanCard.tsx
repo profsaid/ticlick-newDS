@@ -2,7 +2,8 @@ import type { HTMLAttributes } from 'react';
 import { clsx } from 'clsx';
 import { Avatar } from '@/components/atoms/Avatar';
 import { Icon } from '@/components/atoms/Icon';
-import { ParticipantStatus } from '@/components/atoms/Tag';
+import { ParticipantStatusPill } from '@/components/molecules/ParticipantStatusPill';
+import type { ExitRecord, ProgramStatus } from '@/components/molecules/ParticipantStatusTag/shared';
 
 /** Progress colour per stage (prototype `KB_C`). Ready / all-done cards use green. */
 export const KANBAN_STAGE_COLORS: Record<string, string> = {
@@ -26,8 +27,14 @@ export interface KanbanCardProps extends Omit<HTMLAttributes<HTMLElement>, 'onCl
   done: number;
   /** Ready to move to the next stage (all steps done and not the last stage). Default: `done >= steps.length && stage !== 'Travel'`. */
   ready?: boolean;
-  /** Participant status; anything but Active shows the dot + text at the top right (`Withdrawal` in red). */
-  status?: string;
+  /** Status in the program (v1.1.0: the board lists Active participants only, so the pill shows only for an Active participant with a withdrawal request; Completed / Exited are kept for other callers). Default `Active`. */
+  status?: ProgramStatus;
+  /** Exit record (Exited pill reads `Exited · <reason>`). */
+  exit?: ExitRecord | null;
+  /** Archived record (` · Archived` in the pill). */
+  archived?: boolean;
+  /** Withdrawal request waiting (Active): orange "Withdrawal requested" pill at the top right. */
+  withdrawalRequested?: boolean;
   /** Partner company: two initials in the orange square. */
   partner?: string;
   /** Assignee name (avatar). Empty shows the dashed "+" circle. */
@@ -45,7 +52,7 @@ export interface KanbanCardProps extends Omit<HTMLAttributes<HTMLElement>, 'onCl
 }
 
 /** Participant card of the stage board (prototype `kbCard`, `.kbc`): avatar and name, hover actions, next step, progress bars, partner and assignee. */
-export function KanbanCard({ name, code, stage, steps, done, ready, status = 'Active', partner, assigned, selected, onOpen, onView, onAssign, onMove, className, ...rest }: KanbanCardProps) {
+export function KanbanCard({ name, code, stage, steps, done, ready, status = 'Active', exit, archived, withdrawalRequested, partner, assigned, selected, onOpen, onView, onAssign, onMove, className, ...rest }: KanbanCardProps) {
   const tot = steps.length;
   const rd = ready ?? (done >= tot && stage !== 'Travel');
   const next = done < tot ? steps[done] : null;
@@ -69,7 +76,7 @@ export function KanbanCard({ name, code, stage, steps, done, ready, status = 'Ac
           <span className="kbc-code">{code}</span>
         </div>
         <div className="kbc-tr">
-          {status !== 'Active' && <ParticipantStatus status={status} danger={status === 'Withdrawal'} inCard />}
+          <ParticipantStatusPill status={status} exit={exit} archived={archived} withdrawalRequested={withdrawalRequested} className="kbc-pstat" />
           <span className="kbc-acts">
             <button type="button" title="Open profile" aria-label={`Open ${name}`} onClick={(e) => act(e, onView ?? onOpen)}><Icon name="v:eye" size={15} /></button>
             <button type="button" title="Assign" aria-label={`Assign ${name}`} aria-haspopup="menu" aria-expanded={false} onClick={(e) => act(e, onAssign)}><Icon name="vx:user-tick" size={15} /></button>

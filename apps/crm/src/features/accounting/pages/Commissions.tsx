@@ -1,4 +1,4 @@
-// Page `Commissions` — one component per state; ../routes.tsx says which one each route renders.
+// Page `Commissions` — one component per state; ../routes.ts says which one each route renders.
 import { useState } from 'react';
 import { ListPage } from '@/components/templates/ListPage';
 import { StatCard } from '@/components/molecules/StatCard';

@@ -4,8 +4,8 @@ import { Icon } from '@/components/atoms/Icon';
 import { APP_STATUS_COLORS, ProgressRing } from '@/components/atoms/ProgressRing';
 import { Tooltip } from '@/components/atoms/Tooltip';
 
-/** The 8 application statuses of the live system (prototype `APP_STS`). */
-export const APPLICATION_STATUSES = ['In progress', 'Under Review', 'Return', 'Submit to partner', 'Pending approval', 'Approve', 'Withdraw', 'Archive'] as const;
+/** The 6 application statuses (prototype `APP_STS`, v1.1.0: Withdraw and Archive removed — leaving a program is the Exit status). */
+export const APPLICATION_STATUSES = ['In progress', 'Under Review', 'Return', 'Submit to partner', 'Pending approval', 'Approve'] as const;
 export type ApplicationStatus = (typeof APPLICATION_STATUSES)[number];
 
 export interface ApplicationStatusCellProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {

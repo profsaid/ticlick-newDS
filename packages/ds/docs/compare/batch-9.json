@@ -296,7 +296,7 @@
   "storySel": "#storybook-root",
   "wait": 2600,
   "mismatch": 2.84,
-  "note": "intentional (7 Dec: Flowbite size / DS colour) \u2014 2.09%: column-header icons and tab icons of the prototype are not drawn; pager totals differ (fixture holds 25 rows)."
+  "note": "intentional (7 Dec: Flowbite size / DS colour) — 2.09%: column-header icons and tab icons of the prototype are not drawn; pager totals differ (fixture holds 25 rows)."
  },
  {
   "story": "pages-study-abroad-documents--default",
@@ -435,7 +435,7 @@
   "storySel": "#storybook-root",
   "wait": 2600,
   "mismatch": 2.28,
-  "note": "intentional (7 Dec: Flowbite size / DS colour) \u2014 2.04%: ~1 px vertical offsets in the info row and field spacing; Assigned-to name truncation."
+  "note": "intentional (7 Dec: Flowbite size / DS colour) — 2.04%: ~1 px vertical offsets in the info row and field spacing; Assigned-to name truncation."
  },
  {
   "story": "pages-study-abroad-not-in-plan--default",
@@ -460,5 +460,39 @@
   "storySel": "#storybook-root",
   "wait": 2600,
   "mismatch": 0.37
+ },
+ {
+  "story": "pages-study-abroad-program-finder--default",
+  "setup": "location.hash='#sa/finder'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 5000,
+  "mismatch": 0.77
+ },
+ {
+  "story": "pages-study-abroad-program-finder--with-query",
+  "setup": "location.hash='#sa/finder';setTimeout(()=>{const r=document.getElementById('sa-host').shadowRoot;const i=r.querySelector('.fsbar input');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,'germany');i.dispatchEvent(new Event('input',{bubbles:true}));setTimeout(()=>r.querySelector('.fsbar form').requestSubmit(),150)},3000)",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 6500,
+  "mismatch": 0.75,
+  "note": "Search text 'germany' typed and submitted."
+ },
+ {
+  "story": "pages-study-abroad-program-finder--filters-applied",
+  "setup": "location.hash='#sa/finder';setTimeout(()=>{const r=document.getElementById('sa-host').shadowRoot;['Sep 2027','IELTS 6.5'].forEach(t=>{const l=[...r.querySelectorAll('label')].find(x=>x.textContent.trim().startsWith(t));l&&l.click()});setTimeout(()=>r.querySelectorAll('.scroll').forEach(e=>e.scrollTop=0),300)},3000)",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 7000,
+  "mismatch": 0.91,
+  "note": "Intake Sep 2027 and IELTS 6.5 ticked in the filter panel."
+ },
+ {
+  "story": "pages-study-abroad-catalog-setup--default",
+  "setup": "location.hash='#sa/catalog'",
+  "protoSel": "body",
+  "storySel": "#storybook-root",
+  "wait": 5000,
+  "mismatch": 0.9
  }
 ]

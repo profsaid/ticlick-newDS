@@ -41,10 +41,12 @@ export interface ProgramSearchBarProps {
   type?: ReactNode;
   /** Called by the "Search" button (form submit). */
   onSearch?: () => void;
+  /** Live controls (`SaSelect variant="pill"`) that replace the closed pills. */
+  slots?: { country?: ReactNode; level?: ReactNode; lead?: ReactNode; type?: ReactNode };
 }
 
 /** Search bar at the top of Program Finder: free text + Country / Study Level / For Lead / Type pills + Search button (`ScreenFinder` hero). */
-export function ProgramSearchBar({ query = '', onQueryChange, country, level, lead, type, onSearch }: ProgramSearchBarProps) {
+export function ProgramSearchBar({ query = '', onQueryChange, country, level, lead, type, onSearch, slots }: ProgramSearchBarProps) {
   return (
     <section className="sa-root fsbar">
       <form className="sbar" role="search" onSubmit={(e) => { e.preventDefault(); onSearch?.(); }}>
@@ -59,13 +61,13 @@ export function ProgramSearchBar({ query = '', onQueryChange, country, level, le
             )}
           </label>
           <span className="vline" />
-          <SearchPill icon="tc/destination" label="Country" value={country} />
+          {slots?.country ?? <SearchPill icon="tc/destination" label="Country" value={country} />}
           <span className="vline" />
-          <SearchPill icon="tc/degree-level" label="Study Level" value={level} />
+          {slots?.level ?? <SearchPill icon="tc/degree-level" label="Study Level" value={level} />}
           <span className="vline" />
-          <SearchPill icon="tc/lead" label="For Lead" value={lead} />
+          {slots?.lead ?? <SearchPill icon="tc/lead" label="For Lead" value={lead} />}
           <span className="vline" />
-          <SearchPill icon="tc/course" label="Type" value={type} />
+          {slots?.type ?? <SearchPill icon="tc/course" label="Type" value={type} />}
         </div>
         <Button type="submit" size="40" iconLeft="v:search">Search</Button>
       </form>

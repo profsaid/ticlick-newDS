@@ -25,7 +25,7 @@ function Live(args: TabsProps) {
 export const WithCounts: Story = { render: (a) => <Live {...a} /> };
 /** `npTabs` — tabs without counts (they carry `data-tico`, so the prototype adds no icon). */
 export const WithoutCounts: Story = {
-  args: { tabs: [{ label: 'Notes' }, { label: 'Tasks' }, { label: 'Activity' }], value: 'Notes' },
+  args: { tabs: [{ label: 'Notes' }, { label: 'Tasks' }, { label: 'Activity' }], value: 'Notes', autoIcons: false },
   render: (a) => <Live {...a} />,
 };
 /** `schTabs` — module tabs with an icon in front (the prototype adds it to module tabs only). */
@@ -35,7 +35,7 @@ export const WithIcons: Story = {
 };
 /** Stage tabs are the program's own stages: no icon (T-010, 2 Dec). */
 export const StageTabsNoIcons: Story = {
-  args: { tabs: [{ label: 'Application', count: 8 }, { label: 'Interview', count: 4 }, { label: 'Visa', count: 2 }, { label: 'Travel', count: 0 }], value: 'Interview' },
+  args: { tabs: [{ label: 'Application', count: 8 }, { label: 'Interview', count: 4 }, { label: 'Visa', count: 2 }, { label: 'Travel', count: 0 }], value: 'Interview', autoIcons: false },
   render: (a) => <Live {...a} />,
 };
 /** `leadTabs` on Follow-ups: the Unresolved / Resolved chips sit inside the row. */

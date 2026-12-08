@@ -53,6 +53,8 @@ with sync_playwright() as p:
     pg.route("**/*", offline)
     # v1.1.0: the status-bar bell cycles bell → tasks → exits every second (bellTick). Keep it on the first phase so captures are stable.
     pg.add_init_script("(() => { const si = window.setInterval; window.setInterval = (f, t, ...a) => (f && f.name === 'bellTick') ? 0 : si(f, t, ...a); })()")
+    # v1.2.0: Tia's once-a-day peek ("n follow-ups are overdue…") pops over the page ~1 s after load. Captures never include it.
+    pg.add_init_script("document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = '#tia-peek{display:none!important}'; document.head.appendChild(s) })")
     pg.goto(proto_url + "#leads")
     pg.wait_for_timeout(1800)
     if a.setup:

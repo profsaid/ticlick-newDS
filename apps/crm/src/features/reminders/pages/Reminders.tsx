@@ -69,7 +69,7 @@ const Page = ({ tab: first }: { tab: string }) => {
   const [tab, setTab] = useState(first);
   const B = BODY[tab];
   return (
-    <ListPage route="reminders" tabs={<Tabs tabs={TABS} value={tab} onChange={setTab} />} top={<div className="np-top"><B /></div>}>
+    <ListPage route="reminders" tabs={<Tabs tabs={TABS} value={tab} onChange={setTab} autoIcons={false} />} top={<div className="np-top"><B /></div>}>
       {tab === 'All reminders' && <FixtureTable fixture={'reminders__all-reminders' satisfies ResourceKey} add="New Reminder" toolbar={{ groupable: false }} />}
     </ListPage>
   );

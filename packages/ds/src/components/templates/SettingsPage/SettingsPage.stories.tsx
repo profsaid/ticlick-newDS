@@ -15,7 +15,7 @@ const Pre = <div className="flex items-center gap-3"><span className="w-14 h-14 
 const Page = ({ empty, collapsed }: { empty?: boolean; collapsed?: boolean }) => {
   const [tab, setTab] = useState(empty ? 'Preferences' : 'Organization Info');
   return (
-    <SettingsPage menuCollapsed={collapsed} pre={Pre} tabs={<Tabs tabs={TABS} value={tab} onChange={setTab} />}>
+    <SettingsPage menuCollapsed={collapsed} pre={Pre} tabs={<Tabs tabs={TABS} value={tab} onChange={setTab} autoIcons={false} />}>
       {tab === 'Organization Info'
         ? <Card className="!rounded-xl p-4"><h3 className="text-base font-medium text-grey-1000 mb-3">Organization Information</h3><div className="grid grid-cols-3 gap-6 text-sm"><div><div className="text-grey-600">Organization Name</div><div className="font-medium text-grey-900">Fawry</div></div><div><div className="text-grey-600">Industry</div><div className="font-medium text-grey-900">J1 Agency</div></div></div></Card>
         : <Card className="!rounded-xl"><EmptyState title={tab} description="This settings section is not designed in this prototype yet." /></Card>}

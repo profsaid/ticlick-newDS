@@ -129,6 +129,13 @@ export function renderCell(c: CellDesc): ReactNode {
 export type FixtureTableRow = TableRow & { cells: CellDesc[] };
 
 /** Columns for a fixture: one per header, rendering the extracted cell. The first column is the sticky name column; `Actions` is `act`. */
+/** Header icon of a fixture column, as the prototype's `colIco` draws it: `tc-x` → `tc:x`, others → `vx:x`.
+ *  The extractor records `gen` when the svg carries no name of its own; the only such header is Photo, which `colIco` draws as `gallery`. */
+export function colIcon(c: FixtureCol): string | undefined {
+  if (!c.ico) return undefined;
+  if (c.ico === 'gen') return /^photo/i.test(c.label) ? 'vx:gallery' : undefined;
+  return c.ico.startsWith('tc-') ? `tc:${c.ico.slice(3)}` : `vx:${c.ico}`;
+}
 export function fixtureColumns(f: TableFixture): DataTableColumn<FixtureTableRow>[] {
   return f.cols.map((c, i) => {
     const act = c.label === 'Actions';
@@ -136,6 +143,7 @@ export function fixtureColumns(f: TableFixture): DataTableColumn<FixtureTableRow
       key: act ? 'act' : `c${i}`,
       label: c.dot ? <span className="inline-flex items-center gap-1.5"><span className={c.dot} />{c.label}</span> : c.label,
       title: c.label,
+      icon: colIcon(c),
       width: c.w,
       sortable: c.sort,
       filter: i === 0 ? false : undefined,

@@ -1,0 +1,11 @@
+# Gaps - batch 12b (tracker tabs, table status column / row menus, kanban, notifications panel, bell)
+
+- Filter change ("Participant status" -> "Exit reason", `filterFields0` / `cfPanel`): nothing visible to build. `cfPanel` is overridden by `filterPanel(t, k)` and `PAX_ORD` drops the `pstat` field on the Tracker, Placements and Documents panels, so no Filter panel shows it. `FilterPanel` is data-driven (fields prop) and has no participant sample; unchanged.
+- Toolbar (`TableToolbar`): no markup change in v1.1.0 (only `pstView` sets the Kanban switch off on a status tab, host logic).
+- Kanban "Active only" is a data rule (`kbBoard` filters `pstOf(r)==='Active'`); `KanbanBoard` takes cards, so the sample (`KANBAN_SAMPLE`) was regenerated from the prototype (94 / 66 / 49 / 35 / 18 cards) and the docs say to pass Active participants only. `KanbanCard` (outside this batch's list) got `exit`, `archived`, `withdrawalRequested`; `status` is now `ProgramStatus`.
+- Table sample data: `packages/mocks` is not editable here, so `TRACKER` keeps the 25 old rows (PX50 / PX510 / PX570 are Exited in the v1.1.0 seed; the compare setups put every row back to Active). Statuses for the Completed / Exited / Archived stories are `TRACKER_STATUS_SAMPLE`, assigned by row id in the story and in the prototype setup.
+- Sort / column filter on "Participant status": `text` gives `Status · reason`; the prototype's `fv` is the same string.
+- `ParticipantStatusTag` has no ref, so `ParticipantStatusCell` / `ParticipantActionsCell` find their anchor through a `display:contents` wrapper.
+- Bell: the compare script freezes the prototype on its first phase; stories pass `bellPhase` to freeze the story the same way. `BellSkipsEmptyPart` and `BellCycling` cycle live and are not compared (they move). Hover / focus pause and the 170 ms fade are not visible in a still frame.
+- `StatusBar` lost its `onTasks` prop and Tasks button; `onNotifications` now gets the bell's phase (`ntf` / `tasks` / `wd`) so the host opens that tab.
+- Compare notes: `participant-status-menu-open` 3.95 % = half-pixel horizontal offset of the menu (anchor in a cell); `actions-preview-upload` = prototype stub of `rb()` does not take effect (Upload button only in the story); pager mismatch of the three list tables is the known server-total data difference.

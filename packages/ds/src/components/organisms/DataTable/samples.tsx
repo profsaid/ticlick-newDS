@@ -12,7 +12,10 @@ import { StageCell } from './cells/StageCell';
 import { EditableField, fcFmtDate } from '@/components/molecules/EditableField';
 import { RankTag } from '@/components/atoms/RankTag';
 import { FlightCell, type Flight } from '@/components/molecules/FlightCell';
-import { NameCell, EmailCell, PhoneCell, AssigneeCell, ProgramsCell, LabelsCell, NotesCell, StatusCell, ActionsCell, EnrollCell, ScreeningInterviewCell, DateCell, PartnerCell } from './cells';
+import { NameCell, EmailCell, PhoneCell, AssigneeCell, ProgramsCell, LabelsCell, NotesCell, StatusCell, ActionsCell, EnrollCell, ScreeningInterviewCell, DateCell, PartnerCell, ParticipantStatusCell, ParticipantActionsCell } from './cells';
+import type { DoneRecord, ExitRecord, ProgramStatus, WithdrawalRequest } from '@/components/molecules/ParticipantStatusTag/shared';
+import { exitReasonOf } from '@/components/molecules/ParticipantStatusTag/shared';
+import type { TrackerView } from '@/components/organisms/TrackerStatusTabs';
 import { FitList } from './FitList';
 import type { DataTableColumn, TableRow } from './types';
 
@@ -111,17 +114,34 @@ export interface TrackerRow extends TableRow {
   /** Arrival / Return flight (prototype `flOf(r)`); a flight without a date is not added. */
   fl: { arr?: Flight; ret?: Flight };
   passport: { status: DocumentStatus; reason?: string; approvedAt?: string }; photo: { status: DocumentStatus; reason?: string; approvedAt?: string };
+  /** Program of the Tracker (prototype `r.program`). Default `Travel in Turkey`. */
+  program?: string;
+  /** Status in this program (v1.1.0 `r.pstat`). Default `Active`. */
+  status?: ProgramStatus;
+  /** Exit record (`r.exit`). */
+  exit?: ExitRecord | null;
+  /** Complete record (`r.done`). */
+  done?: DoneRecord | null;
+  /** Archived record (`r.arch`). */
+  arch?: boolean;
+  /** Withdrawal request from the Student Portal (`r.wreq`). */
+  wreq?: WithdrawalRequest | null;
 }
 export const TRACKER = trackerFixture as unknown as TrackerRow[];
 const K = (c: DataTableColumn<TrackerRow>) => c;
-/** CE Tracker columns in the prototype's order and widths. */
-export const TRACKER_COLUMNS: DataTableColumn<TrackerRow>[] = [
-  K({ key: 'name', label: 'Participant', width: 240, sortable: true, icon: 'tc:student', render: (r) => <NameCell variant="participant" name={r.name} code={r.code} />, text: (r) => r.name }),
+/**
+ * CE Tracker columns in the prototype's order and widths (v1.1.0: "Participant status" after Stage; the name cell's pill follows `pstatPill`; Actions = Preview + ⋮).
+ * `view` is the Tracker tab: on Completed / Exited / Archived the pill under the name is left out because the tab already says it.
+ * `open` opens one row's status tag menu (`status`) or ⋮ menu (`actions`) by row id, for stories.
+ */
+export const trackerColumns = (view: TrackerView = 'Active', open: { status?: string; actions?: string } = {}): DataTableColumn<TrackerRow>[] => [
+  K({ key: 'name', label: 'Participant', width: 240, sortable: true, icon: 'tc:student', render: (r) => <NameCell variant="participant" name={r.name} code={r.code} status={r.status} exit={r.exit} archived={r.arch} withdrawalRequested={!!r.wreq} statusHidden={view !== 'Active'} />, text: (r) => r.name }),
   K({ key: 'email', label: 'Email', width: 230, sortable: true, icon: 'vx:sms', copy: (r) => r.email, render: (r) => <EmailCell value={r.email} /> }),
   K({ key: 'phone', label: 'Phone Number', width: 220, sortable: true, icon: 'vx:call', render: (r) => <PhoneCell value={r.phone} />, text: (r) => r.phone }),
   K({ key: 'assigned', label: 'Assigned to', width: 190, sortable: true, icon: 'vx:user-tick', render: (r) => <AssigneeCell value={r.assigned} />, text: (r) => r.assigned }),
   K({ key: 'partner', label: 'Partner', width: 190, sortable: true, icon: 'tc:partner', render: (r) => <PartnerCell value={r.partner} />, text: (r) => r.partner }),
   K({ key: 'stage', label: 'Stage', width: 220, sortable: true, icon: 'tc:stages', render: (r) => <StageCell stage={r.stage} ready={r.ready} />, text: (r) => r.stage }),
+  K({ key: 'pst', label: 'Participant status', width: 240, sortable: true, icon: 'vx:location', render: (r) => <ParticipantStatusCell status={r.status} program={r.program ?? 'Travel in Turkey'} exit={r.exit} done={r.done} archived={r.arch} withdrawalRequest={r.wreq} defaultOpen={open.status === r.id} />, text: (r) => `${r.status ?? 'Active'}${r.exit ? ` · ${exitReasonOf(r.exit.reason).label}` : ''}` }),
   K({ key: 'reached', label: 'Reached at', width: 172, sortable: true, icon: 'vx:calendar-tick', render: (r) => <span className="cell">{r.reached}</span>, text: (r) => r.reached }),
   K({ key: 'notes', label: 'Notes', width: 120, icon: 'vx:note-text', render: (r) => <NotesCell count={r.notes} latest={r.notesLatest ?? undefined} followUp={r.notesFollow} />, text: (r) => String(r.notes) }),
   K({ key: 'sponsor', label: 'Sponsor', width: 150, sortable: true, icon: 'tc:sponsor', render: (r) => <span className="cell">{r.sponsor}</span>, text: (r) => r.sponsor }),
@@ -137,5 +157,33 @@ export const TRACKER_COLUMNS: DataTableColumn<TrackerRow>[] = [
   K({ key: 'app', label: 'Application', width: 230, icon: 'tc:application', render: (r) => <ApplicationStatusCell status={r.app.status} percent={r.app.percent} />, text: (r) => r.app.status }),
   K({ key: 'passport', label: 'Passport', width: 150, icon: 'tc:passport', render: (r) => <DocumentCell document="Passport" status={r.passport.status} reason={r.passport.reason} approvedAt={r.passport.approvedAt} />, text: (r) => r.passport.status }),
   K({ key: 'photo', label: 'Photo', width: 150, icon: 'vx:gallery', render: (r) => <DocumentCell document="Photo" status={r.photo.status} reason={r.photo.reason} approvedAt={r.photo.approvedAt} />, text: (r) => r.photo.status }),
-  K({ key: 'act', label: 'Actions', width: 110, render: () => <ActionsCell variant="preview" /> }),
+  K({ key: 'act', label: 'Actions', width: 110, render: (r) => <ParticipantActionsCell status={r.status} program={r.program ?? 'Travel in Turkey'} exit={r.exit} done={r.done} archived={r.arch} withdrawalRequest={r.wreq} defaultOpen={open.actions === r.id} /> }),
 ];
+export const TRACKER_COLUMNS: DataTableColumn<TrackerRow>[] = trackerColumns();
+
+
+/** Sample statuses for the Tracker stories: the first 25 sample rows with a status in "Travel in Turkey" (the prototype's own data has them on other rows; the compare sets the same on the same ids). */
+export const TRACKER_STATUS_SAMPLE: Record<string, Partial<TrackerRow>> = {
+  PX0: { status: 'Completed', done: { at: '20 Nov 2026', by: 'Saeed Gamal' } },
+  PX90: { status: 'Completed', done: { at: '19 Nov 2026', by: 'Saad Mohamed' } },
+  PX150: { status: 'Completed', done: { at: '17 Nov 2026', by: 'Ahmad Al-Mashaikh' } },
+  PX250: { status: 'Completed', done: { at: '15 Nov 2026', by: 'Saeed Gamal' } },
+  PX40: { status: 'Exited', exit: { reason: 'canceled', sub: 'Rejected by the placement', at: '21 Nov 2026', by: 'Saeed Gamal' } },
+  PX100: { status: 'Exited', exit: { reason: 'withdrawn', sub: 'Stopped responding', at: '18 Nov 2026', by: 'Saad Mohamed' } },
+  PX200: { status: 'Exited', exit: { reason: 'visa', at: '16 Nov 2026', by: 'Ahmad Al-Mashaikh' } },
+  PX260: { status: 'Exited', exit: { reason: 'other', other: 'Moved to another agency', at: '14 Nov 2026', by: 'Saeed Gamal' } },
+  PX300: { status: 'Exited', exit: { reason: 'withdrawn', sub: "Didn't pay", at: '13 Nov 2026', by: 'Saad Mohamed' } },
+  PX50: { status: 'Completed', arch: true, done: { at: '10 Nov 2026', by: 'Saeed Gamal' } },
+  PX210: { status: 'Exited', arch: true, exit: { reason: 'canceled', sub: 'Rejected by the agency', at: '9 Nov 2026', by: 'Saad Mohamed' } },
+  PX310: { status: 'Completed', arch: true, done: { at: '8 Nov 2026', by: 'Ahmad Al-Mashaikh' } },
+  PX360: { wreq: { at: '23 Nov 2026', why: 'I want to join next year instead.' } },
+  PX420: { wreq: { at: '22 Nov 2026', why: 'My family can’t cover the program fees.' } },
+};
+
+/** The rows of one Tracker view (prototype `pstIn`): Active = status Active · Completed / Exited = that status, not archived · Archived = archived, any status but Active. */
+export function trackerRowsFor(view: TrackerView, withStatuses = true): TrackerRow[] {
+  const all = TRACKER.map((r) => ({ ...r, ...(withStatuses ? TRACKER_STATUS_SAMPLE[r.id] : null) }));
+  const st = (r: TrackerRow) => r.status ?? 'Active';
+  if (view === 'Archived') return all.filter((r) => r.arch && st(r) !== 'Active');
+  return all.filter((r) => st(r) === view && (view === 'Active' || !r.arch));
+}

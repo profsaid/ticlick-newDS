@@ -1,4 +1,4 @@
-// Page `ExchangePrograms` — one component per state; ../routes.tsx says which one each route renders.
+// Page `ExchangePrograms` — one component per state; ../routes.ts says which one each route renders.
 import { ListPage } from '@/components/templates/ListPage';
 import { Card } from '@/components/molecules/Card';
 import { TableToolbar } from '@/components/organisms/TableToolbar';

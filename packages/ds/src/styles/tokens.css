@@ -88,6 +88,7 @@
   --raw-3b82f6: #3B82F6; --raw-3b82f6-rgb: 59 130 246;
   --raw-3c3b6e: #3C3B6E; --raw-3c3b6e-rgb: 60 59 110;
   --raw-477050: #477050; --raw-477050-rgb: 71 112 80;
+  --raw-4a2690: #4A2690; --raw-4a2690-rgb: 74 38 144;
   --raw-4a2790: #4A2790; --raw-4a2790-rgb: 74 39 144;
   --raw-4b4063: #4B4063; --raw-4b4063-rgb: 75 64 99;
   --raw-4f5bd5: #4F5BD5; --raw-4f5bd5-rgb: 79 91 213;
@@ -100,9 +101,11 @@
   --raw-b22234: #B22234; --raw-b22234-rgb: 178 34 52;
   --raw-b7afc6: #B7AFC6; --raw-b7afc6-rgb: 183 175 198;
   --raw-bcf0da: #BCF0DA; --raw-bcf0da-rgb: 188 240 218;
+  --raw-c3ddfd: #C3DDFD; --raw-c3ddfd-rgb: 195 221 253;
   --raw-c8102e: #C8102E; --raw-c8102e-rgb: 200 16 46;
   --raw-c81e1e: #C81E1E; --raw-c81e1e-rgb: 200 30 30;
   --raw-c9bce3: #C9BCE3; --raw-c9bce3-rgb: 201 188 227;
+  --raw-c9bfdd: #C9BFDD; --raw-c9bfdd-rgb: 201 191 221;
   --raw-cc0001: #CC0001; --raw-cc0001-rgb: 204 0 1;
   --raw-ce2939: #CE2939; --raw-ce2939-rgb: 206 41 57;
   --raw-ce2b37: #CE2B37; --raw-ce2b37-rgb: 206 43 55;
@@ -117,6 +120,7 @@
   --raw-e6def3: #E6DEF3; --raw-e6def3-rgb: 230 222 243;
   --raw-e6f8ec: #E6F8EC; --raw-e6f8ec-rgb: 230 248 236;
   --raw-e7e1f2: #E7E1F2; --raw-e7e1f2-rgb: 231 225 242;
+  --raw-ebf5ff: #EBF5FF; --raw-ebf5ff-rgb: 235 245 255;
   --raw-ec4899: #EC4899; --raw-ec4899-rgb: 236 72 153;
   --raw-ed2939: #ED2939; --raw-ed2939-rgb: 237 41 57;
   --raw-ede9f5: #EDE9F5; --raw-ede9f5-rgb: 237 233 245;
@@ -124,6 +128,7 @@
   --raw-f04438: #F04438; --raw-f04438-rgb: 240 68 56;
   --raw-f1bf00: #F1BF00; --raw-f1bf00-rgb: 241 191 0;
   --raw-f3eff9: #F3EFF9; --raw-f3eff9-rgb: 243 239 249;
+  --raw-f3f0f7: #F3F0F7; --raw-f3f0f7-rgb: 243 240 247;
   --raw-f3faf7: #F3FAF7; --raw-f3faf7-rgb: 243 250 247;
   --raw-f3fbf9: #F3FBF9; --raw-f3fbf9-rgb: 243 251 249;
   --raw-f43f5e: #F43F5E; --raw-f43f5e-rgb: 244 63 94;
@@ -134,10 +139,13 @@
   --raw-f9f0e9: #F9F0E9; --raw-f9f0e9-rgb: 249 240 233;
   --raw-fb7185: #FB7185; --raw-fb7185-rgb: 251 113 133;
   --raw-fbbf24: #FBBF24; --raw-fbbf24-rgb: 251 191 36;
+  --raw-fbd5d5: #FBD5D5; --raw-fbd5d5-rgb: 251 213 213;
   --raw-fbf9fe: #FBF9FE; --raw-fbf9fe-rgb: 251 249 254;
   --raw-fbfafd: #FBFAFD; --raw-fbfafd-rgb: 251 250 253;
+  --raw-fce96a: #FCE96A; --raw-fce96a-rgb: 252 233 106;
   --raw-fdba3b: #FDBA3B; --raw-fdba3b-rgb: 253 186 59;
   --raw-fdf2f2: #FDF2F2; --raw-fdf2f2-rgb: 253 242 242;
+  --raw-fdfdea: #FDFDEA; --raw-fdfdea-rgb: 253 253 234;
   --raw-fe067b: #FE067B; --raw-fe067b-rgb: 254 6 123;
   --raw-feda75: #FEDA75; --raw-feda75-rgb: 254 218 117;
   --raw-ff0000: #FF0000; --raw-ff0000-rgb: 255 0 0;

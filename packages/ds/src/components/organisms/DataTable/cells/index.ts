@@ -17,3 +17,5 @@ export * from './PhoneCell';
 export * from './EmailCell';
 export * from './ScreeningInterviewCell';
 export * from './AppointmentCell';
+export * from './ParticipantStatusCell';
+export * from './ParticipantActionsCell';

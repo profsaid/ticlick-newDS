@@ -16,7 +16,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Five stages with counts, "ready to move" line and the first 25 cards of each. */
+/** Five stages with counts, "ready to move" line and the first 25 cards of each. v1.1.0: the board lists Active participants only (Completed / Exited / Archived live on the Tracker's status tabs); an Active participant with a withdrawal request shows the orange pill on the card. */
 export const Default: Story = {};
 /** Visa minimised to the 48 px vertical tab. */
 export const MinimisedColumn: Story = { args: { columns: cols({ Visa: { minimised: true } }) } };

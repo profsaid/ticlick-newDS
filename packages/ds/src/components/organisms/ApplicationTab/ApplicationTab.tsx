@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { Icon } from '@/components/atoms/Icon';
+import { ApplicationHead } from '@/components/molecules/ApplicationStatusCell';
+import type { ApplicationHeadProps } from '@/components/molecules/ApplicationStatusCell';
 
 /** One answer / field of a section. */
 export interface ApplicationField {
@@ -33,6 +35,10 @@ export interface ApplicationTabProps {
   sections: ApplicationSection[];
   /** `questions`: "11 sections · 140 questions". */
   summary?: string;
+  /** `fields` and `questions`: what follows the title — `(n%)` · application code · status pill that opens the status menu (prototype `appHead`, v1.1.0). Same percent and code as the table's Application cell. Omit for no head. */
+  head?: ApplicationHeadProps;
+  /** `fields` and `questions`: no title row — just the section cards (the participant profile's Main Info tab, `appSection` alone). */
+  hideHeader?: boolean;
   /** `review`: status pill (already a `.pill`). */
   statusPill?: ReactNode;
   /** `review`: "Submitted 17 Nov 2026". */
@@ -57,7 +63,7 @@ const Chev = ({ open, turn }: { open: boolean; turn: 'up' | 'down' }) => (
  * The Application tab of a profile. Three layouts of the prototype: `fields` (`exProfBody` / `appSection`), `questions` (`wtAppTab`, the program's own questions) and `review` (`saAppTab`, Study Abroad).
  * Sections collapse; the caller owns which are open.
  */
-export function ApplicationTab({ layout = 'fields', sections, summary, statusPill, submitted, banner, aside, decisionBar, onToggle, onEditSection, onDownload, onMore }: ApplicationTabProps) {
+export function ApplicationTab({ layout = 'fields', sections, summary, head, hideHeader, statusPill, submitted, banner, aside, decisionBar, onToggle, onEditSection, onDownload, onMore }: ApplicationTabProps) {
   const dl = <button type="button" className={clsx('btn btn-o px-4', layout === 'review' ? 'h-10' : 'h-12')} onClick={onDownload}>{layout === 'review' ? 'Download' : 'Download Application'}</button>;
   const more = <button type="button" className="iconbtn" aria-label="More" onClick={onMore}><Icon name="v:kebab" size={20} /></button>;
   const body = sections.map((s) => {
@@ -106,6 +112,7 @@ export function ApplicationTab({ layout = 'fields', sections, summary, statusPil
       </section>
     );
   });
+  const title = <div className="flex items-center"><h2 className="text-xl font-medium text-grey-1000">Application</h2>{head ? <ApplicationHead {...head} /> : null}</div>;
   if (layout === 'review') {
     return (
       <div className={decisionBar ? 'pb-24' : undefined}>
@@ -124,10 +131,10 @@ export function ApplicationTab({ layout = 'fields', sections, summary, statusPil
   }
   return (
     <>
-      <div className="flex items-center justify-between mb-4">
-        {layout === 'questions' ? <div className="flex items-center gap-3"><h2 className="text-xl font-medium text-grey-1000">Application</h2><span className="text-sm text-grey-600">{summary}</span></div> : <h2 className="text-xl font-medium text-grey-1000">Application</h2>}
+      {hideHeader ? null : <div className="flex items-center justify-between mb-4">
+        {layout === 'questions' ? <div className="flex items-center gap-3">{title}<span className="text-sm text-grey-600">{summary}</span></div> : title}
         <div className="flex items-center gap-2">{dl}{more}</div>
-      </div>
+      </div>}
       {body}
     </>
   );

@@ -1,9 +1,10 @@
 import { Fragment, type CSSProperties } from 'react';
 import { clsx } from 'clsx';
 import { Icon } from '@/components/atoms/Icon';
+import { Button } from '@/components/atoms/Button';
 import { NotificationCard, NotificationEmpty, NotificationGroupLabel } from '@/components/molecules/NotificationCard';
 import { NotificationSkeleton } from '@/components/atoms/Skeleton';
-import { SHELL_NTFTICK, SHELL_NTFX } from '@/components/organisms/StatusBar/shellIcons';
+import { SHELL_NAVTASK, SHELL_NTFTICK, SHELL_NTFX } from '@/components/organisms/StatusBar/shellIcons';
 
 export interface NotificationItem {
   id: number;
@@ -17,17 +18,58 @@ export interface NotificationItem {
   unread?: boolean;
 }
 
+/** Tabs of the panel (prototype `BELL_TABS()` keys): Notifications (purple) · Tasks (orange) · Withdrawals (red). */
+export type NotificationsTab = 'ntf' | 'tasks' | 'wd';
+
+/** One open task of the Tasks tab (prototype `bellTasks()` row). */
+export interface NotificationTask {
+  id: string;
+  name: string;
+  /** Task code, e.g. `TSK-26-0034`. */
+  code: string;
+  /** Due date text, e.g. `30 Nov 2026`. */
+  due: string;
+  /** Priority: Low · Medium · High · Urgent. */
+  priority: string;
+  /** Open · In progress · Overdue (Overdue is red). */
+  status: string;
+}
+
+/** One withdrawal request of the Withdrawals tab (prototype `bellWd()` row: an Active participant with a request). */
+export interface NotificationWithdrawal {
+  id: string;
+  /** Participant name (opens the profile). */
+  name: string;
+  program: string;
+  /** The student's words. */
+  why: string;
+  /** Date text the request was sent. */
+  at: string;
+}
+
 export interface NotificationsPanelProps {
   items: NotificationItem[];
-  /** Active tab. */
-  tab?: 'all' | 'unread';
+  /** Active tab. Default `ntf`. */
+  tab?: NotificationsTab;
+  /** Open tasks (Tasks tab and its count). */
+  tasks?: NotificationTask[];
+  /** Withdrawal requests (Withdrawals tab and its count). */
+  withdrawals?: NotificationWithdrawal[];
   /** First load finished; `false` shows the skeleton. */
   loaded?: boolean;
-  onTab?: (tab: 'all' | 'unread') => void;
+  onTab?: (tab: NotificationsTab) => void;
   /** One unread card pressed. */
   onRead?: (id: number) => void;
-  /** "Mark all as read" pressed (disabled when nothing is unread). */
+  /** "Mark all as read" pressed (the icon in the header, Notifications tab only; disabled when nothing is unread). */
   onMarkAll?: () => void;
+  /** A task card pressed (the prototype opens the Tasks page). */
+  onTaskOpen?: (id: string) => void;
+  /** A participant name pressed (opens the profile). */
+  onWithdrawalOpen?: (id: string) => void;
+  /** Accept pressed (opens the exit dialog as Withdrawn). */
+  onWithdrawalAccept?: (id: string) => void;
+  /** Reject pressed (the participant stays active). */
+  onWithdrawalReject?: (id: string) => void;
   onClose?: () => void;
   /** Draw in the page flow (stories) instead of `position: fixed`. */
   inline?: boolean;
@@ -35,47 +77,90 @@ export interface NotificationsPanelProps {
   className?: string;
 }
 
-/** Notifications panel (`ntfOpen`, `ntfDraw`): All / Unread tabs, Mark all as read, cards grouped Today / Yesterday, loading skeleton, empty state. */
-export function NotificationsPanel({ items, tab = 'all', loaded = true, onTab, onRead, onMarkAll, onClose, inline, style, className }: NotificationsPanelProps) {
+const TABS: Array<{ k: NotificationsTab; l: string }> = [{ k: 'ntf', l: 'Notifications' }, { k: 'tasks', l: 'Tasks' }, { k: 'wd', l: 'Withdrawals' }];
+const TASK_ICON = SHELL_NAVTASK.replace(/var\(--c-grey-800\)/g, 'var(--c-secondary-1000)');
+
+/**
+ * Notifications panel (`ntfOpen`, `ntfDraw`, v1.1.0): tabs Notifications (purple) · Tasks (orange) · Withdrawals (red) with counts; "Mark all as read" is an icon in the header (Notifications tab only);
+ * Notifications = cards grouped Today / Yesterday, Tasks = open tasks ("No open tasks"), Withdrawals = requests from the Student Portal with Accept / Reject ("No withdrawal requests"); loading skeleton, empty state.
+ */
+export function NotificationsPanel({
+  items, tab = 'ntf', tasks = [], withdrawals = [], loaded = true, onTab, onRead, onMarkAll, onTaskOpen, onWithdrawalOpen, onWithdrawalAccept, onWithdrawalReject, onClose, inline, style, className,
+}: NotificationsPanelProps) {
   const anyUnread = loaded && items.some((i) => i.unread);
-  const list = tab === 'unread' ? items.filter((i) => i.unread) : items;
+  const counts: Record<NotificationsTab, number> = { ntf: items.filter((i) => i.unread).length, tasks: tasks.length, wd: withdrawals.length };
+  let body;
+  if (!loaded) body = <NotificationSkeleton />;
+  else if (tab === 'tasks') {
+    body = !tasks.length ? <div className="bt-none">No open tasks</div> : (
+      <>
+        <NotificationGroupLabel>Open tasks</NotificationGroupLabel>
+        {tasks.map((t) => (
+          <button key={t.id} type="button" className="ntf-c" onClick={() => onTaskOpen?.(t.id)}>
+            <span className="ntf-i" style={{ background: 'var(--c-secondary-100)' }}><span style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: TASK_ICON }} /></span>
+            <span className="ntf-b">
+              <span className="ntf-t">{t.name}</span>
+              <span className="ntf-s">{t.code} · Due {t.due} · {t.priority} priority</span>
+              <span className={clsx('ntf-d', t.status === 'Overdue' && '!text-red-600')}>{t.status}</span>
+            </span>
+          </button>
+        ))}
+      </>
+    );
+  } else if (tab === 'wd') {
+    body = !withdrawals.length ? <div className="bt-none">No withdrawal requests</div> : (
+      <>
+        <NotificationGroupLabel>From the Student Portal</NotificationGroupLabel>
+        {withdrawals.map((r) => (
+          <div key={r.id} className="ntf-c bw-c">
+            <span className="ntf-i" style={{ background: 'var(--raw-fdf2f2)' }}><Icon name="vx:logout" size={22} color="var(--c-red-600)" /></span>
+            <span className="ntf-b">
+              <button type="button" className="ntf-t text-left hover:underline" onClick={() => onWithdrawalOpen?.(r.id)}>{r.name}</button>
+              <span className="ntf-s">{r.program} · “{r.why}”</span>
+              <span className="ntf-d">{r.at}</span>
+              <span className="flex gap-2 mt-2">
+                <Button size="32" onClick={() => onWithdrawalAccept?.(r.id)}>Accept</Button>
+                <Button size="32" variant="white" onClick={() => onWithdrawalReject?.(r.id)}>Reject</Button>
+              </span>
+            </span>
+          </div>
+        ))}
+      </>
+    );
+  } else if (!items.length) body = <NotificationEmpty />;
+  else {
+    body = (['t', 'y'] as const).map((d) => {
+      const g = items.filter((i) => i.day === d);
+      return g.length ? (
+        <Fragment key={d}>
+          <NotificationGroupLabel>{d === 't' ? 'Today' : 'Yesterday'}</NotificationGroupLabel>
+          {g.map((i) => <NotificationCard key={i.id} icon={i.icon} title={i.title} body={i.body} time={i.time} unread={i.unread} onRead={() => onRead?.(i.id)} />)}
+        </Fragment>
+      ) : null;
+    });
+  }
   return (
     <div className={clsx('pop2 ntf', className)} role="dialog" aria-label="Notifications" tabIndex={-1} style={{ ...(inline ? { position: 'static' } : null), ...style }}>
       <div className="ntf-h">
         <h2>Notifications</h2>
+        {tab === 'ntf' ? (
+          <button type="button" className="ntf-m ml-auto mr-1" disabled={!anyUnread} aria-label="Mark all as read" title="Mark all as read" onClick={onMarkAll}>
+            <span style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: SHELL_NTFTICK }} />
+          </button>
+        ) : null}
         <button type="button" className="ntf-x" aria-label="Close notifications" onClick={onClose} dangerouslySetInnerHTML={{ __html: SHELL_NTFX }} />
       </div>
       <div className="ntf-r">
         <div className="ntf-tabs" role="tablist">
-          {([['all', 'All'], ['unread', 'Unread']] as const).map(([v, l]) => (
-            <button key={v} type="button" role="tab" data-tico="1" className={clsx('ntf-tab', tab === v && 'on', v === 'all' && 'has-tico')} aria-selected={tab === v} onClick={() => onTab?.(v)}>
-              {v === 'all' && <span className="tico"><Icon name="vx:layer" size={18} /></span>}
-              {l}
+          {TABS.map((x) => (
+            <button key={x.k} type="button" role="tab" data-tico="0" className={clsx('ntf-tab', `bt-${x.k}`, tab === x.k && 'on')} aria-selected={tab === x.k} onClick={() => onTab?.(x.k)}>
+              {x.l}
+              {counts[x.k] ? <span className="bt-n">{counts[x.k]}</span> : null}
             </button>
           ))}
         </div>
-        <button type="button" className="ntf-m" disabled={!anyUnread} onClick={onMarkAll}>
-          <span style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: SHELL_NTFTICK }} />
-          <span>Mark all as read</span>
-        </button>
       </div>
-      <div className="ntf-l" role="tabpanel">
-        {!loaded ? (
-          <NotificationSkeleton />
-        ) : !list.length ? (
-          <NotificationEmpty />
-        ) : (
-          (['t', 'y'] as const).map((d) => {
-            const g = list.filter((i) => i.day === d);
-            return g.length ? (
-              <Fragment key={d}>
-                <NotificationGroupLabel>{d === 't' ? 'Today' : 'Yesterday'}</NotificationGroupLabel>
-                {g.map((i) => <NotificationCard key={i.id} icon={i.icon} title={i.title} body={i.body} time={i.time} unread={i.unread} onRead={() => onRead?.(i.id)} />)}
-              </Fragment>
-            ) : null;
-          })
-        )}
-      </div>
+      <div className="ntf-l" role="tabpanel">{body}</div>
     </div>
   );
 }

@@ -7,8 +7,11 @@ import { DataTable } from './DataTable';
 import type { DataTableProps } from './DataTable';
 import { TableToolbar } from '@/components/organisms/TableToolbar';
 import { BulkActionBar } from '@/components/organisms/BulkActionBar';
-import { LEADS, LEAD_COLUMNS, PROGRAMS, PROGRAM_COLUMNS, FOLLOWUPS, FOLLOWUP_COLUMNS, TRACKER, TRACKER_COLUMNS } from './samples';
+import { LEADS, LEAD_COLUMNS, PROGRAMS, PROGRAM_COLUMNS, FOLLOWUPS, FOLLOWUP_COLUMNS, TRACKER, TRACKER_COLUMNS, TRACKER_STATUS_SAMPLE, trackerColumns, trackerRowsFor } from './samples';
+import { TrackerStatusTabs } from '@/components/organisms/TrackerStatusTabs';
+import type { TrackerView } from '@/components/organisms/TrackerStatusTabs';
 import type { LeadRow, FollowRow, TrackerRow } from './samples';
+import type { DataTableColumn } from './types';
 import type { TableRow } from './types';
 
 const meta = {
@@ -32,8 +35,39 @@ export const Leads: Story = { render: () => <PageFrame height={853}><TableToolba
 export const LeadsWithToolbar: Story = { render: () => <T<LeadRow> columns={LEAD_COLUMNS} rows={LEADS} toolbar={<TableToolbar variant="leads" addLabel="Add Leads" />} /> };
 /** Follow-ups page (`leads/follow-ups`, Unresolved tab): the prototype's own 25 rows, 17 columns, in the page card. */
 export const FollowUps: Story = { render: () => <PageFrame height={729 + 61 + 63}><TableToolbar variant="leads" showAdd={false} /><T<FollowRow> variant="page" columns={FOLLOWUP_COLUMNS} rows={FOLLOWUPS} /></PageFrame> };
-/** CE Tracker page (`#tracker`): the prototype's own 25 rows and 21 columns (invoice, program dates, placement, application, documents). */
+const STAGES = ['Profile', 'Ticket', 'Interview', 'Visa', 'Travel'];
+/** The Tracker page card (v1.1.0): the tab row with the stage tabs and Completed · Exited · Archived, the toolbar, the table. */
+const TrackerPage = ({ view, rows, columns }: { view: TrackerView; rows: TrackerRow[]; columns: DataTableColumn<TrackerRow>[] }) => {
+  const n = (st: string) => TRACKER.filter((r) => r.stage === st).length;
+  const cnt = (v: 'Completed' | 'Exited' | 'Archived') => trackerRowsFor(v).length;
+  return (
+    <PageFrame height={853}>
+      <TrackerStatusTabs stages={STAGES.map((stage) => ({ stage, count: n(stage) }))} stage="Profile" view={view} counts={{ Completed: cnt('Completed'), Exited: cnt('Exited'), Archived: cnt('Archived') }} />
+      <TableToolbar variant="participants" layout="table" extra={<button type="button" className="btn btn-p h-10 px-4"><Icon name="v:plus" size={18} />Add</button>} />
+      <T<TrackerRow> variant="page" columns={columns} rows={rows} />
+    </PageFrame>
+  );
+};
+/** CE Tracker page (`#tracker`, Active view): the prototype's own 25 rows and 22 columns (v1.1.0 adds "Participant status" after Stage; Actions = Preview + ⋮), invoice, program dates, placement, application, documents. */
 export const CETracker: Story = { render: () => <PageFrame height={853}><TableToolbar variant="participants" layout="table" extra={<button type="button" className="btn btn-p h-10 px-4"><Icon name="v:plus" size={18} />Add</button>} /><T<TrackerRow> variant="page" columns={TRACKER_COLUMNS} rows={TRACKER} /></PageFrame> };
+/** Tracker, Active view with the two rows that have a withdrawal request: orange "Withdrawal requested" under the name and the amber dot in the status tag. */
+export const CETrackerWithdrawalRequests: Story = {
+  render: () => <PageFrame height={853}><TableToolbar variant="participants" layout="table" /><T<TrackerRow> variant="page" columns={TRACKER_COLUMNS} rows={TRACKER.map((r) => ({ ...r, wreq: TRACKER_STATUS_SAMPLE[r.id]?.wreq ?? null }))} /></PageFrame>,
+};
+/** Tracker, Completed tab: Completed rows only (the pill under the name is left out; the status tag says it), ⋮ = Move back to active · Archive. */
+export const CETrackerCompleted: Story = { render: () => <TrackerPage view="Completed" rows={trackerRowsFor('Completed')} columns={trackerColumns('Completed')} /> };
+/** Tracker, Exited tab: each row shows `Exited · reason` in the status tag; ⋮ = Move back to active · Archive · Delete. */
+export const CETrackerExited: Story = { render: () => <TrackerPage view="Exited" rows={trackerRowsFor('Exited')} columns={trackerColumns('Exited')} /> };
+/** Tracker, Archived tab: archived Completed and Exited rows (archive-box mark in the tag); ⋮ = Unarchive (· Delete for Exited). */
+export const CETrackerArchived: Story = { render: () => <TrackerPage view="Archived" rows={trackerRowsFor('Archived')} columns={trackerColumns('Archived')} /> };
+/** Tracker, Active tab, row ⋮ menu open on an Active row: Mark as complete · Mark as exit. */
+export const CETrackerRowMenuActive: Story = { render: () => <TrackerPage view="Active" rows={TRACKER} columns={trackerColumns('Active', { actions: 'PX0' })} /> };
+/** Tracker, Exited tab, row ⋮ menu open: Move back to active · Archive · Delete. */
+export const CETrackerRowMenuExited: Story = { render: () => <TrackerPage view="Exited" rows={trackerRowsFor('Exited')} columns={trackerColumns('Exited', { actions: 'PX40' })} /> };
+/** Tracker, Archived tab, row ⋮ menu open: Unarchive · Delete. */
+export const CETrackerRowMenuArchived: Story = { render: () => <TrackerPage view="Archived" rows={trackerRowsFor('Archived')} columns={trackerColumns('Archived', { actions: 'PX210' })} /> };
+/** Tracker, Completed tab, status tag menu open (press the tag): who completed it and when, Move back to active. */
+export const CETrackerStatusTagMenu: Story = { render: () => <TrackerPage view="Completed" rows={trackerRowsFor('Completed')} columns={trackerColumns('Completed', { status: 'PX0' })} /> };
 /** Programs page (Exchange): the prototype's 40 programs, 25 per page. */
 export const Programs: Story = { render: () => <PageFrame height={902}><TableToolbar variant="list" addLabel="Add" /><T variant="page" columns={PROGRAM_COLUMNS} rows={PROGRAMS} /></PageFrame> };
 /** List table without toolbar, in a card (`compact`). */

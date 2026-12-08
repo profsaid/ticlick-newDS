@@ -39,21 +39,24 @@
   "setup": "location.hash='#leads'",
   "protoSel": "#statusbar",
   "storySel": "#statusbar",
-  "wait": 1800
+  "wait": 1800,
+  "note": "v1.1.0: bell with badge (first phase), Tasks icon removed from the header"
  },
  {
   "story": "organisms-statusbar--sub-page-dropdown",
   "setup": "location.hash='#applications'",
   "protoSel": "#statusbar",
   "storySel": "#statusbar",
-  "wait": 1800
+  "wait": 1800,
+  "note": "v1.1.0: bell with badge (first phase), Tasks icon removed from the header"
  },
  {
   "story": "organisms-statusbar--notifications-open",
   "setup": "location.hash='#leads';document.querySelector('[data-act=notif]').click()",
   "protoSel": "#statusbar",
   "storySel": "#statusbar",
-  "wait": 1800
+  "wait": 1800,
+  "note": "v1.1.0: bell with badge (first phase), Tasks icon removed from the header"
  },
  {
   "story": "organisms-appshell--default",
@@ -75,28 +78,12 @@
   "storySel": ".pop2"
  },
  {
-  "story": "organisms-notificationspanel--all",
-  "setup": "ntfOpen(document.querySelector('[data-act=notif]'))",
-  "protoSel": ".ntf",
-  "storySel": ".ntf",
-  "wait": 1200,
-  "note": "content identical; the live panel is 810 px tall (fractional top under the bell) vs 809 in the story, so every line sits 1 px lower"
- },
- {
-  "story": "organisms-notificationspanel--unread",
-  "setup": "ntfOpen(document.querySelector('[data-act=notif]'));setTimeout(()=>document.querySelector('[data-ntf=tab][data-v=unread]').click(),700)",
-  "protoSel": ".ntf",
-  "storySel": ".ntf",
-  "wait": 1400,
-  "note": "same 1 px offset as the All tab"
- },
- {
   "story": "organisms-notificationspanel--loading",
-  "setup": "ntfOpen(document.querySelector('[data-act=notif]'))",
+  "setup": "const st=window.setTimeout;window.setTimeout=(f,t,...a)=>t===450?0:st(f,t,...a);ntfOpen(document.querySelector('[data-act=notif]'));window.setTimeout=st;{const p=document.querySelector('.ntf');p.style.top=Math.round(parseFloat(p.style.top))+'px';p.style.left=Math.round(parseFloat(p.style.left))+'px'}",
   "protoSel": ".ntf",
   "storySel": ".ntf",
   "wait": 100,
-  "note": "same 1 px offset as the All tab"
+  "note": "skeleton held by pausing the 450 ms load timer · v1.1.0: new tabs row and header; the \"All\" / \"Unread\" stories were replaced by Notifications / Tasks / Withdrawals (batch-12b)"
  },
  {
   "story": "organisms-commandpalette--default",
@@ -121,7 +108,8 @@
   "setup": "location.hash='#tracker';S.kb=1;render()",
   "protoSel": ".kb-board",
   "storySel": ".kb-board",
-  "wait": 1800
+  "wait": 1800,
+  "note": "v1.1.0: Kanban lists Active participants only (kbBoard); sample regenerated from the prototype"
  },
  {
   "story": "organisms-programinfoform--exchange",

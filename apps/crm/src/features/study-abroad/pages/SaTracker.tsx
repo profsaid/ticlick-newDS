@@ -1,4 +1,4 @@
-// Page `SaTracker` — one component per state; ../routes.tsx says which one each route renders.
+// Page `SaTracker` — one component per state; ../routes.ts says which one each route renders.
 import { ListPage } from '@/components/templates/ListPage';
 import { Tabs } from '@/components/molecules/Tabs';
 import { ProgramChip } from '@/components/molecules/ProgramChip';

@@ -1,0 +1,320 @@
+[
+ {
+  "story": "organisms-trackerstatustabs--active-stage",
+  "setup": "location.hash='#tracker';S.ceStg.ceTrack='Profile';S.pst={view:'Active',arch:false};render();",
+  "protoSel": "#page .tbl-page .card > .tabrow",
+  "storySel": ".tabrow",
+  "wait": 1800,
+  "mismatch": null,
+  "note": "tracker tab row (pstTabs)"
+ },
+ {
+  "story": "organisms-trackerstatustabs--active-other-stage",
+  "setup": "location.hash='#tracker';S.ceStg.ceTrack='Interview';S.pst={view:'Active',arch:false};render();",
+  "protoSel": "#page .tbl-page .card > .tabrow",
+  "storySel": ".tabrow",
+  "wait": 1800,
+  "mismatch": null,
+  "note": "tracker tab row (pstTabs)"
+ },
+ {
+  "story": "organisms-trackerstatustabs--completed-selected",
+  "setup": "location.hash='#tracker';S.ceStg.ceTrack='Profile';S.pst={view:'Completed',arch:false};render();",
+  "protoSel": "#page .tbl-page .card > .tabrow",
+  "storySel": ".tabrow",
+  "wait": 1800,
+  "mismatch": null,
+  "note": "tracker tab row (pstTabs)"
+ },
+ {
+  "story": "organisms-trackerstatustabs--exited-selected",
+  "setup": "location.hash='#tracker';S.ceStg.ceTrack='Profile';S.pst={view:'Exited',arch:false};render();",
+  "protoSel": "#page .tbl-page .card > .tabrow",
+  "storySel": ".tabrow",
+  "wait": 1800,
+  "mismatch": null,
+  "note": "tracker tab row (pstTabs)"
+ },
+ {
+  "story": "organisms-trackerstatustabs--archived-selected",
+  "setup": "location.hash='#tracker';S.ceStg.ceTrack='Profile';S.pst={view:'Archived',arch:false};render();",
+  "protoSel": "#page .tbl-page .card > .tabrow",
+  "storySel": ".tabrow",
+  "wait": 1800,
+  "mismatch": null,
+  "note": "tracker tab row (pstTabs)"
+ },
+ {
+  "story": "organisms-trackerstatustabs--no-status-records",
+  "setup": "location.hash='#tracker';PAX.forEach(r=>{if(pstOf(r)!=='Active')r.program='zz'});S.ceStg.ceTrack='Profile';S.pst={view:'Active',arch:false};render();",
+  "protoSel": "#page .tbl-page .card > .tabrow",
+  "storySel": ".tabrow",
+  "wait": 1800,
+  "mismatch": null,
+  "note": "tracker tab row (pstTabs)"
+ },
+ {
+  "story": "organisms-datatable--ce-tracker-withdrawal-requests",
+  "setup": "location.hash='#tracker';PAX.forEach(r=>{r.pstat='Active';r.exit=null;r.done=null;r.arch=false;r.wreq=null});Object.assign(findRow('PX360').row,{\"wreq\": {\"at\": \"23 Nov 2026\", \"why\": \"I want to join next year instead.\"}});Object.assign(findRow('PX420').row,{\"wreq\": {\"at\": \"22 Nov 2026\", \"why\": \"My family can’t cover the program fees.\"}});S.pst={view:'Active',arch:false};render();",
+  "protoSel": "#page .tbl-wrap",
+  "storySel": ".tbl-wrap",
+  "wait": 1800,
+  "mismatch": null,
+  "note": "Active view, 2 withdrawal requests"
+ },
+ {
+  "story": "organisms-datatable--ce-tracker-completed",
+  "setup": "location.hash='#tracker';PAX.forEach(r=>{r.pstat='Active';r.exit=null;r.done=null;r.arch=false;r.wreq=null});Object.assign(findRow('PX0').row,{\"pstat\": \"Completed\", \"done\": {\"at\": \"20 Nov 2026\", \"by\": \"Saeed Gamal\"}});Object.assign(findRow('PX90').row,{\"pstat\": \"Completed\", \"done\": {\"at\": \"19 Nov 2026\", \"by\": \"Saad Mohamed\"}});Object.assign(findRow('PX150').row,{\"pstat\": \"Completed\", \"done\": {\"at\": \"17 Nov 2026\", \"by\": \"Ahmad Al-Mashaikh\"}});Object.assign(findRow('PX250').row,{\"pstat\": \"Completed\", \"done\": {\"at\": \"15 Nov 2026\", \"by\": \"Saeed Gamal\"}});Object.assign(findRow('PX40').row,{\"pstat\": \"Exited\", \"exit\": {\"reason\": \"canceled\", \"sub\": \"Rejected by the placement\", \"at\": \"21 Nov 2026\", \"by\": \"Saeed Gamal\"}});Object.assign(findRow('PX100').row,{\"pstat\": \"Exited\", \"exit\": {\"reason\": \"withdrawn\", \"sub\": \"Stopped responding\", \"at\": \"18 Nov 2026\", \"by\": \"Saad Mohamed\"}});Object.assign(findRow('PX200').row,{\"pstat\": \"Exited\", \"exit\": {\"reason\": \"visa\", \"at\": \"16 Nov 2026\", \"by\": \"Ahmad Al-Mashaikh\"}});Object.assign(findRow('PX260').row,{\"pstat\": \"Exited\", \"exit\": {\"reason\": \"other\", \"other\": \"Moved to another agency\", \"at\": \"14 Nov 2026\", \"by\": \"Saeed Gamal\"}});Object.assign(findRow('PX300').row,{\"pstat\": \"Exited\", \"exit\": {\"reason\": \"withdrawn\", \"sub\": \"Didn't pay\", \"at\": \"13 Nov 2026\", \"by\": \"Saad Mohamed\"}});Object.assign(findRow('PX50').row,{\"pstat\": \"Completed\", \"arch\": true, \"done\": {\"at\": \"10 Nov 2026\", \"by\": \"Saeed Gamal\"}});Object.assign(findRow('PX210').row,{\"pstat\": \"Exited\", \"arch\": true, \"exit\": {\"reason\": \"canceled\", \"sub\": \"Rejected by the agency\", \"at\": \"9 Nov 2026\", \"by\": \"Saad Mohamed\"}});Object.assign(findRow('PX310').row,{\"pstat\": \"Completed\", \"arch\": true, \"done\": {\"at\": \"8 Nov 2026\", \"by\": \"Ahmad Al-Mashaikh\"}});Object.assign(findRow('PX360').row,{\"wreq\": {\"at\": \"23 Nov 2026\", \"why\": \"I want to join next year instead.\"}});Object.assign(findRow('PX420').row,{\"wreq\": {\"at\": \"22 Nov 2026\", \"why\": \"My family can’t cover the program fees.\"}});S.kb=false;S.pst={view:'Completed',arch:false};render();",
+  "protoSel": "#page .tbl-wrap",
+  "storySel": ".tbl-wrap",
+  "wait": 1800,
+  "mismatch": null,
+  "note": "Completed tab rows (sample statuses set on the same row ids)"
+ },
+ {
+  "story": "organisms-datatable--ce-tracker-exited",
+  "setup": "location.hash='#tracker';PAX.forEach(r=>{r.pstat='Active';r.exit=null;r.done=null;r.arch=false;r.wreq=null});Object.assign(findRow('PX0').row,{\"pstat\": \"Completed\", \"done\": {\"at\": \"20 Nov 2026\", \"by\": \"Saeed Gamal\"}});Object.assign(findRow('PX90').row,{\"pstat\": \"Completed\", \"done\": {\"at\": \"19 Nov 2026\", \"by\": \"Saad Mohamed\"}});Object.assign(findRow('PX150').row,{\"pstat\": \"Completed\", \"done\": {\"at\": \"17 Nov 2026\", \"by\": \"Ahmad Al-Mashaikh\"}});Object.assign(findRow('PX250').row,{\"pstat\": \"Completed\", \"done\": {\"at\": \"15 Nov 2026\", \"by\": \"Saeed Gamal\"}});Object.assign(findRow('PX40').row,{\"pstat\": \"Exited\", \"exit\": {\"reason\": \"canceled\", \"sub\": \"Rejected by the placement\", \"at\": \"21 Nov 2026\", \"by\": \"Saeed Gamal\"}});Object.assign(findRow('PX100').row,{\"pstat\": \"Exited\", \"exit\": {\"reason\": \"withdrawn\", \"sub\": \"Stopped responding\", \"at\": \"18 Nov 2026\", \"by\": \"Saad Mohamed\"}});Object.assign(findRow('PX200').row,{\"pstat\": \"Exited\", \"exit\": {\"reason\": \"visa\", \"at\": \"16 Nov 2026\", \"by\": \"Ahmad Al-Mashaikh\"}});Object.assign(findRow('PX260').row,{\"pstat\": \"Exited\", \"exit\": {\"reason\": \"other\", \"other\": \"Moved to another agency\", \"at\": \"14 Nov 2026\", \"by\": \"Saeed Gamal\"}});Object.assign(findRow('PX300').row,{\"pstat\": \"Exited\", \"exit\": {\"reason\": \"withdrawn\", \"sub\": \"Didn't pay\", \"at\": \"13 Nov 2026\", \"by\": \"Saad Mohamed\"}});Object.assign(findRow('PX50').row,{\"pstat\": \"Completed\", \"arch\": true, \"done\": {\"at\": \"10 Nov 2026\", \"by\": \"Saeed Gamal\"}});Object.assign(findRow('PX210').row,{\"pstat\": \"Exited\", \"arch\": true, \"exit\": {\"reason\": \"canceled\", \"sub\": \"Rejected by the agency\", \"at\": \"9 Nov 2026\", \"by\": \"Saad Mohamed\"}});Object.assign(findRow('PX310').row,{\"pstat\": \"Completed\", \"arch\": true, \"done\": {\"at\": \"8 Nov 2026\", \"by\": \"Ahmad Al-Mashaikh\"}});Object.assign(findRow('PX360').row,{\"wreq\": {\"at\": \"23 Nov 2026\", \"why\": \"I want to join next year instead.\"}});Object.assign(findRow('PX420').row,{\"wreq\": {\"at\": \"22 Nov 2026\", \"why\": \"My family can’t cover the program fees.\"}});S.kb=false;S.pst={view:'Exited',arch:false};render();",
+  "protoSel": "#page .tbl-wrap",
+  "storySel": ".tbl-wrap",
+  "wait": 1800,
+  "mismatch": null,
+  "note": "Exited tab rows (sample statuses set on the same row ids)"
+ },
+ {
+  "story": "organisms-datatable--ce-tracker-archived",
+  "setup": "location.hash='#tracker';PAX.forEach(r=>{r.pstat='Active';r.exit=null;r.done=null;r.arch=false;r.wreq=null});Object.assign(findRow('PX0').row,{\"pstat\": \"Completed\", \"done\": {\"at\": \"20 Nov 2026\", \"by\": \"Saeed Gamal\"}});Object.assign(findRow('PX90').row,{\"pstat\": \"Completed\", \"done\": {\"at\": \"19 Nov 2026\", \"by\": \"Saad Mohamed\"}});Object.assign(findRow('PX150').row,{\"pstat\": \"Completed\", \"done\": {\"at\": \"17 Nov 2026\", \"by\": \"Ahmad Al-Mashaikh\"}});Object.assign(findRow('PX250').row,{\"pstat\": \"Completed\", \"done\": {\"at\": \"15 Nov 2026\", \"by\": \"Saeed Gamal\"}});Object.assign(findRow('PX40').row,{\"pstat\": \"Exited\", \"exit\": {\"reason\": \"canceled\", \"sub\": \"Rejected by the placement\", \"at\": \"21 Nov 2026\", \"by\": \"Saeed Gamal\"}});Object.assign(findRow('PX100').row,{\"pstat\": \"Exited\", \"exit\": {\"reason\": \"withdrawn\", \"sub\": \"Stopped responding\", \"at\": \"18 Nov 2026\", \"by\": \"Saad Mohamed\"}});Object.assign(findRow('PX200').row,{\"pstat\": \"Exited\", \"exit\": {\"reason\": \"visa\", \"at\": \"16 Nov 2026\", \"by\": \"Ahmad Al-Mashaikh\"}});Object.assign(findRow('PX260').row,{\"pstat\": \"Exited\", \"exit\": {\"reason\": \"other\", \"other\": \"Moved to another agency\", \"at\": \"14 Nov 2026\", \"by\": \"Saeed Gamal\"}});Object.assign(findRow('PX300').row,{\"pstat\": \"Exited\", \"exit\": {\"reason\": \"withdrawn\", \"sub\": \"Didn't pay\", \"at\": \"13 Nov 2026\", \"by\": \"Saad Mohamed\"}});Object.assign(findRow('PX50').row,{\"pstat\": \"Completed\", \"arch\": true, \"done\": {\"at\": \"10 Nov 2026\", \"by\": \"Saeed Gamal\"}});Object.assign(findRow('PX210').row,{\"pstat\": \"Exited\", \"arch\": true, \"exit\": {\"reason\": \"canceled\", \"sub\": \"Rejected by the agency\", \"at\": \"9 Nov 2026\", \"by\": \"Saad Mohamed\"}});Object.assign(findRow('PX310').row,{\"pstat\": \"Completed\", \"arch\": true, \"done\": {\"at\": \"8 Nov 2026\", \"by\": \"Ahmad Al-Mashaikh\"}});Object.assign(findRow('PX360').row,{\"wreq\": {\"at\": \"23 Nov 2026\", \"why\": \"I want to join next year instead.\"}});Object.assign(findRow('PX420').row,{\"wreq\": {\"at\": \"22 Nov 2026\", \"why\": \"My family can’t cover the program fees.\"}});S.kb=false;S.pst={view:'Archived',arch:false};render();",
+  "protoSel": "#page .tbl-wrap",
+  "storySel": ".tbl-wrap",
+  "wait": 1800,
+  "mismatch": null,
+  "note": "Archived tab rows (sample statuses set on the same row ids)"
+ },
+ {
+  "story": "organisms-datatable--ce-tracker-row-menu-active",
+  "setup": "location.hash='#tracker';PAX.forEach(r=>{r.pstat='Active';r.exit=null;r.done=null;r.arch=false;r.wreq=null});S.pst={view:'Active',arch:false};render();setTimeout(()=>document.querySelector('[data-act=pstRow][data-id=PX0]').click(),1500);",
+  "protoSel": ".pst-pop",
+  "storySel": ".pst-pop",
+  "wait": 3200,
+  "mismatch": null,
+  "note": "⋮ menu of an Active row"
+ },
+ {
+  "story": "organisms-datatable--ce-tracker-row-menu-exited",
+  "setup": "location.hash='#tracker';PAX.forEach(r=>{r.pstat='Active';r.exit=null;r.done=null;r.arch=false;r.wreq=null});Object.assign(findRow('PX0').row,{\"pstat\": \"Completed\", \"done\": {\"at\": \"20 Nov 2026\", \"by\": \"Saeed Gamal\"}});Object.assign(findRow('PX90').row,{\"pstat\": \"Completed\", \"done\": {\"at\": \"19 Nov 2026\", \"by\": \"Saad Mohamed\"}});Object.assign(findRow('PX150').row,{\"pstat\": \"Completed\", \"done\": {\"at\": \"17 Nov 2026\", \"by\": \"Ahmad Al-Mashaikh\"}});Object.assign(findRow('PX250').row,{\"pstat\": \"Completed\", \"done\": {\"at\": \"15 Nov 2026\", \"by\": \"Saeed Gamal\"}});Object.assign(findRow('PX40').row,{\"pstat\": \"Exited\", \"exit\": {\"reason\": \"canceled\", \"sub\": \"Rejected by the placement\", \"at\": \"21 Nov 2026\", \"by\": \"Saeed Gamal\"}});Object.assign(findRow('PX100').row,{\"pstat\": \"Exited\", \"exit\": {\"reason\": \"withdrawn\", \"sub\": \"Stopped responding\", \"at\": \"18 Nov 2026\", \"by\": \"Saad Mohamed\"}});Object.assign(findRow('PX200').row,{\"pstat\": \"Exited\", \"exit\": {\"reason\": \"visa\", \"at\": \"16 Nov 2026\", \"by\": \"Ahmad Al-Mashaikh\"}});Object.assign(findRow('PX260').row,{\"pstat\": \"Exited\", \"exit\": {\"reason\": \"other\", \"other\": \"Moved to another agency\", \"at\": \"14 Nov 2026\", \"by\": \"Saeed Gamal\"}});Object.assign(findRow('PX300').row,{\"pstat\": \"Exited\", \"exit\": {\"reason\": \"withdrawn\", \"sub\": \"Didn't pay\", \"at\": \"13 Nov 2026\", \"by\": \"Saad Mohamed\"}});Object.assign(findRow('PX50').row,{\"pstat\": \"Completed\", \"arch\": true, \"done\": {\"at\": \"10 Nov 2026\", \"by\": \"Saeed Gamal\"}});Object.assign(findRow('PX210').row,{\"pstat\": \"Exited\", \"arch\": true, \"exit\": {\"reason\": \"canceled\", \"sub\": \"Rejected by the agency\", \"at\": \"9 Nov 2026\", \"by\": \"Saad Mohamed\"}});Object.assign(findRow('PX310').row,{\"pstat\": \"Completed\", \"arch\": true, \"done\": {\"at\": \"8 Nov 2026\", \"by\": \"Ahmad Al-Mashaikh\"}});Object.assign(findRow('PX360').row,{\"wreq\": {\"at\": \"23 Nov 2026\", \"why\": \"I want to join next year instead.\"}});Object.assign(findRow('PX420').row,{\"wreq\": {\"at\": \"22 Nov 2026\", \"why\": \"My family can’t cover the program fees.\"}});S.kb=false;S.pst={view:'Exited',arch:false};render();setTimeout(()=>document.querySelector('[data-act=pstRow][data-id=PX40]').click(),1500);setTimeout(()=>document.activeElement.blur(),1900);",
+  "protoSel": ".pst-pop",
+  "storySel": ".pst-pop",
+  "wait": 3200,
+  "mismatch": null,
+  "note": "menu opened from the row button"
+ },
+ {
+  "story": "organisms-datatable--ce-tracker-row-menu-archived",
+  "setup": "location.hash='#tracker';PAX.forEach(r=>{r.pstat='Active';r.exit=null;r.done=null;r.arch=false;r.wreq=null});Object.assign(findRow('PX0').row,{\"pstat\": \"Completed\", \"done\": {\"at\": \"20 Nov 2026\", \"by\": \"Saeed Gamal\"}});Object.assign(findRow('PX90').row,{\"pstat\": \"Completed\", \"done\": {\"at\": \"19 Nov 2026\", \"by\": \"Saad Mohamed\"}});Object.assign(findRow('PX150').row,{\"pstat\": \"Completed\", \"done\": {\"at\": \"17 Nov 2026\", \"by\": \"Ahmad Al-Mashaikh\"}});Object.assign(findRow('PX250').row,{\"pstat\": \"Completed\", \"done\": {\"at\": \"15 Nov 2026\", \"by\": \"Saeed Gamal\"}});Object.assign(findRow('PX40').row,{\"pstat\": \"Exited\", \"exit\": {\"reason\": \"canceled\", \"sub\": \"Rejected by the placement\", \"at\": \"21 Nov 2026\", \"by\": \"Saeed Gamal\"}});Object.assign(findRow('PX100').row,{\"pstat\": \"Exited\", \"exit\": {\"reason\": \"withdrawn\", \"sub\": \"Stopped responding\", \"at\": \"18 Nov 2026\", \"by\": \"Saad Mohamed\"}});Object.assign(findRow('PX200').row,{\"pstat\": \"Exited\", \"exit\": {\"reason\": \"visa\", \"at\": \"16 Nov 2026\", \"by\": \"Ahmad Al-Mashaikh\"}});Object.assign(findRow('PX260').row,{\"pstat\": \"Exited\", \"exit\": {\"reason\": \"other\", \"other\": \"Moved to another agency\", \"at\": \"14 Nov 2026\", \"by\": \"Saeed Gamal\"}});Object.assign(findRow('PX300').row,{\"pstat\": \"Exited\", \"exit\": {\"reason\": \"withdrawn\", \"sub\": \"Didn't pay\", \"at\": \"13 Nov 2026\", \"by\": \"Saad Mohamed\"}});Object.assign(findRow('PX50').row,{\"pstat\": \"Completed\", \"arch\": true, \"done\": {\"at\": \"10 Nov 2026\", \"by\": \"Saeed Gamal\"}});Object.assign(findRow('PX210').row,{\"pstat\": \"Exited\", \"arch\": true, \"exit\": {\"reason\": \"canceled\", \"sub\": \"Rejected by the agency\", \"at\": \"9 Nov 2026\", \"by\": \"Saad Mohamed\"}});Object.assign(findRow('PX310').row,{\"pstat\": \"Completed\", \"arch\": true, \"done\": {\"at\": \"8 Nov 2026\", \"by\": \"Ahmad Al-Mashaikh\"}});Object.assign(findRow('PX360').row,{\"wreq\": {\"at\": \"23 Nov 2026\", \"why\": \"I want to join next year instead.\"}});Object.assign(findRow('PX420').row,{\"wreq\": {\"at\": \"22 Nov 2026\", \"why\": \"My family can’t cover the program fees.\"}});S.kb=false;S.pst={view:'Archived',arch:false};render();setTimeout(()=>document.querySelector('[data-act=pstRow][data-id=PX210]').click(),1500);setTimeout(()=>document.activeElement.blur(),1900);",
+  "protoSel": ".pst-pop",
+  "storySel": ".pst-pop",
+  "wait": 3200,
+  "mismatch": null,
+  "note": "menu opened from the row button"
+ },
+ {
+  "story": "organisms-datatable--ce-tracker-status-tag-menu",
+  "setup": "location.hash='#tracker';PAX.forEach(r=>{r.pstat='Active';r.exit=null;r.done=null;r.arch=false;r.wreq=null});Object.assign(findRow('PX0').row,{\"pstat\": \"Completed\", \"done\": {\"at\": \"20 Nov 2026\", \"by\": \"Saeed Gamal\"}});Object.assign(findRow('PX90').row,{\"pstat\": \"Completed\", \"done\": {\"at\": \"19 Nov 2026\", \"by\": \"Saad Mohamed\"}});Object.assign(findRow('PX150').row,{\"pstat\": \"Completed\", \"done\": {\"at\": \"17 Nov 2026\", \"by\": \"Ahmad Al-Mashaikh\"}});Object.assign(findRow('PX250').row,{\"pstat\": \"Completed\", \"done\": {\"at\": \"15 Nov 2026\", \"by\": \"Saeed Gamal\"}});Object.assign(findRow('PX40').row,{\"pstat\": \"Exited\", \"exit\": {\"reason\": \"canceled\", \"sub\": \"Rejected by the placement\", \"at\": \"21 Nov 2026\", \"by\": \"Saeed Gamal\"}});Object.assign(findRow('PX100').row,{\"pstat\": \"Exited\", \"exit\": {\"reason\": \"withdrawn\", \"sub\": \"Stopped responding\", \"at\": \"18 Nov 2026\", \"by\": \"Saad Mohamed\"}});Object.assign(findRow('PX200').row,{\"pstat\": \"Exited\", \"exit\": {\"reason\": \"visa\", \"at\": \"16 Nov 2026\", \"by\": \"Ahmad Al-Mashaikh\"}});Object.assign(findRow('PX260').row,{\"pstat\": \"Exited\", \"exit\": {\"reason\": \"other\", \"other\": \"Moved to another agency\", \"at\": \"14 Nov 2026\", \"by\": \"Saeed Gamal\"}});Object.assign(findRow('PX300').row,{\"pstat\": \"Exited\", \"exit\": {\"reason\": \"withdrawn\", \"sub\": \"Didn't pay\", \"at\": \"13 Nov 2026\", \"by\": \"Saad Mohamed\"}});Object.assign(findRow('PX50').row,{\"pstat\": \"Completed\", \"arch\": true, \"done\": {\"at\": \"10 Nov 2026\", \"by\": \"Saeed Gamal\"}});Object.assign(findRow('PX210').row,{\"pstat\": \"Exited\", \"arch\": true, \"exit\": {\"reason\": \"canceled\", \"sub\": \"Rejected by the agency\", \"at\": \"9 Nov 2026\", \"by\": \"Saad Mohamed\"}});Object.assign(findRow('PX310').row,{\"pstat\": \"Completed\", \"arch\": true, \"done\": {\"at\": \"8 Nov 2026\", \"by\": \"Ahmad Al-Mashaikh\"}});Object.assign(findRow('PX360').row,{\"wreq\": {\"at\": \"23 Nov 2026\", \"why\": \"I want to join next year instead.\"}});Object.assign(findRow('PX420').row,{\"wreq\": {\"at\": \"22 Nov 2026\", \"why\": \"My family can’t cover the program fees.\"}});S.kb=false;S.pst={view:'Completed',arch:false};render();setTimeout(()=>document.querySelector('[data-act=pstMenu][data-id=PX0]').click(),1500);setTimeout(()=>{const p=document.querySelector('.pst-pop');p.style.top=Math.round(parseFloat(p.style.top))+'px';p.style.left=Math.round(parseFloat(p.style.left))+'px'},2000);",
+  "protoSel": ".pst-pop",
+  "storySel": ".pst-pop",
+  "wait": 3500,
+  "mismatch": null,
+  "note": "menu opened from the row button"
+ },
+ {
+  "story": "organisms-datatable-cells--name-participant-withdrawal-requested",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:360px;table-layout:fixed\"><colgroup><col style=\"width:320px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${paxName({name:'Hana Adel',code:'#APP-2610125',pstat:'Active',wreq:{at:'23 Nov 2026',why:'I want to join next year instead.'}})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--name-participant-completed",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:360px;table-layout:fixed\"><colgroup><col style=\"width:320px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${paxName({name:'Hana Adel',code:'#APP-2610125',pstat:'Completed',done:{at:'20 Nov 2026',by:'Saeed Gamal'}})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--name-participant-exited",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:360px;table-layout:fixed\"><colgroup><col style=\"width:320px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${paxName({name:'Hana Adel',code:'#APP-2610125',pstat:'Exited',exit:{reason:'canceled',sub:'Rejected by the partner'}})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--name-participant-exited-archived",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:400px;table-layout:fixed\"><colgroup><col style=\"width:360px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${paxName({name:'Hana Adel',code:'#APP-2610125',pstat:'Exited',exit:{reason:'visa'},arch:true})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--name-participant-status-hidden",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:300px;table-layout:fixed\"><colgroup><col style=\"width:260px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${(S.pst={view:'Exited',arch:false},paxName({name:'Hana Adel',code:'#APP-2610125',pstat:'Exited',exit:{reason:'visa'}}))}</td><td></td></tr></tbody></table></div>`",
+  "setup": "location.hash='#tracker'",
+  "wait": 1800,
+  "mismatch": null,
+  "note": "the tab hides the pill: needs the Tracker route (rb()) and the Exited view"
+ },
+ {
+  "story": "organisms-datatable-cells--participant-status-active",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:280px;table-layout:fixed\"><colgroup><col style=\"width:240px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${pstTag({id:'PXC',program:'Travel in Turkey',stage:'Profile',pstat:'Active'})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--participant-status-withdrawal-requested",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:280px;table-layout:fixed\"><colgroup><col style=\"width:240px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${pstTag({id:'PXC',program:'Travel in Turkey',stage:'Profile',pstat:'Active',wreq:{at:'23 Nov 2026',why:'I want to join next year instead.'}})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--participant-status-completed",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:280px;table-layout:fixed\"><colgroup><col style=\"width:240px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${pstTag({id:'PXC',program:'Travel in Turkey',stage:'Profile',pstat:'Completed',done:{at:'20 Nov 2026',by:'Saeed Gamal'}})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--participant-status-exited",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:280px;table-layout:fixed\"><colgroup><col style=\"width:240px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${pstTag({id:'PXC',program:'Travel in Turkey',stage:'Profile',pstat:'Exited',exit:{reason:'withdrawn',sub:'Stopped responding',at:'18 Nov 2026',by:'Saad Mohamed'}})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--participant-status-exited-archived",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:320px;table-layout:fixed\"><colgroup><col style=\"width:280px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${pstTag({id:'PXC',program:'Travel in Turkey',stage:'Profile',pstat:'Exited',arch:true,exit:{reason:'canceled',sub:'Rejected by the agency',at:'18 Nov 2026',by:'Saad Mohamed'}})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--participant-status-completed-archived",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:280px;table-layout:fixed\"><colgroup><col style=\"width:240px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>${pstTag({id:'PXC',program:'Travel in Turkey',stage:'Profile',pstat:'Completed',arch:true,done:{at:'20 Nov 2026',by:'Saeed Gamal'}})}</td><td></td></tr></tbody></table></div>`",
+  "mismatch": null
+ },
+ {
+  "story": "organisms-datatable-cells--participant-status-menu-open",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Completed',exit:null,done:{at:'20 Nov 2026',by:'Saeed Gamal'},arch:false,wreq:null});document.body.innerHTML='<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:280px;table-layout:fixed\"><colgroup><col style=\"width:240px\"><col style=\"width:40px\"></colgroup><tbody><tr><td>'+pstTag(r)+'</td><td></td></tr></tbody></table></div>';document.body.classList.add('tnew');document.querySelector('.pst-tag').click();{const p=document.querySelector('.pst-pop');p.style.top=Math.round(parseFloat(p.style.top))+'px';}",
+  "protoSel": ".pst-pop",
+  "storySel": ".pst-pop",
+  "mismatch": null,
+  "note": "status menu as opened from the cell"
+ },
+ {
+  "story": "organisms-datatable-cells--participant-actions-active",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null},{pstat:'Active'});const a=document.createElement('button');a.style.cssText='position:fixed;left:40px;top:40px';a.textContent='x';document.body.appendChild(a);pstPop(a,r,{table:1,right:1});document.activeElement.blur();",
+  "protoSel": ".pst-pop",
+  "storySel": ".pst-pop",
+  "mismatch": null,
+  "note": "status menu as opened from the cell"
+ },
+ {
+  "story": "organisms-datatable-cells--participant-actions-completed",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null},{pstat:'Completed',done:{at:'20 Nov 2026',by:'Saeed Gamal'}});const a=document.createElement('button');a.style.cssText='position:fixed;left:40px;top:40px';a.textContent='x';document.body.appendChild(a);pstPop(a,r,{table:1,right:1});document.activeElement.blur();",
+  "protoSel": ".pst-pop",
+  "storySel": ".pst-pop",
+  "mismatch": null,
+  "note": "status menu as opened from the cell"
+ },
+ {
+  "story": "organisms-datatable-cells--participant-actions-exited",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null},{pstat:'Exited',exit:{reason:'withdrawn',sub:'Stopped responding',at:'18 Nov 2026',by:'Saad Mohamed'}});const a=document.createElement('button');a.style.cssText='position:fixed;left:40px;top:40px';a.textContent='x';document.body.appendChild(a);pstPop(a,r,{table:1,right:1});document.activeElement.blur();",
+  "protoSel": ".pst-pop",
+  "storySel": ".pst-pop",
+  "mismatch": null,
+  "note": "status menu as opened from the cell"
+ },
+ {
+  "story": "organisms-datatable-cells--participant-actions-archived",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null},{pstat:'Exited',arch:true,exit:{reason:'withdrawn',sub:'Stopped responding',at:'18 Nov 2026',by:'Saad Mohamed'}});const a=document.createElement('button');a.style.cssText='position:fixed;left:40px;top:40px';a.textContent='x';document.body.appendChild(a);pstPop(a,r,{table:1,right:1});document.activeElement.blur();",
+  "protoSel": ".pst-pop",
+  "storySel": ".pst-pop",
+  "mismatch": null,
+  "note": "status menu as opened from the cell"
+ },
+ {
+  "story": "organisms-datatable-cells--participant-actions-closed",
+  "proto": "`<div style=\"margin:30px\"><table class=\"tbl\" style=\"width:150px;table-layout:fixed\"><colgroup><col style=\"width:150px\"></colgroup><tbody><tr><td>${actPax('L1')}</td></tr></tbody></table></div>`",
+  "mismatch": null,
+  "note": "actPax"
+ },
+ {
+  "story": "organisms-notificationspanel--notifications",
+  "setup": "ntfOpen(document.querySelector('[data-act=notif]'));{const p=document.querySelector('.ntf');p.style.top=Math.round(parseFloat(p.style.top))+'px';p.style.left=Math.round(parseFloat(p.style.left))+'px'};",
+  "protoSel": ".ntf",
+  "storySel": ".ntf",
+  "wait": 1500,
+  "mismatch": null
+ },
+ {
+  "story": "organisms-notificationspanel--tasks",
+  "setup": "ntfOpen(document.querySelector('[data-act=notif]'));{const p=document.querySelector('.ntf');p.style.top=Math.round(parseFloat(p.style.top))+'px';p.style.left=Math.round(parseFloat(p.style.left))+'px'};setTimeout(()=>document.querySelector('[data-ntf=tab][data-v=tasks]').click(),700);",
+  "protoSel": ".ntf",
+  "storySel": ".ntf",
+  "wait": 1500,
+  "mismatch": null
+ },
+ {
+  "story": "organisms-notificationspanel--withdrawals",
+  "setup": "ntfOpen(document.querySelector('[data-act=notif]'));{const p=document.querySelector('.ntf');p.style.top=Math.round(parseFloat(p.style.top))+'px';p.style.left=Math.round(parseFloat(p.style.left))+'px'};setTimeout(()=>document.querySelector('[data-ntf=tab][data-v=wd]').click(),700);",
+  "protoSel": ".ntf",
+  "storySel": ".ntf",
+  "wait": 1500,
+  "mismatch": null
+ },
+ {
+  "story": "organisms-notificationspanel--tasks-empty",
+  "setup": "bellTasks().forEach(t=>t.status='Closed');ntfOpen(document.querySelector('[data-act=notif]'));{const p=document.querySelector('.ntf');p.style.top=Math.round(parseFloat(p.style.top))+'px';p.style.left=Math.round(parseFloat(p.style.left))+'px'};setTimeout(()=>document.querySelector('[data-ntf=tab][data-v=tasks]').click(),700);",
+  "protoSel": ".ntf",
+  "storySel": ".ntf",
+  "wait": 1500,
+  "mismatch": null
+ },
+ {
+  "story": "organisms-notificationspanel--withdrawals-empty",
+  "setup": "PAX.forEach(r=>r.wreq=null);ntfOpen(document.querySelector('[data-act=notif]'));{const p=document.querySelector('.ntf');p.style.top=Math.round(parseFloat(p.style.top))+'px';p.style.left=Math.round(parseFloat(p.style.left))+'px'};setTimeout(()=>document.querySelector('[data-ntf=tab][data-v=wd]').click(),700);",
+  "protoSel": ".ntf",
+  "storySel": ".ntf",
+  "wait": 1500,
+  "mismatch": null
+ },
+ {
+  "story": "organisms-notificationspanel--mark-all-disabled",
+  "setup": "NTF.items.forEach(i=>i.un=false);ntfOpen(document.querySelector('[data-act=notif]'));{const p=document.querySelector('.ntf');p.style.top=Math.round(parseFloat(p.style.top))+'px';p.style.left=Math.round(parseFloat(p.style.left))+'px'};",
+  "protoSel": ".ntf",
+  "storySel": ".ntf",
+  "wait": 1500,
+  "mismatch": null
+ },
+ {
+  "story": "organisms-notificationspanel--empty",
+  "setup": "NTF.items=[];ntfOpen(document.querySelector('[data-act=notif]'));{const p=document.querySelector('.ntf');p.style.top=Math.round(parseFloat(p.style.top))+'px';p.style.left=Math.round(parseFloat(p.style.left))+'px'};",
+  "protoSel": ".ntf",
+  "storySel": ".ntf",
+  "wait": 1500,
+  "mismatch": null
+ },
+ {
+  "story": "organisms-statusbar--bell-tasks",
+  "setup": "location.hash='#leads';BELL.i=1;bellPaint(false);",
+  "protoSel": "#statusbar",
+  "storySel": "#statusbar",
+  "wait": 1800,
+  "mismatch": null
+ },
+ {
+  "story": "organisms-statusbar--bell-withdrawals",
+  "setup": "location.hash='#leads';BELL.i=2;bellPaint(false);",
+  "protoSel": "#statusbar",
+  "storySel": "#statusbar",
+  "wait": 1800,
+  "mismatch": null
+ },
+ {
+  "story": "organisms-statusbar--bell-nothing-waiting",
+  "setup": "location.hash='#leads';NTF.items.forEach(i=>i.un=false);bellTasks().forEach(t=>t.status='Closed');PAX.forEach(r=>r.wreq=null);bellPaint(false);",
+  "protoSel": "#statusbar",
+  "storySel": "#statusbar",
+  "wait": 1800,
+  "mismatch": null
+ },
+ {
+  "story": "organisms-statusbar--bell-reduced-motion",
+  "setup": "location.hash='#leads';window.RM=()=>true;bellPaint(false);",
+  "protoSel": "#statusbar",
+  "storySel": "#statusbar",
+  "wait": 1800,
+  "mismatch": null
+ }
+]

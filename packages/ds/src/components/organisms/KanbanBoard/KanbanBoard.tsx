@@ -33,7 +33,7 @@ export interface KanbanBoardProps {
   style?: CSSProperties;
 }
 
-/** Kanban board of the CE Tracker (`kbBoard`, `.kb-col`): one column per stage with count, "ready to move" line, cards (KanbanCard) and Show more. */
+/** Kanban board of the CE Tracker (`kbBoard`, `.kb-col`; v1.1.0: pass Active participants only — `pstOf(r)==='Active'`): one column per stage with count, "ready to move" line, cards (KanbanCard) and Show more. */
 export function KanbanBoard({ columns, onColumnMenu, onExpand, onShowMore, onOpenCard, className, style }: KanbanBoardProps) {
   return (
     <div className={clsx('kb-board', className)} role="list" aria-label="Stages" style={style}>

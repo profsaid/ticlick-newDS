@@ -1,4 +1,4 @@
-// Page `CePlacements` — one component per state; ../routes.tsx says which one each route renders.
+// Page `CePlacements` — one component per state; ../routes.ts says which one each route renders.
 import { ListPage } from '@/components/templates/ListPage';
 import { ProgramChip } from '@/components/molecules/ProgramChip';
 import { TableToolbar } from '@/components/organisms/TableToolbar';

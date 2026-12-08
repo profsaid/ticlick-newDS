@@ -18,7 +18,7 @@ export interface AppProvidersProps {
   api?: TiclickApi;
   queryClient?: QueryClient;
   session?: Session;
-  flags?: Partial<Record<FlagKey, boolean>>;
+  flags?: Record<FlagKey, boolean>;
 }
 
 /** Everything a screen needs around it: data, session (user + plan), feature flags. Used by the app, Storybook and tests. */
@@ -43,5 +43,6 @@ export function useSession(): Session {
   if (!s) throw new Error('useSession() needs <AppProviders> above it.');
   return s;
 }
-export const useFlag = (flag: FlagKey) => useContext(FlagsContext)[flag];
+export const useFlags = () => useContext(FlagsContext);
+export const useFlag = (flag: FlagKey) => !!useContext(FlagsContext)[flag];
 export const useCan = (permission: Permission) => can(useSession().user.role, permission);

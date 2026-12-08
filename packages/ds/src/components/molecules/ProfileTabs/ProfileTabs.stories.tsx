@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { ProfileTabs, type ProfileTabsProps } from './ProfileTabs';
+import { PARTICIPANT_PROFILE_TABS, ProfileTabs, type ProfileTabsProps } from './ProfileTabs';
 
 const TABS = ['Application', 'Programs Interested', 'Appointments', 'Documents', 'Notes & Tasks', 'Activity Logs'];
 
@@ -31,3 +31,9 @@ export const Overflow: Story = {
   parameters: { width: 480 },
   render: (a) => <Live {...a} />,
 };
+/** Participant profile (v1.1.0): the 12 live tabs in the live order. They do not fit 1000 px: no scrollbar, the right arrow shows. */
+export const ParticipantTabs: Story = { args: { tabs: PARTICIPANT_PROFILE_TABS }, render: (a) => <Live {...a} /> };
+/** The last tab is active: the strip starts scrolled so it is in view (48 px margin) and the left arrow shows. */
+export const ActiveTabKeptInView: Story = { args: { tabs: PARTICIPANT_PROFILE_TABS, value: 'Main Info' }, render: (a) => <Live {...a} /> };
+/** Wide enough for every tab: no arrow. */
+export const NoArrowWhenTheyFit: Story = { parameters: { width: 1500 }, args: { tabs: PARTICIPANT_PROFILE_TABS }, render: (a) => <Live {...a} /> };

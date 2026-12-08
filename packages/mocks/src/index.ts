@@ -32,6 +32,9 @@ import system_users__roles from '../data/system-users__roles.json';
 import system_users__staff from '../data/system-users__staff.json';
 import tasks from '../data/tasks.json';
 import tracker from '../data/tracker.json';
+import tracker__archived from '../data/tracker__archived.json';
+import tracker__completed from '../data/tracker__completed.json';
+import tracker__exited from '../data/tracker__exited.json';
 import universities from '../data/universities.json';
 
 /** All mock resources, keyed by file name. The CRM app reads them through its data layer (apps/crm/src/data), never directly. */
@@ -67,6 +70,9 @@ export const RESOURCES = {
   'system-users__staff': system_users__staff,
   'tasks': tasks,
   'tracker': tracker,
+  'tracker__archived': tracker__archived,
+  'tracker__completed': tracker__completed,
+  'tracker__exited': tracker__exited,
   'universities': universities,
 } as const;
 

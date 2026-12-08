@@ -90,7 +90,7 @@
  {
   "story": "organisms-sideprofile--unassigned",
   "proto": "''",
-  "setup": "S.leads[2].assigned='\u2014';S.pv.base=null;S.pv.alt=null;S.pv.key='leads';S.pv.kind='lead';const c=S.pv.cfg.lead;S.pv.order=c.order;S.pv.hidden=c.hidden;S.pv.open='L2';S.pv.setup=false;pvRender();",
+  "setup": "S.leads[2].assigned='—';S.pv.base=null;S.pv.alt=null;S.pv.key='leads';S.pv.kind='lead';const c=S.pv.cfg.lead;S.pv.order=c.order;S.pv.hidden=c.hidden;S.pv.open='L2';S.pv.setup=false;pvRender();",
   "protoSel": ".pv-drawer",
   "storySel": ".pv-drawer",
   "mismatch": 0.01
@@ -110,14 +110,6 @@
   "protoSel": ".pv-drawer",
   "storySel": ".pv-drawer",
   "mismatch": 0.01
- },
- {
-  "story": "organisms-sideprofile--participant-withdrawal",
-  "proto": "''",
-  "setup": "S.T.ceTrack[13].pstat='Withdrawal';S.pv.base=null;S.pv.alt=null;S.pv.key='ceTrack';S.pv.kind='pax';const c=S.pv.cfg.pax;S.pv.order=c.order;S.pv.hidden=c.hidden;S.pv.open='PX13';S.pv.setup=false;pvRender();",
-  "protoSel": ".pv-drawer",
-  "storySel": ".pv-drawer",
-  "mismatch": 0.05
  },
  {
   "story": "organisms-sideprofile--settings",
@@ -204,7 +196,7 @@
   "protoSel": ".prof-body",
   "storySel": ".prof-body",
   "mismatch": 10.37,
-  "note": "intentional (7 Dec: Flowbite size / DS colour) \u2014 organisms-proposalstab--programs: mismatch 10.58% \u00b7 SIZE proto (1224, 902) vs story (1200, 1644) \u2014 SIZE proto (1224, 902) vs story (1200, 1644)"
+  "note": "intentional (7 Dec: Flowbite size / DS colour) — organisms-proposalstab--programs: mismatch 10.58% · SIZE proto (1224, 902) vs story (1200, 1644) — SIZE proto (1224, 902) vs story (1200, 1644)"
  },
  {
   "proto": "''",
@@ -241,7 +233,7 @@
   "protoSel": ".pop2.np",
   "storySel": ".pop2.np",
   "mismatch": 8.87,
-  "note": "intentional (7 Dec: Flowbite size / DS colour) \u2014 SIZE proto (360, 430) vs story (360, 434)"
+  "note": "intentional (7 Dec: Flowbite size / DS colour) — SIZE proto (360, 430) vs story (360, 434)"
  },
  {
   "proto": "''",
@@ -275,7 +267,7 @@
   "protoSel": ".prof-body",
   "storySel": ".prof-body",
   "mismatch": 9.31,
-  "note": "intentional (7 Dec: Flowbite size / DS colour) \u2014 SIZE proto (1200, 852) vs story (1200, 856)"
+  "note": "intentional (7 Dec: Flowbite size / DS colour) — SIZE proto (1200, 852) vs story (1200, 856)"
  },
  {
   "story": "organisms-appointmentstab--past-empty",
@@ -284,7 +276,7 @@
   "protoSel": ".prof-body",
   "storySel": ".prof-body",
   "mismatch": 2.97,
-  "note": "intentional (7 Dec: Flowbite size / DS colour) \u2014 SIZE proto (1200, 314) vs story (1200, 318)"
+  "note": "intentional (7 Dec: Flowbite size / DS colour) — SIZE proto (1200, 314) vs story (1200, 318)"
  },
  {
   "story": "organisms-documentstab--required",
@@ -309,7 +301,7 @@
   "protoSel": ".prof-body",
   "storySel": ".prof-body",
   "mismatch": 6.57,
-  "note": "intentional (7 Dec: Flowbite size / DS colour) \u2014 SIZE proto (1200, 346) vs story (1200, 350)"
+  "note": "intentional (7 Dec: Flowbite size / DS colour) — SIZE proto (1200, 346) vs story (1200, 350)"
  },
  {
   "story": "organisms-notestaskstab--tasks",
@@ -318,7 +310,7 @@
   "protoSel": ".prof-body",
   "storySel": ".prof-body",
   "mismatch": 6.87,
-  "note": "intentional (7 Dec: Flowbite size / DS colour) \u2014 SIZE proto (1200, 204) vs story (1200, 208)"
+  "note": "intentional (7 Dec: Flowbite size / DS colour) — SIZE proto (1200, 204) vs story (1200, 208)"
  },
  {
   "story": "organisms-activitylogstab--default",
@@ -375,7 +367,7 @@
   "protoSel": ".prof-body",
   "storySel": ".prof-body",
   "mismatch": 0.0,
-  "note": "organisms-resumetab--default: mismatch 0.00% \u00b7 SIZE proto (1248, 894) vs story (1248, 896)"
+  "note": "organisms-resumetab--default: mismatch 0.00% · SIZE proto (1248, 894) vs story (1248, 896)"
  },
  {
   "story": "organisms-applicationtab--fields",
@@ -384,6 +376,6 @@
   "protoSel": ".prof-body",
   "storySel": ".prof-body",
   "mismatch": 3.08,
-  "note": "intentional (7 Dec: Flowbite size / DS colour) \u2014 SIZE proto (1200, 716) vs story (1200, 720)"
+  "note": "intentional (7 Dec: Flowbite size / DS colour) — SIZE proto (1200, 716) vs story (1200, 720)"
  }
 ]

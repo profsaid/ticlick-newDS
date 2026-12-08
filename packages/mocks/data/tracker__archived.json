@@ -1,0 +1,2442 @@
+{
+"route": "tracker",
+"tab": "Archived",
+"cols": [
+{
+"label": "Participant",
+"w": 240,
+"sort": true,
+"dot": "",
+"ico": "tc-student"
+},
+{
+"label": "Email",
+"w": 230,
+"sort": true,
+"dot": "",
+"ico": "sms"
+},
+{
+"label": "Phone Number",
+"w": 220,
+"sort": true,
+"dot": "",
+"ico": "call"
+},
+{
+"label": "Assigned to",
+"w": 190,
+"sort": true,
+"dot": "",
+"ico": "user-tick"
+},
+{
+"label": "Partner",
+"w": 190,
+"sort": true,
+"dot": "",
+"ico": "tc-partner"
+},
+{
+"label": "Stage",
+"w": 220,
+"sort": true,
+"dot": "",
+"ico": "tc-stages"
+},
+{
+"label": "Participant status",
+"w": 240,
+"sort": true,
+"dot": "",
+"ico": "location"
+},
+{
+"label": "Reached at",
+"w": 172,
+"sort": true,
+"dot": "",
+"ico": "calendar-tick"
+},
+{
+"label": "Notes",
+"w": 120,
+"sort": false,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Sponsor",
+"w": 150,
+"sort": true,
+"dot": "",
+"ico": "tc-sponsor"
+},
+{
+"label": "Enrolled date",
+"w": 195,
+"sort": true,
+"dot": "",
+"ico": "calendar-tick"
+},
+{
+"label": "Labels",
+"w": 170,
+"sort": false,
+"dot": "",
+"ico": "tag"
+},
+{
+"label": "Invoice",
+"w": 240,
+"sort": true,
+"dot": "",
+"ico": "receipt-item"
+},
+{
+"label": "Program Start & End Date",
+"w": 280,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Arrival Flight",
+"w": 230,
+"sort": true,
+"dot": "",
+"ico": "tc-flight-info"
+},
+{
+"label": "Return Flight",
+"w": 230,
+"sort": true,
+"dot": "",
+"ico": "tc-flight-info"
+},
+{
+"label": "Placement",
+"w": 260,
+"sort": false,
+"dot": "",
+"ico": "tc-placement"
+},
+{
+"label": "Visa status",
+"w": 180,
+"sort": true,
+"dot": "",
+"ico": "tc-visa"
+},
+{
+"label": "Last update",
+"w": 200,
+"sort": true,
+"dot": "",
+"ico": "clock"
+},
+{
+"label": "Application",
+"w": 230,
+"sort": false,
+"dot": "",
+"ico": "tc-application"
+},
+{
+"label": "Passport",
+"w": 150,
+"sort": false,
+"dot": "",
+"ico": "tc-passport"
+},
+{
+"label": "Photo",
+"w": 150,
+"sort": false,
+"dot": "",
+"ico": "gallery"
+},
+{
+"label": "Actions",
+"w": 110,
+"sort": false,
+"dot": "",
+"ico": ""
+}
+],
+"rows": [
+{
+"id": "PX50",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Yara Lotfy",
+"sub": "#12649",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-primary-100 text-primary-1000"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email yara.lotfy@mail.com",
+"v": "yara.lotfy@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1044727606",
+"v": "+20 1044727606",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "TG Travel Gates",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "raw",
+"t": "Exited · Withdrawn",
+"html": "<button type=\"button\" class=\"pst-tag is-r\" data-act=\"pstMenu\" data-id=\"PX50\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Exited, Withdrawn · Didn't pay, archived. Change status\" title=\"Status in Travel in Turkey · Withdrawn · Didn't pay\"><i aria-hidden=\"true\"></i><span>Exited</span><span class=\"pst-r\">· Withdrawn</span><span class=\"pst-ar\" title=\"Archived\"><svg width"
+},
+{
+"k": "txt",
+"t": "12 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "inv",
+"tip": "Latest 6 Dec 2026 by Travel Gates",
+"t": "1 note"
+},
+{
+"k": "dash",
+"t": "–"
+},
+{
+"k": "txt",
+"t": "15 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Docs missing",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Partially paid · $1,200 of $2,878 · $1,678 remaining",
+"t": "$1,200 / $2,878"
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
+},
+{
+"k": "flight",
+"id": "PX50",
+"w": "arr",
+"fl": {
+"no": "UA 1050",
+"air": "Chicago O’Hare (ORD)",
+"date": "2027-05-28",
+"time": "14:30"
+}
+},
+{
+"k": "flight",
+"id": "PX50",
+"w": "ret",
+"fl": null
+},
+{
+"k": "pl",
+"t": "Waiting approval",
+"tip": "3 placements chosen — review and approve one",
+"cls": "pill !h-7 gap-1 bg-yellow-100 text-yellow-800 pl-pill"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "45 days ago",
+"b": "Passport approved",
+"cls": "cell text-red-600",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 27% answered, status In progress — change"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"More actions"
+],
+"act": [
+"pvOpen",
+"pstRow"
+]
+}
+]
+},
+{
+"id": "PX570",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Omar Hamdy",
+"sub": "#12129",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-primary-100 text-primary-1000"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.hamdy@mail.com",
+"v": "omar.hamdy@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1048845486",
+"v": "+20 1048845486",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "SM Saad Mohamed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "TG Travel Gates",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "raw",
+"t": "Exited · Canceled",
+"html": "<button type=\"button\" class=\"pst-tag is-r\" data-act=\"pstMenu\" data-id=\"PX570\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Exited, Canceled · Rejected by the placement, archived. Change status\" title=\"Status in Travel in Turkey · Canceled · Rejected by the placement\"><i aria-hidden=\"true\"></i><span>Exited</span><span class=\"pst-r\">· Canceled</span><span class=\"pst-ar\""
+},
+{
+"k": "txt",
+"t": "12 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "notes",
+"t": "Add",
+"tip": ""
+},
+{
+"k": "dash",
+"t": "–"
+},
+{
+"k": "txt",
+"t": "15 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Paid · $2,878",
+"t": "$2,878"
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-green-100 text-green-700 hover:ring-2 hover:ring-green-200 whitespace-nowrap"
+},
+{
+"k": "flight",
+"id": "PX570",
+"w": "arr",
+"fl": {
+"no": "UA 1570",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "16:30"
+}
+},
+{
+"k": "flight",
+"id": "PX570",
+"w": "ret",
+"fl": {
+"no": "AA 2570",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "14:00"
+}
+},
+{
+"k": "pl",
+"t": "Approved",
+"tip": "",
+"cls": "pill !h-7 bg-green-100 text-green-700 cursor-default"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "6 days ago",
+"b": "Note added",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 36% answered, status Approve — change"
+},
+{
+"k": "doc",
+"a": "Passport: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Photo: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"More actions"
+],
+"act": [
+"pvOpen",
+"pstRow"
+]
+}
+]
+},
+{
+"id": "PX690",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Omar Shawky",
+"sub": "#12009",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-teal-100 text-teal-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.shawky@mail.com",
+"v": "omar.shawky@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1049795766",
+"v": "+20 1049795766",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "TG Travel Gates",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Visa",
+"tags": [
+"Visa"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "raw",
+"t": "Exited · Visa refused",
+"html": "<button type=\"button\" class=\"pst-tag is-r\" data-act=\"pstMenu\" data-id=\"PX690\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Exited, Visa refused, archived. Change status\" title=\"Status in Travel in Turkey · Visa refused\"><i aria-hidden=\"true\"></i><span>Exited</span><span class=\"pst-r\">· Visa refused</span><span class=\"pst-ar\" title=\"Archived\"><svg width=\"13\" height=\"13"
+},
+{
+"k": "txt",
+"t": "12 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "notes",
+"t": "Add",
+"tip": ""
+},
+{
+"k": "dash",
+"t": "–"
+},
+{
+"k": "txt",
+"t": "15 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Create invoice",
+"t": ""
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
+},
+{
+"k": "flight",
+"id": "PX690",
+"w": "arr",
+"fl": {
+"no": "UA 1690",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "10:30"
+}
+},
+{
+"k": "flight",
+"id": "PX690",
+"w": "ret",
+"fl": {
+"no": "AA 2690",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "14:00"
+}
+},
+{
+"k": "pl",
+"t": "Approved",
+"tip": "",
+"cls": "pill !h-7 bg-green-100 text-green-700 cursor-default"
+},
+{
+"k": "pill",
+"t": "Refused",
+"cls": "pill bg-red-100 text-red-600"
+},
+{
+"k": "two",
+"a": "45 days ago",
+"b": "Note added",
+"cls": "cell text-red-600",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 100% answered, status Return — change"
+},
+{
+"k": "doc",
+"a": "Passport: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 13 Nov 2026"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"More actions"
+],
+"act": [
+"pvOpen",
+"pstRow"
+]
+}
+]
+},
+{
+"id": "PX970",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Rana Mansour",
+"sub": "#11729",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-blue-100 text-blue-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email rana.mansour@mail.com",
+"v": "rana.mansour@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1052013086",
+"v": "+20 1052013086",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "TG Travel Gates",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Ticket",
+"tags": [
+"Ticket"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "raw",
+"t": "Exited · Withdrawn",
+"html": "<button type=\"button\" class=\"pst-tag is-r\" data-act=\"pstMenu\" data-id=\"PX970\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Exited, Withdrawn · Stopped responding, archived. Change status\" title=\"Status in Travel in Turkey · Withdrawn · Stopped responding\"><i aria-hidden=\"true\"></i><span>Exited</span><span class=\"pst-r\">· Withdrawn</span><span class=\"pst-ar\" title=\"Arc"
+},
+{
+"k": "txt",
+"t": "12 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "notes",
+"t": "Add",
+"tip": ""
+},
+{
+"k": "dash",
+"t": "–"
+},
+{
+"k": "txt",
+"t": "15 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Returning",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Create invoice",
+"t": ""
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
+},
+{
+"k": "flight",
+"id": "PX970",
+"w": "arr",
+"fl": {
+"no": "UA 1070",
+"air": "Orlando International (MCO)",
+"date": "2027-05-29",
+"time": "10:30"
+}
+},
+{
+"k": "flight",
+"id": "PX970",
+"w": "ret",
+"fl": null
+},
+{
+"k": "pl",
+"t": "Rejected",
+"tip": "All 3 placements were rejected",
+"cls": "pill !h-7 gap-1 bg-red-100 text-red-600 pl-pill"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "6 days ago",
+"b": "Document uploaded",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 82% answered, status Under Review — change"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"More actions"
+],
+"act": [
+"pvOpen",
+"pstRow"
+]
+}
+]
+},
+{
+"id": "PX1170",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Omar Fares",
+"sub": "#11529",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-pink-100 text-pink-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.fares@mail.com",
+"v": "omar.fares@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1053596886",
+"v": "+20 1053596886",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "TG Travel Gates",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Visa",
+"tags": [
+"Visa"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "raw",
+"t": "Exited · Visa refused",
+"html": "<button type=\"button\" class=\"pst-tag is-r\" data-act=\"pstMenu\" data-id=\"PX1170\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Exited, Visa refused, archived. Change status\" title=\"Status in Travel in Turkey · Visa refused\"><i aria-hidden=\"true\"></i><span>Exited</span><span class=\"pst-r\">· Visa refused</span><span class=\"pst-ar\" title=\"Archived\"><svg width=\"13\" height=\"1"
+},
+{
+"k": "txt",
+"t": "12 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "inv",
+"tip": "Latest 15 Dec 2026 by Travel Gates",
+"t": "2 notes"
+},
+{
+"k": "dash",
+"t": "–"
+},
+{
+"k": "txt",
+"t": "15 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Paid · $2,878",
+"t": "$2,878"
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
+},
+{
+"k": "flight",
+"id": "PX1170",
+"w": "arr",
+"fl": {
+"no": "UA 1270",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "14:30"
+}
+},
+{
+"k": "flight",
+"id": "PX1170",
+"w": "ret",
+"fl": {
+"no": "AA 2270",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "14:00"
+}
+},
+{
+"k": "pl",
+"t": "Approved",
+"tip": "",
+"cls": "pill !h-7 bg-green-100 text-green-700 cursor-default"
+},
+{
+"k": "pill",
+"t": "Refused",
+"cls": "pill bg-red-100 text-red-600"
+},
+{
+"k": "two",
+"a": "45 days ago",
+"b": "Note added",
+"cls": "cell text-red-600",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 55% answered, status Return — change"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Rejected. Show details",
+"tip": "Rejected · Expired passport"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"More actions"
+],
+"act": [
+"pvOpen",
+"pstRow"
+]
+}
+]
+},
+{
+"id": "PX1490",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Yara Fares",
+"sub": "#11209",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email yara.fares@mail.com",
+"v": "yara.fares@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1056130966",
+"v": "+20 1056130966",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "EM Ehab Mutaweaa",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "TG Travel Gates",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Interview",
+"tags": [
+"Interview"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "raw",
+"t": "Exited · Canceled",
+"html": "<button type=\"button\" class=\"pst-tag is-r\" data-act=\"pstMenu\" data-id=\"PX1490\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Exited, Canceled · Rejected by the agency, archived. Change status\" title=\"Status in Travel in Turkey · Canceled · Rejected by the agency\"><i aria-hidden=\"true\"></i><span>Exited</span><span class=\"pst-r\">· Canceled</span><span class=\"pst-ar\" titl"
+},
+{
+"k": "txt",
+"t": "12 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "notes",
+"t": "Add",
+"tip": ""
+},
+{
+"k": "dash",
+"t": "–"
+},
+{
+"k": "txt",
+"t": "15 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Urgent",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Partially paid · $1,200 of $2,878 · $1,678 remaining",
+"t": "$1,200 / $2,878"
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-red-100 text-red-600 hover:ring-2 hover:ring-red-200 whitespace-nowrap"
+},
+{
+"k": "flight",
+"id": "PX1490",
+"w": "arr",
+"fl": {
+"no": "UA 1590",
+"air": "Chicago O’Hare (ORD)",
+"date": "2027-05-28",
+"time": "12:30"
+}
+},
+{
+"k": "flight",
+"id": "PX1490",
+"w": "ret",
+"fl": null
+},
+{
+"k": "pl",
+"t": "Waiting approval",
+"tip": "3 placements chosen — review and approve one",
+"cls": "pill !h-7 gap-1 bg-yellow-100 text-yellow-800 pl-pill"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "45 days ago",
+"b": "Passport approved",
+"cls": "cell text-red-600",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 91% answered, status In progress — change"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"More actions"
+],
+"act": [
+"pvOpen",
+"pstRow"
+]
+}
+]
+},
+{
+"id": "PX1530",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Omar Lotfy",
+"sub": "#11169",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-teal-100 text-teal-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.lotfy@mail.com",
+"v": "omar.lotfy@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1056447726",
+"v": "+20 1056447726",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "TG Travel Gates",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Travel",
+"tags": [
+"Travel"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "raw",
+"t": "Exited · Visa refused",
+"html": "<button type=\"button\" class=\"pst-tag is-r\" data-act=\"pstMenu\" data-id=\"PX1530\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Exited, Visa refused, archived. Change status\" title=\"Status in Travel in Turkey · Visa refused\"><i aria-hidden=\"true\"></i><span>Exited</span><span class=\"pst-r\">· Visa refused</span><span class=\"pst-ar\" title=\"Archived\"><svg width=\"13\" height=\"1"
+},
+{
+"k": "txt",
+"t": "12 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "inv",
+"tip": "Latest 14 Dec 2026 by Travel Gates",
+"t": "2 notes"
+},
+{
+"k": "dash",
+"t": "–"
+},
+{
+"k": "txt",
+"t": "15 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Create invoice",
+"t": ""
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
+},
+{
+"k": "flight",
+"id": "PX1530",
+"w": "arr",
+"fl": {
+"no": "UA 1630",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "10:30"
+}
+},
+{
+"k": "flight",
+"id": "PX1530",
+"w": "ret",
+"fl": {
+"no": "AA 2630",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "14:00"
+}
+},
+{
+"k": "pl",
+"t": "Approved",
+"tip": "",
+"cls": "pill !h-7 bg-green-100 text-green-700 cursor-default"
+},
+{
+"k": "pill",
+"t": "Refused",
+"cls": "pill bg-red-100 text-red-600"
+},
+{
+"k": "two",
+"a": "6 days ago",
+"b": "Note added",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 45% answered, status Approve — change"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Rejected. Show details",
+"tip": "Rejected · Expired passport"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"More actions"
+],
+"act": [
+"pvOpen",
+"pstRow"
+]
+}
+]
+},
+{
+"id": "PX1890",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Omar Fathy",
+"sub": "#10809",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-blue-100 text-blue-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.fathy@mail.com",
+"v": "omar.fathy@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1059298566",
+"v": "+20 1059298566",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "TG Travel Gates",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "raw",
+"t": "Exited · Withdrawn",
+"html": "<button type=\"button\" class=\"pst-tag is-r\" data-act=\"pstMenu\" data-id=\"PX1890\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Exited, Withdrawn · Student asked to withdraw, archived. Change status\" title=\"Status in Travel in Turkey · Withdrawn · Student asked to withdraw\"><i aria-hidden=\"true\"></i><span>Exited</span><span class=\"pst-r\">· Withdrawn</span><span class=\"pst"
+},
+{
+"k": "txt",
+"t": "12 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "inv",
+"tip": "Latest 11 Dec 2026 by Travel Gates",
+"t": "1 note"
+},
+{
+"k": "dash",
+"t": "–"
+},
+{
+"k": "txt",
+"t": "15 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Paid · $2,878",
+"t": "$2,878"
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-green-100 text-green-700 hover:ring-2 hover:ring-green-200 whitespace-nowrap"
+},
+{
+"k": "flight",
+"id": "PX1890",
+"w": "arr",
+"fl": {
+"no": "UA 1090",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "06:30"
+}
+},
+{
+"k": "flight",
+"id": "PX1890",
+"w": "ret",
+"fl": {
+"no": "AA 2090",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "14:00"
+}
+},
+{
+"k": "pl",
+"t": "Approved",
+"tip": "",
+"cls": "pill !h-7 bg-green-100 text-green-700 cursor-default"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "45 days ago",
+"b": "Note added",
+"cls": "cell text-red-600",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 36% answered, status Return — change"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Rejected. Show details",
+"tip": "Rejected · Expired passport"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"More actions"
+],
+"act": [
+"pvOpen",
+"pstRow"
+]
+}
+]
+},
+{
+"id": "PX2010",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Omar Mostafa",
+"sub": "#10689",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.mostafa@mail.com",
+"v": "omar.mostafa@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1060248846",
+"v": "+20 1060248846",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "TG Travel Gates",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Visa",
+"tags": [
+"Visa"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "raw",
+"t": "Exited · Visa refused",
+"html": "<button type=\"button\" class=\"pst-tag is-r\" data-act=\"pstMenu\" data-id=\"PX2010\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Exited, Visa refused, archived. Change status\" title=\"Status in Travel in Turkey · Visa refused\"><i aria-hidden=\"true\"></i><span>Exited</span><span class=\"pst-r\">· Visa refused</span><span class=\"pst-ar\" title=\"Archived\"><svg width=\"13\" height=\"1"
+},
+{
+"k": "txt",
+"t": "12 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "inv",
+"tip": "Latest 12 Dec 2026 by ",
+"t": "2 notes"
+},
+{
+"k": "dash",
+"t": "–"
+},
+{
+"k": "txt",
+"t": "15 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Paid · $2,878",
+"t": "$2,878"
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
+},
+{
+"k": "flight",
+"id": "PX2010",
+"w": "arr",
+"fl": {
+"no": "UA 1210",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "14:30"
+}
+},
+{
+"k": "flight",
+"id": "PX2010",
+"w": "ret",
+"fl": {
+"no": "AA 2210",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "14:00"
+}
+},
+{
+"k": "pl",
+"t": "Approved",
+"tip": "",
+"cls": "pill !h-7 bg-green-100 text-green-700 cursor-default"
+},
+{
+"k": "pill",
+"t": "Refused",
+"cls": "pill bg-red-100 text-red-600"
+},
+{
+"k": "two",
+"a": "6 days ago",
+"b": "Note added",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 100% answered, status Approve — change"
+},
+{
+"k": "doc",
+"a": "Passport: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Photo: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"More actions"
+],
+"act": [
+"pvOpen",
+"pstRow"
+]
+}
+]
+},
+{
+"id": "PX2370",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Omar Hamdy",
+"sub": "#10329",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-primary-100 text-primary-1000"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.hamdy@mail.com",
+"v": "omar.hamdy@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1063099686",
+"v": "+20 1063099686",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "TG Travel Gates",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Travel",
+"tags": [
+"Travel"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "raw",
+"t": "Exited · Visa refused",
+"html": "<button type=\"button\" class=\"pst-tag is-r\" data-act=\"pstMenu\" data-id=\"PX2370\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Exited, Visa refused, archived. Change status\" title=\"Status in Travel in Turkey · Visa refused\"><i aria-hidden=\"true\"></i><span>Exited</span><span class=\"pst-r\">· Visa refused</span><span class=\"pst-ar\" title=\"Archived\"><svg width=\"13\" height=\"1"
+},
+{
+"k": "txt",
+"t": "12 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "inv",
+"tip": "Latest 15 Dec 2026 by Travel Gates",
+"t": "1 note"
+},
+{
+"k": "dash",
+"t": "–"
+},
+{
+"k": "txt",
+"t": "15 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Create invoice",
+"t": ""
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
+},
+{
+"k": "flight",
+"id": "PX2370",
+"w": "arr",
+"fl": {
+"no": "UA 1570",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "10:30"
+}
+},
+{
+"k": "flight",
+"id": "PX2370",
+"w": "ret",
+"fl": {
+"no": "AA 2570",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "14:00"
+}
+},
+{
+"k": "pl",
+"t": "Approved",
+"tip": "",
+"cls": "pill !h-7 bg-green-100 text-green-700 cursor-default"
+},
+{
+"k": "pill",
+"t": "Refused",
+"cls": "pill bg-red-100 text-red-600"
+},
+{
+"k": "two",
+"a": "45 days ago",
+"b": "Note added",
+"cls": "cell text-red-600",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 91% answered, status Return — change"
+},
+{
+"k": "doc",
+"a": "Passport: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Photo: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"More actions"
+],
+"act": [
+"pvOpen",
+"pstRow"
+]
+}
+]
+},
+{
+"id": "PX2410",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Rana Khaled",
+"sub": "#10289",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-pink-100 text-pink-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email rana.khaled@mail.com",
+"v": "rana.khaled@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1063416446",
+"v": "+20 1063416446",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "Ahmad Al-Mashaikh",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "TG Travel Gates",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "raw",
+"t": "Exited · Canceled",
+"html": "<button type=\"button\" class=\"pst-tag is-r\" data-act=\"pstMenu\" data-id=\"PX2410\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Exited, Canceled · Rejected by the partner, archived. Change status\" title=\"Status in Travel in Turkey · Canceled · Rejected by the partner\"><i aria-hidden=\"true\"></i><span>Exited</span><span class=\"pst-r\">· Canceled</span><span class=\"pst-ar\" ti"
+},
+{
+"k": "txt",
+"t": "12 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "inv",
+"tip": "Latest 10 Dec 2026 by ",
+"t": "2 notes"
+},
+{
+"k": "dash",
+"t": "–"
+},
+{
+"k": "txt",
+"t": "15 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "VIP",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Unpaid · $2,878 due",
+"t": "$2,878"
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
+},
+{
+"k": "flight",
+"id": "PX2410",
+"w": "arr",
+"fl": {
+"no": "UA 1610",
+"air": "Orlando International (MCO)",
+"date": "2027-05-29",
+"time": "08:30"
+}
+},
+{
+"k": "flight",
+"id": "PX2410",
+"w": "ret",
+"fl": null
+},
+{
+"k": "pl",
+"t": "Rejected",
+"tip": "All 3 placements were rejected",
+"cls": "pill !h-7 gap-1 bg-red-100 text-red-600 pl-pill"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "6 days ago",
+"b": "Document uploaded",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 45% answered, status Under Review — change"
+},
+{
+"k": "doc",
+"a": "Passport: Approved. Show details",
+"tip": "Approved · 14 Nov 2026"
+},
+{
+"k": "doc",
+"a": "Photo: Notified. Show details",
+"tip": "Notified"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"More actions"
+],
+"act": [
+"pvOpen",
+"pstRow"
+]
+}
+]
+},
+{
+"id": "PX2810",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Yara Shawky",
+"sub": "#9889",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-primary-100 text-primary-1000"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email yara.shawky@mail.com",
+"v": "yara.shawky@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1066584046",
+"v": "+20 1066584046",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "SM Saad Mohamed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "TG Travel Gates",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Interview",
+"tags": [
+"Interview"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "raw",
+"t": "Exited · Withdrawn",
+"html": "<button type=\"button\" class=\"pst-tag is-r\" data-act=\"pstMenu\" data-id=\"PX2810\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Exited, Withdrawn · Didn't pay, archived. Change status\" title=\"Status in Travel in Turkey · Withdrawn · Didn't pay\"><i aria-hidden=\"true\"></i><span>Exited</span><span class=\"pst-r\">· Withdrawn</span><span class=\"pst-ar\" title=\"Archived\"><svg wid"
+},
+{
+"k": "txt",
+"t": "12 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "inv",
+"tip": "Latest 12 Dec 2026 by ",
+"t": "2 notes"
+},
+{
+"k": "dash",
+"t": "–"
+},
+{
+"k": "txt",
+"t": "15 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Docs missing",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Partially paid · $1,200 of $2,878 · $1,678 remaining",
+"t": "$1,200 / $2,878"
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-green-100 text-green-700 hover:ring-2 hover:ring-green-200 whitespace-nowrap"
+},
+{
+"k": "flight",
+"id": "PX2810",
+"w": "arr",
+"fl": {
+"no": "UA 1110",
+"air": "Chicago O’Hare (ORD)",
+"date": "2027-05-28",
+"time": "16:30"
+}
+},
+{
+"k": "flight",
+"id": "PX2810",
+"w": "ret",
+"fl": null
+},
+{
+"k": "pl",
+"t": "Waiting approval",
+"tip": "3 placements chosen — review and approve one",
+"cls": "pill !h-7 gap-1 bg-yellow-100 text-yellow-800 pl-pill"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "6 days ago",
+"b": "Passport approved",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 91% answered, status Submit to partner — change"
+},
+{
+"k": "doc",
+"a": "Passport: Notified. Show details",
+"tip": "Notified"
+},
+{
+"k": "doc",
+"a": "Photo: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"More actions"
+],
+"act": [
+"pvOpen",
+"pstRow"
+]
+}
+]
+},
+{
+"id": "PX2850",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Omar Samir",
+"sub": "#9849",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-blue-100 text-blue-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.samir@mail.com",
+"v": "omar.samir@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1066900806",
+"v": "+20 1066900806",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "TG Travel Gates",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Visa",
+"tags": [
+"Visa"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "raw",
+"t": "Exited · Visa refused",
+"html": "<button type=\"button\" class=\"pst-tag is-r\" data-act=\"pstMenu\" data-id=\"PX2850\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Exited, Visa refused, archived. Change status\" title=\"Status in Travel in Turkey · Visa refused\"><i aria-hidden=\"true\"></i><span>Exited</span><span class=\"pst-r\">· Visa refused</span><span class=\"pst-ar\" title=\"Archived\"><svg width=\"13\" height=\"1"
+},
+{
+"k": "txt",
+"t": "12 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "inv",
+"tip": "Latest 10 Dec 2026 by Travel Gates",
+"t": "2 notes"
+},
+{
+"k": "dash",
+"t": "–"
+},
+{
+"k": "txt",
+"t": "15 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Paid · $2,878",
+"t": "$2,878"
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
+},
+{
+"k": "flight",
+"id": "PX2850",
+"w": "arr",
+"fl": {
+"no": "UA 1150",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "14:30"
+}
+},
+{
+"k": "flight",
+"id": "PX2850",
+"w": "ret",
+"fl": {
+"no": "AA 2150",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "14:00"
+}
+},
+{
+"k": "pl",
+"t": "Approved",
+"tip": "",
+"cls": "pill !h-7 bg-green-100 text-green-700 cursor-default"
+},
+{
+"k": "pill",
+"t": "Refused",
+"cls": "pill bg-red-100 text-red-600"
+},
+{
+"k": "two",
+"a": "45 days ago",
+"b": "Note added",
+"cls": "cell text-red-600",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 45% answered, status Return — change"
+},
+{
+"k": "doc",
+"a": "Passport: Notified. Show details",
+"tip": "Notified"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 13 Nov 2026"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"More actions"
+],
+"act": [
+"pvOpen",
+"pstRow"
+]
+}
+]
+}
+],
+"pager": "Showing 1-13 of 13 25 per page 1",
+"btns": [],
+"tabs": [
+{
+"t": "Profile 94",
+"on": false
+},
+{
+"t": "Ticket 66",
+"on": false
+},
+{
+"t": "Interview 49",
+"on": false
+},
+{
+"t": "Visa 35",
+"on": false
+},
+{
+"t": "Travel 18",
+"on": false
+},
+{
+"t": "Completed 6",
+"on": false
+},
+{
+"t": "Exited 19",
+"on": false
+},
+{
+"t": "Archived 13",
+"on": true
+}
+]
+}

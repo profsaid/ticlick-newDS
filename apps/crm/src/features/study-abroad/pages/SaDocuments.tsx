@@ -1,4 +1,4 @@
-// Page `SaDocuments` — one component per state; ../routes.tsx says which one each route renders.
+// Page `SaDocuments` — one component per state; ../routes.ts says which one each route renders.
 import { ListPage } from '@/components/templates/ListPage';
 import { ProgramChip } from '@/components/molecules/ProgramChip';
 import { StatCardGroup } from '@/components/molecules/StatCard';

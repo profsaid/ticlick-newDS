@@ -829,8 +829,7 @@ svg[data-ic="tc-stages"]>*,svg[data-ic="tc-pipeline"]>*,svg[data-ic="tc-ranking"
       </div>
       <div class="flex items-center gap-3 shrink-0 whitespace-nowrap">
         <button data-act="askTia" data-msg="Ask Tia — not part of this flow" class="h-12 flex items-center gap-2 px-3 rounded-2xl border border-primary-200 text-base text-grey-800 hover:bg-primary-50"><span data-icon="tia" class="w-[30px] h-6"></span><span>Ask Tia</span></button>
-        <button data-act="toast" data-msg="Tasks — not part of this flow" class="w-12 h-12 flex items-center justify-center rounded-2xl border border-primary-200 hover:bg-primary-50" aria-label="Tasks" data-icon="navTask"></button>
-        <button data-act="notif" aria-haspopup="dialog" aria-expanded="false" class="w-12 h-12 flex items-center justify-center rounded-2xl border border-primary-200 hover:bg-primary-50" aria-label="Notifications" data-icon="navBell"></button>
+        <button data-act="notif" aria-haspopup="dialog" aria-expanded="false" class="bell-cy w-12 h-12 flex items-center justify-center rounded-2xl border border-primary-200 hover:bg-primary-50" aria-label="Notifications" data-icon="navBell"></button>
         <button data-act="toast" data-msg="Inbox — not part of this flow" class="w-12 h-12 flex items-center justify-center rounded-2xl border border-primary-200 hover:bg-primary-50" aria-label="Inbox" title="Inbox"><!-- Figma 24039:277174 · default inbox icon --><svg width="24" height="24" viewBox="12 12 24 24" fill="none" stroke="#584777" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-width="1.5" stroke-miterlimit="10" d="M29.98 22.79V26.79C29.98 27.05 29.97 27.3 29.94 27.54C29.71 30.24 28.12 31.58 25.19 31.58H24.79C24.54 31.58 24.3 31.7 24.15 31.9L22.95 33.5C22.42 34.21 21.56 34.21 21.03 33.5L19.83 31.9C19.7 31.73 19.41 31.58 19.19 31.58H18.79C15.6 31.58 14 30.79 14 26.79V22.79C14 19.86 15.35 18.27 18.04 18.04C18.28 18.01 18.53 18 18.79 18H25.19C28.38 18 29.98 19.6 29.98 22.79Z"/><path stroke-width="1.5" stroke-miterlimit="10" d="M33.9791 18.79V22.79C33.9791 25.73 32.6291 27.31 29.9391 27.54C29.9691 27.3 29.9791 27.05 29.9791 26.79V22.79C29.9791 19.6 28.3791 18 25.1891 18H18.7891C18.5291 18 18.2791 18.01 18.0391 18.04C18.2691 15.35 19.8591 14 22.7891 14H29.1891C32.3791 14 33.9791 15.6 33.9791 18.79Z"/><path stroke-width="2" d="M25.4955 25.25H25.5045M21.9955 25.25H22.0045M18.4955 25.25H18.5045"/></svg></button>
       </div>
     </header>
@@ -1070,7 +1069,7 @@ function toast(m,o={}){document.querySelector('.tst-s')?.remove();const t=docume
  clearTimeout(toastT);toastT=setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),180)},o.undo?5000:2600)}
 let bigT=0;
 function bigToast(msg,undo,o={}){document.querySelector('.tst-b')?.remove();const t=document.createElement('div');t.className='tst-b';t.setAttribute('role','status');t.setAttribute('aria-live','polite');const ms=o.ms||6000;
- t.innerHTML=`<span class="tst-i ${o.danger?'dng':''}">${o.icon==='archive'?ARCH_ICO:ic(o.icon||'tickCircle',20,o.danger?'#E02424':'#0E9F6E')}</span><div class="min-w-0 flex-1"><div class="tst-m">${esc(msg)}</div>${o.sub?`<div class="tst-sub">${esc(o.sub)}</div>`:''}</div>${undo?`<button type="button" class="tst-u">${esc(o.label||'Undo')}</button>`:''}<button type="button" class="tst-x" aria-label="Dismiss">${ic('x',14)}</button><span class="tst-bar" style="animation-duration:${ms}ms"></span>`;
+ t.innerHTML=`<span class="tst-i ${o.danger?'dng':''} ${o.tone?'tn-'+o.tone:''}">${o.svg||(o.icon==='archive'?ARCH_ICO:ic(o.icon||'tickCircle',20,o.danger?'#E02424':'#0E9F6E'))}</span><div class="min-w-0 flex-1"><div class="tst-m">${esc(msg)}</div>${o.sub?`<div class="tst-sub">${esc(o.sub)}</div>`:''}</div>${undo?`<button type="button" class="tst-u">${esc(o.label||'Undo')}</button>`:''}<button type="button" class="tst-x" aria-label="Dismiss">${ic('x',14)}</button><span class="tst-bar" style="animation-duration:${ms}ms${o.bar?';background:'+o.bar:''}"></span>`;
  document.body.appendChild(t);const close=()=>{clearTimeout(bigT);t.classList.add('out');setTimeout(()=>t.remove(),200)};
  t.querySelector('.tst-x').onclick=close;if(undo)t.querySelector('.tst-u').onclick=()=>{undo();close();toast('Undone')};
  let left=ms,start=Date.now();const arm=()=>{start=Date.now();bigT=setTimeout(close,left)};clearTimeout(bigT);arm();
@@ -1431,7 +1430,7 @@ function filterFields1(key){const out=filterFields0(key),O=PAX_ORD[key];if(!O)re
  const by=new Map(out.map(f=>[f.id,f])),first=O.ids.map(i=>by.get(i)).filter(Boolean),rest=out.filter(f=>!O.ids.includes(f.id)&&!O.drop.includes(f.id)&&!['sp','host','gender'].includes(f.id));
  return [...first,...rest].map(f=>O.lbl[f.id]?{...f,label:O.lbl[f.id]}:f)}
 function filterFields0(key){if(FSPEC_MANUAL.has(key))return xfFields(key);const pax=['ceTrack','cePlace','ceDocs'].includes(key);const out=[];
- if(pax){S.cf.chips.clear();out.push({id:'doc',label:'Documents',vals:DOCS_P.map(d=>d+' missing').concat(['Any Pending','Any Rejected','All Approved','Any not uploaded']),set:S.cf.doc},{id:'pay',label:'Payment',vals:PAY_ST,set:S.cf.pay},{id:'place',label:'Placement',vals:['Unassigned','Selecting','Waiting approval','Approved','Rejected'],set:S.cf.place},{id:'visa',label:'Visa status',vals:VISA_ST,set:S.cf.visa},{id:'pstat',label:'Participant status',vals:PAX_ST,set:S.cf.pstat});if(key==='ceTrack')out.unshift({id:'ready',label:'Ready to move',vals:['Ready to move only'],set:S.cf.ready})}
+ if(pax){S.cf.chips.clear();out.push({id:'doc',label:'Documents',vals:DOCS_P.map(d=>d+' missing').concat(['Any Pending','Any Rejected','All Approved','Any not uploaded']),set:S.cf.doc},{id:'pay',label:'Payment',vals:PAY_ST,set:S.cf.pay},{id:'place',label:'Placement',vals:['Unassigned','Selecting','Waiting approval','Approved','Rejected'],set:S.cf.place},{id:'visa',label:'Visa status',vals:VISA_ST,set:S.cf.visa},{id:'pstat',label:'Exit reason',vals:EXIT_R.map(x=>x.label),set:S.cf.pstat});if(key==='ceTrack')out.unshift({id:'ready',label:'Ready to move',vals:['Ready to move only'],set:S.cf.ready})}
  if(ensureSpec(key)){out.push(...xfFields(key));return out}
  const F=S.colF[key]||(S.colF[key]={});const src=(LIST[key]?LIST[key]():S.T[key]||(key==='leads'?S.leads:[]));
  let cs=(COLS[key]||[]).filter((c,j)=>j>0&&c.k!=='act'&&!c.nof);
@@ -2058,14 +2057,15 @@ function pgProfile(){
   const ptabs=isSA()?[['Application','app'],['Proposals','note'],['Universities Applications','building'],['Programs Interested','layers'],['Appointments','calendar'],['Documents','doc'],['Tasks','task'],['Activity Logs','activity']]:EX_PTABS;
   const want=isSA()?SA_STG:EX_STG;if(p.stages!==want){p.stages=want;p.cur=Math.min(1,want.length-1);p.status=want[p.cur]}
   if(R&&p.forId!==R.id){p.forId=R.id;const i=want.indexOf(R.stage);if(i>=0){p.cur=i;p.status=want[i]}if(!isSA()&&R.program)S.progName=R.program}
+  if(p.tab==='Tasks'&&!isSA())p.tab='Notes & Tasks';if(p.tab==='Flight Info')p.tab='Flights info';
   if(!isSA()&&!EX_PTABS.some(t=>t[0]===p.tab))p.tab='Application';
   const PV=R?.visa&&R.visa!=='—'?R.visa:'—',PD=R?.start&&R?.end?`${R.start} : ${R.end}`:'—';
-  const info=isSA()?[['user','Assigned to',PA?asgAv(PA):'Unassigned'],['building','Partner',PP||'—'],['visa','Visa Result',PV],['calendar','Start & End Date',PD]]:[['user','Assigned to',PA?asgAv(PA):'Unassigned'],['building','Partner',PP||'—'],['idcard','Visa Result',PV],['calendar','Start & End Date',PD]];
+  const info=isSA()?[['user','Assigned to',PA?asgAv(PA):'Unassigned'],['building','Partner',PP||'—'],['visa','Visa Result',PV],['calendar','Start & End Date',PD]]:[['user','Assigned to',PA?asgAv(PA):'Unassigned'],['building','Partner',PP||'—'],['calendar','Next Follow Up',nfuView(R)],['calendar','Start & End Date',PD]]; /* 7 Dec: Next Follow Up as live (replaces Visa Result) */
   const ch=(c,svg,t)=>`<button class="w-10 h-10 rounded-xl border border-primary-200 bg-white flex items-center justify-center hover:bg-primary-50" data-act="channel" data-t="${t}" aria-label="${t}">${svg}</button>`;
   return profShell({backAct:'goParts',backLabel:'Back to Applications',
   avatar:`<div class="relative shrink-0"><span class="w-16 h-16 rounded-full bg-primary-100 text-primary-1000 text-xl font-semibold flex items-center justify-center">${esc(inits(PN))}</span><span class="absolute -bottom-0.5 left-1.5 w-5 h-5 rounded-full bg-white border border-primary-200 flex items-center justify-center text-primary-1000">${ic('user',11,'#5B31AA',2)}</span></div>`,
   name:`<span>${esc(PN)}</span><span class="text-sm font-normal text-grey-600">${esc(PC)}</span><button class="w-4 h-4 text-grey-600 hover:text-primary-1000" data-act="toast" data-msg="Participant ID copied" aria-label="Copy participant ID">${vx('copy',16)}</button>`,
-  sub:isSA()&&R?(()=>{const L=uaOf(R);return L.length?`<span class="flex flex-wrap gap-1.5">${L.map(u=>`<span class="pill !h-7 !text-[12px] bg-primary-100 text-primary-1000" data-tip="${esc(u.school)}">${esc(u.major)} · ${esc(u.school.replace(/^(The )?University of /,'').replace(/ University$/,''))}</span>`).join('')}</span>`:'<span class="text-sm text-grey-600">No school programs yet</span>'})():`<button class="inline-flex items-center gap-1 text-sm font-medium text-secondary-1100" data-act="chip" data-chip="profProgram" aria-haspopup="menu" aria-expanded="false">${esc(S.progName)}${vx('arrow-square-down',16)}</button>`,
+  sub:isSA()&&R?(()=>{const L=uaOf(R);return L.length?`<span class="flex flex-wrap gap-1.5">${L.map(u=>`<span class="pill !h-7 !text-[12px] bg-primary-100 text-primary-1000" data-tip="${esc(u.school)}">${esc(u.major)} · ${esc(u.school.replace(/^(The )?University of /,'').replace(/ University$/,''))}</span>`).join('')}</span>`:'<span class="text-sm text-grey-600">No school programs yet</span>'})():`<button class="inline-flex items-center gap-1 text-sm font-medium text-secondary-1100" data-act="chip" data-chip="profProgram" aria-haspopup="menu" aria-expanded="false">${esc(S.progName)}${vx('arrow-square-down',16)}</button>${R&&R.pstat?`<span class="w-px h-5 bg-primary-200 mx-1" aria-hidden="true"></span>${pstTag(R)}`:''}`,
   right:`<div class="h-10 flex items-center gap-1 p-1 rounded-xl border border-primary-200 bg-white">${(R?rowLabels(R):[]).map(l=>`<span class="h-8 px-3 rounded-lg ${LBL_CLS[l]||'bg-grey-100 text-grey-700'} text-sm inline-flex items-center max-w-[140px]"><span class="truncate" data-tip="${esc(l)}">${esc(l)}</span></span>`).join('')}<button class="w-8 h-8 rounded-lg hover:bg-primary-50 inline-flex items-center justify-center text-grey-800" data-act="toast" data-msg="Add label — not part of this flow" aria-label="Add label">${ic('plus',16)}</button></div>
    <span class="w-px h-10 bg-primary-200"></span>
    ${pCh('<svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#00AFF0"/><text x="12" y="17" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Poppins">S</text></svg>','Skype')}${pCh('<svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#25D366"/><path d="M8 8.5c0 4 3.5 7.5 7.5 7.5l1-1.6-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2Z" fill="#fff"/></svg>','WhatsApp')}${pCh(ic('mail',24,'#FDBA3B',2),'Email')}${pCh(ic('phone',24,'#0E9F6E',2),'Call')}
@@ -2532,20 +2532,22 @@ const xmail=n=>n.toLowerCase().replace(/[^a-z]+/g,'.')+'@mail.com',xphone=i=>'+2
 const xsch=i=>SA_DATA.schools[i%SA_DATA.schools.length];
 const TF={ceApps:{f:'assigned',o:['Assigned','Unassigned']},ceAll:{f:'assigned',o:['Assigned','Unassigned']},ceTrack:{f:'stage'},saApps:{f:'assigned',o:['Assigned','Unassigned']},saSch:{f:'status',o:SCH_ST},saTrack:{f:'stage'},schools:{f:'cc'},majors:{f:'cc'},progEx:{f:'status',o:['Active','Draft','Closed']},progSa:{f:'status',o:['Active','Draft','Closed']},follow:{f:'fstat',o:['Overdue','Upcoming']}};
 /* 6 Dec (T-011): CE application statuses = the live system's 8, in its order. In progress purple and Approve green from the live screenshot; the rest from the status palette */
-const APP_STS=['In progress','Under Review','Return','Submit to partner','Pending approval','Approve','Withdraw','Archive'];
+const APP_STS=['In progress','Under Review','Return','Submit to partner','Pending approval','Approve']; /* 7 Dec 22:32: Withdraw and Archive removed — leaving a program is the Exit status */
 /* 6 Dec 20:21 (T-011): Application cell = progress ring (% of the application form answered) + status word, click → status menu */
 const APP_HEX={'In progress':'#5B31AA','Under Review':'#1C64F2','Return':'#FF5A1F','Submit to partner':'#0694A2','Pending approval':'#C27803','Approve':'#0E9F6E','Withdraw':'#E02424','Archive':'#827599'};
 const appN=r=>+String(r.id).replace(/\D/g,'')||0;
 const appPcOf=r=>{if(r.appPc==null)r.appPc=Math.round(Math.min(11,1+(appN(r)*7+Math.floor(appN(r)/10)*3)%11)/11*100);return r.appPc};
 const appFld=r=>'status' in r&&APP_STS.includes(r.status)?'status':'appSt';
-const appStOf=r=>{const f=appFld(r);if(!r[f])r[f]=APP_STS[(appN(r)*3+Math.floor(appN(r)/8))%8];return r[f]};
+const appStOf=r=>{const f=appFld(r);if(!r[f])r[f]=APP_STS[(appN(r)*3+Math.floor(appN(r)/8))%APP_STS.length];return r[f]};
 const appRing=(pc,c)=>{const R=12,C=2*Math.PI*R;return `<span class="app-ring" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="${R}" fill="none" stroke="#EDE9F5" stroke-width="3"/><circle cx="15" cy="15" r="${R}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(C*pc/100).toFixed(1)} ${C.toFixed(1)}" style="transform:rotate(-90deg);transform-origin:15px 15px;transform-box:view-box"/></svg><b>${pc}</b></span>`};
 const appCell=r=>{const st=appStOf(r),pc=appPcOf(r),c=APP_HEX[st]||'#5B31AA';return `<button type="button" class="app-cell" data-act="appSt" data-id="${r.id}" aria-haspopup="menu" aria-expanded="false" aria-label="Application ${pc}% answered, status ${esc(st)} — change" data-tip="${pc}% of the application form answered">${appRing(pc,c)}<span class="app-st" style="color:${c}">${esc(st)}</span>${ic('chevD',12,'#827599')}</button>`};
 const APP_ST={'In progress':'bg-primary-100 text-primary-1000','Under Review':'bg-blue-100 text-blue-700','Return':'bg-secondary-100 text-secondary-1100','Submit to partner':'bg-teal-100 text-teal-700','Pending approval':'bg-yellow-100 text-yellow-800','Approve':'bg-green-100 text-green-700','Withdraw':'bg-red-100 text-red-600','Archive':'bg-grey-100 text-grey-700'};
+/* 8 Dec 15:51 (Saeed, live profile): Application header = (answered %) · application code · status dropdown */
+const appHead=r=>{if(!r||!r.id)return '';const st=appStOf(r),pc=appPcOf(r);return `<span class="text-xl font-medium text-grey-1000 ml-1">(${pc}%)</span><span class="text-sm text-grey-600 ml-2">APP-${2611000+appN(r)%999}</span><button type="button" class="app-hd ${APP_ST[st]||''}" data-act="appSt" data-id="${r.id}" aria-haspopup="menu" aria-expanded="false" aria-label="Application status ${esc(st)} — change">${esc(st)}${ic('chevD',14,'currentColor')}</button>`};
 function seedT(){
  const T={};
  const app=(pre,progs,stg,N)=>PPL.slice(0,N).map((n,i)=>{const L=progs.length,j=Math.floor(i/L);return{id:pre+i,name:n,code:'#APP-'+(2610125-i*3),email:xmail(n),phone:xphone(i),assigned:ASG[i%7],partner:PRT[i%8],age:['—','7 months','2 months','1 year'][i%4],enrolled:(1+i%28)+' Nov 2026',pending:j%3===2,program:progs[i%progs.length],nat:['Egypt','Jordan','Morocco','Tunisia','Qatar'][i%5],stage:stg[(()=>{const w=[34,22,16,12,9,7],h=(i*37+j*11)%100;let c=0;for(let q=0;q<stg.length;q++){c+=w[q]||0;if(h<c)return q}return stg.length-1})()] /* funnel: fewer in later stages */,source:['Website','Facebook','Booths','Manually Added'][i%4],sponsor:i%3?'—':'CIEE',eng:['Beginner','Intermediate','Advanced','—'][i%4],invoice:i%3?'Partially Paid':'Open',start:'01 Jun 2027',end:'30 Sep 2027',gender:i%2?'Female':'Male',pl:['Approved','Pending','Others'][j%3],host:i%3===2?'—':['Six Flags','Hilton Resort','Yellowstone Park'][i%3],city:['Orlando','Miami','Denver'][i%3],country:'United States',wage:'$15/hour',rent:'$400/month',schools:1+i%3,ccs:[...new Set([xsch(i)[2],xsch(i+5)[2],xsch(i+9)[2]].slice(0,1+i%3))]}});
- T.ceApps=app('CA',EXP,EX_STG,3000);/* 6 Dec: the live system's 8 application statuses (sample spread) */T.ceApps.forEach((r,i)=>{r.status=i%11===0&&r.pending?'Pending approval':APP_STS[(i*3+Math.floor(i/8))%8]});T.cePlace=app('CP',EXP,EX_STG,3000);T.ceTrack=app('CT',EXP,EX_STG,3000);
+ T.ceApps=app('CA',EXP,EX_STG,3000);/* 6 Dec: the live system's 8 application statuses (sample spread) */T.ceApps.forEach((r,i)=>{r.status=i%11===0&&r.pending?'Pending approval':APP_STS[(i*3+Math.floor(i/8))%APP_STS.length]});T.cePlace=app('CP',EXP,EX_STG,3000);T.ceTrack=app('CT',EXP,EX_STG,3000);
  T.saApps=app('SA',SAP,SA_STG,2400);T.saDocs=T.saApps;T.saApps.forEach((r,i)=>{r.status=r.pending?'Pending':i%9===4?'Rejected':'Approved'});T.saTrack=app('ST',SAP,SA_STG,2400);
  const SAP_CC={'Engineering in Germany':'DE','Business in the UK':'UK','Medicine in Hungary':'HU','Design in Italy':'IT','Computer Science in the Netherlands':'NL','Fashion in France':'FR','Law in Ireland':'IE','Architecture in Spain':'ES'};
  T.saSch=PPL.slice(0,1200).flatMap((n,i)=>[0,1,2].slice(0,1+((i*7)>>3)%3).map(k=>{const L=SCH_ALL.filter(x=>x[2]===SAP_CC[SAP[i%SAP.length]]),s=L[(i*2+k*7)%L.length],m=MAJ[(i+k)%MAJ.length];return{id:'SS'+i+k,name:n,code:'#UA-'+(5120+i*2+k),school:s[1],cc:s[2],city:s[3],major:m[0],level:m[1],intake:['Sep 2027','Feb 2027','Oct 2027'][(i+k)%3],status:SCH_ST[(i+k)%5],assigned:ASG[(i+k)%5],submitted:(1+(20+i)%28)+' '+['Nov','Oct','Sep'][Math.floor(i/28)%3]+' 2026',program:SAP[i%SAP.length]}}));
@@ -2939,7 +2941,7 @@ function appSection(st,key,title,f){const open=st.open[key]!==false;
 
 
 /* ---- Profile shell (Lead + Participant) — measured from Figma 5461:507792 */
-const PT_ICO={'Application':'user-square','Programs Interested':'briefcase','Appointments':'calendar','Documents':'document-text','Tasks':'task-square','Notes & Tasks':'task-square','Activity Logs':'activity','Proposals':'note','Universities Applications':'building','Stages':'layer','Payments':'money','Placements':'building','Visa Info':'idcard','Flights info':'airplane','Flight Info':'airplane','Resume':'document-text','Screening interview':'video'};
+const PT_ICO={'Application':'user-square','Programs Interested':'briefcase','Appointments':'calendar','Documents':'document-text','Tasks':'task-square','Notes & Tasks':'task-square','Activity Logs':'activity','Proposals':'note','Universities Applications':'building','Stages':'layer','Payments':'money','Placements':'building','Visa Info':'idcard','Flights info':'airplane','Flight Info':'airplane','Main Info':'profile','Resume':'document-text','Screening interview':'video'};
 const pDD=(act,k,v,extra='')=>`<button class="inline-flex items-center gap-1 text-sm text-grey-600 hover:text-primary-1000" data-act="${act}" ${k?`data-k="${k}"`:''} ${extra} aria-haspopup="menu" aria-expanded="false">${esc(v)}${vx('arrow-square-down',16)}</button>`;
 const pCh=(svg,t,extra='')=>`<button class="w-10 h-10 rounded-xl border border-primary-200 bg-white flex items-center justify-center hover:bg-primary-50 shrink-0" data-act="channel" data-t="${t}" aria-label="${t}" ${extra}>${svg}</button>`;
 function profShell(o){
@@ -3028,7 +3030,7 @@ function xdocReqDlg(id){const r=docRec(id);if(!r)return;const first=r.name.split
  open()}
 
 /* ---- Participant profile (Exchange) tab bodies — live /submissions/:id */
-const EX_PTABS=[['Application','app'],['Resume','cv'],['Stages','layers'],['Placements','brief'],['Appointments','calendar'],['Documents','doc'],['Tasks','task'],['Activity Logs','activity'],['Payments','card'],['Visa Info','idcard'],['Flight Info','airplane']];
+const EX_PTABS=[['Application','app'],['Documents','doc'],['Resume','cv'],['Stages','layers'],['Placements','brief'],['Appointments','calendar'],['Payments','card'],['Visa Info','idcard'],['Flights info','airplane'],['Notes & Tasks','task'],['Activity Logs','activity'],['Main Info','user']]; /* 7 Dec: the live system's tabs, in its order */
 /* ===== Real application — "Summer Work & Travel 2027", Levntura EG (live CRM › Programs › Edit › Build Application, read 29 Nov 2026).
    11 sections · 140 questions, labels exactly as written (English + Arabic). Used by: editing the program (Build Application step)
    and the participant profile › Application tab for Work & Travel participants. Answers shown in the profile are sample data. */
@@ -3049,14 +3051,14 @@ function wtAnswer(q,R,k){const n=(+String(R.id||'').replace(/\D/g,'')||7)+k,firs
  if(/street address/.test(t))return (12+n%40)+' Abbas El Akkad St';if(/city/.test(t))return 'Cairo';if(/issued passport|جهة اصدار/.test(q.t))return 'Cairo Passport Office';
  if(!q.req)return '—';return q.type==='Paragraph'?'—':'Provided';}
 function wtAppTab(R){const A=WT_APP;let k=0;
- return `<div class="flex items-center justify-between mb-4"><div class="flex items-center gap-3"><h2 class="text-xl font-medium text-grey-1000">Application</h2><span class="text-sm text-grey-600">${A.length} sections · ${A.reduce((a,x)=>a+x.qs.length,0)} questions</span></div><div class="flex items-center gap-2"><button class="btn btn-o h-11 px-4" data-act="toast" data-msg="Application downloaded (prototype)">Download Application</button><button class="iconbtn" data-act="toast" data-msg="More — not part of this flow" aria-label="More">${kebab(20)}</button></div></div>
+ return `<div class="flex items-center justify-between mb-4"><div class="flex items-center gap-3"><div class="flex items-center"><h2 class="text-xl font-medium text-grey-1000">Application</h2>${appHead(R)}</div><span class="text-sm text-grey-600">${A.length} sections · ${A.reduce((a,x)=>a+x.qs.length,0)} questions</span></div><div class="flex items-center gap-2"><button class="btn btn-o h-11 px-4" data-act="toast" data-msg="Application downloaded (prototype)">Download Application</button><button class="iconbtn" data-act="toast" data-msg="More — not part of this flow" aria-label="More">${kebab(20)}</button></div></div>
   ${A.map((sec,si)=>{const key='wt'+si,open=S.lead.open[key]===true||(S.lead.open[key]!==false&&si===0);
    const body=sec.qs.map(q=>{const a=wtAnswer(q,R,k++);return open?`<div class="${q.t.length>70||q.type==='Paragraph'?'col-span-2':''} min-w-0"><div class="text-sm text-grey-600" dir="auto">${esc(q.t)}${q.req?' <span class="text-red-600">*</span>':''}</div><div class="text-sm font-medium text-grey-1000 break-words" dir="auto">${esc(a)}</div></div>`:''}).join('');
    return `<section class="card !rounded-xl overflow-hidden mb-3" aria-label="${esc(sec.name)}"><button class="w-full h-14 px-4 flex items-center justify-between gap-3 text-left" data-act="wtTog" data-k="${key}" data-o="${open?1:0}" aria-expanded="${open}"><span class="flex items-center gap-2 min-w-0"><span class="text-base font-medium text-grey-1000 truncate">${esc(sec.name)}</span><span class="text-xs text-grey-500 shrink-0">${sec.qs.length} questions</span></span><span style="display:inline-flex;transition:transform 200ms;transform:rotate(${open?0:-90}deg)">${ic('chevD',18)}</span></button>${open?`<div class="px-4 pb-4 grid grid-cols-2 gap-x-6 gap-y-3 fade-in">${body}</div>`:''}</section>`}).join('')}`}
 
 function exProfBody(p){const st=S.pp;
  switch(p.tab){
- case 'Application':{const R0=(S.ppId&&findRow(S.ppId).row)||{};if(isWT(R0.program||S.progName))return wtAppTab(R0)}return `<div class="flex items-center justify-between mb-4"><h2 class="text-xl font-medium text-grey-1000">Application</h2><div class="flex items-center gap-2"><button class="btn btn-o h-11 px-4" data-act="toast" data-msg="Application downloaded (prototype)">Download Application</button><button class="iconbtn" data-act="toast" data-msg="More — not part of this flow" aria-label="More">${kebab(20)}</button></div></div>
+ case 'Application':{const R0=(S.ppId&&findRow(S.ppId).row)||{};if(isWT(R0.program||S.progName))return wtAppTab(R0)}return `<div class="flex items-center justify-between mb-4"><div class="flex items-center"><h2 class="text-xl font-medium text-grey-1000">Application</h2>${appHead((S.ppId&&findRow(S.ppId).row)||{})}</div><div class="flex items-center gap-2"><button class="btn btn-o h-11 px-4" data-act="toast" data-msg="Application downloaded (prototype)">Download Application</button><button class="iconbtn" data-act="toast" data-msg="More — not part of this flow" aria-label="More">${kebab(20)}</button></div></div>
    ${(()=>{const R=(S.ppId&&(findRow(S.ppId).row||docRec(S.ppId)))||{};return appSection(S.lead,'pmain','Main Information',[['Full Name',esc(R.name||'Saeed Gamal')],['Email',cpTxt(R.email||'saeed.gamal@mail.com','Email')],['Phone Number',cpTxt(R.phone||'+20 123 456 7890','Phone number')],['Whatsapp Number',cpTxt(R.phone||'+20 123 456 7890','WhatsApp number')],['Date of Birth','12 Dec 1991'],['Gender',esc(R.gender||'Male')],['English Level',esc(R.eng&&R.eng!=='—'?R.eng:'Beginner')]])})()}
    ${appSection(S.lead,'ppers','Personal Information',[['Nationality','Egypt'],['Country of Residence','Egypt'],['City','Cairo']])}`;
  case 'Documents':return docsBlock(st);
@@ -3074,8 +3076,9 @@ function exProfBody(p){const st=S.pp;
   return `<div class="flex gap-2 mb-4">${seg}</div><div class="card !rounded-xl overflow-hidden"><div class="p-4 flex items-center gap-3"><button class="btn btn-w h-10 px-4">${ic('filterQ',18,'#FD8100')}Filter</button><button class="btn btn-w h-10 px-4 !bg-primary-50">${ic('note',18,'#5B31AA')}Saved Views${ic('chevD',16)}</button><button class="btn btn-p h-10 px-4 ml-auto" data-act="toast" data-msg="Add ${st.payTab==='Invoices'?'invoice':'payment'} — not part of this flow">${ic('plus',18)}Add</button></div>
    ${st.payTab==='Invoices'?`${npTbl(['Invoice','Created','Product Name','Amount ($)','Balance Due ($)','Labels','Status','Actions'],inv.map(r=>[r[0],r[1],r[2],r[3],r[4],dashC,stC(r[5]),`<button class="p-1 rounded hover:bg-primary-100" data-act="toast" data-msg="Invoice — not part of this flow" aria-label="View">${ic('eye',20,'#584777')}</button>`]),{bare:1,key:'profInv'})}`:emptyT('No payments yet','Payments recorded against the invoices appear here.')}</div>`}
  case 'Visa Info':return st.visa?`<h2 class="text-base font-medium text-grey-900 mb-4">Visa Info</h2><div class="card !rounded-xl p-6 flex items-center gap-4"><span class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center">${ic('tickCircle',24,'#0E9F6E')}</span><div><div class="font-semibold text-grey-1000">Visa stage unlocked</div><div class="text-sm text-grey-600">The participant can now submit their visa information.</div></div></div>`:`<h2 class="text-base font-medium text-grey-900">Visa Info</h2><div class="py-16 flex flex-col items-center text-center"><div class="relative w-[140px] h-[140px] rounded-full flex items-center justify-center" style="background:#FFF2E5"><span class="w-14 h-14 rounded-xl bg-secondary-1000 flex items-center justify-center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.4" fill="#fff"/></svg></span><span class="absolute -top-1 right-2 text-grey-300">✦</span><span class="absolute bottom-6 -left-1 text-grey-300 text-xs">✦</span></div><div class="text-base font-semibold text-grey-1000 mt-4">Visa stage hasn’t been unlocked yet</div><div class="text-sm text-grey-700 max-w-[340px] mt-1">This stage is currently unavailable to the student. Unlock it when you’re ready for them to proceed.</div><button class="btn btn-p h-10 px-4 mt-3" data-act="unlockVisa">Unlock Stage</button></div>`;
- case 'Flight Info':return `<h2 class="text-base font-medium text-grey-900">Flight Info</h2><div class="py-16 flex flex-col items-center text-center"><div class="relative w-[140px] h-[140px] rounded-full flex items-center justify-center" style="background:#EFEAF6"><span class="w-14 h-14 rounded-xl bg-grey-400 flex items-center justify-center">${ic('airplane',30,'#fff')}</span><span class="absolute -top-1 right-2 text-grey-300">✦</span><span class="absolute bottom-6 -left-1 text-grey-300 text-xs">✦</span></div><div class="text-base font-semibold text-grey-1000 mt-4">Flight Info Not Added Yet</div><div class="text-sm text-grey-700 max-w-[340px] mt-1">Add your flight details so your program coordinator can track your travel plans and arrival schedule.</div><button class="btn btn-p h-10 px-4 mt-3" data-act="toast">Add Flight Info</button></div>`;
- case 'Tasks':return notesTasks(st);
+ case 'Main Info':{const R=(S.ppId&&(findRow(S.ppId).row||docRec(S.ppId)))||{};return appSection(S.lead,'pmain2','Main Information',[['Full Name',esc(R.name||'—')],['Email',cpTxt(R.email||'—','Email')],['Phone Number',cpTxt(R.phone||'—','Phone number')],['Whatsapp Number',cpTxt(R.phone||'—','WhatsApp number')],['Date of Birth','12 Dec 1991'],['Gender',esc(R.gender||'—')],['English Level',esc(R.eng&&R.eng!=='—'?R.eng:'—')]])}
+ case 'Flight Info':case 'Flights info':return `<h2 class="text-base font-medium text-grey-900">Flights info</h2><div class="py-16 flex flex-col items-center text-center"><div class="relative w-[140px] h-[140px] rounded-full flex items-center justify-center" style="background:#EFEAF6"><span class="w-14 h-14 rounded-xl bg-grey-400 flex items-center justify-center">${ic('airplane',30,'#fff')}</span><span class="absolute -top-1 right-2 text-grey-300">✦</span><span class="absolute bottom-6 -left-1 text-grey-300 text-xs">✦</span></div><div class="text-base font-semibold text-grey-1000 mt-4">Flight Info Not Added Yet</div><div class="text-sm text-grey-700 max-w-[340px] mt-1">Add your flight details so your program coordinator can track your travel plans and arrival schedule.</div><button class="btn btn-p h-10 px-4 mt-3" data-act="toast">Add Flight Info</button></div>`;
+ case 'Tasks':case 'Notes & Tasks':return notesTasks(st);
  case 'Activity Logs':return actLogs('application');
  }
  return ''}
@@ -3106,7 +3109,7 @@ const SV_BTN=`<button class="h-10 px-4 shrink-0 rounded-xl border border-primary
    Source: "Design brief: Participants area (Tracker, Placements, Documents, Profile preview)". Sample data only. */
 const STEPS={Profile:['Application form','Passport copy','Photo'],Ticket:['Flight booked','Ticket uploaded'],Interview:['Interview booked','Interview passed'],Visa:['DS-160 submitted','Visa appointment','Visa result'],Travel:['Pre-departure briefing','Arrival confirmed']}; /* GAP: step names per stage are sample — real steps come from each program */
 const DOCS_P=['Passport','Photo','CV','Bank Statement','Medical Certificate'],DOCS_A=[]; /* 30 Nov: provided documents are per student (r.xdocs), not table columns */ /* GAP: sample required documents */
-const VISA_ST=['Not started','Scheduled','Approved','Refused'],PAX_ST=['Active','Canceled','Withdrawal'],PAY_ST=['Paid','Partially Paid','Unpaid'];
+const VISA_ST=['Not started','Scheduled','Approved','Refused'],PAX_ST=['Active','Completed','Exited'] /* 7 Dec (Exit feature): status per program — Active, Completed, Exited with a reason */,EXIT_R=[{id:'canceled',label:'Canceled',help:'Rejected by the placement, the partner or the agency.',subs:['Rejected by the placement','Rejected by the partner','Rejected by the agency']},{id:'withdrawn',label:'Withdrawn',help:'The participant left the program.',subs:['Student asked to withdraw','Stopped responding',"Didn't pay"]},{id:'visa',label:'Visa refused',help:'The visa was refused. The participant can’t apply again.',subs:[]},{id:'other',label:'Other',help:'Type the reason.',subs:[],text:true}] /* Saeed 7 Dec 21:52 — sub-reasons = his examples until the final list */,PAY_ST=['Paid','Partially Paid','Unpaid'];
 const REJ=['Photo is blurry','Expired passport','Wrong file uploaded'];
 const tA=s=>s;
 const daysAgo=n=>{const d=new Date(2026,10,24-n);return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})};
@@ -3123,7 +3126,7 @@ function seedPax(){
    pl:hasPl?{status:['Approved','Pending','Others'][(i+j)%3],host:['Six Flags','Hilton Resort','Yellowstone Park','Cedar Point','Disney World'][i%5],state:['Florida','Ohio','Wyoming','California','Texas'][i%5],city:['Orlando','Sandusky','Jackson','Anaheim','Austin'][i%5],country:'United States',start:'05 Jun 2027',end:'20 Sep 2027',wage:'$'+(14+i%6)+'/hour',rent:'$'+(350+(i%5)*25)+'/month',slots:1+i%3}:null,
    appts:i%3?1+i%4:0,paid:[2878,1200,0][(i+j)%3],total:2878,resume:i%5!==0,flight:si>=4?'02 Jun 2027 · CAI → JFK':''})});
  return out}
-const PAX=seedPax();PAX.forEach((r,i)=>{r.xdocs=[];if(i%3===0)r.xdocs.push({id:'XP'+i,name:'Contract',kind:'prov',s:'Visible',at:daysAgo(6),by:'Saad Mohamed',file:'Contract_'+r.name.split(' ')[0]+'.pdf'});if(i%4===1)r.xdocs.push({id:'XI'+i,name:'Host company notes',kind:'prov',s:'Internal',at:daysAgo(4),by:'Saeed Gamal',file:'Host_notes.pdf'});if(i%5===2)r.xdocs.push({id:'XR'+i,name:'Birth certificate',kind:'req',s:'Not uploaded',rem:daysAgo(2),by:'Saeed Gamal'})});/* 6 Dec: every program a lead is enrolled in has that person's participant record (CE → Tracker, SA → Study Abroad Tracker). Enrolling creates it. */
+const PAX=seedPax();paxExitSeed(PAX);PAX.forEach((r,i)=>{r.xdocs=[];if(i%3===0)r.xdocs.push({id:'XP'+i,name:'Contract',kind:'prov',s:'Visible',at:daysAgo(6),by:'Saad Mohamed',file:'Contract_'+r.name.split(' ')[0]+'.pdf'});if(i%4===1)r.xdocs.push({id:'XI'+i,name:'Host company notes',kind:'prov',s:'Internal',at:daysAgo(4),by:'Saeed Gamal',file:'Host_notes.pdf'});if(i%5===2)r.xdocs.push({id:'XR'+i,name:'Birth certificate',kind:'req',s:'Not uploaded',rem:daysAgo(2),by:'Saeed Gamal'})});/* 6 Dec: every program a lead is enrolled in has that person's participant record (CE → Tracker, SA → Study Abroad Tracker). Enrolling creates it. */
 const SAT=()=>(S.T&&S.T.saTrack)||[];
 function leadPaxEnsure(l){if(!l||!l.progs?.length)return;l.pax=l.pax||{};
  l.progs.forEach((p,j)=>{if(l.pax[p]&&findRow(l.pax[p]).row)return;const ce=EXP.includes(p),L=ce?PAX:SAT();if(!L.length)return;
@@ -3147,17 +3150,17 @@ function paxFilter(r){const f=S.cf;if(f.asg?.size&&!f.asg.has(r.assigned&&r.assi
  if(f.chips.has('Passport missing')&&r.docs.Passport.s==='Approved')return false;
  if(f.chips.has('Unpaid')&&r.invoice==='Paid')return false;
  if(f.chips.has('No placement')&&r.pl)return false;
- if(f.visa.size&&!f.visa.has(r.visa))return false;if(f.pstat.size&&!f.pstat.has(r.pstat))return false;if(f.pay.size&&!f.pay.has(r.invoice))return false;if(f.sp.size&&!f.sp.has(r.sponsor))return false;if(f.host.size&&!f.host.has(r.pl?.host||plView(r).items?.[0]?.host))return false;if(f.gender.size&&!f.gender.has(r.gender||fcSeed(r).gender))return false;
+ if(f.visa.size&&!f.visa.has(r.visa))return false;if(f.pstat.size&&!(r.exit&&f.pstat.has(exitR(r.exit.reason).label)))return false;if(f.pay.size&&!f.pay.has(r.invoice))return false;if(f.sp.size&&!f.sp.has(r.sponsor))return false;if(f.host.size&&!f.host.has(r.pl?.host||plView(r).items?.[0]?.host))return false;if(f.gender.size&&!f.gender.has(r.gender||fcSeed(r).gender))return false;
  if(f.place.size&&!f.place.has(plState(r)))return false;
  if(f.doc.size&&![...f.doc].some(v=>v==='Any Rejected'?DOCS_P.some(d=>r.docs[d].s==='Rejected'):v==='Any Pending'?DOCS_P.some(d=>r.docs[d].s==='Pending'):v==='Any not uploaded'?DOCS_P.some(d=>r.docs[d].s==='Not uploaded'):v==='All Approved'?DOCS_P.every(d=>r.docs[d].s==='Approved'):r.docs[v.replace(' missing','')]?.s!=='Approved'))return false;
  return true}
 const cfCount=()=>{const f=S.cf;return (f.asg?.size||0)+(f.ready?.size||0)+f.chips.size+f.visa.size+f.pstat.size+f.pay.size+f.place.size+f.doc.size+f.sp.size+f.host.size+f.gender.size+(f.stg?.size||0)};
-const paxRows=(key)=>{const pre=r=>r.program===S.ce.prog&&(key!=='ceTrack'||(S.cf.stg?.size?S.cf.stg.has(r.stage):r.stage===S.ceStg[key]))&&paxFilter(r); /* 2 Dec (aa): the Stages filter shows the chosen stages across tabs */ /* stage tabs only on the Tracker */return applyRows(key,S.T[key].filter(pre),['name','code','email','phone'],null)};
+const paxRows=(key)=>{const pre=r=>r.program===S.ce.prog&&(key!=='ceTrack'||(pstIn(r)&&(pstCur()!=='Active'||(S.cf.stg?.size?S.cf.stg.has(r.stage):r.stage===S.ceStg[key]))))&&paxFilter(r); /* 7 Dec: status tabs on the Tracker */ /* 2 Dec (aa): the Stages filter shows the chosen stages across tabs */ /* stage tabs only on the Tracker */return applyRows(key,S.T[key].filter(pre),['name','code','email','phone'],null)};
 
 /* ---- cells */
 const dash='<span class="text-grey-500">–</span>';
 const tx=v=>v&&v!=='—'?`<span class="cell">${esc(v)}</span>`:dash;
-const pstatPill=r=>r.pstat!=='Active'?`<span class="pstat ${r.pstat==='Withdrawal'?'is-red':''}" title="Participant status: ${esc(r.pstat)}"><i aria-hidden="true"></i>${esc(r.pstat)}</span>`:'';
+const pstatPill=(r,x='')=>{const s=pstOf(r);if(s==='Active'&&!r.wreq)return '';if(s!=='Active'&&(s===pstCur()||pstCur()==='Archived')&&!x&&rb()==='tracker')return ''; /* the Completed / Exited tab already says it */const t=s==='Active'?'Withdrawal requested':s==='Exited'?'Exited · '+exitR(r.exit.reason).label:s;return `<span class="pstat ${s==='Active'?'is-orange':s==='Exited'?'is-red':'is-blue'} ${x}" title="${esc(s==='Exited'?'Exited · '+exitTxt(r):t)}"><i aria-hidden="true"></i>${esc(t)}${r.arch?' · Archived':''}</span>`}; /* 7 Dec: Exit feature */
 const paxName=r=>`<div class="flex items-center gap-2 min-w-0">${avatar(r.name,32)}<div class="leading-tight min-w-0"><span class="cell text-grey-900 font-medium">${esc(r.name)}</span><span class="sub2"><span class="cell">${esc(r.code)}</span>${pstatPill(r)}</span></div></div>`;
 const ready=r=>r.steps[r.stage]>=STEPS[r.stage].length;
 /* 2 Dec r3: the ready tick sits right after the stage tag (inside the cell, before the hover chevron) — same 6px gap on every row */
@@ -3347,7 +3350,7 @@ function datePop(anchor,r){closePop();anchor.setAttribute('aria-expanded','true'
  p.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();p.remove();closePop();anchor.focus()}})}
 const STEP_DOC={'Passport copy':'Passport','Photo':'Photo'};
 const stepCol=(s,i)=>s==='Application form'?({k:'st'+i,label:'Application',w:230,fv:r=>appStOf(r),r:appCell}):STEP_DOC[s]?({k:'st'+i,label:STEP_DOC[s],w:150,fv:r=>docSt(r,STEP_DOC[s],0),r:r=>docCell(r,STEP_DOC[s],0)}):({k:'st'+i,label:s,w:150,fv:r=>i<r.steps[r.stage]?'Done':'Not done',r:r=>{const done=i<r.steps[r.stage];return done?`<span class="inline-flex items-center gap-1 text-green-500 text-sm">${ic('tickCircle',16,'#0E9F6E')}Done</span>`:dash}});
-const actPax=id=>`<div class="flex items-center gap-2">${rb()==='documents'?`<button data-act="rowUpload" data-id="${id}" class="p-1 rounded hover:bg-primary-100" aria-label="Upload a document" title="Upload a document"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#584777" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M4 14v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/></svg></button>`:''}<button data-act="pvOpen" data-id="${id}" class="p-1 rounded hover:bg-primary-100" aria-label="Preview">${ic('eye',20,'#584777')}</button><button data-act="rowDel" data-id="${id}" class="p-1 rounded hover:bg-red-100" aria-label="Delete">${ic('trash',20,'#E02424')}</button></div>`;
+const actPax=id=>`<div class="flex items-center gap-2">${rb()==='documents'?`<button data-act="rowUpload" data-id="${id}" class="p-1 rounded hover:bg-primary-100" aria-label="Upload a document" title="Upload a document"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#584777" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M4 14v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/></svg></button>`:''}<button data-act="pvOpen" data-id="${id}" class="p-1 rounded hover:bg-primary-100" aria-label="Preview">${ic('eye',20,'#584777')}</button><button data-act="pstRow" data-id="${id}" class="p-1 rounded hover:bg-primary-100 text-grey-800" aria-label="More actions" title="More actions" aria-haspopup="menu" aria-expanded="false">${kebab(20)}</button></div>`;
 const lc=(k,label,r,w,sort=1)=>({k,label:tA(label),r,w,sort});
 
 /* ---- page chrome shared by the three tables */
@@ -3356,12 +3359,12 @@ const KB_C={Profile:'#5B31AA',Ticket:'#3F83F8',Interview:'#FD8100',Visa:'#0694A2
 function kbCard(r){const tot=STEPS[r.stage].length,dn=r.steps[r.stage],rd=ready(r)&&r.stage!=='Travel',nx=dn<tot?STEPS[r.stage][dn]:null,c=rd||dn>=tot?'#0E9F6E':KB_C[r.stage];
  return `<article class="kbc ${rd?'rd':''} ${S.pv?.open===r.id?'kb-on':''}" draggable="true" data-kbid="${r.id}" data-act="pvOpen" data-id="${r.id}" data-kbstage="${esc(r.stage)}" tabindex="0" role="button" aria-label="Open ${esc(r.name)}">
   <div class="kbc-top">${avatar(r.name,32)}<div class="kbc-id"><button class="kb-name" data-act="pvOpen" data-id="${r.id}">${esc(r.name)}</button><span class="kbc-code">${esc(r.code)}</span></div>
-   <div class="kbc-tr">${r.pstat!=='Active'?`<span class="pstat kbc-pstat ${r.pstat==='Withdrawal'?'is-red':''}" title="Participant status: ${esc(r.pstat)}"><i aria-hidden="true"></i>${esc(r.pstat)}</span>`:''}
+   <div class="kbc-tr">${pstatPill(r,'kbc-pstat')}
    <span class="kbc-acts"><button data-act="pvOpen" data-id="${r.id}" title="Open profile" aria-label="Open ${esc(r.name)}">${ic('eye',15)}</button><button data-act="cellPick" data-f="assigned" data-id="${r.id}" aria-haspopup="menu" aria-expanded="false" title="Assign" aria-label="Assign ${esc(r.name)}">${vx('user-tick',15)}</button><button data-act="kbMove" data-id="${r.id}" aria-haspopup="menu" aria-expanded="false" title="Move to" aria-label="Move ${esc(r.name)} to another stage">${ic('chevR',15)}</button></span></div></div>
   <div class="kbc-next ${rd?'is-ready':''}">${rd?`${ic('tickCircle',14,'#0E9F6E')}<span>Ready to move</span>`:dn>=tot?`${ic('tickCircle',14,'#0E9F6E')}<span>All steps done</span>`:`<span class="kbc-lbl">Next</span><span class="truncate">${esc(nx)}</span>`}</div>
   <div class="kbc-foot"><span class="kbc-bars">${Array.from({length:tot},(_,i)=>`<span class="kbs" style="${i<dn?`background:${c}`:''}"></span>`).join('')}</span><span class="kbc-cnt">${dn}/${tot}</span>
    <span class="kbc-people">${r.partner?`<span class="kbc-prt" title="${esc(r.partner)}">${esc(r.partner.split(' ').map(x=>x[0]).slice(0,2).join(''))}</span>`:''}${r.assigned?`<span title="${esc(r.assigned)}">${avatar(r.assigned,22)}</span>`:`<span class="kbc-un" title="Unassigned">${ic('plus',11)}</span>`}</span></div></article>`}
-function kbBoard(key){const q=(S.q[key]||'').toLowerCase().trim();const all=S.T[key].filter(r=>r.program===S.ce.prog&&paxFilter(r)&&(!q||(r.name+' '+r.code+' '+r.email).toLowerCase().includes(q)));
+function kbBoard(key){const q=(S.q[key]||'').toLowerCase().trim();const all=S.T[key].filter(r=>r.program===S.ce.prog&&pstOf(r)==='Active'&&paxFilter(r)&&(!q||(r.name+' '+r.code+' '+r.email).toLowerCase().includes(q)));
  const srt={name:(a,b)=>a.name.localeCompare(b.name),progress:(a,b)=>(b.steps[b.stage]/STEPS[b.stage].length)-(a.steps[a.stage]/STEPS[a.stage].length),reached:(a,b)=>a.reached<b.reached?1:-1};
  return `<div class="kb-board" role="list" aria-label="Stages">${EX_STG.map(st=>{let rs=all.filter(r=>r.stage===st);if(S.kbSort[st])rs=[...rs].sort(srt[S.kbSort[st]]);const n=S.kbN[st]||25,rdy=rs.filter(r=>ready(r)&&st!=='Travel').length,c=KB_C[st];
   if(S.kbHide.has(st))return `<section class="kb-col kb-min" data-kbcol="${st}" role="listitem"><button class="kb-min-btn" data-act="kbCol" data-st="${st}" aria-label="Expand ${st}" title="Expand ${st}"><span class="w-2 h-2 rounded-full" style="background:${c}"></span><span class="kb-vt">${st}</span><span class="text-xs text-grey-500">${rs.length}</span></button></section>`;
@@ -3373,7 +3376,7 @@ function kbBoard(key){const q=(S.q[key]||'').toLowerCase().trim();const all=S.T[
   ${rs.length>n?`<button class="kb-more" data-act="kbMore" data-st="${st}">Show ${Math.min(25,rs.length-n)} more · ${rs.length-n} left</button>`:''}</div></section>`}).join('')}</div>`}
 function paxPage(key,title,cols,extra){
  const rows=paxRows(key);LIST[key]=()=>paxRows(key);
- const inProg=S.T[key].filter(r=>r.program===S.ce.prog&&paxFilter(r));
+ const inProg=S.T[key].filter(r=>r.program===S.ce.prog&&(key!=='ceTrack'||pstOf(r)==='Active')&&paxFilter(r));
  const chips=['Passport missing','Unpaid','No placement'].map(c=>`<button class="h-8 px-3 rounded-full text-sm border transition inline-flex items-center gap-1.5 ${S.cf.chips.has(c)?'bg-primary-100 border-primary-300 text-primary-1000 font-medium':'bg-white border-primary-200 text-grey-700 hover:bg-primary-50'}" data-act="cfChip" data-v="${c}" aria-pressed="${S.cf.chips.has(c)}">${S.cf.chips.has(c)?ic('tickCircle',14,'#5B31AA'):''}${tA(c)}</button>`).join('');
  const n=cfCount()+colFCount(key);
  const sel=S.tnew?0:S.sel[key].size;
@@ -3383,13 +3386,13 @@ function paxPage(key,title,cols,extra){
     ${svBtn(key)}${key==='ceTrack'?`<span class="inline-flex p-1 rounded-xl bg-primary-50 border border-primary-100 shrink-0" role="group" aria-label="Layout"><button class="h-8 px-3 rounded-lg text-sm font-medium inline-flex items-center gap-1.5 ${S.kb?'text-grey-700':'bg-white text-primary-1000 shadow-sm'}" data-act="kbSet" data-v="0" aria-pressed="${!S.kb}">${vx('row-vertical',16)}Table</button><button class="h-8 px-3 rounded-lg text-sm font-medium inline-flex items-center gap-1.5 ${S.kb?'bg-white text-primary-1000 shadow-sm':'text-grey-700'}" data-act="kbSet" data-v="1" aria-pressed="${!!S.kb}">${vx('tc-pipeline',16)}Kanban</button></span>`:''}${S.tnew&&grpList(key).length?`<button class="h-10 px-3 shrink-0 rounded-xl border ${S.grp[key]?'border-primary-300 bg-primary-100 text-primary-1000':'border-primary-200 bg-white text-grey-900 hover:bg-primary-50'} inline-flex items-center gap-2 text-sm font-medium" data-act="grpMenu" data-k="${key}" aria-haspopup="menu" aria-expanded="false">${ic('layers',18,'#5B31AA')}${S.grp[key]?'Grouped by '+GRP_LBL[S.grp[key]]:'Group by'}</button>`:''}<div class="ml-auto flex items-center gap-3 shrink-0">${extra||''}<button class="iconbtn" data-act="colSet" data-k="${key}" aria-label="Table settings" title="Table settings">${vx('row-horizontal',22)}</button></div></div>`;
  const tabs=EX_STG.map(s=>[s,inProg.filter(r=>r.stage===s).length]);
  return `<div class="p-6 pb-8 tbl-page">${crumbHead(tA('Cultural Exchange'),tA(title),EXP,S.ce.prog,'ceProg',key)}
-  ${key==='ceTrack'&&S.kb?`<div class="card mt-6 overflow-hidden flex flex-col kb-card">${bar}${kbBoard(key)}</div></div>`:`<div class="card mt-6 overflow-hidden">${key==='ceTrack'?`<div class="tabrow" role="tablist">${tabs.map(([t,c])=>`<button role="tab" aria-selected="${!S.cf.stg?.size&&S.ceStg[key]===t}" class="${!S.cf.stg?.size&&S.ceStg[key]===t?'on':''}" data-act="paxTab" data-k="${key}" data-v="${t}">${tA(t)}${tabN(c)}</button>`).join('')}</div>`:''}
+  ${key==='ceTrack'&&S.kb?`<div class="card mt-6 overflow-hidden flex flex-col kb-card">${bar}${kbBoard(key)}</div></div>`:`<div class="card mt-6 overflow-hidden">${key==='ceTrack'?`<div class="tabrow" role="tablist">${tabs.map(([t,c])=>{const on=pstCur()==='Active'&&!S.cf.stg?.size&&S.ceStg[key]===t;return `<button role="tab" aria-selected="${on}" class="${on?'on':''}" data-act="paxTab" data-k="${key}" data-v="${t}">${tA(t)}${tabN(c)}</button>`}).join('')}${pstTabs(key)}</div>`:''}
   ${bar}
-  ${table(key,cols,rows,'clickable')}</div></div>`}`}
+  ${table(key,cols,rows,'clickable')}</div>${key==='ceTrack'?pstArchLink(key):''}</div>`}`}
 
 function pgCeTrack(){const k='ceTrack',st=S.ceStg[k];
  const cols=[lc('name','Participant',paxName,240),lc('email','Email',r=>fc(r,'email'),230),lc('phone','Phone Number',r=>fc(r,'phone'),220),lc('assigned','Assigned to',asgC,190),lc('partner','Partner',prtC,190),
-  lc('stage','Stage',r=>stageCell(r,k),220),lc('reached','Reached at',r=>tx(r.reached),140),{k:'n',label:tA('Notes'),w:120,r:noteC},lc('sponsor','Sponsor',r=>tx(r.sponsor),130),lc('enrolled','Enrolled date',r=>tx(r.enrolled),140),/* 6 Dec: N Number column removed */
+  lc('stage','Stage',r=>stageCell(r,k),220),{k:'pst',label:tA('Participant status'),sort:1,w:240,fv:r=>pstOf(r)+(r.exit?' · '+exitR(r.exit.reason).label:''),r:r=>pstTag(r)} /* 7 Dec: Exit feature */,lc('reached','Reached at',r=>tx(r.reached),140),{k:'n',label:tA('Notes'),w:120,r:noteC},lc('sponsor','Sponsor',r=>tx(r.sponsor),130),lc('enrolled','Enrolled date',r=>tx(r.enrolled),140),/* 6 Dec: N Number column removed */
   {k:'l',label:tA('Labels'),w:170,r:lblC},{k:'invoice',label:tA('Invoice'),sort:1,w:240,fv:r=>r.invoice,r:invCell},/* 6 Dec: Start + End merged into one column the admin controls */{k:'pdates',label:tA('Program Start & End Date'),sort:1,w:280,fv:r=>dateSt(r).s,dv:r=>r.start&&r.start!=='—'?dtIso(r.start):'',r:pdCell},...flCols(),{k:'plc',label:tA('Placement'),w:260,fv:plState,r:plCell},lc('visa','Visa status',r=>visaC(r.visa),150),lc('upd','Last update',updC,200),
   ...STEPS[st].map(stepCol),{k:'act',label:tA('Actions'),w:110,r:r=>actPax(r.id)}];
  return paxPage(k,'Tracker',cols,`<button class="btn btn-p h-10 px-4" data-act="addPart">${ic('plus',18)}Add</button>`)}
@@ -3494,7 +3497,7 @@ function cfPanel(anchor){closePop();anchor.setAttribute('aria-expanded','true');
  const grp=(title,key,opts)=>`<div class="py-3 border-b border-primary-100 last:border-0"><div class="text-xs font-semibold text-grey-600 uppercase tracking-wide mb-2">${title}</div><div class="flex flex-wrap gap-2">${opts.map(o=>`<label class="h-8 px-3 rounded-full border text-sm inline-flex items-center gap-1.5 cursor-pointer ${S.cf[key].has(o)?'bg-primary-100 border-primary-300 text-primary-1000':'border-primary-200 text-grey-700 hover:bg-primary-50'}"><input type="checkbox" class="sr-only" data-cf="${key}" value="${esc(o)}" ${S.cf[key].has(o)?'checked':''}>${esc(o)}</label>`).join('')}</div></div>`;
  const p=document.createElement('div');p.className='popover !p-4 !max-h-[70vh]';p.style.width='420px';p.setAttribute('role','dialog');p.setAttribute('aria-label','Filters');
  p.innerHTML=`<div class="flex items-center justify-between mb-1"><span class="text-base font-semibold text-grey-1000">Filters</span><button class="!w-auto !h-8 !px-2 text-sm text-primary-1000" data-cfclear>Clear Selection</button></div>
-  ${grp('Documents','doc',DOCS_P.map(d=>d+' missing').concat(['Any Pending','Any Rejected','All Approved','Any not uploaded']))}${grp('Payment','pay',PAY_ST)}${grp('Placement','place',['Unassigned','Selecting','Waiting approval','Approved','Rejected'])}${grp('Visa status','visa',VISA_ST)}${grp('Participant status','pstat',PAX_ST)}`;
+  ${grp('Documents','doc',DOCS_P.map(d=>d+' missing').concat(['Any Pending','Any Rejected','All Approved','Any not uploaded']))}${grp('Payment','pay',PAY_ST)}${grp('Placement','place',['Unassigned','Selecting','Waiting approval','Approved','Rejected'])}${grp('Visa status','visa',VISA_ST)}${grp('Exit reason','pstat',EXIT_R.map(x=>x.label))}`;
  document.body.appendChild(p);const r=anchor.getBoundingClientRect();p.style.left=Math.max(8,Math.min(r.left,innerWidth-428))+'px';p.style.top=(r.bottom+6)+'px';
  p.addEventListener('change',e=>{const c=e.target.closest('[data-cf]');if(!c)return;const set=S.cf[c.dataset.cf];c.checked?set.add(c.value):set.delete(c.value);Object.keys(PG).forEach(k=>PG[k]=1);render();cfPanel($('[data-act=cfPanel]'))});
  p.querySelector('[data-cfclear]').addEventListener('click',()=>{Object.values(S.cf).forEach(s=>s.clear());['ceTrack','cePlace','ceDocs'].forEach(k=>S.colF[k]={});render();closePop()})}
@@ -3872,7 +3875,7 @@ function pvHtml(){const r=pvRec();if(!r)return '';const L=(()=>{if(!S.pv.base)re
  const sub=k==='lead'?`<span class="pv-fc">${fcL(r,'status')}</span><span class="text-grey-400">•</span><span class="pv-fc">${fcL(r,'rank')}</span>`
   :k==='sch'?`<span class="text-secondary-1100 font-medium truncate">${esc(r.school)}</span>`
   :k==='app'&&String(S.pv.key||'').startsWith('sa')?(()=>{const L=uaOf(r);return L.length?`<span class="flex flex-wrap gap-1.5 min-w-0">${L.map(u=>`<span class="pill !h-6 !text-[12px] bg-primary-100 text-primary-1000 max-w-full" data-tip="${esc(u.school)}"><span class="truncate max-w-[200px]">${esc(u.major)}</span></span>`).join('')}</span>`:'<span class="text-grey-600">No school programs yet</span>'})()
-  :`<span class="text-secondary-1100 font-medium truncate">${esc(r.program)}</span><span class="text-grey-400">•</span>${EX_STG.includes(r.stage)&&r.steps?`<span class="pv-fc">${fcL(r,'stage')}</span>`:`<span class="pill !h-6 bg-primary-100 text-primary-1000 shrink-0">${esc(r.stage)}</span>`}`;
+  :`${pvTabs()?'':`<span class="text-secondary-1100 font-medium truncate">${esc(r.program)}</span><span class="text-grey-400">•</span>`}<span class="text-grey-600">Current stage</span><span class="font-medium text-grey-1000">${esc(r.stage||'—')}</span>`; /* 8 Dec 14:02: stage is read-only here — changed from the Stages section */
  const what=k==='lead'?'lead':k==='sch'?'application':'participant';
  const phN=k==='lead'?(()=>{try{return leadData(r).phone}catch(e){return r.phone}})():r.phone;
  const saStu=k==='app'&&String(S.pv.key||'').startsWith('sa'),us=saStu?uaSum(r):null;
@@ -3884,7 +3887,7 @@ function pvHtml(){const r=pvRec();if(!r)return '';const L=(()=>{if(!S.pv.base)re
   ${pvTabs()}
   <div class="flex-1 overflow-y-auto p-4" data-pvbody>
    ${S.pv.setup?`<div class="rounded-xl bg-primary-50 border border-primary-200 p-3 mb-3 text-sm text-grey-800 flex items-start gap-2">${ic('info',18,'#5B31AA')}<span>Drag the cards to reorder them, and use the eye to show or hide them. Saved for you.</span></div>`:''}
-   <div class="card !rounded-xl p-4"><div class="flex items-start gap-3">${avatar(r.name,48)}<div class="flex-1 min-w-0"><div class="cp-row"><span class="flex items-center gap-2 min-w-0"><span class="text-base font-semibold text-grey-1000 truncate">${esc(r.name)}</span>${k==='pax'?pstatPill(r):''}</span>${cpBtn([r.name,phN,r.email].filter(x=>x&&x!=='—').join('\n'),'Name, phone and email')}</div>${r.code?`<div class="-mt-0.5"><span class="text-xs text-grey-600">${esc(r.code)}</span></div>`:''}<div class="pv-tags mt-1.5 text-sm min-w-0">${sub}</div>${k!=='lead'&&k!=='sch'&&pvLeadOf(r)&&pvLeadOf(r)!==r?(()=>{const l=pvLeadOf(r);return `<div class="pv-tags mt-1 text-sm min-w-0" data-tip="Lead status and rank"><span class="pv-fc">${fcL(l,'status')}</span><span class="text-grey-400">•</span><span class="pv-fc">${fcL(l,'rank')}</span></div>`})():'' /* 6 Dec 19:03: a participant who came from a lead keeps the lead Status and Rank, editable */}${us?`<button type="button" class="mt-1 text-xs font-medium ${us.c} truncate max-w-full hover:underline text-left" data-act="pvGo" data-t="School applications">${esc(us.t)}</button>`:''}</div></div>
+   <div class="card !rounded-xl p-4"><div class="flex items-start gap-3">${avatar(r.name,48)}<div class="flex-1 min-w-0"><div class="cp-row"><span class="flex items-center gap-2 min-w-0"><span class="text-base font-semibold text-grey-1000 truncate">${esc(r.name)}</span>${k==='pax'?pstTag(r):''}</span>${cpBtn([r.name,phN,r.email].filter(x=>x&&x!=='—').join('\n'),'Name, phone and email')}</div>${r.code?`<div class="-mt-0.5"><span class="text-xs text-grey-600">${esc(r.code)}</span></div>`:''}<div class="pv-tags mt-1.5 text-sm min-w-0">${sub}</div>${k!=='lead'&&k!=='sch'&&pvLeadOf(r)&&pvLeadOf(r)!==r?(()=>{const l=pvLeadOf(r);return `<div class="pv-tags mt-1 text-sm min-w-0" data-tip="Lead status and rank"><span class="pv-fc">${fcL(l,'status')}</span><span class="text-grey-400">•</span><span class="pv-fc">${fcL(l,'rank')}</span></div>`})():'' /* 6 Dec 19:03: a participant who came from a lead keeps the lead Status and Rank, editable */}${us?`<button type="button" class="mt-1 text-xs font-medium ${us.c} truncate max-w-full hover:underline text-left" data-act="pvGo" data-t="School applications">${esc(us.t)}</button>`:''}</div></div>
     <div class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-primary-100"><div class="col-span-2 min-w-0"><div class="text-xs text-grey-600">Email</div><div class="cp-row"><span class="text-sm font-medium text-grey-1000 truncate min-w-0">${cpTxt(r.email,'Email')}</span></div></div>${info('Phone',cpTxt(phN,'Phone number'))}${info('Assigned to',`<span class="pv-asg">${fc(r,'assigned').replace('<span class="fc-empty">—</span><span class="fc-add">+ Add</span>','<span class="fc-v text-grey-600 font-medium">Unassigned</span>')}</span>`) /* 6 Dec: Assigned to changes from the side profile (same dropdown as the table) */}${k==='lead'?info('Source',esc(k==='lead'?leadSrc(r):(r.refer||r.channel||''))):k==='sch'?info('Major',esc(r.major)):info('Partner',r.partner?esc(r.partner):'')}</div>
     <div class="pv-acts mt-4"><button class="btn btn-p h-10 !text-sm" data-act="chatOpen" data-id="${r.id}" aria-pressed="${S.chat?.id===r.id}">${CH_ICO.msg}Send message</button><button class="btn btn-w h-10 !text-sm" data-act="pvFull">${PV_X}Open full profile</button>${k==='lead'?`<button class="btn btn-w h-10 !text-sm col-span-2" data-act="enroll" data-id="${r.id}" aria-haspopup="menu" aria-expanded="false">${vx('teacher',18,'#5B31AA')}Enroll${r.progs?.length?` <span class="text-grey-500 font-normal">· in ${r.progs.length} program${r.progs.length>1?'s':''}</span>`:''}</button>`:''}</div></div>
    <div class="flex flex-col gap-3 mt-3">${pvOrd().map(c=>pvCard(c,r)).join('')}</div>
@@ -5146,8 +5149,8 @@ const NTF_IC={
 const NTF_SEED=[
  ['👋','Welcome to Ticlick!','Your journeys start here. Complete your profile to unlock everything.','Now','t',0],
  ['user','Complete your profile','A few more details are needed before you can continue.','12:30 AM','t',1],
- ['prog','New program available','A new opportunity has just been added. Take a look before applications close.','12:30 AM','y',0],
- ['timer','Application deadline approaching','Don’t miss your chance. Submit your application before the deadline.','12:30 AM','y',0],
+ ['prog','New program available','A new opportunity has just been added. Take a look before applications close.','12:30 AM','y',1],
+ ['timer','Application deadline approaching','Don’t miss your chance. Submit your application before the deadline.','12:30 AM','y',1],
  ['doc','Your application is ready','Start filling out your application whenever you’re ready.','12:30 AM','y',0],
  ['ask','Action required for your application','Some sections need to be updated before we can continue.','12:30 AM','y',0],
  ['🎉','Application approved','Congratulations! You can now move to the next step.','12:30 AM','y',0],
@@ -5169,7 +5172,7 @@ const NTF_SEED=[
  ['gift','Invite your friends','Help someone start their journey and earn rewards together.','12:30 AM','y',0],
  ['avatar','Invite your friends','Help someone start their journey and earn rewards together.','12:30 AM','y',0]
 ];
-const NTF={tab:'all',loaded:false,items:NTF_SEED.map((r,i)=>({id:i,ic:r[0],t:r[1],s:r[2],tm:r[3],day:r[4],un:!!r[5]}))};
+const NTF={tab:'ntf',loaded:false,items:NTF_SEED.map((r,i)=>({id:i,ic:r[0],t:r[1],s:r[2],tm:r[3],day:r[4],un:!!r[5]}))};
 const NTF_EMPTY='<div class="ntf-e"><div class="ntf-ei" aria-hidden="true">'
  +'<span style="left:50px;top:50px"><svg width="80" height="80" viewBox="0 0 80 80" fill="none"><path opacity="0.4" d="M67.9994 54.433C67.066 56.933 65.0994 58.833 62.5327 59.6997C58.9327 60.8997 55.2327 61.7997 51.4994 62.433C51.1327 62.4997 50.766 62.5663 50.3994 62.5997C49.7994 62.6997 49.1994 62.7663 48.5994 62.833C47.866 62.933 47.0994 62.9997 46.3327 63.0663C44.2327 63.233 42.166 63.333 40.066 63.333C37.9327 63.333 35.7994 63.233 33.6994 63.033C32.7994 62.9663 31.9327 62.8663 31.066 62.733C30.566 62.6663 30.066 62.5997 29.5994 62.533C29.2327 62.4663 28.866 62.433 28.4994 62.3663C24.7994 61.7663 21.1327 60.8663 17.566 59.6663C14.8994 58.7663 12.866 56.8663 11.966 54.433C11.066 52.033 11.3994 49.233 12.8327 46.833L16.5994 40.5663C17.3994 39.1997 18.1327 36.5663 18.1327 34.9663V28.7663C18.1327 16.6663 27.966 6.83301 40.066 6.83301C52.1327 6.83301 61.966 16.6663 61.966 28.7663V34.9663C61.966 36.5663 62.6994 39.1997 63.5327 40.5663L67.2994 46.833C68.666 49.1663 68.9327 51.8997 67.9994 54.433Z" fill="#827599"/><path d="M40.0001 35.8668C38.6001 35.8668 37.4668 34.7335 37.4668 33.3335V23.0001C37.4668 21.6001 38.6001 20.4668 40.0001 20.4668C41.4001 20.4668 42.5335 21.6001 42.5335 23.0001V33.3335C42.5001 34.7335 41.3668 35.8668 40.0001 35.8668Z" fill="#827599"/><path d="M49.4329 66.7003C48.0329 70.567 44.3329 73.3337 39.9996 73.3337C37.3663 73.3337 34.7663 72.267 32.9329 70.367C31.8663 69.367 31.0663 68.0337 30.5996 66.667C31.0329 66.7337 31.4663 66.767 31.9329 66.8337C32.6996 66.9337 33.4996 67.0337 34.2996 67.1003C36.1996 67.267 38.1329 67.367 40.0663 67.367C41.9663 67.367 43.8663 67.267 45.7329 67.1003C46.4329 67.0337 47.1329 67.0003 47.7996 66.9003C48.3329 66.8337 48.8663 66.767 49.4329 66.7003Z" fill="#827599"/></svg></span>'
  +'<span style="left:12px;top:1px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10.26 3.47301L11.2 5.35301C11.3266 5.61301 11.6666 5.85967 11.9533 5.91301L13.6533 6.19301C14.74 6.37301 14.9933 7.15967 14.2133 7.94634L12.8866 9.27301C12.6666 9.49301 12.54 9.92634 12.6133 10.2397L12.9933 11.8797C13.2933 13.173 12.6 13.6797 11.46 12.9997L9.86663 12.053C9.57996 11.8797 9.09997 11.8797 8.8133 12.053L7.21996 12.9997C6.07996 13.673 5.38663 13.173 5.68663 11.8797L6.06664 10.2397C6.13997 9.93301 6.0133 9.49968 5.7933 9.27301L4.46664 7.94634C3.68664 7.16634 3.93997 6.37968 5.02664 6.19301L6.72663 5.91301C7.0133 5.86634 7.3533 5.61301 7.47997 5.35301L8.41997 3.47301C8.91997 2.45301 9.74664 2.45301 10.26 3.47301Z" fill="#E5E5E5"/><path opacity="0.4" d="M5.33398 3.83301H1.33398C1.06065 3.83301 0.833984 3.60634 0.833984 3.33301C0.833984 3.05967 1.06065 2.83301 1.33398 2.83301H5.33398C5.60732 2.83301 5.83398 3.05967 5.83398 3.33301C5.83398 3.60634 5.60732 3.83301 5.33398 3.83301Z" fill="#E5E5E5"/><path opacity="0.4" d="M3.33398 13.167H1.33398C1.06065 13.167 0.833984 12.9403 0.833984 12.667C0.833984 12.3937 1.06065 12.167 1.33398 12.167H3.33398C3.60732 12.167 3.83398 12.3937 3.83398 12.667C3.83398 12.9403 3.60732 13.167 3.33398 13.167Z" fill="#E5E5E5"/><path opacity="0.4" d="M2.00065 8.5H1.33398C1.06065 8.5 0.833984 8.27333 0.833984 8C0.833984 7.72667 1.06065 7.5 1.33398 7.5H2.00065C2.27398 7.5 2.50065 7.72667 2.50065 8C2.50065 8.27333 2.27398 8.5 2.00065 8.5Z" fill="#E5E5E5"/></svg></span>'
@@ -5195,15 +5198,15 @@ const ntfCard=i=>{const tag=i.un?'button type="button" data-ntf="read" data-id="
  return `<${tag} class="ntf-c${i.un?' un':''}">${ntfIcon(i)}<span class="ntf-b"><span class="ntf-t"${i.t.length>38?` data-tip="${esc(i.t)}"`:''}>${esc(i.t)}</span><span class="ntf-s">${esc(i.s)}</span><span class="ntf-d">${esc(i.tm)}</span></span>${i.un?'<span class="ntf-u" role="img" aria-label="Unread"><i></i></span>':''}</${i.un?'button':'div'}>`};
 const ntfBody=()=>{
  if(!NTF.loaded)return NTF_SK;
- const list=NTF.tab==='unread'?NTF.items.filter(i=>i.un):NTF.items;
+ if(NTF.tab==='tasks')return bellTasksHtml();if(NTF.tab==='wd')return bellWdHtml();
+ const list=NTF.items;
  if(!list.length)return NTF_EMPTY;
  return [['t','Today'],['y','Yesterday']].map(([d,l])=>{const g=list.filter(i=>i.day===d);return g.length?`<div class="ntf-g">${l}</div>`+g.map(ntfCard).join(''):''}).join('');
 };
 const ntfHtml=()=>{
  const un=NTF.loaded&&NTF.items.some(i=>i.un);
- return `<div class="ntf-h"><h2>Notifications</h2><button type="button" class="ntf-x" data-ntf="close" aria-label="Close notifications">${NTF_X}</button></div>
- <div class="ntf-r"><div class="ntf-tabs" role="tablist">${[['all','All'],['unread','Unread']].map(([v,l])=>`<button type="button" role="tab" class="ntf-tab${NTF.tab===v?' on':''}" data-ntf="tab" data-v="${v}" aria-selected="${NTF.tab===v}">${l}</button>`).join('')}</div>
- <button type="button" class="ntf-m" data-ntf="all" ${un?'':'disabled'}>${NTF_TICK}<span>Mark all as read</span></button></div>
+ return `<div class="ntf-h"><h2>Notifications</h2>${NTF.tab==='ntf'?`<button type="button" class="ntf-m ml-auto mr-1" data-ntf="all" ${un?'':'disabled'} aria-label="Mark all as read" title="Mark all as read">${NTF_TICK}</button>`:''}<button type="button" class="ntf-x" data-ntf="close" aria-label="Close notifications">${NTF_X}</button></div>
+ <div class="ntf-r"><div class="ntf-tabs" role="tablist">${BELL_TABS().map(x=>`<button type="button" role="tab" class="ntf-tab bt-${x.k}${NTF.tab===x.k?' on':''}" data-tico="0" data-ntf="tab" data-v="${x.k}" aria-selected="${NTF.tab===x.k}">${x.l}${x.n?`<span class="bt-n">${x.n}</span>`:''}</button>`).join('')}</div></div>
  <div class="ntf-l" data-ntfl role="tabpanel">${ntfBody()}</div>`;
 };
 function ntfDraw(p,keep){
@@ -5213,6 +5216,7 @@ function ntfDraw(p,keep){
 }
 function ntfOpen(anchor){
  if($('.ntf')){closePop();return}
+ NTF.tab=BELL.cur||NTF.tab;if(!BELL_TABS().some(x=>x.k===NTF.tab))NTF.tab='ntf';
  closePop();anchor.setAttribute('aria-expanded','true');
  const p=document.createElement('div');p.className='pop2 ntf';p.setAttribute('role','dialog');p.setAttribute('aria-label','Notifications');p.tabIndex=-1;
  p.innerHTML=ntfHtml();document.body.appendChild(p);
@@ -5225,6 +5229,8 @@ function ntfOpen(anchor){
   const b=e.target.closest('[data-ntf]');if(!b)return;
   const a=b.dataset.ntf;
   if(a==='close'){closePop();anchor.focus()}
+  else if(a==='task'){closePop();location.hash='#tasks'}
+  else if(a==='wdOpen'||a==='wdAcc'||a==='wdRej'){const r=PAX.find(x=>x.id===b.dataset.id);closePop();if(!r)return;if(a==='wdOpen'){location.hash='#profile/'+r.id;return}pstDo(a==='wdAcc'?'wAccept':'wReject',r);setTimeout(bellPaint,0)}
   else if(a==='tab'){NTF.tab=b.dataset.v;ntfDraw(p);p.querySelector(`[data-ntf=tab][data-v=${NTF.tab}]`)?.focus()}
   else if(a==='read'){const i=NTF.items[+b.dataset.id];if(i){i.un=false;ntfDraw(p,true);p.focus()}}
   else if(a==='all'&&!b.disabled){
@@ -5576,12 +5582,359 @@ sfxObs.observe(document.body,{childList:true,subtree:true});decorateTabs();tagIc
 initShell();onHash();
 /* Bell focus state: bold icon while open or keyboard-focused (Figma 24101:555033) */
 (()=>{const b=document.querySelector('button[data-act="notif"]');if(!b)return;let on=null;
- const sync=()=>{const v=b.getAttribute('aria-expanded')==='true'||b.matches(':focus-visible');if(v===on)return;on=v;b.innerHTML=v?BELL_ON:SHELL_ICONS.navBell};
+ const sync=()=>{const v=b.getAttribute('aria-expanded')==='true'||b.matches(':focus-visible');if(v===on)return;on=v;bellPaint(v)};
  new MutationObserver(()=>setTimeout(sync,0)).observe(b,{attributes:true,attributeFilter:['aria-expanded']});
  b.addEventListener('focus',()=>setTimeout(sync,0));b.addEventListener('blur',()=>setTimeout(sync,0));})();
 
 document.body.classList.add('tnew');
 $('#menu-tabs').addEventListener('scroll',e=>$('#logo-bar').classList.toggle('scrolled',e.target.scrollTop>4),{passive:true});
+/* ===================================================================================
+   7 Dec 2026 · Exit feature — participant status per program (Saeed 21:52, 22:30–22:39)
+   Active → Mark as complete / Mark as exit (reason → sub-reason, Other = typed).
+   Completed → Archive. Exited → Archive or Delete. "Move back to active" undoes a status set by mistake.
+   Withdrawal request from the Student Portal → the admin accepts (exit · Withdrawn) or rejects.
+   Status tag with chevron + helper text: side profile, full profile, Tracker column; row and profile 3-dots.
+   Sample data: who exited / completed / requested is generated (paxExitSeed).
+   =================================================================================== */
+VX.logout='M8.90 7.55C9.21 3.95 11.06 2.48 15.11 2.48H15.24C19.71 2.48 21.5 4.27 21.5 8.74V15.27C21.5 19.74 19.71 21.53 15.24 21.53H15.11C11.09 21.53 9.24 20.08 8.91 16.54|M15 12H3.62|M5.85 8.65L2.5 12L5.85 15.35';
+VX['rotate-left']='M9.11 5.08C9.98 4.82 10.94 4.65 12 4.65C16.79 4.65 20.67 8.53 20.67 13.32C20.67 18.11 16.79 21.99 12 21.99C7.21 21.99 3.33 18.11 3.33 13.32C3.33 11.54 3.87 9.88 4.79 8.5|M7.87 5.32L10.76 2|M7.87 5.32L11.24 7.78';
+VX['tick-circle']='M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z|M7.75 12L10.58 14.83L16.25 9.17';
+VX['archive-box']='M19.5 10.22V19C19.5 21 19 22 16.5 22H7.5C5 22 4.5 21 4.5 19V10.22|M5 2H19C21 2 22 3 22 5V7C22 9 21 10 19 10H5C3 10 2 9 2 7V5C2 3 3 2 5 2Z|M10.18 14H13.82';
+VX['archive-out']='M19.5 10.22V19C19.5 21 19 22 16.5 22H7.5C5 22 4.5 21 4.5 19V10.22|M5 2H19C21 2 22 3 22 5V7C22 9 21 10 19 10H5C3 10 2 9 2 7V5C2 3 3 2 5 2Z|M12 18V13.5|M9.8 15.4L12 13.2L14.2 15.4';
+VX['trash-x']='M21 5.98C17.67 5.65 14.32 5.48 10.98 5.48C9 5.48 7.02 5.58 5.04 5.78L3 5.98|M8.5 4.97L8.72 3.66C8.88 2.71 9 2 10.69 2H13.31C15 2 15.13 2.75 15.28 3.67L15.5 4.97|M18.85 9.14L18.2 19.21C18.09 20.78 18 22 15.21 22H8.79C6 22 5.91 20.78 5.8 19.21L5.15 9.14|M10.33 16.5H13.66|M9.5 12.5H14.5';
+VX['message-q']='M8.5 19H8C4 19 2 18 2 13V8C2 4 4 2 8 2H16C20 2 22 4 22 8V13C22 17 20 19 16 19H15.5C15.19 19 14.89 19.15 14.7 19.4L13.2 21.4C12.54 22.28 11.46 22.28 10.8 21.4L9.3 19.4C9.14 19.18 8.77 19 8.5 19Z|M12 11.3V11.09C12 10.41 12.42 10.05 12.84 9.76C13.25 9.48 13.66 9.12 13.66 8.46C13.66 7.54 12.92 6.8 12 6.8C11.08 6.8 10.34 7.54 10.34 8.46|M11.995 13.75H12.004';
+
+function pstOf(r){return r&&r.pstat||'Active'}
+function exitR(id){return EXIT_R.find(x=>x.id===id)||EXIT_R[3]}
+function exitTxt(r){const e=r&&r.exit;if(!e)return '';const R=exitR(e.reason);return R.text?(e.other||'Other'):R.label+(e.sub?' · '+e.sub:'')}
+function pstS(){return S.pst||(S.pst={view:'Active',arch:false})}
+function pstCur(){return pstS().view}
+function pstIn(r){const s=pstOf(r);return s===pstCur()&&(s==='Active'||pstS().arch||!r.arch)}
+function pstToday(){return daysAgo(0)}
+function paxExitSeed(L){const BY=['Saeed Gamal','Ahmad Al-Mashaikh','Saad Mohamed'];
+ const WHY=['I got a job offer and can’t travel this summer.','My family can’t cover the program fees.','I want to join next year instead.'];
+ L.forEach((r,i)=>{const old=r.pstat;r.pstat='Active';r.exit=null;r.done=null;r.arch=false;r.wreq=null;
+  if(old==='Withdrawal')r.pstat='Exited',r.exit={reason:'withdrawn',sub:EXIT_R[1].subs[i%3],at:daysAgo(3+i%20),by:BY[i%3]};
+  else if(old==='Canceled')r.pstat='Exited',r.exit=i%7===0?{reason:'other',other:'Moved to another agency',at:daysAgo(6+i%9),by:BY[(i+2)%3]}:{reason:'canceled',sub:EXIT_R[0].subs[i%3],at:daysAgo(5+i%15),by:BY[(i+1)%3]};
+  else if(r.visa==='Refused'&&i%3===0)r.pstat='Exited',r.exit={reason:'visa',at:daysAgo(2+i%9),by:BY[i%3]};
+  else if(r.stage==='Travel'&&i%3===0)r.pstat='Completed',r.done={at:daysAgo(4+i%30),by:BY[i%3]};
+  else if(i%421===8)r.wreq={at:daysAgo(1+i%4),why:WHY[i%3]};
+  if(r.pstat!=='Active'&&Math.floor(i/EXP.length)%4===1)r.arch=true})}
+
+/* ---- the tag */
+function pstTag(r){if(!r)return '';const s=pstOf(r),c={Active:'is-g',Completed:'is-b',Exited:'is-r'}[s];
+ return `<button type="button" class="pst-tag ${c}" data-act="pstMenu" data-id="${r.id}" aria-haspopup="menu" aria-expanded="false" aria-label="Participant status: ${esc(s)}${s==='Exited'?', '+esc(exitTxt(r)):''}${r.arch?', archived':''}. Change status" title="Status in ${esc(r.program||'this program')}${s==='Exited'?' · '+esc(exitTxt(r)):''}"><i aria-hidden="true"></i><span>${s}</span>${s==='Exited'?`<span class="pst-r">· ${esc(exitR(r.exit.reason).label)}</span>`:''}${r.arch?`<span class="pst-ar" title="Archived">${vx('archive-box',13)}</span>`:''}${r.wreq&&s==='Active'?'<b class="pst-dot" title="Withdrawal requested"></b>':''}${ic('chevD',14)}</button>`}
+
+/* ---- options by status (helper text under each) */
+function pstOpts(r,o={}){const s=pstOf(r),L=[];
+ const back={id:'back',icon:'rotate-left',c:'#584777',label:'Move back to active',help:'If the status was set by mistake. The participant goes back to the same stage.'};
+ if(s==='Active'){L.push({id:'complete',icon:'tick-circle',c:'#1A56DB',label:'Mark as complete',help:'The program finished. You can archive the record later.'},{id:'exit',icon:'logout',c:'#E02424',tone:'r',label:'Mark as exit',help:'The participant left the program. You’ll pick a reason.'})}
+ else{L.push(back);if(o.table){L.push(r.arch?{id:'unarch',icon:'archive-out',c:'#584777',label:'Unarchive',help:'Shows the record in the list again.'}:{id:'arch',icon:'archive-box',c:'#584777',label:'Archive',help:'Hides the record from this list. Its data is kept.'});if(s==='Exited')L.push({id:'del',icon:'trash-x',c:'#E02424',tone:'r',label:'Delete',help:'Removes this program record for good.'})}}
+ return L}
+function pstWho(r){const s=pstOf(r),x=s==='Exited'?r.exit:s==='Completed'?r.done:null;return x?`${s==='Exited'?'Exited · '+esc(exitTxt(r)):'Completed'}<span class="block text-grey-500">${esc(x.at)} · by ${esc(x.by)}${r.arch?' · Archived':''}</span>`:''}
+function pstPop(anchor,r,o={}){closePop();anchor.setAttribute('aria-expanded','true');
+ const p=document.createElement('div');p.className='popover pst-pop';p.setAttribute('role','menu');p.setAttribute('aria-label','Participant status');
+ const L=pstOpts(r,o),s=pstOf(r),xt=o.extra||[];
+ p.innerHTML=`<div class="pst-h">Status in <b>${esc(r.program||'this program')}</b> only</div>
+  ${s!=='Active'?`<div class="pst-now">${pstWho(r)}</div>`:''}
+  ${r.wreq&&s==='Active'?`<div class="pst-req"><div class="flex items-start gap-2">${vx('message-q',18,'#C27803')}<div class="min-w-0"><div class="font-medium text-grey-1000">Withdrawal requested</div><div class="text-xs text-grey-600">From the Student Portal · ${esc(r.wreq.at)}</div><p class="text-xs text-grey-800 mt-1">“${esc(r.wreq.why)}”</p></div></div><div class="flex gap-2 mt-2 pl-[26px]"><button type="button" class="btn btn-p h-8 px-3 !text-xs" data-pk="wAccept">Accept</button><button type="button" class="btn btn-w h-8 px-3 !text-xs" data-pk="wReject">Reject</button></div></div>`:''}
+  <div class="pst-l">${L.map(x=>`<button type="button" role="menuitem" class="pst-o ${x.tone==='r'?'is-r':''}" data-pk="${x.id}">${vx(x.icon,20,x.c)}<span class="min-w-0 flex-1"><span class="pst-t">${x.label}</span>${o.table?'':`<span class="pst-d">${x.help}</span>`}</span></button>`).join('')}</div>
+  ${xt.length?`<div class="pst-l pst-x">${xt.map((x,i)=>`<button type="button" role="menuitem" class="pst-o" data-px="${i}">${ic(x.icon,18,'#584777')}<span class="pst-t !font-normal">${esc(x.label)}</span></button>`).join('')}</div>`:''}`;
+ document.body.appendChild(p);
+ const R=anchor.getBoundingClientRect();let left=o.right?R.right-p.offsetWidth:R.left;left=Math.max(8,Math.min(left,innerWidth-p.offsetWidth-8));let top=R.bottom+6;if(top+p.offsetHeight>innerHeight-8)top=Math.max(8,R.top-p.offsetHeight-6);p.style.left=left+'px';p.style.top=top+'px';
+ p.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;if(b.dataset.px!=null){closePop();xt[+b.dataset.px].fn();return}closePop();pstDo(b.dataset.pk,r)});
+ const items=()=>[...p.querySelectorAll('button')];let hi=-1;
+ p.addEventListener('keydown',e=>{const I=items();if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();hi=(hi+(e.key==='ArrowDown'?1:-1)+I.length)%I.length;I[hi].focus()}else if(e.key==='Escape'){closePop();anchor.focus()}else if(e.key==='Tab')closePop()});
+ (p.querySelector('.pst-o')||p.querySelector('button'))?.focus({preventScroll:true});hi=items().indexOf(document.activeElement)}
+
+/* ---- change + undo */
+function pstSave(r,fn,msg,o={}){const undo=snapS();fn();r.done=r.pstat==='Completed'?r.done:null;render();if(S.pv?.open)pvRender();
+ bigToast(msg,()=>{undo();render();if(S.pv?.open)pvRender()},{sub:o.sub,danger:o.danger,icon:o.icon})}
+function pstDo(id,r){const nm=esc(r.name),pg=esc(r.program||'this program');
+ if(id==='complete')return modal({title:'Mark as complete?',body:`<p><b class="font-medium text-grey-1000">${nm}</b> finished <b class="font-medium text-grey-1000">${pg}</b>. The record moves to the Completed tab. You can archive it later.</p>`,actions:[{label:'Cancel'},{label:'Mark as complete',cls:'btn-p',fn:()=>pstSave(r,()=>{r.pstat='Completed';r.done={at:pstToday(),by:ADMIN_NAME};r.wreq=null},'Marked as complete',{sub:`${r.name} · ${r.program}`})}]});
+ if(id==='exit')return pstExit(r);
+ if(id==='wAccept')return pstExit(r,{reason:'withdrawn',sub:'Student asked to withdraw',note:'Request from the Student Portal: “'+r.wreq.why+'”',req:1});
+ if(id==='wReject')return pstSave(r,()=>{r.wreq=null},'Withdrawal request rejected',{sub:`${r.name} stays active in ${r.program}`});
+ if(id==='back'){const was=pstOf(r)==='Exited'?'Exited · '+exitTxt(r):'Completed';return modal({title:'Move back to active?',body:`<p><b class="font-medium text-grey-1000">${nm}</b> goes back to <b class="font-medium text-grey-1000">Active</b> in ${pg}, in the same stage (${esc(r.stage||'—')}).</p><p class="mt-3 rounded-xl bg-grey-50 border border-primary-200 px-3 py-2 text-grey-700">Now: ${esc(was)}${r.arch?' · Archived':''}</p>`,actions:[{label:'Cancel'},{label:'Move back to active',cls:'btn-p',fn:()=>pstSave(r,()=>{r.pstat='Active';r.exit=null;r.done=null;r.arch=false},'Moved back to active',{sub:`${r.name} · ${r.program}`})}]})}
+ if(id==='arch')return pstSave(r,()=>{r.arch=true},'Archived',{icon:'archive',sub:`${r.name} is hidden from this list. Turn on “Show archived” to see it.`});
+ if(id==='unarch')return pstSave(r,()=>{r.arch=false},'Unarchived',{sub:`${r.name} is back in the list`});
+ if(id==='del')return modal({title:'Delete this program record?',body:`<p><b class="font-medium text-grey-1000">${nm}</b>’s record in ${pg} is removed for good. Other programs are not affected.</p>`,actions:[{label:'Cancel'},{label:'Delete',cls:'btn-p !bg-red-600 hover:!bg-red-800',fn:()=>{if(S.pv?.open===r.id){S.pv.open=null;pvRender()}pstSave(r,()=>{const i=PAX.indexOf(r);if(i>=0)PAX.splice(i,1);Object.values(S.sel).forEach(x=>x?.delete?.(r.id))},'Record deleted',{danger:1,sub:`${r.name} · ${r.program}`})}}]})}
+
+/* ---- Exit dialog: reason → sub-reason (Other = typed) + optional note */
+function pstExit(r,pre={}){S.exD={id:r.id,reason:pre.reason||null,sub:pre.sub||null,other:'',note:pre.note||'',err:'',req:!!pre.req};exModal()}
+function exRead(){const L=$('#layer'),d=S.exD;if(!d)return;const o=L.querySelector('[data-exo]'),n=L.querySelector('[data-exn]');if(o)d.other=o.value;if(n)d.note=n.value}
+function exModal(focusSel){const d=S.exD,r=findRow(d.id).row;if(!r)return;
+ const body=`<p class="text-grey-700 -mt-1">${esc(r.name)} · ${esc(r.program)}. Only this program changes.</p>
+  <div class="flex flex-col gap-2 mt-4" role="radiogroup" aria-label="Exit reason">${EXIT_R.map(R=>{const on=d.reason===R.id;return `<div class="ex-r ${on?'on':''}"><button type="button" role="radio" aria-checked="${on}" class="ex-rb" data-act="exR" data-v="${R.id}"><span class="ex-dot" aria-hidden="true"></span><span class="min-w-0 text-left"><span class="block text-sm font-medium text-grey-1000">${R.label}</span><span class="block text-xs text-grey-600 mt-0.5">${R.help}</span></span></button>
+   ${on&&R.subs.length?`<div class="ex-subs" role="radiogroup" aria-label="${R.label}: what happened">${R.subs.map(s=>`<button type="button" role="radio" aria-checked="${d.sub===s}" class="ex-sub ${d.sub===s?'on':''}" data-act="exS" data-v="${esc(s)}">${d.sub===s?ic('tickCircle',14,'#5B31AA'):''}${esc(s)}</button>`).join('')}</div>`:''}
+   ${on&&R.text?`<div class="px-3 pb-3 pl-[42px]"><input class="ex-in" data-exo maxlength="120" placeholder="Type the reason" aria-label="Reason" value="${esc(d.other)}"></div>`:''}</div>`}).join('')}</div>
+  ${d.err?`<p class="text-xs text-red-600 mt-2 flex items-center gap-1" role="alert">${ic('info',14,'#E02424')}${esc(d.err)}</p>`:''}
+  <label class="block mt-4 text-sm font-medium text-grey-800">Note <span class="font-normal text-grey-500">(optional)</span><textarea data-exn rows="2" class="ex-in !h-auto py-2 mt-1.5 resize-none" placeholder="Anything the team should know">${esc(d.note)}</textarea></label>`;
+ modal({wide:1,title:d.req?'Accept withdrawal request':'Mark as exit',body,actions:[{label:'Cancel',fn:()=>{S.exD=null}},{label:'Mark as exit',cls:'btn-p !bg-red-600 hover:!bg-red-800',fn:()=>{exRead();const R=d.reason&&exitR(d.reason);
+   d.err=!R?'Pick a reason.':R.subs.length&&!d.sub?'Pick what happened.':R.text&&!d.other.trim()?'Type the reason.':'';
+   if(d.err){exModal(!R?'[data-act=exR]':R.text?'[data-exo]':'[data-act=exS]');throw 'keep'}
+   const e={reason:R.id,sub:R.subs.length?d.sub:null,other:R.text?d.other.trim():'',note:d.note.trim(),at:pstToday(),by:ADMIN_NAME};S.exD=null;
+   pstSave(r,()=>{r.pstat='Exited';r.exit=e;r.wreq=null},'Marked as exit',{danger:1,sub:`${r.name} · ${exitTxt({exit:e})}`})}}]});
+ const L=$('#layer');(focusSel?L.querySelector(focusSel):L.querySelector('.ex-r.on [data-exo],.ex-r.on .ex-sub,.ex-rb'))?.focus()}
+
+/* ---- Tracker: status tabs + Show archived */
+function pstBar(key){const P=S.T[key].filter(r=>r.program===S.ce.prog&&paxFilter(r)),cur=pstCur(),n=s=>P.filter(r=>pstOf(r)===s&&(s==='Active'||!r.arch)).length,na=P.filter(r=>pstOf(r)===cur&&r.arch).length;
+ return `<div class="pst-bar"><div class="pst-seg" role="tablist" aria-label="Participant status">${PAX_ST.map(s=>`<button type="button" role="tab" aria-selected="${cur===s}" class="${cur===s?'on':''}" data-tico="0" data-act="pstView" data-v="${s}">${s}${tabN(n(s))}</button>`).join('')}</div>
+  ${cur==='Active'?(()=>{const q=P.filter(r=>pstOf(r)==='Active'&&r.wreq);return q.length?`<button type="button" class="pst-qbtn" data-act="pstReqs">${vx('message-q',16,'#C27803')}${q.length} withdrawal request${q.length>1?'s':''}</button>`:''})():`<button type="button" role="switch" aria-checked="${pstS().arch}" class="pst-arch" data-act="pstArch"><span class="pst-sw ${pstS().arch?'on':''}" aria-hidden="true"></span>Show archived <span class="text-grey-500 tnum">${na}</span></button>`}</div>`}
+
+Object.assign(H,{
+ pstMenu:(t,e)=>{e?.stopPropagation?.();if(t.getAttribute('aria-expanded')==='true'){closePop();return}const r=findRow(t.dataset.id).row;if(r)pstPop(t,r)},
+ pstRow:(t,e)=>{e?.stopPropagation?.();if(t.getAttribute('aria-expanded')==='true'){closePop();return}const r=findRow(t.dataset.id).row;if(r)pstPop(t,r,{table:1,right:1})},
+ profKebab:(t)=>{if(t.getAttribute('aria-expanded')==='true'){closePop();return}const R=S.ppId&&findRow(S.ppId).row;const xt=[{label:'Edit participant',icon:'edit',fn:()=>toast('Edit participant — not part of this flow')},{label:'Add label',icon:'note',fn:()=>toast('Add label — not part of this flow')}];
+  if(R&&R.pstat)pstPop(t,R,{right:1,extra:xt});else openMenu(t,xt.map(x=>({label:x.label,icon:x.icon})),v=>toast(v+' — not part of this flow'),{right:1})},
+ exR:(t)=>{exRead();const d=S.exD;if(d.reason!==t.dataset.v){d.reason=t.dataset.v;d.sub=null}d.err='';exModal()},
+ exS:(t)=>{exRead();S.exD.sub=t.dataset.v;S.exD.err='';exModal(`[data-act=exS][data-v="${CSS.escape(t.dataset.v)}"]`)},
+ pstView:(t)=>{pstS().view=t.dataset.v;if(t.dataset.v!=='Active'&&S.kb)S.kb=false;render()},
+ pstArch:()=>{pstS().arch=!pstS().arch;render()},
+ pstReqs:(t)=>{const L=S.T.ceTrack.filter(r=>r.program===S.ce.prog&&pstOf(r)==='Active'&&r.wreq);openMenu(t,L.map(r=>({label:r.name+' · '+r.wreq.at})),(v,i)=>{const r=L[i];S.ceStg.ceTrack=r.stage;render();setTimeout(()=>{const b=document.querySelector(`[data-act=pstMenu][data-id="${r.id}"]`);if(b){b.scrollIntoView({block:'center',inline:'nearest'});pstPop(b,r)}},60)},{fit:1})},
+ nfuSet:(t,e)=>{e?.stopPropagation?.();const r=S.ppId&&findRow(S.ppId).row;if(!r)return;const iso=r.nfuIso||'';
+  modal({title:'Next follow-up',body:`<label class="block text-sm font-medium text-grey-800">Date<input type="date" data-nfu class="ex-in mt-1.5" value="${iso}"></label>`,focus:0,actions:[...(iso?[{label:'Clear',fn:()=>{const o=[r.nfu,r.nfuIso];r.nfu=r.nfuIso='';render();toast('Follow-up date cleared',{undo:()=>{[r.nfu,r.nfuIso]=o;render()}})}}]:[{label:'Cancel'}]),{label:'Save',cls:'btn-p',fn:()=>{const v=$('#layer [data-nfu]').value;if(!v){$('#layer [data-nfu]').classList.add('!border-red-500');throw 'keep'}const o=[r.nfu,r.nfuIso];r.nfuIso=v;r.nfu=new Date(v+'T00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});render();toast('Follow-up date saved',{undo:()=>{[r.nfu,r.nfuIso]=o;render()}})}}]})}
+});
+function nfuView(R){return R&&R.nfu?`<button type="button" class="inline-flex items-center gap-1.5 hover:text-primary-1000" data-act="nfuSet" aria-label="Change next follow-up date">${esc(R.nfu)}${ic('edit',14)}</button>`:`<button type="button" class="text-primary-1000 hover:underline" data-act="nfuSet">Set a date</button>`}
+
+/* ---- profile tab bar: no scrollbar; arrows when the 12 tabs don't fit (Saeed 22:35), active tab kept in view */
+const PTA_SVG=d=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+function ptabsUpd(el){const m=el.scrollWidth-el.clientWidth;el.classList.toggle('can-l',el.scrollLeft>4);el.classList.toggle('can-r',m>4&&el.scrollLeft<m-4)}
+function ptabsFix(){document.querySelectorAll('.ptabs-f').forEach(el=>{if(!el.querySelector('.pta')){el.insertAdjacentHTML('afterbegin',`<button type="button" class="pta pta-l" aria-label="Scroll tabs left" tabindex="-1">${PTA_SVG('M15 19.92 8.48 13.4c-.77-.77-.77-2.03 0-2.8L15 4.08')}</button>`);el.insertAdjacentHTML('beforeend',`<button type="button" class="pta pta-r" aria-label="Scroll tabs right" tabindex="-1">${PTA_SVG('M8.91 19.92 15.43 13.4c.77-.77.77-2.03 0-2.8L8.91 4.08')}</button>`);
+  el.querySelector('.pta-l').onclick=e=>{e.stopPropagation();el.scrollBy({left:-280,behavior:RM()?'auto':'smooth'})};el.querySelector('.pta-r').onclick=e=>{e.stopPropagation();el.scrollBy({left:280,behavior:RM()?'auto':'smooth'})};el.addEventListener('scroll',()=>ptabsUpd(el),{passive:true})}
+  const on=el.querySelector('button.on');if(on){const a=on.offsetLeft-48,b=on.offsetLeft+on.offsetWidth+48;if(a<el.scrollLeft)el.scrollLeft=a;else if(b>el.scrollLeft+el.clientWidth)el.scrollLeft=b-el.clientWidth}ptabsUpd(el)})}
+{const _render=render;render=function(){const x=_render.apply(this,arguments);try{ptabsFix()}catch(e){}return x}}
+addEventListener('resize',()=>document.querySelectorAll('.ptabs-f').forEach(ptabsUpd));
+
+document.head.insertAdjacentHTML('beforeend',`<style id="exit-css">
+.pstat.is-blue{color:#1A56DB}.pstat.is-orange{color:#C27803}
+.pst-tag{display:inline-flex;align-items:center;gap:4px;height:28px;max-width:100%;padding:0 6px 0 10px;border-radius:9999px;border:1px solid;font-size:12px;line-height:16px;font-weight:500;white-space:nowrap;vertical-align:middle;transition:background .15s,border-color .15s}
+.pst-tag>i{width:6px;height:6px;border-radius:9999px;background:currentColor;flex:none}.pst-tag svg{flex:none;opacity:.8}
+.pst-tag.is-g{background:#F3FAF7;border-color:#BCF0DA;color:#046C4E}.pst-tag.is-g:hover{background:#DEF7EC}
+.pst-tag.is-b{background:#EBF5FF;border-color:#C3DDFD;color:#1A56DB}.pst-tag.is-b:hover{background:#E1EFFE}
+.pst-tag.is-r{background:#FDF2F2;border-color:#FBD5D5;color:#C81E1E}.pst-tag.is-r:hover{background:#FDE8E8}
+.pst-tag[aria-expanded=true]{box-shadow:0 0 0 3px rgba(91,49,170,.12)}
+.pst-r{font-weight:400;opacity:.9;overflow:hidden;text-overflow:ellipsis;min-width:0}.pst-ar{display:inline-flex;align-items:center;margin-left:2px;padding-left:5px;border-left:1px solid currentColor;opacity:.75;flex:none}
+.pst-dot{width:8px;height:8px;border-radius:9999px;background:#FD8100;flex:none;margin-left:2px}
+.pst-pop{width:320px;padding:0;overflow:hidden}
+.pst-h{padding:12px 16px 10px;font-size:12px;line-height:16px;color:#827599}.pst-h b{font-weight:500;color:#433066}
+.pst-now{margin:0 12px 8px;padding:8px 10px;border-radius:10px;background:#F9F8FA;font-size:12px;line-height:18px;color:#433066}
+.pst-req{margin:0 12px 10px;padding:10px;border-radius:10px;background:#FDFDEA;border:1px solid #FCE96A;font-size:13px}
+.pst-l{border-top:1px solid #DED6EE}.pst-x{background:#fff}
+.pst-pop .pst-o{display:flex;align-items:flex-start;gap:12px;width:100%;height:auto;padding:12px 16px;border-radius:0;text-align:left;background:#fff;color:inherit;transition:background .12s}
+.pst-pop .pst-req .btn{width:auto;height:32px;padding:0 12px;border-radius:8px;justify-content:center}.pst-pop .pst-req .btn-p{color:#fff}.pst-pop .pst-req .btn-p:hover{background:#4A2690;color:#fff}
+.pst-pop .pst-o+.pst-o{border-top:1px solid #EFEAF6}
+.pst-pop .pst-o:hover,.pst-pop .pst-o:focus-visible{background:#F7F5FB;color:inherit;outline:0}.pst-pop .pst-o.is-r:hover,.pst-pop .pst-o.is-r:focus-visible{background:#FDF2F2}
+.pst-o svg{margin-top:1px}.pst-t{display:block;font-size:14px;line-height:20px;font-weight:500;color:#2E1955}.pst-o.is-r .pst-t{color:#C81E1E}
+.pst-d{display:block;margin-top:2px;font-size:12px;line-height:18px;color:#827599}
+.pst-bar{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #DED6EE;flex-wrap:wrap}
+.pst-seg{display:inline-flex;padding:4px;gap:2px;border-radius:12px;background:#F7F5FB;border:1px solid #EFEAF6}
+.pst-seg button{height:32px;padding:0 12px;border-radius:8px;font-size:14px;font-weight:500;color:#584777;display:inline-flex;align-items:center;gap:6px;transition:background .15s,color .15s}
+.pst-seg button:hover{color:#2E1955}.pst-seg button.on{background:#fff;color:#5B31AA;box-shadow:0 1px 2px rgba(46,25,85,.08)}
+.pst-arch{margin-left:auto;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 4px;font-size:14px;color:#433066}
+.pst-sw{width:32px;height:18px;border-radius:9999px;background:#C0BACC;position:relative;transition:background .15s;flex:none}.pst-sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:9999px;background:#fff;transition:transform .15s}
+.pst-sw.on{background:#5B31AA}.pst-sw.on::after{transform:translateX(14px)}
+.pst-qbtn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:9999px;background:#FDFDEA;border:1px solid #FCE96A;font-size:13px;font-weight:500;color:#8E4B10}.pst-qbtn:hover{background:#FDF6B2}
+.ex-r{border:1px solid #DED6EE;border-radius:12px;background:#fff;transition:border-color .15s,background .15s}.ex-r.on{border-color:#5B31AA;background:#FBFAFD}
+.ex-rb{display:flex;align-items:flex-start;gap:12px;width:100%;padding:12px;border-radius:12px}.ex-r:not(.on) .ex-rb:hover{background:#F9F8FA}
+.ex-dot{width:18px;height:18px;border-radius:9999px;border:1.5px solid #C0BACC;flex:none;margin-top:1px;position:relative;background:#fff}
+.ex-r.on .ex-dot{border-color:#5B31AA}.ex-r.on .ex-dot::after{content:"";position:absolute;inset:3px;border-radius:9999px;background:#5B31AA}
+.ex-subs{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 12px 42px}
+.ex-sub{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:9999px;border:1px solid #DED6EE;background:#fff;font-size:13px;color:#584777;transition:background .15s,border-color .15s}
+.ex-sub:hover{background:#F7F5FB}.ex-sub.on{border-color:#5B31AA;background:#EFEAF6;color:#5B31AA;font-weight:500}
+.ex-in{display:block;width:100%;height:44px;padding:0 12px;border-radius:12px;border:1px solid #DED6EE;background:#FBFAFD;font-size:14px;color:#433066;outline:0}.ex-in:focus{border-color:#5B31AA;box-shadow:0 0 0 3px rgba(91,49,170,.12)}
+.ptabs-f .pta{position:sticky;z-index:2;flex:none;display:flex;visibility:hidden;align-items:center;justify-content:center;width:44px;padding:0;margin:0;border:0;color:#584777}
+.ptabs-f .pta:hover{color:#5B31AA}.ptabs-f .pta-l{left:-24px;margin-left:-24px;background:linear-gradient(90deg,#fff 55%,rgba(255,255,255,0))}.ptabs-f .pta-r{right:-24px;margin-right:-24px;margin-left:auto;background:linear-gradient(270deg,#fff 55%,rgba(255,255,255,0))}
+.ptabs-f.can-l .pta-l,.ptabs-f.can-r .pta-r{visibility:visible}
+</style>`);
+
+/* ===================================================================================
+   8 Dec 2026 · Saeed 13:59–14:00
+   - Tracker: the status bar is gone. Completed (soft green) and Exited (soft red) sit after the stage tabs;
+     a stage tab = Active. "Show archived" is a small link under the table (Completed / Exited only).
+   - Bell: tabs Notifications (purple) · Tasks (orange) · Withdrawals (red), replacing All / Unread.
+     The bell icon cycles every 3 s between the three (bell / tasks / exit icon) with a badge in each colour;
+     a part with nothing waiting is skipped. Reduced motion: no cycling, the bell with the total.
+     Opening the panel opens the tab that was showing. Withdrawals = requests from every program.
+   - The separate Tasks icon in the header is removed.
+   =================================================================================== */
+function bellTasks(){if(!S.T.tasks){try{pgTasks()}catch(e){}}return (S.T.tasks||[]).filter(t=>t.status!=='Closed')}
+function bellWd(){return PAX.filter(r=>pstOf(r)==='Active'&&r.wreq)}
+function BELL_TABS(){return [{k:'ntf',l:'Notifications',n:NTF.items.filter(i=>i.un).length},{k:'tasks',l:'Tasks',n:bellTasks().length},{k:'wd',l:'Withdrawals',n:bellWd().length}]}
+const BELL={i:0,cur:'ntf'};
+const BELL_C={ntf:'#5B31AA',tasks:'#FD8100',wd:'#E02424'};
+function bellIcon(k,on){if(k==='tasks')return SHELL_ICONS.navTask;if(k==='wd')return vx('logout',24,'#584777');return on?BELL_ON:SHELL_ICONS.navBell}
+function bellPaint(on){const b=document.querySelector('button[data-act="notif"]');if(!b)return;
+ if(on==null)on=b.getAttribute('aria-expanded')==='true'||b.matches(':focus-visible');
+ const T=BELL_TABS(),act=T.filter(x=>x.n>0),rm=RM();
+ const x=rm||!act.length?{k:'ntf',n:T.reduce((a,y)=>a+y.n,0)}:act[BELL.i%act.length];
+ BELL.cur=rm?'ntf':x.k;
+ b.innerHTML=`<span class="bell-ic">${bellIcon(x.k,on)}</span>${x.n?`<span class="bell-b" style="background:${BELL_C[x.k]}" aria-hidden="true">${x.n>99?'99+':x.n}</span>`:''}`;
+ b.setAttribute('aria-label',`Notifications — ${T[0].n} unread, ${T[1].n} open tasks, ${T[2].n} withdrawal requests`)}
+function bellTick(){const b=document.querySelector('button[data-act="notif"]');if(!b||RM())return;
+ if(b.getAttribute('aria-expanded')==='true'||b.matches(':hover')||b.matches(':focus-visible')){bellPaint();return}
+ const ic=b.querySelector('.bell-ic');if(ic)ic.classList.add('out');
+ setTimeout(()=>{BELL.i++;bellPaint(false);const n=b.querySelector('.bell-ic');if(n){n.classList.add('out');requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.remove('out')))}},170)}
+setInterval(bellTick,1000); /* 8 Dec 14:23: every 1 s */setTimeout(()=>bellPaint(false),0);
+function bellTasksHtml(){const L=bellTasks();if(!L.length)return '<div class="bt-none">No open tasks</div>';
+ return '<div class="ntf-g">Open tasks</div>'+L.map(t=>`<button type="button" class="ntf-c" data-ntf="task"><span class="ntf-i" style="background:#FFF2E5">${SHELL_ICONS.navTask.replace(/#584777/g,'#FD8100')}</span><span class="ntf-b"><span class="ntf-t">${esc(t.name)}</span><span class="ntf-s">${esc(t.code)} · Due ${esc(t.due)} · ${esc(t.pri)} priority</span><span class="ntf-d${t.status==='Overdue'?' !text-red-600':''}">${esc(t.status)}</span></span></button>`).join('')}
+function bellWdHtml(){const L=bellWd();if(!L.length)return '<div class="bt-none">No withdrawal requests</div>';
+ return '<div class="ntf-g">From the Student Portal</div>'+L.map(r=>`<div class="ntf-c bw-c"><span class="ntf-i" style="background:#FDF2F2">${vx('logout',22,'#E02424')}</span><span class="ntf-b"><button type="button" class="ntf-t text-left hover:underline" data-ntf="wdOpen" data-id="${r.id}">${esc(r.name)}</button><span class="ntf-s">${esc(r.program)} · “${esc(r.wreq.why)}”</span><span class="ntf-d">${esc(r.wreq.at)}</span><span class="flex gap-2 mt-2"><button type="button" class="btn btn-p h-8 px-3 !text-xs" data-ntf="wdAcc" data-id="${r.id}">Accept</button><button type="button" class="btn btn-w h-8 px-3 !text-xs" data-ntf="wdRej" data-id="${r.id}">Reject</button></span></span></div>`).join('')}
+
+/* ---- Tracker: Completed / Exited tabs after the stage tabs */
+function pstTabs(key){const P=S.T[key].filter(r=>r.program===S.ce.prog&&paxFilter(r)),cur=pstCur(),n=s=>P.filter(r=>pstOf(r)===s&&!r.arch).length;
+ return `<span class="pst-div" aria-hidden="true"></span>${['Completed','Exited'].map(s=>`<button type="button" role="tab" aria-selected="${cur===s}" data-tico="0" class="pst-chip ${s==='Completed'?'is-g':'is-r'}${cur===s?' on':''}" data-act="pstView" data-v="${s}">${s}${tabN(n(s))}</button>`).join('')}`}
+function pstArchLink(key){const cur=pstCur();if(cur==='Active')return '';const on=pstS().arch,na=S.T[key].filter(r=>r.program===S.ce.prog&&paxFilter(r)&&pstOf(r)===cur&&r.arch).length;if(!na&&!on)return '';
+ return `<div class="mt-3 flex justify-end"><button type="button" class="pst-alink" data-act="pstArch" aria-pressed="${on}">${vx(on?'archive-out':'archive-box',16)}${on?'Hide archived':'Show archived'}<span class="tnum text-grey-500">${na}</span></button></div>`}
+{const _pt=H.paxTab;H.paxTab=(t,e)=>{pstS().view='Active';return _pt(t,e)}}
+
+document.head.insertAdjacentHTML('beforeend',`<style id="exit-css2">
+.bell-cy{position:relative}.bell-ic{display:inline-flex;transition:opacity .16s ease,transform .16s ease}.bell-ic.out{opacity:0;transform:translateY(-3px) scale(.88)}
+.bell-b{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:9999px;border:2px solid #fff;color:#fff;font-size:11px;line-height:16px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;transition:background .16s}
+.ntf-tabs{gap:4px!important;min-width:0}.ntf-tab{display:inline-flex;align-items:center;gap:5px;padding:0 9px!important;font-size:13px!important}
+.bt-n{min-width:18px;height:18px;padding:0 5px;line-height:18px!important;border-radius:9999px;font-size:12px;line-height:20px;text-align:center}
+.bt-ntf .bt-n{background:#EFEAF6;color:#5B31AA}.ntf-tab.bt-ntf.on{background:#EFEAF6;border-color:#DED6EE;color:#5B31AA}.bt-ntf.on .bt-n{background:#5B31AA;color:#fff}
+.bt-tasks .bt-n{background:#FFF2E5;color:#AA5600}.ntf-tab.bt-tasks.on{background:#FFF2E5;border-color:#FED9B2;color:#AA5600}.bt-tasks.on .bt-n{background:#FD8100;color:#fff}
+.bt-wd .bt-n{background:#FDF2F2;color:#C81E1E}.ntf-tab.bt-wd.on{background:#FDF2F2;border-color:#FBD5D5;color:#C81E1E}.bt-wd.on .bt-n{background:#E02424;color:#fff}
+.ntf-m{width:40px;justify-content:center;padding:0!important}
+.bt-none{padding:48px 16px;text-align:center;font-size:14px;color:#827599}
+.bw-c .btn{width:auto}
+.tabrow .pst-div{width:1px;height:24px;background:#DED6EE;align-self:center;flex:none}
+.tabrow button.pst-chip{height:36px;align-self:center;padding:0 12px;border-radius:9999px;font-size:14px;border:1px solid transparent;transition:background .15s,border-color .15s}
+.tabrow .pst-chip:after{display:none!important}.tabrow .pst-chip .tab-n{color:inherit;opacity:.8}
+.tabrow button.pst-chip.is-g{background:#F3FAF7;color:#046C4E!important}.tabrow button.pst-chip.is-g:hover{background:#DEF7EC;color:#03543F!important}.tabrow button.pst-chip.is-g.on{background:#DEF7EC;border-color:#84E1BC;color:#03543F!important}
+.tabrow button.pst-chip.is-r{background:#FDF2F2;color:#C81E1E!important}.tabrow button.pst-chip.is-r:hover{background:#FDE8E8;color:#9B1C1C!important}.tabrow button.pst-chip.is-r.on{background:#FDE8E8;border-color:#F8B4B4;color:#9B1C1C!important}
+.pv-drawer .pv-tags .pv-fc .fc-aff{opacity:0;transition:opacity .12s}.pv-drawer .pv-tags .pv-fc:hover .fc-aff,.pv-drawer .pv-tags .pv-fc .fc:focus-visible .fc-aff,.pv-drawer .pv-tags .pv-fc .fc[aria-expanded=true] .fc-aff{opacity:1}
+.pv-drawer .pst-tag>svg{opacity:0;transition:opacity .12s}.pv-drawer .pst-tag:hover>svg,.pv-drawer .pst-tag:focus-visible>svg,.pv-drawer .pst-tag[aria-expanded=true]>svg{opacity:.8}
+.pst-alink{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:8px;font-size:13px;color:#584777}.pst-alink:hover{background:#F7F5FB;color:#5B31AA}
+</style>`);
+
+/* ===================================================================================
+   8 Dec 2026 · Saeed 14:22–14:49 ("موافق نفذ") — notes 1–11
+   1–3 side profile header: hidden chevrons take no space (slide in on hover), status tag balanced, 6 px rhythm
+   4   bell cycles every 1 s
+   5   Completed / Exited / Archived look clickable: border + icon, selected = solid colour
+   7,10 animated icon + sound: Mark as complete (tick draws, rising two-note chime), Mark as exit (exit icon,
+        arrow goes out, soft falling two notes), Move back to active (arrow turns, one note); toasts use the
+        same icons; archive / delete toasts silent. Reduced motion: no animation (sound stays).
+   8   exit dialog: no rebuild on each choice — in-place update, sub-reasons slide open, arrow keys, focus moves
+   9   exit dialog: note field padding + height, text direction follows the language, errors next to the cause
+   11  Archived = a third tab (grey) after Exited; the "Show archived" link under the table is removed
+   =================================================================================== */
+function pstIn(r){const s=pstOf(r),cur=pstCur();if(cur==='Archived')return !!r.arch&&s!=='Active';return s===cur&&(s==='Active'||!r.arch)}
+function pstArchLink(){return ''}
+function pstTabs(key){const P=S.T[key].filter(r=>r.program===S.ce.prog&&paxFilter(r)),cur=pstCur();
+ const n=s=>s==='Archived'?P.filter(r=>r.arch&&pstOf(r)!=='Active').length:P.filter(r=>pstOf(r)===s&&!r.arch).length;
+ const T=[['Completed','is-g','tick-circle'],['Exited','is-r','logout'],['Archived','is-n','archive-box']];
+ return `<span class="pst-div" aria-hidden="true"></span>${T.map(([s,c,i])=>`<button type="button" role="tab" aria-selected="${cur===s}" data-tico="0" class="pst-chip ${c}${cur===s?' on':''}" data-act="pstView" data-v="${s}">${vx(i,16,'currentColor')}<span>${s}</span>${tabN(n(s))}</button>`).join('')}`}
+function pstOpts(r,o={}){const s=pstOf(r),L=[];
+ const back={id:'back',icon:'rotate-left',c:'#584777',label:'Move back to active',help:'If the status was set by mistake. The participant goes back to the same stage.'};
+ if(s==='Active'){L.push({id:'complete',icon:'tick-circle',c:'#0E9F6E',label:'Mark as complete',help:'The program finished. You can archive the record later.'},{id:'exit',icon:'logout',c:'#E02424',tone:'r',label:'Mark as exit',help:'The participant left the program. You’ll pick a reason.'});return L}
+ if(o.table&&r.arch){L.push({id:'unarch',icon:'archive-out',c:'#584777',label:'Unarchive',help:''});if(s==='Exited')L.push({id:'del',icon:'trash-x',c:'#E02424',tone:'r',label:'Delete',help:''});return L}
+ L.push(back);if(o.table){L.push({id:'arch',icon:'archive-box',c:'#584777',label:'Archive',help:''});if(s==='Exited')L.push({id:'del',icon:'trash-x',c:'#E02424',tone:'r',label:'Delete',help:''})}
+ return L}
+
+/* ---- sound (Web Audio, no file) */
+let PST_AC=null;
+function pstSnd(k){try{const C=PST_AC||(PST_AC=new (window.AudioContext||window.webkitAudioContext)());if(C.state==='suspended')C.resume();const t0=C.currentTime+.01;
+ const Q={open:[[880,0,.08,.035]],exitOpen:[[392,0,.1,.035]],complete:[[523.25,0,.16,.06],[783.99,.12,.26,.06]],exit:[[440,0,.18,.05],[329.63,.14,.3,.05]],back:[[587.33,0,.2,.05]]}[k]||[];
+ Q.forEach(([f,t,d,v])=>{const o=C.createOscillator(),g=C.createGain();o.type=k.startsWith('exit')?'triangle':'sine';o.frequency.setValueAtTime(f,t0+t);g.gain.setValueAtTime(0,t0+t);g.gain.linearRampToValueAtTime(v,t0+t+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+t+d);o.connect(g);g.connect(C.destination);o.start(t0+t);o.stop(t0+t+d+.03)})}catch(e){}}
+
+/* ---- animated icons (modal + toast) */
+const PST_ICP={g:['M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z','M7.75 12L10.58 14.83L16.25 9.17'],r:VX.logout.split('|'),p:VX['rotate-left'].split('|'),n:VX['archive-box'].split('|'),no:VX['archive-out'].split('|'),d:VX['trash-x'].split('|')};
+const PST_ICC={g:'#0E9F6E',r:'#E02424',p:'#5B31AA',n:'#584777',no:'#584777',d:'#E02424'};
+function pstSvg(k,sz){return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="${PST_ICC[k]}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PST_ICP[k].map((d,i)=>`<path d="${d}" pathLength="1" style="--d:${80+i*110}ms"/>`).join('')}</svg>`}
+function pstMI(k){return `<div class="pst-mi is-${k}" aria-hidden="true">${pstSvg(k,28)}</div>`}
+const PST_TOAST={complete:{svg:pstSvg('g',20),tone:'g',bar:'#0E9F6E'},exit:{svg:pstSvg('r',20),tone:'r',bar:'#E02424'},back:{svg:pstSvg('p',20),tone:'p'},arch:{svg:pstSvg('n',20),tone:'n',bar:'#827599'},unarch:{svg:pstSvg('no',20),tone:'n',bar:'#827599'},del:{svg:pstSvg('d',20),tone:'r',bar:'#E02424'}};
+
+function pstSave(r,fn,msg,o={}){const undo=snapS();fn();r.done=r.pstat==='Completed'?r.done:null;render();if(S.pv?.open)pvRender();
+ bigToast(msg,()=>{undo();render();if(S.pv?.open)pvRender()},o)}
+/* confirm → icon animation + sound → close → save */
+function pstConfirmThen(k,snd,go){const L=$('#layer');L.querySelectorAll('[data-act=modalBtn]').forEach(b=>b.disabled=true);L.querySelector('.pst-mi')?.classList.add('done');pstSnd(snd);setTimeout(()=>{closeModal();go()},RM()?60:560);throw 'keep'}
+function pstDo(id,r){const nm=esc(r.name),pg=esc(r.program||'this program');
+ if(id==='complete'){modal({title:'Mark as complete?',body:`${pstMI('g')}<p><b class="font-medium text-grey-1000">${nm}</b> finished <b class="font-medium text-grey-1000">${pg}</b>. The record moves to the Completed tab. You can archive it later.</p>`,actions:[{label:'Cancel'},{label:'Mark as complete',cls:'btn-p',fn:()=>pstConfirmThen('g','complete',()=>pstSave(r,()=>{r.pstat='Completed';r.done={at:pstToday(),by:ADMIN_NAME};r.wreq=null},'Marked as complete',{sub:`${r.name} · ${r.program}`,...PST_TOAST.complete}))}]});pstSnd('open');return}
+ if(id==='exit')return pstExit(r);
+ if(id==='wAccept')return pstExit(r,{reason:'withdrawn',sub:'Student asked to withdraw',note:'Request from the Student Portal: “'+r.wreq.why+'”',req:1});
+ if(id==='wReject')return pstSave(r,()=>{r.wreq=null},'Withdrawal request rejected',{sub:`${r.name} stays active in ${r.program}`});
+ if(id==='back'){const was=pstOf(r)==='Exited'?'Exited · '+exitTxt(r):'Completed';modal({title:'Move back to active?',body:`${pstMI('p')}<p><b class="font-medium text-grey-1000">${nm}</b> goes back to <b class="font-medium text-grey-1000">Active</b> in ${pg}, in the same stage (${esc(r.stage||'—')}).</p><p class="mt-3 rounded-xl bg-grey-50 border border-primary-200 px-3 py-2 text-grey-700">Now: ${esc(was)}${r.arch?' · Archived':''}</p>`,actions:[{label:'Cancel'},{label:'Move back to active',cls:'btn-p',fn:()=>pstConfirmThen('p','back',()=>pstSave(r,()=>{r.pstat='Active';r.exit=null;r.done=null;r.arch=false},'Moved back to active',{sub:`${r.name} · ${r.program}`,...PST_TOAST.back}))}]});pstSnd('open');return}
+ if(id==='arch')return pstSave(r,()=>{r.arch=true},'Archived',{sub:`${r.name} is in the Archived tab now.`,...PST_TOAST.arch});
+ if(id==='unarch')return pstSave(r,()=>{r.arch=false},'Unarchived',{sub:`${r.name} is back in the ${pstOf(r)} tab`,...PST_TOAST.unarch});
+ if(id==='del')return modal({title:'Delete this program record?',body:`<p><b class="font-medium text-grey-1000">${nm}</b>’s record in ${pg} is removed for good. Other programs are not affected.</p>`,actions:[{label:'Cancel'},{label:'Delete',cls:'btn-p !bg-red-600 hover:!bg-red-800',fn:()=>{if(S.pv?.open===r.id){S.pv.open=null;pvRender()}pstSave(r,()=>{const i=PAX.indexOf(r);if(i>=0)PAX.splice(i,1);Object.values(S.sel).forEach(x=>x?.delete?.(r.id))},'Record deleted',{danger:1,sub:`${r.name} · ${r.program}`,...PST_TOAST.del})}}]})}
+
+/* ---- Exit dialog: built once, updated in place */
+function pstExit(r,pre={}){S.exD={id:r.id,reason:pre.reason||null,sub:pre.sub||null,other:'',note:pre.note||'',req:!!pre.req};exModal();pstSnd('exitOpen')}
+function exRead(){const L=$('#layer'),d=S.exD;if(!d)return;const o=L.querySelector('.ex-r.on [data-exo]'),n=L.querySelector('[data-exn]');if(o)d.other=o.value;if(n)d.note=n.value}
+function exErr(msg){const L=$('#layer');L.querySelectorAll('.ex-err').forEach(p=>{p.classList.remove('show');p.textContent=''});if(!msg)return;const d=S.exD,p=L.querySelector(`.ex-err[data-for="${d.reason||'none'}"]`);if(p){p.innerHTML=`${ic('info',14,'#E02424')}<span>${esc(msg)}</span>`;requestAnimationFrame(()=>p.classList.add('show'))}}
+function exSync(focus){const L=$('#layer'),d=S.exD;
+ L.querySelectorAll('.ex-r').forEach(c=>{const on=c.dataset.r===d.reason;c.classList.toggle('on',on);c.querySelector('.ex-rb').setAttribute('aria-checked',on);c.querySelector('.ex-rb').tabIndex=on||(!d.reason&&c===L.querySelector('.ex-r'))?0:-1;const x=c.querySelector('.ex-x');if(on)x.removeAttribute('inert');else x.setAttribute('inert','')});
+ L.querySelectorAll('.ex-sub').forEach(b=>{const on=b.dataset.v===d.sub&&b.closest('.ex-r').dataset.r===d.reason;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
+ if(focus){const c=L.querySelector('.ex-r.on');const t=c&&(c.querySelector('[data-exo]')||c.querySelector('.ex-sub.on')||c.querySelector('.ex-sub'));setTimeout(()=>(t||c?.querySelector('.ex-rb'))?.focus({preventScroll:true}),RM()?0:120)}}
+function exModal(){const d=S.exD,r=findRow(d.id).row;if(!r)return;
+ const body=`${pstMI('r')}<p class="text-grey-700">${esc(r.name)} · ${esc(r.program)}. Only this program changes.</p>
+  <p class="ex-err ex-err-top" data-for="none" role="alert"></p>
+  <div class="flex flex-col gap-2 mt-4" role="radiogroup" aria-label="Exit reason" data-exg>${EXIT_R.map(R=>`<div class="ex-r" data-r="${R.id}"><button type="button" role="radio" aria-checked="false" class="ex-rb" data-act="exR" data-v="${R.id}"><span class="ex-dot" aria-hidden="true"></span><span class="min-w-0 text-left"><span class="block text-sm font-medium text-grey-1000">${R.label}</span><span class="block text-xs text-grey-600 mt-0.5">${R.help}</span></span></button>
+   <div class="ex-x" inert><div class="ex-xi">${R.subs.length?`<div class="ex-subs" role="radiogroup" aria-label="${R.label}: what happened">${R.subs.map(s=>`<button type="button" role="radio" aria-checked="false" class="ex-sub" data-act="exS" data-v="${esc(s)}">${ic('tickCircle',14,'currentColor')}<span>${esc(s)}</span></button>`).join('')}</div>`:''}${R.text?`<div class="ex-ot"><input class="ex-in" data-exo dir="auto" maxlength="120" placeholder="Type the reason" aria-label="Reason" value="${esc(d.other)}"></div>`:''}<p class="ex-err" data-for="${R.id}" role="alert"></p></div></div></div>`).join('')}</div>
+  <label class="block mt-4 text-sm font-medium text-grey-800">Note <span class="font-normal text-grey-500">(optional)</span><textarea data-exn rows="3" dir="auto" class="ex-in ex-ta mt-1.5" placeholder="Anything the team should know">${esc(d.note)}</textarea></label>`;
+ modal({wide:1,title:d.req?'Accept withdrawal request':'Mark as exit',body,actions:[{label:'Cancel',fn:()=>{S.exD=null}},{label:'Mark as exit',cls:'btn-p !bg-red-600 hover:!bg-red-800',fn:()=>{exRead();const R=d.reason&&exitR(d.reason);
+   const err=!R?'Pick a reason.':R.subs.length&&!d.sub?'Pick what happened.':R.text&&!d.other.trim()?'Type the reason.':'';
+   if(err){exErr(err);const L=$('#layer');(!R?L.querySelector('.ex-rb'):R.text?L.querySelector('.ex-r.on [data-exo]'):L.querySelector('.ex-r.on .ex-sub'))?.focus();throw 'keep'}
+   const e={reason:R.id,sub:R.subs.length?d.sub:null,other:R.text?d.other.trim():'',note:d.note.trim(),at:pstToday(),by:ADMIN_NAME};S.exD=null;
+   pstConfirmThen('r','exit',()=>pstSave(r,()=>{r.pstat='Exited';r.exit=e;r.wreq=null},'Marked as exit',{sub:`${r.name} · ${exitTxt({exit:e})}`,...PST_TOAST.exit}))}}]});
+ const L=$('#layer');exSync(false);if(d.reason)exSync(true);else L.querySelector('.ex-rb')?.focus({preventScroll:true});
+ const g=L.querySelector('[data-exg]');g.addEventListener('keydown',e=>{const b=e.target.closest('.ex-rb');if(!b||!['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const B=[...g.querySelectorAll('.ex-rb')],i=B.indexOf(b),n=B[(i+(e.key==='ArrowDown'||e.key==='ArrowRight'?1:-1)+B.length)%B.length];n.focus();n.click()});
+ L.querySelectorAll('.ex-subs').forEach(sg=>sg.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowDown','ArrowUp'].includes(e.key))return;e.preventDefault();const B=[...sg.querySelectorAll('.ex-sub')],i=B.indexOf(e.target.closest('.ex-sub')),n=B[(i+(e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1)+B.length)%B.length];n.focus();n.click()}))}
+Object.assign(H,{
+ exR:(t)=>{exRead();const d=S.exD;if(!d)return;if(d.reason!==t.dataset.v){d.reason=t.dataset.v;d.sub=null}exErr('');exSync(true)},
+ exS:(t)=>{const d=S.exD;if(!d)return;d.sub=t.dataset.v;exErr('');exSync(false)}
+});
+
+document.head.insertAdjacentHTML('beforeend',`<style id="exit-css3">
+/* 1–2: hidden chevrons take no space; they slide in on hover / focus / open */
+.pv-drawer .pv-tags .pv-fc .fc-aff{width:0;min-width:0;overflow:hidden;opacity:0;transition:width .14s ease,opacity .14s ease}
+.pv-drawer .pv-tags .pv-fc:hover .fc-aff,.pv-drawer .pv-tags .pv-fc .fc:focus-visible .fc-aff,.pv-drawer .pv-tags .pv-fc .fc[aria-expanded=true] .fc-aff{width:16px;opacity:1}
+.pv-drawer .pv-tags{gap:8px}
+.pv-drawer .pst-tag{gap:4px;padding:0 10px}.pv-drawer .pst-tag>svg{width:0;opacity:0;margin-left:-4px;transition:width .14s ease,opacity .14s ease,margin .14s ease}
+.pv-drawer .pst-tag:hover>svg,.pv-drawer .pst-tag:focus-visible>svg,.pv-drawer .pst-tag[aria-expanded=true]>svg{width:14px;opacity:.8;margin-left:0}
+/* 3: one 6 px rhythm under the name */
+.pv-drawer [data-pvbody]>.card .cp-row+div{margin-top:0!important}
+.pv-drawer [data-pvbody]>.card .pv-tags{margin-top:3px!important}.pv-drawer [data-pvbody]>.card .pv-tags+.pv-tags{margin-top:4px!important}
+/* 5: Completed / Exited / Archived tabs look clickable */
+.tabrow button.pst-chip{gap:6px;padding:0 12px 0 10px;border:1px solid;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.tabrow button.pst-chip svg{flex:none}
+.tabrow button.pst-chip.is-g{background:#F3FAF7;border-color:#BCF0DA;color:#046C4E!important}.tabrow button.pst-chip.is-g:hover{background:#DEF7EC;border-color:#84E1BC;color:#03543F!important}.tabrow button.pst-chip.is-g.on{background:#0E9F6E;border-color:#0E9F6E;color:#fff!important}
+.tabrow button.pst-chip.is-r{background:#FDF2F2;border-color:#FBD5D5;color:#C81E1E!important}.tabrow button.pst-chip.is-r:hover{background:#FDE8E8;border-color:#F8B4B4;color:#9B1C1C!important}.tabrow button.pst-chip.is-r.on{background:#E02424;border-color:#E02424;color:#fff!important}
+.tabrow button.pst-chip.is-n{background:#F9F8FA;border-color:#DED6EE;color:#584777!important}.tabrow button.pst-chip.is-n:hover{background:#F3F0F7;border-color:#C9BFDD;color:#433066!important}.tabrow button.pst-chip.is-n.on{background:#584777;border-color:#584777;color:#fff!important}
+.tabrow button.pst-chip.on .tab-n{opacity:.9}
+.tabrow button.pst-chip:focus-visible{outline:2px solid #5B31AA;outline-offset:2px}
+/* 7, 10: animated icons */
+.app-hd{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:8px;font-size:14px;font-weight:500;margin-left:12px;transition:filter .15s}.app-hd:hover{filter:brightness(.96)}.app-hd[aria-expanded=true]{box-shadow:0 0 0 2px #DED6EE}
+.pst-mi{position:relative;width:52px;height:52px;border-radius:9999px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.pst-mi.is-g{background:#F3FAF7;color:#0E9F6E}.pst-mi.is-r{background:#FDF2F2;color:#E02424}.pst-mi.is-p{background:#EFEAF6;color:#5B31AA}
+.pst-mi path,.tst-i svg path{stroke-dasharray:1;stroke-dashoffset:1;animation:pstDraw .42s cubic-bezier(.4,0,.2,1) forwards;animation-delay:var(--d,0ms)}
+@keyframes pstDraw{to{stroke-dashoffset:0}}
+.pst-mi.done{animation:pstPop .42s cubic-bezier(.3,1.4,.5,1)}
+.pst-mi.done::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid currentColor;animation:pstRing .55s ease-out forwards}
+@keyframes pstPop{0%{transform:scale(1)}45%{transform:scale(1.14)}100%{transform:scale(1)}}
+@keyframes pstRing{from{opacity:.55;transform:scale(1)}to{opacity:0;transform:scale(1.7)}}
+.pst-mi.is-r.done path:not(:first-child),.tst-i.tn-r svg path:not(:first-child){animation:pstDraw .42s forwards,pstOut .5s .45s ease-in-out}
+@keyframes pstOut{0%,100%{transform:translateX(0)}50%{transform:translateX(-3px)}}
+.pst-mi.is-p.done svg{animation:pstTurn .5s ease-in-out}@keyframes pstTurn{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
+.tst-i.tn-g{background:#F3FAF7}.tst-i.tn-r{background:#FDF2F2}.tst-i.tn-p{background:#EFEAF6}.tst-i.tn-n{background:#F5F3F6}
+/* 8–9: exit dialog */
+.ex-x{display:grid;grid-template-rows:0fr;transition:grid-template-rows .2s cubic-bezier(.4,0,.2,1)}.ex-r.on .ex-x{grid-template-rows:1fr}
+.ex-xi{overflow:hidden;min-height:0}
+.ex-subs{padding:0 12px 12px 42px}.ex-ot{padding:0 12px 12px 42px}
+.ex-sub svg{display:none}.ex-sub.on svg{display:block}
+.ex-rb{transition:background .15s}
+.ex-r:not(.on) .ex-rb:hover{background:transparent}.ex-r:not(.on):hover{background:#FBFAFD;border-color:#C9BFDD}
+.ex-err{display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:#E02424;max-height:0;opacity:0;overflow:hidden;transition:max-height .18s ease,opacity .18s ease,margin .18s ease;margin:0 12px 0 42px}
+.ex-err.show{max-height:24px;opacity:1;margin-bottom:12px}
+.ex-err-top{margin:0}.ex-err-top.show{margin:8px 0 0}
+.ex-subs+.ex-err.show,.ex-ot+.ex-err.show{margin-top:-4px}
+.ex-in.ex-ta{height:auto;min-height:80px;padding:10px 12px;line-height:20px;resize:vertical}
+@media (prefers-reduced-motion:reduce){.pst-mi path,.tst-i svg path{animation:none!important;stroke-dashoffset:0}.pst-mi.done,.pst-mi.done::after,.pst-mi.done svg{animation:none!important}.ex-x,.ex-err,.pv-drawer .pv-tags .pv-fc .fc-aff,.pv-drawer .pst-tag>svg{transition:none!important}}
+</style>`);
+
 showLoader(1200);
 </script>
 </body>

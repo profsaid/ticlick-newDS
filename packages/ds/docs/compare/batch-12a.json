@@ -1,0 +1,384 @@
+[
+ {
+  "story": "molecules-participantstatustag--active",
+  "proto": "pstTag(Object.assign({id:'PX0',program:'Travel in Turkey'},{pstat:'Active'}))",
+  "mismatch": 0.0,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-participantstatustag--completed",
+  "proto": "pstTag(Object.assign({id:'PX0',program:'Travel in Turkey'},{pstat:'Completed',done:{at:'20 Nov 2026',by:'Ahmad Al-Mashaikh'}}))",
+  "mismatch": 0.0,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-participantstatustag--exited",
+  "proto": "pstTag(Object.assign({id:'PX0',program:'Travel in Turkey'},{pstat:'Exited',exit:{reason:'withdrawn',sub:'Stopped responding',at:'12 Nov 2026',by:'Saeed Gamal'}}))",
+  "mismatch": 0.0,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-participantstatustag--exited-other",
+  "proto": "pstTag(Object.assign({id:'PX0',program:'Travel in Turkey'},{pstat:'Exited',exit:{reason:'other',other:'Moved to another agency',at:'12 Nov 2026',by:'Saeed Gamal'}}))",
+  "mismatch": 0.0,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-participantstatustag--completed-archived",
+  "proto": "pstTag(Object.assign({id:'PX0',program:'Travel in Turkey'},{pstat:'Completed',done:{at:'20 Nov 2026',by:'Ahmad Al-Mashaikh'},arch:true}))",
+  "mismatch": 0.0,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-participantstatustag--exited-archived",
+  "proto": "pstTag(Object.assign({id:'PX0',program:'Travel in Turkey'},{pstat:'Exited',exit:{reason:'visa',at:'12 Nov 2026',by:'Saeed Gamal'},arch:true}))",
+  "mismatch": 0.0,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-participantstatustag--withdrawal-requested",
+  "proto": "pstTag(Object.assign({id:'PX0',program:'Travel in Turkey'},{pstat:'Active',wreq:{at:'21 Nov 2026',why:'I got a job offer and can’t travel this summer.'}}))",
+  "mismatch": 0.0,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-participantstatustag--menu-open",
+  "proto": "(()=>{const h=pstTag({id:'PX0',program:'Travel in Turkey',pstat:'Active'}).replace('aria-expanded=\"false\"','aria-expanded=\"true\"');return h})()",
+  "mismatch": 0.0,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-participantstatustag--in-profile-drawer",
+  "proto": "`<div class=\"pv-drawer\" style=\"position:static;width:auto;border:0;box-shadow:none;background:transparent;animation:none;display:block\">${pstTag({id:'PX0',program:'Travel in Turkey',pstat:'Active'})}</div>`",
+  "mismatch": 0.0,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-withdrawalrequestcard--default",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:{at:'21 Nov 2026',why:\"I got a job offer and can’t travel this summer.\"}});const a=document.createElement('button');a.style.cssText='position:fixed;left:40px;top:40px';document.body.appendChild(a);pstPop(a,r);document.activeElement.blur();",
+  "protoSel": ".pst-pop .pst-req",
+  "storySel": ".pst-req",
+  "mismatch": 0.52,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-withdrawalrequestcard--long-reason",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:{at:'21 Nov 2026',why:\"My family can’t cover the program fees this year, and I would like to join next year instead if a place is still open.\"}});const a=document.createElement('button');a.style.cssText='position:fixed;left:40px;top:40px';document.body.appendChild(a);pstPop(a,r);document.activeElement.blur();",
+  "protoSel": ".pst-pop .pst-req",
+  "storySel": ".pst-req",
+  "mismatch": 0.51,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-participantstatusmenu--active",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null},{pstat:'Active'});const a=document.createElement('button');a.style.cssText='position:fixed;left:40px;top:40px';a.textContent='x';document.body.appendChild(a);pstPop(a,r);document.activeElement.blur();",
+  "protoSel": ".pst-pop",
+  "storySel": ".pst-pop",
+  "mismatch": 0.12,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-participantstatusmenu--active-with-withdrawal-request",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null},{pstat:'Active',wreq:{at:'21 Nov 2026',why:'I got a job offer and can’t travel this summer.'}});const a=document.createElement('button');a.style.cssText='position:fixed;left:40px;top:40px';a.textContent='x';document.body.appendChild(a);pstPop(a,r);document.activeElement.blur();",
+  "protoSel": ".pst-pop",
+  "storySel": ".pst-pop",
+  "mismatch": 0.1,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-participantstatusmenu--completed",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null},{pstat:'Completed',done:{at:'20 Nov 2026',by:'Ahmad Al-Mashaikh'}});const a=document.createElement('button');a.style.cssText='position:fixed;left:40px;top:40px';a.textContent='x';document.body.appendChild(a);pstPop(a,r);document.activeElement.blur();",
+  "protoSel": ".pst-pop",
+  "storySel": ".pst-pop",
+  "mismatch": 0.16,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-participantstatusmenu--exited",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null},{pstat:'Exited',exit:{reason:'withdrawn',sub:'Stopped responding',at:'12 Nov 2026',by:'Saeed Gamal'}});const a=document.createElement('button');a.style.cssText='position:fixed;left:40px;top:40px';a.textContent='x';document.body.appendChild(a);pstPop(a,r);document.activeElement.blur();",
+  "protoSel": ".pst-pop",
+  "storySel": ".pst-pop",
+  "mismatch": 0.16,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-participantstatusmenu--exited-other",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null},{pstat:'Exited',exit:{reason:'other',other:'Moved to another agency',at:'12 Nov 2026',by:'Saeed Gamal'}});const a=document.createElement('button');a.style.cssText='position:fixed;left:40px;top:40px';a.textContent='x';document.body.appendChild(a);pstPop(a,r);document.activeElement.blur();",
+  "protoSel": ".pst-pop",
+  "storySel": ".pst-pop",
+  "mismatch": 0.16,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-participantstatusmenu--exited-archived",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null},{pstat:'Exited',exit:{reason:'withdrawn',sub:'Stopped responding',at:'12 Nov 2026',by:'Saeed Gamal'},arch:true});const a=document.createElement('button');a.style.cssText='position:fixed;left:40px;top:40px';a.textContent='x';document.body.appendChild(a);pstPop(a,r);document.activeElement.blur();",
+  "protoSel": ".pst-pop",
+  "storySel": ".pst-pop",
+  "mismatch": 0.17,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-participantstatusmenu--table-active",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null},{pstat:'Active'});const a=document.createElement('button');a.style.cssText='position:fixed;left:40px;top:40px';a.textContent='x';document.body.appendChild(a);pstPop(a,r,{table:1,right:1});document.activeElement.blur();",
+  "protoSel": ".pst-pop",
+  "storySel": ".pst-pop",
+  "mismatch": 0.19,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-participantstatusmenu--table-completed",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null},{pstat:'Completed',done:{at:'20 Nov 2026',by:'Ahmad Al-Mashaikh'}});const a=document.createElement('button');a.style.cssText='position:fixed;left:40px;top:40px';a.textContent='x';document.body.appendChild(a);pstPop(a,r,{table:1,right:1});document.activeElement.blur();",
+  "protoSel": ".pst-pop",
+  "storySel": ".pst-pop",
+  "mismatch": 0.13,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-participantstatusmenu--table-exited",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null},{pstat:'Exited',exit:{reason:'withdrawn',sub:'Stopped responding',at:'12 Nov 2026',by:'Saeed Gamal'}});const a=document.createElement('button');a.style.cssText='position:fixed;left:40px;top:40px';a.textContent='x';document.body.appendChild(a);pstPop(a,r,{table:1,right:1});document.activeElement.blur();",
+  "protoSel": ".pst-pop",
+  "storySel": ".pst-pop",
+  "mismatch": 0.11,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-participantstatusmenu--table-exited-archived",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null},{pstat:'Exited',exit:{reason:'withdrawn',sub:'Stopped responding',at:'12 Nov 2026',by:'Saeed Gamal'},arch:true});const a=document.createElement('button');a.style.cssText='position:fixed;left:40px;top:40px';a.textContent='x';document.body.appendChild(a);pstPop(a,r,{table:1,right:1});document.activeElement.blur();",
+  "protoSel": ".pst-pop",
+  "storySel": ".pst-pop",
+  "mismatch": 0.14,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-participantstatusmenu--table-completed-archived",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null},{pstat:'Completed',done:{at:'20 Nov 2026',by:'Ahmad Al-Mashaikh'},arch:true});const a=document.createElement('button');a.style.cssText='position:fixed;left:40px;top:40px';a.textContent='x';document.body.appendChild(a);pstPop(a,r,{table:1,right:1});document.activeElement.blur();",
+  "protoSel": ".pst-pop",
+  "storySel": ".pst-pop",
+  "mismatch": 0.17,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-participantstatusmenu--with-extra-rows",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null},{pstat:'Active'});const a=document.createElement('button');a.style.cssText='position:fixed;left:40px;top:40px';a.textContent='x';document.body.appendChild(a);pstPop(a,r,{extra:[{label:'Edit participant',icon:'edit',fn:()=>{}},{label:'Add label',icon:'note',fn:()=>{}}]});document.activeElement.blur();",
+  "protoSel": ".pst-pop",
+  "storySel": ".pst-pop",
+  "mismatch": 0.08,
+  "note": "same size"
+ },
+ {
+  "story": "molecules-statustoast--complete",
+  "setup": "bigToast(\"Marked as complete\",()=>{},{ms:600000,sub:\"Omar Khaled · Travel in Turkey\",...PST_TOAST.complete});{const t=document.querySelector('.tst-b');t.style.setProperty('bottom','auto','important');t.style.top='100px'}",
+  "protoSel": ".tst-b",
+  "storySel": ".tst-b",
+  "wait": 1500,
+  "mismatch": 0.4,
+  "note": "same size; proto toast pinned to top:100px (its fixed bottom position is fractional), ms:600000 for both"
+ },
+ {
+  "story": "molecules-statustoast--exit",
+  "setup": "bigToast(\"Marked as exit\",()=>{},{ms:600000,sub:\"Omar Khaled · Withdrawn · Stopped responding\",...PST_TOAST.exit});{const t=document.querySelector('.tst-b');t.style.setProperty('bottom','auto','important');t.style.top='100px'}",
+  "protoSel": ".tst-b",
+  "storySel": ".tst-b",
+  "wait": 1500,
+  "mismatch": 0.32,
+  "note": "same size; proto toast pinned to top:100px (its fixed bottom position is fractional), ms:600000 for both"
+ },
+ {
+  "story": "molecules-statustoast--back-to-active",
+  "setup": "bigToast(\"Moved back to active\",()=>{},{ms:600000,sub:\"Omar Khaled · Travel in Turkey\",...PST_TOAST.back});{const t=document.querySelector('.tst-b');t.style.setProperty('bottom','auto','important');t.style.top='100px'}",
+  "protoSel": ".tst-b",
+  "storySel": ".tst-b",
+  "wait": 1500,
+  "mismatch": 0.4,
+  "note": "same size; proto toast pinned to top:100px (its fixed bottom position is fractional), ms:600000 for both"
+ },
+ {
+  "story": "molecules-statustoast--archive",
+  "setup": "bigToast(\"Archived\",()=>{},{ms:600000,sub:\"Omar Khaled is in the Archived tab now.\",...PST_TOAST.arch});{const t=document.querySelector('.tst-b');t.style.setProperty('bottom','auto','important');t.style.top='100px'}",
+  "protoSel": ".tst-b",
+  "storySel": ".tst-b",
+  "wait": 1500,
+  "mismatch": 0.32,
+  "note": "same size; proto toast pinned to top:100px (its fixed bottom position is fractional), ms:600000 for both"
+ },
+ {
+  "story": "molecules-statustoast--unarchive",
+  "setup": "bigToast(\"Unarchived\",()=>{},{ms:600000,sub:\"Omar Khaled is back in the Exited tab\",...PST_TOAST.unarch});{const t=document.querySelector('.tst-b');t.style.setProperty('bottom','auto','important');t.style.top='100px'}",
+  "protoSel": ".tst-b",
+  "storySel": ".tst-b",
+  "wait": 1500,
+  "mismatch": 0.33,
+  "note": "same size; proto toast pinned to top:100px (its fixed bottom position is fractional), ms:600000 for both"
+ },
+ {
+  "story": "molecules-statustoast--delete",
+  "setup": "bigToast(\"Record deleted\",()=>{},{ms:600000,danger:1,sub:\"Omar Khaled · Travel in Turkey\",...PST_TOAST.del});{const t=document.querySelector('.tst-b');t.style.setProperty('bottom','auto','important');t.style.top='100px'}",
+  "protoSel": ".tst-b",
+  "storySel": ".tst-b",
+  "wait": 1500,
+  "mismatch": 0.4,
+  "note": "same size; proto toast pinned to top:100px (its fixed bottom position is fractional), ms:600000 for both"
+ },
+ {
+  "story": "molecules-statustoast--no-undo",
+  "setup": "bigToast('Marked as complete',null,{ms:600000,sub:'Omar Khaled · Travel in Turkey',...PST_TOAST.complete});{const t=document.querySelector('.tst-b');t.style.setProperty('bottom','auto','important');t.style.top='100px'}",
+  "protoSel": ".tst-b",
+  "storySel": ".tst-b",
+  "wait": 1500,
+  "mismatch": 0.4,
+  "note": "same size; proto toast pinned to top:100px (its fixed bottom position is fractional), ms:600000 for both"
+ },
+ {
+  "story": "organisms-statusconfirmdialog--mark-as-complete",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null,stage:'Profile'},{});pstDo('complete',r);setTimeout(()=>document.activeElement&&document.activeElement.blur(),300);",
+  "protoSel": "#layer .modal",
+  "storySel": ".modal",
+  "wait": 1500,
+  "mismatch": 0.0,
+  "note": "same size; story uses still (icon final frame); proto compared after the icon animation ends"
+ },
+ {
+  "story": "organisms-statusconfirmdialog--move-back-from-completed",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null,stage:'Profile'},{pstat:'Completed',done:{at:'20 Nov 2026',by:'Ahmad Al-Mashaikh'}});pstDo('back',r);setTimeout(()=>document.activeElement&&document.activeElement.blur(),300);",
+  "protoSel": "#layer .modal",
+  "storySel": ".modal",
+  "wait": 1500,
+  "mismatch": 0.05,
+  "note": "same size; story uses still (icon final frame); proto compared after the icon animation ends"
+ },
+ {
+  "story": "organisms-statusconfirmdialog--move-back-from-exited",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null,stage:'Profile'},{pstat:'Exited',exit:{reason:'withdrawn',sub:'Stopped responding',at:'12 Nov 2026',by:'Saeed Gamal'}});pstDo('back',r);setTimeout(()=>document.activeElement&&document.activeElement.blur(),300);",
+  "protoSel": "#layer .modal",
+  "storySel": ".modal",
+  "wait": 1500,
+  "mismatch": 0.06,
+  "note": "same size; story uses still (icon final frame); proto compared after the icon animation ends"
+ },
+ {
+  "story": "organisms-statusconfirmdialog--move-back-from-archived-exit",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null,stage:'Profile'},{pstat:'Exited',arch:true,exit:{reason:'other',other:'Moved to another agency',at:'12 Nov 2026',by:'Saeed Gamal'}});pstDo('back',r);setTimeout(()=>document.activeElement&&document.activeElement.blur(),300);",
+  "protoSel": "#layer .modal",
+  "storySel": ".modal",
+  "wait": 1500,
+  "mismatch": 0.06,
+  "note": "same size; story uses still (icon final frame); proto compared after the icon animation ends"
+ },
+ {
+  "story": "organisms-statusconfirmdialog--delete-record",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null,stage:'Profile'},{pstat:'Exited',exit:{reason:'withdrawn',sub:'Stopped responding',at:'12 Nov 2026',by:'Saeed Gamal'}});pstDo('del',r);setTimeout(()=>document.activeElement&&document.activeElement.blur(),300);",
+  "protoSel": "#layer .modal",
+  "storySel": ".modal",
+  "wait": 1500,
+  "mismatch": 0.05,
+  "note": "same size; story uses still (icon final frame); proto compared after the icon animation ends"
+ },
+ {
+  "story": "organisms-exitdialog--empty",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null,stage:'Profile'},{});pstExit(r);const q=s=>document.querySelector('#layer '+s);;setTimeout(()=>document.activeElement&&document.activeElement.blur(),500);",
+  "protoSel": "#layer .modal",
+  "storySel": ".modal",
+  "wait": 1500,
+  "mismatch": 0.0,
+  "note": "same size; story uses still (icon final frame); proto compared after the icon animation ends"
+ },
+ {
+  "story": "organisms-exitdialog--canceled-picked",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null,stage:'Profile'},{});pstExit(r);const q=s=>document.querySelector('#layer '+s);q('[data-act=exR][data-v=\"canceled\"]').click();setTimeout(()=>document.activeElement&&document.activeElement.blur(),500);",
+  "protoSel": "#layer .modal",
+  "storySel": ".modal",
+  "wait": 1500,
+  "mismatch": 0.0,
+  "note": "same size; story uses still (icon final frame); proto compared after the icon animation ends"
+ },
+ {
+  "story": "organisms-exitdialog--canceled-with-sub",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null,stage:'Profile'},{});pstExit(r);const q=s=>document.querySelector('#layer '+s);q('[data-act=exR][data-v=\"canceled\"]').click();q('[data-act=exS][data-v=\"Rejected by the partner\"]').click();setTimeout(()=>document.activeElement&&document.activeElement.blur(),500);",
+  "protoSel": "#layer .modal",
+  "storySel": ".modal",
+  "wait": 1500,
+  "mismatch": 0.0,
+  "note": "same size; story uses still (icon final frame); proto compared after the icon animation ends"
+ },
+ {
+  "story": "organisms-exitdialog--withdrawn-with-sub",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null,stage:'Profile'},{});pstExit(r);const q=s=>document.querySelector('#layer '+s);q('[data-act=exR][data-v=\"withdrawn\"]').click();q('[data-act=exS][data-v=\"Stopped responding\"]').click();setTimeout(()=>document.activeElement&&document.activeElement.blur(),500);",
+  "protoSel": "#layer .modal",
+  "storySel": ".modal",
+  "wait": 1500,
+  "mismatch": 0.0,
+  "note": "same size; story uses still (icon final frame); proto compared after the icon animation ends"
+ },
+ {
+  "story": "organisms-exitdialog--visa-refused",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null,stage:'Profile'},{});pstExit(r);const q=s=>document.querySelector('#layer '+s);q('[data-act=exR][data-v=\"visa\"]').click();setTimeout(()=>document.activeElement&&document.activeElement.blur(),500);",
+  "protoSel": "#layer .modal",
+  "storySel": ".modal",
+  "wait": 1500,
+  "mismatch": 0.0,
+  "note": "same size; story uses still (icon final frame); proto compared after the icon animation ends"
+ },
+ {
+  "story": "organisms-exitdialog--other-empty",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null,stage:'Profile'},{});pstExit(r);const q=s=>document.querySelector('#layer '+s);q('[data-act=exR][data-v=\"other\"]').click();setTimeout(()=>document.activeElement&&document.activeElement.blur(),500);",
+  "protoSel": "#layer .modal",
+  "storySel": ".modal",
+  "wait": 1500,
+  "mismatch": 0.0,
+  "note": "same size; story uses still (icon final frame); proto compared after the icon animation ends"
+ },
+ {
+  "story": "organisms-exitdialog--other-typed",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null,stage:'Profile'},{});pstExit(r);const q=s=>document.querySelector('#layer '+s);q('[data-act=exR][data-v=\"other\"]').click();{const i=q('[data-exo]');i.value='Moved to another agency';i.dispatchEvent(new Event('input',{bubbles:true}))};setTimeout(()=>document.activeElement&&document.activeElement.blur(),500);",
+  "protoSel": "#layer .modal",
+  "storySel": ".modal",
+  "wait": 1500,
+  "mismatch": 0.0,
+  "note": "same size; story uses still (icon final frame); proto compared after the icon animation ends"
+ },
+ {
+  "story": "organisms-exitdialog--with-note",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null,stage:'Profile'},{});pstExit(r);const q=s=>document.querySelector('#layer '+s);q('[data-act=exR][data-v=\"withdrawn\"]').click();q('[data-act=exS][data-v=\"Didn\\'t pay\"]').click();{const n=q('[data-exn]');n.value='Paid the deposit only. Called twice on 20 Nov.';n.dispatchEvent(new Event('input',{bubbles:true}))};setTimeout(()=>document.activeElement&&document.activeElement.blur(),500);",
+  "protoSel": "#layer .modal",
+  "storySel": ".modal",
+  "wait": 1500,
+  "mismatch": 0.0,
+  "note": "same size; story uses still (icon final frame); proto compared after the icon animation ends"
+ },
+ {
+  "story": "organisms-exitdialog--accept-withdrawal-request",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null,stage:'Profile'},{wreq:{at:'21 Nov 2026',why:'I got a job offer and can’t travel this summer.'}});pstDo('wAccept',r);const q=s=>document.querySelector('#layer '+s);;setTimeout(()=>document.activeElement&&document.activeElement.blur(),500);",
+  "protoSel": "#layer .modal",
+  "storySel": ".modal",
+  "wait": 1500,
+  "mismatch": 0.0,
+  "note": "same size; story uses still (icon final frame); proto compared after the icon animation ends"
+ },
+ {
+  "story": "organisms-exitdialog--error-pick-a-reason",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null,stage:'Profile'},{});pstExit(r);const q=s=>document.querySelector('#layer '+s);q('[data-act=modalBtn][data-i=\"1\"]').click();setTimeout(()=>document.activeElement&&document.activeElement.blur(),500);",
+  "protoSel": "#layer .modal",
+  "storySel": ".modal",
+  "wait": 1500,
+  "mismatch": 0.0,
+  "note": "same size; story uses still (icon final frame); proto compared after the icon animation ends"
+ },
+ {
+  "story": "organisms-exitdialog--error-pick-what-happened",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null,stage:'Profile'},{});pstExit(r);const q=s=>document.querySelector('#layer '+s);q('[data-act=exR][data-v=\"withdrawn\"]').click();q('[data-act=modalBtn][data-i=\"1\"]').click();setTimeout(()=>document.activeElement&&document.activeElement.blur(),500);",
+  "protoSel": "#layer .modal",
+  "storySel": ".modal",
+  "wait": 1500,
+  "mismatch": 0.01,
+  "note": "same size; story uses still (icon final frame); proto compared after the icon animation ends"
+ },
+ {
+  "story": "organisms-exitdialog--error-type-the-reason",
+  "setup": "const r=findRow('PX0').row;Object.assign(r,{pstat:'Active',exit:null,done:null,arch:false,wreq:null,stage:'Profile'},{});pstExit(r);const q=s=>document.querySelector('#layer '+s);q('[data-act=exR][data-v=\"other\"]').click();q('[data-act=modalBtn][data-i=\"1\"]').click();setTimeout(()=>document.activeElement&&document.activeElement.blur(),500);",
+  "protoSel": "#layer .modal",
+  "storySel": ".modal",
+  "wait": 1500,
+  "mismatch": 0.0,
+  "note": "same size; story uses still (icon final frame); proto compared after the icon animation ends"
+ }
+]

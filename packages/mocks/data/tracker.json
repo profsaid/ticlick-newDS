@@ -45,6 +45,13 @@
 "ico": "tc-stages"
 },
 {
+"label": "Participant status",
+"w": 240,
+"sort": true,
+"dot": "",
+"ico": "location"
+},
+{
 "label": "Reached at",
 "w": 172,
 "sort": true,
@@ -222,6 +229,11 @@
 "copy": false
 },
 {
+"k": "raw",
+"t": "Active",
+"html": "<button type=\"button\" class=\"pst-tag is-g\" data-act=\"pstMenu\" data-id=\"PX0\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Active. Change status\" title=\"Status in Travel in Turkey\"><i aria-hidden=\"true\"></i><span>Active</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"currentColor\" style=\"transform:rotate(-90deg);\" data-ic=\"chevron\" aria-hidden=\"true\"><path f"
+},
+{
 "k": "txt",
 "t": "22 Nov 2026",
 "cls": "cell"
@@ -319,11 +331,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -390,6 +402,11 @@
 ],
 "pcls": "pill !h-7 bg-primary-100 text-primary-1000",
 "copy": false
+},
+{
+"k": "raw",
+"t": "Active",
+"html": "<button type=\"button\" class=\"pst-tag is-g\" data-act=\"pstMenu\" data-id=\"PX40\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Active. Change status\" title=\"Status in Travel in Turkey\"><i aria-hidden=\"true\"></i><span>Active</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"currentColor\" style=\"transform:rotate(-90deg);\" data-ic=\"chevron\" aria-hidden=\"true\"><path "
 },
 {
 "k": "txt",
@@ -484,175 +501,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
-]
-}
-]
-},
-{
-"id": "PX50",
-"cls": "",
-"cells": [
-{
-"k": "pax",
-"name": "Yara Lotfy",
-"sub": "#12649 Withdrawal",
-"w": "32px",
-"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-primary-100 text-primary-1000"
-},
-{
-"k": "fc",
-"fc": "email",
-"ty": "phone",
-"lab": "Copy Email yara.lotfy@mail.com",
-"v": "yara.lotfy@mail.com",
-"tags": [],
-"pcls": "",
-"copy": true
-},
-{
-"k": "fc",
-"fc": "phone",
-"ty": "phone",
-"lab": "Copy Phone Number +20 1044727606",
-"v": "+20 1044727606",
-"tags": [],
-"pcls": "",
-"copy": true
-},
-{
-"k": "fc",
-"fc": "assigned",
-"ty": "single",
-"lab": "Edit Assigned to",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "partner",
-"ty": "single",
-"lab": "Edit Partner",
-"v": "TG Travel Gates",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "stage",
-"ty": "single",
-"lab": "Edit Stage",
-"v": "Profile",
-"tags": [
-"Profile"
-],
-"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
-"copy": false
-},
-{
-"k": "txt",
-"t": "12 Nov 2026",
-"cls": "cell"
-},
-{
-"k": "inv",
-"tip": "Latest 5 Dec 2026 by Travel Gates",
-"t": "1 note"
-},
-{
-"k": "dash",
-"t": "–"
-},
-{
-"k": "txt",
-"t": "15 Oct 2026",
-"cls": "cell"
-},
-{
-"k": "fc",
-"fc": "labels",
-"ty": "multi",
-"lab": "Edit Labels",
-"v": "Docs missing",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "inv",
-"tip": "Partially paid · $1,200 of $2,878 · $1,678 remaining",
-"t": "$1,200 / $2,878"
-},
-{
-"k": "pill",
-"t": "01 Jun 2027 – 30 Sep 2027",
-"cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
-},
-{
-"k": "flight",
-"id": "PX50",
-"w": "arr",
-"fl": {
-"no": "UA 1050",
-"air": "Chicago O’Hare (ORD)",
-"date": "2027-05-28",
-"time": "14:30"
-}
-},
-{
-"k": "flight",
-"id": "PX50",
-"w": "ret",
-"fl": null
-},
-{
-"k": "pl",
-"t": "Waiting approval",
-"tip": "3 placements chosen — review and approve one",
-"cls": "pill !h-7 gap-1 bg-yellow-100 text-yellow-800 pl-pill"
-},
-{
-"k": "muted",
-"t": "Not started",
-"cls": "text-grey-600 text-sm"
-},
-{
-"k": "two",
-"a": "45 days ago",
-"b": "Passport approved",
-"cls": "cell text-red-600",
-"cb": "sub2"
-},
-{
-"k": "app",
-"a": "Application 27% answered, status Pending approval — change"
-},
-{
-"k": "doc",
-"a": "Passport: Approved. Show details",
-"tip": "Approved · 14 Nov 2026"
-},
-{
-"k": "doc",
-"a": "Photo: Not uploaded. Show details",
-"tip": "Not uploaded"
-},
-{
-"k": "acts",
-"a": [
-"Preview",
-"Delete"
-],
-"act": [
-"pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -719,6 +572,11 @@
 ],
 "pcls": "pill !h-7 bg-primary-100 text-primary-1000",
 "copy": false
+},
+{
+"k": "raw",
+"t": "Active",
+"html": "<button type=\"button\" class=\"pst-tag is-g\" data-act=\"pstMenu\" data-id=\"PX90\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Active. Change status\" title=\"Status in Travel in Turkey\"><i aria-hidden=\"true\"></i><span>Active</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"currentColor\" style=\"transform:rotate(-90deg);\" data-ic=\"chevron\" aria-hidden=\"true\"><path "
 },
 {
 "k": "txt",
@@ -801,7 +659,7 @@
 },
 {
 "k": "app",
-"a": "Application 82% answered, status Under Review — change"
+"a": "Application 82% answered, status Approve — change"
 },
 {
 "k": "doc",
@@ -817,11 +675,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -888,6 +746,11 @@
 ],
 "pcls": "pill !h-7 bg-primary-100 text-primary-1000",
 "copy": false
+},
+{
+"k": "raw",
+"t": "Active",
+"html": "<button type=\"button\" class=\"pst-tag is-g\" data-act=\"pstMenu\" data-id=\"PX100\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Active. Change status\" title=\"Status in Travel in Turkey\"><i aria-hidden=\"true\"></i><span>Active</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"currentColor\" style=\"transform:rotate(-90deg);\" data-ic=\"chevron\" aria-hidden=\"true\"><path"
 },
 {
 "k": "txt",
@@ -982,11 +845,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -1053,6 +916,11 @@
 ],
 "pcls": "pill !h-7 bg-primary-100 text-primary-1000",
 "copy": false
+},
+{
+"k": "raw",
+"t": "Active",
+"html": "<button type=\"button\" class=\"pst-tag is-g\" data-act=\"pstMenu\" data-id=\"PX150\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Active. Change status\" title=\"Status in Travel in Turkey\"><i aria-hidden=\"true\"></i><span>Active</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"currentColor\" style=\"transform:rotate(-90deg);\" data-ic=\"chevron\" aria-hidden=\"true\"><path"
 },
 {
 "k": "txt",
@@ -1135,7 +1003,7 @@
 },
 {
 "k": "app",
-"a": "Application 64% answered, status Pending approval — change"
+"a": "Application 64% answered, status In progress — change"
 },
 {
 "k": "doc",
@@ -1151,11 +1019,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -1224,13 +1092,18 @@
 "copy": false
 },
 {
+"k": "raw",
+"t": "Active",
+"html": "<button type=\"button\" class=\"pst-tag is-g\" data-act=\"pstMenu\" data-id=\"PX200\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Active. Change status\" title=\"Status in Travel in Turkey\"><i aria-hidden=\"true\"></i><span>Active</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"currentColor\" style=\"transform:rotate(-90deg);\" data-ic=\"chevron\" aria-hidden=\"true\"><path"
+},
+{
 "k": "txt",
 "t": "22 Nov 2026",
 "cls": "cell"
 },
 {
 "k": "inv",
-"tip": "Latest 4 Dec 2026 by Elif Campus German",
+"tip": "Latest 5 Dec 2026 by Elif Campus German",
 "t": "1 note"
 },
 {
@@ -1316,11 +1189,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -1387,6 +1260,11 @@
 ],
 "pcls": "pill !h-7 bg-primary-100 text-primary-1000",
 "copy": false
+},
+{
+"k": "raw",
+"t": "Active",
+"html": "<button type=\"button\" class=\"pst-tag is-g\" data-act=\"pstMenu\" data-id=\"PX210\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Active. Change status\" title=\"Status in Travel in Turkey\"><i aria-hidden=\"true\"></i><span>Active</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"currentColor\" style=\"transform:rotate(-90deg);\" data-ic=\"chevron\" aria-hidden=\"true\"><path"
 },
 {
 "k": "txt",
@@ -1469,7 +1347,7 @@
 },
 {
 "k": "app",
-"a": "Application 45% answered, status In progress — change"
+"a": "Application 45% answered, status Return — change"
 },
 {
 "k": "doc",
@@ -1485,11 +1363,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -1556,6 +1434,11 @@
 ],
 "pcls": "pill !h-7 bg-primary-100 text-primary-1000",
 "copy": false
+},
+{
+"k": "raw",
+"t": "Active",
+"html": "<button type=\"button\" class=\"pst-tag is-g\" data-act=\"pstMenu\" data-id=\"PX250\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Active. Change status\" title=\"Status in Travel in Turkey\"><i aria-hidden=\"true\"></i><span>Active</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"currentColor\" style=\"transform:rotate(-90deg);\" data-ic=\"chevron\" aria-hidden=\"true\"><path"
 },
 {
 "k": "txt",
@@ -1633,7 +1516,7 @@
 },
 {
 "k": "app",
-"a": "Application 100% answered, status Approve — change"
+"a": "Application 100% answered, status Under Review — change"
 },
 {
 "k": "doc",
@@ -1649,11 +1532,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -1722,13 +1605,18 @@
 "copy": false
 },
 {
+"k": "raw",
+"t": "Active",
+"html": "<button type=\"button\" class=\"pst-tag is-g\" data-act=\"pstMenu\" data-id=\"PX260\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Active. Change status\" title=\"Status in Travel in Turkey\"><i aria-hidden=\"true\"></i><span>Active</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"currentColor\" style=\"transform:rotate(-90deg);\" data-ic=\"chevron\" aria-hidden=\"true\"><path"
+},
+{
 "k": "txt",
 "t": "22 Nov 2026",
 "cls": "cell"
 },
 {
 "k": "inv",
-"tip": "Latest 2 Dec 2026 by Global Bridge",
+"tip": "Latest 3 Dec 2026 by Global Bridge",
 "t": "1 note"
 },
 {
@@ -1798,7 +1686,7 @@
 },
 {
 "k": "app",
-"a": "Application 64% answered, status Pending approval — change"
+"a": "Application 64% answered, status Return — change"
 },
 {
 "k": "doc",
@@ -1814,11 +1702,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -1887,13 +1775,18 @@
 "copy": false
 },
 {
+"k": "raw",
+"t": "Active",
+"html": "<button type=\"button\" class=\"pst-tag is-g\" data-act=\"pstMenu\" data-id=\"PX300\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Active. Change status\" title=\"Status in Travel in Turkey\"><i aria-hidden=\"true\"></i><span>Active</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"currentColor\" style=\"transform:rotate(-90deg);\" data-ic=\"chevron\" aria-hidden=\"true\"><path"
+},
+{
 "k": "txt",
 "t": "22 Nov 2026",
 "cls": "cell"
 },
 {
 "k": "inv",
-"tip": "Latest 7 Dec 2026 by Ahmad Al-Mashaikh",
+"tip": "Latest 8 Dec 2026 by Ahmad Al-Mashaikh",
 "t": "2 notes"
 },
 {
@@ -1984,11 +1877,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -2057,6 +1950,11 @@
 "copy": false
 },
 {
+"k": "raw",
+"t": "Active",
+"html": "<button type=\"button\" class=\"pst-tag is-g\" data-act=\"pstMenu\" data-id=\"PX310\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Active. Change status\" title=\"Status in Travel in Turkey\"><i aria-hidden=\"true\"></i><span>Active</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"currentColor\" style=\"transform:rotate(-90deg);\" data-ic=\"chevron\" aria-hidden=\"true\"><path"
+},
+{
 "k": "txt",
 "t": "12 Nov 2026",
 "cls": "cell"
@@ -2102,7 +2000,7 @@
 "fl": {
 "no": "UA 1310",
 "air": "Orlando International (MCO)",
-"date": "2027-01-26",
+"date": "2027-01-27",
 "time": "08:30"
 }
 },
@@ -2132,7 +2030,7 @@
 },
 {
 "k": "app",
-"a": "Application 82% answered, status In progress — change"
+"a": "Application 82% answered, status Return — change"
 },
 {
 "k": "doc",
@@ -2148,11 +2046,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -2219,6 +2117,11 @@
 ],
 "pcls": "pill !h-7 bg-primary-100 text-primary-1000",
 "copy": false
+},
+{
+"k": "raw",
+"t": "Active",
+"html": "<button type=\"button\" class=\"pst-tag is-g\" data-act=\"pstMenu\" data-id=\"PX360\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Active. Change status\" title=\"Status in Travel in Turkey\"><i aria-hidden=\"true\"></i><span>Active</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"currentColor\" style=\"transform:rotate(-90deg);\" data-ic=\"chevron\" aria-hidden=\"true\"><path"
 },
 {
 "k": "txt",
@@ -2302,7 +2205,7 @@
 },
 {
 "k": "app",
-"a": "Application 100% answered, status Approve — change"
+"a": "Application 100% answered, status Submit to partner — change"
 },
 {
 "k": "doc",
@@ -2318,11 +2221,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -2391,13 +2294,18 @@
 "copy": false
 },
 {
+"k": "raw",
+"t": "Active",
+"html": "<button type=\"button\" class=\"pst-tag is-g\" data-act=\"pstMenu\" data-id=\"PX410\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Active. Change status\" title=\"Status in Travel in Turkey\"><i aria-hidden=\"true\"></i><span>Active</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"currentColor\" style=\"transform:rotate(-90deg);\" data-ic=\"chevron\" aria-hidden=\"true\"><path"
+},
+{
 "k": "txt",
 "t": "12 Nov 2026",
 "cls": "cell"
 },
 {
 "k": "inv",
-"tip": "Latest 3 Dec 2026 by Travel Gates",
+"tip": "Latest 4 Dec 2026 by Travel Gates",
 "t": "2 notes"
 },
 {
@@ -2466,7 +2374,7 @@
 },
 {
 "k": "app",
-"a": "Application 18% answered, status Under Review — change"
+"a": "Application 18% answered, status Submit to partner — change"
 },
 {
 "k": "doc",
@@ -2482,11 +2390,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -2553,6 +2461,11 @@
 ],
 "pcls": "pill !h-7 bg-primary-100 text-primary-1000",
 "copy": false
+},
+{
+"k": "raw",
+"t": "Active",
+"html": "<button type=\"button\" class=\"pst-tag is-g\" data-act=\"pstMenu\" data-id=\"PX420\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Active. Change status\" title=\"Status in Travel in Turkey\"><i aria-hidden=\"true\"></i><span>Active</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"currentColor\" style=\"transform:rotate(-90deg);\" data-ic=\"chevron\" aria-hidden=\"true\"><path"
 },
 {
 "k": "txt",
@@ -2636,7 +2549,7 @@
 },
 {
 "k": "app",
-"a": "Application 82% answered, status In progress — change"
+"a": "Application 82% answered, status Pending approval — change"
 },
 {
 "k": "doc",
@@ -2652,11 +2565,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -2723,6 +2636,11 @@
 ],
 "pcls": "pill !h-7 bg-primary-100 text-primary-1000",
 "copy": false
+},
+{
+"k": "raw",
+"t": "Active",
+"html": "<button type=\"button\" class=\"pst-tag is-g\" data-act=\"pstMenu\" data-id=\"PX460\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Active. Change status\" title=\"Status in Travel in Turkey\"><i aria-hidden=\"true\"></i><span>Active</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"currentColor\" style=\"transform:rotate(-90deg);\" data-ic=\"chevron\" aria-hidden=\"true\"><path"
 },
 {
 "k": "txt",
@@ -2801,7 +2719,7 @@
 },
 {
 "k": "app",
-"a": "Application 36% answered, status Approve — change"
+"a": "Application 36% answered, status Submit to partner — change"
 },
 {
 "k": "doc",
@@ -2817,11 +2735,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -2890,13 +2808,18 @@
 "copy": false
 },
 {
+"k": "raw",
+"t": "Active",
+"html": "<button type=\"button\" class=\"pst-tag is-g\" data-act=\"pstMenu\" data-id=\"PX470\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Active. Change status\" title=\"Status in Travel in Turkey\"><i aria-hidden=\"true\"></i><span>Active</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"currentColor\" style=\"transform:rotate(-90deg);\" data-ic=\"chevron\" aria-hidden=\"true\"><path"
+},
+{
 "k": "txt",
 "t": "12 Nov 2026",
 "cls": "cell"
 },
 {
 "k": "inv",
-"tip": "Latest 1 Dec 2026 by CIEE",
+"tip": "Latest 2 Dec 2026 by CIEE",
 "t": "1 note"
 },
 {
@@ -2981,180 +2904,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
-]
-}
-]
-},
-{
-"id": "PX510",
-"cls": "",
-"cells": [
-{
-"k": "pax",
-"name": "Omar Ramadan",
-"sub": "#12189 Withdrawal",
-"w": "32px",
-"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-pink-100 text-pink-700"
-},
-{
-"k": "fc",
-"fc": "email",
-"ty": "phone",
-"lab": "Copy Email omar.ramadan@mail.com",
-"v": "omar.ramadan@mail.com",
-"tags": [],
-"pcls": "",
-"copy": true
-},
-{
-"k": "fc",
-"fc": "phone",
-"ty": "phone",
-"lab": "Copy Phone Number +20 1048370346",
-"v": "+20 1048370346",
-"tags": [],
-"pcls": "",
-"copy": true
-},
-{
-"k": "fc",
-"fc": "assigned",
-"ty": "single",
-"lab": "Edit Assigned to",
-"v": "EM Ehab Mutaweaa",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "partner",
-"ty": "single",
-"lab": "Edit Partner",
-"v": "C CIEE",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "stage",
-"ty": "single",
-"lab": "Edit Stage",
-"v": "Profile",
-"tags": [
-"Profile"
-],
-"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
-"copy": false
-},
-{
-"k": "txt",
-"t": "12 Nov 2026",
-"cls": "cell"
-},
-{
-"k": "notes",
-"t": "Add",
-"tip": ""
-},
-{
-"k": "dash",
-"t": "–"
-},
-{
-"k": "txt",
-"t": "25 Sept 2026",
-"cls": "cell"
-},
-{
-"k": "fc",
-"fc": "labels",
-"ty": "multi",
-"lab": "Edit Labels",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "inv",
-"tip": "Paid · $2,878",
-"t": "$2,878"
-},
-{
-"k": "pill",
-"t": "01 Jun 2027 – 30 Sep 2027",
-"cls": "pill !h-7 bg-red-100 text-red-600 hover:ring-2 hover:ring-red-200 whitespace-nowrap"
-},
-{
-"k": "flight",
-"id": "PX510",
-"w": "arr",
-"fl": {
-"no": "UA 1510",
-"air": "Istanbul Airport (IST)",
-"date": "2027-05-30",
-"time": "12:30"
-}
-},
-{
-"k": "flight",
-"id": "PX510",
-"w": "ret",
-"fl": {
-"no": "AA 2510",
-"air": "Cairo International (CAI)",
-"date": "2027-09-30",
-"time": "14:00"
-}
-},
-{
-"k": "pl",
-"t": "Approved",
-"tip": "",
-"cls": "pill !h-7 bg-green-100 text-green-700 cursor-default"
-},
-{
-"k": "muted",
-"t": "Not started",
-"cls": "text-grey-600 text-sm"
-},
-{
-"k": "two",
-"a": "Yesterday",
-"b": "Note added",
-"cls": "cell text-grey-900",
-"cb": "sub2"
-},
-{
-"k": "app",
-"a": "Application 55% answered, status Under Review — change"
-},
-{
-"k": "doc",
-"a": "Passport: Not uploaded. Show details",
-"tip": "Not uploaded"
-},
-{
-"k": "doc",
-"a": "Photo: Approved. Show details",
-"tip": "Approved · 13 Nov 2026"
-},
-{
-"k": "acts",
-"a": [
-"Preview",
-"Delete"
-],
-"act": [
-"pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -3223,13 +2977,18 @@
 "copy": false
 },
 {
+"k": "raw",
+"t": "Active",
+"html": "<button type=\"button\" class=\"pst-tag is-g\" data-act=\"pstMenu\" data-id=\"PX520\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Active. Change status\" title=\"Status in Travel in Turkey\"><i aria-hidden=\"true\"></i><span>Active</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"currentColor\" style=\"transform:rotate(-90deg);\" data-ic=\"chevron\" aria-hidden=\"true\"><path"
+},
+{
 "k": "txt",
 "t": "22 Nov 2026",
 "cls": "cell"
 },
 {
 "k": "inv",
-"tip": "Latest 7 Dec 2026 by Ehab Mutaweaa",
+"tip": "Latest 8 Dec 2026 by Ehab Mutaweaa",
 "t": "2 notes"
 },
 {
@@ -3299,7 +3058,7 @@
 },
 {
 "k": "app",
-"a": "Application 18% answered, status Under Review — change"
+"a": "Application 18% answered, status Approve — change"
 },
 {
 "k": "doc",
@@ -3315,180 +3074,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
-]
-}
-]
-},
-{
-"id": "PX570",
-"cls": "",
-"cells": [
-{
-"k": "pax",
-"name": "Omar Hamdy",
-"sub": "#12129 Canceled",
-"w": "32px",
-"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-primary-100 text-primary-1000"
-},
-{
-"k": "fc",
-"fc": "email",
-"ty": "phone",
-"lab": "Copy Email omar.hamdy@mail.com",
-"v": "omar.hamdy@mail.com",
-"tags": [],
-"pcls": "",
-"copy": true
-},
-{
-"k": "fc",
-"fc": "phone",
-"ty": "phone",
-"lab": "Copy Phone Number +20 1048845486",
-"v": "+20 1048845486",
-"tags": [],
-"pcls": "",
-"copy": true
-},
-{
-"k": "fc",
-"fc": "assigned",
-"ty": "single",
-"lab": "Edit Assigned to",
-"v": "SM Saad Mohamed",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "partner",
-"ty": "single",
-"lab": "Edit Partner",
-"v": "TG Travel Gates",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "stage",
-"ty": "single",
-"lab": "Edit Stage",
-"v": "Profile",
-"tags": [
-"Profile"
-],
-"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
-"copy": false
-},
-{
-"k": "txt",
-"t": "12 Nov 2026",
-"cls": "cell"
-},
-{
-"k": "notes",
-"t": "Add",
-"tip": ""
-},
-{
-"k": "dash",
-"t": "–"
-},
-{
-"k": "txt",
-"t": "15 Oct 2026",
-"cls": "cell"
-},
-{
-"k": "fc",
-"fc": "labels",
-"ty": "multi",
-"lab": "Edit Labels",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "inv",
-"tip": "Paid · $2,878",
-"t": "$2,878"
-},
-{
-"k": "pill",
-"t": "01 Jun 2027 – 30 Sep 2027",
-"cls": "pill !h-7 bg-green-100 text-green-700 hover:ring-2 hover:ring-green-200 whitespace-nowrap"
-},
-{
-"k": "flight",
-"id": "PX570",
-"w": "arr",
-"fl": {
-"no": "UA 1570",
-"air": "Istanbul Airport (IST)",
-"date": "2027-05-30",
-"time": "16:30"
-}
-},
-{
-"k": "flight",
-"id": "PX570",
-"w": "ret",
-"fl": {
-"no": "AA 2570",
-"air": "Cairo International (CAI)",
-"date": "2027-09-30",
-"time": "14:00"
-}
-},
-{
-"k": "pl",
-"t": "Approved",
-"tip": "",
-"cls": "pill !h-7 bg-green-100 text-green-700 cursor-default"
-},
-{
-"k": "muted",
-"t": "Not started",
-"cls": "text-grey-600 text-sm"
-},
-{
-"k": "two",
-"a": "6 days ago",
-"b": "Note added",
-"cls": "cell text-grey-900",
-"cb": "sub2"
-},
-{
-"k": "app",
-"a": "Application 36% answered, status Approve — change"
-},
-{
-"k": "doc",
-"a": "Passport: Pending. Show details",
-"tip": "Pending"
-},
-{
-"k": "doc",
-"a": "Photo: Not uploaded. Show details",
-"tip": "Not uploaded"
-},
-{
-"k": "acts",
-"a": [
-"Preview",
-"Delete"
-],
-"act": [
-"pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -3557,13 +3147,18 @@
 "copy": false
 },
 {
+"k": "raw",
+"t": "Active",
+"html": "<button type=\"button\" class=\"pst-tag is-g\" data-act=\"pstMenu\" data-id=\"PX620\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Active. Change status\" title=\"Status in Travel in Turkey\"><i aria-hidden=\"true\"></i><span>Active</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"currentColor\" style=\"transform:rotate(-90deg);\" data-ic=\"chevron\" aria-hidden=\"true\"><path"
+},
+{
 "k": "txt",
 "t": "22 Nov 2026",
 "cls": "cell"
 },
 {
 "k": "inv",
-"tip": "Latest 2 Dec 2026 by Global Bridge",
+"tip": "Latest 3 Dec 2026 by Global Bridge",
 "t": "1 note"
 },
 {
@@ -3633,7 +3228,7 @@
 },
 {
 "k": "app",
-"a": "Application 55% answered, status Under Review — change"
+"a": "Application 55% answered, status Approve — change"
 },
 {
 "k": "doc",
@@ -3649,11 +3244,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -3722,13 +3317,18 @@
 "copy": false
 },
 {
+"k": "raw",
+"t": "Active",
+"html": "<button type=\"button\" class=\"pst-tag is-g\" data-act=\"pstMenu\" data-id=\"PX630\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Active. Change status\" title=\"Status in Travel in Turkey\"><i aria-hidden=\"true\"></i><span>Active</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"currentColor\" style=\"transform:rotate(-90deg);\" data-ic=\"chevron\" aria-hidden=\"true\"><path"
+},
+{
 "k": "txt",
 "t": "12 Nov 2026",
 "cls": "cell"
 },
 {
 "k": "inv",
-"tip": "Latest 3 Dec 2026 by Aya Alaa",
+"tip": "Latest 4 Dec 2026 by Aya Alaa",
 "t": "2 notes"
 },
 {
@@ -3818,11 +3418,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -3891,13 +3491,18 @@
 "copy": false
 },
 {
+"k": "raw",
+"t": "Active",
+"html": "<button type=\"button\" class=\"pst-tag is-g\" data-act=\"pstMenu\" data-id=\"PX670\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Active. Change status\" title=\"Status in Travel in Turkey\"><i aria-hidden=\"true\"></i><span>Active</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"currentColor\" style=\"transform:rotate(-90deg);\" data-ic=\"chevron\" aria-hidden=\"true\"><path"
+},
+{
 "k": "txt",
 "t": "12 Nov 2026",
 "cls": "cell"
 },
 {
 "k": "inv",
-"tip": "Latest 7 Dec 2026 by Ahmad Al-Mashaikh",
+"tip": "Latest 8 Dec 2026 by Ahmad Al-Mashaikh",
 "t": "2 notes"
 },
 {
@@ -3936,7 +3541,7 @@
 "fl": {
 "no": "UA 1670",
 "air": "Orlando International (MCO)",
-"date": "2027-01-26",
+"date": "2027-01-27",
 "time": "18:30"
 }
 },
@@ -3982,11 +3587,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -4055,13 +3660,18 @@
 "copy": false
 },
 {
+"k": "raw",
+"t": "Active",
+"html": "<button type=\"button\" class=\"pst-tag is-g\" data-act=\"pstMenu\" data-id=\"PX680\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Active. Change status\" title=\"Status in Travel in Turkey\"><i aria-hidden=\"true\"></i><span>Active</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"currentColor\" style=\"transform:rotate(-90deg);\" data-ic=\"chevron\" aria-hidden=\"true\"><path"
+},
+{
 "k": "txt",
 "t": "22 Nov 2026",
 "cls": "cell"
 },
 {
 "k": "inv",
-"tip": "Latest 30 Nov 2026 by Elif Campus German",
+"tip": "Latest 1 Dec 2026 by Elif Campus German",
 "t": "1 note"
 },
 {
@@ -4131,7 +3741,7 @@
 },
 {
 "k": "app",
-"a": "Application 36% answered, status Approve — change"
+"a": "Application 36% answered, status Under Review — change"
 },
 {
 "k": "doc",
@@ -4147,11 +3757,11 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
 ]
 }
 ]
@@ -4218,6 +3828,11 @@
 ],
 "pcls": "pill !h-7 bg-primary-100 text-primary-1000",
 "copy": false
+},
+{
+"k": "raw",
+"t": "Active",
+"html": "<button type=\"button\" class=\"pst-tag is-g\" data-act=\"pstMenu\" data-id=\"PX720\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Active. Change status\" title=\"Status in Travel in Turkey\"><i aria-hidden=\"true\"></i><span>Active</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"currentColor\" style=\"transform:rotate(-90deg);\" data-ic=\"chevron\" aria-hidden=\"true\"><path"
 },
 {
 "k": "txt",
@@ -4301,7 +3916,7 @@
 },
 {
 "k": "app",
-"a": "Application 91% answered, status Return — change"
+"a": "Application 91% answered, status In progress — change"
 },
 {
 "k": "doc",
@@ -4317,37 +3932,562 @@
 "k": "acts",
 "a": [
 "Preview",
-"Delete"
+"More actions"
 ],
 "act": [
 "pvOpen",
-"rowDel"
+"pstRow"
+]
+}
+]
+},
+{
+"id": "PX730",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Rana Nabil",
+"sub": "#11969",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-blue-100 text-blue-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email rana.nabil@mail.com",
+"v": "rana.nabil@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1050112526",
+"v": "+20 1050112526",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "Ahmad Al-Mashaikh",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "TG Travel Gates",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "raw",
+"t": "Active",
+"html": "<button type=\"button\" class=\"pst-tag is-g\" data-act=\"pstMenu\" data-id=\"PX730\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Active. Change status\" title=\"Status in Travel in Turkey\"><i aria-hidden=\"true\"></i><span>Active</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"currentColor\" style=\"transform:rotate(-90deg);\" data-ic=\"chevron\" aria-hidden=\"true\"><path"
+},
+{
+"k": "txt",
+"t": "12 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "notes",
+"t": "Add",
+"tip": ""
+},
+{
+"k": "dash",
+"t": "–"
+},
+{
+"k": "txt",
+"t": "15 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Returning",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Unpaid · $2,878 due",
+"t": "$2,878"
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
+},
+{
+"k": "flight",
+"id": "PX730",
+"w": "arr",
+"fl": {
+"no": "UA 1730",
+"air": "Orlando International (MCO)",
+"date": "2027-05-29",
+"time": "08:30"
+}
+},
+{
+"k": "flight",
+"id": "PX730",
+"w": "ret",
+"fl": null
+},
+{
+"k": "pl",
+"t": "Rejected",
+"tip": "All 3 placements were rejected",
+"cls": "pill !h-7 gap-1 bg-red-100 text-red-600 pl-pill"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "6 days ago",
+"b": "Document uploaded",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 55% answered, status Under Review — change"
+},
+{
+"k": "doc",
+"a": "Passport: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 13 Nov 2026"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"More actions"
+],
+"act": [
+"pvOpen",
+"pstRow"
+]
+}
+]
+},
+{
+"id": "PX780",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Omar Helmy",
+"sub": "#11919",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-teal-100 text-teal-700"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email omar.helmy@mail.com",
+"v": "omar.helmy@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1050508476",
+"v": "+20 1050508476",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "SM Saad Mohamed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "GB Global Bridge",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "raw",
+"t": "Active",
+"html": "<button type=\"button\" class=\"pst-tag is-g\" data-act=\"pstMenu\" data-id=\"PX780\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Active. Change status\" title=\"Status in Travel in Turkey\"><i aria-hidden=\"true\"></i><span>Active</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"currentColor\" style=\"transform:rotate(-90deg);\" data-ic=\"chevron\" aria-hidden=\"true\"><path"
+},
+{
+"k": "txt",
+"t": "22 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "inv",
+"tip": "Latest 8 Dec 2026 by Aya Alaa",
+"t": "2 notes"
+},
+{
+"k": "txt",
+"t": "CIEE",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "05 Oct 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Paid · $2,878",
+"t": "$2,878"
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-green-100 text-green-700 hover:ring-2 hover:ring-green-200 whitespace-nowrap"
+},
+{
+"k": "flight",
+"id": "PX780",
+"w": "arr",
+"fl": {
+"no": "TK 1780",
+"air": "Istanbul Airport (IST)",
+"date": "2027-05-30",
+"time": "16:00"
+}
+},
+{
+"k": "flight",
+"id": "PX780",
+"w": "ret",
+"fl": {
+"no": "MS 2780",
+"air": "Cairo International (CAI)",
+"date": "2027-09-30",
+"time": "08:00"
+}
+},
+{
+"k": "pl",
+"t": "Approved",
+"tip": "",
+"cls": "pill !h-7 bg-green-100 text-green-700 cursor-default"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "3 days ago",
+"b": "Stage changed to Profile",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 73% answered, status Under Review — change"
+},
+{
+"k": "doc",
+"a": "Passport: Notified. Show details",
+"tip": "Notified"
+},
+{
+"k": "doc",
+"a": "Photo: Approved. Show details",
+"tip": "Approved · 13 Nov 2026"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"More actions"
+],
+"act": [
+"pvOpen",
+"pstRow"
+]
+}
+]
+},
+{
+"id": "PX830",
+"cls": "",
+"cells": [
+{
+"k": "pax",
+"name": "Yara Ramadan",
+"sub": "#11869",
+"w": "32px",
+"tone": "inline-flex items-center justify-center rounded-full font-semibold shrink-0 bg-secondary-100 text-secondary-1100"
+},
+{
+"k": "fc",
+"fc": "email",
+"ty": "phone",
+"lab": "Copy Email yara.ramadan@mail.com",
+"v": "yara.ramadan@mail.com",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "phone",
+"ty": "phone",
+"lab": "Copy Phone Number +20 1050904426",
+"v": "+20 1050904426",
+"tags": [],
+"pcls": "",
+"copy": true
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "partner",
+"ty": "single",
+"lab": "Edit Partner",
+"v": "C CIEE",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "fc",
+"fc": "stage",
+"ty": "single",
+"lab": "Edit Stage",
+"v": "Profile",
+"tags": [
+"Profile"
+],
+"pcls": "pill !h-7 bg-primary-100 text-primary-1000",
+"copy": false
+},
+{
+"k": "raw",
+"t": "Active",
+"html": "<button type=\"button\" class=\"pst-tag is-g\" data-act=\"pstMenu\" data-id=\"PX830\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Participant status: Active. Change status\" title=\"Status in Travel in Turkey\"><i aria-hidden=\"true\"></i><span>Active</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"currentColor\" style=\"transform:rotate(-90deg);\" data-ic=\"chevron\" aria-hidden=\"true\"><path"
+},
+{
+"k": "txt",
+"t": "12 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "inv",
+"tip": "Latest 2 Dec 2026 by CIEE",
+"t": "1 note"
+},
+{
+"k": "dash",
+"t": "–"
+},
+{
+"k": "txt",
+"t": "25 Sept 2026",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "labels",
+"ty": "multi",
+"lab": "Edit Labels",
+"v": "Docs missing",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "inv",
+"tip": "Create invoice",
+"t": ""
+},
+{
+"k": "pill",
+"t": "01 Jun 2027 – 30 Sep 2027",
+"cls": "pill !h-7 bg-yellow-100 text-yellow-800 hover:ring-2 hover:ring-yellow-300 whitespace-nowrap"
+},
+{
+"k": "flight",
+"id": "PX830",
+"w": "arr",
+"fl": {
+"no": "UA 1830",
+"air": "Chicago O’Hare (ORD)",
+"date": "2027-05-28",
+"time": "10:30"
+}
+},
+{
+"k": "flight",
+"id": "PX830",
+"w": "ret",
+"fl": null
+},
+{
+"k": "pl",
+"t": "Waiting approval",
+"tip": "3 placements chosen — review and approve one",
+"cls": "pill !h-7 gap-1 bg-yellow-100 text-yellow-800 pl-pill"
+},
+{
+"k": "muted",
+"t": "Not started",
+"cls": "text-grey-600 text-sm"
+},
+{
+"k": "two",
+"a": "Yesterday",
+"b": "Passport approved",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "app",
+"a": "Application 91% answered, status Under Review — change"
+},
+{
+"k": "doc",
+"a": "Passport: Not uploaded. Show details",
+"tip": "Not uploaded"
+},
+{
+"k": "doc",
+"a": "Photo: Pending. Show details",
+"tip": "Pending"
+},
+{
+"k": "acts",
+"a": [
+"Preview",
+"More actions"
+],
+"act": [
+"pvOpen",
+"pstRow"
 ]
 }
 ]
 }
 ],
-"pager": "Showing 1-25 of 102 25 per page Go to page 1 2 … 5",
+"pager": "Showing 1-25 of 94 25 per page Go to page 1 2 … 4",
 "btns": [],
 "tabs": [
 {
-"t": "Profile 102",
+"t": "Profile 94",
 "on": true
 },
 {
-"t": "Ticket 72",
+"t": "Ticket 66",
 "on": false
 },
 {
-"t": "Interview 54",
+"t": "Interview 49",
 "on": false
 },
 {
-"t": "Visa 42",
+"t": "Visa 35",
 "on": false
 },
 {
-"t": "Travel 30",
+"t": "Travel 18",
+"on": false
+},
+{
+"t": "Completed 6",
+"on": false
+},
+{
+"t": "Exited 19",
+"on": false
+},
+{
+"t": "Archived 13",
 "on": false
 }
 ]

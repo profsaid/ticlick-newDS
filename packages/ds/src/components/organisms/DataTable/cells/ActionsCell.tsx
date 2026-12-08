@@ -2,7 +2,7 @@ import { Icon } from '@/components/atoms/Icon';
 import { Tooltip } from '@/components/atoms/Tooltip';
 
 export interface ActionsCellProps {
-  /** Which buttons: `full` Edit · Delete · View (`actions`) · `delete-view` (`actDV`) · `program` Duplicate · Edit · Delete with tooltips (`actProg`) · `preview` Preview · Delete (`actPax`) · `follow` Mark resolved · View · Delete (Follow-ups), with an Upload button when `upload`. */
+  /** Which buttons: `full` Edit · Delete · View (`actions`) · `delete-view` (`actDV`) · `program` Duplicate · Edit · Delete with tooltips (`actProg`) · `preview` Preview · More ⋮ (`actPax`, v1.1.0: the trash icon moved into the Exited status menu) · `follow` Mark resolved · View · Delete (Follow-ups), with an Upload button when `upload`. */
   variant?: 'full' | 'delete-view' | 'program' | 'preview' | 'follow';
   /** `preview` only: the Documents view adds an Upload button. */
   upload?: boolean;
@@ -11,6 +11,10 @@ export interface ActionsCellProps {
   onView?: () => void;
   onDuplicate?: () => void;
   onUpload?: () => void;
+  /** `preview`: the ⋮ button was pressed (`pstRow`). Gets the button, so a menu can anchor to it. */
+  onMore?: (anchor: HTMLButtonElement) => void;
+  /** `preview`: the ⋮ menu is open (`aria-expanded`). */
+  moreOpen?: boolean;
 }
 
 const GREY = 'var(--c-grey-800)';
@@ -19,7 +23,7 @@ const ICON_BTN = 'p-1 rounded hover:bg-primary-100';
 const DEL_BTN = 'p-1 rounded hover:bg-red-100';
 
 /** Actions column cell (prototype `actions`, `actDV`, `actProg`, `actPax`): the last, sticky column. Icons are grey and darken on row hover; Delete goes red. */
-export function ActionsCell({ variant = 'full', upload = false, onEdit, onDelete, onView, onDuplicate, onUpload }: ActionsCellProps) {
+export function ActionsCell({ variant = 'full', upload = false, onEdit, onDelete, onView, onDuplicate, onUpload, onMore, moreOpen = false }: ActionsCellProps) {
   if (variant === 'follow') {
     return (
       <div className="flex items-center gap-2">
@@ -57,7 +61,7 @@ export function ActionsCell({ variant = 'full', upload = false, onEdit, onDelete
           </Tooltip>
         ) : null}
         <button className={ICON_BTN} aria-label="Preview" onClick={onView}><Icon name="v:eye" size={20} color={GREY} /></button>
-        <button className={DEL_BTN} aria-label="Delete" onClick={onDelete}><Icon name="v:trash" size={20} color={RED} /></button>
+        <button type="button" className={`${ICON_BTN} text-grey-800`} aria-label="More actions" title="More actions" aria-haspopup="menu" aria-expanded={moreOpen} onClick={(e) => onMore?.(e.currentTarget)}><Icon name="v:kebab" size={20} /></button>
       </div>
     );
   }

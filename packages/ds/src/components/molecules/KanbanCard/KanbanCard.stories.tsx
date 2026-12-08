@@ -22,7 +22,9 @@ export const AllStepsDone: Story = { args: { stage: 'Travel', steps: ['Pre-depar
 export const Selected: Story = { args: { selected: true } };
 /** Unassigned, no partner: dashed "+" circle. */
 export const Unassigned: Story = { args: { assigned: undefined, partner: undefined, stage: 'Profile', steps: ['Application form', 'Passport copy', 'Photo'], done: 0 } };
-/** Withdrawn participant: red status at the top right. */
-export const Withdrawal: Story = { args: { status: 'Withdrawal', stage: 'Interview', steps: ['Interview booked', 'Interview passed'], done: 1 } };
-/** Other participant status. */
-export const OtherStatus: Story = { args: { status: 'On hold', stage: 'Ticket', steps: ['Flight booked', 'Ticket uploaded'], done: 1 } };
+/** Withdrawal request waiting (v1.1.0): the orange "Withdrawal requested" pill at the top right. */
+export const WithdrawalRequested: Story = { args: { withdrawalRequested: true, stage: 'Interview', steps: ['Interview booked', 'Interview passed'], done: 1 } };
+/** Completed participant (not shown on the board; the pill is blue). */
+export const Completed: Story = { args: { status: 'Completed', stage: 'Ticket', steps: ['Flight booked', 'Ticket uploaded'], done: 1 } };
+/** Exited participant (not shown on the board; the pill is red with the reason). */
+export const Exited: Story = { args: { status: 'Exited', exit: { reason: 'withdrawn', sub: 'Stopped responding' }, stage: 'Ticket', steps: ['Flight booked', 'Ticket uploaded'], done: 1 } };

@@ -1,0 +1,20 @@
+// Page `Accounting` — one component per state; ../routes.tsx says which one each route renders.
+import { useState } from 'react';
+import { ListPage } from '@/components/templates/ListPage';
+import { Tabs } from '@/components/molecules/Tabs';
+import { FixtureTable } from '@crm/shared/table/TablePage';
+import type { ResourceKey } from '@crm/data';
+
+const TABS = [{ label: 'Invoices' }, { label: 'Payments' }, { label: 'Products' }];
+const PAGES: Record<string, { f: ResourceKey; add: string; exp: boolean }> = { Invoices: { f: 'accounting__invoices', add: 'Add Invoice', exp: true }, Payments: { f: 'accounting__payments', add: 'Add Payment', exp: true }, Products: { f: 'accounting__products', add: 'Add Product', exp: false } };
+const Page = ({ tab: first }: { tab: string }) => {
+  const [tab, setTab] = useState(first);
+  return <ListPage route="accounting" tabs={<Tabs tabs={TABS} value={tab} onChange={setTab} />}><FixtureTable key={tab} fixture={PAGES[tab].f} add={PAGES[tab].add} exportBtn={PAGES[tab].exp} /></ListPage>;
+};
+
+/** `#accounting` — `pgAccounting`, Invoices tab. */
+export const Invoices = () => <Page tab="Invoices" />;
+/** Payments tab. */
+export const Payments = () => <Page tab="Payments" />;
+/** Products tab. */
+export const Products = () => <Page tab="Products" />;

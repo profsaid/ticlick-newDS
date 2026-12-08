@@ -1,48 +1,20 @@
-# Ticlick — new design system (from prototype v1.0.0)
+# Ticlick CRM — Production
 
-Every element of the approved Ticlick CRM prototype **v1.0.0** as a typed React component, documented in Storybook, and checked story by story against the prototype.
+The reference the developers build the Ticlick CRM from: the design system, the sample data and the CRM app in one repo. Every new feature is added here.
 
-- Source of truth: prototype v1.0.0 — repo `profsaid/ticlick-programs`, tag `v1.0.0` (commit 68fa731), live at ticlick-programs0.saeed.design. A copy is in `scripts/ref/proto-src.html`.
-- **Frozen at v1.0.0:** the Table system (`organisms/DataTable`, `TableToolbar`, `BulkActionBar`, `FilterPanel`, `ColumnFilterPopover`, `SavedViewsMenu`, `ColumnSettingsDrawer`, `CustomColumnDrawer`, `DataTable/cells`) and the Side Profile (`organisms/SideProfile`). They copy v1.0.0 exactly; changes need Saeed's approval and a new version.
-- Decisions: React components written from scratch · one library (the embedded Study Abroad app's generic components are replaced by this library's; only its 31 domain components are added) · English, LTR, light mode only.
-
-## Run
+| Workspace | What |
+|---|---|
+| [`apps/crm`](apps/crm) | **`@ticlick/crm`** — the Production app: every screen of the CRM, same routes as the prototype, a data layer on sample data |
+| [`packages/ds`](packages/ds) | **`@ticlick/ds`** — the design system: every element of the approved prototype as a React component, in Storybook, checked against the prototype |
+| [`packages/mocks`](packages/mocks) | **`@ticlick/mocks`** — sample data, one JSON file per resource |
 
 ```bash
 npm install
-npm run storybook          # http://localhost:6006
-npm run build-storybook    # static site in storybook-static/
-npm run build              # library build in dist/
+npm run dev          # the app → http://localhost:5173/#leads
+npm run storybook    # components + page stories → http://localhost:6006
+npm run check        # import rules, types, builds — run before every commit
 ```
 
-## What is inside
+How it fits together, the rules, and how to add a feature: **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
 
-| Folder | What |
-|---|---|
-| `src/components/atoms` · `molecules` · `organisms` · `templates` · `study-abroad` | the components, one folder each: `<Name>.tsx`, `<Name>.stories.tsx`, `index.ts` |
-| `src/pages` | one story per prototype route, composed only from the components (fixtures = the prototype's own sample data) |
-| `src/foundations` | Colors, Typography, Spacing, Radii, Icons |
-| `src/styles` | `tokens.css` (palette + `--raw-*` values that have no token yet), `prototype.css` (the prototype stylesheet, colours tokenised) — both generated, don't edit |
-| `src/icons/registry.json` | 311 icons drawn by the prototype's own icon functions; use `<Icon name="v:add" />` |
-| `docs/INVENTORY.md` | the component list (204 components, 11 batches) |
-| `docs/BUILD-GUIDE.md` · `docs/AGENT-BRIEF.md` | how a component is made and checked |
-| `docs/compare/` | every visual check: story, prototype expression, mismatch %, note |
-| `docs/gaps/` | what is missing or unclear, per batch — never filled with invented design |
-| `docs/COVERAGE.md` | totals and pass rate |
-
-## Tokens
-
-`--c-<palette>` = the prototype's Tailwind palette (primary, secondary, grey, status colours …). `--raw-<hex>` = a colour the prototype uses that has no design-system name yet (decision S4); they are listed on Foundations › Colors. No component contains a hex value.
-
-## Checking a component against the prototype
-
-```bash
-python3 scripts/proto-offline.py scripts/ref/proto-src.html          # once: offline copy of the prototype
-npx storybook build -o storybook-static --quiet
-python3 -I scripts/compare.py --story atoms-button--primary \
-  --proto "\`<button class=\"btn btn-p h-10 px-4\">\${ic('add',20)}Add Leads</button>\`" --out out/compare/button
-python3 -I scripts/recompare.py docs/compare/batch-1a.json            # re-run a whole batch
-./scripts/verify-all.sh                                               # everything + docs/COVERAGE.md
-```
-
-Pass = same size and ≤ 2 % of pixels different.
+English UI, LTR, light mode only. Source of truth for the design: the approved HTML prototype (`profsaid/ticlick-programs`).

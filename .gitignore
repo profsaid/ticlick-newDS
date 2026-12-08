@@ -2,6 +2,6 @@
 dist
 node_modules
 out
-scripts/ref/proto-offline.html
-scripts/ref/tw.css
 storybook-static*
+packages/ds/scripts/ref/proto-offline.html
+packages/ds/scripts/ref/tw.css

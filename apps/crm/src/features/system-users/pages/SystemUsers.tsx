@@ -1,0 +1,20 @@
+// Page `SystemUsers` — one component per state; ../routes.tsx says which one each route renders.
+import { useState } from 'react';
+import { ListPage } from '@/components/templates/ListPage';
+import { Tabs } from '@/components/molecules/Tabs';
+import { FixtureTable } from '@crm/shared/table/TablePage';
+import type { ResourceKey } from '@crm/data';
+
+const TABS = [{ label: 'Staff', count: 19 }, { label: 'Partners', count: 2 }, { label: 'Roles & Permissions' }];
+const PAGES: Record<string, { f: ResourceKey; add: string }> = { Staff: { f: 'system-users__staff', add: 'Add User' }, Partners: { f: 'system-users__partners', add: 'Add Partner' }, 'Roles & Permissions': { f: 'system-users__roles', add: 'Add Role' } };
+const Page = ({ tab: first }: { tab: string }) => {
+  const [tab, setTab] = useState(first);
+  return <ListPage route="system-users" tabs={<Tabs tabs={TABS} value={tab} onChange={setTab} />}><FixtureTable key={tab} fixture={PAGES[tab].f} add={PAGES[tab].add} /></ListPage>;
+};
+
+/** `#system-users` — `pgSysUsers`, Staff tab (19 users). */
+export const Staff = () => <Page tab="Staff" />;
+/** Partners tab. */
+export const Partners = () => <Page tab="Partners" />;
+/** Roles & Permissions tab. */
+export const RolesAndPermissions = () => <Page tab="Roles & Permissions" />;

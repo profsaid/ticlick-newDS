@@ -1,0 +1,14 @@
+/* Table toolbar fit (prototype v1.2.0, note 2 of Ask Tia): the toolbar never wraps. When it runs out of room it compacts in steps (TableToolbar measures and sets data-cmp):
+   1 search folds to its icon (opens on click or "/") · 2 Group by / Saved Views show only their icon · 3 Filter and the buttons on the right show only their icon.
+   Same rules as the prototype's `#page .tbx` block, colours tokenised. */
+.tbx{flex-wrap:nowrap!important}
+.tbx>.ml-auto{flex-wrap:nowrap!important}
+.tbx[data-cmp] .tbx-s:not(.tbx-on){flex:none;min-width:0;max-width:none}
+.tbx[data-cmp] .tbx-s:not(.tbx-on)>span{flex:none;width:40px;padding:0;justify-content:center;cursor:pointer;position:relative}
+.tbx[data-cmp] .tbx-s:not(.tbx-on)>span>:not(svg){position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.tbx[data-cmp] .tbx-s:not(.tbx-on)>span:hover{background:var(--c-primary-100)}
+.tbx[data-cmp] .tbx-s.tbx-on{min-width:220px}
+.tbx[data-cmp="2"] [data-act=grpMenu],.tbx[data-cmp="3"] [data-act=grpMenu],
+.tbx[data-cmp="2"] button[data-act=savedViews],.tbx[data-cmp="3"] button[data-act=savedViews]{font-size:0;gap:0;width:40px;padding:0;justify-content:center}
+.tbx[data-cmp="2"] button[data-act=savedViews]>span,.tbx[data-cmp="3"] button[data-act=savedViews]>span{display:none}
+.tbx[data-cmp="3"] [data-act=filterMenu],.tbx[data-cmp="3"]>.ml-auto .btn{font-size:0;gap:4px;min-width:40px;padding:0 10px;justify-content:center}

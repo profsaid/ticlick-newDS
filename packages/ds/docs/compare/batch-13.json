@@ -1,0 +1,432 @@
+[
+ {
+  "story": "organisms-tabletoolbar--fit-full",
+  "setup": "location.hash='#leads';setTimeout(()=>{document.getElementById('tia').style.visibility='hidden'},600)",
+  "protoSel": "#page .tbx",
+  "storySel": ".tbx",
+  "width": 1285,
+  "wait": 1500,
+  "note": "",
+  "mismatch": 0.0
+ },
+ {
+  "story": "organisms-tabletoolbar--fit-step-1-search-folded",
+  "setup": "__TIA.open();setTimeout(()=>{document.getElementById('tia').style.visibility='hidden'},600)",
+  "protoSel": "#page .tbx",
+  "storySel": ".tbx",
+  "width": 1285,
+  "wait": 1500,
+  "note": "",
+  "mismatch": 0.0
+ },
+ {
+  "story": "organisms-tabletoolbar--fit-step-2-group-and-views-icons",
+  "setup": "__TIA.open();setTimeout(()=>{document.getElementById('tia').style.visibility='hidden'},600)",
+  "protoSel": "#page .tbx",
+  "storySel": ".tbx",
+  "width": 1060,
+  "wait": 1500,
+  "note": "",
+  "mismatch": 0.0
+ },
+ {
+  "story": "organisms-tabletoolbar--fit-step-3-filter-and-actions-icons",
+  "setup": "__TIA.open();document.querySelector('#page .tbx').style.cssText='width:500px;flex:none';setTimeout(()=>{document.getElementById('tia').style.visibility='hidden'},600)",
+  "protoSel": "#page .tbx",
+  "storySel": ".tbx",
+  "width": 1285,
+  "wait": 1500,
+  "note": "Level 3 reached by fixing the toolbar to 500 px: the prototype below ~760 px viewport stretches the right group (a narrow-screen rule outside this diff).",
+  "mismatch": 0.0
+ },
+ {
+  "story": "organisms-tabletoolbar--fit-search-open",
+  "setup": "__TIA.open();const i=document.querySelector('#page .tbx input');i.focus();i.value='omar';i.dispatchEvent(new Event('input',{bubbles:true}));setTimeout(()=>{document.activeElement.blur()},300);setTimeout(()=>{document.getElementById('tia').style.visibility='hidden'},600)",
+  "protoSel": "#page .tbx",
+  "storySel": ".tbx",
+  "width": 1060,
+  "wait": 1500,
+  "note": "",
+  "mismatch": 0.0
+ },
+ {
+  "story": "organisms-tabletoolbar--fit-list-step-1",
+  "setup": "location.hash='#programs';setTimeout(()=>{__TIA.open()},1200);setTimeout(()=>{document.getElementById('tia').style.visibility='hidden'},600)",
+  "protoSel": "#page .tbx",
+  "storySel": ".tbx",
+  "width": 1060,
+  "wait": 1800,
+  "note": "",
+  "mismatch": 0.0
+ },
+ {
+  "story": "organisms-tabletoolbar--fit-participants-step-3",
+  "setup": "location.hash='#tracker';setTimeout(()=>{__TIA.open();document.querySelector('#page .tbx').style.cssText='width:500px;flex:none'},1200);setTimeout(()=>{document.getElementById('tia').style.visibility='hidden'},600)",
+  "protoSel": "#page .tbx",
+  "storySel": ".tbx",
+  "width": 1285,
+  "wait": 1800,
+  "note": "",
+  "mismatch": 0.0
+ },
+ {
+  "story": "organisms-asktia--greeting",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); __TIA.open();",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 1800,
+  "note": "",
+  "mismatch": 0.31
+ },
+ {
+  "story": "organisms-asktia--reduced-motion",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); __TIA.open();",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 1800,
+  "note": "",
+  "mismatch": 0.3
+ },
+ {
+  "story": "organisms-asktia--motion-on",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); __TIA.open();",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 1500,
+  "note": "",
+  "mismatch": 1.95
+ },
+ {
+  "story": "organisms-asktia--greeting-lead-context",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); navigate('lead/L0');setTimeout(()=>__TIA.open(),1500);",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 3200,
+  "note": "",
+  "mismatch": 0.31
+ },
+ {
+  "story": "organisms-asktia--greeting-selected-rows",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); location.hash='#leads';setTimeout(()=>{S.sel.leads=new Set(['L0','L1','L2']);render();__TIA.open()},1500);",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 3200,
+  "note": "",
+  "mismatch": 0.25
+ },
+ {
+  "story": "organisms-asktia--greeting-typing",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); __TIA.open();setTimeout(()=>{const q=document.getElementById('tiaQ');q.value='Which leads are Qualified?';q.dispatchEvent(new Event('input',{bubbles:true}))},500);",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 1800,
+  "note": "",
+  "mismatch": 0.44
+ },
+ {
+  "story": "organisms-asktia--busy-steps",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); __TIA.open();setTimeout(()=>__TIA.run('Summary for today'),400);",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 1250,
+  "note": "Prototype travelling light on the divider hidden (the story is pinned to reduced motion).",
+  "mismatch": 0.39
+ },
+ {
+  "story": "organisms-asktia--answer-steps-open",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); __TIA.open();setTimeout(()=>__TIA.run('Summary for today'),400);setTimeout(()=>document.querySelector('#tia .tx-stog').click(),4300);",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 5200,
+  "note": "",
+  "mismatch": 0.53
+ },
+ {
+  "story": "organisms-asktia--answer-summary",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); __TIA.open();setTimeout(()=>__TIA.run('Summary for today'),400);",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 5200,
+  "note": "",
+  "mismatch": 0.53
+ },
+ {
+  "story": "organisms-asktia--answer-lead-list",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); __TIA.open();setTimeout(()=>__TIA.run('Show qualified leads'),400);",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 5000,
+  "note": "",
+  "mismatch": 0.55
+ },
+ {
+  "story": "organisms-asktia--answer-overdue",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); __TIA.open();setTimeout(()=>__TIA.run('Overdue follow-ups'),400);",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 5000,
+  "note": "",
+  "mismatch": 0.52
+ },
+ {
+  "story": "organisms-asktia--answer-lead-record",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); navigate('lead/L0');setTimeout(()=>__TIA.open(),1500);setTimeout(()=>__TIA.run('Summarize this lead'),2200);",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 7000,
+  "note": "",
+  "mismatch": 0.51
+ },
+ {
+  "story": "organisms-asktia--answer-draft",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); navigate('lead/L0');setTimeout(()=>__TIA.open(),1500);setTimeout(()=>__TIA.run('Draft a follow-up'),2200);",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 7000,
+  "note": "",
+  "mismatch": 0.52
+ },
+ {
+  "story": "organisms-asktia--confirm-card",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); __TIA.open();setTimeout(()=>__TIA.run('Export to Excel'),400);",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 3200,
+  "note": "",
+  "mismatch": 0.42
+ },
+ {
+  "story": "organisms-asktia--confirm-card-note",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); navigate('lead/L0');setTimeout(()=>__TIA.open(),1500);setTimeout(()=>__TIA.run('Add a note'),2200);",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 6500,
+  "note": "",
+  "mismatch": 0.66
+ },
+ {
+  "story": "organisms-asktia--confirm-saving",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); navigate('lead/L0');setTimeout(()=>__TIA.open(),1500);setTimeout(()=>__TIA.run('Add a note'),2200);setTimeout(()=>{document.querySelector('#tia [data-ok]').click()},6000);",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 6400,
+  "note": "",
+  "mismatch": 0.76
+ },
+ {
+  "story": "organisms-asktia--success-undo",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); navigate('lead/L0');setTimeout(()=>__TIA.open(),1500);setTimeout(()=>__TIA.run('Add a note'),2200);setTimeout(()=>{document.querySelector('#tia [data-ok]').click()},6000);",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 8300,
+  "note": "",
+  "mismatch": 0.62
+ },
+ {
+  "story": "organisms-asktia--undone",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); navigate('lead/L0');setTimeout(()=>__TIA.open(),1500);setTimeout(()=>__TIA.run('Add a note'),2200);setTimeout(()=>{document.querySelector('#tia [data-ok]').click()},6000);setTimeout(()=>{document.querySelector('#tia .tx-done button').click()},8000);",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 8900,
+  "note": "",
+  "mismatch": 0.51
+ },
+ {
+  "story": "organisms-asktia--cancelled",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); navigate('lead/L0');setTimeout(()=>__TIA.open(),1500);setTimeout(()=>__TIA.run('Add a note'),2200);setTimeout(()=>{document.querySelector('#tia [data-no]').click()},6000);",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 6500,
+  "note": "",
+  "mismatch": 0.54
+ },
+ {
+  "story": "organisms-asktia--lead-form",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); __TIA.open();setTimeout(()=>__TIA.run('Add Lead'),400);",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 3200,
+  "note": "",
+  "mismatch": 0.42
+ },
+ {
+  "story": "organisms-asktia--lead-form-errors",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); __TIA.open();setTimeout(()=>__TIA.run('Add Lead'),400);setTimeout(()=>[...document.querySelectorAll('#tia button')].find(b=>b.textContent.trim()==='Continue').click(),3000);",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 3600,
+  "note": "",
+  "mismatch": 0.67
+ },
+ {
+  "story": "organisms-asktia--error-retry",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); __TIA.open();setTimeout(()=>__TIA.run('error'),400);",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 2500,
+  "note": "",
+  "mismatch": 0.31
+ },
+ {
+  "story": "organisms-asktia--stopped",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); __TIA.open();setTimeout(()=>__TIA.run('Summary for today'),400);setTimeout(()=>document.querySelector('#tia .tx-send').click(),1300);",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 2200,
+  "note": "",
+  "mismatch": 0.31
+ },
+ {
+  "story": "organisms-asktia--history",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); __TIA.open();setTimeout(()=>{document.querySelector('#tia [aria-label=\"Chat history\"]').click()},900);",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 1800,
+  "note": "",
+  "mismatch": 0.31
+ },
+ {
+  "story": "organisms-asktia--history-no-match",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); __TIA.open();setTimeout(()=>{document.querySelector('#tia [aria-label=\"Chat history\"]').click()},900);setTimeout(()=>{const q=document.querySelector('#tia [aria-label=\"Search chats\"]');q.value='zzz';q.dispatchEvent(new Event('input',{bubbles:true}))},1300);",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 2000,
+  "note": "",
+  "mismatch": 0.31
+ },
+ {
+  "story": "organisms-asktia--knowledge-base-empty",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); __TIA.open();setTimeout(()=>{document.querySelector('#tia [aria-label=\"Chat history\"]').click()},900);setTimeout(()=>[...document.querySelectorAll('#tia button')].find(b=>/Knowledge/i.test(b.textContent)).click(),1300);",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 2000,
+  "note": "",
+  "mismatch": 0.31
+ },
+ {
+  "story": "organisms-asktia--knowledge-base-form",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); __TIA.open();setTimeout(()=>{document.querySelector('#tia [aria-label=\"Chat history\"]').click()},900);setTimeout(()=>[...document.querySelectorAll('#tia button')].find(b=>/Knowledge/i.test(b.textContent)).click(),1300);setTimeout(()=>[...document.querySelectorAll('#tia button')].find(b=>/Add/.test(b.textContent)).click(),1700);",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 2300,
+  "note": "",
+  "mismatch": 0.31
+ },
+ {
+  "story": "organisms-asktia--knowledge-base-name-error",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); __TIA.open();setTimeout(()=>{document.querySelector('#tia [aria-label=\"Chat history\"]').click()},900);setTimeout(()=>[...document.querySelectorAll('#tia button')].find(b=>/Knowledge/i.test(b.textContent)).click(),1300);setTimeout(()=>[...document.querySelectorAll('#tia button')].find(b=>/Add/.test(b.textContent)).click(),1700);setTimeout(()=>[...document.querySelectorAll('#tia button')].find(b=>b.textContent.trim()==='Continue').click(),2100);",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 2700,
+  "note": "",
+  "mismatch": 0.32
+ },
+ {
+  "story": "organisms-asktia--voice-on",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); __TIA.open();setTimeout(()=>{document.querySelector('#tia [aria-label=\"Tia\\'s voice\"]').click();document.activeElement.blur()},900);",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 1600,
+  "note": "",
+  "mismatch": 0.0
+ },
+ {
+  "story": "organisms-asktia--hey-tia-on",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia-glow{display:none!important}'}));__TIA.open();setTimeout(()=>{document.querySelector('#tia [aria-label=\"Voice commands\"]').click();document.activeElement.blur()},900);",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 1800,
+  "note": "Prototype screen-edge glow hidden (separate piece).",
+  "mismatch": 1.17
+ },
+ {
+  "story": "organisms-asktia--slash-commands",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); __TIA.open();setTimeout(()=>{const q=document.getElementById('tiaQ');q.focus();q.value='/';q.dispatchEvent(new Event('input',{bubbles:true}))},700);",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 1500,
+  "note": "",
+  "mismatch": 0.41
+ },
+ {
+  "story": "organisms-asktia--slash-commands-filtered",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); __TIA.open();setTimeout(()=>{const q=document.getElementById('tiaQ');q.focus();q.value='/over';q.dispatchEvent(new Event('input',{bubbles:true}))},700);",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 1500,
+  "note": "",
+  "mismatch": 0.42
+ },
+ {
+  "story": "organisms-asktia--slash-no-match",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); __TIA.open();setTimeout(()=>{const q=document.getElementById('tiaQ');q.focus();q.value='/zzz';q.dispatchEvent(new Event('input',{bubbles:true}))},700);",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 1500,
+  "note": "",
+  "mismatch": 0.39
+ },
+ {
+  "story": "organisms-asktia--narrow-width",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); __TIA.open();setTimeout(()=>__TIA.run('Summary for today'),400);setTimeout(()=>{const z=document.getElementById('tiaRz');for(let i=0;i<20;i++)z.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',shiftKey:true,bubbles:true}))},4500);",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1500,
+  "wait": 5400,
+  "note": "",
+  "mismatch": 0.57
+ },
+ {
+  "story": "organisms-asktia--wide-width",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .btn.h-9{height:40px}'}));document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#tia .tx-rz::before,#tia .tx-lt{opacity:0!important}'})); __TIA.open();setTimeout(()=>__TIA.run('Show qualified leads'),400);setTimeout(()=>{const z=document.getElementById('tiaRz');for(let i=0;i<20;i++)z.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft',shiftKey:true,bubbles:true}))},4500);",
+  "protoSel": "#tia",
+  "storySel": "#tia",
+  "width": 1800,
+  "wait": 5400,
+  "note": "",
+  "mismatch": 0.4
+ },
+ {
+  "story": "organisms-asktia--piece-selection-pill",
+  "setup": "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)};location.hash='#leads';setTimeout(()=>{S.sel.leads=new Set(['L0','L1','L2']);render()},1500);",
+  "protoSel": "#tia-selpill",
+  "storySel": "#tia-selpill",
+  "width": 1500,
+  "wait": 3000,
+  "note": "5.9 %: same colours, text and size; the prototype pill sits at a half-pixel (translateX(-50%) of a fixed element), so every edge is anti-aliased differently.",
+  "mismatch": 5.89
+ }
+]

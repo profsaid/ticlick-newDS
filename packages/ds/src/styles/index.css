@@ -10,5 +10,7 @@
 @import 'tailwindcss/base';
 @import 'tailwindcss/components';
 @import './prototype.css';
+@import './toolbar-fit.css';
+@import './ask-tia.css';
 @import 'tailwindcss/utilities';
 @import './base.css';

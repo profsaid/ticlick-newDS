@@ -1,0 +1,3 @@
+.tia-caret{display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-.15em;background:currentColor;animation:tia-caret .8s steps(1,end) infinite}
+@keyframes tia-caret{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.tia-caret{animation:none}}

@@ -8,7 +8,8 @@ import { TextInput } from '@/components/atoms/TextInput';
 import { NumStepper } from '../NumStepper';
 import { RangeSlider } from '../RangeSlider';
 import { SaIcon } from '../_shared/SaIcon';
-import { ENG_BUCKETS, MODES, MORE_FILTERS, DURATIONS, RATINGS, FEATURES, STUDENT, convert, egpShort } from '../_shared/saData';
+import { SaSelect, type SaSelectOption } from '../SaSelect';
+import { ENG_BUCKETS, ENG_TESTS, MODES, MORE_FILTERS, DURATIONS, NATIONALITIES, RATINGS, FEATURES, STUDENT, STUDENTS, SUBJECTS, convert, egpShort } from '../_shared/saData';
 import '../_shared/sa-base.css';
 import './FinderFilterPanel.css';
 
@@ -61,6 +62,18 @@ export const EMPTY_FINDER_FILTERS: FinderFilterValues = {
   nationality: '', residence: '', gpa: '', test: 'IELTS', score: '', waiver: false, gap: 0, backlogs: 0, std: '', stdScore: '', field: '', missing: [],
 };
 
+/** Option lists that depend on the pool of programs searched. With them the select fields open real searchable menus. */
+export interface FinderFilterLists {
+  /** Cities of the schools in the pool. */
+  cities: string[];
+  /** Subjects (fields of the programs) with the number of programs. */
+  subjects: SaSelectOption[];
+  /** Languages the programs are taught in. */
+  languages: string[];
+  /** Schools of the pool: value = school id, hint = city. */
+  institutions: SaSelectOption[];
+}
+
 export interface FinderFilterPanelProps {
   /** Current filter values. */
   value: FinderFilterValues;
@@ -80,8 +93,11 @@ export interface FinderFilterPanelProps {
   onAskTia?: () => void;
   /** Called by "Select Student". */
   onSelectStudent?: () => void;
-  /** Called when a select-style field is pressed (its label). */
+  /** Called when a select-style field is pressed (its label). Used while `lists` is not given (closed fields). */
   onOpenSelect?: (label: string) => void;
+  /** Gives the select fields their options: they then open searchable menus (the page). Leave out to draw them closed. */
+  lists?: FinderFilterLists;
+  /** Sections that are shown as the page shows them: the English section starts open unless `initialOpen.eng` is false. */
 }
 
 function Chips({ options, value, onChange, multi = true, label }: { options: string[]; value: string[] | string; onChange: (v: never) => void; multi?: boolean; label: string }) {
@@ -106,7 +122,15 @@ function FSec({ title, icon, count = 0, open, onToggle, children }: { title: str
   );
 }
 
-function Field({ label, value, placeholder = 'Select', onOpen, help }: { label?: string; value?: string; placeholder?: string; onOpen?: (l: string) => void; help?: string }) {
+type Sel = { options: (string | SaSelectOption)[]; multiple?: boolean; searchable?: boolean; clearable?: boolean; clearLabel?: string; onChange: (v: never) => void; raw?: string | string[] };
+
+function Field({ label, value, placeholder = 'Select', onOpen, help, sel }: { label?: string; value?: string; placeholder?: string; onOpen?: (l: string) => void; help?: string; sel?: Sel }) {
+  if (sel) {
+    const common = { label, placeholder, options: sel.options, searchable: sel.searchable ?? true, clearable: sel.clearable, clearLabel: sel.clearLabel, help };
+    return sel.multiple
+      ? <SaSelect {...common} multiple value={(sel.raw ?? []) as string[]} onChange={sel.onChange as (v: string[]) => void} />
+      : <SaSelect {...common} value={(sel.raw ?? '') as string} onChange={sel.onChange as (v: string) => void} />;
+  }
   return (
     <div className="col g4">
       {label && <span className="lbl14">{label}</span>}
@@ -126,7 +150,7 @@ function Toggle({ checked, label, onChange, tip }: { checked: boolean; label: st
 }
 
 /** Finder side panel: "Ask Tia" card, student picker, "Student Details", price slider and the collapsible filter sections (`FilterPanel`). */
-export function FinderFilterPanel({ value: f, onChange, intakeOptions = ['Jan 2027', 'May 2027', 'Sep 2027', 'Jan 2028'], yearOptions = ['2027', '2028'], counts = {}, initialOpen, onReset, onAskTia, onSelectStudent, onOpenSelect }: FinderFilterPanelProps) {
+export function FinderFilterPanel({ value: f, onChange, intakeOptions = ['Jan 2027', 'May 2027', 'Sep 2027', 'Jan 2028'], yearOptions = ['2027', '2028'], counts = {}, initialOpen, onReset, onAskTia, onSelectStudent, onOpenSelect, lists }: FinderFilterPanelProps) {
   const [open, setOpen] = useState({ student: true, base: true, eng: true, pref: true, course: false, inst: false, feat: false, ...initialOpen });
   const tg = (k: keyof typeof open) => setOpen({ ...open, [k]: !open[k] });
   const set = (patch: Partial<FinderFilterValues>) => onChange?.(patch);
@@ -156,13 +180,17 @@ export function FinderFilterPanel({ value: f, onChange, intakeOptions = ['Jan 20
           </div>
         ) : (
           <div className="selstu">
-            <button type="button" className="row g6 selbtn" onClick={onSelectStudent}><SaIcon name="outline/add" size={20} color="var(--c-primary-1000)" />Select Student</button>
+            {lists ? (
+              <SaSelect variant="pill" label={<span className="row g6"><SaIcon name="outline/add" size={20} color="var(--c-primary-1000)" />Select Student</span>} value="" searchable menuWidth={300} options={STUDENTS.map((x) => ({ value: x.id, label: x.name, hint: 'GPA ' + x.gpa.toFixed(1) + ' · IELTS ' + x.ielts.toFixed(1) }))} onChange={(v) => set({ lead: v })} />
+            ) : (
+              <button type="button" className="row g6 selbtn" onClick={onSelectStudent}><SaIcon name="outline/add" size={20} color="var(--c-primary-1000)" />Select Student</button>
+            )}
             <span className="mut t12">We'll pre-fill the data from their profile</span>
           </div>
         )}
         <FSec title="Student Details" icon="outline/profile-circle" count={nStudent} open={open.student} onToggle={() => tg('student')}>
-          <Field label="Nationality" value={f.nationality} placeholder="Search countries" onOpen={onOpenSelect} />
-          <Field label="Residence Country" value={f.residence} placeholder="Search countries" onOpen={onOpenSelect} />
+          <Field label="Nationality" value={f.nationality} placeholder="Search countries" onOpen={onOpenSelect} sel={lists && { options: NATIONALITIES, clearable: true, clearLabel: 'Clear', raw: f.nationality, onChange: (v: string) => set({ nationality: v }) as never }} />
+          <Field label="Residence Country" value={f.residence} placeholder="Search countries" onOpen={onOpenSelect} sel={lists && { options: NATIONALITIES, clearable: true, clearLabel: 'Clear', raw: f.residence, onChange: (v: string) => set({ residence: v }) as never }} />
           <div className="col g4">
             <span className="lbl14">Academic Qualification · GPA</span>
             <TextInput value={f.gpa} placeholder="e.g. 3.2" inputMode="decimal" error={!!f.gpa && (+f.gpa > 4 || isNaN(+f.gpa))} onChange={(e) => set({ gpa: e.target.value.replace(/[^\d.]/g, '').slice(0, 4) })} />
@@ -170,17 +198,17 @@ export function FinderFilterPanel({ value: f, onChange, intakeOptions = ['Jan 20
           </div>
           <div className="col g8">
             <span className="lbl14">English Language Test</span>
-            <div className="grid2s"><SelectButton value={f.test} onClick={() => onOpenSelect?.('English test')} /><TextInput value={f.score} placeholder="Score" inputMode="decimal" onChange={(e) => set({ score: e.target.value.replace(/[^\d.]/g, '').slice(0, 5) })} /></div>
+            <div className="grid2s">{lists ? <SaSelect value={f.test} options={ENG_TESTS} onChange={(v) => set({ test: v, score: '' })} /> : <SelectButton value={f.test} onClick={() => onOpenSelect?.('English test')} />}<TextInput value={f.score} placeholder="Score" inputMode="decimal" onChange={(e) => set({ score: e.target.value.replace(/[^\d.]/g, '').slice(0, 5) })} /></div>
             <Toggle checked={f.waiver} label="Waiver" onChange={(v) => set({ waiver: v })} tip="English test waived (e.g. previous study in English)" />
           </div>
           <div className="col g8">
             <span className="lbl14">Standardized Test</span>
-            <div className="grid2s"><SelectButton value={f.std} placeholder="None" onClick={() => onOpenSelect?.('Standardized test')} /><TextInput value={f.stdScore} disabled={!f.std} placeholder={f.std === 'GMAT' ? '200–800' : f.std === 'GRE' ? '260–340' : 'Score'} inputMode="numeric" onChange={(e) => set({ stdScore: e.target.value.replace(/\D/g, '').slice(0, 3) })} /></div>
+            <div className="grid2s">{lists ? <SaSelect value={f.std} placeholder="None" options={[{ value: '', label: 'None' }, 'GRE', 'GMAT']} onChange={(v) => set({ std: v, stdScore: '' })} /> : <SelectButton value={f.std} placeholder="None" onClick={() => onOpenSelect?.('Standardized test')} />}<TextInput value={f.stdScore} disabled={!f.std} placeholder={f.std === 'GMAT' ? '200–800' : f.std === 'GRE' ? '260–340' : 'Score'} inputMode="numeric" onChange={(e) => set({ stdScore: e.target.value.replace(/\D/g, '').slice(0, 3) })} /></div>
           </div>
-          <Field label="Education background" value={f.field} help="Hides master's programs that don't accept this background." onOpen={onOpenSelect} />
+          <Field label="Education background" value={f.field} help="Hides master's programs that don't accept this background." onOpen={onOpenSelect} sel={lists && { options: ['Engineering', 'Computer Science', 'Business', 'Social Sciences', 'Arts'], clearable: true, clearLabel: 'Clear', raw: f.field, onChange: (v: string) => set({ field: v }) as never }} />
           <NumStepper label="Study gap (years)" value={f.gap} max={10} tip="Years since last study. Hides programs that don't accept this gap." onChange={(v) => set({ gap: v })} />
           <NumStepper label="Backlog (failed courses)" value={f.backlogs} max={15} tip="Hides programs with a lower backlog limit." onChange={(v) => set({ backlogs: v })} />
-          <Field label="Prerequisite subject missing" value={f.missing.join(', ')} onOpen={onOpenSelect} />
+          <Field label="Prerequisite subject missing" value={f.missing.join(', ')} onOpen={onOpenSelect} sel={lists && { options: SUBJECTS, multiple: true, raw: f.missing, onChange: (v: string[]) => set({ missing: v }) as never }} />
         </FSec>
       </div>
       <div className="fpanel">
@@ -189,23 +217,23 @@ export function FinderFilterPanel({ value: f, onChange, intakeOptions = ['Jan 20
         <FSec title="Intake" count={f.intakes.length} open={open.base} onToggle={() => tg('base')}>{intakeOptions.map((o) => check('intakes', o, 'intakes:' + o))}</FSec>
         <FSec title="English test minimum" count={f.eng.length} open={open.eng} onToggle={() => tg('eng')}>{ENG_BUCKETS.map((b) => check('eng', b[0], 'eng:' + b[0]))}</FSec>
         <FSec title="Study Preference" icon="linear/menu-board" count={nPref} open={open.pref} onToggle={() => tg('pref')}>
-          <Field label="Cities" value={f.cities.join(', ')} placeholder="Search cities" onOpen={onOpenSelect} />
+          <Field label="Cities" value={f.cities.join(', ')} placeholder="Search cities" onOpen={onOpenSelect} sel={lists && { options: lists.cities, multiple: true, raw: f.cities, onChange: (v: string[]) => set({ cities: v }) as never }} />
           <div className="col g8"><span className="lbl14">Start Year</span><Chips label="Start year" options={yearOptions} value={f.years} onChange={(v) => set({ years: v })} /></div>
-          <Field label="Subjects" value={f.fields.join(', ')} placeholder="Search subjects" onOpen={onOpenSelect} />
-          <Field label="Program's language" value={f.language} onOpen={onOpenSelect} />
+          <Field label="Subjects" value={f.fields.join(', ')} placeholder="Search subjects" onOpen={onOpenSelect} sel={lists && { options: lists.subjects, multiple: true, raw: f.fields, onChange: (v: string[]) => set({ fields: v }) as never }} />
+          <Field label="Program's language" value={f.language} onOpen={onOpenSelect} sel={lists && { options: lists.languages, clearable: true, clearLabel: 'Any language', raw: f.language, onChange: (v: string) => set({ language: v }) as never }} />
         </FSec>
         <FSec title="Course Options" icon="linear/teacher" count={nCourse} open={open.course} onToggle={() => tg('course')}>
           <Toggle checked={f.express} label="Express Offer" onChange={(v) => set({ express: v })} />
           <div className="col g8"><span className="lbl14">Application Fee</span><Chips multi={false} label="Application fee" options={['Available', 'Not Available']} value={f.fee} onChange={(v) => set({ fee: v })} /></div>
           <div className="col g8"><span className="lbl14">Duration</span><Chips label="Duration" options={DURATIONS} value={f.durations} onChange={(v) => set({ durations: v })} /></div>
           <div className="col g8"><span className="lbl14">Mode Of Study</span><Chips label="Mode of study" options={MODES} value={f.modes} onChange={(v) => set({ modes: v })} /></div>
-          <Field label="Intake status" value={f.intakeStatus} onOpen={onOpenSelect} />
+          <Field label="Intake status" value={f.intakeStatus} onOpen={onOpenSelect} sel={lists && { options: ['Open now', 'Opens soon'], clearable: true, clearLabel: 'Any status', raw: f.intakeStatus, onChange: (v: string) => set({ intakeStatus: v }) as never }} />
           <div className="col g8"><span className="lbl14">Application Submission Deadline</span><Chips multi={false} label="Application submission deadline" options={WEEKS} value={f.subDeadline} onChange={(v) => set({ subDeadline: v })} /></div>
           <div className="col g8"><span className="lbl14">Application Deposit Deadline</span><Chips multi={false} label="Application deposit deadline" options={WEEKS} value={f.depDeadline} onChange={(v) => set({ depDeadline: v })} /></div>
         </FSec>
         <FSec title="Institution" icon="linear/buildings" count={nInst} open={open.inst} onToggle={() => tg('inst')}>
-          <Field label="Institution" value={f.institutions.join(', ')} placeholder="Search universities and colleges" onOpen={onOpenSelect} />
-          <Field label="Institution type" value={f.instType} onOpen={onOpenSelect} />
+          <Field label="Institution" value={f.institutions.join(', ')} placeholder="Search universities and colleges" onOpen={onOpenSelect} sel={lists && { options: lists.institutions, multiple: true, raw: f.institutions, onChange: (v: string[]) => set({ institutions: v }) as never }} />
+          <Field label="Institution type" value={f.instType} onOpen={onOpenSelect} sel={lists && { options: ['Public', 'Private'], clearable: true, clearLabel: 'Any type', raw: f.instType, onChange: (v: string) => set({ instType: v }) as never }} />
           <div className="col g8"><span className="lbl14">Institution Rating</span><Chips label="Institution rating" options={RATINGS} value={f.ratings} onChange={(v) => set({ ratings: v })} /></div>
           <div className="col g8"><span className="lbl14">Max. Offer Turnaround Time (TAT)</span><Chips multi={false} label="Max offer turnaround" options={WEEKS} value={f.tat} onChange={(v) => set({ tat: v })} /></div>
           <Toggle checked={f.nonPartner} label="Include non-partner schools" onChange={(v) => set({ nonPartner: v })} tip="Also search schools that aren't in your agency catalog." />

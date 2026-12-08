@@ -553,6 +553,19 @@ tailwind.config = {
   .sch-majors th{font-size:12px;font-weight:500;color:#827599;text-align:left;padding:8px 12px;background:#F7F5FB;position:static}.sch-majors td{padding:8px 12px;border-top:1px solid #F5F3F6;color:#584777;height:auto}
   .sch-majors tr.hit td{background:#FAFFC5}
   .tbl-page .card>.p-4.flex.items-center.gap-3{flex-wrap:wrap}
+  /* 8 Dec (Saeed, note 2 of Ask Tia): the table toolbar never wraps. When it runs out of room it compacts in steps (tbxFit):
+     1 search folds to its icon (opens on click or "/") · 2 Group by / Saved Views show only their icon · 3 Filter and the buttons on the right show only their icon */
+  #page .tbx{flex-wrap:nowrap!important}
+  #page .tbx>.ml-auto{flex-wrap:nowrap!important}
+  #page .tbx[data-cmp] .tbx-s:not(.tbx-on){flex:none;min-width:0;max-width:none}
+  #page .tbx[data-cmp] .tbx-s:not(.tbx-on)>span{flex:none;width:40px;padding:0;justify-content:center;cursor:pointer;position:relative}
+  #page .tbx[data-cmp] .tbx-s:not(.tbx-on)>span>:not(svg){position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+  #page .tbx[data-cmp] .tbx-s:not(.tbx-on)>span:hover{background:#EFEAF6}
+  #page .tbx[data-cmp] .tbx-s.tbx-on{min-width:220px}
+  #page .tbx[data-cmp="2"] [data-act=grpMenu],#page .tbx[data-cmp="3"] [data-act=grpMenu],
+  #page .tbx[data-cmp="2"] button[data-act=savedViews],#page .tbx[data-cmp="3"] button[data-act=savedViews]{font-size:0;gap:0;width:40px;padding:0;justify-content:center}
+  #page .tbx[data-cmp="2"] button[data-act=savedViews]>span,#page .tbx[data-cmp="3"] button[data-act=savedViews]>span{display:none}
+  #page .tbx[data-cmp="3"] [data-act=filterMenu],#page .tbx[data-cmp="3"]>.ml-auto .btn{font-size:0;gap:4px;min-width:40px;padding:0 10px;justify-content:center}
   input[type=checkbox]{accent-color:#5B31AA}
   .cp-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
   .cp-btn{width:26px;height:26px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;color:#ABA3BB;flex-shrink:0;transition:color 120ms,background-color 120ms}.cp-btn:hover{background:#EFEAF6;color:#5B31AA}
@@ -1241,6 +1254,22 @@ function toolbar(key,{addLabel,addAct,extraBtn,gear,searchPh}){
     <div class="ml-auto flex items-center gap-3 shrink-0">
       <button class="btn btn-p h-10 px-4" data-act="${addAct}">${ic('plus',18)}${addLabel}</button>${gear?`<button class="iconbtn" data-act="colSet" data-k="${key}" aria-label="Table settings" title="Table settings">${vx('row-horizontal',22)}</button>`:''}</div></div>`;
 }
+/* 8 Dec: table toolbar fit — see the .tbx CSS. Runs after every render (before paint) and on resize. */
+function tbxFit(){
+  document.querySelectorAll('#page .p-4.flex.items-center.gap-3').forEach(tb=>{
+    const inp=tb.querySelector(':scope>div>span>input[data-q]');if(!inp)return;
+    tb.classList.add('tbx');const sw=inp.closest('div');sw.classList.add('tbx-s');
+    sw.classList.toggle('tbx-on',!!inp.value||document.activeElement===inp);
+    tb.querySelectorAll('[data-act=grpMenu],button[data-act=savedViews],[data-act=filterMenu],.ml-auto .btn').forEach(b=>{if(!b.hasAttribute('data-tip')&&!b.getAttribute('aria-label')){const t=b.textContent.trim();if(t)b.setAttribute('aria-label',t)}if(!b.hasAttribute('data-tip')&&b.getAttribute('aria-label'))b.setAttribute('data-tip',b.getAttribute('aria-label'))});
+    tb.removeAttribute('data-cmp');
+    for(let lv=1;lv<=3&&tb.scrollWidth>tb.clientWidth+1;lv++)tb.setAttribute('data-cmp',lv);
+  })}
+{let busy=false;const run=()=>{if(busy)return;busy=true;try{tbxFit()}finally{busy=false}};
+ const mo=new MutationObserver(()=>{mo.disconnect();run();mo.observe(document.getElementById('page'),{childList:true,subtree:true})});
+ const start=()=>{const pg=document.getElementById('page');if(!pg)return setTimeout(start,50);mo.observe(pg,{childList:true,subtree:true});new ResizeObserver(run).observe(pg);run()};start();
+ document.addEventListener('focusin',e=>{if(e.target.matches?.('#page input[data-q]'))run()});
+ document.addEventListener('focusout',e=>{if(e.target.matches?.('#page input[data-q]'))setTimeout(run,0)});
+ document.addEventListener('click',e=>{const sp=e.target.closest?.('#page .tbx[data-cmp] .tbx-s:not(.tbx-on)>span');if(sp){const i=sp.querySelector('input');i&&i.focus()}});}
 const PG={},PS=(()=>{try{return JSON.parse(localStorage.getItem('ticlick.ps'))||{}}catch(e){return {}}})();
 const GRP={leads:['g:assigned','g:status','g:prog','g:src','g:ref','g:rank','g:lbl','g:est','g:nat','g:eng','g:gender','g:uni','g:created','g:nfu','g:screen'],ceApps:['status','assigned','partner','nat'],ceAll:['status'],ceTrack:['assigned','partner','visa','invoice','pstat'],cePlace:['assigned','partner','visa','pstat'],ceDocs:['assigned','partner','pstat'],
  saApps:['status','program','assigned','partner','nat'],saSch:['status','school','cc','program'],saTrack:['assigned','partner','program'],schools:['cc','status'],majors:['school','level','cc'],progEx:['status'],progSa:['status'],follow:['assigned','rank','fstat','program']};
@@ -5937,5 +5966,628 @@ document.head.insertAdjacentHTML('beforeend',`<style id="exit-css3">
 
 showLoader(1200);
 </script>
+<!-- ===================== ASK TIA (docked AI assistant) — 8 Dec 2026, built on the live prototype =====================
+     Added as one module at the end of the page. It does not edit any existing component: it opens from the status-bar
+     "Ask Tia" button (H.askTia), reads and changes the prototype's own data (S.leads, notes, follow-ups, assignees),
+     uses the shared components (btn, inp, sel-btn + openMenu dropdown, pill, toast) and navigates with navigate().
+     Program Finder keeps its own Tia (Study Abroad app) exactly as before. -->
+<style>
+@property --tia-a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes tiaSpin{to{--tia-a:360deg}}
+@keyframes tiaUp{from{transform:translateY(8px);opacity:0}}
+@keyframes tiaIn{from{transform:translateX(24px);opacity:0}}
+#tia{--tw:396px;width:var(--tw);flex:none;height:100%;display:flex;flex-direction:column;position:relative;background:#fff;animation:tiaIn .35s cubic-bezier(.2,.8,.2,1);font-family:Poppins,system-ui,sans-serif;color:#584777}
+#tia[hidden]{display:none}
+#tia *{box-sizing:border-box;min-width:0}
+#tia .tx-pan{flex:1;min-height:0;background:#fff;display:flex;flex-direction:column;position:relative}
+/* divider = resize handle; the travelling light lives here only */
+#tia .tx-rz{position:absolute;left:-6px;top:0;bottom:0;width:12px;cursor:col-resize;z-index:6;touch-action:none;outline:0}
+#tia .tx-rz::before{content:'';position:absolute;left:5px;top:0;bottom:0;width:1px;background:#DED6EE;transition:background .12s,width .12s,left .12s}
+#tia .tx-rz:hover::before,#tia .tx-rz:focus-visible::before,#tia.rzing .tx-rz::before{left:4px;width:3px;background:#5B31AA;border-radius:2px}
+#tia .tx-lt{position:absolute;left:4px;top:0;width:3px;height:34%;border-radius:2px;pointer-events:none;opacity:0;transition:opacity .35s;background:linear-gradient(180deg,transparent,#5B31AA 35%,#FD8100 70%,transparent);transform:translateY(-100%)}
+#tia.busy .tx-lt{opacity:1;animation:tiaTravel 1.8s linear infinite}
+#tia[data-phase=searching] .tx-lt{animation-duration:1.2s}#tia[data-phase=asking] .tx-lt{animation-duration:3s}
+@keyframes tiaTravel{to{transform:translateY(300%)}}
+#tia.rzing,#tia.rzing *{user-select:none}
+html.tia-rz-on,html.tia-rz-on *{cursor:col-resize!important;user-select:none!important}
+#tia .tx-rztip{position:absolute;right:16px;top:var(--ty,50%);transform:translateY(-50%);background:#2E1955;color:#fff;border-radius:12px;padding:8px 10px;display:grid;gap:6px;min-width:176px;box-shadow:0 12px 28px rgba(46,25,85,.28);font:500 12px Poppins;pointer-events:none;opacity:0;transition:opacity .12s;z-index:8;white-space:nowrap}
+#tia .tx-rztip.on{opacity:1}
+#tia .tx-rztip div{display:flex;justify-content:space-between;align-items:center;gap:16px}
+#tia .tx-rztip kbd{font:500 11px Poppins;background:rgba(255,255,255,.14);border-radius:6px;padding:2px 6px;color:#DED6EE}
+#tia .tx-th{height:80px;flex:none;display:flex;align-items:center;gap:4px;padding:0 12px;border-bottom:1px solid #DED6EE}
+#tia .tx-th h2{flex:1;margin:0;text-align:center;font:600 14px Poppins;color:#2E1955;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tia .tx-hb{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#584777;flex:none}
+#tia .tx-hb:hover{background:#F5F3F6}
+#tia .tx-hb[aria-pressed=true]{color:#5B31AA;background:#EFEAF6}
+#tia .tx-body{flex:1;min-height:0;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
+#tia .tx-foot{flex:none;padding:10px 12px 12px;display:grid;gap:8px}
+#tia .tx-ctx{display:flex;align-items:center;gap:6px;width:max-content;max-width:100%;height:28px;padding:0 6px 0 10px;border-radius:999px;background:#F7F5FB;border:1px solid #DED6EE;font:500 12px Poppins;color:#584777;animation:tiaUp .24s ease-out}
+#tia .tx-ctx b{font-weight:500;color:#5B31AA;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tia .tx-ctx button{width:20px;height:20px;border-radius:50%;color:#827599;display:grid;place-items:center;flex:none}
+#tia .tx-ctx button:hover{background:#EFEAF6}
+/* composer: Tia light on focus, rotating context hints, mic ↔ send morph, live waveform, / commands, sounds */
+#tia .tx-inp{position:relative;display:flex;align-items:flex-end;gap:4px;border:1px solid #DED6EE;border-radius:24px;padding:6px;background:#fff;transition:border-color .2s,box-shadow .3s,transform .2s;isolation:isolate}
+#tia .tx-inp:hover{border-color:#B9A6DC}
+#tia .tx-inp::before{content:'';position:absolute;inset:-1.5px;border-radius:25px;padding:1.5px;pointer-events:none;opacity:0;transition:opacity .35s;background:conic-gradient(from var(--tia-a),#5B31AA,#8C6FC3 25%,#FD8100 50%,#F7A6C9 70%,#5B31AA);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:tiaSpin 4s linear infinite}
+#tia .tx-inp:focus-within{border-color:transparent;box-shadow:0 0 0 4px #F3EFFA,0 10px 28px -8px rgba(91,49,170,.28)}
+#tia .tx-inp:focus-within::before,#tia .tx-inp.rec::before{opacity:1}
+#tia .tx-inp.busy::before{opacity:1;animation-duration:1.4s}
+#tia .tx-inp.shake{animation:tiaShake .38s}
+@keyframes tiaShake{20%{transform:translateX(-5px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+#tia .tx-inp.sent{animation:tiaSent .35s ease-out}
+@keyframes tiaSent{40%{transform:scale(.985)}}
+#tia .tx-tw{position:relative;flex:1;min-width:0;align-self:center}
+#tia .tx-inp textarea,#tia .tx-inp textarea:focus{box-shadow:none!important;border:0!important;outline:0!important;--tw-ring-shadow:0 0 #0000}
+#tia .tx-inp textarea{display:block;width:100%;border:0;outline:0;resize:none;background:none;font:400 15px/22px Poppins,system-ui,sans-serif;color:#2E1955;padding:7px 4px;max-height:132px;overflow-y:auto;scrollbar-width:thin}
+#tia .tx-ph{position:absolute;left:4px;right:0;top:7px;height:22px;overflow:hidden;pointer-events:none;color:#827599;font:400 15px/22px Poppins,system-ui,sans-serif}
+#tia .tx-ph span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:tiaPhIn .45s cubic-bezier(.2,.8,.2,1)}
+#tia .tx-ph span.out{animation:tiaPhOut .3s ease-in forwards}
+@keyframes tiaPhIn{from{transform:translateY(14px);opacity:0;filter:blur(2px)}}
+@keyframes tiaPhOut{to{transform:translateY(-14px);opacity:0;filter:blur(2px)}}
+#tia .tx-inp.has .tx-ph{display:none}
+#tia .tx-ib{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#827599;flex:none;transition:background .15s,color .15s,transform .2s}
+#tia .tx-ib:hover{background:#F5F3F6;color:#5B31AA}
+#tia .tx-clip:hover svg{transform:rotate(-20deg)}#tia .tx-clip svg{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+#tia .tx-act2{position:relative;width:36px;height:36px;flex:none}
+#tia .tx-act2>button{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;transition:transform .3s cubic-bezier(.3,1.5,.5,1),opacity .2s}
+#tia .tx-mic{color:#584777;background:#F7F5FB}
+#tia .tx-mic:hover{background:#EFEAF6;color:#5B31AA}
+#tia .tx-send{color:#fff;background:linear-gradient(135deg,#5B31AA,#8250D4);box-shadow:0 4px 12px -2px rgba(91,49,170,.45);transform:scale(.4) rotate(-45deg);opacity:0;pointer-events:none}
+#tia .tx-inp.has .tx-send,#tia .tx-inp.busy .tx-send{transform:none;opacity:1;pointer-events:auto}
+#tia .tx-inp.has .tx-mic,#tia .tx-inp.busy .tx-mic{transform:scale(.4);opacity:0;pointer-events:none}
+#tia .tx-send:hover svg{transform:translate(2px,-2px)}#tia .tx-send svg{transition:transform .2s}
+#tia .tx-send.fly svg{animation:tiaFly .45s ease-in}
+@keyframes tiaFly{50%{transform:translate(18px,-18px);opacity:0}51%{transform:translate(-14px,14px);opacity:0}100%{transform:none;opacity:1}}
+#tia .tx-send.stop{background:#2E1955;box-shadow:none}
+#tia .tx-send.stop::after{content:'';position:absolute;inset:-3px;border-radius:50%;padding:2px;background:conic-gradient(from var(--tia-a),transparent 0 40%,#FD8100 70%,#8C6FC3 90%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:tiaSpin 1s linear infinite}
+#tia .tx-wave{display:none;align-items:center;gap:3px;height:22px;padding:7px 4px;flex:1}
+#tia .tx-wave i{width:3px;border-radius:3px;background:linear-gradient(#8C6FC3,#5B31AA);height:calc(4px + var(--h,0)*18px);transition:height .08s}
+#tia .tx-inp.rec .tx-wave{display:flex}#tia .tx-inp.rec .tx-tw{flex:0 1 auto;max-width:55%}
+#tia .tx-inp.rec .tx-mic{background:#5B31AA;color:#fff;animation:tiaRec 1.4s ease-out infinite}
+@keyframes tiaRec{0%{box-shadow:0 0 0 0 rgba(91,49,170,.45)}100%{box-shadow:0 0 0 12px rgba(91,49,170,0)}}
+#tia .tx-hintrow{display:flex;justify-content:space-between;align-items:center;padding:0 12px;font:400 11px Poppins;color:#ABA3BB;height:0;opacity:0;overflow:hidden;transition:height .2s,opacity .2s}
+#tia .tx-foot:focus-within .tx-hintrow{height:16px;opacity:1}
+#tia .tx-hintrow kbd{font:500 10px Poppins;border:1px solid #DED6EE;border-radius:4px;padding:0 4px;color:#827599;background:#fff}
+#tia .tx-cmd{position:absolute;left:12px;right:12px;bottom:calc(100% - 4px);background:#fff;border:1px solid #DED6EE;border-radius:16px;box-shadow:0 16px 40px -8px rgba(46,25,85,.25);padding:6px;z-index:9;transform-origin:bottom center;animation:tiaCmd .22s cubic-bezier(.2,.9,.3,1.2)}
+#tia .tx-cmd[hidden]{display:none}
+@keyframes tiaCmd{from{transform:translateY(8px) scale(.96);opacity:0}}
+#tia .tx-cmd h5{margin:0;padding:6px 10px 4px;font:500 11px Poppins;color:#827599;text-transform:uppercase;letter-spacing:.04em}
+#tia .tx-cmd button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 10px;border-radius:10px;font:500 13px Poppins;color:#2E1955}
+#tia .tx-cmd button i{font-style:normal;width:24px;height:24px;border-radius:8px;background:#F7F5FB;color:#5B31AA;display:grid;place-items:center;font-size:12px;flex:none}
+#tia .tx-cmd button.on,#tia .tx-cmd button:hover{background:#F7F5FB}#tia .tx-cmd button.on i{background:#5B31AA;color:#fff}
+#tia .tx-cmd mark{background:none;color:#5B31AA;font-weight:600}
+#tia .tx-foot{position:relative}
+#tia .tx-mu{transform-origin:bottom right}
+#tia .tx-mu.fly{animation:tiaMuFly .42s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes tiaMuFly{from{transform:translateY(56px) scale(.9);opacity:0}}
+#tia .tx-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:8px 0}
+#tia .tx-greet{font:500 16px Poppins;color:#2E1955;min-height:24px}
+#tia .tx-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#tia .tx-c{height:34px;padding:0 14px;border-radius:999px;border:1px solid #DED6EE;background:#fff;font-weight:500;font-size:13px;color:#584777;transition:background .12s,border-color .12s,transform .12s;animation:tiaUp .24s ease-out backwards;white-space:nowrap}
+#tia .tx-c:hover{background:#F7F5FB;border-color:#8C6FC3}
+#tia .tx-c:active{transform:scale(.97)}
+#tia .tx-chips.fu{justify-content:flex-start}
+#tia .tx-mu{align-self:flex-end;max-width:85%;background:#EFEAF6;color:#2E1955;padding:8px 14px;border-radius:16px 16px 4px 16px;animation:tiaUp .24s ease-out;overflow-wrap:anywhere}
+#tia .tx-mt{display:flex;flex-direction:column;gap:10px;animation:tiaUp .24s ease-out}
+#tia .tx-txt{color:#2E1955;line-height:1.6;font-size:14px}
+#tia .tx-txt b{font-weight:600}
+#tia .tx-who{display:flex;align-items:center;gap:8px}
+#tia .tx-ring,#tia-peek .tx-ring{width:32px;height:32px;border-radius:50%;padding:2px;background:conic-gradient(from var(--tia-a),#5B31AA,#FD8100,#5B31AA);flex:none;display:block}
+#tia .tx-ring.live{animation:tiaSpin 1.6s linear infinite}
+#tia .tx-ring>span,#tia-peek .tx-ring>span{display:block;width:100%;height:100%;border-radius:50%;background:#fff;overflow:hidden}
+#tia .tx-ring svg,#tia-peek .tx-ring svg{width:100%;height:100%;display:block}
+#tia .tx-ring.speak{animation:tiaSpin 1.6s linear infinite,tiaSpeak 1s ease-out infinite}
+@keyframes tiaSpeak{from{box-shadow:0 0 0 0 rgba(253,129,0,.4)}to{box-shadow:0 0 0 8px rgba(253,129,0,0)}}
+#tia .tx-status{font:500 12px Poppins;color:#584777;display:flex;align-items:center;gap:6px}
+#tia .tx-shim{background:linear-gradient(90deg,#584777 0 38%,#5B31AA 48%,#C25E00 56%,#584777 66% 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tiaSh 1.6s linear infinite}
+@keyframes tiaSh{from{background-position:100% 0}to{background-position:-50% 0}}
+#tia .tx-steps[hidden]{display:none}
+#tia .tx-steps{border-left:2px solid #DED6EE;margin:2px 0 0 15px;padding:2px 0 2px 14px;display:grid;gap:4px;font-size:12px;color:#6D5E88}
+#tia .tx-steps li{list-style:none;display:flex;gap:6px;align-items:center}
+#tia .tx-steps li svg{color:#0E9F6E;flex:none}
+#tia .tx-stog{font:500 12px Poppins;color:#827599;display:flex;align-items:center;gap:4px}
+#tia .tx-stog:hover{color:#5B31AA}
+#tia .tx-stog[aria-expanded=true] svg{transform:rotate(180deg)}
+#tia .tx-based{font-size:12px;color:#827599;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#tia .tx-based button{color:#5B31AA;font-weight:500;text-decoration:underline;text-underline-offset:2px}
+#tia .tx-tools{display:flex;gap:4px;margin-left:-6px}#tia .tx-tools button{font-size:12px;color:#827599;padding:2px 6px;border-radius:6px}#tia .tx-tools button:hover{background:#F5F3F6;color:#584777}
+#tia .tx-blk{border:1px solid #EAE8EE;border-radius:12px;background:#fff;overflow:visible;animation:tiaUp .24s ease-out}
+#tia .tx-blk>h4{margin:0;padding:10px 12px;font:600 13px Poppins;color:#2E1955;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #EAE8EE;background:#F7F5FB;border-radius:12px 12px 0 0}
+#tia .tx-blk>h4 small{font-weight:500;color:#827599;white-space:nowrap}
+#tia .tx-mini{width:100%;border-collapse:collapse;table-layout:fixed}
+#tia .tx-mini th{font:500 12px Poppins;color:#827599;text-align:left;padding:8px 10px;border-bottom:1px solid #EAE8EE;white-space:nowrap}
+#tia .tx-mini td{padding:8px 10px;font-size:12px;border-bottom:1px solid #F5F3F6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#584777}
+#tia .tx-mini tr:last-child td{border-bottom:0}
+#tia .tx-mini tbody tr{cursor:pointer}#tia .tx-mini tbody tr:hover td{background:#F7F5FB}
+#tia .tx-mini .nm{font-weight:500;color:#2E1955}
+#tia .tx-mini .pill{height:22px;padding:0 8px;font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;line-height:22px}
+#tia .tx-ft{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:8px 10px;border-top:1px solid #EAE8EE;font-size:12px}
+#tia .tx-lnk{color:#5B31AA;font-weight:500;font-size:12px;display:inline-flex;gap:4px;align-items:center}
+#tia .tx-lnk:hover{text-decoration:underline}
+#tia .tx-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#tia .tx-stat{border:1px solid #EAE8EE;border-radius:12px;padding:10px 12px;text-align:left;background:#fff;transition:border-color .12s}
+#tia .tx-stat:hover{border-color:#8C6FC3}
+#tia .tx-stat b{display:block;font:600 20px Poppins;color:#2E1955}#tia .tx-stat span{font-size:12px;color:#827599}
+#tia .tx-stat.warn b{color:#AA5600}
+#tia .tx-rec{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;padding:12px;font-size:12px;margin:0}
+#tia .tx-rec dt{color:#827599}#tia .tx-rec dd{margin:0;color:#2E1955;font-weight:500;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tia .tx-gap{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 12px}
+#tia .tx-gap span{font-size:11px;font-weight:500;color:#AA5600;background:#FFF2E5;border-radius:999px;padding:2px 8px}
+#tia .tx-frm{display:grid;gap:10px;padding:12px}
+#tia .tx-fld{display:grid;gap:4px;font-size:12px;font-weight:500;color:#584777}
+#tia .tx-fld .inp,#tia .tx-fld .sel-btn{height:40px;font-size:14px}
+#tia .tx-fld textarea.inp{height:72px;padding:8px 12px;resize:vertical;font-family:inherit}
+#tia .tx-fld.chg .inp,#tia .tx-fld.chg .sel-btn{background:#F7F5FB;border-color:#8C6FC3}
+#tia .tx-fld .sel-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tia .tx-fld .tx-er{color:#E02424;font-weight:400}
+#tia .tx-fld.bad .inp{border-color:#E02424;background:#FDE8E8}
+#tia .tx-req{color:#E02424}
+#tia .tx-conf>h4{background:#FFF2E5;color:#AA5600}
+#tia .tx-act{display:flex;gap:8px;padding:0 12px 12px;align-items:center}
+#tia .tx-exp{font-size:11px;color:#827599;margin-left:auto;white-space:nowrap}
+#tia .tx-glow{position:relative}
+#tia .tx-glow::after{content:'';position:absolute;inset:-3px;border-radius:15px;padding:2px;background:conic-gradient(from var(--tia-a),#5B31AA,#FD8100,#5B31AA);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:tiaSpin 2.4s linear infinite;pointer-events:none}
+#tia .tx-done{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:#DEF7EC;color:#03543F;font-weight:500;font-size:13px;animation:tiaUp .24s ease-out;position:relative}
+#tia .tx-done button[data-tundo]{margin-left:auto;color:#03543F;text-decoration:underline;font-weight:500}
+#tia .tx-muted{font-size:12px;color:#827599;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#tia .tx-errbox{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:12px;background:#FDE8E8;color:#9B1C1C;font-size:13px}
+#tia .tx-draft{padding:12px;font-size:13px;line-height:1.6;color:#2E1955;white-space:pre-wrap}
+#tia .tx-tag{font-size:11px;font-weight:500;border-radius:999px;padding:2px 8px;display:inline-flex;gap:4px;align-items:center;width:max-content}
+#tia .tx-tag.wait{background:#FFF2E5;color:#AA5600}#tia .tx-tag.x{background:#EAE8EE;color:#6D5E88}
+#tia .tx-note{font-size:12px;color:#827599}
+#tia .tx-hist{display:grid;gap:4px}
+#tia .tx-hist button{text-align:left;padding:10px 12px;border-radius:10px;display:flex;justify-content:space-between;gap:8px;color:#2E1955}
+#tia .tx-hist button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tia .tx-hist button:hover,#tia .tx-hist button.on{background:#F7F5FB}
+#tia .tx-hist small{color:#827599;flex:none}
+#tia .tx-hero{position:relative;width:160px;height:160px;display:grid;place-items:center}
+#tia .tx-hero img{width:100%;height:100%;object-fit:contain}
+#tia .tx-hero:empty::after{content:'';width:96px;height:96px;border-radius:50%;background:#F5F3F6;animation:tiaPulse 1.2s ease-in-out infinite}
+@keyframes tiaPulse{50%{opacity:.5}}
+.tia-canvas{display:block;width:100%;height:100%}
+#tia .tx-ring>span{position:relative}#tia .tx-ring>span.lv img,#tia .tx-ring>span.lv svg{display:none}
+#tia .tx-hear{font:500 12px Poppins;color:#5B31AA;display:flex;align-items:center;gap:6px}
+#tia .tx-hear[hidden]{display:none}
+#tia .tx-kbrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:10px;color:#2E1955;font-weight:500}
+#tia .tx-kbrow:hover{background:#F7F5FB}
+#tia .tx-kbrow svg{color:#5B31AA;flex:none}
+#tia .tx-kbe{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:#584777}
+#tia .tx-kbe .ill{width:96px;height:96px;border-radius:50%;background:#F7F5FB;display:grid;place-items:center;color:#8C6FC3}
+#tia .tx-kbe h3{margin:0;font:600 16px Poppins;color:#2E1955}
+#tia .tx-sw{width:40px;height:22px;border-radius:999px;background:#C0BACC;position:relative;transition:background .15s;flex:none}
+#tia .tx-sw::after{content:'';position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}
+#tia .tx-sw[aria-checked=true]{background:#5B31AA}#tia .tx-sw[aria-checked=true]::after{transform:translateX(18px)}
+#tia .tx-fld .tx-fh{font-weight:400;color:#827599;font-size:12px}
+#tia .tx-hear i{width:7px;height:7px;border-radius:50%;background:#0E9F6E;animation:tiaPulse 1.4s ease-in-out infinite}
+#tia .tx-hb.mic[aria-pressed=true]{position:relative}
+#tia .tx-hb.mic[aria-pressed=true]::after{content:'';position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:#0E9F6E;box-shadow:0 0 0 2px #fff;animation:tiaPulse 1.4s ease-in-out infinite}
+#tia .tx-enter{animation:tiaEnter .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes tiaEnter{from{transform:scale(.6);opacity:0}}
+.tx-spark{position:absolute;width:10px;height:10px;pointer-events:none;animation:tiaSpark 1.4s ease-out forwards;z-index:2}
+.tx-spark::before{content:'';position:absolute;inset:0;background:var(--c,#FD8100);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+@keyframes tiaSpark{from{transform:translate(0,0) scale(.4);opacity:0}20%{opacity:1}to{transform:translate(var(--x),var(--y)) scale(1);opacity:0}}
+#tia .tx-hint{position:absolute;left:50%;top:62px;transform:translateX(-50%);background:#2E1955;color:#fff;border-radius:999px;padding:6px 12px;z-index:3;white-space:nowrap;font:500 12px Poppins;animation:tiaUp .2s ease-out}
+/* page reactions: Tia touches what she changed */
+.tia-touch{position:relative}
+.tia-touch::after{content:'';position:absolute;inset:-3px;border-radius:18px;padding:2px;pointer-events:none;z-index:5;background:conic-gradient(from var(--tia-a),transparent 0 55%,#5B31AA 72%,#FD8100 86%,transparent 96%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:tiaSpin 1.6s linear infinite,tiaFade 2.6s ease-in forwards;box-shadow:0 0 18px rgba(91,49,170,.18)}
+@keyframes tiaFade{0%,75%{opacity:1}100%{opacity:0}}
+@keyframes tiaFlash{0%,40%{background:#FFF2E5}100%{background:transparent}}
+tr.tia-flash td{animation:tiaFlash 1.8s ease-out}
+/* status-bar button state */
+[data-act=askTia][aria-expanded=true]{background:#EFEAF6;border-color:#8C6FC3}
+/* selection pill + proactive peek */
+#tia-selpill{position:fixed;z-index:40;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:#2E1955;color:#fff;border-radius:999px;padding:6px 6px 6px 16px;box-shadow:0 8px 24px rgba(46,25,85,.25);font:500 13px Poppins;animation:tiaUp .24s ease-out;white-space:nowrap}
+#tia-selpill[hidden]{display:none}
+#tia-selpill button{height:36px;padding:0 14px;border-radius:999px;background:linear-gradient(90deg,#5B31AA,#FD8100);color:#fff;font-weight:500;display:flex;align-items:center;gap:6px}
+#tia-peek{position:fixed;top:88px;right:24px;width:300px;background:#fff;border:1px solid #EAE8EE;border-radius:16px;box-shadow:0 12px 32px rgba(46,25,85,.16);padding:12px 28px 12px 12px;display:flex;gap:10px;z-index:45;animation:tiaUp .3s ease-out;font-family:Poppins,system-ui,sans-serif}
+#tia-peek p{margin:0 0 8px;color:#2E1955;font-size:13px}
+#tia-peek .tx-x{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:6px;color:#827599;display:grid;place-items:center}
+#tia-peek .tx-x:hover{background:#F5F3F6}
+@media (max-width:900px){#tia{position:fixed;right:0;top:0;bottom:0;z-index:70;width:min(var(--tw),100vw);box-shadow:-12px 0 32px rgba(46,25,85,.16)}#tia .tx-rz{display:none}}
+@media (prefers-reduced-motion:reduce){#tia *,#tia *::before,#tia *::after,#tia,#tia-peek,#tia-selpill,.tia-touch::after,tr.tia-flash td{animation:none!important;transition:none!important}}
+/* "Hey Tia": Siri-style screen-edge glow + listening dot on the status-bar button */
+#tia-glow{position:fixed;inset:0;pointer-events:none;z-index:99;opacity:0;transition:opacity .7s ease;--lv:.3}
+#tia-glow.on{opacity:1}
+#tia-glow i{position:absolute;inset:0;padding:calc(3px + var(--lv)*12px);background:conic-gradient(from var(--tia-a),#FD8100,#F7A6C9,#7AA7FF,#5B31AA,#8C6FC3,#FD8100);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:tiaSpin 6s linear infinite}
+#tia-glow .g2{filter:blur(calc(8px + var(--lv)*28px));opacity:.9}
+#tia-glow.fast i{animation-duration:2.4s}
+[data-act=askTia]{position:relative}
+[data-act=askTia].tia-hear::after{content:'';position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:#0E9F6E;box-shadow:0 0 0 2px #fff}
+@media (prefers-reduced-motion:reduce){#tia-glow i{animation:none!important}}
+</style>
+<script>
+(()=>{
+const RMx=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const q$=(s,r=document)=>r.querySelector(s);
+const ME='Saeed gamal'; /* the signed-in user in the side menu */
+const today=()=>uaAdd(0);
+const fmtD=d=>d?fcFmtDate(d):'';
+/* ---------- data adapters over the prototype's own records ---------- */
+const active=()=>S.leads.filter(r=>!r.archived);
+const stOf=r=>lv(r,'status')||'';
+const ownerOf=r=>fcGet(r,'assigned')||'';
+const progOf=r=>{const p=lv(r,'prog');return Array.isArray(p)?p.join(', '):p||''};
+const phoneOf=r=>{const p=lv(r,'phone');return Array.isArray(p)?p.join(' '):p||''};
+const OWNERS=()=>FC_DEF.assigned.opts.slice();
+const leadById=id=>S.leads.find(r=>r.id===id);
+const overdueList=()=>active().map(r=>({r,d:nextFuD(r)})).filter(x=>x.d&&x.d<today()).sort((a,b)=>a.d<b.d?-1:1);
+const daysLate=d=>Math.round((new Date(today()+'T00:00')-new Date(d+'T00:00'))/864e5);
+const newSince=()=>active().filter(r=>createdOf(r)>=uaAdd(-1));
+const byStatus=s=>active().filter(r=>stOf(r)===s).sort((a,b)=>createdOf(a)<createdOf(b)?1:-1);
+const stPill=s=>s?`<span class="pill ${STAT_CLS[s]||NEU}">${esc(s)}</span>`:'<span class="text-grey-400">—</span>';
+const ctxLead=()=>route==='lead'&&S.leadId?leadById(S.leadId):null;
+const selIds=()=>route==='leads'?[...S.sel.leads]:[];
+
+/* ---------- page reactions ---------- */
+function touch(el){if(!el)return;el.classList.remove('tia-touch');void el.offsetWidth;el.classList.add('tia-touch');setTimeout(()=>el.classList.remove('tia-touch'),2700)}
+function flashRows(ids){ids.forEach(id=>{const tr=document.querySelector(`#page tr[data-id="${CSS.escape(id)}"]`);if(tr){tr.classList.remove('tia-flash');void tr.offsetWidth;tr.classList.add('tia-flash')}})}
+const tableCard=()=>q$('#page .tbl')?.closest('.card')||q$('#page .tbl');
+const pageCard=()=>q$('#page .card')||q$('#page > div');
+function goLeads(cb){const t=()=>setTimeout(cb,route==='leads'?60:700);if(route!=='leads'){navigate('leads')}else render();t()}
+function setStatusFilter(s){S.colF.leads=S.colF.leads||{};if(s)S.colF.leads.status=new Set([s]);else delete S.colF.leads.status}
+
+/* ---------- avatar ---------- */
+const HEAD=`<svg viewBox="16 6 88 70" aria-hidden="true"><rect x="20" y="12" width="80" height="62" rx="26" fill="#6B46B2"/><rect x="28" y="21" width="64" height="44" rx="18" fill="#2E1955"/><path d="M42 46q7-9 14 0M64 46q7-9 14 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>`;
+/* real Tia 3D model: the same TiaEngine the Study Abroad app ships (loaded lazily from its bundle) */
+let K=null,kitP=null,curHost=null,avEl=null;
+function kit(){
+  if(K)return Promise.resolve(K);
+  return kitP||(kitP=new Promise((res,rej)=>setTimeout(()=>{try{
+    if(!(window.TiaKit&&window.TiaKit.getTiaEngine)){const P=JSON.parse(document.getElementById('sa-src').textContent);(0,eval)(P.libs)}
+    K=window.TiaKit;K&&K.getTiaEngine?res(K):rej(new Error('TiaKit missing'))}catch(e){rej(e)}},0)));
+}
+const webgl=()=>{try{return !!document.createElement('canvas').getContext('webgl2')}catch(e){return false}};
+const headMarkup=()=>K&&K.TIA_IMGS?`<img src="${K.TIA_IMGS.brand.head}" alt="" draggable="false">`:HEAD;
+function attachEng(host,mode,state){
+  const e=K.getTiaEngine();if(curHost&&curHost!==host){try{e.detach(curHost)}catch(x){}curHost.classList.remove('lv')}
+  curHost=host;e.setReducedMotion(RMx());e.setTheme('brand');e.setState(state);e.attach(host,mode);if(mode==='head')host.classList.add('lv');
+}
+function releaseEng(){if(curHost&&K){try{K.getTiaEngine().detach(curHost)}catch(x){}curHost.classList.remove('lv')}curHost=null;avEl=null}
+function engS(st){if(curHost&&K)try{K.getTiaEngine().setState(st)}catch(x){}}
+function liveHead(m){const h=m.querySelector('.tx-ring>span');kit().then(()=>{if(!h.isConnected||!webgl())return;attachEng(h,'head','thinking')}).catch(()=>{})}
+function mountAvatar(box){
+  box.innerHTML=`<div class="tx-hero tx-enter" id="tiaAv" role="img" aria-label="Tia"></div>`;const host=avEl=q$('#tiaAv');
+  kit().then(k=>{if(!host.isConnected)return;if(!webgl()){host.innerHTML=`<img src="${k.TIA_IMGS.brand.full}" alt="" draggable="false">`;return}
+    attachEng(host,'full','welcome');sparks(host,3)}).catch(()=>{host.innerHTML=`<div style="width:120px">${HEAD}</div>`});
+}
+function lookAt(el){if(!el||!K||RMx())return;try{K.getTiaEngine().setLookAt(el)}catch(x){}}
+function sparks(host,n,burst){if(RMx()||!host)return;for(let i=0;i<n;i++){const s=document.createElement('span');s.className='tx-spark';const ang=burst?(i/n)*Math.PI*2:(-Math.PI/2+(Math.random()-.5)*1.6);const d=burst?44:30+Math.random()*30;s.style.cssText=`left:${50+(Math.random()-.5)*20}%;top:${burst?30:20}%;--x:${Math.cos(ang)*d}px;--y:${Math.sin(ang)*d}px;--c:${i%2?'#FD8100':'#8C6FC3'};animation-delay:${burst?0:i*.25}s`;host.appendChild(s);setTimeout(()=>s.remove(),1800+i*250)}}
+
+/* ---------- panel ---------- */
+const IC={menu:'<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg>',back:'<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',plus:'<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',close:'<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="6"/><path d="m9.5 9.5 5 5M14.5 9.5l-5 5"/></svg>',kb:'<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg>',mic:'<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',von:'<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',voff:'<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="m17 9 5 6M22 9l-5 6"/></svg>',stop:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>',send:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg>',x:'<svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>',chev:'<svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>',tick:'<svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>',spark:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2 6.5L20.5 10 14 12l-2 6.5L10 12 3.5 10 10 8.5Z"/></svg>',warn:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="flex:none;margin-top:1px"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>',clip:'<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" viewBox="0 0 24 24"><path d="m12.2 11.8-2.5 2.5a1.6 1.6 0 0 0 2.3 2.3l3.9-3.9a3.4 3.4 0 0 0-4.8-4.8L7.2 11.8a5.1 5.1 0 0 0 7.2 7.2l2.5-2.5"/></svg>',clock:'<svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 2.8V5l1.4 1" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>'};
+const wrap=document.querySelector('body > .flex.h-screen');
+const tia=document.createElement('aside');tia.id='tia';tia.hidden=true;tia.setAttribute('aria-label','Tia, your AI assistant');
+tia.innerHTML=`<div class="tx-pan" id="tiaPan"><div class="tx-th" id="tiaTh"></div><div class="tx-body" id="tiaBody" role="log" aria-live="polite"></div><div class="tx-foot"><div id="tiaCtx"></div><div class="tx-cmd" id="tiaCmd" role="listbox" aria-label="Commands" hidden></div><form class="tx-inp" id="tiaFrm"><button type="button" class="tx-ib tx-clip" id="tiaClip" aria-label="Attach PDF" data-tip="Attach PDF">${IC.clip}</button><div class="tx-tw"><textarea id="tiaQ" rows="1" aria-label="Message Tia" autocomplete="off"></textarea><div class="tx-ph" id="tiaPh" aria-hidden="true"></div></div><div class="tx-wave" id="tiaWave" aria-hidden="true">${"<i></i>".repeat(18)}</div><div class="tx-act2"><button type="button" class="tx-mic" id="tiaMicB" aria-label="Speak to Tia" data-tip="Speak to Tia">${IC.mic}</button><button class="tx-send" id="tiaSend" aria-label="Send" disabled>${IC.send}</button></div></form><div class="tx-hintrow"><span><kbd>/</kbd> commands · <kbd>Shift</kbd>+<kbd>Enter</kbd> new line</span><span><kbd>Esc</kbd> close</span></div></div></div><div class="tx-rz" id="tiaRz" role="separator" aria-orientation="vertical" aria-label="Resize Tia" tabindex="0"><span class="tx-lt"></span><div class="tx-rztip" id="tiaRzTip" role="tooltip"><div>Close <kbd>Esc</kbd></div><div>Resize <kbd>Drag</kbd></div><div>Reset <kbd>Double Click</kbd></div></div></div>`;
+wrap.appendChild(tia);
+const pan=q$('#tiaPan'),body=q$('#tiaBody'),q=q$('#tiaQ'),sendB=q$('#tiaSend'),th=q$('#tiaTh');
+const askBtn=()=>q$('[data-act=askTia]');
+let view='empty',voice=false,busy=null,msgsHTML='',mic=false;
+const chats=[{t:'Give me a summary for today.',d:'Today'},{t:'Which leads are Qualified?',d:'Today'},{t:'Help me add a new lead.',d:'25 Nov'}];
+function hint(t){pan.querySelector('.tx-hint')?.remove();const s=document.createElement('div');s.className='tx-hint';s.setAttribute('role','status');s.textContent=t;pan.appendChild(s);setTimeout(()=>s.remove(),1800)}
+function head(){
+  if(view==='kb'||view==='kbnew'){th.innerHTML=`<button class="tx-hb" id="tiaHBack" aria-label="Back">${IC.back}</button><h2>${view==='kb'?'Knowledge Base':'New Knowledge Base'}</h2><button class="tx-hb" id="tiaHClose" aria-label="Close Tia" title="Close (Esc)">${IC.close}</button>`;q$('#tiaHBack').onclick=()=>{view=view==='kb'?'history':'kb';draw()};q$('#tiaHClose').onclick=closeTia;return}
+  if(view==='history'){th.innerHTML=`<button class="tx-hb" id="tiaHBack" aria-label="Back to chat">${IC.back}</button><h2>Chats</h2><button class="tx-hb" id="tiaHNew" aria-label="New chat" title="New chat">${IC.plus}</button><button class="tx-hb" id="tiaHClose" aria-label="Close Tia" title="Close (Esc)">${IC.close}</button>`;q$('#tiaHBack').onclick=()=>{view=msgsHTML?'chat':'empty';draw()}}
+  else{th.innerHTML=`<button class="tx-hb" id="tiaHMenu" aria-label="Chat history" title="Chat history">${IC.menu}</button><h2>Tia - Your Ai Assistant</h2><button class="tx-hb mic" id="tiaHMic" aria-pressed="${mic}" aria-label="Voice commands" title="${mic?'Listening for “Hey Tia” — click to turn off':'Turn on “Hey Tia” voice commands'}">${IC.mic}</button><button class="tx-hb" id="tiaHVoice" aria-pressed="${voice}" aria-label="Tia's voice" title="${voice?'Voice on':'Voice off'}">${voice?IC.von:IC.voff}</button><button class="tx-hb" id="tiaHNew" aria-label="New chat" title="New chat">${IC.plus}</button><button class="tx-hb" id="tiaHClose" aria-label="Close Tia" title="Close (Esc)">${IC.close}</button>`;
+    q$('#tiaHMenu').onclick=()=>{view='history';draw()};
+    q$('#tiaHMic').onclick=()=>setMic(!mic);
+    q$('#tiaHVoice').onclick=()=>{voice=!voice;try{speechSynthesis.cancel()}catch(e){}head();q$('#tiaHVoice').focus();hint(voice?'Tia will read her replies aloud':'Tia\'s voice is off')}}
+  q$('#tiaHNew').onclick=newChat;q$('#tiaHClose').onclick=closeTia;
+}
+function chipsFor(){if(selIds().length)return['Summarize these leads','Assign them'];if(ctxLead())return['Summarize this lead','Draft a follow-up','Add a note','Set a follow-up date'];return['Summary for today','Show qualified leads','Overdue follow-ups','Add Lead','Add Task','Add Invoice']}
+function draw(){
+  releaseEng();head();
+  if(view==='kb'){body.innerHTML=`<div style="display:flex;gap:8px"><input class="inp !h-10" id="tiaKbs" placeholder="Search in knowledge base" aria-label="Search in knowledge base" style="flex:1"><button type="button" class="btn btn-p h-10 px-3" id="tiaKbAdd">Add Base</button></div><div class="tx-kbe"><div class="ill">${IC.kb}</div><h3>No Knowledge Base Yet</h3><button type="button" class="btn btn-p h-10 px-4" id="tiaKbAdd2">Add Knowledge Base</button></div>`;q$('#tiaKbAdd').onclick=q$('#tiaKbAdd2').onclick=()=>{view='kbnew';draw()};return}
+  if(view==='kbnew'){body.innerHTML=`<form class="tx-frm" id="tiaKbF" novalidate style="padding:0"><label class="tx-fld"><span>Knowledge Base Name <span class="tx-req">*</span></span><input class="inp" name="kn" autocomplete="off"><span class="tx-er" hidden>Name is required</span></label><label class="tx-fld"><span>Description</span><textarea class="inp" name="kd" placeholder="e.g. What this base covers…"></textarea></label><div class="tx-fld"><span>Agents</span><span class="tx-fh">Pick the agents that answer from this base</span><div class="inp" style="height:40px;color:#827599;display:flex;align-items:center">No more agents to add.</div><span class="tx-fh">An agent answers only from the bases attached to it.</span></div><div style="display:flex;align-items:center;justify-content:space-between;font-weight:500;color:#2E1955">Active<button type="button" class="tx-sw" role="switch" aria-checked="true" aria-label="Active" id="tiaKbSw"></button></div><div class="tx-act" style="padding:0"><button class="btn btn-p h-10 px-4">Continue</button><button type="button" class="btn btn-w h-10 px-4" id="tiaKbCx">Cancel</button></div></form>`;
+    q$('#tiaKbSw').onclick=e=>e.currentTarget.setAttribute('aria-checked',e.currentTarget.getAttribute('aria-checked')!=='true');q$('#tiaKbCx').onclick=()=>{view='kb';draw()};
+    q$('#tiaKbF').onsubmit=e=>{e.preventDefault();const f=e.currentTarget,n=f.kn.value.trim();f.querySelector('.tx-er').hidden=!!n;f.querySelector('.tx-fld').classList.toggle('bad',!n);if(n)toast('Knowledge base setup is not part of this prototype')};return}
+  if(view==='history'){body.innerHTML=`<button type="button" class="tx-kbrow" id="tiaKbOpen">${IC.kb}Knowledge Base</button><button type="button" class="tx-kbrow" id="tiaHNew2">${IC.plus}New Chat</button><input class="inp !h-10" id="tiaHs" placeholder="Search chats" aria-label="Search chats"><div class="tx-hist" id="tiaHl"></div>`;const lst=()=>{const v=q$('#tiaHs').value.toLowerCase();const m=chats.filter(c=>c.t.toLowerCase().includes(v));q$('#tiaHl').innerHTML=m.length?m.map((c,i)=>`<button class="${i===0&&!v?'on':''}"><span>${esc(c.t)}</span><small>${c.d}</small></button>`).join(''):`<p class="tx-note">No conversations match "${esc(v)}".</p>`;q$('#tiaHl').querySelectorAll('button').forEach(b=>b.onclick=()=>{view=msgsHTML?'chat':'empty';draw()})};q$('#tiaHs').oninput=lst;lst();q$('#tiaKbOpen').onclick=()=>{view='kb';draw()};q$('#tiaHNew2').onclick=newChat;return}
+  if(view==='empty'){body.innerHTML=`<div class="tx-empty"><div id="tiaAvBox"></div><div class="tx-greet" id="tiaGreet" aria-label="Hey, how can I help you today?"></div><div class="tx-hear" id="tiaHear" hidden><i></i>Listening for “Hey Tia”</div><div class="tx-chips" id="tiaSc"></div></div>`;updHear();mountAvatar(q$('#tiaAvBox'));typeOut(q$('#tiaGreet'),'Hey, how can I help you today?');drawChips();setTimeout(()=>speak('Hey, how can I help you today?'),300);return}
+  body.innerHTML=msgsHTML;body.querySelectorAll('[data-b]').forEach(e=>e.removeAttribute('data-b'));bindAll(body);
+}
+function drawChips(){const sc=q$('#tiaSc');if(!sc)return;sc.innerHTML=chipsFor().map((c,i)=>`<button class="tx-c" style="animation-delay:${.9+i*.04}s">${c}</button>`).join('');sc.querySelectorAll('.tx-c').forEach(b=>{b.onclick=()=>run(b.textContent);b.onmouseenter=()=>lookAt(b)})}
+function typeOut(el,text){if(RMx()){el.textContent=text;return}let i=0;const t=setInterval(()=>{if(!document.body.contains(el))return clearInterval(t);el.textContent=text.slice(0,++i);if(i>=text.length)clearInterval(t)},28)}
+let lastCtx='';
+function syncCtx(){
+  const b=q$('#tiaCtx');const l=ctxLead(),n=selIds().length;
+  const t=l?`Context: <b>${esc(l.name)} · ${esc(l.code)}</b>`:n?`Context: <b>${n} selected lead${n>1?'s':''}</b>`:'';
+  if(t!==lastCtx){lastCtx=t;b.innerHTML=t?`<span class="tx-ctx">${t}<button type="button" aria-label="Drop context" title="Drop context" id="tiaDrop">${IC.x}</button></span>`:'';
+    const d=q$('#tiaDrop');if(d)d.onclick=()=>{if(ctxLead())navigate('leads');else{S.sel.leads.clear();render()}};
+    if(view==='empty'&&!tia.hidden)drawChips();if(!tia.hidden)phRun()}
+  updSelPill();
+}
+function openTia(){if(tia.hidden){tia.hidden=false;applyW();phRun();askBtn()?.setAttribute('aria-expanded','true');lastCtx='';draw();syncCtx()}q$('#tia-peek')?.remove();setTimeout(()=>q.focus(),100);updSelPill()}
+function closeTia(){tia.hidden=true;askBtn()?.setAttribute('aria-expanded','false');stop(true);releaseEng();endCap(true);if(drec)dictEnd();cmdHide();try{speechSynthesis.cancel()}catch(e){}updSelPill();askBtn()?.focus()}
+function newChat(){stop(true);msgsHTML='';view='empty';draw()}
+/* status-bar button: Program Finder keeps its own Tia (Study Abroad app) */
+H.askTia=t=>{if(FRAME_ROUTES[route]&&window.__SA&&window.__SA.cur()==='finder'){window.__SA.tia(true);return}tia.hidden?openTia():closeTia()};
+{const b=askBtn();if(b){b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','tia');b.title='Ask Tia (Ctrl+J / ⌘J)'}}
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='j'){e.preventDefault();tia.hidden?openTia():q.focus()}
+  if(e.key==='Escape'&&!tia.hidden&&!q$('.popover')&&!q$('#layer')?.children.length&&!e.defaultPrevented&&(tia.contains(document.activeElement)||document.activeElement===document.body))closeTia()});
+q.oninput=()=>{compSync();cmdSync()};
+q.onfocus=()=>lookAt(q);
+q$('#tiaClip').onclick=()=>toast('Attach PDF — not part of this flow');
+q$('#tiaFrm').onsubmit=e=>{e.preventDefault();if(busy){stop();sfx('stop');return}const v=q.value.trim();if(!v){nudge();return}q.value='';compSync();cmdHide();sentFx();
+  const w=/^(?:hey|hi|ok|okay)[\s,.!:;-]*tia\b[\s,.!:;-]*/i.exec(v); /* typed "Hey Tia …" behaves like the voice command (also the way to try it where the microphone is blocked) */
+  if(w){const cmd=v.slice(w[0].length).trim();voiceTurn=true;Glow.on(cmd?'reply':'listen');if(cmd){run(cmd);setTimeout(()=>{if(!busy&&mode!=='cap'){voiceTurn=false;Glow.off()}},1500)}else{hint('Listening…');setTimeout(()=>{voiceTurn=false;Glow.off()},2200)}return}
+  run(v)};
+
+/* ---------- conversation engine ---------- */
+let timers=[];
+function later(fn,ms){const t=setTimeout(fn,ms);timers.push(t);return t}
+function snap(){const c=body.cloneNode(true);c.querySelectorAll('canvas').forEach(x=>x.remove());c.querySelectorAll('.lv').forEach(x=>x.classList.remove('lv'));return c.innerHTML}
+function save(){if(view==='chat')msgsHTML=snap()}
+function scroll(){body.scrollTop=body.scrollHeight}
+function addUser(t){if(view!=='chat'){releaseEng();view='chat';body.innerHTML='';msgsHTML=''}const d=document.createElement('div');d.className='tx-mu fly';d.textContent=t;body.appendChild(d);scroll()}
+const ENG={thinking:'thinking',searching:'thinking',asking:'thinking',typing:'typing',doing:'doing'};
+function setBusy(phase){busy=phase;pan.classList.toggle('busy',!!phase);pan.dataset.phase=phase||'';tia.classList.toggle('busy',!!phase);tia.dataset.phase=phase||'';frm.classList.toggle('busy',!!phase);engS(phase?ENG[phase]||'thinking':'success');if(!phase&&voiceTurn&&mode!=='cap'){setTimeout(()=>{if(!busy&&mode!=='cap'){voiceTurn=false;Glow.off()}},900)}sendB.disabled=!phase&&!q.value.trim();sendB.classList.toggle('stop',!!phase);sendB.innerHTML=phase?IC.stop:IC.send;sendB.setAttribute('aria-label',phase?'Stop':'Send')}
+function stop(silent){timers.forEach(clearTimeout);timers=[];if(busy&&!silent){const m=body.querySelector('.tx-mt:last-child');if(m){m.querySelector('.tx-status')?.remove();m.insertAdjacentHTML('beforeend','<div class="tx-txt">Stopped.</div>');m.querySelector('.tx-ring')?.classList.remove('live')}}setBusy(null);save()}
+function speak(t){if(!voice)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/<[^>]+>/g,''));u.lang='en-US';const r=body.querySelector('.tx-mt:last-child .tx-ring');r&&r.classList.add('speak');u.onend=()=>r&&r.classList.remove('speak');speechSynthesis.speak(u)}catch(e){}}
+function tiaMsg(){const m=document.createElement('div');m.className='tx-mt';m.innerHTML=`<div class="tx-who"><span class="tx-ring live"><span>${headMarkup()}</span></span><span class="tx-status"><span class="tx-shim" data-st>Thinking…</span></span></div>`;body.appendChild(m);scroll();liveHead(m);return m}
+function respond(steps,fn,phase='searching'){
+  setBusy('thinking');const m=tiaMsg();const st=m.querySelector('[data-st]');let i=0;
+  later(()=>setBusy(phase),500);
+  const next=()=>{if(i<steps.length){st.textContent=steps[i]+'…';i++;later(next,650)}else{
+    const who=m.querySelector('.tx-who');who.querySelector('.tx-status').innerHTML=`<button type="button" class="tx-stog" aria-expanded="false">Checked ${steps.length} source${steps.length>1?'s':''} ${IC.chev}</button>`;
+    who.insertAdjacentHTML('afterend',`<ul class="tx-steps" hidden>${steps.map(s=>`<li>${IC.tick}${esc(s)}</li>`).join('')}</ul>`);
+    m.querySelector('.tx-ring').classList.remove('live');bindAll(m);
+    fn(m);
+  }};later(next,600);
+}
+function stream(m,html,cb){const d=document.createElement('div');d.className='tx-txt';m.appendChild(d);const words=html.split(/(\s+)/);if(RMx()){d.innerHTML=html;scroll();return cb&&cb()}let i=0;setBusy('typing');const t=()=>{i+=3;d.innerHTML=words.slice(0,i).join('');scroll();if(i<words.length)later(t,40);else{d.innerHTML=html;speak(html);cb&&cb()}};t()}
+function add(m,html){m.insertAdjacentHTML('beforeend',html);bindAll(m);scroll()}
+function finish(m,based,fu){sfx('done');if(based)add(m,`<div class="tx-based">Based on: ${based}</div>`);if(fu)add(m,`<div class="tx-chips fu">${fu.map((c,i)=>`<button class="tx-c" style="animation-delay:${i*.04}s">${c}</button>`).join('')}</div>`);add(m,`<div class="tx-tools"><button type="button" data-tcopy>Copy</button></div>`);setBusy(null);save()}
+/* delegated actions inside messages (re-bound after restoring saved HTML) */
+function bindAll(root){
+  const each=(sel,fn)=>root.querySelectorAll(sel+':not([data-b])').forEach(b=>{b.dataset.b=1;fn(b)});
+  each('.tx-c',b=>{b.onclick=()=>run(b.textContent);b.onmouseenter=()=>lookAt(b)});
+  each('.tx-stog',b=>b.onclick=()=>{const u=b.closest('.tx-mt').querySelector('.tx-steps');u.hidden=!u.hidden;b.setAttribute('aria-expanded',!u.hidden);save()});
+  each('[data-tcopy]',b=>b.onclick=()=>{const t=b.closest('.tx-blk')?.querySelector('.tx-draft')||b.closest('.tx-mt').querySelector('.tx-txt');try{navigator.clipboard.writeText(t?t.innerText:'');b.textContent='Copied'}catch(e){b.textContent='Copy failed'}setTimeout(()=>b.textContent='Copy',1400)});
+  each('[data-topen]',b=>b.onclick=()=>navigate('lead/'+b.dataset.topen));
+  each('[data-tgo]',b=>b.onclick=()=>{navigate(b.dataset.tgo);setTimeout(()=>touch(tableCard()||pageCard()),700)});
+  each('[data-tfilter]',b=>b.onclick=()=>{const s=b.dataset.tfilter;setStatusFilter(s);S.sel.leads.clear();goLeads(()=>{touch(tableCard());flashRows([...document.querySelectorAll('#page tbody tr[data-id]')].slice(0,5).map(tr=>tr.dataset.id))})});
+  each('[data-trun]',b=>b.onclick=()=>run(b.dataset.trun));
+  each('form[data-tform]',f=>f.onsubmit=e=>{e.preventDefault();FORMS[f.dataset.tform](f)});
+  each('[data-tdd]',b=>{b.onclick=e=>{e.preventDefault();const opts=JSON.parse(b.dataset.tdd);openMenu(b,opts,v=>{b.dataset.v=v;b.querySelector('span').textContent=v;if(b.dataset.o!==undefined)b.closest('.tx-fld').classList.toggle('chg',v!==b.dataset.o);b.focus()},{cur:b.dataset.v,fit:true,field:b.dataset.field||''})}});
+  each('.tx-conf',c=>{const ok=c.querySelector('[data-ok]');c.querySelectorAll('input,textarea').forEach(i=>{i.dataset.o=i.value;i.oninput=i.onchange=()=>i.closest('.tx-fld').classList.toggle('chg',i.value!==i.dataset.o)});c.querySelectorAll('[data-tdd]').forEach(d=>d.dataset.o=d.dataset.v);ok.onmouseenter=()=>lookAt(ok);ok.onclick=()=>CONF[c.dataset.kind](c);c.querySelector('[data-no]').onclick=()=>cancelConf(c)});
+}
+const fld=(l,html,req)=>`<label class="tx-fld"><span>${l}${req?' <span class="tx-req">*</span>':''}</span>${html}</label>`;
+const dd=(opts,v,name,field)=>`<button type="button" class="sel-btn" data-tdd='${esc(JSON.stringify(opts))}' data-v="${esc(v)}"${name?` data-name="${name}"`:''}${field?` data-field="${esc(field)}"`:''} aria-haspopup="menu" aria-expanded="false"><span>${esc(v)}</span>${ic('chevD',16)}</button>`;
+const val=x=>x.hasAttribute('data-tdd')?x.dataset.v:x.value;
+function confirmCard(kind,title,fields){return `<div class="tx-tag wait">${IC.clock} Awaiting your OK</div><div class="tx-blk tx-conf" data-kind="${kind}"><h4>${esc(title)}</h4><div class="tx-frm">${fields}</div><div class="tx-act"><button type="button" class="btn btn-p h-9 px-4 tx-glow" data-ok>Confirm</button><button type="button" class="btn btn-w h-9 px-4" data-no>Cancel</button><span class="tx-exp">Expires in 23 hours</span></div></div>`}
+function cancelConf(c){const m=c.closest('.tx-mt');m.querySelector('.tx-tag.wait')?.remove();const t=c.querySelector('h4').textContent;c.outerHTML=`<div class="tx-muted"><span class="tx-tag x">Cancelled</span>${esc(t)}: nothing was changed.</div>`;save()}
+function doneRow(c,html,undo){const m=c.closest('.tx-mt');m.querySelector('.tx-tag.wait')?.remove();c.outerHTML=`<div class="tx-done">${IC.tick} <span>${html}</span>${undo?'<button type="button" data-tundo>Undo</button>':''}</div>`;const u=m.querySelector('[data-tundo]:not([data-b])');if(u){u.dataset.b=1;u.onclick=()=>{undo();u.closest('.tx-done').outerHTML='<div class="tx-muted"><span class="tx-tag x">Undone</span>Change reverted.</div>';save()}}bindAll(m);celebrate(m);save()}
+function doing(c,fn){const ok=c.querySelector('[data-ok]');ok.disabled=true;ok.textContent='Saving…';c.querySelector('[data-no]').disabled=true;setBusy('doing');later(()=>{setBusy(null);fn()},900)}
+function celebrate(m){const r=m.querySelector('.tx-ring');if(r){r.parentElement.style.position='relative';sparks(r.parentElement,8,true)}}
+function avWait(m){lookAt(m.querySelector('[data-ok]'))}
+function waitCard(m,kind,title,fields){add(m,confirmCard(kind,title,fields));avWait(m);setBusy(null);engS('waiting');save()}
+
+/* ---------- intents ---------- */
+function run(text){
+  if(busy)return;
+  if(tia.hidden)openTia();
+  addUser(text);const t=text.toLowerCase(),sel=selIds().length,l=ctxLead();
+  if(/error|fail/.test(t))return R.error();
+  if(sel&&/summarize these/.test(t))return R.selSummary();
+  if(sel&&/assign/.test(t))return R.assign();
+  if(l&&/this lead/.test(t))return R.leadSummary();
+  if(l&&/draft|follow-up message|formal|shorter/.test(t))return R.draft(/formal/.test(t)?'formal':/shorter/.test(t)?'short':'');
+  if(l&&/note/.test(t))return R.note();
+  if(l&&/follow-up date|follow up date|set a follow/.test(t))return R.setFu();
+  if(/summary|today|my day/.test(t))return R.summary();
+  if(/overdue/.test(t))return R.overdue();
+  if(/qualified|show.*lead|all leads/.test(t))return R.list('Qualified');
+  if(/contacted/.test(t))return R.list('Contacted');
+  if(/add lead|new lead|create lead/.test(t))return R.addLead();
+  if(/only mine/.test(t))return R.mine();
+  if(/export/.test(t))return R.exportX();
+  if(/assign them/.test(t))return R.assignFiltered();
+  const om=/^open (.+)$/.exec(t);if(om){const x=active().find(r=>r.name.toLowerCase()===om[1].trim());if(x)return R.openLead(x)}
+  if(/add task|add invoice/.test(t))return R.say(`I can do that in the full product. In this prototype, try a lead flow:`,['Add Lead','Show qualified leads']);
+  return R.say(`I can help with your leads, follow-ups, notes and tasks. Here are a few things to try:`,['Summary for today','Show qualified leads','Add Lead']);
+}
+const row=r=>`<tr data-topen="${esc(r.id)}"><td class="nm">${esc(r.name)}</td><td>${stPill(stOf(r))}</td><td>${esc(ownerOf(r)||'Unassigned')}</td></tr>`;
+const mini=(title,small,head,rows,ft)=>`<div class="tx-blk"><h4>${title} <small>${small}</small></h4><table class="tx-mini"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>${ft?`<div class="tx-ft">${ft}</div>`:''}</div>`;
+let lastList=[];
+const R={
+  say(h,fu){respond(['Reading your message'],m=>stream(m,h,()=>finish(m,null,fu)),'asking')},
+  openLead(x){respond(['Finding the lead'],m=>{navigate('lead/'+x.id);const d=nextFuD(x);stream(m,`Opened <b>${esc(x.name)}</b> for you${d&&d<today()?` — the follow-up is ${daysLate(d)} day${daysLate(d)>1?'s':''} late`:''}.`,()=>{setTimeout(()=>touch(pageCard()),300);finish(m,null,['Draft a follow-up','Set a follow-up date'])})})},
+  summary(){respond(['Checking your notes','Looking through your leads','Looking through your follow-ups'],m=>{const nw=newSince(),od=overdueList(),qn=byStatus('Qualified').length,cn=byStatus('Contacted').length,nq=nw.filter(r=>stOf(r)==='Qualified').length;
+    stream(m,`Here's your day. <b>${od.length} follow-up${od.length===1?' is':'s are'} overdue</b> and ${nw.length} new lead${nw.length===1?'':'s'} came in since yesterday${nw.length?` — ${nq} of them ${nq===1?'is':'are'} already Qualified`:''}.`,()=>{
+    add(m,`<div class="tx-stats"><button type="button" class="tx-stat" data-tgo="leads"><b>${nw.length}</b><span>New leads since yesterday</span></button><button type="button" class="tx-stat" data-tfilter="Qualified"><b>${qn}</b><span>Qualified leads</span></button><button type="button" class="tx-stat warn" data-trun="Overdue follow-ups"><b>${od.length}</b><span>Overdue follow-ups</span></button><button type="button" class="tx-stat" data-tfilter="Contacted"><b>${cn}</b><span>Contacted leads</span></button></div>`);
+    finish(m,`<button type="button" data-tgo="leads">Leads created since ${esc(fmtD(uaAdd(-1)))}</button> · <button type="button" data-tgo="leads/follow-ups">Follow-ups due before ${esc(fmtD(today()))}</button>`,['Overdue follow-ups','Show qualified leads','Add Lead'])})})},
+  list(s){respond(['Looking through your leads','Checking the answer'],m=>{const r=byStatus(s);lastList=r.slice(0,5).map(x=>x.id);stream(m,`You have <b>${r.length} ${esc(s)} leads</b>. Here are the newest 5.`,()=>{
+    add(m,mini('Leads',`5 of ${r.length}`,['Lead','Status','Assigned to'],r.slice(0,5).map(row).join(''),`<button type="button" class="tx-lnk" data-tfilter="${esc(s)}">Open in Leads with this filter →</button>`));
+    finish(m,`<button type="button" data-tfilter="${esc(s)}">Leads · Status = ${esc(s)}</button> · newest first · archived not included`,['Only mine','Export to Excel','Assign them'])})})},
+  overdue(){respond(['Looking through your follow-ups'],m=>{const r=overdueList();if(!r.length){stream(m,`Nothing is overdue — every follow-up is on time.`,()=>finish(m,null,['Summary for today']));return}const o=r[0];
+    stream(m,`<b>${r.length} follow-up${r.length>1?'s':''}</b> ${r.length>1?'are':'is'} past ${r.length>1?'their':'its'} date. ${esc(o.r.name.split(' ')[0])} is the oldest — ${daysLate(o.d)} day${daysLate(o.d)>1?'s':''}.`,()=>{
+    add(m,mini('Overdue follow-ups',r.length>5?`5 of ${r.length}`:String(r.length),['Lead','Due','Assigned to'],r.slice(0,5).map(x=>`<tr data-topen="${esc(x.r.id)}"><td class="nm">${esc(x.r.name)}</td><td style="color:#AA5600;font-weight:500">${esc(fmtD(x.d))}</td><td>${esc(ownerOf(x.r)||'Unassigned')}</td></tr>`).join(''),`<button type="button" class="tx-lnk" data-tgo="leads/follow-ups">Open Follow-ups →</button>`));
+    finish(m,`<button type="button" data-tgo="leads/follow-ups">Follow-ups</button> · due before ${esc(fmtD(today()))} · not resolved`,['Open '+o.r.name,'Show qualified leads'])})})},
+  mine(){respond(['Filtering by owner'],m=>{const r=byStatus('Qualified'),mine=r.filter(x=>ownerOf(x)===ME);const by=OWNERS().map(o=>[o,r.filter(x=>ownerOf(x)===o).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+    stream(m,mine.length?`${mine.length} of them are yours.`:`None of the Qualified leads are assigned to you — most are with ${by.slice(0,2).map(x=>`${esc(x[0])} (${x[1]})`).join(' and ')}.`,()=>finish(m,`Leads · Status = Qualified · Assigned to = ${esc(ME)}`,['Assign them','Show qualified leads']))})},
+  exportX(){respond(['Preparing the export'],m=>stream(m,`I'll export the Qualified leads. Change anything before you confirm.`,()=>waitCard(m,'export','Export leads to Excel',fld('Status',dd(['Qualified','Contacted','All statuses'],'Qualified'))+fld('Include archived',dd(['No','Yes'],'No')))),'asking')},
+  addLead(){respond(['Reading your message'],m=>stream(m,`Sure — fill what you know. I'll check for duplicates before anything is saved.`,()=>{const P=PROG_OPTS();
+    add(m,`<form class="tx-blk" data-tform="lead" novalidate><h4>New lead</h4><div class="tx-frm">${fld('Full name',`<input class="inp" name="n" autocomplete="off" maxlength="80">`,1)}${fld('Email',`<input class="inp" name="e" type="email" autocomplete="off" maxlength="80">`,1)}${fld('Phone Number',`<input class="inp" name="p" placeholder="+20 10 0000 0000" autocomplete="off">`)}${fld('Programs',dd(P,P[0],'g','Programs'))}<button class="btn btn-p h-9 px-4" style="justify-self:start">Continue</button></div></form>`);
+    setBusy(null);save();setTimeout(()=>body.querySelector('form[data-tform] input')?.focus(),50)}),'asking')},
+  error(){setBusy('thinking');const m=tiaMsg();later(()=>{setBusy(null);pan.classList.add('err');m.querySelector('.tx-ring').classList.remove('live');m.querySelector('.tx-status').innerHTML='<span style="color:#9B1C1C">Something went wrong</span>';add(m,`<div class="tx-errbox">${IC.warn}<div>I couldn't reach your leads right now. Nothing was changed.<div style="margin-top:8px"><button type="button" class="btn btn-w h-8 px-3 !text-xs" data-trun="Summary for today">Retry</button></div></div></div>`);later(()=>pan.classList.remove('err'),3000);save()},1400)},
+  leadSummary(){const l=ctxLead();respond(['Reading the lead','Checking notes and follow-ups','Checking programs'],m=>{const s=stOf(l),fu=nextFuD(l),n=pxNotes(l).length,gaps=[!fu&&'No follow-up date',!lv(l,'rank')&&'No rank',!lv(l,'age')&&'No birth date',!lv(l,'eng')&&'No English level'].filter(Boolean);
+    stream(m,`<b>${esc(l.name)}</b> is ${s?`<b>${esc(s)}</b>`:'without a status'}${progOf(l)?`, interested in <b>${esc(progOf(l))}</b>`:''}, ${ownerOf(l)?`assigned to ${esc(ownerOf(l))}`:'not assigned yet'}.${gaps.length?' The gaps to act on are below.':''}`,()=>{
+    add(m,`<div class="tx-blk"><h4>Lead <small>${esc(l.code)}</small></h4><dl class="tx-rec"><dt>Email</dt><dd>${esc(l.email)}</dd><dt>Phone Number</dt><dd>${esc(phoneOf(l))||'—'}</dd><dt>Status</dt><dd>${esc(s)||'—'}</dd><dt>Next follow-up</dt><dd>${fu?esc(fmtD(fu)):'—'}</dd><dt>Assigned to</dt><dd>${esc(ownerOf(l))||'Unassigned'}</dd><dt>Created</dt><dd>${esc(fmtD(createdOf(l)))}</dd></dl>${gaps.length?`<div class="tx-gap">${gaps.map(g=>`<span>${g}</span>`).join('')}</div>`:''}</div>`);
+    finish(m,`${esc(l.name)} · lead record, notes (${n}), follow-ups`,['Set a follow-up date','Draft a follow-up','Add a note'])})})},
+  draft(mode){const l=ctxLead(),f=l.name.split(' ')[0],p=(lv(l,'prog')||[])[0]||'our programs';const txt=mode==='short'?`Hi ${f}, thanks for your time today! Shall I send the ${p} application link? — Saeed`:mode==='formal'?`Dear ${f},\n\nThank you for speaking with us today about ${p}. As a next step, we would be glad to send you the application link or arrange a short call this week, whichever you prefer.\n\nKind regards,\nSaeed Gamal`:`Hi ${f},\n\nGreat speaking with you today! Applications for ${p} are open now, so this is a good moment to start. Would you like me to send the application link, or shall we do a quick call this week to walk through it together?\n\nBest regards,\nSaeed Gamal`;
+    respond(['Reading the lead','Checking notes'],m=>stream(m,`Here's a draft for ${esc(f)}.`,()=>{add(m,`<div class="tx-blk"><h4>Follow-up message <small>WhatsApp / Email</small></h4><div class="tx-draft">${esc(txt)}</div><div class="tx-ft"><span style="color:#827599">Not sent — copy it or edit it.</span><button type="button" class="tx-lnk" data-tcopy>Copy</button></div></div>`);finish(m,null,['Make it shorter','Make it more formal','Set a follow-up date'])}))},
+  note(){const l=ctxLead();respond(['Reading the lead'],m=>stream(m,`I'll add this note to ${esc(l.name)}. Edit it if you like.`,()=>waitCard(m,'note',`Add note — ${l.name}`,fld('Note',`<textarea class="inp" maxlength="500">Reviewed today (${esc(fmtD(today()))}).</textarea>`))),'asking')},
+  setFu(){const l=ctxLead();const busyDays=new Set(active().flatMap(r=>pxNotes(r).filter(n=>n.fu&&!n.fu.done&&ownerOf(r)===ownerOf(l)).map(n=>n.fu.date)));let d=uaAdd(2);for(let i=2;i<9&&busyDays.has(d);i++)d=uaAdd(i+1);
+    respond(['Checking follow-ups that day'],m=>stream(m,`${esc(fmtD(d))} works — no other follow-ups that day.`,()=>waitCard(m,'fu',`Set follow-up — ${l.name}`,fld('Follow-up date',`<input class="inp" type="date" value="${d}" min="${today()}">`)+fld('Channel',dd(['WhatsApp','Call','Email'],'WhatsApp')))),'asking')},
+  selSummary(){const r=selIds().map(leadById).filter(Boolean);respond(['Reading the selected leads'],m=>{const cnt={};r.forEach(x=>{const p=(lv(x,'prog')||[])[0];if(p)cnt[p]=(cnt[p]||0)+1});const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+    stream(m,`Of these <b>${r.length}</b>: ${r.filter(x=>stOf(x)==='Qualified').length} Qualified, ${r.filter(x=>!nextFuD(x)).length} without a follow-up date, ${r.filter(x=>!ownerOf(x)).length} unassigned.${top?` Most are interested in <b>${esc(top[0])}</b>.`:''}`,()=>finish(m,`${r.length} selected lead${r.length>1?'s':''}`,['Assign them']))})},
+  assign(){const r=selIds().map(leadById).filter(Boolean);respond(['Checking team load'],m=>{const load=OWNERS().map(o=>[o,active().filter(x=>ownerOf(x)===o).length]).sort((a,b)=>a[1]-b[1]);const pick=load[0][0];
+    stream(m,`${esc(pick.split(' ')[0])} has the lightest load (${load[0][1]} active leads), so I'd assign them to ${esc(pick.split(' ')[0])}.`,()=>waitCard(m,'assign',`Assign ${r.length} lead${r.length>1?'s':''}`,fld('Assigned to',dd(OWNERS(),pick,'','Assigned to'))+`<div class="tx-note">${r.slice(0,6).map(x=>esc(x.name)).join(', ')}${r.length>6?` and ${r.length-6} more`:''}</div>`))},'asking')},
+  assignFiltered(){const ids=lastList.length?lastList:byStatus('Qualified').slice(0,5).map(x=>x.id);S.sel.leads.clear();ids.forEach(id=>S.sel.leads.add(id));if(route!=='leads'){navigate('leads');later(()=>R.assign(),700)}else{render();R.assign()}},
+};
+const FORMS={lead(f){const n=f.n.value.trim(),e=f.e.value.trim().toLowerCase(),p=f.p.value.trim();f.querySelectorAll('.tx-er').forEach(x=>x.remove());f.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));let bad=false;
+  if(!n){f.n.closest('.tx-fld').classList.add('bad');f.n.insertAdjacentHTML('afterend','<span class="tx-er">Enter the full name</span>');bad=true}
+  const ev=FC_DEF.email.valid(e);if(ev!==true){f.e.closest('.tx-fld').classList.add('bad');f.e.insertAdjacentHTML('afterend',`<span class="tx-er">${esc(ev)}</span>`);bad=true}
+  if(bad){f.querySelector('.bad input')?.focus();return}const g=f.querySelector('[data-name=g]').dataset.v;f.outerHTML=`<div class="tx-muted"><span class="tx-tag x">Sent</span>${esc(n)} · ${esc(e)}</div>`;save();
+  const digits=p.replace(/\D/g,'').slice(-9);const dup=S.leads.find(l=>l.email===e||(digits&&phoneOf(l).replace(/\D/g,'').endsWith(digits)));
+  respond(['Checking for duplicates'],m=>stream(m,dup?`Heads up — <b>${esc(dup.name)} (${esc(dup.code)})</b> already has this ${dup.email===e?'email':'phone number'}. Create anyway?`:`No duplicates found. Please review — nothing changes until you confirm.`,()=>{
+    if(dup)add(m,mini('Possible duplicate','1',['Lead','Status','Assigned to'],row(dup)));
+    waitCard(m,'lead',`Create lead — ${n}`,fld('Full name',`<input class="inp" value="${esc(n)}" maxlength="80">`,1)+fld('Email',`<input class="inp" value="${esc(e)}" maxlength="80">`,1)+fld('Phone Number',`<input class="inp" value="${esc(p)}">`)+fld('Programs',dd(PROG_OPTS(),g,'','Programs')))}),'asking')}};
+const CONF={
+  lead(c){const v=[...c.querySelectorAll('input,[data-tdd]')].map(val);if(!v[0].trim()||FC_DEF.email.valid(v[1].trim())!==true){toast('Enter a full name and a valid email');return}
+    doing(c,()=>{const i=S.leads.length;const l={id:'LT'+Date.now().toString(36),name:v[0].trim(),code:mkId(i),email:v[1].trim().toLowerCase(),assigned:'',refer:'',status:'',rank:'',dup:false,enrolled:false,progs:[],archived:false,_dupS:1,created:today(),upd:0,updWhat:'Created by Tia',notes:[]};
+      l.f={mn:'',eng:'',uni:'',prog:[v[3]],nat:'',age:'',phone:v[2]?phParse(v[2]):null,wa:null,screen:'',gender:'',partner:''};
+      S.leads.unshift(l);setStatusFilter(null);goLeads(()=>{touch(tableCard());flashRows([l.id])});
+      doneRow(c,`Lead created · ${esc(l.code)} <button type="button" class="tx-lnk" data-topen="${esc(l.id)}" style="margin-left:6px">Open</button>`,()=>{const k=S.leads.indexOf(l);if(k>-1)S.leads.splice(k,1);render()})})},
+  note(c){const l=ctxLead(),t=c.querySelector('textarea').value.trim();if(!t){toast('Write the note first');return}doing(c,()=>{const n={t,by:'Saeed Gamal',on:today(),at:fmtD(today())};pxNotes(l).unshift(n);l.upd=0;l.updWhat='Note added';render();touch(pageCard());doneRow(c,'Note added',()=>{const a=pxNotes(l),k=a.indexOf(n);if(k>-1)a.splice(k,1);render()})})},
+  fu(c){const l=ctxLead(),d=c.querySelector('input').value,ch=c.querySelector('[data-tdd]').dataset.v;if(!d||d<today()){toast('Pick today or a later date');return}doing(c,()=>{const n={t:`Follow up by ${ch}.`,by:'Saeed Gamal',on:today(),at:fmtD(today()),fu:{date:d,ch,done:false}};pxNotes(l).unshift(n);render();touch(pageCard());doneRow(c,`Follow-up set for ${esc(fmtD(d))} · ${esc(ch)}`,()=>{const a=pxNotes(l),k=a.indexOf(n);if(k>-1)a.splice(k,1);render()})})},
+  assign(c){const o=c.querySelector('[data-tdd]').dataset.v,ids=[...S.sel.leads];doing(c,()=>{const rs=ids.map(leadById).filter(Boolean),old=rs.map(ownerOf);rs.forEach(r=>{fcPut(r,'assigned',o);r.upd=0;r.updWhat='Assigned to '+o});S.sel.leads.clear();goLeads(()=>{touch(tableCard());flashRows(ids)});doneRow(c,`${rs.length} lead${rs.length>1?'s':''} assigned to ${esc(o)}`,()=>{rs.forEach((r,i)=>fcPut(r,'assigned',old[i]));render()})})},
+  export(c){const s=c.querySelector('[data-tdd]').dataset.v;doing(c,()=>doneRow(c,`Export ready · ${esc(s.replace(/ /g,'_'))}_leads.xlsx (sample)`,null))},
+};
+
+/* ---------- selection pill: "Ask Tia about these" (outside the table component) ---------- */
+const pill=document.createElement('div');pill.id='tia-selpill';pill.hidden=true;pill.setAttribute('role','region');pill.setAttribute('aria-label','Selected leads');
+pill.innerHTML=`<span id="tiaSelN"></span><button type="button" id="tiaSelAsk">${IC.spark} Ask Tia about these</button>`;document.body.appendChild(pill);
+q$('#tiaSelAsk').onclick=()=>{openTia();newChat()};
+function updSelPill(){const n=selIds().length,show=n>0&&tia.hidden;pill.hidden=!show;if(!show)return;q$('#tiaSelN').textContent=`${n} selected`;const pr=q$('#page').getBoundingClientRect(),bb=q$('#bulkbar');pill.style.left=(pr.left+pr.width/2)+'px';const bottom=bb?innerHeight-bb.getBoundingClientRect().top+12:24;pill.style.bottom=bottom+'px'}
+let raf=0;new MutationObserver(()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;syncCtx()})}).observe(q$('#page'),{childList:true,subtree:true});
+document.addEventListener('change',e=>{if(e.target.closest?.('#page'))requestAnimationFrame(syncCtx)},true);
+addEventListener('resize',updSelPill);addEventListener('hashchange',()=>setTimeout(syncCtx,50));
+
+/* ---------- proactive peek: once a day ---------- */
+setTimeout(()=>kit().catch(()=>{}).then(()=>{if(!tia.hidden||/^(sa\/)?(create|core)/.test(rb()))return;let shown=false;try{shown=localStorage.getItem('tiaPeek')===today()}catch(e){}if(shown)return;const n=overdueList().length;if(!n)return;const p=document.createElement('div');p.id='tia-peek';p.setAttribute('role','status');p.innerHTML=`<span class="tx-ring"><span>${headMarkup()}</span></span><div><p><b>${n} follow-up${n>1?'s are':' is'} overdue</b> today. Want to see them?</p><button type="button" class="btn btn-p h-8 px-3 !text-xs" id="tiaPk">Show me</button></div><button type="button" class="tx-x" aria-label="Dismiss">${IC.x}</button>`;document.body.appendChild(p);
+  const off=()=>{try{localStorage.setItem('tiaPeek',today())}catch(e){}p.remove()};p.querySelector('.tx-x').onclick=off;q$('#tiaPk').onclick=()=>{off();openTia();run('Overdue follow-ups')}}),2500);
+/* ---------- composer: auto-grow, rotating hints, mic ↔ send, waveform, / commands, sounds ---------- */
+const frm=q$('#tiaFrm'),ph=q$('#tiaPh'),cmdBox=q$('#tiaCmd'),micB=q$('#tiaMicB'),wave=q$('#tiaWave');
+const SFX=(()=>{let ac=null;const tone=(f1,f2,dur,vol=.05,type='sine',delay=0)=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur+.02)}catch(e){}};
+  return{send:()=>{tone(520,980,.14,.045)},done:()=>{tone(660,660,.18,.035);tone(990,990,.28,.03,'sine',.09)},micOn:()=>{tone(440,760,.12,.04);},micOff:()=>{tone(700,380,.12,.035)},tick:()=>tone(1200,1200,.03,.02,'triangle'),nope:()=>tone(220,150,.16,.05,'triangle'),stop:()=>tone(500,300,.1,.03)}})();
+let sndOn=true;try{sndOn=localStorage.getItem('tiaSfx')!=='0'}catch(e){}
+function sfx(k){if(sndOn&&SFX[k])SFX[k]()}
+function grow(){q.style.height='auto';q.style.height=Math.min(q.scrollHeight,132)+'px'}
+function compSync(){const has=!!q.value.trim();frm.classList.toggle('has',has);if(!busy)sendB.disabled=!has;grow()}
+function nudge(){frm.classList.remove('shake');void frm.offsetWidth;frm.classList.add('shake');sfx('nope');setTimeout(()=>frm.classList.remove('shake'),400);q.focus()}
+function sentFx(){sfx('send');sendB.classList.remove('fly');frm.classList.remove('sent');void frm.offsetWidth;sendB.classList.add('fly');frm.classList.add('sent');setTimeout(()=>{sendB.classList.remove('fly');frm.classList.remove('sent')},460)}
+/* rotating placeholder: the things Tia can do here (follows the page context) */
+let phI=0,phT=0;
+function phList(){const c=chipsFor().filter(x=>!/^Add (Task|Invoice)$/.test(x));return ['Ask TIA anything…',...c.map(x=>x+'…')]}
+function phShow(next){const list=phList();phI=next?(phI+1)%list.length:Math.min(phI,list.length-1);const old=ph.querySelector('span:not(.out)');if(old&&!RMx()){old.classList.add('out');setTimeout(()=>old.remove(),300)}else if(old)old.remove();const sp=document.createElement('span');sp.textContent=list[phI];ph.appendChild(sp)}
+function phRun(){clearInterval(phT);phI=0;phShow(false);if(!RMx())phT=setInterval(()=>{if(tia.hidden||frm.classList.contains('has'))return;phShow(true)},3400)}
+/* "/" commands */
+const CMD_IC={Summary:'☀',Show:'≡',Overdue:'⏱',Add:'+',Summarize:'✦',Draft:'✎',Set:'◷',Assign:'⇄'};
+let cmdItems=[],cmdOn=0;
+function cmdHide(){if(!cmdBox.hidden){cmdBox.hidden=true;q.removeAttribute('aria-activedescendant')}}
+function cmdSync(){const v=q.value;if(!v.startsWith('/')||busy){cmdHide();return}const t=v.slice(1).toLowerCase().trim();
+  const all=[...new Set([...chipsFor(),'Summary for today','Show qualified leads','Overdue follow-ups','Add Lead'])];
+  cmdItems=all.filter(c=>c.toLowerCase().includes(t));
+  if(!cmdItems.length){cmdBox.innerHTML=`<h5>Commands</h5><p class="tx-note" style="padding:4px 10px 8px;margin:0">No command matches “${esc(t)}”. Press Enter to ask Tia anyway.</p>`;cmdBox.hidden=false;return}
+  if(cmdBox.hidden)sfx('tick');cmdOn=Math.min(cmdOn,cmdItems.length-1);
+  cmdBox.innerHTML=`<h5>Commands</h5>`+cmdItems.map((c,i)=>{const k=c.split(' ')[0];const lab=t?esc(c).replace(new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','i'),'<mark>$1</mark>'):esc(c);return `<button type="button" role="option" id="tiaCmd${i}" class="${i===cmdOn?'on':''}" aria-selected="${i===cmdOn}"><i>${CMD_IC[k]||'›'}</i><span>${lab}</span></button>`}).join('');
+  cmdBox.hidden=false;q.setAttribute('aria-activedescendant','tiaCmd'+cmdOn);
+  cmdBox.querySelectorAll('button').forEach((b,i)=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>cmdPick(i)})}
+function cmdPick(i){const c=cmdItems[i];if(!c)return;q.value='';compSync();cmdHide();sentFx();run(c)}
+q.addEventListener('keydown',e=>{
+  if(!cmdBox.hidden&&cmdItems.length){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();cmdOn=(cmdOn+(e.key==='ArrowDown'?1:-1)+cmdItems.length)%cmdItems.length;sfx('tick');cmdSync();return}
+    if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();cmdPick(cmdOn);return}}
+  if(e.key==='Escape'&&!cmdBox.hidden){e.preventDefault();e.stopPropagation();q.value='';compSync();cmdHide();return}
+  if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();frm.requestSubmit()}});
+q.addEventListener('blur',()=>setTimeout(cmdHide,120));
+/* mic in the composer: dictation (fills the box; you send) with a live waveform */
+let drec=null,dStream=null,dAc=null,dRaf=0;
+async function dictStart(){
+  if(!SR){toast('Speaking to Tia needs Chrome or Edge');nudge();return}
+  if(rec){stopRec()}
+  const base=q.value?q.value.trim()+' ':'';const r=new SR();r.lang='en-US';r.interimResults=true;r.continuous=false;
+  r.onresult=e=>{q.value=base+[...e.results].map(x=>x[0].transcript).join('');compSync()};
+  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')toast('Microphone is blocked. Allow it in the browser to speak to Tia');};
+  r.onend=()=>dictEnd();
+  try{r.start();drec=r}catch(e){return}
+  frm.classList.add('rec');micB.setAttribute('aria-label','Stop listening');micB.dataset.tip='Stop listening';sfx('micOn');Glow.on('listen');q.focus();
+  const bars=[...wave.children];
+  try{dStream=await navigator.mediaDevices.getUserMedia({audio:true});dAc=new(window.AudioContext||window.webkitAudioContext)();const an=dAc.createAnalyser();an.fftSize=64;dAc.createMediaStreamSource(dStream).connect(an);const buf=new Uint8Array(an.frequencyBinCount);
+    const loop=()=>{if(!drec)return;an.getByteFrequencyData(buf);bars.forEach((b,i)=>b.style.setProperty('--h',(buf[(i+2)%buf.length]/255).toFixed(2)));Glow.pulse(Math.min(1,buf[4]/180));dRaf=requestAnimationFrame(loop)};loop()}
+  catch(e){let t=0;const fake=()=>{if(!drec)return;t+=.18;bars.forEach((b,i)=>b.style.setProperty('--h',(.25+.25*Math.sin(t+i*.7)+.2*Math.random()).toFixed(2)));dRaf=setTimeout(fake,90)};fake()}
+}
+function dictEnd(){if(!drec&&!frm.classList.contains('rec'))return;const r=drec;drec=null;try{r&&r.stop()}catch(e){}cancelAnimationFrame(dRaf);clearTimeout(dRaf);try{dStream&&dStream.getTracks().forEach(t=>t.stop());dAc&&dAc.close()}catch(e){}dStream=dAc=null;
+  frm.classList.remove('rec');micB.setAttribute('aria-label','Speak to Tia');micB.dataset.tip='Speak to Tia';sfx('micOff');if(mode!=='cap'&&!voiceTurn)Glow.off();if(mic)setTimeout(listen,300);q.focus()}
+micB.onclick=()=>drec?dictEnd():dictStart();
+q.addEventListener('focus',()=>{if(!ph.children.length)phRun()});
+
+/* ---------- width: drag the left divider ---------- */
+const rz=q$('#tiaRz'),rzTip=q$('#tiaRzTip');
+const DEF_W=396,MIN_W=340,MIN_MAIN=820;
+let wPref=DEF_W;try{const v=+localStorage.getItem('tiaW');if(v)wPref=v}catch(e){}
+const sideW=()=>q$('#sidemenu')?.getBoundingClientRect().width||264;
+const maxW=()=>Math.max(MIN_W,Math.min(640,innerWidth-sideW()-MIN_MAIN));
+const clampW=w=>Math.round(Math.max(MIN_W,Math.min(maxW(),w)));
+function applyW(){const w=clampW(wPref);tia.style.setProperty('--tw',w+'px');rz.setAttribute('aria-valuemin',MIN_W);rz.setAttribute('aria-valuemax',maxW());rz.setAttribute('aria-valuenow',w);return w}
+function setW(w,persist){wPref=w;if(persist){try{w===DEF_W?localStorage.removeItem('tiaW'):localStorage.setItem('tiaW',String(w))}catch(e){}}applyW();updSelPill()}
+let drag=null,tipT=0,lastY=0;
+const showTip=()=>{rzTip.style.setProperty('--ty',Math.max(70,Math.min(innerHeight-70,lastY||innerHeight/2))+'px');rzTip.classList.add('on')};
+const hideTip=()=>{clearTimeout(tipT);rzTip.classList.remove('on')};
+rz.addEventListener('pointerenter',e=>{lastY=e.clientY;if(drag)return;clearTimeout(tipT);tipT=setTimeout(showTip,350)});
+rz.addEventListener('pointerleave',()=>{if(!drag)hideTip()});
+rz.addEventListener('pointerdown',e=>{if(e.button!==0)return;hideTip();drag={x:e.clientX,w:clampW(wPref)};try{rz.setPointerCapture(e.pointerId)}catch(x){}tia.classList.add('rzing');document.documentElement.classList.add('tia-rz-on');e.preventDefault()});
+rz.addEventListener('pointermove',e=>{lastY=e.clientY;if(!drag)return;setW(clampW(drag.w+(drag.x-e.clientX)),true)});
+const endDrag=()=>{if(!drag)return;drag=null;tia.classList.remove('rzing');document.documentElement.classList.remove('tia-rz-on')};
+rz.addEventListener('pointerup',endDrag);rz.addEventListener('pointercancel',endDrag);rz.addEventListener('lostpointercapture',endDrag);
+rz.addEventListener('dblclick',()=>{hideTip();setW(DEF_W,true)});
+rz.addEventListener('focus',()=>{if(rz.matches(':focus-visible')){lastY=innerHeight/2;showTip()}});rz.addEventListener('blur',hideTip);
+rz.addEventListener('keydown',e=>{const st=e.shiftKey?64:16;if(e.key==='ArrowLeft'){e.preventDefault();setW(clampW(wPref)+st,true)}else if(e.key==='ArrowRight'){e.preventDefault();setW(clampW(wPref)-st,true)}else if(e.key==='Home'){e.preventDefault();setW(DEF_W,true)}});
+addEventListener('resize',()=>{applyW();updSelPill()});applyW();
+
+/* ---------- "Hey Tia": voice activation + Siri-style edge glow ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const WAKE=/(?:^|\b)(?:hey|hay|hi|okay|ok)[\s,.!:;-]*(?:tia|tea|tiya|thia|tya|teah|t[\s.]*i[\s.]*a)\b[\s,.!:;-]*/i;
+let rec=null,mode='wake',wakeFrom=0,capStart=0,curFull='',lastCmd='',silT=0,restarts=[],fake=false,voiceTurn=false;
+const Glow=(()=>{
+  const g=document.createElement('div');g.id='tia-glow';g.setAttribute('aria-hidden','true');g.innerHTML='<i class="g2"></i><i class="g1"></i>';document.body.appendChild(g);
+  let raf=0,st=null,pulse=0,lvl=.3,an=null,buf=null,actx=null,stream=null;
+  function loop(t){if(!st){raf=0;return}
+    const base=st==='listen'?.22+.08*Math.sin(t/420):.5+.18*Math.sin(t/160);let lv0=0;
+    if(an){an.getByteTimeDomainData(buf);let sum=0;for(let i=0;i<buf.length;i++){const v=(buf[i]-128)/128;sum+=v*v}lv0=Math.min(1,Math.sqrt(sum/buf.length)*5)}
+    pulse*=.92;lvl+=(Math.max(base,lv0,pulse)-lvl)*.25;g.style.setProperty('--lv',lvl.toFixed(3));raf=requestAnimationFrame(loop)}
+  return{
+    on(state){st=state;g.classList.add('on');g.classList.toggle('fast',state==='reply');if(RMx()){g.style.setProperty('--lv','.35');return}if(!raf)raf=requestAnimationFrame(loop)},
+    off(){st=null;g.classList.remove('on','fast')},
+    pulse(v){pulse=Math.max(pulse,v==null?.8:v)},
+    async tap(){if(an||!navigator.mediaDevices?.getUserMedia)return;try{stream=await navigator.mediaDevices.getUserMedia({audio:true});actx=new(window.AudioContext||window.webkitAudioContext)();const src=actx.createMediaStreamSource(stream);an=actx.createAnalyser();an.fftSize=256;buf=new Uint8Array(an.fftSize);src.connect(an)}catch(e){an=null}},
+    untap(){try{stream&&stream.getTracks().forEach(t=>t.stop());actx&&actx.close()}catch(e){}stream=actx=an=null}
+  };
+})();
+function updHear(){const h=q$('#tiaHear');if(h)h.hidden=!mic}
+function micUI(){askBtn()?.classList.toggle('tia-hear',mic);if(!tia.hidden&&view!=='history')head();updHear()}
+function setMic(on,quiet){
+  if(on&&!SR&&!fake){toast('Voice commands need Chrome or Edge');return}
+  mic=on;
+  if(on){Glow.tap();listen()}else{stopRec();Glow.untap();endCap(true);Glow.off()}
+  if(on&&!quiet){Glow.on('listen');setTimeout(()=>{if(mode!=='cap'&&!voiceTurn)Glow.off()},1600)}
+  micUI();try{localStorage.setItem('tiaMic',on?'1':'')}catch(e){}
+  if(!quiet)(tia.hidden?toast:hint)(on?'Listening for “Hey Tia”':'Voice commands are off');
+  if(!tia.hidden)q$('#tiaHMic')?.focus();
+}
+function stopRec(){const r=rec;rec=null;if(r){r.onend=r.onerror=r.onresult=null;try{r.abort()}catch(e){}}}
+function listen(){
+  if(!SR||rec||!mic)return;const r=new SR();r.continuous=true;r.interimResults=true;r.lang='en-US';
+  r.onresult=e=>{curFull=[...e.results].map(x=>x[0].transcript).join(' ').replace(/\s+/g,' ').trim();Glow.pulse(.6);feed()};
+  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){mic=false;stopRec();Glow.untap();endCap(true);Glow.off();micUI();toast('Microphone is blocked. Allow it in the browser to use “Hey Tia”')}};
+  r.onend=()=>{rec=null;wakeFrom=0;if(mode==='cap'){capStart=0;endCap()}if(!mic)return;const now=Date.now();restarts=restarts.filter(t=>now-t<5000);restarts.push(now);if(restarts.length>6){mic=false;Glow.untap();micUI();return}setTimeout(listen,300)};
+  try{r.start();rec=r}catch(e){}
+}
+function awake(){if(busy)stop();voiceTurn=true;if(tia.hidden)openTia();else if(view==='history'){view=msgsHTML?'chat':'empty';draw()}try{speechSynthesis.cancel()}catch(e){}Glow.on('listen')}
+function feed(){
+  if(mode==='wake'){const m=WAKE.exec(curFull.slice(wakeFrom));if(!m)return;mode='cap';capStart=wakeFrom+m.index+m[0].length;lastCmd='';awake()}
+  if(mode==='cap'){const m=WAKE.exec(curFull.slice(wakeFrom));if(m)capStart=wakeFrom+m.index+m[0].length;lastCmd=curFull.slice(capStart).trim();q.value=lastCmd;compSync();clearTimeout(silT);silT=setTimeout(()=>endCap(),lastCmd?1400:7000)}
+}
+function endCap(cancel){
+  clearTimeout(silT);if(mode!=='cap')return;mode='wake';wakeFrom=curFull.length;const cmd=lastCmd;lastCmd='';
+  q.value='';compSync();
+  if(cancel||!cmd){voiceTurn=false;Glow.off();return}
+  Glow.on('reply');run(cmd);setTimeout(()=>{if(!busy&&mode!=='cap'){voiceTurn=false;Glow.off()}},1500);
+}
+if(SR){try{if(localStorage.getItem('tiaMic')==='1'&&navigator.permissions)navigator.permissions.query({name:'microphone'}).then(p=>{if(p.state==='granted')setMic(true,true)}).catch(()=>{})}catch(e){}}
+askBtn()?.addEventListener('pointerenter',()=>kit().catch(()=>{}),{once:true});
+window.__TIA={open:openTia,close:closeTia,run,hear:t=>{fake=true;if(!mic)setMic(true,true);curFull=(curFull+' '+t).trim();Glow.pulse(.8);feed()},width:()=>clampW(wPref)};
+})();
+</script>
+
 </body>
 </html>

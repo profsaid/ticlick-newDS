@@ -1,6 +1,6 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { clsx } from 'clsx';
-import { Icon } from '@/components/atoms/Icon';
+import { Icon, iconNames } from '@/components/atoms/Icon';
 
 /** One tab of a `.tabrow`. */
 export interface TabItem {
@@ -23,28 +23,58 @@ export interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChang
   onChange?: (value: string) => void;
   /** Extra content at the end of the row (the Follow-ups `fu-chips`, see PillTabs). */
   children?: ReactNode;
+  /** Add the icon the prototype's `decorateTabs` gives a tab by its label (`TAB_ICO`) when the tab has none of its own. Default `true`.
+   *  Turn off for stage tabs (`paxTab`, `trkStage`): they are the program's own stages and never carry an icon (T-010). */
+  autoIcons?: boolean;
+}
+
+/** Prototype `TAB_ICO` (v1.2.0), in its order: the first rule whose icon exists wins. Label = tab text without its count, lower case. */
+const TAB_ICO: Array<[RegExp, string]> = [
+  [/^schools?$/, 'tc-schools-catalog'], [/^majors?$/, 'tc-course'], [/^leads?$/, 'tc-leads'], [/exchange programs/, 'tc-exchange-program'],
+  [/study abroad programs/, 'tc-study-abroad-program'], [/universit/, 'tc-university'], [/^application|^applied$/, 'tc-application'],
+  [/ticket/, 'tc-flight-ticket'], [/interview/, 'tc-embassy-interview'], [/^visa/, 'tc-visa'], [/travel|flight/, 'tc-flight-info'],
+  [/^offer/, 'tc-offer-letter'], [/proposal/, 'tc-program-compare'], [/payment/, 'tc-tuition-fee'], [/placement/, 'tc-placement'],
+  [/document/, 'tc-required-documents'], [/appointment/, 'tc-appointment'], [/resume|cv/, 'tc-cv'], [/shortlist/, 'tc-shortlist'],
+  [/^stages?$/, 'tc-stages'], [/programs interested/, 'tc-program-catalog'], [/^profile$/, 'tc-student'],
+  [/^schools?$|universit/, 'building'], [/^majors?$|programs interested|study abroad programs/, 'teacher'], [/^leads?$/, 'profile'],
+  [/follow/, 'calendar-tick'], [/exchange programs/, 'global'], [/^profile$/, 'profile'], [/^application|^applied$/, 'task-square'],
+  [/ticket/, 'ticket'], [/interview/, 'video'], [/^visa/, 'airplane-square'], [/travel|flight/, 'airplane'], [/^offer|proposal/, 'document-text'],
+  [/payment/, 'wallet-money'], [/placement/, 'briefcase'], [/document/, 'document-upload'], [/activity|log/, 'clock'], [/appointment/, 'calendar'],
+  [/resume|cv/, 'personalcard'], [/shortlist/, 'tick-square'], [/^stages?$/, 'layer'], [/^tasks?$/, 'task-square'], [/^all\b/, 'layer'],
+  [/pending|in progress/, 'clock'], [/approved|accepted|enrolled|completed/, 'tick-square'], [/rejected|declined|closed/, 'close-circle'],
+];
+const HAS = new Set(iconNames);
+const ref = (n: string) => (n.startsWith('tc-') ? `tc:${n.slice(3)}` : `vx:${n}`);
+
+/** The icon `decorateTabs` adds to a tab with this label, or `undefined`. Labels that start with a digit get none. */
+export function tabIcon(label: string): string | undefined {
+  if (/^\d/.test(label.trim())) return undefined;
+  const l = label.trim().replace(/\s*\(?\d+\)?\s*$/, '').toLowerCase();
+  const hit = TAB_ICO.find(([re, n]) => re.test(l) && HAS.has(ref(n)));
+  return hit && ref(hit[1]);
 }
 
 /** Page / card tab row (`.tabrow`): label + orange count, 64 px high, active tab has a 2 px primary underline. Scrolls horizontally when it overflows. */
-export function Tabs({ tabs, value, onChange, children, className, ...rest }: TabsProps) {
+export function Tabs({ tabs, value, onChange, children, autoIcons = true, className, ...rest }: TabsProps) {
   return (
     <div className={clsx('tabrow', className)} role="tablist" {...rest}>
       {tabs.map((t) => {
         const v = t.value ?? t.label;
         const on = v === value;
+        const icon = t.icon ?? (autoIcons ? tabIcon(t.label) : undefined);
         return (
           <button
             key={v}
             type="button"
             role="tab"
             aria-selected={on}
-            className={clsx(on && 'on', t.icon && 'has-tico')}
-            data-tico={t.icon ? '1' : undefined}
+            className={clsx(on && 'on', icon && 'has-tico')}
+            data-tico={icon ? '1' : undefined}
             onClick={() => onChange?.(v)}
           >
-            {t.icon && (
+            {icon && (
               <span className="tico">
-                <Icon name={t.icon} size={18} />
+                <Icon name={icon} size={18} />
               </span>
             )}
             {t.label}

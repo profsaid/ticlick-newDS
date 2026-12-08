@@ -110,8 +110,20 @@ Add `?mock=` to the URL, **before** the `#`:
 7. `npm run check` passes; stories added; compare re-run for the pages touched.
 8. "اعتمد" → flag on, merge to `main`.
 
-## 9. Not done yet (open)
+## 9. Ask Tia
 
+- **DS:** `packages/ds/src/components/organisms/AskTia/` (panel, header, composer, messages, views, 3D avatar, stories under `Organisms/AskTia/`). The panel plugs into the shell through `ShellSlotsProvider` / `useShellSlots` (`organisms/AppShell/ShellSlots.tsx`), read by `PageFrame` and `StatusBar` (`onAskTia`, `askTiaOpen`, `askTiaListening`).
+- **App:** `apps/crm/src/features/tia/` (`TiaProvider`, intents, messages, sample-data helpers, sounds). Mounted by `WithAskTia` in `app/providers.tsx`, inside the router root. No feature flag.
+- **Data:** reads through `useResource`; writes go through `queryClient.setQueryData(resourceKey(...))` with `staleTime: Infinity` on that key, and Undo restores the old rows. Leads table selection and filters reach Tia through `shared/tia/leadsTable.ts`.
+- **3D Tia:** `tia-kit.js` is the prototype's engine bundle, untouched, loaded lazily with a script tag; still images when WebGL2 is missing.
+- **Voice:** "Hey Tia" and dictation need SpeechRecognition (Chrome, Edge).
+- **Program Finder** (`sa/finder`) keeps its own Tia.
+- Compare and gaps: `packages/ds/docs/compare/ask-tia.md`, `packages/ds/docs/gaps/ask-tia.md`.
+- **TableToolbar** now fits one line (three compaction levels, ResizeObserver, `/` opens search, icon-only buttons get tooltips).
+
+## 10. Not done yet (open)
+
+- **Ask Tia:** notes and follow-ups are written to row fields, not note records; the lead profile ignores `:id` (see gaps file).
 - **Interactions.** Tables filter, sort and page on their own; the participant profile changes status (complete, exit, move back, archive, delete, withdrawal requests) and sets the next follow-up date with Undo. Other edits are not saved through the data layer yet, and the shell's side-menu collapse / group toggles and the notifications panel are not wired to app state.
 - **CE Tracker:** only the Profile stage's rows and the Completed / Exited / Archived rows are in the sample data; a stage tab returns to the Active view.
 - **Profile tabs** Documents, Resume, Appointments, Payments and Activity Logs show the Application body (no sample data for them in the app yet).

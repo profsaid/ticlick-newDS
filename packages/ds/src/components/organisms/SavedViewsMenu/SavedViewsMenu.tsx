@@ -90,7 +90,7 @@ export function SavedViewsButton({ viewName, dirty, filtersOn, system, open = fa
     );
   }
   return (
-    <button type="button" data-v1="" className={clsx('h-10 px-4 shrink-0 rounded-xl border border-primary-200 bg-primary-50 hover:bg-primary-100 inline-flex items-center gap-2 text-sm font-medium text-grey-900 transition', className)} aria-haspopup="menu" aria-expanded={open} onClick={(e) => onOpen?.(e.currentTarget)}>
+    <button type="button" data-v1="" className={clsx('tbx-sv h-10 px-4 shrink-0 rounded-xl border border-primary-200 bg-primary-50 hover:bg-primary-100 inline-flex items-center gap-2 text-sm font-medium text-grey-900 transition', className)} aria-haspopup="menu" aria-expanded={open} onClick={(e) => onOpen?.(e.currentTarget)}>
       <SavedViewIcon />Saved Views<span className="text-grey-600 inline-flex"><Icon name="v:chevD" size={16} /></span>
     </button>
   );

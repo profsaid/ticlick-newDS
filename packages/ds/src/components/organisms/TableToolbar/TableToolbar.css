@@ -1,0 +1,13 @@
+/* Table toolbar fit (prototype v1.2.0, 8 Dec, Saeed's note 2 of Ask Tia): the toolbar never wraps. When it runs out of room it compacts in steps (`useToolbarFit` sets data-cmp on `.tbx`):
+   1 search folds to its icon (opens on click or "/", stays open while it has text) · 2 Group by and Saved Views show only their icon · 3 Filter and the buttons on the right show only their icon */
+.tbx{flex-wrap:nowrap!important}
+.tbx>.tbx-r{flex-wrap:nowrap!important}
+.tbx[data-cmp] .tbx-s:not(.tbx-on){flex:none;min-width:0;max-width:none}
+.tbx[data-cmp] .tbx-s:not(.tbx-on)>span{flex:none;width:40px;padding:0;justify-content:center;cursor:pointer;position:relative}
+.tbx[data-cmp] .tbx-s:not(.tbx-on)>span>:not(svg){position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.tbx[data-cmp] .tbx-s:not(.tbx-on)>span:hover{background:var(--c-primary-100)}
+.tbx[data-cmp] .tbx-s.tbx-on{min-width:220px}
+.tbx[data-cmp="2"] .tbx-grp,.tbx[data-cmp="3"] .tbx-grp,
+.tbx[data-cmp="2"] .tbx-sv,.tbx[data-cmp="3"] .tbx-sv{font-size:0;gap:0;width:40px;padding:0;justify-content:center}
+.tbx[data-cmp="2"] .tbx-sv>span,.tbx[data-cmp="3"] .tbx-sv>span{display:none}
+.tbx[data-cmp="3"] .tbx-flt,.tbx[data-cmp="3"]>.tbx-r .btn{font-size:0;gap:4px;min-width:40px;padding:0 10px;justify-content:center}

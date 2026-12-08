@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { AppShell } from '@/components/organisms/AppShell';
 import { SideMenu } from '@/components/organisms/SideMenu';
 import { TooltipProvider } from '@/components/atoms/TooltipProvider';
+import { useShellSlots } from '@/components/organisms/AppShell';
 import { routeShell } from './shell';
 
 export interface PageFrameProps {
@@ -26,6 +27,7 @@ export interface PageFrameProps {
 /** The CRM shell for one route: SideMenu + StatusBar + `<main id="page">`. Every page template sits inside it. */
 export function PageFrame({ route, menuCollapsed, title, toolbar, from, noStatusBar, saLocked, children }: PageFrameProps) {
   const s = { ...routeShell(route, { collapsed: menuCollapsed, from, title }) };
+  const slots = useShellSlots();
   if (saLocked) s.menu = { ...s.menu, saLocked: true };
   if (noStatusBar) {
     return (
@@ -33,13 +35,17 @@ export function PageFrame({ route, menuCollapsed, title, toolbar, from, noStatus
         <div className="flex overflow-hidden" style={{ height: '100vh' }}>
           <SideMenu {...s.menu} />
           <div className="flex-1 min-w-0 flex flex-col"><main id="page" className="flex-1 min-h-0 overflow-auto bg-app-bg">{children}</main></div>
+          {slots.aside}
         </div>
       </TooltipProvider>
     );
   }
   return (
     <TooltipProvider>
-      <AppShell menu={s.menu} statusBar={{ page: { ...s.page, toolbar } }}>{children}</AppShell>
+      <AppShell
+        menu={s.menu} aside={slots.aside}
+        statusBar={{ page: { ...s.page, toolbar }, onAskTia: slots.onAskTia, onAskTiaHover: slots.onAskTiaHover, askTiaOpen: slots.askTiaOpen, askTiaListening: slots.askTiaListening }}
+      >{children}</AppShell>
     </TooltipProvider>
   );
 }

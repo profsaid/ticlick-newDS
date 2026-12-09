@@ -36,13 +36,14 @@ const Page = ({ collapsed = false, stats = false }: { collapsed?: boolean; stats
   const all = useResource('leads');
   const active = useMemo(() => ((all.data ?? []) as unknown as LeadRow[]).filter((r) => !r.archived), [all.data]);
   const [peek, setPeek] = useState<string | null>(null) /* the lead side panel (prototype `pvOpen`) */;
-  const peekIds = useMemo(() => select(active).map((r) => String(r.id)), [select, active]);
+  const [viewIds, setViewIds] = useState<string[] | null>(null) /* the rows as the table lists them (filters, sort): Previous / Next follow it */;
+  const peekIds = useMemo(() => viewIds ?? select(active).map((r) => String(r.id)), [viewIds, select, active]);
   const ctl = useRecordControls<LeadRow>(active, COLUMNS, LEADS_CONTROLS, { filters: t.filters, onFiltersChange: t.onFiltersChange });
   return (
     <ListPage route="leads" menuCollapsed={collapsed} dashboardToggle statsOpen={open} onToggleStats={() => setOpen(!open)} tabs={<LeadsTabs />}>
       <Card className="mt-6 overflow-hidden">
         <TableToolbar variant="leads" addLabel="Add Leads" {...ctl.toolbar} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} />
-        <ResourceDataTable<LeadRow> resource="leads" select={select} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} onRowClick={(r) => setPeek(String(r.id))} openRowId={peek ?? undefined} variant="page" columns={COLUMNS} selection={t.selection} onSelectionChange={t.onSelectionChange} {...ctl.tableProps} />
+        <ResourceDataTable<LeadRow> resource="leads" select={select} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} onRowClick={(r) => setPeek(String(r.id))} onViewRows={(rows) => setViewIds(rows.map((r) => String(r.id)))} openRowId={peek ?? undefined} variant="page" columns={COLUMNS} selection={t.selection} onSelectionChange={t.onSelectionChange} {...ctl.tableProps} />
         {ctl.overlays}
         {peek ? <LeadPeek id={peek} ids={peekIds} onChange={setPeek} onClose={() => setPeek(null)} /> : null}
       </Card>

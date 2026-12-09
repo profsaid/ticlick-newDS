@@ -105,6 +105,8 @@ export interface DataTableProps<R extends TableRow = TableRow> {
   onColumnWidthsChange?: (widths: Record<string, number>) => void;
   /** A row was clicked (not a control inside it). */
   onRowClick?: (row: R) => void;
+  /** The rows the table lists (after search, filters and sort, before paging); called when they change. Hosts use it for Previous / Next in a side panel. */
+  onViewRows?: (rows: R[]) => void;
   /** Sub-rows drawn under a row (`tr.sa-sub`): return the content of the one cell that spans the table, or `null` for none. */
   renderSubRows?: (row: R, colSpan: number) => ReactNode;
   /** Skeleton rows instead of data. */
@@ -149,7 +151,7 @@ export function DataTable<R extends TableRow = TableRow>({
   columns, rows, variant = 'full', toolbar, className, rowClassName,
   sort: sortProp, onSortChange, filters: filtersProp, onFiltersChange, selection: selProp, onSelectionChange,
   groupBy: groupProp, onGroupByChange, collapsedGroups: colProp, onCollapsedGroupsChange, page: pageProp, onPageChange, pageSize: sizeProp, onPageSizeChange,
-  openRowId: openProp, onOpenRowChange, columnWidths: wProp, onColumnWidthsChange, onRowClick, renderSubRows, loading = false, query = '', onClearSearch,
+  openRowId: openProp, onOpenRowChange, columnWidths: wProp, onColumnWidthsChange, onRowClick, onViewRows, renderSubRows, loading = false, query = '', onClearSearch,
   extraChips = [], onRemoveChip, onClearFilters, bulkBar, bulkTable, pager = true, today, onColumnFilterOpen,
 }: DataTableProps<R>) {
   const [sort, setSort] = useControl<TableSort>(sortProp, { key: null, dir: 1 }, onSortChange);
@@ -208,6 +210,9 @@ export function DataTable<R extends TableRow = TableRow>({
     return [...filtered].sort((a, b) => val(a).localeCompare(val(b), undefined, { numeric: true }) * sort.dir);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filtered, sort, columns]);
+
+  const viewRef = useRef(onViewRows); viewRef.current = onViewRows;
+  useLayoutEffect(() => { viewRef.current?.(sorted); }, [sorted]);
 
   // groups: a row goes under each of its values
   const gcol = groupBy ? colOf(groupBy) : undefined;

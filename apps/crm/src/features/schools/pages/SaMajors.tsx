@@ -1,23 +1,32 @@
 // Page `SaMajors` — one component per state; ../routes.ts says which one each route renders.
+import { useState } from 'react';
 import { ListPage } from '@/components/templates/ListPage';
+import { StatCardGroup } from '@/components/molecules/StatCard';
 import { Tabs } from '@/components/molecules/Tabs';
 import { TableToolbar } from '@/components/organisms/TableToolbar';
 import { PaxCard, FixturePageTable } from '@crm/shared/table/PaxCard';
-import { useFixtureTabs } from '@crm/shared/table/useTableFixture';
-import type { ResourceKey } from '@crm/data';
+import { useTableFixture } from '@crm/shared/table/useTableFixture';
+import { useTableControls } from '@crm/shared/table/useTableControls';
+import { LIST_CONTROLS } from '@crm/shared/table/controls';
+import { useResource, type ResourceKey } from '@crm/data';
 
 const f = 'sa_majors' satisfies ResourceKey;
 
-/** `#sa/majors` — `pgMajors`: majors table. */
+/** `#sa/majors` — `pgMajors`: Schools / Majors tabs, the same 3 stat cards, every major (380). Paging and Filter / Group by come from the shared table. */
 export const Default = () => {
-  const t = useFixtureTabs(f);
+  const [statsOpen, setStatsOpen] = useState(false);
+  const q = useTableFixture(f);
+  const ctl = useTableControls(q.fixture, LIST_CONTROLS[f]);
+  const st = (useResource('sa_schools' satisfies ResourceKey).data as unknown as { stats?: number[] } | undefined)?.stats ?? [0, 0, 0];
+  const stats = <StatCardGroup items={[{ label: 'Connected schools', value: String(st[0]), unit: 'SCHOOLS' }, { label: 'Countries', value: String(st[1]), unit: 'COUNTRIES' }, { label: 'Majors', value: String(st[2]), unit: 'PROGRAMS' }]} />;
   return (
-    <ListPage route="sa/majors"  dashboardToggle statsOpen={false}>
+    <ListPage route="sa/majors" stats={stats} statsOpen={statsOpen} onToggleStats={() => setStatsOpen((o) => !o)}>
       <PaxCard>
-        <Tabs tabs={t.items} value={t.active} />
-        <TableToolbar variant="list" addLabel="Add Major" />
-        <FixturePageTable fixture={f} />
+        <Tabs tabs={[{ label: 'Schools', count: 100 }, { label: 'Majors', count: 380 }]} value="Majors" onChange={(t) => { location.hash = t === 'Schools' ? 'sa/schools' : 'sa/majors'; }} />
+        <TableToolbar variant="list" addLabel="Add Major" {...ctl.toolbar} />
+        <FixturePageTable fixture={f} {...ctl.tableProps} />
       </PaxCard>
+      {ctl.overlays}
     </ListPage>
   );
 };

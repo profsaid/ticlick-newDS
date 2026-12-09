@@ -98,7 +98,8 @@
 {
 "k": "pill",
 "t": "Connected",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
 },
 {
 "k": "acts",
@@ -151,7 +152,8 @@
 {
 "k": "pill",
 "t": "Connected",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
 },
 {
 "k": "acts",
@@ -204,7 +206,8 @@
 {
 "k": "pill",
 "t": "Connected",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
 },
 {
 "k": "acts",
@@ -257,7 +260,8 @@
 {
 "k": "pill",
 "t": "Connected",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
 },
 {
 "k": "acts",
@@ -310,7 +314,8 @@
 {
 "k": "pill",
 "t": "Connected",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
 },
 {
 "k": "acts",
@@ -363,7 +368,8 @@
 {
 "k": "pill",
 "t": "Pending",
-"cls": "pill bg-yellow-100 text-yellow-800"
+"cls": "pill bg-yellow-100 text-yellow-800",
+"ico": ""
 },
 {
 "k": "acts",
@@ -417,7 +423,8 @@
 {
 "k": "pill",
 "t": "Connected",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
 },
 {
 "k": "acts",
@@ -471,7 +478,8 @@
 {
 "k": "pill",
 "t": "Connected",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
 },
 {
 "k": "acts",
@@ -525,7 +533,8 @@
 {
 "k": "pill",
 "t": "Connected",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
 },
 {
 "k": "acts",
@@ -579,7 +588,8 @@
 {
 "k": "pill",
 "t": "Connected",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
 },
 {
 "k": "acts",
@@ -632,7 +642,8 @@
 {
 "k": "pill",
 "t": "Connected",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
 },
 {
 "k": "acts",
@@ -685,7 +696,8 @@
 {
 "k": "pill",
 "t": "Pending",
-"cls": "pill bg-yellow-100 text-yellow-800"
+"cls": "pill bg-yellow-100 text-yellow-800",
+"ico": ""
 },
 {
 "k": "acts",
@@ -738,7 +750,8 @@
 {
 "k": "pill",
 "t": "Connected",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
 },
 {
 "k": "acts",
@@ -791,7 +804,8 @@
 {
 "k": "pill",
 "t": "Connected",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
 },
 {
 "k": "acts",
@@ -844,7 +858,8 @@
 {
 "k": "pill",
 "t": "Connected",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
 },
 {
 "k": "acts",
@@ -897,7 +912,8 @@
 {
 "k": "pill",
 "t": "Connected",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
 },
 {
 "k": "acts",
@@ -950,7 +966,8 @@
 {
 "k": "pill",
 "t": "Connected",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
 },
 {
 "k": "acts",
@@ -1003,7 +1020,8 @@
 {
 "k": "pill",
 "t": "Pending",
-"cls": "pill bg-yellow-100 text-yellow-800"
+"cls": "pill bg-yellow-100 text-yellow-800",
+"ico": ""
 },
 {
 "k": "acts",
@@ -1056,7 +1074,8 @@
 {
 "k": "pill",
 "t": "Connected",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
 },
 {
 "k": "acts",
@@ -1110,7 +1129,8 @@
 {
 "k": "pill",
 "t": "Connected",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
 },
 {
 "k": "acts",
@@ -1163,7 +1183,8 @@
 {
 "k": "pill",
 "t": "Connected",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
 },
 {
 "k": "acts",
@@ -1216,7 +1237,8 @@
 {
 "k": "pill",
 "t": "Connected",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
 },
 {
 "k": "acts",
@@ -1269,7 +1291,8 @@
 {
 "k": "pill",
 "t": "Connected",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
 },
 {
 "k": "acts",
@@ -1322,7 +1345,8 @@
 {
 "k": "pill",
 "t": "Pending",
-"cls": "pill bg-yellow-100 text-yellow-800"
+"cls": "pill bg-yellow-100 text-yellow-800",
+"ico": ""
 },
 {
 "k": "acts",
@@ -1375,7 +1399,4086 @@
 {
 "k": "pill",
 "t": "Connected",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC25",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "S",
+"name": "University of Stuttgart",
+"city": "Stuttgart"
+},
+{
+"k": "cc",
+"t": "Germany"
+},
+{
+"k": "txt",
+"t": "Stuttgart",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "5",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "6",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "0"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC26",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "TD",
+"name": "TU Dresden",
+"city": "Dresden"
+},
+{
+"k": "cc",
+"t": "Germany"
+},
+{
+"k": "txt",
+"t": "Dresden",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "0",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "3"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC27",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "B",
+"name": "University of Bonn",
+"city": "Bonn"
+},
+{
+"k": "cc",
+"t": "Germany"
+},
+{
+"k": "txt",
+"t": "Bonn",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "7",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "1"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC28",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "LU",
+"name": "Leipzig University",
+"city": "Leipzig"
+},
+{
+"k": "cc",
+"t": "Germany"
+},
+{
+"k": "txt",
+"t": "Leipzig",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "5",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "1",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "4"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC29",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "M",
+"name": "University of Mannheim",
+"city": "Mannheim"
+},
+{
+"k": "cc",
+"t": "Germany"
+},
+{
+"k": "txt",
+"t": "Mannheim",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "8",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "2"
+},
+{
+"k": "pill",
+"t": "Pending",
+"cls": "pill bg-yellow-100 text-yellow-800",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC30",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "F",
+"name": "University of Freiburg",
+"city": "Freiburg"
+},
+{
+"k": "cc",
+"t": "Germany"
+},
+{
+"k": "txt",
+"t": "Freiburg",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "2",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "0"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC31",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "G",
+"name": "University of Göttingen",
+"city": "Göttingen"
+},
+{
+"k": "cc",
+"t": "Germany"
+},
+{
+"k": "txt",
+"t": "Göttingen",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "9",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "3"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC32",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "FA",
+"name": "FH Aachen",
+"city": "Aachen"
+},
+{
+"k": "cc",
+"t": "Germany"
+},
+{
+"k": "txt",
+"t": "Aachen",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "5",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "1"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC33",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "MUA",
+"name": "Munich University of Applied Sciences",
+"city": "Munich"
+},
+{
+"k": "cc",
+"t": "Germany"
+},
+{
+"k": "txt",
+"t": "Munich",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "10",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "4"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC34",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "B",
+"name": "University of Bristol",
+"city": "Bristol"
+},
+{
+"k": "raw",
+"t": "United Kingdom",
+"html": "<span class=\"flex items-center gap-2 min-w-0\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 30 30\" preserveAspectRatio=\"xMidYMid slice\" style=\"border-radius:9999px;overflow:hidden\" aria-hidden=\"true\"><rect width=\"30\" height=\"30\" fill=\"#012169\"></rect><path d=\"M0 0L30 30M30 0L0 30\" stroke=\"#fff\" stroke-width=\"6\"></path><path d=\"M0 0L30 30M30 0L0 30\" stroke=\"#C8102E\" stroke-width=\"2\"></path><path d=\"M15 "
+},
+{
+"k": "txt",
+"t": "Bristol",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "5",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "2"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC35",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "G",
+"name": "University of Glasgow",
+"city": "Glasgow"
+},
+{
+"k": "raw",
+"t": "United Kingdom",
+"html": "<span class=\"flex items-center gap-2 min-w-0\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 30 30\" preserveAspectRatio=\"xMidYMid slice\" style=\"border-radius:9999px;overflow:hidden\" aria-hidden=\"true\"><rect width=\"30\" height=\"30\" fill=\"#012169\"></rect><path d=\"M0 0L30 30M30 0L0 30\" stroke=\"#fff\" stroke-width=\"6\"></path><path d=\"M0 0L30 30M30 0L0 30\" stroke=\"#C8102E\" stroke-width=\"2\"></path><path d=\"M15 "
+},
+{
+"k": "txt",
+"t": "Glasgow",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "11",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "0"
+},
+{
+"k": "pill",
+"t": "Pending",
+"cls": "pill bg-yellow-100 text-yellow-800",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC36",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "B",
+"name": "University of Birmingham",
+"city": "Birmingham"
+},
+{
+"k": "raw",
+"t": "United Kingdom",
+"html": "<span class=\"flex items-center gap-2 min-w-0\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 30 30\" preserveAspectRatio=\"xMidYMid slice\" style=\"border-radius:9999px;overflow:hidden\" aria-hidden=\"true\"><rect width=\"30\" height=\"30\" fill=\"#012169\"></rect><path d=\"M0 0L30 30M30 0L0 30\" stroke=\"#fff\" stroke-width=\"6\"></path><path d=\"M0 0L30 30M30 0L0 30\" stroke=\"#C8102E\" stroke-width=\"2\"></path><path d=\"M15 "
+},
+{
+"k": "txt",
+"t": "Birmingham",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "5",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "3"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC37",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "S",
+"name": "University of Sheffield",
+"city": "Sheffield"
+},
+{
+"k": "raw",
+"t": "United Kingdom",
+"html": "<span class=\"flex items-center gap-2 min-w-0\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 30 30\" preserveAspectRatio=\"xMidYMid slice\" style=\"border-radius:9999px;overflow:hidden\" aria-hidden=\"true\"><rect width=\"30\" height=\"30\" fill=\"#012169\"></rect><path d=\"M0 0L30 30M30 0L0 30\" stroke=\"#fff\" stroke-width=\"6\"></path><path d=\"M0 0L30 30M30 0L0 30\" stroke=\"#C8102E\" stroke-width=\"2\"></path><path d=\"M15 "
+},
+{
+"k": "txt",
+"t": "Sheffield",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "5",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "12",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "1"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC38",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "N",
+"name": "University of Nottingham",
+"city": "Nottingham"
+},
+{
+"k": "raw",
+"t": "United Kingdom",
+"html": "<span class=\"flex items-center gap-2 min-w-0\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 30 30\" preserveAspectRatio=\"xMidYMid slice\" style=\"border-radius:9999px;overflow:hidden\" aria-hidden=\"true\"><rect width=\"30\" height=\"30\" fill=\"#012169\"></rect><path d=\"M0 0L30 30M30 0L0 30\" stroke=\"#fff\" stroke-width=\"6\"></path><path d=\"M0 0L30 30M30 0L0 30\" stroke=\"#C8102E\" stroke-width=\"2\"></path><path d=\"M15 "
+},
+{
+"k": "txt",
+"t": "Nottingham",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "6",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "4"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC39",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "L",
+"name": "University of Liverpool",
+"city": "Liverpool"
+},
+{
+"k": "raw",
+"t": "United Kingdom",
+"html": "<span class=\"flex items-center gap-2 min-w-0\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 30 30\" preserveAspectRatio=\"xMidYMid slice\" style=\"border-radius:9999px;overflow:hidden\" aria-hidden=\"true\"><rect width=\"30\" height=\"30\" fill=\"#012169\"></rect><path d=\"M0 0L30 30M30 0L0 30\" stroke=\"#fff\" stroke-width=\"6\"></path><path d=\"M0 0L30 30M30 0L0 30\" stroke=\"#C8102E\" stroke-width=\"2\"></path><path d=\"M15 "
+},
+{
+"k": "txt",
+"t": "Liverpool",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "0",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "2"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC40",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "CU",
+"name": "Cardiff University",
+"city": "Cardiff"
+},
+{
+"k": "raw",
+"t": "United Kingdom",
+"html": "<span class=\"flex items-center gap-2 min-w-0\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 30 30\" preserveAspectRatio=\"xMidYMid slice\" style=\"border-radius:9999px;overflow:hidden\" aria-hidden=\"true\"><rect width=\"30\" height=\"30\" fill=\"#012169\"></rect><path d=\"M0 0L30 30M30 0L0 30\" stroke=\"#fff\" stroke-width=\"6\"></path><path d=\"M0 0L30 30M30 0L0 30\" stroke=\"#C8102E\" stroke-width=\"2\"></path><path d=\"M15 "
+},
+{
+"k": "txt",
+"t": "Cardiff",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "5",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "7",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "0"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC41",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "L",
+"name": "University of Leicester",
+"city": "Leicester"
+},
+{
+"k": "raw",
+"t": "United Kingdom",
+"html": "<span class=\"flex items-center gap-2 min-w-0\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 30 30\" preserveAspectRatio=\"xMidYMid slice\" style=\"border-radius:9999px;overflow:hidden\" aria-hidden=\"true\"><rect width=\"30\" height=\"30\" fill=\"#012169\"></rect><path d=\"M0 0L30 30M30 0L0 30\" stroke=\"#fff\" stroke-width=\"6\"></path><path d=\"M0 0L30 30M30 0L0 30\" stroke=\"#C8102E\" stroke-width=\"2\"></path><path d=\"M15 "
+},
+{
+"k": "txt",
+"t": "Leicester",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "1",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "3"
+},
+{
+"k": "pill",
+"t": "Pending",
+"cls": "pill bg-yellow-100 text-yellow-800",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC42",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "QMU",
+"name": "Queen Mary University of London",
+"city": "London"
+},
+{
+"k": "raw",
+"t": "United Kingdom",
+"html": "<span class=\"flex items-center gap-2 min-w-0\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 30 30\" preserveAspectRatio=\"xMidYMid slice\" style=\"border-radius:9999px;overflow:hidden\" aria-hidden=\"true\"><rect width=\"30\" height=\"30\" fill=\"#012169\"></rect><path d=\"M0 0L30 30M30 0L0 30\" stroke=\"#fff\" stroke-width=\"6\"></path><path d=\"M0 0L30 30M30 0L0 30\" stroke=\"#C8102E\" stroke-width=\"2\"></path><path d=\"M15 "
+},
+{
+"k": "txt",
+"t": "London",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "8",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "1"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC43",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "KCL",
+"name": "King’s College London",
+"city": "London"
+},
+{
+"k": "raw",
+"t": "United Kingdom",
+"html": "<span class=\"flex items-center gap-2 min-w-0\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 30 30\" preserveAspectRatio=\"xMidYMid slice\" style=\"border-radius:9999px;overflow:hidden\" aria-hidden=\"true\"><rect width=\"30\" height=\"30\" fill=\"#012169\"></rect><path d=\"M0 0L30 30M30 0L0 30\" stroke=\"#fff\" stroke-width=\"6\"></path><path d=\"M0 0L30 30M30 0L0 30\" stroke=\"#C8102E\" stroke-width=\"2\"></path><path d=\"M15 "
+},
+{
+"k": "txt",
+"t": "London",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "5",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "2",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "4"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC44",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "NU",
+"name": "Newcastle University",
+"city": "Newcastle"
+},
+{
+"k": "raw",
+"t": "United Kingdom",
+"html": "<span class=\"flex items-center gap-2 min-w-0\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 30 30\" preserveAspectRatio=\"xMidYMid slice\" style=\"border-radius:9999px;overflow:hidden\" aria-hidden=\"true\"><rect width=\"30\" height=\"30\" fill=\"#012169\"></rect><path d=\"M0 0L30 30M30 0L0 30\" stroke=\"#fff\" stroke-width=\"6\"></path><path d=\"M0 0L30 30M30 0L0 30\" stroke=\"#C8102E\" stroke-width=\"2\"></path><path d=\"M15 "
+},
+{
+"k": "txt",
+"t": "Newcastle",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "9",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "2"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC45",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "UU",
+"name": "Utrecht University",
+"city": "Utrecht"
+},
+{
+"k": "cc",
+"t": "Netherlands"
+},
+{
+"k": "txt",
+"t": "Utrecht",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "0"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC46",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "G",
+"name": "University of Groningen",
+"city": "Groningen"
+},
+{
+"k": "cc",
+"t": "Netherlands"
+},
+{
+"k": "txt",
+"t": "Groningen",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "5",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "10",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "3"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC47",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "LU",
+"name": "Leiden University",
+"city": "Leiden"
+},
+{
+"k": "cc",
+"t": "Netherlands"
+},
+{
+"k": "txt",
+"t": "Leiden",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "1"
+},
+{
+"k": "pill",
+"t": "Pending",
+"cls": "pill bg-yellow-100 text-yellow-800",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC48",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "EUR",
+"name": "Erasmus University Rotterdam",
+"city": "Rotterdam"
+},
+{
+"k": "cc",
+"t": "Netherlands"
+},
+{
+"k": "txt",
+"t": "Rotterdam",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "11",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "4"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC49",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "MU",
+"name": "Maastricht University",
+"city": "Maastricht"
+},
+{
+"k": "cc",
+"t": "Netherlands"
+},
+{
+"k": "txt",
+"t": "Maastricht",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "5",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "2"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC50",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "TU",
+"name": "Tilburg University",
+"city": "Tilburg"
+},
+{
+"k": "cc",
+"t": "Netherlands"
+},
+{
+"k": "txt",
+"t": "Tilburg",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "12",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "0"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC51",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "RU",
+"name": "Radboud University",
+"city": "Nijmegen"
+},
+{
+"k": "cc",
+"t": "Netherlands"
+},
+{
+"k": "txt",
+"t": "Nijmegen",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "5",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "6",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "3"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC52",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "T",
+"name": "University of Twente",
+"city": "Twente"
+},
+{
+"k": "cc",
+"t": "Netherlands"
+},
+{
+"k": "txt",
+"t": "Twente",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "0",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "1"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC53",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "UL",
+"name": "Université Lyon 1",
+"city": "Lyon"
+},
+{
+"k": "cc",
+"t": "France"
+},
+{
+"k": "txt",
+"t": "Lyon",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "7",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "4"
+},
+{
+"k": "pill",
+"t": "Pending",
+"cls": "pill bg-yellow-100 text-yellow-800",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC54",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "TSE",
+"name": "Toulouse School of Economics",
+"city": "Toulouse"
+},
+{
+"k": "cc",
+"t": "France"
+},
+{
+"k": "txt",
+"t": "Toulouse",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "5",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "1",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "2"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC55",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "UB",
+"name": "Université de Bordeaux",
+"city": "Bordeaux"
+},
+{
+"k": "cc",
+"t": "France"
+},
+{
+"k": "txt",
+"t": "Bordeaux",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "8",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "0"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC56",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "UL",
+"name": "Université de Lille",
+"city": "Lille"
+},
+{
+"k": "cc",
+"t": "France"
+},
+{
+"k": "txt",
+"t": "Lille",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "2",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "3"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC57",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "GI",
+"name": "Grenoble INP",
+"city": "Grenoble"
+},
+{
+"k": "cc",
+"t": "France"
+},
+{
+"k": "txt",
+"t": "Grenoble",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "5",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "9",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "1"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC58",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "UC",
+"name": "Université Côte d’Azur",
+"city": "Nice"
+},
+{
+"k": "cc",
+"t": "France"
+},
+{
+"k": "txt",
+"t": "Nice",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "4"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC59",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "US",
+"name": "Université de Strasbourg",
+"city": "Strasbourg"
+},
+{
+"k": "cc",
+"t": "France"
+},
+{
+"k": "txt",
+"t": "Strasbourg",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "10",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "2"
+},
+{
+"k": "pill",
+"t": "Pending",
+"cls": "pill bg-yellow-100 text-yellow-800",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC60",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "UM",
+"name": "Université de Montpellier",
+"city": "Montpellier"
+},
+{
+"k": "cc",
+"t": "France"
+},
+{
+"k": "txt",
+"t": "Montpellier",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "5",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "0"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC61",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "UR",
+"name": "Université de Rennes",
+"city": "Rennes"
+},
+{
+"k": "cc",
+"t": "France"
+},
+{
+"k": "txt",
+"t": "Rennes",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "11",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "3"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC62",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "B",
+"name": "University of Bologna",
+"city": "Bologna"
+},
+{
+"k": "cc",
+"t": "Italy"
+},
+{
+"k": "txt",
+"t": "Bologna",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "5",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "1"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC63",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "P",
+"name": "University of Padua",
+"city": "Padua"
+},
+{
+"k": "cc",
+"t": "Italy"
+},
+{
+"k": "txt",
+"t": "Padua",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "12",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "4"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC64",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "PT",
+"name": "Politecnico di Torino",
+"city": "Turin"
+},
+{
+"k": "cc",
+"t": "Italy"
+},
+{
+"k": "txt",
+"t": "Turin",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "5",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "6",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "2"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC65",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "P",
+"name": "University of Pisa",
+"city": "Pisa"
+},
+{
+"k": "cc",
+"t": "Italy"
+},
+{
+"k": "txt",
+"t": "Pisa",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "0",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "0"
+},
+{
+"k": "pill",
+"t": "Pending",
+"cls": "pill bg-yellow-100 text-yellow-800",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC66",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "F",
+"name": "University of Florence",
+"city": "Florence"
+},
+{
+"k": "cc",
+"t": "Italy"
+},
+{
+"k": "txt",
+"t": "Florence",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "7",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "3"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC67",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "NFI",
+"name": "University of Naples Federico II",
+"city": "Naples"
+},
+{
+"k": "cc",
+"t": "Italy"
+},
+{
+"k": "txt",
+"t": "Naples",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "5",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "1",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "1"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC68",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "T",
+"name": "University of Trento",
+"city": "Trento"
+},
+{
+"k": "cc",
+"t": "Italy"
+},
+{
+"k": "txt",
+"t": "Trento",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "8",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "4"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC69",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "G",
+"name": "University of Genoa",
+"city": "Genoa"
+},
+{
+"k": "cc",
+"t": "Italy"
+},
+{
+"k": "txt",
+"t": "Genoa",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "5",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "2",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "2"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC70",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "CFU",
+"name": "Ca’ Foscari University",
+"city": "Venice"
+},
+{
+"k": "cc",
+"t": "Italy"
+},
+{
+"k": "txt",
+"t": "Venice",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "9",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "0"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC71",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "G",
+"name": "University of Galway",
+"city": "Galway"
+},
+{
+"k": "cc",
+"t": "Ireland"
+},
+{
+"k": "txt",
+"t": "Galway",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "3"
+},
+{
+"k": "pill",
+"t": "Pending",
+"cls": "pill bg-yellow-100 text-yellow-800",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC72",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "L",
+"name": "University of Limerick",
+"city": "Limerick"
+},
+{
+"k": "cc",
+"t": "Ireland"
+},
+{
+"k": "txt",
+"t": "Limerick",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "10",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "1"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC73",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "UCC",
+"name": "University College Cork",
+"city": "Cork"
+},
+{
+"k": "cc",
+"t": "Ireland"
+},
+{
+"k": "txt",
+"t": "Cork",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "5",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "4"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC74",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "DCU",
+"name": "Dublin City University",
+"city": "Dublin"
+},
+{
+"k": "cc",
+"t": "Ireland"
+},
+{
+"k": "txt",
+"t": "Dublin",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "11",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "2"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC75",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "MU",
+"name": "Maynooth University",
+"city": "Maynooth"
+},
+{
+"k": "cc",
+"t": "Ireland"
+},
+{
+"k": "txt",
+"t": "Maynooth",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "5",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "0"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC76",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "TD",
+"name": "TU Dublin",
+"city": "Dublin"
+},
+{
+"k": "cc",
+"t": "Ireland"
+},
+{
+"k": "txt",
+"t": "Dublin",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "5",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "12",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "3"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC77",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "V",
+"name": "University of Valencia",
+"city": "Valencia"
+},
+{
+"k": "raw",
+"t": "Spain",
+"html": "<span class=\"flex items-center gap-2 min-w-0\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 4 4\" preserveAspectRatio=\"xMidYMid slice\" style=\"border-radius:9999px;overflow:hidden\" aria-hidden=\"true\"><rect width=\"4\" height=\"4\" fill=\"#AA151B\"></rect><rect y=\"1\" width=\"4\" height=\"2\" fill=\"#F1BF00\"></rect></svg><span class=\"cell\">Spain</span></span>"
+},
+{
+"k": "txt",
+"t": "Valencia",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "6",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "1"
+},
+{
+"k": "pill",
+"t": "Pending",
+"cls": "pill bg-yellow-100 text-yellow-800",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC78",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "S",
+"name": "University of Seville",
+"city": "Seville"
+},
+{
+"k": "raw",
+"t": "Spain",
+"html": "<span class=\"flex items-center gap-2 min-w-0\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 4 4\" preserveAspectRatio=\"xMidYMid slice\" style=\"border-radius:9999px;overflow:hidden\" aria-hidden=\"true\"><rect width=\"4\" height=\"4\" fill=\"#AA151B\"></rect><rect y=\"1\" width=\"4\" height=\"2\" fill=\"#F1BF00\"></rect></svg><span class=\"cell\">Spain</span></span>"
+},
+{
+"k": "txt",
+"t": "Seville",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "5",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "0",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "4"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC79",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "G",
+"name": "University of Granada",
+"city": "Granada"
+},
+{
+"k": "raw",
+"t": "Spain",
+"html": "<span class=\"flex items-center gap-2 min-w-0\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 4 4\" preserveAspectRatio=\"xMidYMid slice\" style=\"border-radius:9999px;overflow:hidden\" aria-hidden=\"true\"><rect width=\"4\" height=\"4\" fill=\"#AA151B\"></rect><rect y=\"1\" width=\"4\" height=\"2\" fill=\"#F1BF00\"></rect></svg><span class=\"cell\">Spain</span></span>"
+},
+{
+"k": "txt",
+"t": "Granada",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "7",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "2"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC80",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "S",
+"name": "University of Salamanca",
+"city": "Salamanca"
+},
+{
+"k": "raw",
+"t": "Spain",
+"html": "<span class=\"flex items-center gap-2 min-w-0\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 4 4\" preserveAspectRatio=\"xMidYMid slice\" style=\"border-radius:9999px;overflow:hidden\" aria-hidden=\"true\"><rect width=\"4\" height=\"4\" fill=\"#AA151B\"></rect><rect y=\"1\" width=\"4\" height=\"2\" fill=\"#F1BF00\"></rect></svg><span class=\"cell\">Spain</span></span>"
+},
+{
+"k": "txt",
+"t": "Salamanca",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "1",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "0"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC81",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "D",
+"name": "University of Deusto",
+"city": "Bilbao"
+},
+{
+"k": "raw",
+"t": "Spain",
+"html": "<span class=\"flex items-center gap-2 min-w-0\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 4 4\" preserveAspectRatio=\"xMidYMid slice\" style=\"border-radius:9999px;overflow:hidden\" aria-hidden=\"true\"><rect width=\"4\" height=\"4\" fill=\"#AA151B\"></rect><rect y=\"1\" width=\"4\" height=\"2\" fill=\"#F1BF00\"></rect></svg><span class=\"cell\">Spain</span></span>"
+},
+{
+"k": "txt",
+"t": "Bilbao",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "5",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "8",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "3"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC82",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "UCI",
+"name": "Universidad Carlos III",
+"city": "Madrid"
+},
+{
+"k": "raw",
+"t": "Spain",
+"html": "<span class=\"flex items-center gap-2 min-w-0\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 4 4\" preserveAspectRatio=\"xMidYMid slice\" style=\"border-radius:9999px;overflow:hidden\" aria-hidden=\"true\"><rect width=\"4\" height=\"4\" fill=\"#AA151B\"></rect><rect y=\"1\" width=\"4\" height=\"2\" fill=\"#F1BF00\"></rect></svg><span class=\"cell\">Spain</span></span>"
+},
+{
+"k": "txt",
+"t": "Madrid",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "2",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "1"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC83",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "PFU",
+"name": "Pompeu Fabra University",
+"city": "Barcelona"
+},
+{
+"k": "raw",
+"t": "Spain",
+"html": "<span class=\"flex items-center gap-2 min-w-0\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 4 4\" preserveAspectRatio=\"xMidYMid slice\" style=\"border-radius:9999px;overflow:hidden\" aria-hidden=\"true\"><rect width=\"4\" height=\"4\" fill=\"#AA151B\"></rect><rect y=\"1\" width=\"4\" height=\"2\" fill=\"#F1BF00\"></rect></svg><span class=\"cell\">Spain</span></span>"
+},
+{
+"k": "txt",
+"t": "Barcelona",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "9",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "4"
+},
+{
+"k": "pill",
+"t": "Pending",
+"cls": "pill bg-yellow-100 text-yellow-800",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC84",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "Z",
+"name": "University of Zaragoza",
+"city": "Zaragoza"
+},
+{
+"k": "raw",
+"t": "Spain",
+"html": "<span class=\"flex items-center gap-2 min-w-0\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 4 4\" preserveAspectRatio=\"xMidYMid slice\" style=\"border-radius:9999px;overflow:hidden\" aria-hidden=\"true\"><rect width=\"4\" height=\"4\" fill=\"#AA151B\"></rect><rect y=\"1\" width=\"4\" height=\"2\" fill=\"#F1BF00\"></rect></svg><span class=\"cell\">Spain</span></span>"
+},
+{
+"k": "txt",
+"t": "Zaragoza",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "5",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "2"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC85",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "M",
+"name": "University of Málaga",
+"city": "Málaga"
+},
+{
+"k": "raw",
+"t": "Spain",
+"html": "<span class=\"flex items-center gap-2 min-w-0\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 4 4\" preserveAspectRatio=\"xMidYMid slice\" style=\"border-radius:9999px;overflow:hidden\" aria-hidden=\"true\"><rect width=\"4\" height=\"4\" fill=\"#AA151B\"></rect><rect y=\"1\" width=\"4\" height=\"2\" fill=\"#F1BF00\"></rect></svg><span class=\"cell\">Spain</span></span>"
+},
+{
+"k": "txt",
+"t": "Málaga",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "10",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "0"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC86",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "S",
+"name": "University of Szeged",
+"city": "Szeged"
+},
+{
+"k": "cc",
+"t": "Hungary"
+},
+{
+"k": "txt",
+"t": "Szeged",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "3"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC87",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "P",
+"name": "University of Pécs",
+"city": "Pécs"
+},
+{
+"k": "cc",
+"t": "Hungary"
+},
+{
+"k": "txt",
+"t": "Pécs",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "5",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "11",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "1"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC88",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "CUB",
+"name": "Corvinus University of Budapest",
+"city": "Budapest"
+},
+{
+"k": "cc",
+"t": "Hungary"
+},
+{
+"k": "txt",
+"t": "Budapest",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "5",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "4"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC89",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "BUT",
+"name": "Budapest University of Technology",
+"city": "Budapest"
+},
+{
+"k": "cc",
+"t": "Hungary"
+},
+{
+"k": "txt",
+"t": "Budapest",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "12",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "2"
+},
+{
+"k": "pill",
+"t": "Pending",
+"cls": "pill bg-yellow-100 text-yellow-800",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC90",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "SU",
+"name": "Semmelweis University",
+"city": "Budapest"
+},
+{
+"k": "cc",
+"t": "Hungary"
+},
+{
+"k": "txt",
+"t": "Budapest",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "5",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "6",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "0"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC91",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "E",
+"name": "University of Edinburgh",
+"city": "Edinburgh"
+},
+{
+"k": "raw",
+"t": "United Kingdom",
+"html": "<span class=\"flex items-center gap-2 min-w-0\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 30 30\" preserveAspectRatio=\"xMidYMid slice\" style=\"border-radius:9999px;overflow:hidden\" aria-hidden=\"true\"><rect width=\"30\" height=\"30\" fill=\"#012169\"></rect><path d=\"M0 0L30 30M30 0L0 30\" stroke=\"#fff\" stroke-width=\"6\"></path><path d=\"M0 0L30 30M30 0L0 30\" stroke=\"#C8102E\" stroke-width=\"2\"></path><path d=\"M15 "
+},
+{
+"k": "txt",
+"t": "Edinburgh",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "0",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "3"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC92",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "HUB",
+"name": "Humboldt University of Berlin",
+"city": "Berlin"
+},
+{
+"k": "cc",
+"t": "Germany"
+},
+{
+"k": "txt",
+"t": "Berlin",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "7",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "1"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC93",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "B",
+"name": "University of Barcelona",
+"city": "Barcelona"
+},
+{
+"k": "raw",
+"t": "Spain",
+"html": "<span class=\"flex items-center gap-2 min-w-0\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 4 4\" preserveAspectRatio=\"xMidYMid slice\" style=\"border-radius:9999px;overflow:hidden\" aria-hidden=\"true\"><rect width=\"4\" height=\"4\" fill=\"#AA151B\"></rect><rect y=\"1\" width=\"4\" height=\"2\" fill=\"#F1BF00\"></rect></svg><span class=\"cell\">Spain</span></span>"
+},
+{
+"k": "txt",
+"t": "Barcelona",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "1",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "4"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC94",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "UM",
+"name": "Universiti Malaya",
+"city": "Kuala Lumpur"
+},
+{
+"k": "raw",
+"t": "Malaysia",
+"html": "<span class=\"flex items-center gap-2 min-w-0\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 14 14\" preserveAspectRatio=\"xMidYMid slice\" style=\"border-radius:9999px;overflow:hidden\" aria-hidden=\"true\"><rect y=\"0\" width=\"14\" height=\"1\" fill=\"#CC0001\"></rect><rect y=\"1\" width=\"14\" height=\"1\" fill=\"#fff\"></rect><rect y=\"2\" width=\"14\" height=\"1\" fill=\"#CC0001\"></rect><rect y=\"3\" width=\"14\" height=\"1\" fill=\""
+},
+{
+"k": "txt",
+"t": "Kuala Lumpur",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "8",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "2"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC95",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "TU",
+"name": "Taylor's University",
+"city": "Subang Jaya"
+},
+{
+"k": "raw",
+"t": "Malaysia",
+"html": "<span class=\"flex items-center gap-2 min-w-0\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 14 14\" preserveAspectRatio=\"xMidYMid slice\" style=\"border-radius:9999px;overflow:hidden\" aria-hidden=\"true\"><rect y=\"0\" width=\"14\" height=\"1\" fill=\"#CC0001\"></rect><rect y=\"1\" width=\"14\" height=\"1\" fill=\"#fff\"></rect><rect y=\"2\" width=\"14\" height=\"1\" fill=\"#CC0001\"></rect><rect y=\"3\" width=\"14\" height=\"1\" fill=\""
+},
+{
+"k": "txt",
+"t": "Subang Jaya",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "2",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "0"
+},
+{
+"k": "pill",
+"t": "Pending",
+"cls": "pill bg-yellow-100 text-yellow-800",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC96",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "BU",
+"name": "Bahçeşehir University",
+"city": "Istanbul"
+},
+{
+"k": "raw",
+"t": "Turkey",
+"html": "<span class=\"flex items-center gap-2 min-w-0\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 30 30\" preserveAspectRatio=\"xMidYMid slice\" style=\"border-radius:9999px;overflow:hidden\" aria-hidden=\"true\"><rect width=\"30\" height=\"30\" fill=\"#E30A17\"></rect><circle cx=\"12\" cy=\"15\" r=\"7\" fill=\"#fff\"></circle><circle cx=\"13.8\" cy=\"15\" r=\"5.6\" fill=\"#E30A17\"></circle><path d=\"M19.5 15l4.2-1.4-2.6 3.6v-4.4l2.6 3."
+},
+{
+"k": "txt",
+"t": "Istanbul",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "9",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "3"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC97",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "WD",
+"name": "University of Wollongong in Dubai",
+"city": "Dubai"
+},
+{
+"k": "raw",
+"t": "United Arab Emirates",
+"html": "<span class=\"flex items-center gap-2 min-w-0\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 12 12\" preserveAspectRatio=\"xMidYMid slice\" style=\"border-radius:9999px;overflow:hidden\" aria-hidden=\"true\"><rect width=\"12\" height=\"12\" fill=\"#00732F\"></rect><rect y=\"4\" width=\"12\" height=\"4\" fill=\"#fff\"></rect><rect y=\"8\" width=\"12\" height=\"4\" fill=\"#000\"></rect><rect width=\"4\" height=\"12\" fill=\"#FF0000\"></rec"
+},
+{
+"k": "txt",
+"t": "Dubai",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "1"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC98",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "ASU",
+"name": "Arizona State University",
+"city": "Tempe"
+},
+{
+"k": "raw",
+"t": "United States",
+"html": "<span class=\"flex items-center gap-2 min-w-0\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 13 13\" preserveAspectRatio=\"xMidYMid slice\" style=\"border-radius:9999px;overflow:hidden\" aria-hidden=\"true\"><rect y=\"0\" width=\"13\" height=\"1\" fill=\"#B22234\"></rect><rect y=\"1\" width=\"13\" height=\"1\" fill=\"#fff\"></rect><rect y=\"2\" width=\"13\" height=\"1\" fill=\"#B22234\"></rect><rect y=\"3\" width=\"13\" height=\"1\" fill=\""
+},
+{
+"k": "txt",
+"t": "Tempe",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "10",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "4"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"Delete",
+"View"
+],
+"act": [
+"rowDel",
+"openSchool"
+]
+}
+]
+},
+{
+"id": "SC99",
+"cls": "",
+"cells": [
+{
+"k": "school",
+"abbr": "NU",
+"name": "Northeastern University",
+"city": "Boston"
+},
+{
+"k": "raw",
+"t": "United States",
+"html": "<span class=\"flex items-center gap-2 min-w-0\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 13 13\" preserveAspectRatio=\"xMidYMid slice\" style=\"border-radius:9999px;overflow:hidden\" aria-hidden=\"true\"><rect y=\"0\" width=\"13\" height=\"1\" fill=\"#B22234\"></rect><rect y=\"1\" width=\"13\" height=\"1\" fill=\"#fff\"></rect><rect y=\"2\" width=\"13\" height=\"1\" fill=\"#B22234\"></rect><rect y=\"3\" width=\"13\" height=\"1\" fill=\""
+},
+{
+"k": "txt",
+"t": "Boston",
+"cls": "cell"
+},
+{
+"k": "pill",
+"t": "3",
+"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
+"ico": "teacher"
+},
+{
+"k": "pill",
+"t": "4",
+"cls": "pill !h-8 !px-3 !text-sm bg-secondary-100 text-secondary-1100",
+"ico": "p2u"
+},
+{
+"k": "txt",
+"t": "2"
+},
+{
+"k": "pill",
+"t": "Connected",
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
 },
 {
 "k": "acts",
@@ -1391,7 +5494,7 @@
 ]
 }
 ],
-"pager": "Showing 1-25 of 100 25 per page Go to page 1 2 … 4",
+"pager": "Showing 1-100 of 100 3000 per page 1",
 "btns": [],
 "tabs": [
 {
@@ -1402,5 +5505,10 @@
 "t": "Majors 380",
 "on": false
 }
+],
+"stats": [
+84,
+12,
+380
 ]
 }

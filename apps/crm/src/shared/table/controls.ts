@@ -5,7 +5,15 @@ const NOTES = { label: 'Number of notes', col: 'Notes', type: 'notes' } as const
 
 /** Study Abroad Documents (`filterFields('saDocs')` / `grpList('saDocs')`, v1.2.0): Assignee, Application status and one filter per document (its status). */
 const SA_DOCS = ['Passport', 'Photo', 'CV', 'Bank Statement', 'Medical Certificate'];
-export const SA_CONTROLS: Record<'documents', ControlsSpec> = {
+export const SA_CONTROLS: Record<'documents' | 'applications', ControlsSpec> = {
+  /** Study Abroad Applications (`filterFields('saApps')` / `grpList('saApps')`). Left out: School applications and Partner (the table has no cell with those values), Note created date and Note by. */
+  applications: {
+    filters: [
+      { label: 'Assignee', col: 'Assigned to' }, { label: 'Application status', col: 'Application status' }, { label: 'Programs', col: 'Program' }, { label: 'Nationalities', col: 'Nationality' },
+      { label: 'Labels', col: 'Labels' }, { label: 'Applied on', col: 'Applied on', type: 'dq' }, NOTES,
+    ],
+    groups: [{ label: 'Application status', col: 'Application status' }, { label: 'Program', col: 'Program' }, { label: 'Assigned to', col: 'Assigned to' }, { label: 'Nationality', col: 'Nationality' }],
+  },
   documents: {
     filters: [{ label: 'Assignee', col: 'Assigned to' }, { label: 'Application status', col: 'Application status' }, ...SA_DOCS.map((d) => ({ label: d, col: d }))],
     groups: [{ label: 'Application status', col: 'Application status' }, ...SA_DOCS.map((d) => ({ label: d, col: d }))],

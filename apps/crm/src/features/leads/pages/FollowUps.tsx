@@ -12,6 +12,7 @@ import { FOLLOWUP_COLUMNS, type FollowRow } from '@/components/organisms/DataTab
 import type { DataTableColumn } from '@/components/organisms/DataTable';
 import { ResourceDataTable } from '@crm/shared/table/ResourceDataTable';
 import { useResource } from '@crm/data';
+import { LeadPeek } from '@crm/shared/profile/LeadPeek';
 import { useRecordControls } from '@crm/shared/table/useRecordControls';
 import { FOLLOWUPS_CONTROLS } from '@crm/shared/table/controls';
 import { isoOfText } from '@crm/shared/table/cells';
@@ -74,7 +75,7 @@ const Page = ({ first = 'Unresolved' }: { first?: Tab }) => {
   const all = useResource('followups');
   const rows = useMemo(() => (all.data ?? []) as unknown as FollowFull[], [all.data]);
   const n = useMemo(() => ({ Unresolved: rows.filter((r) => !r.resolved).length, Resolved: rows.filter((r) => r.resolved).length }), [rows]);
-  const setTab = (t: Tab) => { setTabRaw(t); setPick(null); setPage(1); } /* the prototype's `fuTab` goes back to page 1 */;
+  const setTab = (t: Tab) => { setTabRaw(t); setPick(null); setPeek(null); setPage(1); } /* the prototype's `fuTab` goes back to page 1 */;
   const setQuery = (q: string) => { setQueryRaw(q); setPage(1); };
   const [open, setOpen] = useState(false) /* the prototype keeps the cards hidden until the dashboard toggle is pressed */;
   const [pick, setPick] = useState<CardKey | null>(null);
@@ -84,6 +85,8 @@ const Page = ({ first = 'Unresolved' }: { first?: Tab }) => {
   const only = cards.find((c) => c.key === pick)?.test;
   const select = useCallback(followsIn(tab, query, only), [tab, query, only]);
   const columns = useMemo(() => columnsFor(tab), [tab]);
+  const [peek, setPeek] = useState<string | null>(null) /* the lead side panel (prototype `pvOpen`) */;
+  const peekIds = useMemo(() => select(rows).map((r) => String(r.id)), [select, rows]);
   const ctl = useRecordControls<FollowFull>(rows, columns, FOLLOWUPS_CONTROLS);
   const shown = rows.length ? n : { Unresolved: 700, Resolved: 100 };
   return (
@@ -108,8 +111,9 @@ const Page = ({ first = 'Unresolved' }: { first?: Tab }) => {
     >
       <Card className="mt-4 overflow-hidden">
         <TableToolbar variant="leads" showAdd={false} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} {...ctl.toolbar} />
-        <ResourceDataTable<FollowFull> key={tab} resource="followups" select={select} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} variant="page" columns={columns} {...ctl.tableProps} />
+        <ResourceDataTable<FollowFull> key={tab} resource="followups" select={select} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} onRowClick={(r) => setPeek(String(r.id))} openRowId={peek ?? undefined} variant="page" columns={columns} {...ctl.tableProps} />
         {ctl.overlays}
+        {peek ? <LeadPeek id={peek} ids={peekIds} onChange={setPeek} onClose={() => setPeek(null)} /> : null}
       </Card>
     </ListPage>
   );

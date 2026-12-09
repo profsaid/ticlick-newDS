@@ -71,6 +71,7 @@ export function ProgramTablePage({ route, resource, countKey, controls, list, st
   const [toast, setToast] = useState<string | null>(null);
   const [query, setQueryRaw] = useState('');
   const [open, setOpen] = useState<string | null>(null);
+  const [viewIds, setViewIds] = useState<string[] | null>(null) /* the rows as the table lists them (filters, sort): Previous / Next follow it */;
   const peek = scope === 'ce' && (route === 'placements' || route === 'documents') /* the rows are the participants of `ce-profiles__<program>` */;
   const [page, setPage] = useState(1);
   const [tab, setTab] = useState('All');
@@ -113,11 +114,11 @@ export function ProgramTablePage({ route, resource, countKey, controls, list, st
         {legend ? <div className="flex items-center gap-4 text-xs text-grey-600 px-6 pt-1 pb-3"><span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-secondary-1000"></span>Required by the program</span></div> : null}
         {saStatus && tab !== 'All' ? <div className="px-6 pb-2 -mt-1 text-sm text-grey-600">{tab === 'Pending review' ? 'Students waiting for the agency to review their application · oldest first' : <>Showing students with a school application in <b className="font-medium text-grey-900">{tab}</b> · only those applications are listed</>}</div> : null}
         {file.isError ? <LoadError what="this table" table onRetry={() => void file.refetch()} />
-          : fixture ? <SubRowsContext.Provider value={{ open: openSubs, toggle: toggleSub }}><FixturePageTable key={program} bulkTable={BULK_TABLE[route]} onRowClick={peek ? (r: { id: string }) => setOpen(r.id) : undefined} fixture={fixture} renderSubRows={saStatus && subFile ? (row: { id: string }, span: number) => (openSubs.has(row.id) ? <SaSubTable studentId={row.id} file={subFile} span={span} /> : null) : undefined} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} /></SubRowsContext.Provider>
+          : fixture ? <SubRowsContext.Provider value={{ open: openSubs, toggle: toggleSub }}><FixturePageTable key={program} bulkTable={BULK_TABLE[route]} onRowClick={peek ? (r: { id: string }) => setOpen(r.id) : undefined} onViewRows={peek ? (rs: { id: string }[]) => setViewIds(rs.map((r) => String(r.id))) : undefined} fixture={fixture} renderSubRows={saStatus && subFile ? (row: { id: string }, span: number) => (openSubs.has(row.id) ? <SaSubTable studentId={row.id} file={subFile} span={span} /> : null) : undefined} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} /></SubRowsContext.Provider>
           : <DataTable variant="page" loading columns={LOADING_COLUMNS} rows={[]} />}
       </PaxCard>
       {ctl.overlays}
-      {peek && open ? <ParticipantPeek program={program} id={open} ids={fixture?.rows.map((r) => String(r.id)) ?? []} onChange={setOpen} onClose={() => setOpen(null)} /> : null}
+      {peek && open ? <ParticipantPeek program={program} id={open} ids={viewIds ?? fixture?.rows.map((r) => String(r.id)) ?? []} onChange={setOpen} onClose={() => setOpen(null)} /> : null}
       {toast ? <Toast message={toast} open autoClose onClose={() => setToast(null)} /> : null}
     </ListPage>
   );

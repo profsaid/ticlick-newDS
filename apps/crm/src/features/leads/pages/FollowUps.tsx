@@ -86,7 +86,8 @@ const Page = ({ first = 'Unresolved' }: { first?: Tab }) => {
   const select = useCallback(followsIn(tab, query, only), [tab, query, only]);
   const columns = useMemo(() => columnsFor(tab), [tab]);
   const [peek, setPeek] = useState<string | null>(null) /* the lead side panel (prototype `pvOpen`) */;
-  const peekIds = useMemo(() => select(rows).map((r) => String(r.id)), [select, rows]);
+  const [viewIds, setViewIds] = useState<string[] | null>(null) /* the rows as the table lists them (filters, sort): Previous / Next follow it */;
+  const peekIds = useMemo(() => viewIds ?? select(rows).map((r) => String(r.id)), [viewIds, select, rows]);
   const ctl = useRecordControls<FollowFull>(rows, columns, FOLLOWUPS_CONTROLS);
   const shown = rows.length ? n : { Unresolved: 700, Resolved: 100 };
   return (
@@ -111,7 +112,7 @@ const Page = ({ first = 'Unresolved' }: { first?: Tab }) => {
     >
       <Card className="mt-4 overflow-hidden">
         <TableToolbar variant="leads" showAdd={false} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} {...ctl.toolbar} />
-        <ResourceDataTable<FollowFull> key={tab} resource="followups" select={select} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} onRowClick={(r) => setPeek(String(r.id))} openRowId={peek ?? undefined} variant="page" columns={columns} {...ctl.tableProps} />
+        <ResourceDataTable<FollowFull> key={tab} resource="followups" select={select} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} onRowClick={(r) => setPeek(String(r.id))} onViewRows={(rs) => setViewIds(rs.map((r) => String(r.id)))} openRowId={peek ?? undefined} variant="page" columns={columns} {...ctl.tableProps} />
         {ctl.overlays}
         {peek ? <LeadPeek id={peek} ids={peekIds} onChange={setPeek} onClose={() => setPeek(null)} /> : null}
       </Card>

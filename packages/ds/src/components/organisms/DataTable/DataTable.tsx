@@ -9,7 +9,7 @@ import { EmptyState } from '@/components/molecules/EmptyState';
 import { FilterChips } from '@/components/molecules/FilterChips';
 import type { FilterChipData } from '@/components/molecules/FilterChips';
 import { Pager } from '@/components/molecules/Pager';
-import { BulkActionBar } from '@/components/organisms/BulkActionBar';
+import { BulkActionBar, type BulkTable } from '@/components/organisms/BulkActionBar';
 import { ColumnFilterPopover, dateFilterLabel } from '@/components/organisms/ColumnFilterPopover';
 import type { ColumnFilterOption } from '@/components/organisms/ColumnFilterPopover';
 import { columnTitle } from './types';
@@ -121,6 +121,8 @@ export interface DataTableProps<R extends TableRow = TableRow> {
   onClearFilters?: () => void;
   /** The bar drawn while rows are chosen. Default: a `BulkActionBar`. `false` = none. */
   bulkBar?: ReactNode | false;
+  /** Which table the default bulk bar belongs to (picks its actions, e.g. Stage on the Tracker). */
+  bulkTable?: BulkTable;
   /** Pager under the table. `false` hides it. Default `true`. */
   pager?: boolean;
   /** Today (`YYYY-MM-DD`) for the date filters. Default: the real today. */
@@ -148,7 +150,7 @@ export function DataTable<R extends TableRow = TableRow>({
   sort: sortProp, onSortChange, filters: filtersProp, onFiltersChange, selection: selProp, onSelectionChange,
   groupBy: groupProp, onGroupByChange, collapsedGroups: colProp, onCollapsedGroupsChange, page: pageProp, onPageChange, pageSize: sizeProp, onPageSizeChange,
   openRowId: openProp, onOpenRowChange, columnWidths: wProp, onColumnWidthsChange, onRowClick, renderSubRows, loading = false, query = '', onClearSearch,
-  extraChips = [], onRemoveChip, onClearFilters, bulkBar, pager = true, today, onColumnFilterOpen,
+  extraChips = [], onRemoveChip, onClearFilters, bulkBar, bulkTable, pager = true, today, onColumnFilterOpen,
 }: DataTableProps<R>) {
   const [sort, setSort] = useControl<TableSort>(sortProp, { key: null, dir: 1 }, onSortChange);
   const [filters, setFilters] = useControl<TableFilters>(filtersProp, {}, onFiltersChange);
@@ -487,7 +489,7 @@ export function DataTable<R extends TableRow = TableRow>({
       {loading || !pager ? null : (
         <Pager total={nTot} page={pg} pageSize={pageSize} onPageChange={setPage} onPageSizeChange={(s) => { setPageSize(s); setPage(1); }} />
       )}
-      {selection.length && bulkBar !== false ? (bulkBar ?? <BulkActionBar count={selection.length} onClear={() => setSelection([])} />) : null}
+      {selection.length && bulkBar !== false ? (bulkBar ?? <BulkActionBar count={selection.length} table={bulkTable} onClear={() => setSelection([])} />) : null}
       {popEl}
     </>
   );

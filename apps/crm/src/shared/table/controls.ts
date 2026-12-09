@@ -3,6 +3,15 @@ import type { ControlsSpec } from './useTableControls';
 const FLIGHTS = [{ label: 'Arrival Flight', col: 'Arrival Flight', type: 'dq' }, { label: 'Return Flight', col: 'Return Flight', type: 'dq' }] as const;
 const NOTES = { label: 'Number of notes', col: 'Notes', type: 'notes' } as const;
 
+/** Study Abroad Documents (`filterFields('saDocs')` / `grpList('saDocs')`, v1.2.0): Assignee, Application status and one filter per document (its status). */
+const SA_DOCS = ['Passport', 'Photo', 'CV', 'Bank Statement', 'Medical Certificate'];
+export const SA_CONTROLS: Record<'documents', ControlsSpec> = {
+  documents: {
+    filters: [{ label: 'Assignee', col: 'Assigned to' }, { label: 'Application status', col: 'Application status' }, ...SA_DOCS.map((d) => ({ label: d, col: d }))],
+    groups: [{ label: 'Application status', col: 'Application status' }, ...SA_DOCS.map((d) => ({ label: d, col: d }))],
+  },
+};
+
 /**
  * The Filter panel and Group by menu of each Cultural Exchange table, in the prototype's order (`filterFields` / `grpList` of v1.2.0, Travel in Turkey).
  * Left out because the table's cells do not carry the value: Assignee on All Participants and Documents-less pages, Note created date and Note by (the notes themselves),

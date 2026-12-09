@@ -37,7 +37,7 @@ export const countStatuses = (fx: TableFixture, label: string): Record<string, n
  * A Cultural Exchange page that is one participant table per program (`paxPage`: Placements, Documents): the program switcher in the status bar, search,
  * and the program's every row read from `<resource>__<program>`. Changing the program loads that program's file and starts on page 1 with an empty search.
  */
-export function ProgramTablePage({ route, resource, countKey, controls, list, statusLabel, statCards, searchPhone = true }: {
+export function ProgramTablePage({ route, resource, countKey, controls, list, statusLabel, statCards, searchPhone = true, scope = 'ce', docStats, legend, showAdd }: {
   route: string; resource: string; countKey: string;
   /** What the Filter panel and the Group by menu offer. */
   controls: ControlsSpec;
@@ -47,27 +47,42 @@ export function ProgramTablePage({ route, resource, countKey, controls, list, st
   statusLabel?: string; statCards?: [string, string][];
   /** Placements / Documents search phone too (`paxRows`); Applications / All Participants do not (`tRows`). */
   searchPhone?: boolean;
+  /** Which module's programs: Cultural Exchange (default) or Study Abroad (adds "All programs"). */
+  scope?: 'ce' | 'sa';
+  /** Study Abroad Documents: four always-open stat cards counting the documents the program requires (Pending, Approved, Rejected, Not uploaded). */
+  docStats?: boolean;
+  /** Study Abroad Documents: the "Required by the program" key under the toolbar. */
+  legend?: boolean;
+  /** Overrides the toolbar's Add button (default: only on the list pages). */
+  showAdd?: boolean;
 }) {
-  const { programs, program, counts, defaultProgram, setProgram, setDefault } = useProgram('ce', countKey);
+  const { programs, program, counts, defaultProgram, setProgram, setDefault } = useProgram(scope, countKey);
   const [toast, setToast] = useState<string | null>(null);
   const [query, setQueryRaw] = useState('');
   const [page, setPage] = useState(1);
   const [statsOpen, setStatsOpen] = useState(false);
+  const [statsTouched, setStatsTouched] = useState(false) /* Documents opens with its stat cards showing (`S.collapsed` is unset); the toggle then closes them */;
   const setQuery = (q: string) => { setQueryRaw(q); setPage(1); } /* a new search starts on page 1, as the prototype does */;
   const file = useResource(`${resource}__${programSlug(program)}` as ResourceKey);
   const data = file.data as unknown as TableFixture | undefined;
   const fixture = useMemo(() => (data ? matchingParticipants(data, query, searchPhone) : undefined), [data, query, searchPhone]);
   const ctl = useTableControls(data, controls);
   const stats = useMemo(() => {
+    if (data && docStats) {
+      const n: Record<string, number> = {};
+      data.cols.forEach((c, i) => { if (!String((c as { dot?: string }).dot).includes('secondary')) return; for (const r of data.rows) { const m = /: (.+?)\. Show/.exec(String((r.cells[i] as Cell | undefined)?.a ?? '')); if (m) n[m[1]] = (n[m[1]] ?? 0) + 1; } });
+      return <StatCardGroup items={['Pending', 'Approved', 'Rejected', 'Not uploaded'].map((label) => ({ label, value: String(n[label] ?? 0), unit: 'DOCUMENTS' }))} />;
+    }
     if (!data || !statCards || !statusLabel) return undefined;
     const n = countStatuses(data, statusLabel);
     return <StatCardGroup items={statCards.map(([label, v]) => ({ label, value: String(n[v] ?? 0), unit: 'APPLICATIONS' }))} />;
-  }, [data, statCards, statusLabel]);
+  }, [data, statCards, statusLabel, docStats]);
   return (
-    <ListPage route={route} stats={stats} statsOpen={statsOpen} onToggleStats={() => setStatsOpen((o) => !o)} dashboardToggle={list} chips={<ProgramSwitcher programs={programs} value={program} counts={counts} defaultProgram={defaultProgram} onDefaultChange={setDefault} onApplied={setToast}
+    <ListPage route={route} stats={stats} statsOpen={docStats ? statsOpen || !statsTouched : statsOpen} onToggleStats={() => { if (docStats && !statsTouched) { setStatsTouched(true); setStatsOpen(false); } else setStatsOpen((o) => !o); }} dashboardToggle={list} chips={<ProgramSwitcher programs={programs} value={program} counts={counts} defaultProgram={defaultProgram} onDefaultChange={setDefault} onApplied={setToast}
       onChange={(p) => { setProgram(p); setPage(1); setQueryRaw(''); ctl.reset(); }} />}>
       <PaxCard>
-        <TableToolbar variant={list ? 'list' : 'participants'} addLabel={list ? 'Add' : ''} showAdd={!!list} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} {...ctl.toolbar} />
+        <TableToolbar variant={list ? 'list' : 'participants'} addLabel={list ? 'Add' : ''} showAdd={showAdd ?? !!list} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} {...ctl.toolbar} />
+        {legend ? <div className="flex items-center gap-4 text-xs text-grey-600 px-6 pt-1 pb-3"><span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-secondary-1000"></span>Required by the program</span></div> : null}
         {file.isError ? <LoadError what="this table" table onRetry={() => void file.refetch()} />
           : fixture ? <FixturePageTable key={program} fixture={fixture} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} />
           : <DataTable variant="page" loading columns={LOADING_COLUMNS} rows={[]} />}

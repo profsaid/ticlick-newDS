@@ -142,6 +142,15 @@ export const LAZY = {
   'ce-tracker__volunteer-in-spain': () => import('../data/ce-tracker__volunteer-in-spain.json').then((m) => m.default as unknown as unknown[]),
   'ce-tracker__wt-usa': () => import('../data/ce-tracker__wt-usa.json').then((m) => m.default as unknown as unknown[]),
   'leads': () => import('../data/leads.json').then((m) => m.default as unknown as unknown[]),
+  'sa-documents__all-programs': () => import('../data/sa-documents__all-programs.json').then((m) => m.default as unknown as unknown[]),
+  'sa-documents__architecture-in-spain': () => import('../data/sa-documents__architecture-in-spain.json').then((m) => m.default as unknown as unknown[]),
+  'sa-documents__business-in-the-uk': () => import('../data/sa-documents__business-in-the-uk.json').then((m) => m.default as unknown as unknown[]),
+  'sa-documents__computer-science-in-the-netherlands': () => import('../data/sa-documents__computer-science-in-the-netherlands.json').then((m) => m.default as unknown as unknown[]),
+  'sa-documents__design-in-italy': () => import('../data/sa-documents__design-in-italy.json').then((m) => m.default as unknown as unknown[]),
+  'sa-documents__engineering-in-germany': () => import('../data/sa-documents__engineering-in-germany.json').then((m) => m.default as unknown as unknown[]),
+  'sa-documents__fashion-in-france': () => import('../data/sa-documents__fashion-in-france.json').then((m) => m.default as unknown as unknown[]),
+  'sa-documents__law-in-ireland': () => import('../data/sa-documents__law-in-ireland.json').then((m) => m.default as unknown as unknown[]),
+  'sa-documents__medicine-in-hungary': () => import('../data/sa-documents__medicine-in-hungary.json').then((m) => m.default as unknown as unknown[]),
 } as const;
 
 export type LazyKey = keyof typeof LAZY;

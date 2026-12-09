@@ -69,6 +69,14 @@ export const LastRecord: Story = { args: { ...lead(LEAD_L2), position: 1385 } };
 
 /** A participant of one program: program • "Current stage <stage>" (read-only), the status tag beside the name (its chevron shows on hover), Partner, no Enroll button, the twelve participant cards. */
 export const Participant: Story = { args: pax(PARTICIPANT_PX13) };
+/** An application record (Applications and All Participants rows, prototype kind `app`): no status tag, Main Info read-only with Date of birth, Stages as a stage bar with the next stage. */
+export const Application: Story = {
+  args: (() => { const a = pax(PARTICIPANT_PX13); return { ...a, statusHidden: true, cards: participantCards({ ...PARTICIPANT_PX13.cards, variant: 'app', stages: { current: 'Interview', stepsDone: 0, stepsTotal: 1, next: 'Visa', stageBars: { names: ['Profile', 'Ticket', 'Interview', 'Visa', 'Travel'], index: 2 } } }) }; })(),
+};
+/** An application at the last stage that is waiting: "Last stage" in green and the yellow Pending status. */
+export const ApplicationLastStagePending: Story = {
+  args: (() => { const a = pax(PARTICIPANT_PX13); return { ...a, statusHidden: true, cards: participantCards({ ...PARTICIPANT_PX13.cards, variant: 'app', stages: { current: 'Travel', stepsDone: 0, stepsTotal: 1, pending: true, stageBars: { names: ['Profile', 'Ticket', 'Interview', 'Visa', 'Travel'], index: 4 } } }) }; })(),
+};
 /** A participant who came from a lead (enrolled in 2 programs): program tags on top and the lead Status • Rank row under the program line. */
 export const ParticipantFromLead: Story = {
   args: { ...pax(PARTICIPANT_PX0, 1385), participant: { program: 'Travel in Turkey', stage: 'Profile' }, leadOf: PARTICIPANT_PX0.header.leadOf, programs: PARTICIPANT_PX0.programs, currentProgramId: 'PX0' },

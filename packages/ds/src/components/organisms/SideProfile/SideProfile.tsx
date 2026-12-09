@@ -56,6 +56,8 @@ export interface SideProfileProps {
   partner?: string;
   /** Participant: status in this program, drawn beside the name as the status tag (`pstTag`, v1.1.0). Default `Active`. */
   status?: ProgramStatus;
+  /** Participant: hide the status tag (the application drawer — prototype kind `app` — has none). */
+  statusHidden?: boolean;
   /** Participant: the exit record (Exited shows `· <reason>` in the tag). */
   exit?: ExitRecord | null;
   /** Participant: archived record (archive mark in the tag). */
@@ -131,7 +133,7 @@ export interface SideProfileProps {
  * Settings mode: drag the cards or use the arrow keys to reorder, the eye shows or hides them.
  */
 export function SideProfile({
-  kind, name, code, email, phone, assigned, source, partner, status, exit, archived, withdrawalRequested, statusMenuOpen, onOpenStatusMenu, lead, participant, leadOf, programs, currentProgramId, position, total, enrolledPrograms, chatOpen,
+  kind, name, code, email, phone, assigned, source, partner, status, statusHidden, exit, archived, withdrawalRequested, statusMenuOpen, onOpenStatusMenu, lead, participant, leadOf, programs, currentProgramId, position, total, enrolledPrograms, chatOpen,
   cards, order: orderProp, hidden: hiddenProp, setup: setupProp, inlineHeight, onNav, onSetupChange, onOrderChange, onHiddenChange, onOpenFull, onClose, onOpenCard, onSendMessage, onEnroll,
   onProgramSelect, onAssignedChange, onOpenLeadField, onCopy,
 }: SideProfileProps) {
@@ -205,7 +207,7 @@ export function SideProfile({
               <div className="cp-row">
                 <span className="flex items-center gap-2 min-w-0">
                   <span className="text-base font-semibold text-grey-1000 truncate">{name}</span>
-                  {kind === 'participant' ? (
+                  {kind === 'participant' && !statusHidden ? (
                     <ParticipantStatusTag status={status} program={participant?.program} exit={exit} archived={archived} withdrawalRequested={withdrawalRequested} open={statusMenuOpen} onClick={(e) => onOpenStatusMenu?.(e.currentTarget)} />
                   ) : null}
                 </span>

@@ -178,8 +178,10 @@ export interface ParticipantCardsData {
   email: string; phone: string; gender?: string; english?: string;
   /** Screening interview date `YYYY-MM-DD` and time `h:mm AM`. */
   screening?: { date: string; time?: string };
-  /** Date of birth `YYYY-MM-DD` (shown as age). */
+  /** Date of birth `YYYY-MM-DD` (shown as age; as a date in the application drawer). */
   dob?: string;
+  /** `app`: the drawer of an application row (Applications, All Participants — prototype kind `app`): read-only Main Info with Date of birth and no screening, Stages as a stage bar with the next stage. */
+  variant?: 'app';
   application: { id: string; percent: number; done: number; sections: number; status: ApplicationStatus };
   stages: { current: string; stepsDone: number; stepsTotal: number; next?: string; pending?: boolean; stageBars?: { names: string[]; index: number } };
   documents: { approved: number; pending: number; rejected: number; notUploaded: number; missing: string[]; other?: { count: number; names: string } };
@@ -217,7 +219,15 @@ export function participantCards(d: ParticipantCardsData, h: ParticipantCardsHan
   const res = d.resume;
   const tot = ap ? ap.upcoming + ap.past : 0;
   return [
-    { name: 'Main Info', body: (
+    { name: 'Main Info', body: d.variant === 'app' ? (
+      <>
+        <PvRow label="Email"><CopyText value={d.email} label="Email" onCopy={h.onCopy} /></PvRow>
+        <PvRow label="Phone"><CopyText value={d.phone} label="Phone number" onCopy={h.onCopy} /></PvRow>
+        <PvRow label="Gender">{d.gender || '—'}</PvRow>
+        <PvRow label="English level">{d.english || '—'}</PvRow>
+        <PvRow label="Date of birth">{d.dob ? new Date(`${d.dob}T00:00`).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '—'}</PvRow>
+      </>
+    ) : (
       <>
         <PvRow label="Email"><CopyText value={d.email} label="Email" onCopy={h.onCopy} /></PvRow>
         <PvRow label="Phone"><CopyText value={d.phone} label="Phone number" onCopy={h.onCopy} /></PvRow>
@@ -236,7 +246,14 @@ export function participantCards(d: ParticipantCardsData, h: ParticipantCardsHan
         <PvRow label="Status"><ApplicationStatusCell status={d.application.status} percent={d.application.percent} /></PvRow>
       </>
     ) },
-    { name: 'Stages', body: (
+    { name: 'Stages', body: d.variant === 'app' && d.stages.stageBars ? (
+      <>
+        <PvRow label="Current stage" shrinkLabel={false}><PvPill>{d.stages.current}</PvPill></PvRow>
+        <div className="flex gap-1 my-2">{d.stages.stageBars.names.map((n, i) => <span key={n} title={n} className={clsx('h-1.5 flex-1 rounded-full', i <= d.stages.stageBars!.index ? 'bg-primary-1000' : 'bg-primary-100')} />)}</div>
+        <PvRow label="Next stage" shrinkLabel={false}>{d.stages.next ?? <span className="text-green-500">Last stage</span>}</PvRow>
+        {d.stages.pending ? <PvRow label="Status" shrinkLabel={false}><PvPill className="bg-yellow-100 text-yellow-800">Pending</PvPill></PvRow> : null}
+      </>
+    ) : (
       <>
         <PvRow label="Current stage" shrinkLabel={false}><PvPill>{d.stages.current}</PvPill></PvRow>
         <PvRow label="Steps done" shrinkLabel={false}>{d.stages.stepsDone} / {d.stages.stepsTotal}</PvRow>

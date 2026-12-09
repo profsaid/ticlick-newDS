@@ -5,7 +5,12 @@ const NOTES = { label: 'Number of notes', col: 'Notes', type: 'notes' } as const
 
 /** Study Abroad Documents (`filterFields('saDocs')` / `grpList('saDocs')`, v1.2.0): Assignee, Application status and one filter per document (its status). */
 const SA_DOCS = ['Passport', 'Photo', 'CV', 'Bank Statement', 'Medical Certificate'];
-export const SA_CONTROLS: Record<'documents' | 'applications', ControlsSpec> = {
+export const SA_CONTROLS: Record<'documents' | 'applications' | 'tracker', ControlsSpec> = {
+  /** Study Abroad Tracker (`filterFields('saTrack')` / `grpList('saTrack')`). Left out: Partner (no column). */
+  tracker: {
+    filters: [{ label: 'Assignee', col: 'Assigned to' }, { label: 'English Level', col: 'English Level' }, { label: 'Labels', col: 'Labels' }, { label: 'Screening Interviews', col: 'Screening Interviews', type: 'dq' }, { label: 'Appointments', col: 'Appointments', type: 'dq' }],
+    groups: [{ label: 'Assigned to', col: 'Assigned to' }, { label: 'Program', col: 'Program' }, { label: 'English Level', col: 'English Level' }],
+  },
   /** Study Abroad Applications (`filterFields('saApps')` / `grpList('saApps')`). Left out: School applications and Partner (the table has no cell with those values), Note created date and Note by. */
   applications: {
     filters: [

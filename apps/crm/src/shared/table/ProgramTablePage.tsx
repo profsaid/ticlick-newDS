@@ -8,6 +8,7 @@ import { DataTable } from '@/components/organisms/DataTable';
 import { Tabs } from '@/components/molecules/Tabs';
 import { PaxCard, FixturePageTable } from './PaxCard';
 import { LOADING_COLUMNS } from './useTableFixture';
+import { SubRowsContext, SaSubTable, type SubRowsFile } from './SaSubRows';
 import { LoadError } from '@crm/shared/states/LoadError';
 import { useProgram } from '@crm/shared/program/useProgram';
 import { useResource, type ResourceKey } from '@crm/data';
@@ -25,6 +26,9 @@ export const matchingParticipants = (fx: TableFixture, query: string, withPhone 
   if (!q) return fx;
   return { ...fx, rows: fx.rows.filter((r) => [txt(r.cells[0]), String((r.cells[0] as Cell).sub ?? '').toLowerCase(), txt(r.cells[1]), ...(withPhone ? [txt(r.cells[2])] : [])].some((v) => v.includes(q))) } as TableFixture;
 };
+
+/** Gives each `satog` cell its row id, so the chevron knows which student it opens. */
+const withRowIds = (fx: TableFixture, on: boolean): TableFixture => (on ? { ...fx, rows: fx.rows.map((r) => ({ ...r, cells: r.cells.map((c) => (c.k === 'satog' ? { ...c, rid: r.id } : c)) })) } as TableFixture : fx);
 
 /** Counts of an application-status column (`k:'app'` cells carry "…, status <name> — change") for the Applications stat cards. */
 export const countStatuses = (fx: TableFixture, label: string): Record<string, number> => {
@@ -70,13 +74,16 @@ export function ProgramTablePage({ route, resource, countKey, controls, list, st
   const setQuery = (q: string) => { setQueryRaw(q); setPage(1); } /* a new search starts on page 1, as the prototype does */;
   const file = useResource(`${resource}__${programSlug(program)}` as ResourceKey);
   const data = file.data as unknown as TableFixture | undefined;
+  const [openSubs, setOpenSubs] = useState<Set<string>>(() => new Set());
+  const toggleSub = (id: string) => setOpenSubs((o) => { const n = new Set(o); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+  const subFile = useResource(`sa-subrows__${programSlug(program)}` as ResourceKey, { enabled: !!saStatus }).data as unknown as SubRowsFile | undefined;
   const tabIds = (data as unknown as { tabs?: Record<string, string[]> } | undefined)?.tabs;
   const byTab = useMemo(() => {
     if (!data || !saStatus || !tabIds || tab === 'All' || !tabIds[tab]) return data;
     const by = new Map(data.rows.map((r) => [r.id, r]));
     return { ...data, rows: tabIds[tab].map((id) => by.get(id)).filter(Boolean) } as unknown as TableFixture;
   }, [data, saStatus, tabIds, tab]);
-  const fixture = useMemo(() => (byTab ? matchingParticipants(byTab, query, searchPhone) : undefined), [byTab, query, searchPhone]);
+  const fixture = useMemo(() => (byTab ? withRowIds(matchingParticipants(byTab, query, searchPhone), !!saStatus) : undefined), [byTab, query, searchPhone]);
   const ctl = useTableControls(data, controls);
   const stats = useMemo(() => {
     if (data && saStatus) {
@@ -101,7 +108,7 @@ export function ProgramTablePage({ route, resource, countKey, controls, list, st
         {legend ? <div className="flex items-center gap-4 text-xs text-grey-600 px-6 pt-1 pb-3"><span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-secondary-1000"></span>Required by the program</span></div> : null}
         {saStatus && tab !== 'All' ? <div className="px-6 pb-2 -mt-1 text-sm text-grey-600">{tab === 'Pending review' ? 'Students waiting for the agency to review their application · oldest first' : <>Showing students with a school application in <b className="font-medium text-grey-900">{tab}</b> · only those applications are listed</>}</div> : null}
         {file.isError ? <LoadError what="this table" table onRetry={() => void file.refetch()} />
-          : fixture ? <FixturePageTable key={program} fixture={fixture} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} />
+          : fixture ? <SubRowsContext.Provider value={{ open: openSubs, toggle: toggleSub }}><FixturePageTable key={program} fixture={fixture} renderSubRows={saStatus && subFile ? (row: { id: string }, span: number) => (openSubs.has(row.id) ? <SaSubTable studentId={row.id} file={subFile} span={span} /> : null) : undefined} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} /></SubRowsContext.Provider>
           : <DataTable variant="page" loading columns={LOADING_COLUMNS} rows={[]} />}
       </PaxCard>
       {ctl.overlays}

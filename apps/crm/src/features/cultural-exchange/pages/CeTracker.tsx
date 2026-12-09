@@ -7,6 +7,7 @@ import { Toast } from '@/components/molecules/Toast';
 import { TableToolbar } from '@/components/organisms/TableToolbar';
 import { TrackerStatusTabs, type TrackerView } from '@/components/organisms/TrackerStatusTabs';
 import { DataTable } from '@/components/organisms/DataTable';
+import { KanbanBoard, type KanbanColumn } from '@/components/organisms/KanbanBoard';
 import { PaxCard, FixturePageTable } from '@crm/shared/table/PaxCard';
 import { LOADING_COLUMNS } from '@crm/shared/table/useTableFixture';
 import { LoadError } from '@crm/shared/states/LoadError';
@@ -18,6 +19,11 @@ import { CONTROLS } from '@crm/shared/table/controls';
 
 /** The prototype's `EX_STG`: the stage tabs of a Cultural Exchange program. */
 const STAGES = ['Profile', 'Ticket', 'Interview', 'Visa', 'Travel'];
+/** The prototype's `STEPS`: the steps of each stage, in order. */
+const STEPS: Record<string, string[]> = { Profile: ['Application form', 'Passport copy', 'Photo'], Ticket: ['Flight booked', 'Ticket uploaded'], Interview: ['Interview booked', 'Interview passed'], Visa: ['DS-160 submitted', 'Visa appointment', 'Visa result'], Travel: ['Pre-departure briefing', 'Arrival confirmed'] };
+const PAGE = 25;
+/** `ce-kanban__<program>` (`extract-ce-kanban.py`): the Active participants a `kbCard` reads. */
+interface KanbanFile { program: string; cards: Array<{ id: string; name: string; code: string; email: string; stage: string; done: number; partner: string; assigned: string; reached: string; wr: number }> }
 const STATUS_VIEWS = ['Completed', 'Exited', 'Archived'] as const;
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -38,12 +44,25 @@ const Page = ({ view: first }: { view: TrackerView }) => {
   const [toast, setToast] = useState<string | null>(null);
   const [view, setView] = useState<TrackerView>(first);
   const [stage, setStage] = useState('Profile');
+  const [layout, setLayout] = useState<'table' | 'kanban'>('table');
+  const [shown, setShown] = useState<Record<string, number>>({});
+  const [hidden, setHidden] = useState<string[]>([]);
   const [status, setStatus] = useState<(typeof STATUS_VIEWS)[number]>(first === 'Active' ? 'Completed' : first);
   const [query, setQueryRaw] = useState('');
   const [page, setPage] = useState(1);
   const setQuery = (q: string) => { setQueryRaw(q); setPage(1); } /* a new search starts on page 1, as the prototype does */;
   const file = useResource(`ce-tracker__${slug(program)}` as ResourceKey);
   const data = file.data as unknown as TrackerFile | undefined;
+  const board = useResource(`ce-kanban__${slug(program)}` as ResourceKey, { enabled: layout === 'kanban' });
+  const columns = useMemo<KanbanColumn[]>(() => {
+    const q = query.trim().toLowerCase();
+    const all = ((board.data as unknown as KanbanFile | undefined)?.cards ?? []).filter((c) => !q || `${c.name} ${c.code} ${c.email}`.toLowerCase().includes(q));
+    return STAGES.map((st) => {
+      const cs = all.filter((c) => c.stage === st);
+      return { stage: st, minimised: hidden.includes(st), pageSize: shown[st] ?? PAGE,
+        cards: cs.map((c) => ({ name: c.name, code: c.code, stage: st, steps: STEPS[st], done: c.done, ready: c.done >= STEPS[st].length && st !== 'Travel', status: 'Active' as const, withdrawalRequested: !!c.wr, partner: c.partner || undefined, assigned: c.assigned || undefined })) };
+    });
+  }, [board.data, query, shown, hidden]);
   const key = view === 'Active' ? stage : status;
   const count = (label: string) => Number(data?.tabs.find((t) => t.t === label)?.n.replace(/,/g, '') ?? 0);
   const fixture = useMemo(() => (data?.views[key] ? matching(data.views[key], query) : undefined), [data, key, query]);
@@ -53,12 +72,15 @@ const Page = ({ view: first }: { view: TrackerView }) => {
     <ListPage route="tracker" chips={<ProgramSwitcher programs={programs} value={program} counts={counts} defaultProgram={defaultProgram} onDefaultChange={setDefault} onApplied={setToast}
       onChange={(p) => { setProgram(p); setPage(1); setQueryRaw(''); ctl.reset(); }} />}>
       <PaxCard>
-        <TrackerStatusTabs stages={STAGES.map((s) => ({ stage: s, count: count(s) }))} stage={stage} view={view}
+        {layout === 'kanban' ? null : <TrackerStatusTabs stages={STAGES.map((s) => ({ stage: s, count: count(s) }))} stage={stage} view={view}
           counts={{ Completed: count('Completed'), Exited: count('Exited'), Archived: count('Archived') }}
-          onStageChange={(s) => go('Active', s)} onViewChange={(v) => go(v, 'Profile', v)} />
-        <TableToolbar variant="participants" layout="table" query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} {...ctl.toolbar} extra={<button type="button" className="btn btn-p h-10 px-4" aria-label="Add"><Icon name="v:plus" size={18} />Add</button>} />
-        {file.isError ? <LoadError what="this table" table onRetry={() => void file.refetch()} />
-          : fixture ? <FixturePageTable key={key} fixture={fixture} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} />
+          onStageChange={(s) => go('Active', s)} onViewChange={(v) => go(v, 'Profile', v)} />}
+        <TableToolbar variant="participants" layout={layout} onLayoutChange={setLayout} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} {...ctl.toolbar} extra={<button type="button" className="btn btn-p h-10 px-4" aria-label="Add"><Icon name="v:plus" size={18} />Add</button>} />
+        {layout === 'kanban' ? <KanbanBoard columns={columns}
+            onColumnMenu={(st) => setHidden((h) => [...h, st])} onExpand={(st) => setHidden((h) => h.filter((x) => x !== st))}
+            onShowMore={(st) => setShown((m) => ({ ...m, [st]: (m[st] ?? PAGE) + PAGE }))} />
+          : file.isError ? <LoadError what="this table" table onRetry={() => void file.refetch()} />
+          : fixture ? <FixturePageTable key={key} bulkTable="ceTrack" fixture={fixture} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} />
           : <DataTable variant="page" loading columns={LOADING_COLUMNS} rows={[]} />}
       </PaxCard>
       {ctl.overlays}

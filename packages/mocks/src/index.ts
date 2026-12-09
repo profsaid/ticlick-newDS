@@ -161,6 +161,7 @@ export const LAZY = {
   'ce-tracker__travel-in-turkey': () => import('../data/ce-tracker__travel-in-turkey.json').then((m) => m.default as unknown as unknown[]),
   'ce-tracker__volunteer-in-spain': () => import('../data/ce-tracker__volunteer-in-spain.json').then((m) => m.default as unknown as unknown[]),
   'ce-tracker__wt-usa': () => import('../data/ce-tracker__wt-usa.json').then((m) => m.default as unknown as unknown[]),
+  'lead-profiles': () => import('../data/lead-profiles.json').then((m) => m.default as unknown as unknown[]),
   'leads': () => import('../data/leads.json').then((m) => m.default as unknown as unknown[]),
   'sa-applications__all-programs': () => import('../data/sa-applications__all-programs.json').then((m) => m.default as unknown as unknown[]),
   'sa-applications__architecture-in-spain': () => import('../data/sa-applications__architecture-in-spain.json').then((m) => m.default as unknown as unknown[]),

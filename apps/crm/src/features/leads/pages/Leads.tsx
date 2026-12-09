@@ -8,6 +8,7 @@ import { LEAD_COLUMNS, type LeadRow } from '@/components/organisms/DataTable/sam
 import { ResourceDataTable } from '@crm/shared/table/ResourceDataTable';
 import { useLeadsTable } from '@crm/shared/tia/leadsTable';
 import { useResource } from '@crm/data';
+import { LeadPeek } from '@crm/shared/profile/LeadPeek';
 import { useRecordControls } from '@crm/shared/table/useRecordControls';
 import { LEADS_CONTROLS } from '@crm/shared/table/controls';
 
@@ -34,13 +35,16 @@ const Page = ({ collapsed = false, stats = false }: { collapsed?: boolean; stats
   const select = useCallback(leadsMatching(query), [query]);
   const all = useResource('leads');
   const active = useMemo(() => ((all.data ?? []) as unknown as LeadRow[]).filter((r) => !r.archived), [all.data]);
+  const [peek, setPeek] = useState<string | null>(null) /* the lead side panel (prototype `pvOpen`) */;
+  const peekIds = useMemo(() => select(active).map((r) => String(r.id)), [select, active]);
   const ctl = useRecordControls<LeadRow>(active, COLUMNS, LEADS_CONTROLS, { filters: t.filters, onFiltersChange: t.onFiltersChange });
   return (
     <ListPage route="leads" menuCollapsed={collapsed} dashboardToggle statsOpen={open} onToggleStats={() => setOpen(!open)} tabs={<LeadsTabs />}>
       <Card className="mt-6 overflow-hidden">
         <TableToolbar variant="leads" addLabel="Add Leads" {...ctl.toolbar} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} />
-        <ResourceDataTable<LeadRow> resource="leads" select={select} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} variant="page" columns={COLUMNS} selection={t.selection} onSelectionChange={t.onSelectionChange} {...ctl.tableProps} />
+        <ResourceDataTable<LeadRow> resource="leads" select={select} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} onRowClick={(r) => setPeek(String(r.id))} openRowId={peek ?? undefined} variant="page" columns={COLUMNS} selection={t.selection} onSelectionChange={t.onSelectionChange} {...ctl.tableProps} />
         {ctl.overlays}
+        {peek ? <LeadPeek id={peek} ids={peekIds} onChange={setPeek} onClose={() => setPeek(null)} /> : null}
       </Card>
     </ListPage>
   );

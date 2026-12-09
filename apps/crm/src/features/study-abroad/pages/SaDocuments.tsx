@@ -1,17 +1,8 @@
 // Page `SaDocuments` — one component per state; ../routes.ts says which one each route renders.
-import { ListPage } from '@/components/templates/ListPage';
-import { ProgramChip } from '@/components/molecules/ProgramChip';
-import { StatCardGroup } from '@/components/molecules/StatCard';
-import { TableToolbar } from '@/components/organisms/TableToolbar';
-import { PaxCard, FixturePageTable } from '@crm/shared/table/PaxCard';
-import type { ResourceKey } from '@crm/data';
+import { ProgramTablePage } from '@crm/shared/table/ProgramTablePage';
+import { SA_CONTROLS } from '@crm/shared/table/controls';
 
-/** `#sa/documents` — `pgSaDocs`: document totals card, then the per-student document table. */
+/** `#sa/documents` — `pgSaDocs`: every student of the 8 programs (300 each, 2,400 in All programs); program switcher, search (name, code, email), paging. The document-totals cards count the required documents of the chosen program. */
 export const Default = () => (
-    <ListPage route="sa/documents" chips={<ProgramChip variant="toolbar" label="All programs" count={2400} />}>
-      <StatCardGroup items={[{ label: 'Pending', value: '2667', unit: 'DOCUMENTS' }, { label: 'Approved', value: '8498', unit: 'DOCUMENTS' }, { label: 'Rejected', value: '167', unit: 'DOCUMENTS' }, { label: 'Not uploaded', value: '668', unit: 'DOCUMENTS' }]} />
-      <PaxCard><TableToolbar variant="list" showAdd={false} />
-        <div className="flex items-center gap-4 text-xs text-grey-600 px-6 pt-1 pb-3"><span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-secondary-1000"></span>Required by the program</span></div>
-        <FixturePageTable fixture={'sa_documents' satisfies ResourceKey} /></PaxCard>
-    </ListPage>
-  );
+  <ProgramTablePage scope="sa" controls={SA_CONTROLS['documents']} route="sa/documents" resource="sa-documents" countKey="saDocs" docStats legend showAdd={false} searchPhone={false} />
+);

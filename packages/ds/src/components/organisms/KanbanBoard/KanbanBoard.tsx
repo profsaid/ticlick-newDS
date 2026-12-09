@@ -24,6 +24,8 @@ export const KANBAN_COLUMN_MENU = ['Collapse column', 'Width: Compact', 'Width: 
 export type KanbanColumnAction = (typeof KANBAN_COLUMN_MENU)[number];
 
 export interface KanbanBoardProps {
+  /** A card's "Move to" menu row picked (the board draws the menu: every stage but the card's own). */
+  onMoveCard?: (stage: string, code: string, to: string) => void;
   /** A row of the column kebab menu picked (the board draws the menu itself). */
   onColumnAction?: (stage: string, action: KanbanColumnAction) => void;
   /** Columns in order (prototype: Profile, Ticket, Interview, Visa, Travel). */
@@ -41,7 +43,8 @@ export interface KanbanBoardProps {
 }
 
 /** Kanban board of the CE Tracker (`kbBoard`, `.kb-col`; v1.1.0: pass Active participants only — `pstOf(r)==='Active'`): one column per stage with count, "ready to move" line, cards (KanbanCard) and Show more. */
-export function KanbanBoard({ columns, onColumnMenu, onColumnAction, onExpand, onShowMore, onOpenCard, className, style }: KanbanBoardProps) {
+export function KanbanBoard({ columns, onColumnMenu, onColumnAction, onMoveCard, onExpand, onShowMore, onOpenCard, className, style }: KanbanBoardProps) {
+  const [move, setMove] = useState<{ stage: string; code: string; anchor: HTMLElement } | null>(null);
   const [menu, setMenu] = useState<{ stage: string; anchor: HTMLElement } | null>(null);
   return (
     <div className={clsx('kb-board', className)} role="list" aria-label="Stages" style={style}>
@@ -84,7 +87,7 @@ export function KanbanBoard({ columns, onColumnMenu, onColumnAction, onExpand, o
             </div>
             <div className="kb-list">
               {cards.length ? (
-                cards.slice(0, n).map((k) => <KanbanCard key={k.code} {...k} onOpen={() => onOpenCard?.(stage, k.code)} />)
+                cards.slice(0, n).map((k) => <KanbanCard key={k.code} {...k} onOpen={() => onOpenCard?.(stage, k.code)} onMove={onMoveCard ? (anchor) => setMove({ stage, code: k.code, anchor }) : k.onMove} />)
               ) : (
                 <div className="kb-empty">
                   <Icon name="vx:profile-2user" size={22} color="var(--c-primary-400)" />
@@ -98,6 +101,7 @@ export function KanbanBoard({ columns, onColumnMenu, onColumnAction, onExpand, o
           </section>
         );
       })}
+      {move ? <DropdownMenu anchor={move.anchor} items={columns.map((c) => c.stage).filter((x) => x !== move.stage)} onClose={() => setMove(null)} onPick={(to) => onMoveCard?.(move.stage, move.code, to)} /> : null}
       {menu ? <DropdownMenu anchor={menu.anchor} items={[...KANBAN_COLUMN_MENU]} onClose={() => setMenu(null)} onPick={(a) => onColumnAction?.(menu.stage, a as KanbanColumnAction)} /> : null}
     </div>
   );

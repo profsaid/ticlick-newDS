@@ -5,6 +5,7 @@ import { FLAGS, flagsFromUrl, type FlagKey } from './flags';
 import { sessionFromUrl, type Session } from './session';
 import { can, type Permission } from './permissions';
 import { TiaProvider } from '@crm/features/tia/TiaProvider';
+import { PaxStatusHost } from '@crm/shared/status/paxStatus';
 
 const SessionContext = createContext<Session | null>(null);
 const FlagsContext = createContext<Record<FlagKey, boolean>>({ ...FLAGS });
@@ -32,7 +33,7 @@ export function AppProviders({ children, api, queryClient, session, flags }: App
     <QueryClientProvider client={qc}>
       <ApiContext.Provider value={theApi}>
         <SessionContext.Provider value={theSession}>
-          <FlagsContext.Provider value={theFlags}>{children}</FlagsContext.Provider>
+          <FlagsContext.Provider value={theFlags}>{children}<PaxStatusHost /></FlagsContext.Provider>
         </SessionContext.Provider>
       </ApiContext.Provider>
     </QueryClientProvider>

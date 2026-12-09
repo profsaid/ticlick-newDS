@@ -5,7 +5,15 @@ const NOTES = { label: 'Number of notes', col: 'Notes', type: 'notes' } as const
 
 /** Study Abroad Documents (`filterFields('saDocs')` / `grpList('saDocs')`, v1.2.0): Assignee, Application status and one filter per document (its status). */
 const SA_DOCS = ['Passport', 'Photo', 'CV', 'Bank Statement', 'Medical Certificate'];
-export const SA_CONTROLS: Record<'documents' | 'applications' | 'tracker', ControlsSpec> = {
+export const SA_CONTROLS: Record<'documents' | 'applications' | 'tracker' | 'school-applications', ControlsSpec> = {
+  /** Study Abroad School Applications (`filterFields('saSch')` / `grpList('saSch')`): each field shows on the tabs whose table has that column (Status, Offer, Next deadline, Last update are not on every tab). Left out: School, Country (no column). */
+  'school-applications': {
+    filters: [
+      { label: 'Assignee', col: 'Assigned to' }, { label: 'Status', col: 'Status' }, { label: 'Programs', col: 'Program' }, { label: 'Offers', col: 'Offer' }, { label: 'Intake', col: 'Intake' },
+      { label: 'Next deadline', col: 'Next deadline', type: 'dq' }, { label: 'Last update', col: 'Last update', type: 'dq' },
+    ],
+    groups: [{ label: 'Status', col: 'Status' }, { label: 'Program', col: 'Program' }, { label: 'Offer', col: 'Offer' }],
+  },
   /** Study Abroad Tracker (`filterFields('saTrack')` / `grpList('saTrack')`). Left out: Partner (no column). */
   tracker: {
     filters: [{ label: 'Assignee', col: 'Assigned to' }, { label: 'English Level', col: 'English Level' }, { label: 'Labels', col: 'Labels' }, { label: 'Screening Interviews', col: 'Screening Interviews', type: 'dq' }, { label: 'Appointments', col: 'Appointments', type: 'dq' }],

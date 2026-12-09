@@ -1,0 +1,37 @@
+import { useMemo } from 'react';
+import { SideProfile } from '@/components/organisms/SideProfile';
+import { participantCards, type ParticipantCardsData } from '@/components/organisms/SideProfile/sections';
+import { useCopyToast } from './useCopyToast';
+import { useResource, type ResourceKey } from '@crm/data';
+import { slugOf } from '@crm/shared/status/paxStatus';
+
+/** `ce-app-profiles__<program>` (`packages/mocks/scripts/extract-ce-app-profiles.py`): header fields and card data of every application row (`CA…`) of a Cultural Exchange program. */
+interface AppProfilesFile {
+  program: string;
+  rows: Record<string, { h: { name: string; code: string; email: string; phone: string; assigned: string; partner: string; program: string; stage: string }; c: ParticipantCardsData }>;
+}
+type Rec = AppProfilesFile['rows'][string];
+
+/** The side panel of an application row (`pvHtml`, kind `app`: Applications and All Participants): the participant panel without the status tag, with the stage bar and a read-only Main Info. Previous / Next over `ids`, Close. */
+export function AppPeek({ program, id, ids, onChange, onClose }: { program: string; id: string; ids: string[]; onChange: (id: string) => void; onClose: () => void }) {
+  const file = useResource(`ce-app-profiles__${slugOf(program)}` as ResourceKey);
+  const rec = (file.data as unknown as AppProfilesFile | undefined)?.rows[id];
+  if (!rec) return null;
+  return <Panel key={id} rec={rec} id={id} ids={ids} onChange={onChange} onClose={onClose} />;
+}
+
+function Panel({ rec, id, ids, onChange, onClose }: { rec: Rec; id: string; ids: string[]; onChange: (id: string) => void; onClose: () => void }) {
+  const h = rec.h;
+  const copy = useCopyToast();
+  const cards = useMemo(() => participantCards(rec.c, { onCopy: copy.onCopy }), [rec]); // eslint-disable-line react-hooks/exhaustive-deps
+  const i = Math.max(0, ids.indexOf(id));
+  return (
+    <>
+      <SideProfile kind="participant" statusHidden name={h.name} code={h.code} email={h.email} phone={h.phone} assigned={h.assigned || null} partner={h.partner}
+        participant={{ program: h.program, stage: h.stage }} position={i + 1} total={ids.length} cards={cards}
+        onNav={(d) => { const n = ids[i + d]; if (n) onChange(n); }} onClose={onClose}
+        onOpenFull={() => { window.location.hash = `#profile/${id}`; }} onOpenCard={() => { window.location.hash = `#profile/${id}`; }} onCopy={copy.onCopy} />
+      {copy.toast}
+    </>
+  );
+}

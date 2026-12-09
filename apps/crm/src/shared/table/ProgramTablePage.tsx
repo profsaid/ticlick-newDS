@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ListPage } from '@/components/templates/ListPage';
 import { ProgramSwitcher } from '@/components/molecules/ProgramSwitcher';
+import { StatCardGroup } from '@/components/molecules/StatCard';
 import { Toast } from '@/components/molecules/Toast';
 import { TableToolbar } from '@/components/organisms/TableToolbar';
 import { DataTable } from '@/components/organisms/DataTable';
@@ -16,30 +17,53 @@ const txt = (c: Cell | undefined) => String(c?.name ?? c?.t ?? c?.v ?? '').toLow
 export const programSlug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /** The prototype's search on the participant tables (`paxRows`): name, code, email and phone. */
-export const matchingParticipants = (fx: TableFixture, query: string): TableFixture => {
+export const matchingParticipants = (fx: TableFixture, query: string, withPhone = true): TableFixture => {
   const q = query.trim().toLowerCase();
   if (!q) return fx;
-  return { ...fx, rows: fx.rows.filter((r) => [txt(r.cells[0]), String((r.cells[0] as Cell).sub ?? '').toLowerCase(), txt(r.cells[1]), txt(r.cells[2])].some((v) => v.includes(q))) } as TableFixture;
+  return { ...fx, rows: fx.rows.filter((r) => [txt(r.cells[0]), String((r.cells[0] as Cell).sub ?? '').toLowerCase(), txt(r.cells[1]), ...(withPhone ? [txt(r.cells[2])] : [])].some((v) => v.includes(q))) } as TableFixture;
+};
+
+/** Counts of an application-status column (`k:'app'` cells carry "…, status <name> — change") for the Applications stat cards. */
+export const countStatuses = (fx: TableFixture, label: string): Record<string, number> => {
+  const i = fx.cols.findIndex((c) => (c as { label?: string }).label === label);
+  const out: Record<string, number> = {};
+  if (i < 0) return out;
+  for (const r of fx.rows) { const m = /status (.+?) —/.exec(String((r.cells[i] as Cell | undefined)?.a ?? '')); if (m) out[m[1]] = (out[m[1]] ?? 0) + 1; }
+  return out;
 };
 
 /**
  * A Cultural Exchange page that is one participant table per program (`paxPage`: Placements, Documents): the program switcher in the status bar, search,
  * and the program's every row read from `<resource>__<program>`. Changing the program loads that program's file and starts on page 1 with an empty search.
  */
-export function ProgramTablePage({ route, resource, countKey }: { route: string; resource: string; countKey: string }) {
+export function ProgramTablePage({ route, resource, countKey, list, statusLabel, statCards, searchPhone = true }: {
+  route: string; resource: string; countKey: string;
+  /** The Applications pages: list toolbar with Add, dashboard toggle in the status bar (the participants toolbar otherwise). */
+  list?: boolean;
+  /** Applications only: the status column and the four stat cards [label, status value] shown when the dashboard toggle is on. */
+  statusLabel?: string; statCards?: [string, string][];
+  /** Placements / Documents search phone too (`paxRows`); Applications / All Participants do not (`tRows`). */
+  searchPhone?: boolean;
+}) {
   const { programs, program, counts, defaultProgram, setProgram, setDefault } = useProgram('ce', countKey);
   const [toast, setToast] = useState<string | null>(null);
   const [query, setQueryRaw] = useState('');
   const [page, setPage] = useState(1);
+  const [statsOpen, setStatsOpen] = useState(false);
   const setQuery = (q: string) => { setQueryRaw(q); setPage(1); } /* a new search starts on page 1, as the prototype does */;
   const file = useResource(`${resource}__${programSlug(program)}` as ResourceKey);
   const data = file.data as unknown as TableFixture | undefined;
-  const fixture = useMemo(() => (data ? matchingParticipants(data, query) : undefined), [data, query]);
+  const fixture = useMemo(() => (data ? matchingParticipants(data, query, searchPhone) : undefined), [data, query, searchPhone]);
+  const stats = useMemo(() => {
+    if (!data || !statCards || !statusLabel) return undefined;
+    const n = countStatuses(data, statusLabel);
+    return <StatCardGroup items={statCards.map(([label, v]) => ({ label, value: String(n[v] ?? 0), unit: 'APPLICATIONS' }))} />;
+  }, [data, statCards, statusLabel]);
   return (
-    <ListPage route={route} chips={<ProgramSwitcher programs={programs} value={program} counts={counts} defaultProgram={defaultProgram} onDefaultChange={setDefault} onApplied={setToast}
+    <ListPage route={route} stats={stats} statsOpen={statsOpen} onToggleStats={() => setStatsOpen((o) => !o)} dashboardToggle={list} chips={<ProgramSwitcher programs={programs} value={program} counts={counts} defaultProgram={defaultProgram} onDefaultChange={setDefault} onApplied={setToast}
       onChange={(p) => { setProgram(p); setPage(1); setQueryRaw(''); }} />}>
       <PaxCard>
-        <TableToolbar variant="participants" addLabel="" showAdd={false} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} />
+        <TableToolbar variant={list ? 'list' : 'participants'} addLabel={list ? 'Add' : ''} showAdd={!!list} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} />
         {file.isError ? <LoadError what="this table" table onRetry={() => void file.refetch()} />
           : fixture ? <FixturePageTable key={program} fixture={fixture} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} />
           : <DataTable variant="page" loading columns={LOADING_COLUMNS} rows={[]} />}

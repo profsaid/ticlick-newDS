@@ -1,18 +1,7 @@
 // Page `CeApplications` — one component per state; ../routes.ts says which one each route renders.
-import { ListPage } from '@/components/templates/ListPage';
-import { ProgramChip } from '@/components/molecules/ProgramChip';
-import { TableToolbar } from '@/components/organisms/TableToolbar';
-import { PaxCard, FixturePageTable } from '@crm/shared/table/PaxCard';
-import type { ResourceKey } from '@crm/data';
+import { ProgramTablePage } from '@crm/shared/table/ProgramTablePage';
 
-const f = 'applications' satisfies ResourceKey;
-
-/** `#applications` — `pgCeApps` (7 Dec: back to the 2 Dec columns — Participant, Email, Phone Number, Assigned to, Partner, Age, Stage, Applications Status with the progress ring, Applications Age, Notes, Labels, Enrolled Date, Arrival Flight, Return Flight, Actions; Nationality is hidden by default; 25 sample rows); the stat cards are hidden until the status-bar toggle is pressed. */
+/** `applications` — `pgCeApps`: every participant of the 10 programs (300 rows each); program switcher, search (name, code, email), paging. The stat cards (In progress, Under review, Pending approval, Approved) count the chosen program and show with the status-bar toggle. */
 export const Default = () => (
-    <ListPage route="applications" chips={<ProgramChip variant="toolbar" label="Travel in Turkey" count={300} />} dashboardToggle statsOpen={false}>
-      <PaxCard>
-        <TableToolbar variant="list" addLabel="Add" />
-        <FixturePageTable fixture={f} />
-      </PaxCard>
-    </ListPage>
-  );
+  <ProgramTablePage route="applications" resource="ce-applications" countKey="ceApps" list searchPhone={false} statusLabel="Applications Status" statCards={[['In progress', 'In progress'], ['Under review', 'Under Review'], ['Pending approval', 'Pending approval'], ['Approved', 'Approve']]} />
+);

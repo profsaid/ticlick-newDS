@@ -1,7 +1,7 @@
 import type { FollowRow as DsFollowRow, LeadRow as DsLeadRow } from '@/components/organisms/DataTable/samples';
 
 /**
- * Adapters over the rows Ask Tia reads (`sample__leads`, `sample__followups`) — the prototype's `active / stOf / ownerOf / overdueList …`.
+ * Adapters over the rows Ask Tia reads (`leads`, `sample__followups`) — the prototype's `active / stOf / ownerOf / overdueList …`.
  * Pure functions: the provider passes the current rows in.
  */
 /** The table rows, with ids that are always strings (the sample rows use `L0`, `FU11`). */

@@ -31,13 +31,12 @@ function emptyOf<T>(data: T): T {
 /** The API backed by packages/mocks. The sample files load as their own chunk the first time a screen asks for data. */
 export function createMockApi({ mode = 'ok', latency }: MockApiOptions = {}): TiclickApi {
   const wait = latency ?? (mode === 'slow' ? 2500 : 250);
-  const load = () => import('@ticlick/mocks').then((m) => m.RESOURCES);
+  const load = (resource: ResourceKey) => import('@ticlick/mocks').then((m) => m.loadResource(resource));
   return {
     async get<K extends ResourceKey>(resource: K): Promise<ResourceData<K>> {
       if (wait) await new Promise((r) => setTimeout(r, wait));
       if (mode === 'error') throw new ApiError(resource, 'The server did not answer. Try again.', 503);
-      const all = await load();
-      const data = structuredClone(all[resource]) as ResourceData<K>;
+      const data = structuredClone(await load(resource)) as ResourceData<K>;
       return mode === 'empty' ? emptyOf(data) : data;
     },
   };

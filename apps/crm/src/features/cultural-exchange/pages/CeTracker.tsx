@@ -1,37 +1,73 @@
 // Page `CeTracker` — one component per state; ../routes.ts says which one each route renders.
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ListPage } from '@/components/templates/ListPage';
 import { Icon } from '@/components/atoms/Icon';
-import { ProgramChip } from '@/components/molecules/ProgramChip';
+import { ProgramSwitcher } from '@/components/molecules/ProgramSwitcher';
+import { Toast } from '@/components/molecules/Toast';
 import { TableToolbar } from '@/components/organisms/TableToolbar';
 import { TrackerStatusTabs, type TrackerView } from '@/components/organisms/TrackerStatusTabs';
+import { DataTable } from '@/components/organisms/DataTable';
 import { PaxCard, FixturePageTable } from '@crm/shared/table/PaxCard';
-import { useFixtureTabs } from '@crm/shared/table/useTableFixture';
-import type { ResourceKey } from '@crm/data';
+import { LOADING_COLUMNS } from '@crm/shared/table/useTableFixture';
+import { LoadError } from '@crm/shared/states/LoadError';
+import type { TableFixture } from '@crm/shared/table/cells';
+import { useResource, type ResourceKey } from '@crm/data';
+import { useProgram } from '@crm/shared/program/useProgram';
+import { useTableControls } from '@crm/shared/table/useTableControls';
+import { CONTROLS } from '@crm/shared/table/controls';
 
-/** One resource per view: Active = the first stage tab (Profile); Completed, Exited, Archived = the v1.1.0 status tabs. */
-const VIEWS: Record<TrackerView, ResourceKey> = { Active: 'tracker', Completed: 'tracker__completed', Exited: 'tracker__exited', Archived: 'tracker__archived' };
-const STATUS_TABS = ['Completed', 'Exited', 'Archived'];
+/** The prototype's `EX_STG`: the stage tabs of a Cultural Exchange program. */
+const STAGES = ['Profile', 'Ticket', 'Interview', 'Visa', 'Travel'];
+const STATUS_VIEWS = ['Completed', 'Exited', 'Archived'] as const;
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+/** One program's tracker, extracted from the prototype (`packages/mocks/scripts/extract-ce-tracker.py`): the 8 views, each with its own columns and every row. */
+interface TrackerFile { program: string; tabs: Array<{ t: string; n: string }>; views: Record<string, TableFixture> }
+type Cell = Record<string, unknown>;
+const txt = (c: Cell | undefined) => String(c?.name ?? c?.t ?? c?.v ?? '').toLowerCase();
+
+/** The prototype's search on the Tracker (`paxRows`): name, code, email and phone. */
+const matching = (fx: TableFixture, query: string): TableFixture => {
+  const q = query.trim().toLowerCase();
+  if (!q) return fx;
+  return { ...fx, rows: fx.rows.filter((r) => [txt(r.cells[0]), String((r.cells[0] as Cell).sub ?? '').toLowerCase(), txt(r.cells[1]), txt(r.cells[2])].some((v) => v.includes(q))) } as TableFixture;
+};
 
 const Page = ({ view: first }: { view: TrackerView }) => {
+  const { programs, program, counts, defaultProgram, setProgram, setDefault } = useProgram('ce', 'ceTrack');
+  const [toast, setToast] = useState<string | null>(null);
   const [view, setView] = useState<TrackerView>(first);
-  const t = useFixtureTabs('tracker');
-  const n = (label: string) => Number(t.items.find((x) => x.label === label)?.count?.replace(/,/g, '') ?? 0);
-  const stages = t.items.filter((x) => !STATUS_TABS.includes(x.label)).map((x) => ({ stage: x.label, count: n(x.label) }));
+  const [stage, setStage] = useState('Profile');
+  const [status, setStatus] = useState<(typeof STATUS_VIEWS)[number]>(first === 'Active' ? 'Completed' : first);
+  const [query, setQueryRaw] = useState('');
+  const [page, setPage] = useState(1);
+  const setQuery = (q: string) => { setQueryRaw(q); setPage(1); } /* a new search starts on page 1, as the prototype does */;
+  const file = useResource(`ce-tracker__${slug(program)}` as ResourceKey);
+  const data = file.data as unknown as TrackerFile | undefined;
+  const key = view === 'Active' ? stage : status;
+  const count = (label: string) => Number(data?.tabs.find((t) => t.t === label)?.n.replace(/,/g, '') ?? 0);
+  const fixture = useMemo(() => (data?.views[key] ? matching(data.views[key], query) : undefined), [data, key, query]);
+  const ctl = useTableControls(data?.views[key], CONTROLS.tracker);
+  const go = (v: TrackerView, s = stage, st = status) => { ctl.reset(); setView(v); setStage(s); setStatus(st); setPage(1); };
   return (
-    <ListPage route="tracker" chips={<ProgramChip variant="toolbar" label="Travel in Turkey" count={300} />}>
+    <ListPage route="tracker" chips={<ProgramSwitcher programs={programs} value={program} counts={counts} defaultProgram={defaultProgram} onDefaultChange={setDefault} onApplied={setToast}
+      onChange={(p) => { setProgram(p); setPage(1); setQueryRaw(''); ctl.reset(); }} />}>
       <PaxCard>
-        {/* A stage tab = the Active view. Only the Profile stage's rows are in the sample data (gap). */}
-        <TrackerStatusTabs stages={stages} stage="Profile" view={view} counts={{ Completed: n('Completed'), Exited: n('Exited'), Archived: n('Archived') }}
-          onStageChange={() => setView('Active')} onViewChange={setView} />
-        <TableToolbar variant="participants" layout="table" extra={<button type="button" className="btn btn-p h-10 px-4" aria-label="Add"><Icon name="v:plus" size={18} />Add</button>} />
-        <FixturePageTable key={view} fixture={VIEWS[view]} />
+        <TrackerStatusTabs stages={STAGES.map((s) => ({ stage: s, count: count(s) }))} stage={stage} view={view}
+          counts={{ Completed: count('Completed'), Exited: count('Exited'), Archived: count('Archived') }}
+          onStageChange={(s) => go('Active', s)} onViewChange={(v) => go(v, 'Profile', v)} />
+        <TableToolbar variant="participants" layout="table" query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} {...ctl.toolbar} extra={<button type="button" className="btn btn-p h-10 px-4" aria-label="Add"><Icon name="v:plus" size={18} />Add</button>} />
+        {file.isError ? <LoadError what="this table" table onRetry={() => void file.refetch()} />
+          : fixture ? <FixturePageTable key={key} fixture={fixture} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} />
+          : <DataTable variant="page" loading columns={LOADING_COLUMNS} rows={[]} />}
       </PaxCard>
+      {ctl.overlays}
+      {toast ? <Toast message={toast} open autoClose onClose={() => setToast(null)} /> : null}
     </ListPage>
   );
 };
 
-/** `#tracker` — `paxPage('ceTrack')`, Active view: stage tabs with counts, then Completed / Exited / Archived (v1.1.0), Table / Kanban switch, the prototype's first 25 participants with the Participant status column and the Preview + ⋮ actions. */
+/** `#tracker` — `paxPage('ceTrack')`, Active view: stage tabs with counts, then Completed / Exited / Archived (v1.1.0), Table / Kanban switch, every participant of Travel in Turkey (Profile stage first) with the Participant status column and the Preview + ⋮ actions. */
 export const Default = () => <Page view="Active" />;
 /** Completed tab (v1.1.0): the 6 completed participants. */
 export const Completed = () => <Page view="Completed" />;

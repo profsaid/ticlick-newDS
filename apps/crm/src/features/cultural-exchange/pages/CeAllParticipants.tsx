@@ -1,18 +1,8 @@
 // Page `CeAllParticipants` — one component per state; ../routes.ts says which one each route renders.
-import { ListPage } from '@/components/templates/ListPage';
-import { ProgramChip } from '@/components/molecules/ProgramChip';
-import { TableToolbar } from '@/components/organisms/TableToolbar';
-import { PaxCard, FixturePageTable } from '@crm/shared/table/PaxCard';
-import type { ResourceKey } from '@crm/data';
+import { ProgramTablePage } from '@crm/shared/table/ProgramTablePage';
+import { CONTROLS } from '@crm/shared/table/controls';
 
-const f = 'all-participants' satisfies ResourceKey;
-
-/** `#all-participants` — `pgCeAll` (7 Dec): reached only from the page-title switcher; the live All Participants columns (Participant … WhatsApp Number, Arrival Flight, Return Flight, Actions), 25 sample rows. No stat cards; the dashboard toggle stays. The side menu keeps Applications lit. */
+/** `all-participants` — `pgCeAll`: every participant of the 10 programs (300 rows each); program switcher, search (name, code, email), paging. No stat cards. */
 export const Default = () => (
-    <ListPage route="all-participants" chips={<ProgramChip variant="toolbar" label="Travel in Turkey" count={300} />} dashboardToggle statsOpen={false}>
-      <PaxCard>
-        <TableToolbar variant="list" addLabel="Add" />
-        <FixturePageTable fixture={f} />
-      </PaxCard>
-    </ListPage>
-  );
+  <ProgramTablePage controls={CONTROLS['all-participants']} route="all-participants" resource="ce-all-participants" countKey="ceAll" list searchPhone={false} />
+);

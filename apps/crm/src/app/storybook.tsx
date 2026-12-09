@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Decorator } from '@storybook/react';
-import { RESOURCES, RESOURCE_KEYS } from '@ticlick/mocks';
+import { RESOURCES } from '@ticlick/mocks';
+import leads from '@ticlick/mocks/data/leads.json';
 import { createMockApi, resourceKey } from '@crm/data';
 import { AppProviders, newQueryClient } from './providers';
 import { SAMPLE_SESSION } from './session';
@@ -8,7 +9,8 @@ import { SAMPLE_SESSION } from './session';
 /** A query client that already holds every sample resource, so a story's first frame shows the data (no loading flash in the compare screenshots). */
 function seededClient() {
   const qc = newQueryClient();
-  RESOURCE_KEYS.forEach((k) => qc.setQueryData(resourceKey(k), RESOURCES[k]));
+  (Object.keys(RESOURCES) as Array<keyof typeof RESOURCES>).forEach((k) => qc.setQueryData(resourceKey(k), RESOURCES[k]));
+  qc.setQueryData(resourceKey('leads'), leads); // lazy in the app, seeded here so the first frame has rows
   qc.setDefaultOptions({ queries: { staleTime: Infinity } });
   return qc;
 }

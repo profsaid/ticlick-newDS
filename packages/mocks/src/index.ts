@@ -89,6 +89,16 @@ export const RESOURCES = {
 
 /** The big resources: each one is loaded on its own, the first time it is asked for. Rows are plain records (see packages/mocks/README.md). */
 export const LAZY = {
+  'ce-tracker__au-pair-usa': () => import('../data/ce-tracker__au-pair-usa.json').then((m) => m.default as unknown as unknown[]),
+  'ce-tracker__camp-counselor': () => import('../data/ce-tracker__camp-counselor.json').then((m) => m.default as unknown as unknown[]),
+  'ce-tracker__english-in-uk': () => import('../data/ce-tracker__english-in-uk.json').then((m) => m.default as unknown as unknown[]),
+  'ce-tracker__hospitality-in-dubai': () => import('../data/ce-tracker__hospitality-in-dubai.json').then((m) => m.default as unknown as unknown[]),
+  'ce-tracker__internship': () => import('../data/ce-tracker__internship.json').then((m) => m.default as unknown as unknown[]),
+  'ce-tracker__summer-work-travel': () => import('../data/ce-tracker__summer-work-travel.json').then((m) => m.default as unknown as unknown[]),
+  'ce-tracker__teach-abroad': () => import('../data/ce-tracker__teach-abroad.json').then((m) => m.default as unknown as unknown[]),
+  'ce-tracker__travel-in-turkey': () => import('../data/ce-tracker__travel-in-turkey.json').then((m) => m.default as unknown as unknown[]),
+  'ce-tracker__volunteer-in-spain': () => import('../data/ce-tracker__volunteer-in-spain.json').then((m) => m.default as unknown as unknown[]),
+  'ce-tracker__wt-usa': () => import('../data/ce-tracker__wt-usa.json').then((m) => m.default as unknown as unknown[]),
   'leads': () => import('../data/leads.json').then((m) => m.default as unknown as unknown[]),
 } as const;
 

@@ -1,24 +1,59 @@
 // Page `SaTracker` — one component per state; ../routes.ts says which one each route renders.
+import { useMemo, useState } from 'react';
 import { ListPage } from '@/components/templates/ListPage';
+import { ProgramSwitcher } from '@/components/molecules/ProgramSwitcher';
 import { Tabs } from '@/components/molecules/Tabs';
-import { ProgramChip } from '@/components/molecules/ProgramChip';
+import { Toast } from '@/components/molecules/Toast';
 import { TableToolbar } from '@/components/organisms/TableToolbar';
+import { DataTable } from '@/components/organisms/DataTable';
 import { PaxCard, FixturePageTable } from '@crm/shared/table/PaxCard';
-import { useFixtureTabs } from '@crm/shared/table/useTableFixture';
-import type { ResourceKey } from '@crm/data';
+import { LOADING_COLUMNS } from '@crm/shared/table/useTableFixture';
+import { LoadError } from '@crm/shared/states/LoadError';
+import type { TableFixture } from '@crm/shared/table/cells';
+import { useResource, type ResourceKey } from '@crm/data';
+import { useProgram } from '@crm/shared/program/useProgram';
+import { programSlug } from '@crm/shared/table/ProgramTablePage';
+import { useTableControls } from '@crm/shared/table/useTableControls';
+import { SA_CONTROLS } from '@crm/shared/table/controls';
 
-const f = 'sa_tracker' satisfies ResourceKey;
+/** The prototype's `SA_STG`: the stage tabs of Study Abroad. */
+const STAGES = ['Profile', 'Shortlist', 'Applied', 'Offer', 'Visa', 'Travel'];
 
-/** `#sa/tracker` — `trackPage` for Study Abroad: stage tabs, 25 students. */
+/** One program's tracker, extracted from the prototype (`packages/mocks/scripts/extract-sa-tracker.py`): the 6 stages, each with its own columns and every row. */
+interface TrackerFile { program: string; tabs: Array<{ t: string; n: string }>; views: Record<string, TableFixture> }
+type Cell = Record<string, unknown>;
+
+/** The prototype's search on the tracker (`tRows` over name and code). */
+const matching = (fx: TableFixture, query: string): TableFixture => {
+  const q = query.trim().toLowerCase();
+  if (!q) return fx;
+  return { ...fx, rows: fx.rows.filter((r) => { const c = r.cells[0] as Cell; return [c.name, c.t, c.sub].some((v) => String(v ?? '').toLowerCase().includes(q)); }) } as TableFixture;
+};
+
+/** `#sa/tracker` — `trackPage` for Study Abroad: program switcher (with All programs), the 6 stage tabs with counts, search by name or code, paging; every student of the chosen program. */
 export const Default = () => {
-  const t = useFixtureTabs(f);
+  const { programs, program, counts, defaultProgram, setProgram, setDefault } = useProgram('sa', 'saTrack');
+  const [toast, setToast] = useState<string | null>(null);
+  const [stage, setStage] = useState('Profile');
+  const [query, setQueryRaw] = useState('');
+  const [page, setPage] = useState(1);
+  const setQuery = (q: string) => { setQueryRaw(q); setPage(1); };
+  const file = useResource(`sa-tracker__${programSlug(program)}` as ResourceKey);
+  const data = file.data as unknown as TrackerFile | undefined;
+  const fixture = useMemo(() => (data?.views[stage] ? matching(data.views[stage], query) : undefined), [data, stage, query]);
+  const ctl = useTableControls(data?.views[stage], SA_CONTROLS.tracker);
   return (
-    <ListPage route="sa/tracker" chips={<ProgramChip variant="toolbar" label="All programs" count={2488} />}>
+    <ListPage route="sa/tracker" chips={<ProgramSwitcher programs={programs} value={program} counts={counts} defaultProgram={defaultProgram} onDefaultChange={setDefault} onApplied={setToast}
+      onChange={(p) => { setProgram(p); setPage(1); setQueryRaw(''); ctl.reset(); }} />}>
       <PaxCard>
-        <Tabs tabs={t.items} value={t.active} autoIcons={false} />
-        <TableToolbar variant="list" addLabel="" />
-        <FixturePageTable fixture={f} />
+        <Tabs tabs={STAGES.map((s) => ({ label: s, count: data?.tabs.find((t) => t.t === s)?.n }))} value={stage} autoIcons={false} onChange={(s) => { ctl.reset(); setStage(s); setPage(1); }} />
+        <TableToolbar variant="list" addLabel="" showAdd={false} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} {...ctl.toolbar} />
+        {file.isError ? <LoadError what="this table" table onRetry={() => void file.refetch()} />
+          : fixture ? <FixturePageTable key={stage} fixture={fixture} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} />
+          : <DataTable variant="page" loading columns={LOADING_COLUMNS} rows={[]} />}
       </PaxCard>
+      {ctl.overlays}
+      {toast ? <Toast message={toast} open autoClose onClose={() => setToast(null)} /> : null}
     </ListPage>
   );
 };

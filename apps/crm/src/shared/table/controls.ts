@@ -75,3 +75,25 @@ export const FOLLOWUPS_CONTROLS: RecordControlsSpec = {
   ],
   groups: [{ label: 'Assigned to', col: 'assigned' }, { label: 'Rank', col: 'rank' }, { label: 'Follow-up status', col: 'fst' }, { label: 'Program', col: 'program' }],
 };
+
+const D = (label: string, col = label) => ({ label, col, type: 'dq' as const });
+/**
+ * Filter and Group by of the small list tables (`FixtureTable`), from the prototype's `filterFields` / `grpList` of v1.2.0, by the label of the table column they read.
+ * Left out: Group by rows whose column the table does not have (Channel, Type on Commissions / Payments, Status / Availability on Host Companies …) and the prototype's date
+ * fields on text columns (Program on Reminders / Commissions, Products on Invoices / Payments) — the date field only shows when the column holds dates.
+ */
+export const LIST_CONTROLS: Record<string, ControlsSpec> = {
+  tasks: { filters: [{ label: 'Assignee', col: 'Assigned to' }, { label: 'Status', col: 'Status' }, { label: 'Priorities', col: 'Priority' }, D('Date'), D('Due Date')], groups: [{ label: 'Statuses', col: 'Status' }, { label: 'Priority', col: 'Priority' }] },
+  'reminders__all-reminders': { filters: [{ label: 'Status', col: 'Status' }, { label: 'Channels', col: 'Channel' }, D('Program'), D('Sent At')], groups: [] },
+  'system-users__staff': { filters: [{ label: 'Roles', col: 'Role' }, D('Added Date')], groups: [{ label: 'Role', col: 'Role' }] },
+  'system-users__partners': { filters: [D('Added Date')], groups: [] },
+  'system-users__roles': { filters: [{ label: 'Types', col: 'Type' }, D('Created At')], groups: [{ label: 'Type', col: 'Type' }] },
+  commissions: { filters: [{ label: 'Status', col: 'Status' }, { label: 'Types', col: 'Type' }, { label: 'Participants', col: 'Participant' }, D('Program'), D('Created')], groups: [{ label: 'Status', col: 'Status' }, { label: 'Type', col: 'Type' }] },
+  'accounting__invoices': { filters: [{ label: 'Status', col: 'Status' }, { label: 'Customers', col: 'Customer' }, D('Created'), D('Due Date'), D('Products')], groups: [{ label: 'Status', col: 'Status' }] },
+  'accounting__payments': { filters: [{ label: 'Invoices', col: 'Invoice' }, { label: 'Customers', col: 'Customer' }, D('Created'), D('Products')], groups: [] },
+  'accounting__products': { filters: [D('Created')], groups: [] },
+  'all-placements': { filters: [{ label: 'Status', col: 'Status' }, { label: 'Companies', col: 'Company' }, { label: 'Sponsors', col: 'Sponsor' }, { label: 'English Lvl', col: 'English Lvl' }, { label: 'Gender Preference', col: 'Gender Preference' }, { label: 'Availabilities', col: 'Availability' }, D('Deposit')], groups: [{ label: 'Status', col: 'Status' }, { label: 'English Lvl', col: 'English Lvl' }, { label: 'Gender Preference', col: 'Gender Preference' }, { label: 'Availability', col: 'Availability' }] },
+  'host-companies': { filters: [{ label: 'Cities', col: 'City' }, { label: 'States', col: 'State' }], groups: [] },
+  announcements: { filters: [{ label: 'Status', col: 'Status' }, { label: 'Types', col: 'Type' }, D('Created'), D('Share at'), D('Expire at')], groups: [{ label: 'Statuses', col: 'Status' }, { label: 'Type', col: 'Type' }] },
+  universities: { filters: [{ label: 'Status', col: 'Status' }, { label: 'Account Manager', col: 'Account Manager' }, { label: 'Cities', col: 'City' }, { label: 'Countries', col: 'Country' }], groups: [{ label: 'Statuses', col: 'Status' }, { label: 'Account Manager', col: 'Account Manager' }, { label: 'City', col: 'City' }, { label: 'Country', col: 'Country' }] },
+};

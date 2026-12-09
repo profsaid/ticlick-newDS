@@ -12,6 +12,7 @@ import { LoadError } from '@crm/shared/states/LoadError';
 import type { TableFixture } from '@crm/shared/table/cells';
 import { useResource, type ResourceKey } from '@crm/data';
 import { useProgram } from '@crm/shared/program/useProgram';
+import { SaPeek } from '@crm/shared/profile/SaPeek';
 import { programSlug } from '@crm/shared/table/ProgramTablePage';
 import { useTableControls } from '@crm/shared/table/useTableControls';
 import { SA_CONTROLS } from '@crm/shared/table/controls';
@@ -37,6 +38,8 @@ export const Default = () => {
   const [stage, setStage] = useState('Profile');
   const [query, setQueryRaw] = useState('');
   const [page, setPage] = useState(1);
+  const [open, setOpen] = useState<string | null>(null) /* the student side panel (prototype `pvOpen`) */;
+  const [viewIds, setViewIds] = useState<string[] | null>(null) /* the rows as the table lists them (filters, sort): Previous / Next follow it */;
   const setQuery = (q: string) => { setQueryRaw(q); setPage(1); };
   const file = useResource(`sa-tracker__${programSlug(program)}` as ResourceKey);
   const data = file.data as unknown as TrackerFile | undefined;
@@ -44,15 +47,16 @@ export const Default = () => {
   const ctl = useTableControls(data?.views[stage], SA_CONTROLS.tracker);
   return (
     <ListPage route="sa/tracker" chips={<ProgramSwitcher programs={programs} value={program} counts={counts} defaultProgram={defaultProgram} onDefaultChange={setDefault} onApplied={setToast}
-      onChange={(p) => { setProgram(p); setPage(1); setQueryRaw(''); ctl.reset(); }} />}>
+      onChange={(p) => { setOpen(null); setProgram(p); setPage(1); setQueryRaw(''); ctl.reset(); }} />}>
       <PaxCard>
-        <Tabs tabs={STAGES.map((s) => ({ label: s, count: data?.tabs.find((t) => t.t === s)?.n }))} value={stage} autoIcons={false} onChange={(s) => { ctl.reset(); setStage(s); setPage(1); }} />
+        <Tabs tabs={STAGES.map((s) => ({ label: s, count: data?.tabs.find((t) => t.t === s)?.n }))} value={stage} autoIcons={false} onChange={(s) => { setOpen(null); ctl.reset(); setStage(s); setPage(1); }} />
         <TableToolbar variant="list" addLabel="" showAdd={false} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} {...ctl.toolbar} />
         {file.isError ? <LoadError what="this table" table onRetry={() => void file.refetch()} />
-          : fixture ? <FixturePageTable key={stage} fixture={fixture} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} />
+          : fixture ? <FixturePageTable key={stage} onRowClick={(r: { id: string }) => setOpen(r.id)} onViewRows={(rs: { id: string }[]) => setViewIds(rs.map((r) => String(r.id)))} fixture={fixture} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} />
           : <DataTable variant="page" loading columns={LOADING_COLUMNS} rows={[]} />}
       </PaxCard>
       {ctl.overlays}
+      {open ? <SaPeek source="track" id={open} ids={viewIds ?? fixture?.rows.map((r) => String(r.id)) ?? []} onChange={setOpen} onClose={() => setOpen(null)} /> : null}
       {toast ? <Toast message={toast} open autoClose onClose={() => setToast(null)} /> : null}
     </ListPage>
   );

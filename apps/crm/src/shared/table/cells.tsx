@@ -166,8 +166,8 @@ const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct
 /** ISO date (`2026-11-28`) of a cell text that starts with a date (`28 Nov 2026`, `30 May 2027 · 6:00 AM`), or `''`. */
 export const isoOfText = (t: string): string => {
   if (/^\d{4}-\d{2}-\d{2}$/.test(t.trim())) return t.trim();
-  const m = /^(\d{1,2}) (\w{3}) (\d{4})/.exec(t.trim());
-  const mon = m ? MON.indexOf(m[2]) + 1 : 0;
+  const m = /^(\d{1,2}) (\w{3,4}) (\d{4})/.exec(t.trim());
+  const mon = m ? MON.indexOf(m[2].slice(0, 3)) + 1 : 0;
   return m && mon ? `${m[3]}-${String(mon).padStart(2, '0')}-${m[1].padStart(2, '0')}` : '';
 };
 /** Plain text of one extracted cell (sort, column filter, Filter panel, Group by): the status word of an application / document / invoice cell, the person without initials, the date of a flight. */

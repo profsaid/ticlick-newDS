@@ -7,7 +7,7 @@ import { Toast } from '@/components/molecules/Toast';
 import { TableToolbar } from '@/components/organisms/TableToolbar';
 import { TrackerStatusTabs, type TrackerView } from '@/components/organisms/TrackerStatusTabs';
 import { DataTable } from '@/components/organisms/DataTable';
-import { KanbanBoard, type KanbanColumn } from '@/components/organisms/KanbanBoard';
+import { KanbanBoard, type KanbanColumn, type KanbanColumnAction } from '@/components/organisms/KanbanBoard';
 import { PaxCard, FixturePageTable } from '@crm/shared/table/PaxCard';
 import { LOADING_COLUMNS } from '@crm/shared/table/useTableFixture';
 import { LoadError } from '@crm/shared/states/LoadError';
@@ -47,6 +47,8 @@ const Page = ({ view: first }: { view: TrackerView }) => {
   const [layout, setLayout] = useState<'table' | 'kanban'>('table');
   const [shown, setShown] = useState<Record<string, number>>({});
   const [hidden, setHidden] = useState<string[]>([]);
+  const [width, setWidth] = useState<Record<string, number>>({});
+  const [sort, setSort] = useState<Record<string, 'name' | 'progress' | 'reached' | null>>({});
   const [status, setStatus] = useState<(typeof STATUS_VIEWS)[number]>(first === 'Active' ? 'Completed' : first);
   const [query, setQueryRaw] = useState('');
   const [page, setPage] = useState(1);
@@ -58,11 +60,18 @@ const Page = ({ view: first }: { view: TrackerView }) => {
     const q = query.trim().toLowerCase();
     const all = ((board.data as unknown as KanbanFile | undefined)?.cards ?? []).filter((c) => !q || `${c.name} ${c.code} ${c.email}`.toLowerCase().includes(q));
     return STAGES.map((st) => {
-      const cs = all.filter((c) => c.stage === st);
-      return { stage: st, minimised: hidden.includes(st), pageSize: shown[st] ?? PAGE,
+      let cs = all.filter((c) => c.stage === st);
+      const by = sort[st];
+      if (by) cs = [...cs].sort(by === 'name' ? (a, b) => a.name.localeCompare(b.name) : by === 'progress' ? (a, b) => b.done / STEPS[st].length - a.done / STEPS[st].length : (a, b) => (Date.parse(a.reached) < Date.parse(b.reached) ? 1 : -1));
+      return { stage: st, minimised: hidden.includes(st), width: width[st], pageSize: shown[st] ?? PAGE,
         cards: cs.map((c) => ({ name: c.name, code: c.code, stage: st, steps: STEPS[st], done: c.done, ready: c.done >= STEPS[st].length && st !== 'Travel', status: 'Active' as const, withdrawalRequested: !!c.wr, partner: c.partner || undefined, assigned: c.assigned || undefined })) };
     });
-  }, [board.data, query, shown, hidden]);
+  }, [board.data, query, shown, hidden, width, sort]);
+  const onColumn = (st: string, a: KanbanColumnAction) => {
+    if (a === 'Collapse column') setHidden((h) => [...h, st]);
+    else if (a.startsWith('Width')) setWidth((w) => ({ ...w, [st]: { 'Width: Compact': 248, 'Width: Default': 300, 'Width: Wide': 380 }[a as string] as number }));
+    else setSort((m) => ({ ...m, [st]: a === 'Default order' ? null : a.includes('name') ? 'name' : a.includes('progress') ? 'progress' : 'reached' }));
+  };
   const key = view === 'Active' ? stage : status;
   const count = (label: string) => Number(data?.tabs.find((t) => t.t === label)?.n.replace(/,/g, '') ?? 0);
   const fixture = useMemo(() => (data?.views[key] ? matching(data.views[key], query) : undefined), [data, key, query]);
@@ -77,7 +86,7 @@ const Page = ({ view: first }: { view: TrackerView }) => {
           onStageChange={(s) => go('Active', s)} onViewChange={(v) => go(v, 'Profile', v)} />}
         <TableToolbar variant="participants" layout={layout} onLayoutChange={setLayout} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} {...ctl.toolbar} extra={<button type="button" className="btn btn-p h-10 px-4" aria-label="Add"><Icon name="v:plus" size={18} />Add</button>} />
         {layout === 'kanban' ? <KanbanBoard columns={columns}
-            onColumnMenu={(st) => setHidden((h) => [...h, st])} onExpand={(st) => setHidden((h) => h.filter((x) => x !== st))}
+            onColumnAction={onColumn} onExpand={(st) => setHidden((h) => h.filter((x) => x !== st))}
             onShowMore={(st) => setShown((m) => ({ ...m, [st]: (m[st] ?? PAGE) + PAGE }))} />
           : file.isError ? <LoadError what="this table" table onRetry={() => void file.refetch()} />
           : fixture ? <FixturePageTable key={key} bulkTable="ceTrack" fixture={fixture} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} />

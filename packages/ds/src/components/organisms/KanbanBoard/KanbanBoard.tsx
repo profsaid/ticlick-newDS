@@ -1,6 +1,7 @@
-import type { CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { clsx } from 'clsx';
 import { Icon } from '@/components/atoms/Icon';
+import { DropdownMenu } from '@/components/molecules/DropdownMenu';
 import { KANBAN_STAGE_COLORS, KanbanCard, type KanbanCardProps } from '@/components/molecules/KanbanCard';
 
 export interface KanbanColumn {
@@ -18,7 +19,13 @@ export interface KanbanColumn {
   color?: string;
 }
 
+/** The column kebab menu rows (`kbColMenu`). */
+export const KANBAN_COLUMN_MENU = ['Collapse column', 'Width: Compact', 'Width: Default', 'Width: Wide', 'Sort by name', 'Sort by progress', 'Sort by date reached', 'Default order'] as const;
+export type KanbanColumnAction = (typeof KANBAN_COLUMN_MENU)[number];
+
 export interface KanbanBoardProps {
+  /** A row of the column kebab menu picked (the board draws the menu itself). */
+  onColumnAction?: (stage: string, action: KanbanColumnAction) => void;
   /** Columns in order (prototype: Profile, Ticket, Interview, Visa, Travel). */
   columns: KanbanColumn[];
   /** Column kebab pressed. */
@@ -34,7 +41,8 @@ export interface KanbanBoardProps {
 }
 
 /** Kanban board of the CE Tracker (`kbBoard`, `.kb-col`; v1.1.0: pass Active participants only — `pstOf(r)==='Active'`): one column per stage with count, "ready to move" line, cards (KanbanCard) and Show more. */
-export function KanbanBoard({ columns, onColumnMenu, onExpand, onShowMore, onOpenCard, className, style }: KanbanBoardProps) {
+export function KanbanBoard({ columns, onColumnMenu, onColumnAction, onExpand, onShowMore, onOpenCard, className, style }: KanbanBoardProps) {
+  const [menu, setMenu] = useState<{ stage: string; anchor: HTMLElement } | null>(null);
   return (
     <div className={clsx('kb-board', className)} role="list" aria-label="Stages" style={style}>
       {columns.map((col) => {
@@ -62,7 +70,7 @@ export function KanbanBoard({ columns, onColumnMenu, onExpand, onShowMore, onOpe
                 <span className="text-sm font-semibold text-grey-1000">{stage}</span>
                 <span className="h-5 min-w-[22px] px-1.5 rounded-full bg-white border border-primary-200 text-[11px] font-medium text-grey-700 inline-flex items-center justify-center">{cards.length}</span>
               </div>
-              <button type="button" className="w-7 h-7 rounded-md inline-flex items-center justify-center text-grey-600 hover:bg-white" aria-haspopup="menu" aria-expanded="false" aria-label={`${stage} options`} onClick={() => onColumnMenu?.(stage)}>
+              <button type="button" className="w-7 h-7 rounded-md inline-flex items-center justify-center text-grey-600 hover:bg-white" aria-haspopup="menu" aria-expanded="false" aria-label={`${stage} options`} onClick={(e) => { onColumnMenu?.(stage); setMenu({ stage, anchor: e.currentTarget }); }}>
                 <Icon name="v:kebab" size={14} />
               </button>
             </header>
@@ -90,6 +98,7 @@ export function KanbanBoard({ columns, onColumnMenu, onExpand, onShowMore, onOpe
           </section>
         );
       })}
+      {menu ? <DropdownMenu anchor={menu.anchor} items={[...KANBAN_COLUMN_MENU]} onClose={() => setMenu(null)} onPick={(a) => onColumnAction?.(menu.stage, a as KanbanColumnAction)} /> : null}
     </div>
   );
 }

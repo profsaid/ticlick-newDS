@@ -16,6 +16,8 @@ import type { TableFixture } from '@crm/shared/table/cells';
 import { useResource, type ResourceKey } from '@crm/data';
 import { ParticipantPeek } from '@crm/shared/profile/ParticipantPeek';
 import { useProgram } from '@crm/shared/program/useProgram';
+import { usePaxChanges, trackerView } from '@crm/shared/status/paxStatus';
+import type { ProgramRecord } from '@crm/shared/status/useStatusFlow';
 import { useTableControls } from '@crm/shared/table/useTableControls';
 import { CONTROLS } from '@crm/shared/table/controls';
 
@@ -32,6 +34,30 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
 /** One program's tracker, extracted from the prototype (`packages/mocks/scripts/extract-ce-tracker.py`): the 8 views, each with its own columns and every row. */
 interface TrackerFile { program: string; tabs: Array<{ t: string; n: string }>; views: Record<string, TableFixture> }
 type Cell = Record<string, unknown>;
+
+/**
+ * The tracker's views after this session's status changes (prototype: `pstDo` edits the record and every tab is filtered from the records again):
+ * a participant listed under the tab of its new status (Completed / Exited / Archived, or its stage again), deleted ones gone, ids in the prototype's order.
+ * A row that moves keeps the 19 shared columns; the columns only the other view has are filled with a dash.
+ */
+function withChanges(views: Record<string, TableFixture>, changes: Record<string, ProgramRecord>): Record<string, TableFixture> {
+  if (!Object.keys(changes).length) return views;
+  const moved = new Set<string>();
+  const rows: Record<string, TableFixture['rows']> = Object.fromEntries(Object.keys(views).map((v) => [v, []]));
+  for (const [v, fx] of Object.entries(views)) {
+    for (const r of fx.rows) {
+      const c = changes[r.id];
+      const to = c ? trackerView(c) : v;
+      if (!to || !rows[to]) continue;
+      if (to === v) { rows[to].push(r); continue; }
+      moved.add(to);
+      const from = fx.cols.map((x) => x.label);
+      rows[to].push({ ...r, cells: views[to].cols.map((col) => r.cells[from.indexOf(col.label)] ?? { k: 'dash', t: '–' }) });
+    }
+  }
+  const n = (id: string) => Number(id.replace(/\D/g, ''));
+  return Object.fromEntries(Object.entries(views).map(([v, fx]) => [v, { ...fx, rows: moved.has(v) ? [...rows[v]].sort((a, b) => n(a.id) - n(b.id)) : rows[v] }]));
+}
 const txt = (c: Cell | undefined) => String(c?.name ?? c?.t ?? c?.v ?? '').toLowerCase();
 
 /** The prototype's search on the Tracker (`paxRows`): name, code, email and phone. */
@@ -61,11 +87,13 @@ const Page = ({ view: first }: { view: TrackerView }) => {
   const [page, setPage] = useState(1);
   const setQuery = (q: string) => { setQueryRaw(q); setPage(1); } /* a new search starts on page 1, as the prototype does */;
   const file = useResource(`ce-tracker__${slug(program)}` as ResourceKey);
-  const data = file.data as unknown as TrackerFile | undefined;
+  const raw = file.data as unknown as TrackerFile | undefined;
+  const changes = usePaxChanges(program);
+  const data = useMemo(() => (raw ? { ...raw, views: withChanges(raw.views, changes) } : undefined), [raw, changes]);
   const board = useResource(`ce-kanban__${slug(program)}` as ResourceKey, { enabled: layout === 'kanban' });
   const columns = useMemo<KanbanColumn[]>(() => {
     const q = query.trim().toLowerCase();
-    const all = ((board.data as unknown as KanbanFile | undefined)?.cards ?? []).filter((c) => !q || `${c.name} ${c.code} ${c.email}`.toLowerCase().includes(q));
+    const all = ((board.data as unknown as KanbanFile | undefined)?.cards ?? []).filter((c) => (!q || `${c.name} ${c.code} ${c.email}`.toLowerCase().includes(q)) && (!changes[c.id] || trackerView(changes[c.id]) === changes[c.id].stage) /* Completed, Exited, archived and deleted leave the board */);
     return STAGES.map((st) => {
       let cs = all.map((c) => (moved[c.code] ? { ...c, stage: moved[c.code], done: c.steps[STAGES.indexOf(moved[c.code])] } : c)).filter((c) => c.stage === st);
       const by = sort[st];
@@ -73,7 +101,7 @@ const Page = ({ view: first }: { view: TrackerView }) => {
       return { stage: st, minimised: hidden.includes(st), width: width[st], pageSize: shown[st] ?? PAGE,
         cards: cs.map((c) => ({ name: c.name, code: c.code, stage: st, steps: STEPS[st], done: c.done, ready: c.done >= STEPS[st].length && st !== 'Travel', status: 'Active' as const, withdrawalRequested: !!c.wr, partner: c.partner || undefined, assigned: c.assigned || undefined })) };
     });
-  }, [board.data, query, shown, hidden, width, sort, moved]);
+  }, [board.data, query, shown, hidden, width, sort, moved, changes]);
   const onColumn = (st: string, a: KanbanColumnAction) => {
     if (a === 'Collapse column') setHidden((h) => [...h, st]);
     else if (a.startsWith('Width')) setWidth((w) => ({ ...w, [st]: { 'Width: Compact': 248, 'Width: Default': 300, 'Width: Wide': 380 }[a as string] as number }));
@@ -93,7 +121,7 @@ const Page = ({ view: first }: { view: TrackerView }) => {
     if (missing.length) setAsk({ code, name: c.name, from, to, missing }); else doMove(code, c.name, to);
   };
   const key = view === 'Active' ? stage : status;
-  const count = (label: string) => Number(data?.tabs.find((t) => t.t === label)?.n.replace(/,/g, '') ?? 0);
+  const count = (label: string) => data?.views[label]?.rows.length ?? 0;
   const fixture = useMemo(() => (data?.views[key] ? matching(data.views[key], query) : undefined), [data, key, query]);
   const ctl = useTableControls(data?.views[key], CONTROLS.tracker);
   const go = (v: TrackerView, s = stage, st = status) => { setOpen(null); ctl.reset(); setView(v); setStage(s); setStatus(st); setPage(1); };

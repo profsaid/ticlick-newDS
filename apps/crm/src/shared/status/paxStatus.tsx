@@ -1,0 +1,68 @@
+import { useEffect, useMemo, useSyncExternalStore } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
+import { useApi, resourceKey } from '@crm/data';
+import type { ExitRecord, ProgramStatus, WithdrawalRequest } from '@/components/molecules/ParticipantStatusTag';
+import type { StatusActionId } from '@/components/molecules/ParticipantStatusMenu';
+import { useStatusFlowCore, type ProgramRecord } from './useStatusFlow';
+
+/** `Travel in Turkey` → `travel-in-turkey` (the suffix of the `ce-*__<program>` resources). */
+export const slugOf = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+/**
+ * Status changes of the Cultural Exchange participants in this session (prototype `r.pstat` / `r.exit` / `r.done` / `r.arch` / `r.wreq` / deleted, written by `pstDo`).
+ * One store for every screen, so a change made in the Side Profile or a row's status menu shows in the Tracker rows, its tabs and counters, and every other table.
+ * Local to the session; when the backend exists, `commit` becomes a mutation through the data layer.
+ */
+const changed = new Map<string, ProgramRecord>();
+const subs = new Set<() => void>();
+let version = 0;
+const key = (program: string, id: string) => `${program}|${id}`;
+const commit = (r: ProgramRecord) => { if (!r.id) return; changed.set(key(r.program, r.id), r); version += 1; subs.forEach((f) => f()); };
+const subscribe = (f: () => void) => { subs.add(f); return () => { subs.delete(f); }; };
+const snap = () => version;
+
+/** The saved record of a row, or `undefined` while it still is what the data says. */
+export function usePaxRecord(program: string | undefined, id: string | undefined): ProgramRecord | undefined {
+  useSyncExternalStore(subscribe, snap, snap);
+  return program && id ? changed.get(key(program, id)) : undefined;
+}
+
+/** Every saved record of one program, by row id. */
+export function usePaxChanges(program: string): Record<string, ProgramRecord> {
+  const v = useSyncExternalStore(subscribe, snap, snap);
+  return useMemo(() => {
+    const out: Record<string, ProgramRecord> = {};
+    changed.forEach((r, k) => { if (k.startsWith(`${program}|`) && r.id) out[r.id] = r; });
+    return out;
+  }, [program, v]);
+}
+
+/** The tab a record is listed under on the Tracker (`Archived` / `Completed` / `Exited`, otherwise its stage); `null` when deleted. */
+export const trackerView = (r: ProgramRecord): string | null => (r.deleted ? null : r.archived ? 'Archived' : r.status === 'Completed' ? 'Completed' : r.status === 'Exited' ? 'Exited' : r.stage);
+
+let ask: ((rec: ProgramRecord, id: StatusActionId) => void) | null = null;
+/** Starts a status change (menu row picked): opens the confirm / exit dialog or saves straight away, then shows the toast with Undo. */
+export const requestStatus = (rec: ProgramRecord, id: StatusActionId) => ask?.(rec, id);
+
+interface ProfilesFile { rows: Record<string, { h: { name: string; stage: string; pstat: string; exit: ExitRecord | null; arch: boolean; wreq: WithdrawalRequest | null; done?: { at: string; by: string } | null } }> }
+
+/** Mounted once in the app: the dialogs and toast of every status change. A row's record is completed from `ce-profiles__<program>` (exit details, withdrawal request, completion date). */
+export function PaxStatusHost() {
+  const core = useStatusFlowCore(commit);
+  const qc = useQueryClient();
+  const api = useApi();
+  useEffect(() => {
+    ask = (rec, id) => {
+      const k = `ce-profiles__${slugOf(rec.program)}`;
+      const open = (r: ProgramRecord) => core.select(r, id);
+      if (rec.id && changed.has(key(rec.program, rec.id))) return open(rec);
+      void qc.fetchQuery({ queryKey: resourceKey(k as never), queryFn: () => api.get(k as never) })
+        .then((f) => {
+          const h = (f as unknown as ProfilesFile).rows[rec.id ?? '']?.h;
+          open(h ? { ...rec, name: h.name, stage: h.stage, status: h.pstat as ProgramStatus, exit: h.exit, done: h.done ?? null, archived: h.arch, withdrawalRequest: h.wreq } : rec);
+        }, () => open(rec));
+    };
+    return () => { ask = null; };
+  });
+  return <>{core.ui}</>;
+}

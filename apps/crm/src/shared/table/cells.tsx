@@ -19,6 +19,7 @@ import { ParticipantStatusCell } from '@/components/organisms/DataTable/cells/Pa
 import { ParticipantActionsCell } from '@/components/organisms/DataTable/cells/ParticipantActionsCell';
 import { EXIT_REASONS, type ExitRecord, type ProgramStatus } from '@/components/molecules/ParticipantStatusTag';
 import { SaTogCell } from './SaTogCell';
+import { usePaxRecord, requestStatus } from '@crm/shared/status/paxStatus';
 import { FitList } from '@/components/organisms/DataTable/FitList';
 import type { DataTableColumn, TableRow } from '@/components/organisms/DataTable';
 
@@ -105,8 +106,19 @@ function statusOf(text = ''): { status: ProgramStatus; exit?: ExitRecord; archiv
   return { status: parts[0] === 'Completed' ? 'Completed' : 'Active', archived };
 }
 
+/** The Participant status cell of a table row: the status the data says, or the one saved in this session; its menu starts the status change (`pstMenu` → `pstDo`). */
+function PaxStatusCell({ base, program, row }: { base: ReturnType<typeof statusOf>; program: string; row?: { id: string | number; cells: CellDesc[] } }) {
+  const id = row ? String(row.id) : undefined;
+  const saved = usePaxRecord(program, id);
+  const name = String(row?.cells[0]?.name ?? '');
+  const stage = String(row?.cells.find((x) => x.k === 'fc' && x.fc === 'stage')?.v ?? '');
+  const cur = saved ?? { id, name, program, stage, status: base.status, exit: base.exit, archived: base.archived };
+  return <ParticipantStatusCell status={cur.status} exit={cur.exit} done={cur.done} archived={cur.archived} withdrawalRequest={cur.withdrawalRequest} program={program}
+    onSelect={row ? (id) => requestStatus(cur, id) : undefined} />;
+}
+
 /** Renders one extracted cell with the library's cell components. */
-export function renderCell(c: CellDesc): ReactNode {
+export function renderCell(c: CellDesc, row?: { id: string | number; cells: CellDesc[] }): ReactNode {
   switch (c.k) {
     case 'txt': return <span className={c.cls || 'cell'}>{c.t}</span>;
     case 'dash': return dash(c.t);
@@ -142,7 +154,8 @@ export function renderCell(c: CellDesc): ReactNode {
       if (/\bcell-edit\b/.test(c.html ?? '')) return <button type="button" className="cell-edit text-grey-500" aria-label="Assign"><Icon name="v:add" size={16} /></button>;
       if (/data-act="dateAct"/.test(c.html ?? '')) return <ProgramDatesCell />;
       if (/^<span class="flex items-center gap-2 min-w-0"><svg/.test(c.html ?? '')) { const code = /viewBox="0 0 30 30"/.test(c.html) ? 'UK' : /viewBox="0 0 4 4"/.test(c.html) ? 'ES' : ''; if (code) return <CountryCell code={code} />; }
-      return /\bpst-tag\b/.test(c.html ?? '') ? <ParticipantStatusCell {...statusOf(c.t)} program={/Status in ([^"]+)"/.exec(c.html)?.[1]} /> : <span className="cell">{c.t}</span>;
+      if (!/\bpst-tag\b/.test(c.html ?? '')) return <span className="cell">{c.t}</span>;
+      return <PaxStatusCell base={statusOf(c.t)} program={/Status in ([^"]+?)(?: · [^"]*)?"/.exec(c.html)?.[1] ?? ''} row={row} />;
     case 'flags': return <CountryCell codes={(c.names as string[]).map((n) => COUNTRY[n]).filter(Boolean)} />;
     case 'cc': return <CountryCell code={COUNTRY[c.t]} />;
     case 'school': return <SchoolCell school={c.name} city={String(c.city)} />;
@@ -200,7 +213,7 @@ export function fixtureColumns(f: TableFixture): DataTableColumn<FixtureTableRow
       sortable: c.sort,
       filter: i === 0 ? false : isDate ? { kind: 'date', date: (r: FixtureTableRow) => isoOfText(cellText(r.cells[i])) }
         : isNotes ? { kind: 'notes', dates: () => [], count: (r: FixtureTableRow) => parseInt(String(r.cells[i]?.t ?? '0'), 10) || 0 } : undefined,
-      render: (r: FixtureTableRow) => renderCell(r.cells[i]),
+      render: (r: FixtureTableRow) => renderCell(r.cells[i], r),
       text: (r: FixtureTableRow) => cellText(r.cells[i]),
     } as DataTableColumn<FixtureTableRow>;
   });

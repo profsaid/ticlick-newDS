@@ -212,7 +212,8 @@ export function DataTable<R extends TableRow = TableRow>({
   }, [filtered, sort, columns]);
 
   const viewRef = useRef(onViewRows); viewRef.current = onViewRows;
-  useLayoutEffect(() => { viewRef.current?.(sorted); }, [sorted]);
+  const viewKey = useRef<string | null>(null);
+  useLayoutEffect(() => { const k = sorted.map((r) => String(r.id)).join('\u0001'); if (k !== viewKey.current) { viewKey.current = k; viewRef.current?.(sorted); } }, [sorted]) /* only when the listed rows really changed: the caller's state update re-renders the table */;
 
   // groups: a row goes under each of its values
   const gcol = groupBy ? colOf(groupBy) : undefined;

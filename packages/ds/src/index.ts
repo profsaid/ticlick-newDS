@@ -99,6 +99,7 @@ export * from './components/molecules/Popover';
 export * from './components/molecules/ProfileHeaderDropdown';
 export * from './components/molecules/ProfileTabs';
 export * from './components/molecules/ProgramChip';
+export * from './components/molecules/ProgramSwitcher';
 export * from './components/molecules/ProgramDatesCell';
 export * from './components/molecules/ProgramTags';
 export * from './components/molecules/ProposalCard';

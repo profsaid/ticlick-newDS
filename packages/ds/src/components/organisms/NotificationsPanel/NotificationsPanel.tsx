@@ -53,8 +53,12 @@ export interface NotificationsPanelProps {
   tab?: NotificationsTab;
   /** Open tasks (Tasks tab and its count). */
   tasks?: NotificationTask[];
-  /** Withdrawal requests (Withdrawals tab and its count). */
+  /** Withdrawal requests of the students assigned to the signed-in user (9 Dec): the Withdrawals tab and its count. */
   withdrawals?: NotificationWithdrawal[];
+  /** All withdrawal requests, whoever is assigned (9 Dec): the count on "Show all withdrawals" at the end of the list. 0 or missing = no link. */
+  allWithdrawals?: number;
+  /** "Show all withdrawals" pressed: the app opens Tracker › Exited › Pending on the program of the first request. */
+  onShowAllWithdrawals?: () => void;
   /** First load finished; `false` shows the skeleton. */
   loaded?: boolean;
   onTab?: (tab: NotificationsTab) => void;
@@ -85,7 +89,7 @@ const TASK_ICON = SHELL_NAVTASK.replace(/var\(--c-grey-800\)/g, 'var(--c-seconda
  * Notifications = cards grouped Today / Yesterday, Tasks = open tasks ("No open tasks"), Withdrawals = requests from the Student Portal with Accept / Reject ("No withdrawal requests"); loading skeleton, empty state.
  */
 export function NotificationsPanel({
-  items, tab = 'ntf', tasks = [], withdrawals = [], loaded = true, onTab, onRead, onMarkAll, onTaskOpen, onWithdrawalOpen, onWithdrawalAccept, onWithdrawalReject, onClose, inline, style, className,
+  items, tab = 'ntf', tasks = [], withdrawals = [], allWithdrawals = 0, onShowAllWithdrawals, loaded = true, onTab, onRead, onMarkAll, onTaskOpen, onWithdrawalOpen, onWithdrawalAccept, onWithdrawalReject, onClose, inline, style, className,
 }: NotificationsPanelProps) {
   const anyUnread = loaded && items.some((i) => i.unread);
   const counts: Record<NotificationsTab, number> = { ntf: items.filter((i) => i.unread).length, tasks: tasks.length, wd: withdrawals.length };
@@ -108,9 +112,12 @@ export function NotificationsPanel({
       </>
     );
   } else if (tab === 'wd') {
-    body = !withdrawals.length ? <div className="bt-none">No withdrawal requests</div> : (
+    const all = allWithdrawals > 0 ? (
+      <button type="button" className="ntf-all" onClick={onShowAllWithdrawals}>Show all withdrawals<span className="ntf-all-n">{allWithdrawals}</span></button>
+    ) : null;
+    body = !withdrawals.length ? <><div className="bt-none">No withdrawal requests for students assigned to you</div>{all}</> : (
       <>
-        <NotificationGroupLabel>From the Student Portal</NotificationGroupLabel>
+        <NotificationGroupLabel>From the Student Portal · assigned to you</NotificationGroupLabel>
         {withdrawals.map((r) => (
           <div key={r.id} className="ntf-c bw-c">
             <span className="ntf-i" style={{ background: 'var(--raw-fdf2f2)' }}><Icon name="vx:logout" size={22} color="var(--c-red-600)" /></span>
@@ -125,6 +132,7 @@ export function NotificationsPanel({
             </span>
           </div>
         ))}
+        {all}
       </>
     );
   } else if (!items.length) body = <NotificationEmpty />;

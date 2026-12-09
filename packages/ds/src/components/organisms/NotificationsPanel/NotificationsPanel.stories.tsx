@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { NotificationsPanel, type NotificationsTab } from './NotificationsPanel';
-import { NOTIFICATIONS, NOTIFICATION_TASKS, NOTIFICATION_WITHDRAWALS } from './fixtures';
+import { NOTIFICATIONS, NOTIFICATION_TASKS, NOTIFICATION_WITHDRAWALS, NOTIFICATION_WITHDRAWALS_MINE } from './fixtures';
 
 const meta = {
   title: 'Organisms/NotificationsPanel',
@@ -26,6 +26,10 @@ export const TasksEmpty: Story = { args: { tab: 'tasks', tasks: [] } };
 export const Withdrawals: Story = { args: { tab: 'wd' } };
 /** Withdrawals tab with no requests. */
 export const WithdrawalsEmpty: Story = { args: { tab: 'wd', withdrawals: [] } };
+/** 9 Dec: only the requests of students assigned to me, then "Show all withdrawals" with the count of every request (opens Tracker › Exited › Pending). */
+export const WithdrawalsMine: Story = { args: { tab: 'wd', withdrawals: NOTIFICATION_WITHDRAWALS_MINE, allWithdrawals: NOTIFICATION_WITHDRAWALS.length } };
+/** 9 Dec: none assigned to me, but other requests exist — the link still shows. */
+export const WithdrawalsMineEmpty: Story = { args: { tab: 'wd', withdrawals: [], allWithdrawals: NOTIFICATION_WITHDRAWALS.length } };
 /** Everything read: the tick icon is disabled, no count on the Notifications tab. */
 export const MarkAllDisabled: Story = { args: { items: NOTIFICATIONS.map((i) => ({ ...i, unread: false })) } };
 /** First load: skeleton rows, the tick icon disabled. */

@@ -19,6 +19,8 @@ export interface TrackerStatusTabsProps extends Omit<HTMLAttributes<HTMLDivEleme
   view?: TrackerView;
   /** Counts on the three status tabs (participants of this program with that status, archived ones only in Archived). A missing count shows none. */
   counts?: Partial<Record<'Completed' | 'Exited' | 'Archived', number>>;
+  /** Withdrawal requests waiting in this program (9 Dec): a red count on the Exited tab. 0 or missing shows none. */
+  pending?: number;
   /** A stage tab pressed (prototype `paxTab`: the view goes back to Active). */
   onStageChange?: (stage: string) => void;
   /** Completed / Exited / Archived pressed (prototype `pstView`). */
@@ -35,7 +37,7 @@ const CHIPS: Array<{ view: Exclude<TrackerView, 'Active'>; tone: 'is-g' | 'is-r'
  * CE Tracker tab row (prototype `paxPage` `.tabrow` + `pstTabs`, v1.1.0): the stage tabs (Active participants), a divider, then Completed (green) · Exited (red) · Archived (grey) with counts.
  * The three status tabs have a border and an icon, a hover tint, and a solid colour fill when selected. Built on the `Tabs` molecule: the chips are its trailing children.
  */
-export function TrackerStatusTabs({ stages, stage, view = 'Active', counts = {}, onStageChange, onViewChange, className, ...rest }: TrackerStatusTabsProps) {
+export function TrackerStatusTabs({ stages, stage, view = 'Active', counts = {}, pending = 0, onStageChange, onViewChange, className, ...rest }: TrackerStatusTabsProps) {
   const tabs: TabItem[] = stages.map((s) => ({ label: s.stage, count: s.count }));
   return (
     <Tabs tabs={tabs} value={view === 'Active' ? stage : undefined} onChange={onStageChange} autoIcons={false} className={clsx(className)} {...rest}>
@@ -47,9 +49,29 @@ export function TrackerStatusTabs({ stages, stage, view = 'Active', counts = {},
             <Icon name={c.icon} size={16} color="currentColor" />
             <span>{c.view}</span>
             {n != null ? <> <span className="tab-n">{n}</span></> : null}
+            {c.view === 'Exited' && pending > 0 ? <span className="pst-q" data-tip={`${pending} pending withdrawal request${pending > 1 ? 's' : ''}`} aria-label={`${pending} pending`}>{pending}</span> : null}
           </button>
         );
       })}
     </Tabs>
   );
+}
+
+/** The Exited tab's two views (9 Dec): the exited participants, or the withdrawal requests still waiting (Active participants with a request from the Student Portal). */
+export type ExitedSubView = 'exited' | 'pending';
+
+export interface TrackerExitedSwitchProps { value: ExitedSubView; exited?: number; pending?: number; onChange?: (v: ExitedSubView) => void; className?: string }
+
+/**
+ * Segmented control at the start of the table toolbar, shown on the Exited tab only (prototype `pstSeg`, 9 Dec): "Exited n" · "Pending n" (the pending count in red).
+ * Same look as the toolbar's Table / Kanban switch.
+ */
+export function TrackerExitedSwitch({ value, exited, pending, onChange, className }: TrackerExitedSwitchProps) {
+  const b = (v: ExitedSubView, label: string, n: number | undefined) => (
+    <button type="button" aria-pressed={value === v} onClick={() => onChange?.(v)}
+      className={clsx('h-8 px-3 rounded-lg text-sm font-medium inline-flex items-center gap-1.5', value === v ? 'bg-white text-primary-1000 shadow-sm' : 'text-grey-700 hover:text-primary-1000')}>
+      {label}{n != null ? <span className={clsx('pst-seg-n', v === 'pending' && n > 0 && 'is-q')}>{n}</span> : null}
+    </button>
+  );
+  return <span className={clsx('pst-seg inline-flex p-1 rounded-xl bg-primary-50 border border-primary-100 shrink-0', className)} role="group" aria-label="Exited view">{b('exited', 'Exited', exited)}{b('pending', 'Pending', pending)}</span>;
 }

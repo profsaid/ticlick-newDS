@@ -238,3 +238,5 @@ export const NOTIFICATION_WITHDRAWALS: NotificationWithdrawal[] = [
   { id: 'PX2113', name: 'Mostafa Said', program: 'Internship', why: 'My family can’t cover the program fees.', at: '22 Nov 2026' },
   { id: 'PX2955', name: 'Ali Shawky', program: 'Summer Work & Travel', why: 'I got a job offer and can’t travel this summer.', at: '20 Nov 2026' },
 ];
+/** 9 Dec: the bell lists only the requests of students assigned to the signed-in user (prototype `bellWd()` = assigned to `ME`) — Salma, Tamer, Ali in the sample data. */
+export const NOTIFICATION_WITHDRAWALS_MINE: NotificationWithdrawal[] = NOTIFICATION_WITHDRAWALS.filter((w) => ['PX8', 'PX1271', 'PX2955'].includes(w.id));

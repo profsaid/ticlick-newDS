@@ -46,6 +46,8 @@ export interface TableToolbarProps {
   onAdd?: () => void;
   /** Content before the Add button (an Export button, …). */
   extra?: ReactNode;
+  /** Shown before the search, at the start of the toolbar (9 Dec: the CE Tracker's Exited / Pending switch). */
+  leading?: ReactNode;
   /** `list`: the board toggle button, and whether it is on. */
   board?: boolean;
   boardOn?: boolean;
@@ -91,7 +93,7 @@ function useToolbarFit(ref: React.RefObject<HTMLDivElement>) {
 /** The toolbar above a table (frozen v1.0.0; v1.2.0 adds the one-line fit): search, Filter, Group by, Saved Views, the right-hand actions and the Table settings button. Three variants, as the prototype's three toolbars differ. */
 export function TableToolbar({
   variant = 'leads', query = '', searchPlaceholder, onQueryChange, onClearSearch, filterCount = 0, filterOpen = false, onFilterOpen, groupable = true, groupedBy, onGroupOpen,
-  savedViews = {}, addLabel = '', showAdd = true, onAdd, extra, board, boardOn, onBoardToggle, layout, onLayoutChange, settings = true, onSettings, className,
+  savedViews = {}, addLabel = '', showAdd = true, onAdd, extra, leading, board, boardOn, onBoardToggle, layout, onLayoutChange, settings = true, onSettings, className,
 }: TableToolbarProps) {
   const root = useRef<HTMLDivElement>(null);
   const [focused, setFocused] = useState(false);
@@ -151,6 +153,7 @@ export function TableToolbar({
   ) : null;
   return (
     <div ref={root} data-v1="" className={clsx('tbx p-4 flex items-center gap-3', className)}>
+      {leading}
       {search}
       {pax ? <>{sv}{sw}{group}</> : variant === 'list' ? <>{group}{sv}</> : <>{group}{sv}</>}
       <div className="tbx-r ml-auto flex items-center gap-3 shrink-0">

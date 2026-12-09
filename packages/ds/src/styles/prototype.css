@@ -853,3 +853,12 @@ svg[data-ic="tc-stages"]>*,svg[data-ic="tc-pipeline"]>*,svg[data-ic="tc-ranking"
 .ex-subs+.ex-err.show,.ex-ot+.ex-err.show{margin-top:-4px}
 .ex-in.ex-ta{height:auto;min-height:80px;padding:10px 12px;line-height:20px;resize:vertical}
 @media (prefers-reduced-motion:reduce){.pst-mi path,.tst-i svg path{animation:none!important;stroke-dashoffset:0}.pst-mi.done,.pst-mi.done::after,.pst-mi.done svg{animation:none!important}.ex-x,.ex-err,.pv-drawer .pv-tags .pv-fc .fc-aff,.pv-drawer .pst-tag>svg{transition:none!important}}
+
+/* 9 Dec — Exit: pending withdrawal requests (Exited tab red count, Exited / Pending switch, bell "Show all withdrawals") */
+.pst-q{min-width:18px;height:18px;padding:0 5px;border-radius:9999px;background:var(--c-red-600);color:var(--c-white,#fff);font-size:11px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;margin-left:2px}
+.pst-chip.on .pst-q{background:var(--c-white,#fff);color:var(--c-red-700)}
+.pst-seg-n{min-width:20px;height:20px;padding:0 6px;border-radius:9999px;background:var(--c-primary-100);color:var(--c-grey-800);font-size:11px;display:inline-flex;align-items:center;justify-content:center}
+.pst-seg-n.is-q{background:var(--c-red-100);color:var(--c-red-700)}
+.ntf-all{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:8px;padding:10px 12px;border-top:1px solid var(--c-primary-100);font-size:14px;font-weight:500;color:var(--c-primary-1000)}
+.ntf-all:hover{background:var(--c-primary-50);text-decoration:underline}.ntf-all:focus-visible{outline:2px solid var(--c-primary-1000);outline-offset:-2px}
+.ntf-all-n{min-width:20px;height:20px;padding:0 6px;border-radius:9999px;background:var(--c-red-100);color:var(--c-red-700);font-size:11px;display:inline-flex;align-items:center;justify-content:center}

@@ -3,6 +3,7 @@ import { SideProfile } from '@/components/organisms/SideProfile';
 import { participantCards, type ParticipantCardsData } from '@/components/organisms/SideProfile/sections';
 import type { ExitRecord, ProgramStatus, WithdrawalRequest } from '@/components/molecules/ParticipantStatusTag';
 import { ParticipantStatusMenu } from '@/components/molecules/ParticipantStatusMenu';
+import { useCopyToast } from './useCopyToast';
 import { useStatusFlow } from '@crm/shared/status/useStatusFlow';
 import { useResource, type ResourceKey } from '@crm/data';
 
@@ -26,7 +27,8 @@ export function ParticipantPeek({ program, id, ids, onChange, onClose }: { progr
 
 function Panel({ rec, id, ids, onChange, onClose }: { rec: Rec; id: string; ids: string[]; onChange: (id: string) => void; onClose: () => void }) {
   const h = rec.h;
-  const cards = useMemo(() => participantCards(rec.c), [rec]);
+  const copy = useCopyToast();
+  const cards = useMemo(() => participantCards(rec.c, { onCopy: copy.onCopy }), [rec]); // eslint-disable-line react-hooks/exhaustive-deps
   const [menu, setMenu] = useState<HTMLElement | null>(null);
   const flow = useStatusFlow({ name: h.name, program: h.program, stage: h.stage, status: h.pstat as ProgramStatus, exit: h.exit, done: h.done ?? null, archived: h.arch, withdrawalRequest: h.wreq });
   const r = flow.record;
@@ -38,9 +40,10 @@ function Panel({ rec, id, ids, onChange, onClose }: { rec: Rec; id: string; ids:
         status={r.status} exit={r.exit} archived={r.archived} withdrawalRequested={!!r.withdrawalRequest} statusMenuOpen={!!menu} onOpenStatusMenu={setMenu}
         participant={{ program: h.program, stage: h.stage }} position={i + 1} total={ids.length} cards={cards}
         onNav={(d) => { const n = ids[i + d]; if (n) onChange(n); }} onClose={onClose}
-        onOpenFull={() => { window.location.hash = `#profile/${id}`; }} />
+        onOpenFull={() => { window.location.hash = `#profile/${id}`; }} onOpenCard={() => { window.location.hash = `#profile/${id}`; }} onCopy={copy.onCopy} />
       {menu ? <ParticipantStatusMenu open anchor={menu} status={r.status} program={r.program} exit={r.exit} done={r.done} archived={r.archived} withdrawalRequest={r.withdrawalRequest} onClose={() => setMenu(null)} onSelect={flow.onSelect} /> : null}
       {flow.ui}
+      {copy.toast}
     </>
   );
 }

@@ -1,5 +1,5 @@
 // Page `Leads` — one component per state; ../routes.ts says which one each route renders.
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { ListPage } from '@/components/templates/ListPage';
 import { Tabs } from '@/components/molecules/Tabs';
 import { Card } from '@/components/molecules/Card';
@@ -7,6 +7,9 @@ import { TableToolbar } from '@/components/organisms/TableToolbar';
 import { LEAD_COLUMNS, type LeadRow } from '@/components/organisms/DataTable/samples';
 import { ResourceDataTable } from '@crm/shared/table/ResourceDataTable';
 import { useLeadsTable } from '@crm/shared/tia/leadsTable';
+import { useResource } from '@crm/data';
+import { useRecordControls } from '@crm/shared/table/useRecordControls';
+import { LEADS_CONTROLS } from '@crm/shared/table/controls';
 
 
 /** The prototype's `applyRows('leads', …)`: `Active only` (archived leads are not in the table) and the search box, which looks in name, code, email, status and rank. */
@@ -15,6 +18,9 @@ const leadsMatching = (query: string) => (rows: LeadRow[]) => {
   const q = query.trim().toLowerCase();
   return rows.filter((r) => !r.archived && (!q || SEARCH_IN.some((f) => String(r[f]).toLowerCase().includes(q))));
 };
+
+/** Labels is a list per lead: the column filter matches each label, not the joined text. */
+const COLUMNS = LEAD_COLUMNS.map((c) => (c.key === 'lbl' ? { ...c, filter: { kind: 'choice' as const, values: (r: LeadRow) => r.labels } } : c));
 
 const LeadsTabs = ({ route = 'leads' }: { route?: string }) => <Tabs value={route} tabs={[{ label: 'Leads', value: 'leads', count: '1385' }, { label: 'Follow-ups', value: 'leads/follow-ups', count: 800 }]} />;
 
@@ -26,11 +32,15 @@ const Page = ({ collapsed = false, stats = false }: { collapsed?: boolean; stats
   const [page, setPage] = useState(1);
   const setQuery = (q: string) => { setQueryRaw(q); setPage(1); } /* a new search starts on page 1, as the prototype does */;
   const select = useCallback(leadsMatching(query), [query]);
+  const all = useResource('leads');
+  const active = useMemo(() => ((all.data ?? []) as unknown as LeadRow[]).filter((r) => !r.archived), [all.data]);
+  const ctl = useRecordControls<LeadRow>(active, COLUMNS, LEADS_CONTROLS, { filters: t.filters, onFiltersChange: t.onFiltersChange });
   return (
     <ListPage route="leads" menuCollapsed={collapsed} dashboardToggle statsOpen={open} onToggleStats={() => setOpen(!open)} tabs={<LeadsTabs />}>
       <Card className="mt-6 overflow-hidden">
-        <TableToolbar variant="leads" addLabel="Add Leads" query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} />
-        <ResourceDataTable<LeadRow> resource="leads" select={select} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} variant="page" columns={LEAD_COLUMNS} selection={t.selection} onSelectionChange={t.onSelectionChange} filters={t.filters} onFiltersChange={t.onFiltersChange} />
+        <TableToolbar variant="leads" addLabel="Add Leads" {...ctl.toolbar} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} />
+        <ResourceDataTable<LeadRow> resource="leads" select={select} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} variant="page" columns={COLUMNS} selection={t.selection} onSelectionChange={t.onSelectionChange} {...ctl.tableProps} />
+        {ctl.overlays}
       </Card>
     </ListPage>
   );

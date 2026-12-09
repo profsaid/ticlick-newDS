@@ -20,8 +20,6 @@ const NOTE_COUNTS = (n: number) => (n === 0 ? 'No notes' : n === 1 ? '1 note' : 
 export function useTableControls(fixture: TableFixture | undefined, spec: ControlsSpec) {
   const [filters, setFilters] = useState<TableFilters>({});
   const [groupBy, setGroupBy] = useState<string | null>(null);
-  const [panel, setPanel] = useState<{ anchor: HTMLElement; expanded: boolean } | null>(null);
-  const [menu, setMenu] = useState<HTMLElement | null>(null);
 
   const index = (label: string) => fixture?.cols.findIndex((c) => c.label.toLowerCase() === label.toLowerCase()) ?? -1;
   const keyOf = (label: string) => { const i = index(label); return i < 0 ? null : `c${i}`; };
@@ -48,12 +46,19 @@ export function useTableControls(fixture: TableFixture | undefined, spec: Contro
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fixture, spec, filters]);
 
-  const groups = useMemo(() => spec.groups.filter((g) => index(g.col) >= 0), [fixture, spec]); // eslint-disable-line react-hooks/exhaustive-deps
-  const count = Object.values(filters).filter((v) => v.length > 0).length;
-  const setKey = (key: string, v: string[]) => setFilters((f) => { const n = { ...f }; if (v.length) n[key] = v; else delete n[key]; return n; });
-  const valuesOf = (id: string) => fields.find((f) => f.id === id)?.values ?? [];
-  const groupedLabel = groups.find((g) => keyOf(g.col) === groupBy)?.label ?? null;
+  const groups = useMemo(() => spec.groups.filter((g) => index(g.col) >= 0).map((g) => ({ label: g.label, key: keyOf(g.col) ?? '' })), [fixture, spec]); // eslint-disable-line react-hooks/exhaustive-deps
+  return useControlsCore(fields, groups, { filters, setFilters, groupBy, setGroupBy });
+}
 
+/** The state, panel and menu shared by every table: `fields` for the Filter panel, `groups` (label + column key) for the Group by menu. */
+export function useControlsCore(fields: FilterField[], groups: { label: string; key: string }[], state: { filters: TableFilters; setFilters: (f: TableFilters) => void; groupBy: string | null; setGroupBy: (g: string | null) => void }) {
+  const { filters, setFilters, groupBy, setGroupBy } = state;
+  const [panel, setPanel] = useState<{ anchor: HTMLElement; expanded: boolean } | null>(null);
+  const [menu, setMenu] = useState<HTMLElement | null>(null);
+  const count = Object.values(filters).filter((v) => v.length > 0).length;
+  const setKey = (key: string, v: string[]) => { const n = { ...filters }; if (v.length) n[key] = v; else delete n[key]; setFilters(n); };
+  const valuesOf = (id: string) => fields.find((f) => f.id === id)?.values ?? [];
+  const groupedLabel = groups.find((g) => g.key === groupBy)?.label ?? null;
   const overlays: ReactNode = (
     <>
       {panel ? (
@@ -69,7 +74,7 @@ export function useTableControls(fixture: TableFixture | undefined, spec: Contro
       ) : null}
       {menu ? (
         <DropdownMenu anchor={menu} open items={['None', ...groups.map((g) => g.label)]} current={groupedLabel ?? 'None'} onClose={() => setMenu(null)}
-          onPick={(label) => setGroupBy(label === 'None' ? null : keyOf(groups.find((g) => g.label === label)?.col ?? ''))} />
+          onPick={(label) => setGroupBy(label === 'None' ? null : groups.find((g) => g.label === label)?.key ?? null)} />
       ) : null}
     </>
   );

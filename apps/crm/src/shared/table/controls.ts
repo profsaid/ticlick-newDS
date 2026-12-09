@@ -50,3 +50,18 @@ export const CONTROLS: Record<'applications' | 'all-participants' | 'placements'
     groups: [{ label: 'Stage', col: 'Stage' }, { label: 'Visa status', col: 'Visa status' }, { label: 'Assigned to', col: 'Assigned to' }, { label: 'Placement', col: 'Placement' }, { label: 'Partner', col: 'Partner' }, { label: 'Sponsor', col: 'Sponsor' }],
   },
 };
+
+
+import type { RecordControlsSpec } from './useRecordControls';
+/** Leads: the prototype's `filterFields('leads')` and `grpList('leads')`, by column key. Left out: Show only (the page is "Active only"), Duplicates, Last update, Note created date, Note by, Next follow-up date, Follow-up status (the records carry no such values), and Group by Created date (month) / Screening interview (week) / Next follow-up date. */
+export const LEADS_CONTROLS: RecordControlsSpec = {
+  filters: [
+    { label: 'Assignee', col: 'assigned' }, { label: 'Statuses', col: 'status' }, { label: 'Sources', col: 'src' }, { label: 'Programs', col: 'prog' }, { label: 'Referrals', col: 'ref' }, { label: 'Labels', col: 'lbl' },
+    { label: 'Screening meeting date', col: 'screen', type: 'dq' }, { label: 'Created date', col: 'created', type: 'dq' }, { label: 'Number of notes', col: 'ln', type: 'notes' },
+    { label: 'Birth date', col: 'age', type: 'dq' }, { label: 'English level', col: 'eng' }, { label: 'Ranks', col: 'rank' },
+  ],
+  groups: [
+    { label: 'Assigned to', col: 'assigned' }, { label: 'Statuses', col: 'status' }, { label: 'Programs', col: 'prog' }, { label: 'Sources', col: 'src' }, { label: 'Referrals', col: 'ref' }, { label: 'Ranks', col: 'rank' },
+    { label: 'Labels', col: 'lbl' }, { label: 'Enrollment status', col: 'est' }, { label: 'English level', col: 'eng' }, { label: 'Gender', col: 'gender' }, { label: 'University', col: 'uni' },
+  ],
+};

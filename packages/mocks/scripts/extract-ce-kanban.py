@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 repo = pathlib.Path(__file__).resolve().parents[3]
 src = repo / "packages/ds/scripts/ref/proto-offline.html"
 slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
-JS = """p=>{S.ce.prog=p;return S.T.ceTrack.filter(r=>r.program===p&&pstOf(r)==='Active').map(r=>({id:r.id,name:r.name,code:r.code,email:r.email,stage:r.stage,done:r.steps[r.stage],
+JS = """p=>{S.ce.prog=p;return S.T.ceTrack.filter(r=>r.program===p&&pstOf(r)==='Active').map(r=>({id:r.id,name:r.name,code:r.code,email:r.email,stage:r.stage,done:r.steps[r.stage],steps:EX_STG.map(x=>r.steps[x]),
   partner:r.partner||'',assigned:r.assigned||'',reached:String(r.reached||''),wr:/ithdrawal/.test(pstatPill(r,'x'))?1:0}))}"""
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1512, "height": 982})

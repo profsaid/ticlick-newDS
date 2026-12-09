@@ -46,9 +46,10 @@ export interface KanbanCardProps extends Omit<HTMLAttributes<HTMLElement>, 'onCl
   /** Eye pressed (hover action). */
   onView?: () => void;
   /** Assign pressed (hover action). */
-  onAssign?: () => void;
+  onAssign?: (anchor: HTMLElement) => void;
   /** Move-to pressed (hover action). */
-  onMove?: () => void;
+  /** Move-to pressed; gets the button so a menu can anchor to it. */
+  onMove?: (anchor: HTMLElement) => void;
 }
 
 /** Participant card of the stage board (prototype `kbCard`, `.kbc`): avatar and name, hover actions, next step, progress bars, partner and assignee. */
@@ -57,7 +58,7 @@ export function KanbanCard({ name, code, stage, steps, done, ready, status = 'Ac
   const rd = ready ?? (done >= tot && stage !== 'Travel');
   const next = done < tot ? steps[done] : null;
   const c = rd || done >= tot ? 'var(--c-green-500)' : KANBAN_STAGE_COLORS[stage];
-  const act = (e: { stopPropagation: () => void }, fn?: () => void) => { e.stopPropagation(); fn?.(); };
+  const act = (e: { stopPropagation: () => void; currentTarget: HTMLElement }, fn?: (a: HTMLElement) => void) => { e.stopPropagation(); fn?.(e.currentTarget); };
   return (
     <article
       className={clsx('kbc', rd && 'rd', selected && 'kb-on', className)}

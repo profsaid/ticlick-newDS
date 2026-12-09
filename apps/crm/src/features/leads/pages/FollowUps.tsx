@@ -4,6 +4,8 @@ import { ListPage } from '@/components/templates/ListPage';
 import { Tabs } from '@/components/molecules/Tabs';
 import { PillTabs } from '@/components/molecules/PillTabs';
 import { Card } from '@/components/molecules/Card';
+import { Icon } from '@/components/atoms/Icon';
+import { clsx } from 'clsx';
 import { AssigneeCell } from '@/components/organisms/DataTable/cells';
 import { TableToolbar } from '@/components/organisms/TableToolbar';
 import { FOLLOWUP_COLUMNS, type FollowRow } from '@/components/organisms/DataTable/samples';
@@ -19,11 +21,30 @@ type FollowFull = FollowRow & { ref: string; resolved: boolean; resolvedBy: stri
 type Tab = 'Unresolved' | 'Resolved';
 
 /** The prototype's `tRows('follow', …)`: the tab, then the search box (name, code and email). The default order is the follow-up date, oldest first (Resolved: resolved last first), unless a column sorts. */
-const followsIn = (tab: Tab, query: string) => (rows: FollowFull[]) => {
+type CardKey = 'today' | 'tom' | 'week' | 'over' | 'rtoday' | 'rweek' | 'rmonth' | 'rall';
+const dayShift = (iso: string, n: number) => { const d = new Date(`${iso}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+/** Today as `YYYY-MM-DD` in the browser's time zone (prototype `T0`). */
+const todayIso = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+/** Prototype `pgFollow` cards: label, colour, icon and the test each one applies. */
+const cardsFor = (tab: Tab, T0: string) => tab === 'Unresolved'
+  ? [
+    { key: 'today' as CardKey, label: 'Today', color: '#0E9F6E', icon: 'vx:user', test: (r: FollowFull) => r.fdateIso === T0 },
+    { key: 'tom' as CardKey, label: 'Tomorrow', color: '#FDBA3B', icon: 'vx:activity', test: (r: FollowFull) => r.fdateIso === dayShift(T0, 1) },
+    { key: 'week' as CardKey, label: 'This Week', color: '#7C5ABB', icon: 'vx:clock', test: (r: FollowFull) => r.fdateIso >= T0 && r.fdateIso <= dayShift(T0, 7) },
+    { key: 'over' as CardKey, label: 'Overdue', color: '#F05252', icon: 'vx:profile-2user', test: (r: FollowFull) => r.fdateIso < T0 },
+  ]
+  : [
+    { key: 'rtoday' as CardKey, label: 'Resolved Today', color: '#0E9F6E', icon: 'vx:user', test: (r: FollowFull) => r.resolvedAtIso === T0 },
+    { key: 'rweek' as CardKey, label: 'This Week', color: '#7C5ABB', icon: 'vx:clock', test: (r: FollowFull) => r.resolvedAtIso >= dayShift(T0, -6) },
+    { key: 'rmonth' as CardKey, label: 'This Month', color: '#FDBA3B', icon: 'vx:activity', test: (r: FollowFull) => r.resolvedAtIso >= dayShift(T0, -29) },
+    { key: 'rall' as CardKey, label: 'All Resolved', color: '#5B31AA', icon: 'vx:profile-2user', test: () => true },
+  ];
+
+const followsIn = (tab: Tab, query: string, only?: (r: FollowFull) => boolean) => (rows: FollowFull[]) => {
   const q = query.trim().toLowerCase();
   const res = tab === 'Resolved';
   return rows
-    .filter((r) => r.resolved === res && (!q || [r.name, r.ref, r.email].some((v) => v.toLowerCase().includes(q))))
+    .filter((r) => r.resolved === res && (!only || only(r)) && (!q || [r.name, r.ref, r.email].some((v) => v.toLowerCase().includes(q))))
     .sort(res ? (a, b) => (a.resolvedAtIso < b.resolvedAtIso ? 1 : a.resolvedAtIso > b.resolvedAtIso ? -1 : 0) : (a, b) => (a.fdateIso < b.fdateIso ? -1 : a.fdateIso > b.fdateIso ? 1 : 0));
 };
 
@@ -53,9 +74,15 @@ const Page = ({ first = 'Unresolved' }: { first?: Tab }) => {
   const all = useResource('followups');
   const rows = useMemo(() => (all.data ?? []) as unknown as FollowFull[], [all.data]);
   const n = useMemo(() => ({ Unresolved: rows.filter((r) => !r.resolved).length, Resolved: rows.filter((r) => r.resolved).length }), [rows]);
-  const setTab = (t: Tab) => { setTabRaw(t); setPage(1); } /* the prototype's `fuTab` goes back to page 1 */;
+  const setTab = (t: Tab) => { setTabRaw(t); setPick(null); setPage(1); } /* the prototype's `fuTab` goes back to page 1 */;
   const setQuery = (q: string) => { setQueryRaw(q); setPage(1); };
-  const select = useCallback(followsIn(tab, query), [tab, query]);
+  const [open, setOpen] = useState(false) /* the prototype keeps the cards hidden until the dashboard toggle is pressed */;
+  const [pick, setPick] = useState<CardKey | null>(null);
+  const T0 = useMemo(todayIso, []);
+  const cards = useMemo(() => cardsFor(tab, T0), [tab, T0]);
+  const counts = useMemo(() => cards.map((c) => rows.filter((r) => r.resolved === (tab === 'Resolved') && c.test(r)).length), [cards, rows, tab]);
+  const only = cards.find((c) => c.key === pick)?.test;
+  const select = useCallback(followsIn(tab, query, only), [tab, query, only]);
   const columns = useMemo(() => columnsFor(tab), [tab]);
   const ctl = useRecordControls<FollowFull>(rows, columns, FOLLOWUPS_CONTROLS);
   const shown = rows.length ? n : { Unresolved: 700, Resolved: 100 };
@@ -63,7 +90,20 @@ const Page = ({ first = 'Unresolved' }: { first?: Tab }) => {
     <ListPage
       route="leads/follow-ups"
       dashboardToggle
-      statsOpen={false}
+      statsOpen={open}
+      onToggleStats={() => setOpen(!open)}
+      stats={(
+        <div className="grid grid-cols-4 gap-6 mt-4">
+          {cards.map((c, i) => (
+            <button key={c.key} type="button" aria-pressed={pick === c.key} data-tip={pick === c.key ? 'Show all follow-ups' : `Show only ${c.label.toLowerCase()}`}
+              onClick={() => { setPick(pick === c.key ? null : c.key); setPage(1); }}
+              className={clsx('card !rounded-2xl p-4 flex items-start justify-between text-left transition', pick === c.key ? '!border-primary-1000 ring-2 ring-primary-200' : 'hover:border-primary-300')}>
+              <div><div className="text-sm text-grey-700">{c.label}</div><div className="text-[28px] font-semibold leading-tight mt-2 tnum" style={{ color: c.color }}>{counts[i]}</div></div>
+              <span className="w-10 h-10 rounded-xl bg-primary-100 text-primary-1000 flex items-center justify-center"><Icon name={c.icon} size={22} color="#5B31AA" /></span>
+            </button>
+          ))}
+        </div>
+      )}
       tabs={<Tabs value="leads/follow-ups" tabs={[{ label: 'Leads', value: 'leads', count: '1385' }, { label: 'Follow-ups', value: 'leads/follow-ups', count: shown.Unresolved + shown.Resolved }]}><PillTabs variant="chip" value={tab} onChange={(v) => setTab(v as Tab)} tabs={[{ label: 'Unresolved', count: shown.Unresolved }, { label: 'Resolved', count: shown.Resolved }]} /></Tabs>}
     >
       <Card className="mt-4 overflow-hidden">

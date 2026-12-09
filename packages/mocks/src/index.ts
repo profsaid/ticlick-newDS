@@ -12,6 +12,7 @@ import applications from '../data/applications.json';
 import commissions from '../data/commissions.json';
 import dashboard__employee from '../data/dashboard__employee.json';
 import documents from '../data/documents.json';
+import followups from '../data/followups.json';
 import host_companies from '../data/host-companies.json';
 import placements from '../data/placements.json';
 import programs from '../data/programs.json';
@@ -54,6 +55,7 @@ export const RESOURCES = {
   'commissions': commissions,
   'dashboard__employee': dashboard__employee,
   'documents': documents,
+  'followups': followups,
   'host-companies': host_companies,
   'placements': placements,
   'programs': programs,

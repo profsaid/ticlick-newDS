@@ -3,6 +3,7 @@ import { DropdownMenu } from '@/components/molecules/DropdownMenu';
 import { Toast } from '@/components/molecules/Toast';
 import { SideProfile } from '@/components/organisms/SideProfile';
 import { leadCards, type LeadCardsData } from '@/components/organisms/SideProfile/sections';
+import { useCopyToast } from './useCopyToast';
 import { useQueryClient } from '@tanstack/react-query';
 import { useResource, resourceKey, type ResourceKey } from '@crm/data';
 
@@ -26,7 +27,8 @@ export function LeadPeek({ id, ids, onChange, onClose }: { id: string; ids: stri
 
 function Panel({ rec, id, ids, onChange, onClose }: { rec: Rec; id: string; ids: string[]; onChange: (id: string) => void; onClose: () => void }) {
   const h = rec.h;
-  const cards = useMemo(() => leadCards(rec.c), [rec]);
+  const copy = useCopyToast();
+  const cards = useMemo(() => leadCards(rec.c, { onCopy: copy.onCopy }), [rec]); // eslint-disable-line react-hooks/exhaustive-deps
   const [lead, setLead] = useState({ status: h.status, rank: h.rank });
   const [menu, setMenu] = useState<{ field: 'status' | 'rank'; anchor: HTMLElement } | null>(null);
   const [toast, setToast] = useState<{ message: string; undo: typeof lead } | null>(null);
@@ -51,8 +53,9 @@ function Panel({ rec, id, ids, onChange, onClose }: { rec: Rec; id: string; ids:
         lead={lead} enrolledPrograms={rec.c.enrolledIn.length} onOpenLeadField={(field, anchor) => setMenu({ field, anchor })}
         position={i + 1} total={ids.length} cards={cards}
         onNav={(d) => { const n = ids[i + d]; if (n) onChange(n); }} onClose={onClose}
-        onOpenFull={() => { window.location.hash = `#lead/${encodeURIComponent(id)}`; }} />
+        onOpenFull={() => { window.location.hash = `#lead/${encodeURIComponent(id)}`; }} onOpenCard={() => { window.location.hash = `#lead/${encodeURIComponent(id)}`; }} onCopy={copy.onCopy} />
       {menu ? <DropdownMenu open anchor={menu.anchor} items={menu.field === 'status' ? STATUSES : RANKS} current={lead[menu.field]} field={menu.field === 'status' ? 'status' : 'rank'} onPick={pick} onClose={() => setMenu(null)} /> : null}
+      {copy.toast}
       {toast ? <Toast message={toast.message} open autoClose onUndo={() => { setLead(toast.undo); sync(toast.undo); setToast(null); }} onClose={() => setToast(null)} /> : null}
     </>
   );

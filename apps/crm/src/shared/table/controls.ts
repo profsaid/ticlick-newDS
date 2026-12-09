@@ -65,3 +65,13 @@ export const LEADS_CONTROLS: RecordControlsSpec = {
     { label: 'Labels', col: 'lbl' }, { label: 'Enrollment status', col: 'est' }, { label: 'English level', col: 'eng' }, { label: 'Gender', col: 'gender' }, { label: 'University', col: 'uni' },
   ],
 };
+
+/** Follow-ups: the prototype's `filterFields('follow')` and `grpList('follow')`. Left out: Screening meeting date (the table has no such column) and Note by (the records carry no note authors). */
+export const FOLLOWUPS_CONTROLS: RecordControlsSpec = {
+  filters: [
+    { label: 'Assignee', col: 'assigned' }, { label: 'Statuses', col: 'lstatus' }, { label: 'Sources', col: 'src' }, { label: 'Programs', col: 'program' }, { label: 'Labels', col: 'lbl' },
+    { label: 'Created date', col: 'created', type: 'dq' }, { label: 'Last update', col: 'upd', type: 'dq' }, { label: 'Follow-up status', col: 'fst' }, { label: 'Follow-up date', col: 'fdate', type: 'dq' },
+    { label: 'Ranks', col: 'rank' }, { label: 'Number of notes', col: 'ln', type: 'notes' },
+  ],
+  groups: [{ label: 'Assigned to', col: 'assigned' }, { label: 'Rank', col: 'rank' }, { label: 'Follow-up status', col: 'fst' }, { label: 'Program', col: 'program' }],
+};

@@ -15,6 +15,7 @@ import { useResource, type ResourceKey } from '@crm/data';
 import type { TableFixture } from './cells';
 import { ParticipantPeek } from '@crm/shared/profile/ParticipantPeek';
 import { AppPeek } from '@crm/shared/profile/AppPeek';
+import { SaPeek } from '@crm/shared/profile/SaPeek';
 import { useTableControls, type ControlsSpec } from './useTableControls';
 
 type Cell = Record<string, unknown>;
@@ -74,6 +75,7 @@ export function ProgramTablePage({ route, resource, countKey, controls, list, st
   const [open, setOpen] = useState<string | null>(null);
   const [viewIds, setViewIds] = useState<string[] | null>(null) /* the rows as the table lists them (filters, sort): Previous / Next follow it */;
   const peek = scope === 'ce' && (route === 'placements' || route === 'documents') /* the rows are the participants of `ce-profiles__<program>` */;
+  const saPeek = scope === 'sa' && (route === 'sa/applications' || route === 'sa/documents') /* the rows are the students of `sa-profiles__apps` */;
   const appPeek = scope === 'ce' && (route === 'applications' || route === 'all-participants') /* the rows are the application records of `ce-app-profiles__<program>` */;
   const [page, setPage] = useState(1);
   const [tab, setTab] = useState('All');
@@ -116,10 +118,11 @@ export function ProgramTablePage({ route, resource, countKey, controls, list, st
         {legend ? <div className="flex items-center gap-4 text-xs text-grey-600 px-6 pt-1 pb-3"><span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-secondary-1000"></span>Required by the program</span></div> : null}
         {saStatus && tab !== 'All' ? <div className="px-6 pb-2 -mt-1 text-sm text-grey-600">{tab === 'Pending review' ? 'Students waiting for the agency to review their application · oldest first' : <>Showing students with a school application in <b className="font-medium text-grey-900">{tab}</b> · only those applications are listed</>}</div> : null}
         {file.isError ? <LoadError what="this table" table onRetry={() => void file.refetch()} />
-          : fixture ? <SubRowsContext.Provider value={{ open: openSubs, toggle: toggleSub }}><FixturePageTable key={program} bulkTable={BULK_TABLE[route]} onRowClick={peek || appPeek ? (r: { id: string }) => setOpen(r.id) : undefined} onViewRows={peek || appPeek ? (rs: { id: string }[]) => setViewIds(rs.map((r) => String(r.id))) : undefined} fixture={fixture} renderSubRows={saStatus && subFile ? (row: { id: string }, span: number) => (openSubs.has(row.id) ? <SaSubTable studentId={row.id} file={subFile} span={span} /> : null) : undefined} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} /></SubRowsContext.Provider>
+          : fixture ? <SubRowsContext.Provider value={{ open: openSubs, toggle: toggleSub }}><FixturePageTable key={program} bulkTable={BULK_TABLE[route]} onRowClick={peek || appPeek || saPeek ? (r: { id: string }) => setOpen(r.id) : undefined} onViewRows={peek || appPeek || saPeek ? (rs: { id: string }[]) => setViewIds(rs.map((r) => String(r.id))) : undefined} fixture={fixture} renderSubRows={saStatus && subFile ? (row: { id: string }, span: number) => (openSubs.has(row.id) ? <SaSubTable studentId={row.id} file={subFile} span={span} /> : null) : undefined} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} /></SubRowsContext.Provider>
           : <DataTable variant="page" loading columns={LOADING_COLUMNS} rows={[]} />}
       </PaxCard>
       {ctl.overlays}
+      {saPeek && open ? <SaPeek source="apps" id={open} ids={viewIds ?? fixture?.rows.map((r) => String(r.id)) ?? []} onChange={setOpen} onClose={() => setOpen(null)} /> : null}
       {appPeek && open ? <AppPeek program={program} id={open} ids={viewIds ?? fixture?.rows.map((r) => String(r.id)) ?? []} onChange={setOpen} onClose={() => setOpen(null)} /> : null}
       {peek && open ? <ParticipantPeek program={program} id={open} ids={viewIds ?? fixture?.rows.map((r) => String(r.id)) ?? []} onChange={setOpen} onClose={() => setOpen(null)} /> : null}
       {toast ? <Toast message={toast} open autoClose onClose={() => setToast(null)} /> : null}

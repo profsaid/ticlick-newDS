@@ -182,7 +182,9 @@ export interface ParticipantCardsData {
   dob?: string;
   /** `app`: the drawer of an application row (Applications, All Participants — prototype kind `app`): read-only Main Info with Date of birth and no screening, Stages as a stage bar with the next stage. */
   variant?: 'app';
-  application: { id: string; percent: number; done: number; sections: number; status: ApplicationStatus };
+  application?: { id: string; percent: number; done: number; sections: number; status: ApplicationStatus };
+  /** Study Abroad student (variant `app`): the Application card is the review summary and the list of school applications (`pvSec` Application, SA). `cls` = the pill's colour classes. */
+  sa?: { rows: [label: string, value: string, cls: string][]; schools: { u: string; major: string; line: string; status: string; cls: string }[] };
   stages: { current: string; stepsDone: number; stepsTotal: number; next?: string; pending?: boolean; stageBars?: { names: string[]; index: number } };
   documents: { approved: number; pending: number; rejected: number; notUploaded: number; missing: string[]; other?: { count: number; names: string } };
   resume?: { updated: string; filled: number; total: number; sections: string };
@@ -203,7 +205,12 @@ export interface ParticipantCardsHandlers {
   onUnlockVisa?: () => void;
   onAddFlight?: () => void;
   onCopy?: (text: string, label: string) => void;
+  /** Study Abroad: a school application of the Application card was pressed (its id). */
+  onOpenSchoolApplication?: (id: string) => void;
 }
+
+/** The colour classes (`bg-… text-…`) of a prototype pill class string. */
+const tones = (cls: string) => cls.split(/\s+/).filter((x) => /^(bg|text)-/.test(x)).join(' ');
 
 const money = (n: number) => `$${n.toLocaleString('en-US')}`;
 
@@ -237,7 +244,22 @@ export function participantCards(d: ParticipantCardsData, h: ParticipantCardsHan
         <PvField label="Age"><EditableField type="date" label="Age" value={d.dob} age onOpen={o('age')} /></PvField>
       </>
     ) },
-    { name: 'Application', body: (
+    { name: 'Application', count: d.sa?.schools.length || undefined, body: d.sa ? (
+      <>
+        {d.sa.rows.map(([l, v, cls]) => <PvRow key={l} label={l}>{cls ? <PvPill className={tones(cls)}>{v}</PvPill> : v}</PvRow>)}
+        {d.sa.schools.length ? (
+          <div className="flex flex-col mt-2 -mx-1">
+            {d.sa.schools.map((u) => (
+              <button key={u.u} type="button" aria-label={`Open the ${u.major} application`} onClick={() => h.onOpenSchoolApplication?.(u.u)} className="w-full flex items-center gap-3 px-1 py-2 rounded-lg text-left hover:bg-primary-50 border-t border-primary-100 first:border-0">
+                <div className="flex-1 min-w-0 leading-tight"><span className="cell text-grey-900 block truncate">{u.major}</span><span className="sub2 block truncate">{u.line}</span></div>
+                <PvPill className={clsx('!text-[11px] shrink-0', tones(u.cls))}>{u.status}</PvPill>
+                <Icon name="v:chevron" size={14} className="text-grey-500 rotate-180" />
+              </button>
+            ))}
+          </div>
+        ) : null}
+      </>
+    ) : d.application ? (
       <>
         <PvRow label="Application"><span className="tnum">{d.application.id}</span></PvRow>
         <PvRow label="Progress">{d.application.percent}%</PvRow>
@@ -245,7 +267,7 @@ export function participantCards(d: ParticipantCardsData, h: ParticipantCardsHan
         <PvRow label="Sections">{d.application.done} / {d.application.sections} complete</PvRow>
         <PvRow label="Status"><ApplicationStatusCell status={d.application.status} percent={d.application.percent} /></PvRow>
       </>
-    ) },
+    ) : null },
     { name: 'Stages', body: d.variant === 'app' && d.stages.stageBars ? (
       <>
         <PvRow label="Current stage" shrinkLabel={false}><PvPill>{d.stages.current}</PvPill></PvRow>

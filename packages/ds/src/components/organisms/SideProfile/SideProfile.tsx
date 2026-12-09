@@ -72,6 +72,10 @@ export interface SideProfileProps {
   lead?: { status: string; rank: string };
   /** Participant: program name and current stage in the header line. The stage is read-only ("Current stage <stage>"; it changes in the Stages section). The program name is hidden when the program tags show (`programs`). */
   participant?: { program: string; stage: string; /** @deprecated v1.1.0: the stage is always read-only. Ignored. */ stageEditable?: boolean };
+  /** Study Abroad student: the major of each school application as a pill (tooltip: the school) in place of the program line (`uaOf`). */
+  schools?: { major: string; school: string }[];
+  /** Study Abroad student: the "Going to …" / "2 offers · 3 schools" line under the pills (`uaSum`). `cls` = colour class (`text-green-700`). */
+  schoolsSummary?: { text: string; cls: string };
   /** Participant that came from a lead: the lead Status • Rank row under the program line (`pvLeadOf`). */
   leadOf?: { status: string; rank: string };
   /** Enrolled programs (2 or more): program tags at the top (`pvTabs`). */
@@ -133,7 +137,7 @@ export interface SideProfileProps {
  * Settings mode: drag the cards or use the arrow keys to reorder, the eye shows or hides them.
  */
 export function SideProfile({
-  kind, name, code, email, phone, assigned, source, partner, status, statusHidden, exit, archived, withdrawalRequested, statusMenuOpen, onOpenStatusMenu, lead, participant, leadOf, programs, currentProgramId, position, total, enrolledPrograms, chatOpen,
+  kind, name, code, email, phone, assigned, source, partner, status, statusHidden, schools, schoolsSummary, exit, archived, withdrawalRequested, statusMenuOpen, onOpenStatusMenu, lead, participant, leadOf, programs, currentProgramId, position, total, enrolledPrograms, chatOpen,
   cards, order: orderProp, hidden: hiddenProp, setup: setupProp, inlineHeight, onNav, onSetupChange, onOrderChange, onHiddenChange, onOpenFull, onClose, onOpenCard, onSendMessage, onEnroll,
   onProgramSelect, onAssignedChange, onOpenLeadField, onCopy,
 }: SideProfileProps) {
@@ -222,7 +226,11 @@ export function SideProfile({
                     <span className="pv-fc"><EditableField type="single" label="Ranks" value={lead.rank} render={(v) => <RankTag value={v} />} onOpen={(c) => onOpenLeadField?.('rank', c)} /></span>
                   </>
                 ) : null}
-                {kind === 'participant' && participant ? (
+                {kind === 'participant' && schools ? (
+                  <span className="flex flex-wrap gap-1.5 min-w-0">
+                    {schools.map((u, i) => <span key={`${u.major}${i}`} className="pill !h-6 !text-[12px] bg-primary-100 text-primary-1000 max-w-full" title={u.school}><span className="truncate max-w-[200px]">{u.major}</span></span>)}
+                  </span>
+                ) : kind === 'participant' && participant ? (
                   <>
                     {programs?.length ? null : (
                       <>
@@ -236,6 +244,7 @@ export function SideProfile({
                 ) : null}
               </div>
               {kind === 'participant' && leadOf ? <LeadStatusRankRow status={leadOf.status} rank={leadOf.rank} onOpenStatus={(c) => onOpenLeadField?.('status', c)} onOpenRank={(c) => onOpenLeadField?.('rank', c)} /> : null}
+              {kind === 'participant' && schoolsSummary ? <button type="button" className={clsx('mt-1 text-xs font-medium truncate max-w-full hover:underline text-left', schoolsSummary.cls)} onClick={() => onOpenCard?.('School applications')}>{schoolsSummary.text}</button> : null}
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-primary-100">

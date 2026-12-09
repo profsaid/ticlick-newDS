@@ -39,7 +39,7 @@ export const MessageIcon = () => (
 
 export interface SideProfileProps {
   /** Lead or participant: sets the header line, the info grid and the actions row. */
-  kind: 'lead' | 'participant';
+  kind: 'lead' | 'participant' | 'application';
   /** Person name. */
   name: string;
   /** Record code (`#9847327`). */
@@ -52,6 +52,10 @@ export interface SideProfileProps {
   assigned?: string | null;
   /** Lead: "Source" value. */
   source?: string;
+  /** Application (a Study Abroad school application, prototype kind `sch`): the school, shown under the code. */
+  school?: string;
+  /** Application: "Major" value. */
+  major?: string;
   /** Participant: "Partner" value. */
   partner?: string;
   /** Participant: status in this program, drawn beside the name as the status tag (`pstTag`, v1.1.0). Default `Active`. */
@@ -137,7 +141,7 @@ export interface SideProfileProps {
  * Settings mode: drag the cards or use the arrow keys to reorder, the eye shows or hides them.
  */
 export function SideProfile({
-  kind, name, code, email, phone, assigned, source, partner, status, statusHidden, schools, schoolsSummary, exit, archived, withdrawalRequested, statusMenuOpen, onOpenStatusMenu, lead, participant, leadOf, programs, currentProgramId, position, total, enrolledPrograms, chatOpen,
+  kind, name, code, email, phone, assigned, source, school, major, partner, status, statusHidden, schools, schoolsSummary, exit, archived, withdrawalRequested, statusMenuOpen, onOpenStatusMenu, lead, participant, leadOf, programs, currentProgramId, position, total, enrolledPrograms, chatOpen,
   cards, order: orderProp, hidden: hiddenProp, setup: setupProp, inlineHeight, onNav, onSetupChange, onOrderChange, onHiddenChange, onOpenFull, onClose, onOpenCard, onSendMessage, onEnroll,
   onProgramSelect, onAssignedChange, onOpenLeadField, onCopy,
 }: SideProfileProps) {
@@ -173,7 +177,7 @@ export function SideProfile({
     }
     setDrag({ from: null, over: null, after: false });
   };
-  const what = kind === 'lead' ? 'lead' : 'participant';
+  const what = kind === 'lead' ? 'lead' : kind === 'application' ? 'application' : 'participant';
   const copyAll = [name, phone, email].filter((x) => x && x !== '—').join('\n');
   const info = (label: string, value: ReactNode) => (
     <div className="min-w-0"><div className="text-xs text-grey-600">{label}</div><div className="text-sm font-medium text-grey-1000 truncate">{value || '—'}</div></div>
@@ -226,6 +230,7 @@ export function SideProfile({
                     <span className="pv-fc"><EditableField type="single" label="Ranks" value={lead.rank} render={(v) => <RankTag value={v} />} onOpen={(c) => onOpenLeadField?.('rank', c)} /></span>
                   </>
                 ) : null}
+                {kind === 'application' ? <span className="text-secondary-1100 font-medium truncate">{school}</span> : null}
                 {kind === 'participant' && schools ? (
                   <span className="flex flex-wrap gap-1.5 min-w-0">
                     {schools.map((u, i) => <span key={`${u.major}${i}`} className="pill !h-6 !text-[12px] bg-primary-100 text-primary-1000 max-w-full" title={u.school}><span className="truncate max-w-[200px]">{u.major}</span></span>)}
@@ -254,7 +259,7 @@ export function SideProfile({
             </div>
             {info('Phone', <CopyText value={phone} label="Phone number" onCopy={onCopy} />)}
             {info('Assigned to', <AssigneeDropdown value={assigned} onChange={onAssignedChange} />)}
-            {kind === 'lead' ? info('Source', source) : info('Partner', partner)}
+            {kind === 'lead' ? info('Source', source) : kind === 'application' ? info('Major', major) : info('Partner', partner)}
           </div>
           <div className="pv-acts mt-4">
             <button type="button" className="btn btn-p h-10 !text-sm" aria-pressed={!!chatOpen} onClick={onSendMessage}><MessageIcon />Send message</button>

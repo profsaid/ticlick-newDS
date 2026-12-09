@@ -42,8 +42,8 @@ export interface SideProfileNotesData {
   next?: { date: string; channel: string; state: FollowUpNoteState; overdue?: boolean };
   /** The notes, newest first. */
   notes: SideProfileNote[];
-  /** Value of the "Open tasks" line, e.g. `2 · next due 3 Dec` or `None`. */
-  openTasks: string;
+  /** Value of the "Open tasks" line, e.g. `2 · next due 3 Dec` or `None`. Left out: no line (a school application has none). */
+  openTasks?: string;
   /** Start on the "Last Notes" tab. */
   tab?: 'fu' | 'last';
 }
@@ -83,7 +83,7 @@ export function SideProfileNotes({ next, notes, openTasks, tab: tab0 = 'fu' }: S
           )) : <div className="py-3 text-center text-xs text-grey-500">No notes yet</div>}
         </div>
       )}
-      <PvTasksLine>{openTasks}</PvTasksLine>
+      {openTasks !== undefined ? <PvTasksLine>{openTasks}</PvTasksLine> : null}
     </div>
   );
 }
@@ -354,5 +354,50 @@ export function participantCards(d: ParticipantCardsData, h: ParticipantCardsHan
     ) : <><PvEmpty>Flight info not added yet</PvEmpty><PvAddButton onClick={h.onAddFlight}>Add flight info</PvAddButton></> },
     { name: 'Notes & Tasks', count: d.notes.notes.length, body: <SideProfileNotes {...d.notes} /> },
     { name: 'Activity Logs', body: <>{d.logs.map(([t, w], i) => <PvLogLine key={i} text={t} when={w} />)}</> },
+  ];
+}
+
+/** A Study Abroad school application as the side profile shows it (prototype kind `sch`: `pvSec` Application, `pvBody2` School / Notes / Logs). Status colours are the pill's classes (`UA_CLS`). */
+export interface ApplicationCardsData {
+  application: {
+    program: string; intake: string; status: string; /** `bg-… text-…` classes of the status pill. */ cls: string; detail: string;
+    /** The next date (`uaDl`): the text, its colour class (`text-red-600 font-medium` overdue, `text-secondary-1100 font-medium` within 7 days) and its caption. */
+    deadline?: { v: string; cls: string; sub: string } | null;
+    /** The next-step button (`uaNext`) and whether it is the primary one (Enrolled / Closed show the white one). */
+    next: string; primary: boolean;
+  };
+  school: Record<string, string>;
+  notes: SideProfileNotesData;
+  logs: [string, string][];
+}
+
+export interface ApplicationCardsHandlers {
+  /** The next-step button was pressed. */
+  onNext?: () => void;
+  /** The ⋮ button was pressed. */
+  onMore?: () => void;
+}
+
+/** The four cards of a school application: Application, School, Notes, Logs. */
+export function applicationCards(d: ApplicationCardsData, h: ApplicationCardsHandlers = {}): SideProfileCardSpec[] {
+  const a = d.application;
+  return [
+    { name: 'Application', body: (
+      <>
+        <PvRow label="Program">{a.program}</PvRow>
+        <PvRow label="Intake">{a.intake}</PvRow>
+        <div className="py-1"><div className="leading-tight min-w-0"><PvPill className={clsx('!text-[12px]', tones(a.cls))}>{a.status}</PvPill><span className="sub2 mt-0.5 truncate">{a.detail}</span></div></div>
+        <div className="py-1">{a.deadline ? <div className="leading-tight"><span className={clsx('cell', a.deadline.cls.replace(/^cell\s*/, ''))}>{a.deadline.v}</span><span className="sub2">{a.deadline.sub}</span></div> : <span className="text-grey-500">—</span>}</div>
+        <div className="mt-2">
+          <span className="inline-flex items-center gap-1">
+            <button type="button" className={clsx('btn h-9 px-3 text-sm whitespace-nowrap', a.primary ? 'btn-p' : 'btn-w')} onClick={h.onNext}>{a.next}</button>
+            <button type="button" className="iconbtn !w-9 !h-9 !rounded-lg" aria-label="More actions for this application" aria-haspopup="menu" aria-expanded="false" onClick={h.onMore}><Icon name="v:kebab" size={18} /></button>
+          </span>
+        </div>
+      </>
+    ) },
+    { name: 'School', body: <>{Object.entries(d.school).map(([l, v]) => <PvRow key={l} label={l}>{v}</PvRow>)}</> },
+    { name: 'Notes', count: d.notes.notes.length, body: <SideProfileNotes {...d.notes} /> },
+    { name: 'Logs', body: <>{d.logs.map(([t, w], i) => <PvLogLine key={i} text={t} when={w} />)}</> },
   ];
 }

@@ -1,24 +1,8 @@
 // Page `SaApplications` — one component per state; ../routes.ts says which one each route renders.
-import { ListPage } from '@/components/templates/ListPage';
-import { Tabs } from '@/components/molecules/Tabs';
-import { ProgramChip } from '@/components/molecules/ProgramChip';
-import { TableToolbar } from '@/components/organisms/TableToolbar';
-import { PaxCard, FixturePageTable } from '@crm/shared/table/PaxCard';
-import { useFixtureTabs } from '@crm/shared/table/useTableFixture';
-import type { ResourceKey } from '@crm/data';
+import { ProgramTablePage } from '@crm/shared/table/ProgramTablePage';
+import { SA_CONTROLS } from '@crm/shared/table/controls';
 
-const f = 'sa_applications' satisfies ResourceKey;
-
-/** `#sa/applications` — `pgSaApps`: status tabs with counts, 25 sample students. */
-export const Default = () => {
-  const t = useFixtureTabs(f);
-  return (
-    <ListPage route="sa/applications" chips={<ProgramChip variant="toolbar" label="All programs" count={2400} />} dashboardToggle statsOpen={false}>
-      <PaxCard>
-        <Tabs tabs={t.items} value={t.active} />
-        <TableToolbar variant="list" addLabel="Add" />
-        <FixturePageTable fixture={f} />
-      </PaxCard>
-    </ListPage>
-  );
-};
+/** `#sa/applications` — `pgSaApps`: every student of the 8 programs (300 each, 2,400 in All programs); program switcher, status tabs with counts (Pending review = oldest first), search (name, code, email), paging, 4 stat cards with the status-bar toggle. */
+export const Default = () => (
+  <ProgramTablePage scope="sa" controls={SA_CONTROLS['applications']} route="sa/applications" resource="sa-applications" countKey="saApps" list saStatus searchPhone={false} />
+);

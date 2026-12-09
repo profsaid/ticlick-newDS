@@ -5,6 +5,7 @@ import { StatCardGroup } from '@/components/molecules/StatCard';
 import { Toast } from '@/components/molecules/Toast';
 import { TableToolbar } from '@/components/organisms/TableToolbar';
 import { DataTable } from '@/components/organisms/DataTable';
+import { Tabs } from '@/components/molecules/Tabs';
 import { PaxCard, FixturePageTable } from './PaxCard';
 import { LOADING_COLUMNS } from './useTableFixture';
 import { LoadError } from '@crm/shared/states/LoadError';
@@ -15,6 +16,7 @@ import { useTableControls, type ControlsSpec } from './useTableControls';
 
 type Cell = Record<string, unknown>;
 const txt = (c: Cell | undefined) => String(c?.name ?? c?.t ?? c?.v ?? '').toLowerCase();
+const SA_TABS = ['All', 'Pending review', 'Preparing', 'Submitted', 'Offer received', 'Offer accepted', 'Confirmed', 'Enrolled', 'Closed'];
 export const programSlug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /** The prototype's search on the participant tables (`paxRows`): name, code, email and phone. */
@@ -37,7 +39,7 @@ export const countStatuses = (fx: TableFixture, label: string): Record<string, n
  * A Cultural Exchange page that is one participant table per program (`paxPage`: Placements, Documents): the program switcher in the status bar, search,
  * and the program's every row read from `<resource>__<program>`. Changing the program loads that program's file and starts on page 1 with an empty search.
  */
-export function ProgramTablePage({ route, resource, countKey, controls, list, statusLabel, statCards, searchPhone = true, scope = 'ce', docStats, legend, showAdd }: {
+export function ProgramTablePage({ route, resource, countKey, controls, list, statusLabel, statCards, searchPhone = true, scope = 'ce', docStats, legend, showAdd, saStatus }: {
   route: string; resource: string; countKey: string;
   /** What the Filter panel and the Group by menu offer. */
   controls: ControlsSpec;
@@ -53,6 +55,8 @@ export function ProgramTablePage({ route, resource, countKey, controls, list, st
   docStats?: boolean;
   /** Study Abroad Documents: the "Required by the program" key under the toolbar. */
   legend?: boolean;
+  /** Study Abroad Applications: the status tabs (ids per tab come with the file as `tabs`) and the four stat cards (`stats`), as `pgSaApps`. */
+  saStatus?: boolean;
   /** Overrides the toolbar's Add button (default: only on the list pages). */
   showAdd?: boolean;
 }) {
@@ -60,14 +64,25 @@ export function ProgramTablePage({ route, resource, countKey, controls, list, st
   const [toast, setToast] = useState<string | null>(null);
   const [query, setQueryRaw] = useState('');
   const [page, setPage] = useState(1);
+  const [tab, setTab] = useState('All');
   const [statsOpen, setStatsOpen] = useState(false);
   const [statsTouched, setStatsTouched] = useState(false) /* Documents opens with its stat cards showing (`S.collapsed` is unset); the toggle then closes them */;
   const setQuery = (q: string) => { setQueryRaw(q); setPage(1); } /* a new search starts on page 1, as the prototype does */;
   const file = useResource(`${resource}__${programSlug(program)}` as ResourceKey);
   const data = file.data as unknown as TableFixture | undefined;
-  const fixture = useMemo(() => (data ? matchingParticipants(data, query, searchPhone) : undefined), [data, query, searchPhone]);
+  const tabIds = (data as unknown as { tabs?: Record<string, string[]> } | undefined)?.tabs;
+  const byTab = useMemo(() => {
+    if (!data || !saStatus || !tabIds || tab === 'All' || !tabIds[tab]) return data;
+    const by = new Map(data.rows.map((r) => [r.id, r]));
+    return { ...data, rows: tabIds[tab].map((id) => by.get(id)).filter(Boolean) } as unknown as TableFixture;
+  }, [data, saStatus, tabIds, tab]);
+  const fixture = useMemo(() => (byTab ? matchingParticipants(byTab, query, searchPhone) : undefined), [byTab, query, searchPhone]);
   const ctl = useTableControls(data, controls);
   const stats = useMemo(() => {
+    if (data && saStatus) {
+      const st = (data as unknown as { stats?: number[] }).stats ?? [];
+      return <StatCardGroup items={[['Pending review', 'STUDENTS'], ['School applications', 'OPEN'], ['Offers waiting', 'APPLICATIONS'], ['Enrolled', 'STUDENTS']].map(([label, unit], i) => ({ label, value: String(st[i] ?? 0), unit }))} />;
+    }
     if (data && docStats) {
       const n: Record<string, number> = {};
       data.cols.forEach((c, i) => { if (!String((c as { dot?: string }).dot).includes('secondary')) return; for (const r of data.rows) { const m = /: (.+?)\. Show/.exec(String((r.cells[i] as Cell | undefined)?.a ?? '')); if (m) n[m[1]] = (n[m[1]] ?? 0) + 1; } });
@@ -76,13 +91,15 @@ export function ProgramTablePage({ route, resource, countKey, controls, list, st
     if (!data || !statCards || !statusLabel) return undefined;
     const n = countStatuses(data, statusLabel);
     return <StatCardGroup items={statCards.map(([label, v]) => ({ label, value: String(n[v] ?? 0), unit: 'APPLICATIONS' }))} />;
-  }, [data, statCards, statusLabel, docStats]);
+  }, [data, statCards, statusLabel, docStats, saStatus]);
   return (
     <ListPage route={route} stats={stats} statsOpen={docStats ? statsOpen || !statsTouched : statsOpen} onToggleStats={() => { if (docStats && !statsTouched) { setStatsTouched(true); setStatsOpen(false); } else setStatsOpen((o) => !o); }} dashboardToggle={list} chips={<ProgramSwitcher programs={programs} value={program} counts={counts} defaultProgram={defaultProgram} onDefaultChange={setDefault} onApplied={setToast}
       onChange={(p) => { setProgram(p); setPage(1); setQueryRaw(''); ctl.reset(); }} />}>
       <PaxCard>
         <TableToolbar variant={list ? 'list' : 'participants'} addLabel={list ? 'Add' : ''} showAdd={showAdd ?? !!list} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} {...ctl.toolbar} />
+        {saStatus ? <Tabs tabs={SA_TABS.map((t) => ({ label: t, count: t === 'All' ? data?.rows.length : tabIds?.[t]?.length }))} value={tab} onChange={(t) => { setTab(t); setPage(1); }} /> : null}
         {legend ? <div className="flex items-center gap-4 text-xs text-grey-600 px-6 pt-1 pb-3"><span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-secondary-1000"></span>Required by the program</span></div> : null}
+        {saStatus && tab !== 'All' ? <div className="px-6 pb-2 -mt-1 text-sm text-grey-600">{tab === 'Pending review' ? 'Students waiting for the agency to review their application · oldest first' : <>Showing students with a school application in <b className="font-medium text-grey-900">{tab}</b> · only those applications are listed</>}</div> : null}
         {file.isError ? <LoadError what="this table" table onRetry={() => void file.refetch()} />
           : fixture ? <FixturePageTable key={program} fixture={fixture} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} />
           : <DataTable variant="page" loading columns={LOADING_COLUMNS} rows={[]} />}

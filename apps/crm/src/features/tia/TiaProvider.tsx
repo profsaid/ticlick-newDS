@@ -58,7 +58,7 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
   const navigate = useNavigate();
   const route = useLocation().pathname.replace(/^\/+/, '');
   const qc = useQueryClient();
-  const leadsQ = useResource('sample__leads');
+  const leadsQ = useResource('leads');
   const fuQ = useResource('sample__followups');
   const progQ = useResource('sample__programs');
   const saQ = useResource('sa_programs');
@@ -227,12 +227,12 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
   };
 
   /* ---------------- data writes (through the query cache; Undo restores the old rows) */
-  const write = <T,>(resource: 'sample__leads' | 'sample__followups', fn: (rows: T[]) => T[]) => {
+  const write = <T,>(resource: 'leads' | 'sample__followups', fn: (rows: T[]) => T[]) => {
     const key = resourceKey(resource);
     qc.setQueryDefaults(key, { staleTime: Infinity }); // a write stays until a real mutation + refetch exists
     qc.setQueryData<T[]>(key, (old) => fn(old ?? []));
   };
-  const writeLeads = (fn: (r: LeadRow[]) => LeadRow[]) => write<LeadRow>('sample__leads', fn);
+  const writeLeads = (fn: (r: LeadRow[]) => LeadRow[]) => write<LeadRow>('leads', fn);
   const writeFu = (fn: (r: FollowRow[]) => FollowRow[]) => write<FollowRow>('sample__followups', fn);
 
   /* ---------------- navigation + page reactions */

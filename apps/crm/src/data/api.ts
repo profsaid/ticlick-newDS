@@ -1,8 +1,8 @@
 import { createContext, useContext } from 'react';
-import type { RESOURCES, ResourceKey } from '@ticlick/mocks';
+import type { LAZY, RESOURCES, ResourceKey } from '@ticlick/mocks';
 
 /** What a resource returns. Today: the shape of its sample file in packages/mocks/data. A real backend keeps the same contract. */
-export type ResourceData<K extends ResourceKey> = (typeof RESOURCES)[K];
+export type ResourceData<K extends ResourceKey> = K extends keyof typeof RESOURCES ? (typeof RESOURCES)[K] : K extends keyof typeof LAZY ? unknown[] : never;
 
 /** The only door between the screens and the data. Screens call hooks (useResource …); hooks call this; nothing else reads packages/mocks. */
 export interface TiclickApi {

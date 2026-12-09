@@ -14,6 +14,7 @@ import { LOADING_COLUMNS } from '@crm/shared/table/useTableFixture';
 import { LoadError } from '@crm/shared/states/LoadError';
 import type { TableFixture } from '@crm/shared/table/cells';
 import { useResource, type ResourceKey } from '@crm/data';
+import { ParticipantPeek } from '@crm/shared/profile/ParticipantPeek';
 import { useProgram } from '@crm/shared/program/useProgram';
 import { useTableControls } from '@crm/shared/table/useTableControls';
 import { CONTROLS } from '@crm/shared/table/controls';
@@ -46,6 +47,7 @@ const Page = ({ view: first }: { view: TrackerView }) => {
   const [undo, setUndo] = useState<(() => void) | null>(null);
   const [view, setView] = useState<TrackerView>(first);
   const [stage, setStage] = useState('Profile');
+  const [open, setOpen] = useState<string | null>(null);
   const [layout, setLayout] = useState<'table' | 'kanban'>('table');
   const [shown, setShown] = useState<Record<string, number>>({});
   const [hidden, setHidden] = useState<string[]>([]);
@@ -93,23 +95,24 @@ const Page = ({ view: first }: { view: TrackerView }) => {
   const count = (label: string) => Number(data?.tabs.find((t) => t.t === label)?.n.replace(/,/g, '') ?? 0);
   const fixture = useMemo(() => (data?.views[key] ? matching(data.views[key], query) : undefined), [data, key, query]);
   const ctl = useTableControls(data?.views[key], CONTROLS.tracker);
-  const go = (v: TrackerView, s = stage, st = status) => { ctl.reset(); setView(v); setStage(s); setStatus(st); setPage(1); };
+  const go = (v: TrackerView, s = stage, st = status) => { setOpen(null); ctl.reset(); setView(v); setStage(s); setStatus(st); setPage(1); };
   return (
     <ListPage route="tracker" chips={<ProgramSwitcher programs={programs} value={program} counts={counts} defaultProgram={defaultProgram} onDefaultChange={setDefault} onApplied={(m) => { setUndo(null); setToast(m); }}
-      onChange={(p) => { setProgram(p); setPage(1); setQueryRaw(''); ctl.reset(); }} />}>
+      onChange={(p) => { setOpen(null); setProgram(p); setPage(1); setQueryRaw(''); ctl.reset(); }} />}>
       <PaxCard>
         {layout === 'kanban' ? null : <TrackerStatusTabs stages={STAGES.map((s) => ({ stage: s, count: count(s) }))} stage={stage} view={view}
           counts={{ Completed: count('Completed'), Exited: count('Exited'), Archived: count('Archived') }}
           onStageChange={(s) => go('Active', s)} onViewChange={(v) => go(v, 'Profile', v)} />}
         <TableToolbar variant="participants" layout={layout} onLayoutChange={setLayout} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} {...ctl.toolbar} extra={<button type="button" className="btn btn-p h-10 px-4" aria-label="Add"><Icon name="v:plus" size={18} />Add</button>} />
         {layout === 'kanban' ? <KanbanBoard columns={columns}
-            onColumnAction={onColumn} onMoveCard={onMoveCard} onExpand={(st) => setHidden((h) => h.filter((x) => x !== st))}
+            onColumnAction={onColumn} onMoveCard={onMoveCard} onOpenCard={(_st, code) => { const c = (board.data as unknown as KanbanFile | undefined)?.cards.find((x) => x.code === code); if (c) setOpen(c.id); }} onExpand={(st) => setHidden((h) => h.filter((x) => x !== st))}
             onShowMore={(st) => setShown((m) => ({ ...m, [st]: (m[st] ?? PAGE) + PAGE }))} />
           : file.isError ? <LoadError what="this table" table onRetry={() => void file.refetch()} />
-          : fixture ? <FixturePageTable key={key} bulkTable="ceTrack" fixture={fixture} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} />
+          : fixture ? <FixturePageTable key={key} bulkTable="ceTrack" onRowClick={(r: { id: string }) => setOpen(r.id)} fixture={fixture} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} />
           : <DataTable variant="page" loading columns={LOADING_COLUMNS} rows={[]} />}
       </PaxCard>
       {ctl.overlays}
+      {open ? <ParticipantPeek program={program} id={open} ids={layout === 'kanban' ? (board.data as unknown as KanbanFile | undefined)?.cards.map((c) => c.id) ?? [] : fixture?.rows.map((r) => String(r.id)) ?? []} onChange={setOpen} onClose={() => setOpen(null)} /> : null}
       {ask ? <ConfirmDialog title={`Move ${ask.name} to ${ask.to}?`} confirmLabel="Move anyway" onCancel={() => setAsk(null)} onConfirm={() => { doMove(ask.code, ask.name, ask.to); setAsk(null); }}>
         <p className="text-sm mb-3">{ask.missing.length} step{ask.missing.length > 1 ? 's are' : ' is'} not complete yet. The participant can still be moved — the steps stay open in their stage.</p>
         <ul className="flex flex-col gap-2">{ask.missing.map(([s, x]) => <li key={s + x} className="flex items-center gap-2 text-sm"><span className="w-5 h-5 rounded-full border-2 border-grey-300" /><span className="text-grey-1000">{x}</span><span className="pill !h-6 !px-2 !text-[11px] bg-primary-100 text-primary-1000 ml-auto">{s}</span></li>)}</ul>

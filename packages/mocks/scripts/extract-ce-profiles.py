@@ -14,7 +14,7 @@ JS = r"""p=>{const N=['Main Info','Application','Stages','Documents','Resume','P
  return S.T.ceTrack.filter(r=>r.program===p).map(r=>{
   const c={};for(const n of N){const h=pvSec(n,r,'pax');c[n]={t:T(h),r:rowsOf(h)}}
   pxNotes(r);const nx=nextFu(r);
-  return {id:r.id,name:r.name,code:r.code,email:r.email,phone:r.phone,assigned:r.assigned||'',partner:r.partner||'',program:r.program,stage:r.stage,pstat:pstOf(r),exit:r.exit||null,arch:!!r.arch,wreq:r.wreq||null,
+  return {id:r.id,name:r.name,code:r.code,email:r.email,phone:r.phone,assigned:r.assigned||'',partner:r.partner||'',program:r.program,stage:r.stage,pstat:pstOf(r),exit:r.exit||null,arch:!!r.arch,wreq:r.wreq||null,done:r.done||null,
    dob:r.dob||'',start:r.start||'',end:r.end||'',dst:(typeof dateSt==='function'?dateSt(r):''),
    notes:r.notes.map(n=>({t:n.t,by:n.by,at:n.at,role:n.role||undefined,sys:n.sys||undefined,fu:n.fu?{date:n.fu.date,channel:n.fu.ch,state:fuStat(n.fu)}:undefined})),
    next:nx?{date:nx.fu.date,channel:nx.fu.ch,state:fuStat(nx.fu)}:null, c}})}"""
@@ -72,7 +72,7 @@ with sync_playwright() as p:
     for prog in pg.evaluate("()=>EXP"):
         rows = pg.evaluate(JS, prog); res = {}
         for r in rows:
-            res[r["id"]] = {"h": {k: r[k] for k in ("name", "code", "email", "phone", "assigned", "partner", "program", "stage", "pstat", "exit", "arch", "wreq")}, "c": build(r)}
+            res[r["id"]] = {"h": {k: r[k] for k in ("name", "code", "email", "phone", "assigned", "partner", "program", "stage", "pstat", "exit", "arch", "wreq", "done")}, "c": build(r)}
         f = repo / f"packages/mocks/data/ce-profiles__{slug(prog)}.json"
         f.write_text(json.dumps({"program": prog, "rows": res}, separators=(",", ":"), ensure_ascii=False))
         bad = [i for i, v in res.items() if v["c"]["payments"].get("raw")]

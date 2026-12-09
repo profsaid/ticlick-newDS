@@ -18,6 +18,7 @@ import { DocumentCell, type DocumentStatus } from '@/components/organisms/DataTa
 import { ParticipantStatusCell } from '@/components/organisms/DataTable/cells/ParticipantStatusCell';
 import { ParticipantActionsCell } from '@/components/organisms/DataTable/cells/ParticipantActionsCell';
 import { EXIT_REASONS, type ExitRecord, type ProgramStatus } from '@/components/molecules/ParticipantStatusTag';
+import { SaTogCell } from './SaTogCell';
 import { FitList } from '@/components/organisms/DataTable/FitList';
 import type { DataTableColumn, TableRow } from '@/components/organisms/DataTable';
 
@@ -147,7 +148,7 @@ export function renderCell(c: CellDesc): ReactNode {
     case 'school': return <SchoolCell school={c.name} city={String(c.city)} />;
     case 'next': return <span className="inline-flex items-center gap-1"><Button size="40" className="!text-sm whitespace-nowrap">{c.t}</Button><IconButton icon="v:kebab" iconSize={18} aria-label="More actions for this application" size="36" radius="lg" /></span>;
     case 'appt': { const st: AppointmentState = /yellow|C27803/i.test(c.color) ? 'pending' : /green|0E9F6E/i.test(c.color) ? 'confirmed' : /red|E02424/i.test(c.color) ? 'declined' : 'none'; return <AppointmentCell date={c.t} state={(({ 'Pending Schedule': 'pending', 'Confirmed Schedule': 'confirmed', 'Declined Schedule': 'declined', 'No Show': 'none' }) as Record<string, AppointmentState>)[c.tip] ?? st} />; }
-    case 'satog': return <span className="inline-flex items-center gap-2 min-w-0"><IconButton icon="v:chevR" iconSize={16} aria-label={c.name} size="32" radius="lg" className="shrink-0" /><div className="leading-tight min-w-0"><span className="cell text-grey-900">{c.a}</span><span className={c.cb}>{c.b}</span></div></span>;
+    case 'satog': return <SaTogCell c={c} />;
     default: return <span className="cell">{c.t}</span>;
   }
 }

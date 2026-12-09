@@ -15,6 +15,7 @@ import documents from '../data/documents.json';
 import followups from '../data/followups.json';
 import host_companies from '../data/host-companies.json';
 import placements from '../data/placements.json';
+import program_counts from '../data/program-counts.json';
 import programs from '../data/programs.json';
 import reminder_templates from '../data/reminder-templates.json';
 import reminders__all_reminders from '../data/reminders__all-reminders.json';
@@ -58,6 +59,7 @@ export const RESOURCES = {
   'followups': followups,
   'host-companies': host_companies,
   'placements': placements,
+  'program-counts': program_counts,
   'programs': programs,
   'reminder-templates': reminder_templates,
   'reminders__all-reminders': reminders__all_reminders,

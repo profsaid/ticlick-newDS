@@ -2,7 +2,8 @@
 import { useMemo, useState } from 'react';
 import { ListPage } from '@/components/templates/ListPage';
 import { Icon } from '@/components/atoms/Icon';
-import { ProgramChip } from '@/components/molecules/ProgramChip';
+import { ProgramSwitcher } from '@/components/molecules/ProgramSwitcher';
+import { Toast } from '@/components/molecules/Toast';
 import { TableToolbar } from '@/components/organisms/TableToolbar';
 import { TrackerStatusTabs, type TrackerView } from '@/components/organisms/TrackerStatusTabs';
 import { DataTable } from '@/components/organisms/DataTable';
@@ -11,6 +12,7 @@ import { LOADING_COLUMNS } from '@crm/shared/table/useTableFixture';
 import { LoadError } from '@crm/shared/states/LoadError';
 import type { TableFixture } from '@crm/shared/table/cells';
 import { useResource, type ResourceKey } from '@crm/data';
+import { useProgram } from '@crm/shared/program/useProgram';
 
 /** The prototype's `EX_STG`: the stage tabs of a Cultural Exchange program. */
 const STAGES = ['Profile', 'Ticket', 'Interview', 'Visa', 'Travel'];
@@ -29,7 +31,9 @@ const matching = (fx: TableFixture, query: string): TableFixture => {
   return { ...fx, rows: fx.rows.filter((r) => [txt(r.cells[0]), String((r.cells[0] as Cell).sub ?? '').toLowerCase(), txt(r.cells[1]), txt(r.cells[2])].some((v) => v.includes(q))) } as TableFixture;
 };
 
-const Page = ({ view: first, program = 'Travel in Turkey' }: { view: TrackerView; program?: string }) => {
+const Page = ({ view: first }: { view: TrackerView }) => {
+  const { programs, program, counts, defaultProgram, setProgram, setDefault } = useProgram('ce', 'ceTrack');
+  const [toast, setToast] = useState<string | null>(null);
   const [view, setView] = useState<TrackerView>(first);
   const [stage, setStage] = useState('Profile');
   const [status, setStatus] = useState<(typeof STATUS_VIEWS)[number]>(first === 'Active' ? 'Completed' : first);
@@ -41,10 +45,10 @@ const Page = ({ view: first, program = 'Travel in Turkey' }: { view: TrackerView
   const key = view === 'Active' ? stage : status;
   const count = (label: string) => Number(data?.tabs.find((t) => t.t === label)?.n.replace(/,/g, '') ?? 0);
   const fixture = useMemo(() => (data?.views[key] ? matching(data.views[key], query) : undefined), [data, key, query]);
-  const total = STAGES.reduce((n, s) => n + count(s), 0);
   const go = (v: TrackerView, s = stage, st = status) => { setView(v); setStage(s); setStatus(st); setPage(1); };
   return (
-    <ListPage route="tracker" chips={<ProgramChip variant="toolbar" label={program} count={total || 300} />}>
+    <ListPage route="tracker" chips={<ProgramSwitcher programs={programs} value={program} counts={counts} defaultProgram={defaultProgram} onDefaultChange={setDefault} onApplied={setToast}
+      onChange={(p) => { setProgram(p); setPage(1); setQueryRaw(''); }} />}>
       <PaxCard>
         <TrackerStatusTabs stages={STAGES.map((s) => ({ stage: s, count: count(s) }))} stage={stage} view={view}
           counts={{ Completed: count('Completed'), Exited: count('Exited'), Archived: count('Archived') }}
@@ -54,6 +58,7 @@ const Page = ({ view: first, program = 'Travel in Turkey' }: { view: TrackerView
           : fixture ? <FixturePageTable key={key} fixture={fixture} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} />
           : <DataTable variant="page" loading columns={LOADING_COLUMNS} rows={[]} />}
       </PaxCard>
+      {toast ? <Toast message={toast} open autoClose onClose={() => setToast(null)} /> : null}
     </ListPage>
   );
 };

@@ -10,6 +10,9 @@ import { FOLLOWUP_COLUMNS, type FollowRow } from '@/components/organisms/DataTab
 import type { DataTableColumn } from '@/components/organisms/DataTable';
 import { ResourceDataTable } from '@crm/shared/table/ResourceDataTable';
 import { useResource } from '@crm/data';
+import { useRecordControls } from '@crm/shared/table/useRecordControls';
+import { FOLLOWUPS_CONTROLS } from '@crm/shared/table/controls';
+import { isoOfText } from '@crm/shared/table/cells';
 
 /** A follow-up of the prototype's table: the columns' fields plus what the tabs and the sort need. */
 type FollowFull = FollowRow & { ref: string; resolved: boolean; resolvedBy: string; resolvedAt: string; resolvedAtIso: string; fdateIso: string };
@@ -31,7 +34,9 @@ const isoOf = (d: string) => { const [day, mon, year] = d.split(' '); return `${
 /** Columns of the tab: Resolved has no Follow-up Status and ends with Resolved By and Resolved At (prototype `pgFollow`). */
 function columnsFor(tab: Tab): DataTableColumn<FollowFull>[] {
   const base = (FOLLOWUP_COLUMNS as unknown as DataTableColumn<FollowFull>[]).map((c) =>
-    c.key === 'fdate' || c.key === 'created' || c.key === 'upd' ? { ...c, sortValue: (r: FollowFull) => isoOf(String(r[c.key as 'fdate' | 'created' | 'upd'])) } : c);
+    c.key === 'fdate' || c.key === 'created' || c.key === 'upd' ? { ...c, sortValue: (r: FollowFull) => isoOf(String(r[c.key as 'fdate' | 'created' | 'upd'])), filter: { kind: 'date' as const, date: (r: FollowFull) => isoOfText(String(r[c.key as 'fdate' | 'created' | 'upd'])) } }
+    : c.key === 'lbl' ? { ...c, filter: { kind: 'choice' as const, values: (r: FollowFull) => r.labels } }
+    : c.key === 'ln' ? { ...c, filter: { kind: 'notes' as const, dates: (r: FollowFull) => (r.lnLatest ? [r.lnLatest.at] : []), count: (r: FollowFull) => r.ln } } : c);
   if (tab === 'Unresolved') return base;
   const at = base.findIndex((c) => c.key === 'act');
   const extra: DataTableColumn<FollowFull>[] = [
@@ -52,6 +57,7 @@ const Page = ({ first = 'Unresolved' }: { first?: Tab }) => {
   const setQuery = (q: string) => { setQueryRaw(q); setPage(1); };
   const select = useCallback(followsIn(tab, query), [tab, query]);
   const columns = useMemo(() => columnsFor(tab), [tab]);
+  const ctl = useRecordControls<FollowFull>(rows, columns, FOLLOWUPS_CONTROLS);
   const shown = rows.length ? n : { Unresolved: 700, Resolved: 100 };
   return (
     <ListPage
@@ -61,8 +67,9 @@ const Page = ({ first = 'Unresolved' }: { first?: Tab }) => {
       tabs={<Tabs value="leads/follow-ups" tabs={[{ label: 'Leads', value: 'leads', count: '1385' }, { label: 'Follow-ups', value: 'leads/follow-ups', count: shown.Unresolved + shown.Resolved }]}><PillTabs variant="chip" value={tab} onChange={(v) => setTab(v as Tab)} tabs={[{ label: 'Unresolved', count: shown.Unresolved }, { label: 'Resolved', count: shown.Resolved }]} /></Tabs>}
     >
       <Card className="mt-4 overflow-hidden">
-        <TableToolbar variant="leads" showAdd={false} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} />
-        <ResourceDataTable<FollowFull> key={tab} resource="followups" select={select} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} variant="page" columns={columns} />
+        <TableToolbar variant="leads" showAdd={false} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} {...ctl.toolbar} />
+        <ResourceDataTable<FollowFull> key={tab} resource="followups" select={select} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} variant="page" columns={columns} {...ctl.tableProps} />
+        {ctl.overlays}
       </Card>
     </ListPage>
   );

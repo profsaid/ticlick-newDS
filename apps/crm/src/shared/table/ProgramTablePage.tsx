@@ -11,6 +11,7 @@ import { LoadError } from '@crm/shared/states/LoadError';
 import { useProgram } from '@crm/shared/program/useProgram';
 import { useResource, type ResourceKey } from '@crm/data';
 import type { TableFixture } from './cells';
+import { useTableControls, type ControlsSpec } from './useTableControls';
 
 type Cell = Record<string, unknown>;
 const txt = (c: Cell | undefined) => String(c?.name ?? c?.t ?? c?.v ?? '').toLowerCase();
@@ -36,8 +37,10 @@ export const countStatuses = (fx: TableFixture, label: string): Record<string, n
  * A Cultural Exchange page that is one participant table per program (`paxPage`: Placements, Documents): the program switcher in the status bar, search,
  * and the program's every row read from `<resource>__<program>`. Changing the program loads that program's file and starts on page 1 with an empty search.
  */
-export function ProgramTablePage({ route, resource, countKey, list, statusLabel, statCards, searchPhone = true }: {
+export function ProgramTablePage({ route, resource, countKey, controls, list, statusLabel, statCards, searchPhone = true }: {
   route: string; resource: string; countKey: string;
+  /** What the Filter panel and the Group by menu offer. */
+  controls: ControlsSpec;
   /** The Applications pages: list toolbar with Add, dashboard toggle in the status bar (the participants toolbar otherwise). */
   list?: boolean;
   /** Applications only: the status column and the four stat cards [label, status value] shown when the dashboard toggle is on. */
@@ -54,6 +57,7 @@ export function ProgramTablePage({ route, resource, countKey, list, statusLabel,
   const file = useResource(`${resource}__${programSlug(program)}` as ResourceKey);
   const data = file.data as unknown as TableFixture | undefined;
   const fixture = useMemo(() => (data ? matchingParticipants(data, query, searchPhone) : undefined), [data, query, searchPhone]);
+  const ctl = useTableControls(data, controls);
   const stats = useMemo(() => {
     if (!data || !statCards || !statusLabel) return undefined;
     const n = countStatuses(data, statusLabel);
@@ -61,13 +65,14 @@ export function ProgramTablePage({ route, resource, countKey, list, statusLabel,
   }, [data, statCards, statusLabel]);
   return (
     <ListPage route={route} stats={stats} statsOpen={statsOpen} onToggleStats={() => setStatsOpen((o) => !o)} dashboardToggle={list} chips={<ProgramSwitcher programs={programs} value={program} counts={counts} defaultProgram={defaultProgram} onDefaultChange={setDefault} onApplied={setToast}
-      onChange={(p) => { setProgram(p); setPage(1); setQueryRaw(''); }} />}>
+      onChange={(p) => { setProgram(p); setPage(1); setQueryRaw(''); ctl.reset(); }} />}>
       <PaxCard>
-        <TableToolbar variant={list ? 'list' : 'participants'} addLabel={list ? 'Add' : ''} showAdd={!!list} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} />
+        <TableToolbar variant={list ? 'list' : 'participants'} addLabel={list ? 'Add' : ''} showAdd={!!list} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} {...ctl.toolbar} />
         {file.isError ? <LoadError what="this table" table onRetry={() => void file.refetch()} />
-          : fixture ? <FixturePageTable key={program} fixture={fixture} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} />
+          : fixture ? <FixturePageTable key={program} fixture={fixture} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} />
           : <DataTable variant="page" loading columns={LOADING_COLUMNS} rows={[]} />}
       </PaxCard>
+      {ctl.overlays}
       {toast ? <Toast message={toast} open autoClose onClose={() => setToast(null)} /> : null}
     </ListPage>
   );

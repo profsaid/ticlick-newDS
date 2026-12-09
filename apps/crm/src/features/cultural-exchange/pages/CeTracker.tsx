@@ -13,6 +13,8 @@ import { LoadError } from '@crm/shared/states/LoadError';
 import type { TableFixture } from '@crm/shared/table/cells';
 import { useResource, type ResourceKey } from '@crm/data';
 import { useProgram } from '@crm/shared/program/useProgram';
+import { useTableControls } from '@crm/shared/table/useTableControls';
+import { CONTROLS } from '@crm/shared/table/controls';
 
 /** The prototype's `EX_STG`: the stage tabs of a Cultural Exchange program. */
 const STAGES = ['Profile', 'Ticket', 'Interview', 'Visa', 'Travel'];
@@ -45,19 +47,21 @@ const Page = ({ view: first }: { view: TrackerView }) => {
   const key = view === 'Active' ? stage : status;
   const count = (label: string) => Number(data?.tabs.find((t) => t.t === label)?.n.replace(/,/g, '') ?? 0);
   const fixture = useMemo(() => (data?.views[key] ? matching(data.views[key], query) : undefined), [data, key, query]);
-  const go = (v: TrackerView, s = stage, st = status) => { setView(v); setStage(s); setStatus(st); setPage(1); };
+  const ctl = useTableControls(data?.views[key], CONTROLS.tracker);
+  const go = (v: TrackerView, s = stage, st = status) => { ctl.reset(); setView(v); setStage(s); setStatus(st); setPage(1); };
   return (
     <ListPage route="tracker" chips={<ProgramSwitcher programs={programs} value={program} counts={counts} defaultProgram={defaultProgram} onDefaultChange={setDefault} onApplied={setToast}
-      onChange={(p) => { setProgram(p); setPage(1); setQueryRaw(''); }} />}>
+      onChange={(p) => { setProgram(p); setPage(1); setQueryRaw(''); ctl.reset(); }} />}>
       <PaxCard>
         <TrackerStatusTabs stages={STAGES.map((s) => ({ stage: s, count: count(s) }))} stage={stage} view={view}
           counts={{ Completed: count('Completed'), Exited: count('Exited'), Archived: count('Archived') }}
           onStageChange={(s) => go('Active', s)} onViewChange={(v) => go(v, 'Profile', v)} />
-        <TableToolbar variant="participants" layout="table" query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} extra={<button type="button" className="btn btn-p h-10 px-4" aria-label="Add"><Icon name="v:plus" size={18} />Add</button>} />
+        <TableToolbar variant="participants" layout="table" query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} {...ctl.toolbar} extra={<button type="button" className="btn btn-p h-10 px-4" aria-label="Add"><Icon name="v:plus" size={18} />Add</button>} />
         {file.isError ? <LoadError what="this table" table onRetry={() => void file.refetch()} />
-          : fixture ? <FixturePageTable key={key} fixture={fixture} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} />
+          : fixture ? <FixturePageTable key={key} fixture={fixture} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} />
           : <DataTable variant="page" loading columns={LOADING_COLUMNS} rows={[]} />}
       </PaxCard>
+      {ctl.overlays}
       {toast ? <Toast message={toast} open autoClose onClose={() => setToast(null)} /> : null}
     </ListPage>
   );

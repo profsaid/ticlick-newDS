@@ -162,9 +162,34 @@ export function colIcon(c: FixtureCol): string | undefined {
   if (c.ico === 'gen') return /^photo/i.test(c.label) ? 'vx:gallery' : undefined;
   return c.ico.startsWith('tc-') ? `tc:${c.ico.slice(3)}` : `vx:${c.ico}`;
 }
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+/** ISO date (`2026-11-28`) of a cell text that starts with a date (`28 Nov 2026`, `30 May 2027 · 6:00 AM`), or `''`. */
+export const isoOfText = (t: string): string => {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(t.trim())) return t.trim();
+  const m = /^(\d{1,2}) (\w{3}) (\d{4})/.exec(t.trim());
+  const mon = m ? MON.indexOf(m[2]) + 1 : 0;
+  return m && mon ? `${m[3]}-${String(mon).padStart(2, '0')}-${m[1].padStart(2, '0')}` : '';
+};
+/** Plain text of one extracted cell (sort, column filter, Filter panel, Group by): the status word of an application / document / invoice cell, the person without initials, the date of a flight. */
+export function cellText(x: CellDesc | undefined): string {
+  if (!x) return '';
+  switch (x.k) {
+    case 'app': return /status (.+?) —/.exec(String(x.a))?.[1] ?? '';
+    case 'doc': return /^.+?: (.+?)\. Show/.exec(String(x.a))?.[1] ?? '';
+    case 'inv': return String(x.tip ?? '').split(' · ')[0];
+    case 'flight': return String(x.fl?.date ?? '');
+    case 'fc': { const v = x.v === '—' ? '' : String(x.v ?? ''); return x.fc === 'assigned' || x.fc === 'partner' ? v.replace(/^[A-Z]{1,2}\s/, '') : v; }
+    case 'pax': case 'who': return String(x.name ?? '');
+    default: return String(x.t ?? x.name ?? x.a ?? x.v ?? x.names ?? '');
+  }
+}
+
 export function fixtureColumns(f: TableFixture): DataTableColumn<FixtureTableRow>[] {
   return f.cols.map((c, i) => {
     const act = c.label === 'Actions';
+    const sample = f.rows.slice(0, 40).map((r) => cellText(r.cells[i])).filter(Boolean);
+    const isDate = !act && i > 0 && sample.length > 0 && sample.every((t) => !!isoOfText(t));
+    const isNotes = !act && f.rows[0]?.cells[i]?.k === 'notes';
     return {
       key: act ? 'act' : `c${i}`,
       label: c.dot ? <span className="inline-flex items-center gap-1.5"><span className={c.dot} />{c.label}</span> : c.label,
@@ -172,9 +197,10 @@ export function fixtureColumns(f: TableFixture): DataTableColumn<FixtureTableRow
       icon: colIcon(c),
       width: c.w,
       sortable: c.sort,
-      filter: i === 0 ? false : undefined,
+      filter: i === 0 ? false : isDate ? { kind: 'date', date: (r: FixtureTableRow) => isoOfText(cellText(r.cells[i])) }
+        : isNotes ? { kind: 'notes', dates: () => [], count: (r: FixtureTableRow) => parseInt(String(r.cells[i]?.t ?? '0'), 10) || 0 } : undefined,
       render: (r: FixtureTableRow) => renderCell(r.cells[i]),
-      text: (r: FixtureTableRow) => { const x = r.cells[i]; return String(x.t ?? x.name ?? x.a ?? x.v ?? x.names ?? x.fl?.date ?? ''); },
+      text: (r: FixtureTableRow) => cellText(r.cells[i]),
     } as DataTableColumn<FixtureTableRow>;
   });
 }

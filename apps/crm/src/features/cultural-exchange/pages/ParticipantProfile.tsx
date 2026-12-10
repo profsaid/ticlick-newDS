@@ -15,6 +15,11 @@ import { PARTICIPANT_PROFILE_TABS } from '@/components/molecules/ProfileTabs';
 import type { ApplicationStatus } from '@/components/molecules/ApplicationStatusCell';
 import { ChannelActions, AddLabel, Assignee, InfoGrid, Initials, NextFollowUp, ProgramWithStatus } from '@/components/templates/ProfilePage/parts';
 import { useStatusFlow, type ProgramRecord } from '@crm/shared/status/useStatusFlow';
+import { useResource, type ResourceKey } from '@crm/data';
+import { useProgram } from '@crm/shared/program/useProgram';
+import { slugOf, usePaxRecord } from '@crm/shared/status/paxStatus';
+import { usePaxEdits } from '@crm/shared/status/paxEdits';
+import type { ParticipantCardsData } from '@/components/organisms/SideProfile/sections';
 
 const MAIN = { key: 'pmain', title: 'Main Information', fields: [
   { label: 'Full Name', value: 'Omar Khaled' }, { label: 'Email', value: 'omar.khaled@mail.com' }, { label: 'Phone Number', value: '+20 1044331656' }, { label: 'Whatsapp Number', value: '+20 1044331656' },
@@ -25,9 +30,13 @@ const NOTES = [
   { id: 'n2', author: 'Mohamed Saeed', at: '17 Nov 2026', text: 'Missing passport copy.' },
   { id: 'n3', author: 'Ahmad Al-Mashaikh', at: '9 Oct 2026', text: 'Prefers a program that starts in summer.' },
 ];
+/** What the full profile reads from a participant of `ce-profiles__<program>` (the row the prototype's `pgProfile` is built from). */
+export interface LiveProfile { id: string; code: string; email: string; phone: string; assigned: string; partner: string; c: ParticipantCardsData }
+const fmtDob = (d?: string) => (d ? new Date(`${d}T00:00`).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '—');
+const initialsOf = (n: string) => n.split(/\s+/).map((x) => x[0]).slice(0, 2).join('').toUpperCase();
 const PX0: ProgramRecord = { name: 'Omar Khaled', program: 'Travel in Turkey', stage: 'Profile', status: 'Active' };
 
-const Page = ({ initialTab = 'Application', record = PX0 }: { initialTab?: string; record?: ProgramRecord }) => {
+const Page = ({ initialTab = 'Application', record = PX0, live }: { initialTab?: string; record?: ProgramRecord; live?: LiveProfile }) => {
   const [tab, setTab] = useState(initialTab);
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const [notesTab, setNotesTab] = useState<'Notes' | 'Tasks'>('Notes');
@@ -47,7 +56,16 @@ const Page = ({ initialTab = 'Application', record = PX0 }: { initialTab?: strin
       withdrawalRequest={r.withdrawalRequest} onClose={() => setMenu(null)} onSelect={flow.onSelect}
       extra={menu.kebab ? [{ label: 'Edit participant', icon: 'v:edit' }, { label: 'Add label', icon: 'v:note' }] : undefined} />
   ) : null;
-  const sections = [MAIN, PERS].map((s) => ({ ...s, open: open[s.key] !== false }));
+  const edits = usePaxEdits(r.program)[live?.id ?? ''];
+  const assigned = live ? (edits?.assigned !== undefined ? edits.assigned : live.assigned) : 'Mohamed Saeed';
+  const partner = live ? (edits?.partner !== undefined ? edits.partner : live.partner) : 'Elif Campus German';
+  const code = live ? live.code : '#12699';
+  const stages = ['Profile', 'Ticket', 'Interview', 'Visa', 'Travel'];
+  const MAIN_ = live ? { ...MAIN, fields: [
+    { label: 'Full Name', value: r.name }, { label: 'Email', value: live.email }, { label: 'Phone Number', value: live.phone }, { label: 'Whatsapp Number', value: live.phone },
+    { label: 'Date of Birth', value: fmtDob(live.c.dob) }, { label: 'Gender', value: live.c.gender || '—' }, { label: 'English Level', value: live.c.english || '—' }] } : MAIN;
+  const appHead = live?.c.application ? { percent: live.c.application.percent, code: live.c.application.id, status: live.c.application.status } : { percent: 9, code: 'APP-2611000', status: appStatus };
+  const sections = [MAIN_, PERS].map((s) => ({ ...s, open: open[s.key] !== false }));
   const onToggle = (k: string, o: boolean) => setOpen({ ...open, [k]: o });
   const body = {
     Stages: <StagesTab />,
@@ -55,10 +73,10 @@ const Page = ({ initialTab = 'Application', record = PX0 }: { initialTab?: strin
     'Visa Info': <VisaInfoTab />,
     'Flights info': <FlightInfoTab />,
     'Notes & Tasks': <NotesTasksTab tab={notesTab} onTabChange={setNotesTab} notes={NOTES} tasks={[]} />,
-    'Main Info': <ApplicationTab layout="fields" hideHeader sections={[MAIN]} />,
+    'Main Info': <ApplicationTab layout="fields" hideHeader sections={[MAIN_]} />,
   }[tab] ?? (
     // Application, and the tabs whose content has no sample data in the app yet (Documents, Resume, Appointments, Payments, Activity Logs).
-    <ApplicationTab layout="fields" head={{ percent: 9, code: 'APP-2611000', status: appStatus }} sections={sections} onToggle={onToggle} />
+    <ApplicationTab layout="fields" head={appHead} sections={sections} onToggle={onToggle} />
   );
   void setAppStatus; // the head's status menu is the design-system DropdownMenu; wiring its pick to the record waits for the data layer's mutations
   return (
@@ -66,13 +84,13 @@ const Page = ({ initialTab = 'Application', record = PX0 }: { initialTab?: strin
       <ProfilePage
         route="profile"
         profile={{
-          backLabel: 'Back to Applications', avatar: <Initials text="OK" badge />,
-          name: <><span>{r.name}</span><span className="text-sm font-normal text-grey-600">#12699</span><button type="button" className="w-4 h-4 text-grey-600 hover:text-primary-1000" aria-label="Copy participant ID"><Icon name="vx:copy" size={16} /></button></>,
+          backLabel: 'Back to Applications', avatar: <Initials text={live ? initialsOf(r.name) : 'OK'} badge />,
+          name: <><span>{r.name}</span><span className="text-sm font-normal text-grey-600">{code}</span><button type="button" className="w-4 h-4 text-grey-600 hover:text-primary-1000" aria-label="Copy participant ID"><Icon name="vx:copy" size={16} /></button></>,
           sub: <ProgramWithStatus program={r.program} status={r.status} exit={r.exit} archived={r.archived} withdrawalRequested={!!r.withdrawalRequest}
             open={!!menu && !menu.kebab} onClick={(e) => setMenu(menu ? null : { anchor: e.currentTarget, kebab: false })} />,
           right: <ChannelActions skype lead={<AddLabel />} moreOpen={!!menu?.kebab} onMore={(a) => setMenu(menu ? null : { anchor: a, kebab: true })} />,
-          statusLabel: 'Current Stage', status: r.stage, stages: ['Profile', 'Ticket', 'Interview', 'Visa', 'Travel'], current: 0,
-          info: <InfoGrid items={[['v:user', 'Assigned to', <Assignee key="a" name="Mohamed Saeed" />], ['v:building', 'Partner', 'Elif Campus German'], ['v:calendar', 'Next Follow Up', <NextFollowUp key="n" date={nfuText} onClick={() => { setNfuDraft(nfu); setNfuErr(false); setNfuOpen(true); }} />], ['v:calendar', 'Start & End Date', '01 Jun 2027 : 30 Sep 2027']]}
+          statusLabel: 'Current Stage', status: r.stage, stages, current: Math.max(0, stages.indexOf(r.stage)),
+          info: <InfoGrid items={[['v:user', 'Assigned to', assigned ? <Assignee key="a" name={assigned} /> : 'Unassigned'], ['v:building', 'Partner', partner || '—'], ['v:calendar', 'Next Follow Up', <NextFollowUp key="n" date={nfuText} onClick={() => { setNfuDraft(nfu); setNfuErr(false); setNfuOpen(true); }} />], ['v:calendar', 'Start & End Date', live ? '—' : '01 Jun 2027 : 30 Sep 2027']]}
             last={<span className="pill !h-9 bg-secondary-100 text-secondary-1100 !text-sm shrink-0">Pending <Icon name="v:info" size={16} color="var(--c-secondary-1000)" /></span>} />,
           tabs: PARTICIPANT_PROFILE_TABS, tab, onTab: setTab,
           children: body,
@@ -94,8 +112,22 @@ const Page = ({ initialTab = 'Application', record = PX0 }: { initialTab?: strin
 export const Default = () => {
   /* `#profile/<id>?tab=<tab>`: a side-profile card opens the full profile on its tab (prototype `pvGo`) */
   const tab = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('tab');
-  return <Page key={tab ?? ''} initialTab={tab && (PARTICIPANT_PROFILE_TABS as readonly string[]).includes(tab) ? tab : 'Application'} />;
+  const id = window.location.hash.replace(/^#\/?/, '').split('?')[0].split('/')[1] ?? '';
+  const initialTab = tab && (PARTICIPANT_PROFILE_TABS as readonly string[]).includes(tab) ? tab : 'Application';
+  return id ? <Live id={id} initialTab={initialTab} /> : <Page key={tab ?? ''} initialTab={initialTab} />;
 };
+
+/** The profile of one participant (`#profile/<id>`): the record of the chosen program, like the prototype's `pgProfile` built from the row. Unknown ids show the story record. */
+function Live({ id, initialTab }: { id: string; initialTab: string }) {
+  const { program } = useProgram('ce');
+  const file = useResource(`ce-profiles__${slugOf(program)}` as ResourceKey);
+  const rec = (file.data as unknown as { rows: Record<string, { h: { name: string; code: string; email: string; phone: string; assigned: string; partner: string; program: string; stage: string; pstat: string; exit: ProgramRecord['exit'] | null; arch: boolean; wreq: ProgramRecord['withdrawalRequest'] | null; done?: ProgramRecord['done'] | null }; c: ParticipantCardsData }> } | undefined)?.rows[id];
+  const saved = usePaxRecord(program, id);
+  if (!rec) return file.isLoading ? null : <Page initialTab={initialTab} />;
+  const h = rec.h;
+  const base: ProgramRecord = { id, name: h.name, program: h.program, stage: h.stage, status: h.pstat as ProgramRecord['status'], exit: h.exit ?? undefined, done: h.done ?? undefined, archived: h.arch, withdrawalRequest: h.wreq ?? undefined };
+  return <Page key={`${program}|${id}`} initialTab={initialTab} record={saved ?? base} live={{ id, code: h.code, email: h.email, phone: h.phone, assigned: h.assigned, partner: h.partner, c: rec.c }} />;
+}
 /** Stages tab selected. */
 export const StagesTabSelected = () => <Page initialTab="Stages" />;
 /** Completed in this program. */

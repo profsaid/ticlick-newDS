@@ -2,6 +2,9 @@ import { useMemo, useState } from 'react';
 import { SideProfile } from '@/components/organisms/SideProfile';
 import { participantCards, type ParticipantCardsData } from '@/components/organisms/SideProfile/sections';
 import { useCopyToast } from './useCopyToast';
+import { PeekChat } from './PeekChat';
+import { useAssign } from './useAssign';
+import { profileHash } from './profileTab';
 import { useResource, type ResourceKey } from '@crm/data';
 
 /** `sa-profiles__apps` (`SA…`: Applications, Documents) and `sa-profiles__track` (`ST…`: Tracker) — `packages/mocks/scripts/extract-sa-profiles.py`: header fields and card data of every Study Abroad student record. */
@@ -25,16 +28,20 @@ function Panel({ rows, id, ids, onChange, onClose, onReview }: { rows: SaProfile
   const rec: Rec = rows[shown];
   const h = rec.h;
   const copy = useCopyToast();
+  const [chat, setChat] = useState(false) /* Send message: the chat panel beside the side profile */;
+  const asg = useAssign('sa', shown, h.assigned || null);
   const cards = useMemo(() => participantCards(rec.c, { onCopy: copy.onCopy, onOpenSchoolApplication: (u) => onReview?.(shown, u) }), [rec]); // eslint-disable-line react-hooks/exhaustive-deps
   const i = Math.max(0, ids.indexOf(id));
   return (
     <>
-      <SideProfile kind="participant" statusHidden name={h.name} code={h.code} email={h.email} phone={h.phone} assigned={h.assigned || null} partner={h.partner}
+      <SideProfile kind="participant" statusHidden name={h.name} code={h.code} email={h.email} phone={h.phone} assigned={asg.assigned} onAssignedChange={asg.onChange} partner={h.partner}
         participant={{ program: h.program, stage: h.stage }} schools={h.schools} schoolsSummary={h.summary.t ? { text: h.summary.t, cls: h.summary.cls } : undefined}
         leadOf={h.leadOf ?? undefined} programs={h.tags.length ? h.tags : undefined} currentProgramId={shown} onProgramSelect={(t) => { if (rows[t]) setAlt(t === id ? null : t); }}
         position={i + 1} total={ids.length} cards={cards}
         onNav={(d) => { const n = ids[i + d]; if (n) onChange(n); }} onClose={onClose}
-        onOpenFull={() => { window.location.hash = `#profile/${shown}`; }} onOpenCard={() => { window.location.hash = `#profile/${shown}`; }} onCopy={copy.onCopy} />
+        onOpenFull={() => { window.location.hash = `#profile/${shown}`; }} onOpenCard={(card) => { window.location.hash = profileHash(shown, card); }} onSendMessage={() => setChat((c) => !c)} chatOpen={chat} onCopy={copy.onCopy} />
+      {chat ? <PeekChat id={shown} name={h.name} assigned={h.assigned || undefined} onClose={() => setChat(false)} /> : null}
+      {asg.toast}
       {copy.toast}
     </>
   );

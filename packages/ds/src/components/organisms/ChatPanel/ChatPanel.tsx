@@ -68,6 +68,10 @@ export interface ChatPanelProps {
   onOptions?: () => void;
   onUnsnooze?: () => void;
   onUnclose?: () => void;
+  /** A template row of the Templates menu picked (its name). */
+  onTemplatePick?: (name: string) => void;
+  /** A row of the options menu picked: `close` / `unclose`. */
+  onOptionPick?: (id: 'close' | 'unclose') => void;
 }
 
 const SvChev = ({ rot }: { rot: number }) => <span style={{ display: 'inline-flex', transform: `rotate(${rot}deg)` }}><FgIcon name="down" size={16} /></span>;
@@ -89,7 +93,7 @@ const Sv = ({ d, size = 20 }: { d: ReactNode; size?: number }) => <svg width={si
  * Opens at the right edge, or beside the side profile (left of its 480 px).
  */
 export function ChatPanel({
-  name, channel = 'WhatsApp', handle, messages, starred, unread, snoozed, closed, otherAdmin, search, typing, menu, composer, inlineHeight, atEdge, onClose, onSearchToggle, onUnreadToggle, onStarToggle, onOptions, onUnsnooze, onUnclose,
+  name, channel = 'WhatsApp', handle, messages, starred, unread, snoozed, closed, otherAdmin, search, typing, menu, composer, inlineHeight, atEdge, onClose, onSearchToggle, onUnreadToggle, onStarToggle, onOptions, onUnsnooze, onUnclose, onTemplatePick, onOptionPick,
 }: ChatPanelProps) {
   const ini = name.split(' ').map((x) => x[0]).slice(0, 2).join('');
   const first = name.split(' ')[0];
@@ -100,7 +104,7 @@ export function ChatPanel({
   const pop = menu === 'options' ? (
     <div className="cp-pop" style={{ right: 44, top: 60, width: 232 }} role="menu">
       <button type="button" className="cp-mi" role="menuitem"><span style={{ display: 'inline-flex', transform: 'rotate(-90deg)' }}><FgIcon name="down" size={16} /></span><span className="flex-1">Snooze</span></button>
-      <button type="button" className="cp-mi" role="menuitem">{closed ? 'Unclose conversation' : 'Close conversation'}</button>
+      <button type="button" className="cp-mi" role="menuitem" onClick={() => onOptionPick?.(closed ? 'unclose' : 'close')}>{closed ? 'Unclose conversation' : 'Close conversation'}</button>
       <button type="button" className="cp-mi" role="menuitem">Open in Omni Channel</button>
     </div>
   ) : menu === 'snooze' ? (
@@ -126,7 +130,7 @@ export function ChatPanel({
     <div className="cp-pop" style={{ left: 56, bottom: 118, width: 360 }} role="menu">
       <div className="cp-mi text-grey-600 cursor-default"><ChannelIcon channel={channel} size={16} />Templates · {channel}</div>
       {CHAT_TEMPLATES.map(([n, t]) => (
-        <button key={n} type="button" className="cp-mi !h-auto py-2 !items-start flex-col gap-0.5" role="menuitem">
+        <button key={n} type="button" className="cp-mi !h-auto py-2 !items-start flex-col gap-0.5" role="menuitem" onClick={() => onTemplatePick?.(n)}>
           <span className="font-medium text-grey-1000">{n}</span><span className="text-xs text-grey-600 text-left line-clamp-2">{t.replace(/\{first\}/g, first)}</span>
         </button>
       ))}

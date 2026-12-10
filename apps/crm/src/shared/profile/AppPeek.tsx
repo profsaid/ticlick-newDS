@@ -1,7 +1,10 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { SideProfile } from '@/components/organisms/SideProfile';
 import { participantCards, type ParticipantCardsData } from '@/components/organisms/SideProfile/sections';
 import { useCopyToast } from './useCopyToast';
+import { PeekChat } from './PeekChat';
+import { useAssign } from './useAssign';
+import { profileHash } from './profileTab';
 import { useResource, type ResourceKey } from '@crm/data';
 import { slugOf } from '@crm/shared/status/paxStatus';
 
@@ -23,14 +26,18 @@ export function AppPeek({ program, id, ids, onChange, onClose }: { program: stri
 function Panel({ rec, id, ids, onChange, onClose }: { rec: Rec; id: string; ids: string[]; onChange: (id: string) => void; onClose: () => void }) {
   const h = rec.h;
   const copy = useCopyToast();
+  const [chat, setChat] = useState(false) /* Send message: the chat panel beside the side profile */;
+  const asg = useAssign('app', id, h.assigned || null);
   const cards = useMemo(() => participantCards(rec.c, { onCopy: copy.onCopy }), [rec]); // eslint-disable-line react-hooks/exhaustive-deps
   const i = Math.max(0, ids.indexOf(id));
   return (
     <>
-      <SideProfile kind="participant" statusHidden name={h.name} code={h.code} email={h.email} phone={h.phone} assigned={h.assigned || null} partner={h.partner}
+      <SideProfile kind="participant" statusHidden name={h.name} code={h.code} email={h.email} phone={h.phone} assigned={asg.assigned} onAssignedChange={asg.onChange} partner={h.partner}
         participant={{ program: h.program, stage: h.stage }} position={i + 1} total={ids.length} cards={cards}
         onNav={(d) => { const n = ids[i + d]; if (n) onChange(n); }} onClose={onClose}
-        onOpenFull={() => { window.location.hash = `#profile/${id}`; }} onOpenCard={() => { window.location.hash = `#profile/${id}`; }} onCopy={copy.onCopy} />
+        onOpenFull={() => { window.location.hash = `#profile/${id}`; }} onOpenCard={(card) => { window.location.hash = profileHash(id, card); }} onSendMessage={() => setChat((c) => !c)} chatOpen={chat} onCopy={copy.onCopy} />
+      {chat ? <PeekChat id={id} name={h.name} assigned={h.assigned || undefined} onClose={() => setChat(false)} /> : null}
+      {asg.toast}
       {copy.toast}
     </>
   );

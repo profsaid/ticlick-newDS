@@ -91,7 +91,11 @@ const Page = ({ initialTab = 'Application', record = PX0 }: { initialTab?: strin
 };
 
 /** `#profile` — `pgProfile` (v1.1.0): Omar Khaled #12699, Travel in Turkey with the status tag, the 12 live tabs, Next Follow Up, Application tab with "Application (9%) · APP-2611000 · In progress". */
-export const Default = () => <Page />;
+export const Default = () => {
+  /* `#profile/<id>?tab=<tab>`: a side-profile card opens the full profile on its tab (prototype `pvGo`) */
+  const tab = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('tab');
+  return <Page key={tab ?? ''} initialTab={tab && (PARTICIPANT_PROFILE_TABS as readonly string[]).includes(tab) ? tab : 'Application'} />;
+};
 /** Stages tab selected. */
 export const StagesTabSelected = () => <Page initialTab="Stages" />;
 /** Completed in this program. */

@@ -10,6 +10,10 @@ import { profileHash } from './profileTab';
 import { usePaxRecord, requestStatus, slugOf } from '@crm/shared/status/paxStatus';
 import type { ProgramRecord } from '@crm/shared/status/useStatusFlow';
 import { useResource, type ResourceKey } from '@crm/data';
+import { PickerPopover } from '@/components/molecules/PickerPopover';
+import { Toast } from '@/components/molecules/Toast';
+import { Icon } from '@/components/atoms/Icon';
+import { editPax, restorePax, usePaxEdits, DD_FIELDS } from '@crm/shared/status/paxEdits';
 
 /** `ce-profiles__<program>` (`packages/mocks/scripts/extract-ce-profiles.py`): header fields and card data of every participant of a Cultural Exchange program. */
 interface ProfilesFile {
@@ -34,7 +38,10 @@ function Panel({ rec, id, ids, onChange, onClose }: { rec: Rec; id: string; ids:
   const copy = useCopyToast();
   const [chat, setChat] = useState(false) /* Send message: the chat panel beside the side profile */;
   const asg = useAssign(h.program, id, h.assigned || null);
-  const cards = useMemo(() => participantCards(rec.c, { onCopy: copy.onCopy }), [rec]); // eslint-disable-line react-hooks/exhaustive-deps
+  const ed = usePaxEdits(h.program)[id];
+  const [dd, setDd] = useState<{ f: 'gender' | 'eng'; el: HTMLElement } | null>(null) /* Gender / English level drop-down (prototype `fcEdit`) */;
+  const [ddToast, setDdToast] = useState<{ text: string; undo: () => void } | null>(null);
+  const cards = useMemo(() => participantCards({ ...rec.c, gender: ed?.gender ?? rec.c.gender, english: ed?.english ?? rec.c.english }, { onCopy: copy.onCopy, onOpenField: (f, el) => { if (f === 'gender' || f === 'eng') setDd({ f, el }); } }), [rec, ed]); // eslint-disable-line react-hooks/exhaustive-deps
   const [menu, setMenu] = useState<HTMLElement | null>(null);
   const base: ProgramRecord = { id, name: h.name, program: h.program, stage: h.stage, status: h.pstat as ProgramStatus, exit: h.exit, done: h.done ?? null, archived: h.arch, withdrawalRequest: h.wreq };
   const r = usePaxRecord(h.program, id) ?? base /* saved in this session: the table rows, tabs and counters read the same record */;
@@ -49,6 +56,11 @@ function Panel({ rec, id, ids, onChange, onClose }: { rec: Rec; id: string; ids:
         onOpenFull={() => { window.location.hash = `#profile/${id}`; }} onOpenCard={(card) => { window.location.hash = profileHash(id, card); }} onSendMessage={() => setChat((c) => !c)} chatOpen={chat} onCopy={copy.onCopy} />
       {menu ? <ParticipantStatusMenu open anchor={menu} status={r.status} program={r.program} exit={r.exit} done={r.done} archived={r.archived} withdrawalRequest={r.withdrawalRequest} onClose={() => setMenu(null)} onSelect={(a) => requestStatus(r, a)} /> : null}
       {chat ? <PeekChat id={id} name={h.name} assigned={h.assigned || undefined} onClose={() => setChat(false)} /> : null}
+      {dd ? (() => { const d = DD_FIELDS[dd.f]; const cur = (ed?.[d.key] ?? rec.c[d.key === 'gender' ? 'gender' : 'english']) as string | undefined; return (
+        <PickerPopover anchor={dd.el} onClose={() => setDd(null)}
+          items={d.opts.map((o) => ({ value: o, content: <><span className="flex-1 truncate">{o}</span>{cur === o ? <Icon name="v:tickCircle" size={16} color="var(--c-primary-1000)" /> : null}</> }))}
+          onPick={(v) => { const prev = editPax(h.program, id, { [d.key]: v }); setDdToast({ text: `${d.label} updated`, undo: () => restorePax(h.program, id, prev) }); setDd(null); }} />); })() : null}
+      {ddToast ? <Toast message={ddToast.text} open autoClose onUndo={() => { ddToast.undo(); setDdToast(null); }} onClose={() => setDdToast(null)} /> : null}
       {asg.toast}
       {copy.toast}
     </>

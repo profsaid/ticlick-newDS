@@ -20,6 +20,12 @@ import { ParticipantActionsCell } from '@/components/organisms/DataTable/cells/P
 import { EXIT_REASONS, type ExitRecord, type ProgramStatus, type WithdrawalRequest } from '@/components/molecules/ParticipantStatusTag';
 import { SaTogCell } from './SaTogCell';
 import { usePaxRecord, requestStatus, slugOf } from '@crm/shared/status/paxStatus';
+import { useState } from 'react';
+import { Avatar } from '@/components/atoms/Avatar';
+import { PickerPopover } from '@/components/molecules/PickerPopover';
+import { Toast } from '@/components/molecules/Toast';
+import { editPax, restorePax, usePaxEdits, EMPLOYEES } from '@crm/shared/status/paxEdits';
+import { useProgram } from '@crm/shared/program/useProgram';
 import { useResource, type ResourceKey } from '@crm/data';
 import { FitList } from '@/components/organisms/DataTable/FitList';
 import type { DataTableColumn, TableRow } from '@/components/organisms/DataTable';
@@ -49,14 +55,39 @@ const FC_CLS: Record<string, Record<string, string>> = {
 /** Short-text fields that copy on click (`copy:1`); the extractor recorded them as phone cells because the cell class is `fc-phone`. */
 const COPY_SHORT = new Set(['website', 'alink']);
 
-function fieldCell(c: CellDesc): ReactNode {
+const PARTNERS = ['Elif Campus German', 'Travel Gates', 'Global Bridge', 'CIEE'];
+/** Assigned to / Partner cell of a Cultural Exchange table: click opens the picker (prototype `cellPick`), the change is kept in the shared edits store with an Undo toast. */
+function PickCell({ kind, value, id }: { kind: 'assigned' | 'partner'; value: string; id: string }) {
+  const { program } = useProgram('ce');
+  const e = usePaxEdits(program)[id]?.[kind];
+  const cur = e !== undefined ? e : value;
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
+  const [msg, setMsg] = useState<{ text: string; undo: () => void } | null>(null);
+  const opts = kind === 'assigned' ? EMPLOYEES : PARTNERS;
+  const onOpen = (el: HTMLElement) => setAnchor(el);
+  return (
+    <>
+      {kind === 'assigned' ? <AssigneeCell value={cur || null} onOpen={onOpen} /> : <PartnerCell value={cur || null} onOpen={onOpen} />}
+      {anchor ? (
+        <PickerPopover anchor={anchor} search={kind === 'assigned' ? 'Search employees…' : 'Search partners…'} onClose={() => setAnchor(null)}
+          items={opts.map((o) => ({ value: o, content: <>{kind === 'assigned' ? <Avatar name={o} size={22} /> : <span className="w-5 h-5 rounded-md bg-secondary-1000 text-grey-1000 text-[9px] font-semibold inline-flex items-center justify-center">{o.split(' ').map((x) => x[0]).slice(0, 2).join('')}</span>}<span className="flex-1 truncate">{o}</span>{cur === o ? <Icon name="v:tickCircle" size={16} color="var(--c-primary-1000)" /> : null}</> }))}
+          footer={cur ? { label: 'Clear Selection', value: '' } : undefined}
+          onPick={(v) => { const prev = editPax(program, id, { [kind]: v }); setMsg({ text: v ? (kind === 'assigned' ? `Assigned to ${v}` : `Partner set to ${v}`) : (kind === 'assigned' ? 'Unassigned' : 'Partner removed'), undo: () => restorePax(program, id, prev) }); setAnchor(null); }} />
+      ) : null}
+      {msg ? <Toast message={msg.text} open autoClose onUndo={() => { msg.undo(); setMsg(null); }} onClose={() => setMsg(null)} /> : null}
+    </>
+  );
+}
+const isCe = () => typeof window !== 'undefined' && !/^#\/?sa\//.test(window.location.hash);
+
+function fieldCell(c: CellDesc, rowId?: string | number): ReactNode {
   const v: string = c.v === '—' ? '' : c.v;
   switch (c.fc) {
     case 'email': return <EmailCell value={v} />;
     case 'phone': return <PhoneCell value={v || null} />;
     case 'wa': return <PhoneCell value={v || null} label="Whatsapp Number" />;
-    case 'assigned': return <AssigneeCell value={v.replace(/^[A-Z]{1,2}\s/, '') || null} />;
-    case 'partner': return <PartnerCell value={v.replace(/^[A-Z]{1,2}\s/, '') || null} />;
+    case 'assigned': return rowId != null && isCe() ? <PickCell kind="assigned" id={String(rowId)} value={v.replace(/^[A-Z]{1,2}\s/, '')} /> : <AssigneeCell value={v.replace(/^[A-Z]{1,2}\s/, '') || null} />;
+    case 'partner': return rowId != null && isCe() ? <PickCell kind="partner" id={String(rowId)} value={v.replace(/^[A-Z]{1,2}\s/, '')} /> : <PartnerCell value={v.replace(/^[A-Z]{1,2}\s/, '') || null} />;
     case 'stage': return <StageCell stage={v} variant="editable" />;
     case 'labels': return <LabelsCell value={v ? v.split(/\s*,\s*/) : []} />;
     default: {
@@ -144,7 +175,7 @@ export function renderCell(c: CellDesc, row?: { id: string | number; cells: Cell
       /* a `Pending review` pill is a button that opens the review peek (prototype `data-act="saReview"`) */
       if (c.ico === 'chevron' && c.t === 'Pending review' && row) return <button type="button" title="Preview the application to review it" className="inline-flex" onClick={() => window.dispatchEvent(new CustomEvent('sa-review', { detail: { id: String(row.id) } }))}>{tagFrom(c.cls, c.t, c.ico)}</button>;
       return tagFrom(c.cls, c.t, c.ico);
-    case 'fc': return fieldCell(c);
+    case 'fc': return fieldCell(c, row?.id);
     case 'flight': return <FlightCell kind={c.w} flight={c.fl ?? undefined} rowId={c.id} />;
     case 'app': { const m = /(\d+)% answered, status (.+?) —/.exec(c.a) ?? []; return <ApplicationStatusCell status={(m[2] ?? 'Not started') as ApplicationStatus} percent={Number(m[1] ?? 0)} />; }
     case 'doc': { const m = /^(.+?): (.+?)\. Show/.exec(c.a) ?? []; const [, why] = String(c.tip).split(' · '); const st = (m[2] ?? 'Not uploaded') as DocumentStatus; return <DocumentCell document={m[1] ?? ''} status={st} reason={st === 'Rejected' ? why : undefined} approvedAt={st === 'Approved' ? why : undefined} />; }

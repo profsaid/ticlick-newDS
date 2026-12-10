@@ -17,6 +17,7 @@ import { ParticipantPeek } from '@crm/shared/profile/ParticipantPeek';
 import { AppPeek } from '@crm/shared/profile/AppPeek';
 import { SaPeek } from '@crm/shared/profile/SaPeek';
 import { SaReviewLayer, useSaDecisions } from '@crm/shared/profile/saReview';
+import { usePaxChanges } from '@crm/shared/status/paxStatus';
 import { useTableControls, type ControlsSpec } from './useTableControls';
 
 type Cell = Record<string, unknown>;
@@ -113,13 +114,19 @@ export function ProgramTablePage({ route, resource, countKey, controls, list, st
     const by = new Map(data.rows.map((r) => [r.id, r]));
     return { ...data, rows: tabIds[tab].map((id) => by.get(id)).filter(Boolean) } as unknown as TableFixture;
   }, [data, saStatus, tabIds, tab]);
+  /* participants deleted from this program in this session leave every table of it (prototype `pstDo` delete) */
+  const paxChanges = usePaxChanges(scope === 'ce' ? program : '');
+  const gone = useMemo(() => new Set(Object.values(paxChanges).filter((r) => r.deleted).map((r) => r.id)), [paxChanges]);
   const withDecisions = useMemo(() => {
-    if (!byTab || !decided.length) return byTab;
-    const ci = byTab.cols.findIndex((c) => (c as { label?: string }).label === 'Application status');
-    if (ci < 0) return byTab;
+    if (!byTab) return byTab;
+    let t = byTab;
+    if (gone.size) t = { ...t, rows: t.rows.filter((r) => !gone.has(String(r.id))) } as unknown as TableFixture;
+    if (!decided.length) return t;
+    const ci = t.cols.findIndex((c) => (c as { label?: string }).label === 'Application status');
+    if (ci < 0) return t;
     const PILL = { Approved: 'pill !h-7 bg-green-100 text-green-700', Rejected: 'pill !h-7 bg-red-100 text-red-600' } as const;
-    return { ...byTab, rows: byTab.rows.map((r) => { const d = dec[String(r.id)]; if (!d) return r; const cells = r.cells.slice(); cells[ci] = { k: 'pill', t: d.status, cls: PILL[d.status], ico: '' } as never; return { ...r, cells }; }) } as unknown as TableFixture;
-  }, [byTab, dec]); // eslint-disable-line react-hooks/exhaustive-deps
+    return { ...t, rows: t.rows.map((r) => { const d = dec[String(r.id)]; if (!d) return r; const cells = r.cells.slice(); cells[ci] = { k: 'pill', t: d.status, cls: PILL[d.status], ico: '' } as never; return { ...r, cells }; }) } as unknown as TableFixture;
+  }, [byTab, dec, gone]); // eslint-disable-line react-hooks/exhaustive-deps
   const fixture = useMemo(() => (withDecisions ? withRowIds(matchingParticipants(withDecisions, query, searchPhone), !!saStatus) : undefined), [withDecisions, query, searchPhone]);
   const ctl = useTableControls(data, controls);
   const stats = useMemo(() => {

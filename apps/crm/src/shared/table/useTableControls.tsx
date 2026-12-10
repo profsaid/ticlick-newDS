@@ -1,6 +1,8 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { FilterPanel, type FilterField } from '@/components/organisms/FilterPanel';
 import { DropdownMenu } from '@/components/molecules/DropdownMenu';
+import { SavedViewsMenu } from '@/components/organisms/SavedViewsMenu';
+import { savedViews, tableKey, useSavedViews } from './savedViews';
 import type { TableFilters } from '@/components/organisms/DataTable';
 import { cellText, isoOfText, type TableFixture } from './cells';
 
@@ -55,6 +57,22 @@ export function useControlsCore(fields: FilterField[], groups: { label: string; 
   const { filters, setFilters, groupBy, setGroupBy } = state;
   const [panel, setPanel] = useState<{ anchor: HTMLElement; expanded: boolean } | null>(null);
   const [menu, setMenu] = useState<HTMLElement | null>(null);
+  const [svAnchor, setSvAnchor] = useState<HTMLElement | null>(null);
+  const [svSaving, setSvSaving] = useState(false);
+  const svLast = useRef<HTMLElement | null>(null);
+  const table = tableKey();
+  const { views, currentId } = useSavedViews(table);
+  const cur = views.find((v) => v.id === currentId) ?? null;
+  const same = (a: TableFilters, b: TableFilters) => JSON.stringify(Object.entries(a).filter(([, v]) => v.length).sort()) === JSON.stringify(Object.entries(b).filter(([, v]) => v.length).sort());
+  const dirty = !!cur && (!same(cur.filters, filters) || cur.groupBy !== groupBy);
+  const filtersOn = !cur && Object.values(filters).some((v) => v.length > 0);
+  /* the view marked as default opens first (once per table) */
+  const opened = useRef<string | null>(null);
+  useEffect(() => {
+    if (opened.current === table) return; opened.current = table;
+    const d = views.find((v) => v.isDefault); if (d && !currentId) { savedViews.use(table, d.id); setFilters(d.filters); setGroupBy(d.groupBy); }
+  }, [table]); // eslint-disable-line react-hooks/exhaustive-deps
+  const pick = (v: { id: string; filters: TableFilters; groupBy: string | null }) => { savedViews.use(table, v.id); setFilters(v.filters); setGroupBy(v.groupBy); setSvAnchor(null); };
   const count = Object.values(filters).filter((v) => v.length > 0).length;
   const setKey = (key: string, v: string[]) => { const n = { ...filters }; if (v.length) n[key] = v; else delete n[key]; setFilters(n); };
   const valuesOf = (id: string) => fields.find((f) => f.id === id)?.values ?? [];
@@ -70,7 +88,15 @@ export function useControlsCore(fields: FilterField[], groups: { label: string; 
           onClearField={(id) => setKey(id, [])}
           onValue={(id, v) => setKey(id, v ? [v] : [])}
           onClearAll={() => setFilters({})}
+          onCreateView={() => { const a = svLast.current ?? panel.anchor; setPanel(null); setSvSaving(true); setSvAnchor(a); }}
         />
+      ) : null}
+      {svAnchor ? (
+        <SavedViewsMenu key={String(svSaving)} anchor={svAnchor} saving={svSaving ? true : undefined} onClose={() => { setSvAnchor(null); setSvSaving(false); }} currentViewId={currentId}
+          views={views.map((v) => ({ id: v.id, name: v.name, shared: v.shared }))}
+          onSelectView={(id) => { const v = views.find((x) => x.id === id); if (v) pick(v); }}
+          onDeleteView={(id) => savedViews.remove(id)}
+          onSave={({ name, privacy, isDefault }) => { savedViews.add({ table, name, shared: privacy === 'Public', filters, groupBy, isDefault }); setSvAnchor(null); setSvSaving(false); }} />
       ) : null}
       {menu ? (
         <DropdownMenu anchor={menu} open items={['None', ...groups.map((g) => g.label)]} current={groupedLabel ?? 'None'} onClose={() => setMenu(null)}
@@ -85,9 +111,16 @@ export function useControlsCore(fields: FilterField[], groups: { label: string; 
     /** Props of the TableToolbar: the two buttons open the panel and the menu. */
     toolbar: {
       filterCount: count, filterOpen: !!panel, onFilterOpen: (a: HTMLElement) => setPanel({ anchor: a, expanded: false }),
+      savedViews: {
+        viewName: cur?.name ?? null, dirty, filtersOn, open: !!svAnchor, onOpen: (a: HTMLElement) => { svLast.current = a; setSvSaving(false); setSvAnchor(svAnchor ? null : a); },
+        onClearView: () => { savedViews.use(table, null); setFilters({}); setGroupBy(null); },
+        onDiscard: () => { if (cur) { setFilters(cur.filters); setGroupBy(cur.groupBy); } else { setFilters({}); setGroupBy(null); } },
+        onUpdateView: () => { if (cur) savedViews.update(cur.id, { filters, groupBy }); },
+        onCreateView: () => { setSvSaving(true); setSvAnchor(svLast.current ?? document.body); },
+      },
       groupable: groups.length > 0, groupedBy: groupedLabel, onGroupOpen: (a: HTMLElement) => setMenu(a),
     },
     overlays,
-    reset: () => { setFilters({}); setGroupBy(null); },
+    reset: () => { setFilters({}); setGroupBy(null); savedViews.use(table, null); },
   };
 }

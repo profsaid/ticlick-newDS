@@ -24,7 +24,7 @@ import { useState } from 'react';
 import { Avatar } from '@/components/atoms/Avatar';
 import { PickerPopover } from '@/components/molecules/PickerPopover';
 import { Toast } from '@/components/molecules/Toast';
-import { editPax, restorePax, usePaxEdits, EMPLOYEES } from '@crm/shared/status/paxEdits';
+import { editPax, restorePax, usePaxEdits, EMPLOYEES, DD_FIELDS } from '@crm/shared/status/paxEdits';
 import { useProgram } from '@crm/shared/program/useProgram';
 import { useResource, type ResourceKey } from '@crm/data';
 import { FitList } from '@/components/organisms/DataTable/FitList';
@@ -78,6 +78,26 @@ function PickCell({ kind, value, id }: { kind: 'assigned' | 'partner'; value: st
     </>
   );
 }
+/** Gender / English level cell of a Cultural Exchange table: the drop-down of the prototype's `fcEdit` (`nos`: no search), saved in the shared edits store with an Undo toast. */
+function DdCell({ f, id, value, render, cls }: { f: 'gender' | 'eng'; id: string; value: string; render?: () => ReactNode; cls?: Record<string, string> }) {
+  const d = DD_FIELDS[f];
+  const { program } = useProgram('ce');
+  const e = usePaxEdits(program)[id]?.[d.key];
+  const cur = e !== undefined ? e : value;
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
+  const [msg, setMsg] = useState<{ text: string; undo: () => void } | null>(null);
+  return (
+    <>
+      <EditableField type="dd" label={d.label} value={cur} render={e === undefined ? render : undefined} cls={cls} editing={!!anchor} onOpen={(el) => setAnchor(el)} />
+      {anchor ? (
+        <PickerPopover anchor={anchor} onClose={() => setAnchor(null)}
+          items={d.opts.map((o) => ({ value: o, content: <><span className="flex-1 truncate">{o}</span>{cur === o ? <Icon name="v:tickCircle" size={16} color="var(--c-primary-1000)" /> : null}</> }))}
+          onPick={(v) => { const prev = editPax(program, id, { [d.key]: v }); setMsg({ text: `${d.label} updated`, undo: () => restorePax(program, id, prev) }); setAnchor(null); }} />
+      ) : null}
+      {msg ? <Toast message={msg.text} open autoClose onUndo={() => { msg.undo(); setMsg(null); }} onClose={() => setMsg(null)} /> : null}
+    </>
+  );
+}
 const isCe = () => typeof window !== 'undefined' && !/^#\/?sa\//.test(window.location.hash);
 
 function fieldCell(c: CellDesc, rowId?: string | number): ReactNode {
@@ -104,6 +124,7 @@ function fieldCell(c: CellDesc, rowId?: string | number): ReactNode {
       if (c.fc === 'age' && v) return <EditableField type="date" label={label} value={v} render={() => <span className="tnum">{v}</span>} />;
       if (COPY_SHORT.has(c.fc)) return <EditableField type="short" label={label} value={v} copy />;
       if (c.ty === 'country') return <EditableField type="country" label={label} value={v.replace(/^\p{Regional_Indicator}{2}\s*/u, '')} />;
+      if ((c.fc === 'gender' || c.fc === 'eng') && rowId != null && isCe()) return <DdCell f={c.fc} id={String(rowId)} value={v} render={render} cls={FC_CLS[c.fc]} />;
       return <EditableField type={c.ty as FieldType} label={label} value={v} render={render} cls={FC_CLS[c.fc]} />;
     }
   }

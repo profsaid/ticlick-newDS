@@ -4,7 +4,12 @@ import { useMemo, useSyncExternalStore } from 'react';
  * Field edits of the Cultural Exchange participants in this session (prototype `cellPick`: `r.assigned = v`, `r.partner = v`).
  * One store for every screen, so a change made on a Kanban card shows on the table row and the other way round. Local to the session.
  */
-export type PaxEdit = { assigned?: string; partner?: string };
+export type PaxEdit = { assigned?: string; partner?: string; gender?: string; english?: string };
+/** Options of the two drop-down fields (prototype `FC_DEF.gender` / `FC_DEF.eng`, no search). */
+export const DD_FIELDS = {
+  gender: { label: 'Gender', key: 'gender' as const, opts: ['Male', 'Female'] },
+  eng: { label: 'English Level', key: 'english' as const, opts: ['Beginner', 'Lower intermediate', 'Intermediate', 'Upper intermediate', 'Advanced'] },
+};
 const edits = new Map<string, PaxEdit>();
 const subs = new Set<() => void>();
 let version = 0;

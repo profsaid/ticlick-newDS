@@ -1,5 +1,7 @@
 import { useSyncExternalStore } from 'react';
+import { useMemo } from 'react';
 import { useResource } from '@crm/data';
+import { usePaxDeleted } from '@crm/shared/status/paxStatus';
 
 /** Which module's program list the page uses: Cultural Exchange (`ce`, the prototype's `S.ce.prog`) or Study Abroad (`sa`, `S.sa.prog`). */
 export type ProgramScope = 'ce' | 'sa';
@@ -34,7 +36,9 @@ export function useProgram(scope: ProgramScope, key?: string) {
   const defaultProgram = state.defaults[scope] ?? null;
   const first = defaultProgram && programs.includes(defaultProgram) ? defaultProgram : START[scope];
   const program = state.chosen[scope] ?? first;
-  const counts = key ? data?.[scope].counts[key] : undefined;
+  const deleted = usePaxDeleted() /* a deleted participant leaves the count of its program */;
+  const raw = key ? data?.[scope].counts[key] : undefined;
+  const counts = useMemo(() => (raw && scope === 'ce' && Object.keys(deleted).length ? Object.fromEntries(Object.entries(raw).map(([p, n]) => [p, n - (deleted[p] ?? 0)])) : raw), [raw, scope, deleted]);
   return {
     programs,
     program,

@@ -17,9 +17,10 @@ import { ScreeningInterviewCell } from '@/components/organisms/DataTable/cells/S
 import { DocumentCell, type DocumentStatus } from '@/components/organisms/DataTable/cells/DocumentCell';
 import { ParticipantStatusCell } from '@/components/organisms/DataTable/cells/ParticipantStatusCell';
 import { ParticipantActionsCell } from '@/components/organisms/DataTable/cells/ParticipantActionsCell';
-import { EXIT_REASONS, type ExitRecord, type ProgramStatus } from '@/components/molecules/ParticipantStatusTag';
+import { EXIT_REASONS, type ExitRecord, type ProgramStatus, type WithdrawalRequest } from '@/components/molecules/ParticipantStatusTag';
 import { SaTogCell } from './SaTogCell';
-import { usePaxRecord, requestStatus } from '@crm/shared/status/paxStatus';
+import { usePaxRecord, requestStatus, slugOf } from '@crm/shared/status/paxStatus';
+import { useResource, type ResourceKey } from '@crm/data';
 import { FitList } from '@/components/organisms/DataTable/FitList';
 import type { DataTableColumn, TableRow } from '@/components/organisms/DataTable';
 
@@ -97,14 +98,14 @@ function actions(c: CellDesc, rowId?: string | number): ReactNode {
 }
 
 /** A participant's status in this program from the prototype's text: `Exited · Withdrawn · Archived`, `Completed`, `Active` … (v1.1.0). */
-function statusOf(text = ''): { status: ProgramStatus; exit?: ExitRecord; archived?: boolean } {
+function statusOf(text = ''): { status: ProgramStatus; exit?: ExitRecord; archived?: boolean; wreq?: boolean } {
   const parts = text.split(' · ').map((x) => x.trim()).filter(Boolean);
   const archived = parts.includes('Archived');
   if (parts[0] === 'Exited') {
     const r = EXIT_REASONS.find((x) => x.label === parts[1]);
     return { status: 'Exited', exit: { reason: r?.id ?? 'other', other: r ? undefined : parts[1] }, archived };
   }
-  return { status: parts[0] === 'Completed' ? 'Completed' : 'Active', archived };
+  return { status: parts[0] === 'Completed' ? 'Completed' : 'Active', archived, wreq: /ithdrawal/.test(text) };
 }
 
 /** The Participant status cell of a table row: the status the data says, or the one saved in this session; its menu starts the status change (`pstMenu` → `pstDo`). */
@@ -113,7 +114,11 @@ function PaxStatusCell({ base, program, row }: { base: ReturnType<typeof statusO
   const saved = usePaxRecord(program, id);
   const name = String(row?.cells[0]?.name ?? '');
   const stage = String(row?.cells.find((x) => x.k === 'fc' && x.fc === 'stage')?.v ?? '');
-  const cur = saved ?? { id, name, program, stage, status: base.status, exit: base.exit, archived: base.archived };
+  /* the menu shows the date and who did it (Completed / Exited / withdrawal request): they are in the participant's profile record, read when the row needs them */
+  const needs = !saved && !!id && !!program && (base.status !== 'Active' || base.wreq);
+  const prof = useResource(`ce-profiles__${slugOf(program)}` as ResourceKey, { enabled: needs });
+  const h = needs ? (prof.data as unknown as { rows: Record<string, { h: { exit: ExitRecord | null; arch: boolean; wreq: WithdrawalRequest | null; done?: { at: string; by: string } | null } }> } | undefined)?.rows[id as string]?.h : undefined;
+  const cur = saved ?? { id, name, program, stage, status: base.status, exit: h?.exit ?? base.exit, done: h?.done ?? null, archived: h ? h.arch : base.archived, withdrawalRequest: h?.wreq ?? null };
   return <ParticipantStatusCell status={cur.status} exit={cur.exit} done={cur.done} archived={cur.archived} withdrawalRequest={cur.withdrawalRequest} program={program}
     onSelect={row ? (id) => requestStatus(cur, id) : undefined} />;
 }

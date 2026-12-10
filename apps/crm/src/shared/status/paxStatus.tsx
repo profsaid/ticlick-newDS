@@ -37,6 +37,16 @@ export function usePaxChanges(program: string): Record<string, ProgramRecord> {
   }, [program, v]);
 }
 
+/** How many participants of each program were deleted in this session (the program switcher's counts drop by them). */
+export function usePaxDeleted(): Record<string, number> {
+  const v = useSyncExternalStore(subscribe, snap, snap);
+  return useMemo(() => {
+    const out: Record<string, number> = {};
+    changed.forEach((r) => { if (r.deleted) out[r.program] = (out[r.program] ?? 0) + 1; });
+    return out;
+  }, [v]);
+}
+
 /** The tab a record is listed under on the Tracker (`Archived` / `Completed` / `Exited`, otherwise its stage); `null` when deleted. */
 export const trackerView = (r: ProgramRecord): string | null => (r.deleted ? null : r.archived ? 'Archived' : r.status === 'Completed' ? 'Completed' : r.status === 'Exited' ? 'Exited' : r.stage);
 

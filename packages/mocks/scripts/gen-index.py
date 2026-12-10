@@ -21,7 +21,7 @@ out += [f"import {ident(f)} from '../data/{f}.json';" for f in small]
 out += ["", "/** The small resources, bundled together. The CRM app reads them through its data layer (apps/crm/src/data), never directly. */",
         "export const RESOURCES = {"] + [f"  '{f}': {ident(f)}," for f in small] + ["} as const;", "",
         "/** The big resources: each one is loaded on its own, the first time it is asked for. Rows are plain records (see packages/mocks/README.md). */",
-        "export const LAZY = {"] + [(f"  // @ts-ignore -- vite text import\n  '{f}': () => import('../data/{f}.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape" if f.startswith("sa-profiles__") else f"  '{f}': () => import('../data/{f}.json').then((m) => m.default as unknown as unknown[]),") for f in large] + ["} as const;", "",
+        "export const LAZY = {"] + [(f"  // @ts-ignore -- vite text import\n  '{f}': () => import('../data/{f}.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape" if f.startswith(("sa-profiles__", "sa-review__")) else f"  '{f}': () => import('../data/{f}.json').then((m) => m.default as unknown as unknown[]),") for f in large] + ["} as const;", "",
         "export type LazyKey = keyof typeof LAZY;",
         "export type ResourceKey = keyof typeof RESOURCES | LazyKey;",
         "export const RESOURCE_KEYS = [...Object.keys(RESOURCES), ...Object.keys(LAZY)] as ResourceKey[];",

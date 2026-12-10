@@ -37,7 +37,7 @@ export function tagFrom(cls: string, text: ReactNode, ico?: string): ReactNode {
   const toks = cls.split(/\s+/).filter(Boolean);
   const tone = (Object.keys(TAG_TONES) as TagTone[]).find((t) => TAG_TONES[t].split(' ').every((x) => toks.includes(x)));
   const used = new Set(['pill', ...(tone ? TAG_TONES[tone].split(' ') : [])]);
-  return <Tag tone={tone ?? 'grey'} className={toks.filter((x) => !used.has(x)).join(' ') || undefined}>{text}{ico ? <> <Icon name={`v:${ico}`} size={16} /></> : null}</Tag>;
+  return <Tag tone={tone ?? 'grey'} className={toks.filter((x) => !used.has(x)).join(' ') || undefined}>{text}{ico ? <> <Icon name={`v:${ico}`} size={ico === 'chevron' ? 12 : 16} className={ico === 'chevron' ? 'rotate-180' : undefined} /></> : null}</Tag>;
 }
 
 /** Pill colours of the single-select fields that carry their own (`FC_DEF[k].cls` in the prototype). */
@@ -77,9 +77,10 @@ function fieldCell(c: CellDesc): ReactNode {
   }
 }
 
-function actions(c: CellDesc): ReactNode {
+function actions(c: CellDesc, rowId?: string | number): ReactNode {
   const a: string[] = c.a;
   const key = a.join('|');
+  if (key === '|Delete|View' || key === 'null|Delete|View') return <ActionsCell variant="delete-view" review onReview={() => window.dispatchEvent(new CustomEvent('sa-review', { detail: { id: String(rowId) } }))} />;
   if (key === 'Preview|More actions') return <ParticipantActionsCell />;
   if (key === 'Upload a document|Preview|More actions') return <ParticipantActionsCell upload />;
   if (key === 'Preview|Delete') return <ActionsCell variant="preview" />;
@@ -134,7 +135,10 @@ export function renderCell(c: CellDesc, row?: { id: string | number; cells: Cell
     case 'two':
       if (c.cls === 'cell text-grey-900' && c.cb === 'sub2') return <NameCell variant="plain" name={c.a} code={c.b} />;
       return <div className="leading-tight min-w-0"><span className={c.cls}>{c.a}</span><div className={c.cb}>{c.b}</div></div>;
-    case 'pill': return tagFrom(c.cls, c.t, c.ico);
+    case 'pill':
+      /* a `Pending review` pill is a button that opens the review peek (prototype `data-act="saReview"`) */
+      if (c.ico === 'chevron' && c.t === 'Pending review' && row) return <button type="button" title="Preview the application to review it" className="inline-flex" onClick={() => window.dispatchEvent(new CustomEvent('sa-review', { detail: { id: String(row.id) } }))}>{tagFrom(c.cls, c.t, c.ico)}</button>;
+      return tagFrom(c.cls, c.t, c.ico);
     case 'fc': return fieldCell(c);
     case 'flight': return <FlightCell kind={c.w} flight={c.fl ?? undefined} rowId={c.id} />;
     case 'app': { const m = /(\d+)% answered, status (.+?) —/.exec(c.a) ?? []; return <ApplicationStatusCell status={(m[2] ?? 'Not started') as ApplicationStatus} percent={Number(m[1] ?? 0)} />; }
@@ -149,7 +153,7 @@ export function renderCell(c: CellDesc, row?: { id: string | number; cells: Cell
     case 'pl': return <PlacementCell state={c.t as PlacementState} approved={PLACEMENTS[0]} count={0} />;
     case 'fit': return <FitList items={c.items} />;
     case 'notes': { const n = parseInt(c.t, 10) || 0; const m = /Latest (.+) by (.+)$/.exec(c.tip ?? ''); return <NotesCell count={n} latest={m ? { on: m[1], by: m[2] } : undefined} />; }
-    case 'acts': return actions(c);
+    case 'acts': return actions(c, row?.id);
     case 'raw':
       if (/\bcell-edit\b/.test(c.html ?? '')) return <button type="button" className="cell-edit text-grey-500" aria-label="Assign"><Icon name="v:add" size={16} /></button>;
       if (/data-act="dateAct"/.test(c.html ?? '')) return <ProgramDatesCell />;

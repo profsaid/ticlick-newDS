@@ -12,20 +12,20 @@ interface SaProfilesFile {
 type Rec = SaProfilesFile['rows'][string];
 
 /** The side panel of a Study Abroad student (`pvHtml`, kind `app` on `sa/…` pages): major pills, "Going to …", the lead Status • Rank (Tracker), program tags, the Application card with the school applications. Previous / Next over `ids`, Close. */
-export function SaPeek({ source, id, ids, onChange, onClose }: { source: 'apps' | 'track'; id: string; ids: string[]; onChange: (id: string) => void; onClose: () => void }) {
+export function SaPeek({ source, id, ids, onChange, onClose, onReview }: { source: 'apps' | 'track'; id: string; ids: string[]; onChange: (id: string) => void; onClose: () => void; /** A school of the Application card was pressed: open the review peek on it (`saReview`). */ onReview?: (id: string, school: string) => void }) {
   const file = useResource(`sa-profiles__${source}` as ResourceKey);
   const rows = (file.data as unknown as SaProfilesFile | undefined)?.rows;
   if (!rows?.[id]) return null;
-  return <Panel key={id} rows={rows} id={id} ids={ids} onChange={onChange} onClose={onClose} />;
+  return <Panel key={id} rows={rows} id={id} ids={ids} onChange={onChange} onClose={onClose} onReview={onReview} />;
 }
 
-function Panel({ rows, id, ids, onChange, onClose }: { rows: SaProfilesFile['rows']; id: string; ids: string[]; onChange: (id: string) => void; onClose: () => void }) {
+function Panel({ rows, id, ids, onChange, onClose, onReview }: { rows: SaProfilesFile['rows']; id: string; ids: string[]; onChange: (id: string) => void; onClose: () => void; onReview?: (id: string, school: string) => void }) {
   const [alt, setAlt] = useState<string | null>(null) /* a program tag chosen: the record of that program, the list position stays (`S.pv.alt`) */;
   const shown = alt && rows[alt] ? alt : id;
   const rec: Rec = rows[shown];
   const h = rec.h;
   const copy = useCopyToast();
-  const cards = useMemo(() => participantCards(rec.c, { onCopy: copy.onCopy }), [rec]); // eslint-disable-line react-hooks/exhaustive-deps
+  const cards = useMemo(() => participantCards(rec.c, { onCopy: copy.onCopy, onOpenSchoolApplication: (u) => onReview?.(shown, u) }), [rec]); // eslint-disable-line react-hooks/exhaustive-deps
   const i = Math.max(0, ids.indexOf(id));
   return (
     <>

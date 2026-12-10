@@ -62,7 +62,7 @@ const Page = ({ initialTab = 'Application', record = PX0, live }: { initialTab?:
   const code = live ? live.code : '#12699';
   const stages = ['Profile', 'Ticket', 'Interview', 'Visa', 'Travel'];
   const MAIN_ = live ? { ...MAIN, fields: [
-    { label: 'Full Name', value: r.name }, { label: 'Email', value: live.email }, { label: 'Phone Number', value: live.phone }, { label: 'Whatsapp Number', value: live.phone },
+    { label: 'Full Name', value: r.name }, { label: 'Email', value: edits?.email ?? live.email }, { label: 'Phone Number', value: edits?.phone ?? live.phone }, { label: 'Whatsapp Number', value: edits?.wa ?? edits?.phone ?? live.phone },
     { label: 'Date of Birth', value: fmtDob(live.c.dob) }, { label: 'Gender', value: edits?.gender ?? live.c.gender ?? '—' }, { label: 'English Level', value: edits?.english ?? live.c.english ?? '—' }] } : MAIN;
   const appHead = live?.c.application ? { percent: live.c.application.percent, code: live.c.application.id, status: live.c.application.status } : { percent: 9, code: 'APP-2611000', status: appStatus };
   const sections = [MAIN_, PERS].map((s) => ({ ...s, open: open[s.key] !== false }));

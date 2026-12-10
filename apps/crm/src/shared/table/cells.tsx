@@ -26,6 +26,8 @@ import { PickerPopover } from '@/components/molecules/PickerPopover';
 import { Toast } from '@/components/molecules/Toast';
 import { editPax, restorePax, usePaxEdits, EMPLOYEES, DD_FIELDS } from '@crm/shared/status/paxEdits';
 import { useProgram } from '@crm/shared/program/useProgram';
+import { FieldEditor } from '@/components/molecules/FieldEditor';
+import { PhoneEditor } from '@/components/molecules/PhoneEditor';
 import { useResource, type ResourceKey } from '@crm/data';
 import { FitList } from '@/components/organisms/DataTable/FitList';
 import type { DataTableColumn, TableRow } from '@/components/organisms/DataTable';
@@ -98,14 +100,36 @@ function DdCell({ f, id, value, render, cls }: { f: 'gender' | 'eng'; id: string
     </>
   );
 }
+/** Email / Phone / Whatsapp cell of a Cultural Exchange table: the pen opens the prototype's editor (`fcOpen`: short text with the e-mail rule, or the one-field phone editor), saved in the shared edits store with an Undo toast. */
+function ContactCell({ f, id, value }: { f: 'email' | 'phone' | 'wa'; id: string; value: string }) {
+  const { program } = useProgram('ce');
+  const e = usePaxEdits(program)[id]?.[f];
+  const cur = e !== undefined ? e : value;
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
+  const [msg, setMsg] = useState<{ text: string; undo: () => void } | null>(null);
+  const label = f === 'email' ? 'Email' : f === 'phone' ? 'Phone Number' : 'Whatsapp Number';
+  const save = (v: string) => { const prev = editPax(program, id, { [f]: v }); setMsg({ text: `${label} updated`, undo: () => restorePax(program, id, prev) }); setAnchor(null); };
+  return (
+    <>
+      {f === 'email' ? <EmailCell value={cur} onOpen={(el) => setAnchor(el)} /> : <PhoneCell value={cur || null} label={label} onOpen={(el) => setAnchor(el)} />}
+      {anchor && f === 'email' ? (
+        <FieldEditor type="short" label={label} value={cur} anchor={anchor} required validate={(x) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x) || 'Enter a valid email, like name@mail.com'} onSave={(x) => save(String(x ?? ''))} onCancel={() => setAnchor(null)} />
+      ) : null}
+      {anchor && f !== 'email' ? (
+        <PhoneEditor label={label} value={cur || null} anchor={anchor} onSave={(x) => save(x ? `${x[0] ?? ''} ${x[1]}`.trim() : '')} onCancel={() => setAnchor(null)} />
+      ) : null}
+      {msg ? <Toast message={msg.text} open autoClose onUndo={() => { msg.undo(); setMsg(null); }} onClose={() => setMsg(null)} /> : null}
+    </>
+  );
+}
 const isCe = () => typeof window !== 'undefined' && !/^#\/?sa\//.test(window.location.hash);
 
 function fieldCell(c: CellDesc, rowId?: string | number): ReactNode {
   const v: string = c.v === '—' ? '' : c.v;
   switch (c.fc) {
-    case 'email': return <EmailCell value={v} />;
-    case 'phone': return <PhoneCell value={v || null} />;
-    case 'wa': return <PhoneCell value={v || null} label="Whatsapp Number" />;
+    case 'email': return rowId != null && isCe() ? <ContactCell f="email" id={String(rowId)} value={v} /> : <EmailCell value={v} />;
+    case 'phone': return rowId != null && isCe() ? <ContactCell f="phone" id={String(rowId)} value={v} /> : <PhoneCell value={v || null} />;
+    case 'wa': return rowId != null && isCe() ? <ContactCell f="wa" id={String(rowId)} value={v} /> : <PhoneCell value={v || null} label="Whatsapp Number" />;
     case 'assigned': return rowId != null && isCe() ? <PickCell kind="assigned" id={String(rowId)} value={v.replace(/^[A-Z]{1,2}\s/, '')} /> : <AssigneeCell value={v.replace(/^[A-Z]{1,2}\s/, '') || null} />;
     case 'partner': return rowId != null && isCe() ? <PickCell kind="partner" id={String(rowId)} value={v.replace(/^[A-Z]{1,2}\s/, '')} /> : <PartnerCell value={v.replace(/^[A-Z]{1,2}\s/, '') || null} />;
     case 'stage': return <StageCell stage={v} variant="editable" />;

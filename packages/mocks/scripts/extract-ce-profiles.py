@@ -49,7 +49,7 @@ def build(r):
         dts = re.match(r"(\d{1,2} \w+ \d{4}) – (\d{1,2} \w+ \d{4})", pm.group(5))
         out["placement"] = {"position": pm.group(1), "company": pm.group(2), "location": pm.group(3), "state": pm.group(4), "applied": int(pm.group(7)), "interested": int(pm.group(8)), "assigned": int(pm.group(6)),
                             **({"start": dts.group(1), "end": dts.group(2), "datesState": r["dst"] or "Approved"} if dts else {})}
-    ap = c["Appointments"]["t"]; apm = re.match(r"(\d+)(\w{3})(.+?)(\d{1,2}:\d{2} [AP]M · .+?)(Upcoming|Past|Cancelled|Done)Upcoming (\d+)Past (\d+)", ap)
+    ap = c["Appointments"]["t"]; apm = re.match(r"(\d+)(\w{3})(.+?)(\d{1,2}:\d{2} [AP]M · .+?)(Upcoming|Past|Cancelled|Done|Rescheduled)Upcoming (\d+)Past (\d+)", ap)
     if apm: out["appointments"] = {"upcoming": int(apm.group(6)), "past": int(apm.group(7)), "next": {"day": apm.group(1), "month": apm.group(2), "title": apm.group(3).strip(), "when": apm.group(4).strip(), "status": apm.group(5)}}
     else:
         a2 = re.search(r"Upcoming (\d+)Past (\d+)", ap)

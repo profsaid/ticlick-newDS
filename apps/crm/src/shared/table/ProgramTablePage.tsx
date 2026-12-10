@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ListPage } from '@/components/templates/ListPage';
 import { ProgramSwitcher } from '@/components/molecules/ProgramSwitcher';
 import { StatCardGroup } from '@/components/molecules/StatCard';
@@ -16,6 +16,7 @@ import type { TableFixture } from './cells';
 import { ParticipantPeek } from '@crm/shared/profile/ParticipantPeek';
 import { AppPeek } from '@crm/shared/profile/AppPeek';
 import { SaPeek } from '@crm/shared/profile/SaPeek';
+import { SaReviewLayer, useSaDecisions } from '@crm/shared/profile/saReview';
 import { useTableControls, type ControlsSpec } from './useTableControls';
 
 type Cell = Record<string, unknown>;
@@ -77,6 +78,15 @@ export function ProgramTablePage({ route, resource, countKey, controls, list, st
   const peek = scope === 'ce' && (route === 'placements' || route === 'documents') /* the rows are the participants of `ce-profiles__<program>` */;
   const saPeek = scope === 'sa' && (route === 'sa/applications' || route === 'sa/documents') /* the rows are the students of `sa-profiles__apps` */;
   const appPeek = scope === 'ce' && (route === 'applications' || route === 'all-participants') /* the rows are the application records of `ce-app-profiles__<program>` */;
+  const [req, setReq] = useState<{ id: string; school?: string } | null>(null) /* the review peek (`saPeek`) */;
+  const dec = useSaDecisions();
+  const reviewing = saStatus && route === 'sa/applications';
+  useEffect(() => {
+    if (!reviewing) return;
+    const on = (e: Event) => { setOpen(null); setReq({ id: (e as CustomEvent<{ id: string }>).detail.id }); };
+    window.addEventListener('sa-review', on);
+    return () => window.removeEventListener('sa-review', on);
+  }, [reviewing]);
   const [page, setPage] = useState(1);
   const [tab, setTab] = useState('All');
   const [statsOpen, setStatsOpen] = useState(false);
@@ -87,17 +97,35 @@ export function ProgramTablePage({ route, resource, countKey, controls, list, st
   const [openSubs, setOpenSubs] = useState<Set<string>>(() => new Set());
   const toggleSub = (id: string) => setOpenSubs((o) => { const n = new Set(o); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   const subFile = useResource(`sa-subrows__${programSlug(program)}` as ResourceKey, { enabled: !!saStatus }).data as unknown as SubRowsFile | undefined;
-  const tabIds = (data as unknown as { tabs?: Record<string, string[]> } | undefined)?.tabs;
+  const tabIds0 = (data as unknown as { tabs?: Record<string, string[]> } | undefined)?.tabs;
+  const decided = Object.keys(dec);
+  /* a decision moves the student: Pending review loses it, an approval keeps the school tabs, a rejection closes every school application (Closed gains it) */
+  const tabIds = useMemo(() => {
+    if (!tabIds0 || !decided.length) return tabIds0;
+    const t = { ...tabIds0 }, gone = new Set(decided);
+    t['Pending review'] = (t['Pending review'] ?? []).filter((id) => !gone.has(id));
+    const rej = decided.filter((id) => dec[id].status === 'Rejected' && !(t['Closed'] ?? []).includes(id));
+    if (rej.length) t['Closed'] = [...(t['Closed'] ?? []), ...rej];
+    return t;
+  }, [tabIds0, dec]); // eslint-disable-line react-hooks/exhaustive-deps
   const byTab = useMemo(() => {
     if (!data || !saStatus || !tabIds || tab === 'All' || !tabIds[tab]) return data;
     const by = new Map(data.rows.map((r) => [r.id, r]));
     return { ...data, rows: tabIds[tab].map((id) => by.get(id)).filter(Boolean) } as unknown as TableFixture;
   }, [data, saStatus, tabIds, tab]);
-  const fixture = useMemo(() => (byTab ? withRowIds(matchingParticipants(byTab, query, searchPhone), !!saStatus) : undefined), [byTab, query, searchPhone]);
+  const withDecisions = useMemo(() => {
+    if (!byTab || !decided.length) return byTab;
+    const ci = byTab.cols.findIndex((c) => (c as { label?: string }).label === 'Application status');
+    if (ci < 0) return byTab;
+    const PILL = { Approved: 'pill !h-7 bg-green-100 text-green-700', Rejected: 'pill !h-7 bg-red-100 text-red-600' } as const;
+    return { ...byTab, rows: byTab.rows.map((r) => { const d = dec[String(r.id)]; if (!d) return r; const cells = r.cells.slice(); cells[ci] = { k: 'pill', t: d.status, cls: PILL[d.status], ico: '' } as never; return { ...r, cells }; }) } as unknown as TableFixture;
+  }, [byTab, dec]); // eslint-disable-line react-hooks/exhaustive-deps
+  const fixture = useMemo(() => (withDecisions ? withRowIds(matchingParticipants(withDecisions, query, searchPhone), !!saStatus) : undefined), [withDecisions, query, searchPhone]);
   const ctl = useTableControls(data, controls);
   const stats = useMemo(() => {
     if (data && saStatus) {
-      const st = (data as unknown as { stats?: number[] }).stats ?? [];
+      const st = [...((data as unknown as { stats?: number[] }).stats ?? [])];
+      if (decided.length && tabIds0 && tabIds) st[0] = (st[0] ?? 0) - ((tabIds0['Pending review']?.length ?? 0) - (tabIds['Pending review']?.length ?? 0));
       return <StatCardGroup items={[['Pending review', 'STUDENTS'], ['School applications', 'OPEN'], ['Offers waiting', 'APPLICATIONS'], ['Enrolled', 'STUDENTS']].map(([label, unit], i) => ({ label, value: String(st[i] ?? 0), unit }))} />;
     }
     if (data && docStats) {
@@ -108,7 +136,7 @@ export function ProgramTablePage({ route, resource, countKey, controls, list, st
     if (!data || !statCards || !statusLabel) return undefined;
     const n = countStatuses(data, statusLabel);
     return <StatCardGroup items={statCards.map(([label, v]) => ({ label, value: String(n[v] ?? 0), unit: 'APPLICATIONS' }))} />;
-  }, [data, statCards, statusLabel, docStats, saStatus]);
+  }, [data, statCards, statusLabel, docStats, saStatus, dec]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <ListPage route={route} stats={stats} statsOpen={docStats ? statsOpen || !statsTouched : statsOpen} onToggleStats={() => { if (docStats && !statsTouched) { setStatsTouched(true); setStatsOpen(false); } else setStatsOpen((o) => !o); }} dashboardToggle={list} chips={<ProgramSwitcher programs={programs} value={program} counts={counts} defaultProgram={defaultProgram} onDefaultChange={setDefault} onApplied={setToast}
       onChange={(p) => { setOpen(null); setProgram(p); setPage(1); setQueryRaw(''); ctl.reset(); }} />}>
@@ -122,7 +150,8 @@ export function ProgramTablePage({ route, resource, countKey, controls, list, st
           : <DataTable variant="page" loading columns={LOADING_COLUMNS} rows={[]} />}
       </PaxCard>
       {ctl.overlays}
-      {saPeek && open ? <SaPeek source="apps" id={open} ids={viewIds ?? fixture?.rows.map((r) => String(r.id)) ?? []} onChange={setOpen} onClose={() => setOpen(null)} /> : null}
+      {saPeek && open ? <SaPeek source="apps" id={open} ids={viewIds ?? fixture?.rows.map((r) => String(r.id)) ?? []} onChange={setOpen} onClose={() => setOpen(null)} onReview={reviewing ? (id, u) => { setOpen(null); setReq({ id, school: u }); } : undefined} /> : null}
+      {reviewing ? <SaReviewLayer listIds={viewIds ?? fixture?.rows.map((r) => String(r.id)) ?? []} request={req} onClose={() => setReq(null)} /> : null}
       {appPeek && open ? <AppPeek program={program} id={open} ids={viewIds ?? fixture?.rows.map((r) => String(r.id)) ?? []} onChange={setOpen} onClose={() => setOpen(null)} /> : null}
       {peek && open ? <ParticipantPeek program={program} id={open} ids={viewIds ?? fixture?.rows.map((r) => String(r.id)) ?? []} onChange={setOpen} onClose={() => setOpen(null)} /> : null}
       {toast ? <Toast message={toast} open autoClose onClose={() => setToast(null)} /> : null}

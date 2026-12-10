@@ -11,6 +11,9 @@ export interface ActionsCellProps {
   onView?: () => void;
   onDuplicate?: () => void;
   onUpload?: () => void;
+  /** `delete-view`: a Review button before the icons (Study Abroad Applications, rows waiting for the agency: `saReview`). */
+  review?: boolean;
+  onReview?: () => void;
   /** `preview`: the ⋮ button was pressed (`pstRow`). Gets the button, so a menu can anchor to it. */
   onMore?: (anchor: HTMLButtonElement) => void;
   /** `preview`: the ⋮ menu is open (`aria-expanded`). */
@@ -23,7 +26,7 @@ const ICON_BTN = 'p-1 rounded hover:bg-primary-100';
 const DEL_BTN = 'p-1 rounded hover:bg-red-100';
 
 /** Actions column cell (prototype `actions`, `actDV`, `actProg`, `actPax`): the last, sticky column. Icons are grey and darken on row hover; Delete goes red. */
-export function ActionsCell({ variant = 'full', upload = false, onEdit, onDelete, onView, onDuplicate, onUpload, onMore, moreOpen = false }: ActionsCellProps) {
+export function ActionsCell({ variant = 'full', upload = false, review = false, onReview, onEdit, onDelete, onView, onDuplicate, onUpload, onMore, moreOpen = false }: ActionsCellProps) {
   if (variant === 'follow') {
     return (
       <div className="flex items-center gap-2">
@@ -36,6 +39,7 @@ export function ActionsCell({ variant = 'full', upload = false, onEdit, onDelete
   if (variant === 'delete-view') {
     return (
       <div className="flex items-center gap-2">
+        {review ? <button type="button" className="btn btn-sor h-8 px-3 !text-sm" onClick={onReview}>Review</button> : null}
         <button className={DEL_BTN} aria-label="Delete" onClick={onDelete}><Icon name="v:trash" size={20} color={RED} /></button>
         <button className={ICON_BTN} aria-label="View" onClick={onView}><Icon name="v:eye" size={20} color={GREY} /></button>
       </div>

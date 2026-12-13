@@ -14,6 +14,8 @@ const close = (id: number) => { if (cur?.id === id) { cur = null; emit(); } };
 /** The prototype's `bigToast(…, {danger})` for deletes: "<Name> deleted" with Undo. */
 let big: { id: number; message: string; undo?: () => void } | null = null;
 export function deletedToast(name: string, undo?: () => void) { big = { id: ++seq, message: `${(name || 'Row').replace(/^./, (m) => m.toUpperCase())} deleted`, undo }; emit(); }
+/** The prototype's `undoToast("… removed")`: the same red big toast with a free message ("Installment 2 removed"). */
+export function removedToast(message: string, undo?: () => void) { big = { id: ++seq, message, undo }; emit(); }
 const closeBig = (id: number) => { if (big?.id === id) { big = null; emit(); } };
 
 /** Mounted once by the app providers. */

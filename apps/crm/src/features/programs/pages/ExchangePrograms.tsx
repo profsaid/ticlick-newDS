@@ -12,6 +12,7 @@ import { useRecordControls, type RecordControlsSpec } from '@crm/shared/table/us
 import { DeletedToast, useRowOps } from '@crm/shared/table/fc';
 import { useColumnSettings } from '@crm/shared/table/useColumnSettings';
 import { toast } from '@crm/shared/toast/toast';
+import { resetWizard } from '@crm/shared/wizard/wizardStore';
 
 /** Prototype `filterFields('programs')` / `grpList('programs')`. */
 const CONTROLS: RecordControlsSpec = {
@@ -31,7 +32,7 @@ export const Default = () => {
     ...c,
     render: (r: ProgramRow) => (
       <span onClick={(e) => e.stopPropagation()}>
-        <ActionsCell variant="program" onDuplicate={() => toast('Program duplicated (prototype)')} onEdit={() => go('/create/info')}
+        <ActionsCell variant="program" onDuplicate={() => toast('Program duplicated (prototype)')} onEdit={() => { resetWizard({ editName: r.name }); go('/create/info'); }}
           onDelete={() => { const undo = ops.remove(String(r.id)); setGone({ name: r.name, undo }); }} />
       </span>
     ),
@@ -42,7 +43,7 @@ export const Default = () => {
   return (
     <ListPage route="programs">
       <Card className="overflow-hidden">
-        <TableToolbar variant="list" addLabel="Add" onAdd={() => go('/create/info')} {...ctl.toolbar} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} onSettings={cs.onSettings} />
+        <TableToolbar variant="list" addLabel="Add" onAdd={() => { resetWizard(); go('/create/info'); }} {...ctl.toolbar} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} onSettings={cs.onSettings} />
         <ResourceDataTable<ProgramRow> resource="sample__programs" variant="page" select={select} query={query} onClearSearch={() => setQuery('')} {...ctl.tableProps} columns={cs.columns} />
         {ctl.overlays}
         {cs.drawer}

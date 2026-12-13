@@ -17,6 +17,8 @@ export interface CoreApplicationIntroProps {
   onEditDocuments?: () => void;
   /** Play button of the explainer video slot. */
   onPlay?: () => void;
+  /** Back arrow before the title. */
+  onBack?: () => void;
   /** Draw only the body (no WizardFrame header and module tabs). */
   bare?: boolean;
   /** Height of the frame. */
@@ -46,7 +48,7 @@ const Stat = ({ n, l }: { n: number; l: string }) => (
 );
 
 /** Core Application creation page (`coreCreation`, `coreModTabs`): explainer (banner, what it is, steps, key terms, video slot) and the status card that starts the build. */
-export function CoreApplicationIntro({ created = false, stats = { sections: 0, questions: 0, documents: 0 }, module = 'ex', saLocked = false, onModule, onStart, onEditDocuments, onPlay, bare, height }: CoreApplicationIntroProps) {
+export function CoreApplicationIntro({ created = false, stats = { sections: 0, questions: 0, documents: 0 }, module = 'ex', saLocked = false, onModule, onStart, onEditDocuments, onPlay, onBack, bare, height }: CoreApplicationIntroProps) {
   const left: ReactNode = (
     <>
       <div className="rounded-xl bg-primary-100 px-4 py-3 flex items-start gap-3">
@@ -121,7 +123,7 @@ export function CoreApplicationIntro({ created = false, stats = { sections: 0, q
   );
   if (bare) return body;
   return (
-    <WizardFrame title="Core Application" height={height} coreTabs={<CoreModuleTabs module={module} saLocked={saLocked} onModule={onModule} />}>
+    <WizardFrame title="Core Application" onBack={onBack} height={height} coreTabs={<CoreModuleTabs module={module} saLocked={saLocked} onModule={onModule} />}>
       {body}
     </WizardFrame>
   );

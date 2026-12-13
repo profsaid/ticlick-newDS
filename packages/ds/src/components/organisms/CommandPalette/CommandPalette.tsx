@@ -72,7 +72,13 @@ export function CommandPalette({ pages, participants = [], leads = [], query, de
             autoFocus={!inline}
             value={q}
             onChange={(e) => { setInner(e.target.value); onQueryChange?.(e.target.value); }}
-            onKeyDown={(e) => { if (e.key === 'Escape') onClose?.(); }}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') onClose?.();
+              /* prototype `openCmdk`: Enter opens the first result, ↓ moves into the list */
+              const first = (e.currentTarget.closest('[role=dialog]') ?? document).querySelector<HTMLButtonElement>('.max-h-\\[420px\\] button');
+              if (e.key === 'Enter') { e.preventDefault(); first?.click(); }
+              if (e.key === 'ArrowDown') { e.preventDefault(); first?.focus(); }
+            }}
             style={{ outline: 'none', boxShadow: 'none' }}
             className="flex-1 bg-transparent border-0 p-0 text-base text-grey-1000 placeholder-grey-500 focus:ring-0 outline-none"
             placeholder="Search pages, participants, leads…"

@@ -17,6 +17,10 @@ export interface ShellSlots {
   askTiaOpen?: boolean;
   /** "Hey Tia" listening is on: green dot on the button. */
   askTiaListening?: boolean;
+  /** Sound effects are on (the account menu's switch). */
+  sound?: boolean;
+  /** The account menu's Sound effects switch was pressed. */
+  onSound?: (on: boolean) => void;
 }
 
 const ShellSlotsContext = createContext<ShellSlots>({});

@@ -9,6 +9,10 @@ export interface ActionsCellProps {
   onEdit?: () => void;
   onDelete?: () => void;
   onView?: () => void;
+  /** `follow`: Mark resolved / Reopen pressed (prototype `fuResolve`). */
+  onResolve?: () => void;
+  /** `follow`: the follow-up is resolved — the first button reads "Reopen". */
+  resolved?: boolean;
   onDuplicate?: () => void;
   onUpload?: () => void;
   /** `delete-view`: a Review button before the icons (Study Abroad Applications, rows waiting for the agency: `saReview`). */
@@ -26,11 +30,13 @@ const ICON_BTN = 'p-1 rounded hover:bg-primary-100';
 const DEL_BTN = 'p-1 rounded hover:bg-red-100';
 
 /** Actions column cell (prototype `actions`, `actDV`, `actProg`, `actPax`): the last, sticky column. Icons are grey and darken on row hover; Delete goes red. */
-export function ActionsCell({ variant = 'full', upload = false, review = false, onReview, onEdit, onDelete, onView, onDuplicate, onUpload, onMore, moreOpen = false }: ActionsCellProps) {
+export function ActionsCell({ variant = 'full', upload = false, review = false, onReview, onEdit, onDelete, onView, onResolve, resolved = false, onDuplicate, onUpload, onMore, moreOpen = false }: ActionsCellProps) {
   if (variant === 'follow') {
     return (
       <div className="flex items-center gap-2">
-        <button className="p-1 rounded hover:bg-green-100" aria-label="Mark resolved" onClick={onView}><Icon name="v:tickCircle" size={20} color="var(--c-green-500)" /></button>
+        {resolved
+          ? <button className={ICON_BTN} aria-label="Reopen" onClick={onResolve}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#584777" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6M3.5 4v4h4" /></svg></button>
+          : <button className="p-1 rounded hover:bg-green-100" aria-label="Mark resolved" onClick={onResolve}><Icon name="v:tickCircle" size={20} color="var(--c-green-500)" /></button>}
         <button className={ICON_BTN} aria-label="View" onClick={onView}><Icon name="v:eye" size={20} color={GREY} /></button>
         <button className={DEL_BTN} aria-label="Delete" onClick={onDelete}><Icon name="v:trash" size={20} color={RED} /></button>
       </div>

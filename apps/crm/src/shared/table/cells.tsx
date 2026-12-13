@@ -28,6 +28,7 @@ import { Toast } from '@/components/molecules/Toast';
 import { editPax, restorePax, usePaxEdits, EMPLOYEES, DD_FIELDS } from '@crm/shared/status/paxEdits';
 import { useProgram } from '@crm/shared/program/useProgram';
 import { FieldEditor } from '@/components/molecules/FieldEditor';
+import { LiveNotesCell } from './notes';
 import { PhoneEditor } from '@/components/molecules/PhoneEditor';
 import { useResource, type ResourceKey } from '@crm/data';
 import { FitList } from '@/components/organisms/DataTable/FitList';
@@ -257,6 +258,8 @@ function PaxStatusCell({ base, program, row }: { base: ReturnType<typeof statusO
 }
 
 /** Renders one extracted cell with the library's cell components. */
+/** Name of a fixture row (its first cell). */
+const rowName = (row: { cells: CellDesc[] }) => { const c0 = row.cells[0] ?? {}; return String(c0.a ?? c0.name ?? c0.t ?? ''); };
 export function renderCell(c: CellDesc, row?: { id: string | number; cells: CellDesc[] }): ReactNode {
   switch (c.k) {
     case 'txt': return <span className={c.cls || 'cell'}>{c.t}</span>;
@@ -282,6 +285,7 @@ export function renderCell(c: CellDesc, row?: { id: string | number; cells: Cell
     case 'app': { const m = /(\d+)% answered, status (.+?) —/.exec(c.a) ?? []; if (row?.id != null && isCe() && m[2]) return <AppStCell id={String(row.id)} status={m[2] as ApplicationStatus} percent={Number(m[1])} />; return <ApplicationStatusCell status={(m[2] ?? 'Not started') as ApplicationStatus} percent={Number(m[1] ?? 0)} />; }
     case 'doc': { const m = /^(.+?): (.+?)\. Show/.exec(c.a) ?? []; const [, why] = String(c.tip).split(' · '); const st = (m[2] ?? 'Not uploaded') as DocumentStatus; return <DocumentCell document={m[1] ?? ''} status={st} reason={st === 'Rejected' ? why : undefined} approvedAt={st === 'Approved' ? why : undefined} />; }
     case 'inv': {
+      if (/notes?$/.test(String(c.t)) || /^Latest /.test(String(c.tip))) return renderCell({ ...c, k: 'notes' }, row); /* some fixtures mark the Notes column `inv` */
       const [st, rest = ''] = String(c.tip).split(' · ');
       const amt = Number((/\$([\d,]+)/.exec(rest) ?? [])[1]?.replace(/,/g, '') ?? 0);
       if (st === 'Create invoice') return <InvoiceCell invoice="" />;
@@ -290,7 +294,7 @@ export function renderCell(c: CellDesc, row?: { id: string | number; cells: Cell
     }
     case 'pl': return <PlacementCell state={c.t as PlacementState} approved={PLACEMENTS[0]} count={0} />;
     case 'fit': return <FitList items={c.items} />;
-    case 'notes': { const n = parseInt(c.t, 10) || 0; const m = /Latest (.+) by (.+)$/.exec(c.tip ?? ''); return <NotesCell count={n} latest={m ? { on: m[1], by: m[2] } : undefined} />; }
+    case 'notes': { const n = parseInt(c.t, 10) || 0; const m = /Latest (.+) by (.+)$/.exec(c.tip ?? ''); const latest = m ? { on: m[1], by: m[2] } : undefined; return row?.id != null ? <LiveNotesCell scope={`fx:${location.hash.split('?')[0]}`} id={String(row.id)} name={rowName(row)} count={n} latest={latest} /> : <NotesCell count={n} latest={latest} />; }
     case 'acts': return actions(c, row?.id);
     case 'raw':
       if (/\bcell-edit\b/.test(c.html ?? '')) return <button type="button" className="cell-edit text-grey-500" aria-label="Assign"><Icon name="v:add" size={16} /></button>;

@@ -11,6 +11,8 @@ import { useResource } from '@crm/data';
 import { LeadPeek } from '@crm/shared/profile/LeadPeek';
 import { useRecordControls } from '@crm/shared/table/useRecordControls';
 import { LEADS_CONTROLS } from '@crm/shared/table/controls';
+import { LiveNotesCell } from '@crm/shared/table/notes';
+import { wireFc, STAFF, PARTNERS, UNIS, LEAD_ST, RANKS, ENG, PROGS, LABEL_NAMES, type FcSpec } from '@crm/shared/table/fc';
 
 
 /** The prototype's `applyRows('leads', …)`: `Active only` (archived leads are not in the table) and the search box, which looks in name, code, email, status and rank. */
@@ -21,7 +23,24 @@ const leadsMatching = (query: string) => (rows: LeadRow[]) => {
 };
 
 /** Labels is a list per lead: the column filter matches each label, not the joined text. */
-const COLUMNS = LEAD_COLUMNS.map((c) => (c.key === 'lbl' ? { ...c, filter: { kind: 'choice' as const, values: (r: LeadRow) => r.labels } } : c));
+const BASE_COLUMNS = LEAD_COLUMNS.map((c) => (c.key === 'lbl' ? { ...c, filter: { kind: 'choice' as const, values: (r: LeadRow) => r.labels } } : c));
+/** The editors of the Leads cells (prototype `FC_DEF`: assigned, gender, eng, uni, age, status, prog, rank, labels, partner). */
+const f = (r: LeadRow, k: keyof LeadRow['f'], v: unknown) => ({ ...r, f: { ...r.f, [k]: v } }) as LeadRow;
+const LEAD_FC: Partial<Record<string, FcSpec<LeadRow>>> = {
+  assigned: { type: 'single', label: 'Assigned to', options: STAFF, search: true, noneLabel: 'Unassigned', searchPlaceholder: 'Search employees…', get: (r) => r.assigned || null, put: (r, v) => ({ ...r, assigned: (v as string) || '' }) },
+  gender: { type: 'dd', label: 'Gender', options: ['Male', 'Female'], search: false, get: (r) => r.f.gender, put: (r, v) => f(r, 'gender', v) },
+  eng: { type: 'dd', label: 'English Level', options: ENG, search: false, get: (r) => r.f.eng, put: (r, v) => f(r, 'eng', v) },
+  uni: { type: 'dd', label: 'University', options: UNIS, get: (r) => r.f.uni, put: (r, v) => f(r, 'uni', v) },
+  age: { type: 'date', label: 'Age', age: true, hint: 'Date of birth', get: (r) => r.f.age, put: (r, v) => f(r, 'age', v) },
+  status: { type: 'single', label: 'Status', options: LEAD_ST, get: (r) => r.status, put: (r, v) => ({ ...r, status: (v as string) || '' }) },
+  prog: { type: 'multi', label: 'Programs', options: PROGS, get: (r) => r.prog, put: (r, v) => ({ ...r, prog: (v as string[]) ?? [] }) },
+  rank: { type: 'single', label: 'Ranks', options: RANKS, search: false, get: (r) => r.rank, put: (r, v) => ({ ...r, rank: v as LeadRow['rank'] }) },
+  lbl: { type: 'multi', label: 'Labels', options: LABEL_NAMES, searchPlaceholder: 'Search labels…', get: (r) => r.labels, put: (r, v) => ({ ...r, labels: (v as string[]) ?? [] }) },
+  partner: { type: 'single', label: 'Partner', options: PARTNERS, noneLabel: 'No partner', searchPlaceholder: 'Search partners…', get: (r) => r.f.partner || null, put: (r, v) => f(r, 'partner', v ?? '') },
+};
+const COLUMNS = wireFc('leads', BASE_COLUMNS, LEAD_FC, 'leads').map((c) => (
+  c.key === 'ln' ? { ...c, render: (r: LeadRow) => <LiveNotesCell scope="leads" id={String(r.id)} name={r.name} partner={r.f.partner} count={r.ln} latest={r.lnLatest ? { on: r.lnLatest.at, by: r.lnLatest.by } : undefined} /> }
+  : c.key === 'mn' ? { ...c, render: (r: LeadRow) => <LiveNotesCell scope="leads" id={String(r.id)} name={r.name} kind="meeting" partner={r.f.partner} count={r.mn} /> } : c));
 
 const LeadsTabs = ({ route = 'leads' }: { route?: string }) => <Tabs value={route} tabs={[{ label: 'Leads', value: 'leads', count: '1385' }, { label: 'Follow-ups', value: 'leads/follow-ups', count: 800 }]} />;
 

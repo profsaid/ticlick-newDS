@@ -71,6 +71,8 @@ export interface NotesPopoverProps {
   onClose?: () => void;
   /** Toast drawn in the flow instead of fixed to the window (stories / docs). */
   inlineToast?: boolean;
+  /** The cell it opens from: the panel is portalled and placed under it; Esc / a press outside calls `onClose`. */
+  anchor?: HTMLElement | null;
 }
 
 const text = (html: string) => new DOMParser().parseFromString(html.replace(/<(br|\/div|\/p|\/li)>/gi, '\n'), 'text/html').body.textContent?.trim() ?? '';
@@ -91,7 +93,7 @@ const ExpandSvg = ({ big }: { big?: boolean }) => (
  */
 export function NotesPopover({
   name, kind = 'notes', notes, me = 'Mohamed Saeed', showAll = false, menuIndex = null, editIndex = null, confirmIndex = null, followUp, pickerOpen = false, draft = '', toast: t0, undo: u0 = false, big = false,
-  onSave, onEdit, onDelete, onUndo, onExpand, onClose, inlineToast,
+  onSave, onEdit, onDelete, onUndo, onExpand, onClose, inlineToast, anchor,
 }: NotesPopoverProps) {
   const [list, setList] = useState(notes);
   const [all, setAll] = useState(showAll || big);
@@ -146,7 +148,7 @@ export function NotesPopover({
 
   return (
     <>
-      <Popover width={360} className={clsx('np', big && 'np-big')} aria-label={`${TITLES[kind]} for ${name}`}>
+      <Popover width={360} anchor={anchor} onClose={anchor ? onClose : undefined} onMouseDown={(e) => { if (!(e.target as HTMLElement).closest('input,select,textarea,[contenteditable]')) e.preventDefault(); } /* prototype `notePop`: a press on a button keeps the focus in the editor, so its toolbar does not collapse and move the buttons */} className={clsx('np', big && 'np-big')} aria-label={`${TITLES[kind]} for ${name}`}>
         <div className={clsx('flex items-center justify-between px-4 pt-3 pb-2', big && 'border-b border-primary-100 !py-4')}>
           <span className={clsx(big ? 'text-base' : 'text-sm', 'font-semibold text-grey-1000')}>{TITLES[kind]} · {name}{list.length ? <span className="tab-n ml-1.5">{list.length}</span> : null}</span>
           <span className="flex items-center gap-1">

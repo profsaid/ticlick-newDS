@@ -66,12 +66,12 @@ export function StagesBuilder({ stages, stageIdx = 0, rules = [], onStageNav, on
           <>
             <div className="h-12 rounded-xl bg-primary-100 flex items-center justify-between px-3 mb-3">
               <button type="button" className="p-1" aria-label="Previous stage" onClick={() => onStageNav?.(-1)}><Icon name="v:chevL" size={18} color="var(--c-primary-1000)" /></button>
-              <span className="text-sm font-semibold text-grey-1000 outline-none px-2 rounded focus:bg-white" contentEditable suppressContentEditableWarning spellCheck={false} aria-label="Stage name" data-slidet onBlur={(e) => onStageName?.(e.currentTarget.textContent ?? '')}>{st.name}</span>
+              <span key={st.id} className="text-sm font-semibold text-grey-1000 outline-none px-2 rounded focus:bg-white" contentEditable suppressContentEditableWarning spellCheck={false} aria-label="Stage name" data-slidet onBlur={(e) => onStageName?.(e.currentTarget.textContent ?? '')}>{st.name}</span>
               <button type="button" className="p-1" aria-label="Next stage" onClick={() => onStageNav?.(1)}><Icon name="v:chevR" size={18} color="var(--c-primary-1000)" /></button>
             </div>
             <div className="wcard p-4 mb-4">
               <div className="text-sm text-grey-600 mb-3">Stage Content</div>
-              <RichTextEditor label="Description" max={350} placeholder="e.g Up on the north Mediterranean coastline is Alexandria, with more pleasant temperatures and low r…" value={st.desc ?? ''} onChange={onDesc} />
+              <RichTextEditor key={st.id} label="Description" max={350} placeholder="e.g Up on the north Mediterranean coastline is Alexandria, with more pleasant temperatures and low r…" value={st.desc ?? ''} onChange={onDesc} />
               <div className="h-px bg-primary-200 my-4" />
               <div className="text-sm text-grey-600 mb-3">Optional Content</div>
               <div className="grid grid-cols-2 gap-3">
@@ -91,7 +91,7 @@ export function StagesBuilder({ stages, stageIdx = 0, rules = [], onStageNav, on
         )}
       </div>
       <div className="w-[400px] shrink-0">
-        <CollapsiblePanel title="Content" defaultOpen={!none}>
+        <CollapsiblePanel key={`ct${none}`} title="Content" defaultOpen={!none}>
           {none ? <HintBox>Add a stage first. Rules and reminders belong to a stage.</HintBox> : null}
           <AddRow icon="v:ruleF" label="Add Rule" disabled={none} onClick={onAddRule} />
           <AddRow icon="v:remF" label="Add Reminder" disabled={none} onClick={onAddReminder} />

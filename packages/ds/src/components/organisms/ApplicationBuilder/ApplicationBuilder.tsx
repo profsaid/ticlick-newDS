@@ -56,6 +56,8 @@ export interface ApplicationBuilderProps {
   onSectionNav?: (delta: -1 | 1) => void;
   onSelectSection?: (index: number) => void;
   onDeleteSection?: (index: number) => void;
+  /** A section was renamed in the list (double-click). */
+  onRenameSection?: (index: number, name: string) => void;
   onAddSection?: () => void;
   /** "Appears at" chip pressed. */
   onSectionWhen?: () => void;
@@ -101,7 +103,7 @@ function CoreHint({ onBuild, onClose }: { onBuild?: () => void; onClose?: () => 
 /** Application step of the program wizard and of the Core Application (`appBody`, `stepApp`, `coreApp`, `renderQs`): section navigator, questions with follow-ups (QuestionCard), empty states, and the Sections / Recommended Sections / Fixed Questions / Custom Questions panels. Body only, for the WizardFrame. */
 export function ApplicationBuilder({
   context = 'program', sections, sectionIdx = 0, selectedQuestion, addedTemplates = [], fixedQuestions = LINKED_QUESTIONS, showCoreHint = false, showCoreBanner = false,
-  onSectionNav, onSelectSection, onDeleteSection, onAddSection, onSectionWhen, onSelectQuestion, onAddFixed, onAddCustom, onOpenTemplate, onBuildCore, onCloseCoreHint, onCloseBanner, questionProps,
+  onSectionNav, onSelectSection, onDeleteSection, onRenameSection, onAddSection, onSectionWhen, onSelectQuestion, onAddFixed, onAddCustom, onOpenTemplate, onBuildCore, onCloseCoreHint, onCloseBanner, questionProps,
 }: ApplicationBuilderProps) {
   const sec = sections[sectionIdx];
   const noSec = !sections.length;
@@ -198,7 +200,7 @@ export function ApplicationBuilder({
             <AddRow icon="v:cardList" label="Add Section" onClick={onAddSection} />
             <div className="flex flex-col gap-3">
               {sections.map((s, i) => (
-                <SortableListItem key={s.id} kind="sec" index={i} label={s.name} renamable badge={s.badge} stageTag={context === 'program' ? s.stage : undefined} selected={i === sectionIdx} deleteLabel="Delete section" onSelect={() => onSelectSection?.(i)} onDelete={() => onDeleteSection?.(i)} />
+                <SortableListItem key={s.id} kind="sec" index={i} label={s.name} renamable badge={s.badge} stageTag={context === 'program' ? s.stage : undefined} selected={i === sectionIdx} deleteLabel="Delete section" onSelect={() => onSelectSection?.(i)} onDelete={() => onDeleteSection?.(i)} onRename={(n) => onRenameSection?.(i, n)} />
               ))}
             </div>
           </CollapsiblePanel>
@@ -213,8 +215,8 @@ export function ApplicationBuilder({
               </button>
             ))}
           </CollapsiblePanel>
-          <ListPanel title="Fixed Questions" tip={PANEL_TIPS['Fixed Questions']} defaultOpen={!noSec} hint={hint} items={fixedQuestions.map(([l, i, t]) => ({ label: l, node: <AddRow icon={`v:${i}`} label={l} disabled={noSec} onClick={() => onAddFixed?.(l, t)} /> }))} />
-          <ListPanel title="Custom Questions" tip={PANEL_TIPS['Custom Questions']} defaultOpen={!noSec} hint={hint} items={QTYPES.map(([l, i]) => ({ label: l, node: <AddRow icon={`v:${i}`} label={l} disabled={noSec} onClick={() => onAddCustom?.(l)} /> }))} />
+          <ListPanel key={`fx${noSec}`} title="Fixed Questions" tip={PANEL_TIPS['Fixed Questions']} defaultOpen={!noSec} hint={hint} items={fixedQuestions.map(([l, i, t]) => ({ label: l, node: <AddRow icon={`v:${i}`} label={l} disabled={noSec} onClick={() => onAddFixed?.(l, t)} /> }))} />
+          <ListPanel key={`cu${noSec}`} title="Custom Questions" tip={PANEL_TIPS['Custom Questions']} defaultOpen={!noSec} hint={hint} items={QTYPES.map(([l, i]) => ({ label: l, node: <AddRow icon={`v:${i}`} label={l} disabled={noSec} onClick={() => onAddCustom?.(l)} /> }))} />
         </div>
       </div>
     </div>

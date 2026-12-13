@@ -60,6 +60,8 @@ export interface ProgramInfoFormProps {
   onChange?: (patch: Partial<ProgramInfoValue>) => void;
   /** A select (Program Type, Country, City) pressed; the app opens its menu. */
   onSelect?: (field: 'ptype' | 'country' | 'city') => void;
+  /** Images chosen in "Program Images". */
+  onFiles?: (files: File[]) => void;
   /** Payment plan callbacks (see PaymentPlan). */
   planHandlers?: Pick<PaymentPlanProps, 'onCount' | 'onEven' | 'onFix' | 'onAdd' | 'onDelete' | 'onField' | 'onDueClick' | 'onStageClick' | 'onUnit'>;
 }
@@ -85,7 +87,7 @@ function DateField({ label, value, error, disabled, onChange }: { label: string;
 }
 
 /** Step 1 of the program wizard (`stepInfo`, `stepInfoSA`): name, description, type, location, dates, payments with installments, images and "This program includes". Body only, for the WizardFrame. */
-export function ProgramInfoForm({ module = 'exchange', value: v, errors: e = {}, onChange, onSelect, planHandlers }: ProgramInfoFormProps) {
+export function ProgramInfoForm({ module = 'exchange', value: v, errors: e = {}, onChange, onSelect, onFiles, planHandlers }: ProgramInfoFormProps) {
   const set = (patch: Partial<ProgramInfoValue>) => onChange?.(patch);
   const nameField = (
     <>
@@ -95,7 +97,7 @@ export function ProgramInfoForm({ module = 'exchange', value: v, errors: e = {},
       <RichTextEditor label="Program Description" max={1000} placeholder={DESC_PH} value={v.desc} onChange={(h) => set({ desc: h })} />
     </>
   );
-  const images = <FileDropzone images={v.images ?? []} onRemoveImage={(i) => set({ images: (v.images ?? []).filter((_, k) => k !== i) })} />;
+  const images = <FileDropzone images={v.images ?? []} onFiles={onFiles} onRemoveImage={(i) => set({ images: (v.images ?? []).filter((_, k) => k !== i) })} />;
   if (module === 'studyAbroad') {
     return (
       <div className="p-6 pb-10">

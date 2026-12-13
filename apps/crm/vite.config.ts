@@ -15,5 +15,9 @@ export default defineConfig({
       { find: /^@\//, replacement: at('../../packages/ds/src/') },
     ],
   },
-  build: { chunkSizeWarningLimit: 1500 },
+  build: {
+    chunkSizeWarningLimit: 1500,
+    /* `-r2`: new names for every file, so browsers that cached an HTML fallback under an old chunk name (staging deploys, 13 Dec) fetch them again */
+    rollupOptions: { output: { entryFileNames: 'assets/[name]-[hash]-r2.js', chunkFileNames: 'assets/[name]-[hash]-r2.js', assetFileNames: 'assets/[name]-[hash]-r2[extname]' } },
+  },
 });

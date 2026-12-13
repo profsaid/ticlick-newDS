@@ -64,7 +64,7 @@ const Page = ({ initialTab = 'Application', record = PX0, live }: { initialTab?:
   const stages = ['Profile', 'Ticket', 'Interview', 'Visa', 'Travel'];
   const MAIN_ = live ? { ...MAIN, fields: [
     { label: 'Full Name', value: r.name }, { label: 'Email', value: edits?.email ?? live.email }, { label: 'Phone Number', value: edits?.phone ?? live.phone }, { label: 'Whatsapp Number', value: edits?.wa ?? edits?.phone ?? live.phone },
-    { label: 'Date of Birth', value: fmtDob(live.c.dob) }, { label: 'Gender', value: edits?.gender ?? live.c.gender ?? '—' }, { label: 'English Level', value: edits?.english ?? live.c.english ?? '—' }] } : MAIN;
+    { label: 'Date of Birth', value: fmtDob(edits?.dob !== undefined ? edits.dob : live.c.dob) }, { label: 'Gender', value: edits?.gender ?? live.c.gender ?? '—' }, { label: 'English Level', value: edits?.english ?? live.c.english ?? '—' }] } : MAIN;
   const [appMenu, setAppMenu] = useState<HTMLElement | null>(null);
   const appCur = (live ? (edits?.appStatus ?? live.c.application?.status) : appStatus) as ApplicationStatus;
   const appPick = (v: string) => {

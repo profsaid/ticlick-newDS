@@ -141,6 +141,23 @@ function ContactCell({ f, id, value }: { f: 'email' | 'phone' | 'wa'; id: string
     </>
   );
 }
+/** Age cell of a Cultural Exchange table: the pen opens the date-of-birth calendar of the prototype's `fcOpen` (opens on the years, future dates off, Clear Selection); the cell shows the age worked out from the date, saved in the shared edits store with an Undo toast. */
+const ageOf = (iso: string) => { const b = new Date(`${iso}T00:00`), t = new Date(); let a = t.getFullYear() - b.getFullYear(); if (t < new Date(t.getFullYear(), b.getMonth(), b.getDate())) a -= 1; return a; };
+function AgeCell({ id, value }: { id: string; value: string }) {
+  const { program } = useProgram('ce');
+  const dob = usePaxEdits(program)[id]?.dob;
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
+  const [msg, setMsg] = useState<{ text: string; undo: () => void } | null>(null);
+  const shown = dob !== undefined ? (dob ? String(ageOf(dob)) : '') : value;
+  const save = (x: string) => { const prev = editPax(program, id, { dob: x }); setMsg({ text: 'Age updated', undo: () => restorePax(program, id, prev) }); setAnchor(null); };
+  return (
+    <>
+      <EditableField type="date" label="Age" value={shown} render={shown ? () => <span className="tnum">{shown}</span> : undefined} editing={!!anchor} onOpen={(el) => setAnchor(el)} />
+      {anchor ? <FieldEditor type="date" label="Age" value={dob ?? ''} age hint="Date of birth" anchor={anchor} onSave={(x) => save(String(x ?? ''))} onCancel={() => setAnchor(null)} /> : null}
+      {msg ? <Toast message={msg.text} open autoClose onUndo={() => { msg.undo(); setMsg(null); }} onClose={() => setMsg(null)} /> : null}
+    </>
+  );
+}
 /** Labels cell of a Cultural Exchange table: the multi-select editor of the prototype's `fcEdit` (search, tick several), saved in the shared edits store with an Undo toast. */
 const LABEL_OPTS = ['Design', 'VIP', 'Urgent', 'Scholarship', 'Returning', 'Docs missing'];
 function LabelsEditCell({ id, value }: { id: string; value: string[] }) {
@@ -184,6 +201,7 @@ function fieldCell(c: CellDesc, rowId?: string | number): ReactNode {
           return <ScreeningInterviewCell value={`${m[3]}-${String(mon).padStart(2, '0')}-${m[1].padStart(2, '0')}`} time={hh ? `${hh}:${m[5]}` : undefined} />;
         }
       }
+      if (c.fc === 'age' && rowId != null && isCe()) return <AgeCell id={String(rowId)} value={v} />;
       if (c.fc === 'age' && v) return <EditableField type="date" label={label} value={v} render={() => <span className="tnum">{v}</span>} />;
       if (COPY_SHORT.has(c.fc)) return <EditableField type="short" label={label} value={v} copy />;
       if (c.ty === 'country') return <EditableField type="country" label={label} value={v.replace(/^\p{Regional_Indicator}{2}\s*/u, '')} />;

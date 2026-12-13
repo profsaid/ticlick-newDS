@@ -27,7 +27,9 @@ import { PickerPopover } from '@/components/molecules/PickerPopover';
 import { Toast } from '@/components/molecules/Toast';
 import { editPax, restorePax, usePaxEdits, EMPLOYEES, DD_FIELDS } from '@crm/shared/status/paxEdits';
 import { useProgram } from '@crm/shared/program/useProgram';
-import { FieldEditor } from '@/components/molecules/FieldEditor';
+import { FieldEditor, type FieldEditorProps } from '@/components/molecules/FieldEditor';
+import { editRec, useRecEdits } from './fc';
+import { toast } from '@crm/shared/toast/toast';
 import { LiveNotesCell } from './notes';
 import { PhoneEditor } from '@/components/molecules/PhoneEditor';
 import { useResource, type ResourceKey } from '@crm/data';
@@ -159,6 +161,22 @@ function AgeCell({ id, value }: { id: string; value: string }) {
     </>
   );
 }
+/** Email / Phone / Whatsapp cell of the other tables: copy on click, the pen edits; kept for the session per page. */
+function FxContactCell({ f, id, value }: { f: 'email' | 'phone' | 'wa'; id: string; value: string }) {
+  const scope = `fx:${location.hash.split('?')[0]}`;
+  const e = useRecEdits(scope)[id];
+  const cur = e && f in e ? String(e[f] ?? '') : value;
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
+  const label = f === 'email' ? 'Email' : f === 'phone' ? 'Phone Number' : 'Whatsapp Number';
+  const save = (x: string) => { setAnchor(null); if (x === cur) return; const undo = editRec(scope, id, f, x); if (f !== 'email') toast(`${label} updated`, undo); };
+  return (
+    <>
+      {f === 'email' ? <EmailCell value={cur} onOpen={(el) => setAnchor(el)} /> : <PhoneCell value={cur || null} label={label} onOpen={(el) => setAnchor(el)} />}
+      {anchor && f === 'email' ? <FieldEditor type="short" label={label} value={cur} anchor={anchor} required validate={(x) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x) || 'Enter a valid email, like name@mail.com'} onSave={(x) => save(String(x ?? ''))} onCancel={() => setAnchor(null)} /> : null}
+      {anchor && f !== 'email' ? <PhoneEditor label={label} value={cur || null} anchor={anchor} onSave={(x) => save(x ? `${x[0] ?? ''} ${x[1]}`.trim() : '')} onCancel={() => setAnchor(null)} /> : null}
+    </>
+  );
+}
 /** Labels cell of a Cultural Exchange table: the multi-select editor of the prototype's `fcEdit` (search, tick several), saved in the shared edits store with an Undo toast. */
 const LABEL_OPTS = ['Design', 'VIP', 'Urgent', 'Scholarship', 'Returning', 'Docs missing'];
 function LabelsEditCell({ id, value }: { id: string; value: string[] }) {
@@ -181,12 +199,61 @@ function LabelsEditCell({ id, value }: { id: string; value: string[] }) {
 }
 const isCe = () => typeof window !== 'undefined' && !/^#\/?sa\//.test(window.location.hash);
 
+/** The editors of the other tables' cells (prototype `FC_DEF`), by the cell's field key. */
+const FX_DEF: Record<string, Omit<FieldEditorProps, 'value' | 'onSave' | 'onCancel' | 'anchor'>> = {
+  tstatus: { type: 'single', label: 'Status', options: ['Open', 'In progress', 'Overdue', 'Closed'] },
+  tpri: { type: 'single', label: 'Priority', options: ['Low', 'Medium', 'High', 'Urgent'] },
+  uname: { type: 'short', label: 'University Name', required: true, max: 120 },
+  ustatus: { type: 'single', label: 'Status', options: ['Active', 'Partner', 'Inactive'] },
+  website: { type: 'short', label: 'Website', max: 120 },
+  city: { type: 'short', label: 'City', max: 60 },
+  country: { type: 'country', label: 'Country' },
+  nat: { type: 'country', label: 'Nationality' },
+  contact: { type: 'short', label: 'Contact Name', max: 80 },
+  aname: { type: 'short', label: 'Name', required: true, max: 80 },
+  atype: { type: 'dd', label: 'Type', options: ['Image', 'Video'] },
+  abtn: { type: 'short', label: 'Button Name', max: 30 },
+  alink: { type: 'short', label: 'Link', max: 200, validate: (v) => /^https?:\/\/\S+\.\S+/.test(v) || 'Enter a full link, like https://site.com' },
+  ashare: { type: 'date', label: 'Share at' },
+  aexp: { type: 'date', label: 'Expire at' },
+  astatus: { type: 'single', label: 'Status', options: ['Scheduled', 'Active', 'Expired'] },
+  lname: { type: 'short', label: 'Full Name', required: true, max: 80 },
+  mn: { type: 'long', label: 'Meetings Note', max: 500 },
+};
+const fmtIso = (v: string) => { if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return v; const d = new Date(`${v}T00:00`); return `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`; };
+/** A cell of the other tables with its editor: the value is kept for the session (per page), toast + Undo for pickers and dates. */
+function FxEdit({ fc, id, value, children }: { fc: string; id: string; value: string; children: (v: string) => ReactNode }) {
+  const d = FX_DEF[fc];
+  const scope = `fx:${location.hash.split('?')[0]}`;
+  const e = useRecEdits(scope)[id];
+  const cur = e && fc in e ? String(e[fc] ?? '') : value;
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
+  const toastOn = ['single', 'multi', 'date', 'country', 'dd'].includes(d.type);
+  return (
+    <>
+      <span className="contents" onClickCapture={(ev) => {
+        const t = ev.target as HTMLElement; const cell = t.closest<HTMLElement>('.fc');
+        if (!cell || cell.classList.contains('fc-lock')) return;
+        if (cell.classList.contains('fc-copy') && !t.closest('button')) return;
+        ev.stopPropagation(); ev.preventDefault(); setAnchor(cell);
+      }}>{children(cur)}</span>
+      {anchor ? <FieldEditor {...d} value={d.type === 'date' ? isoOfText(cur) : cur} anchor={anchor} onCancel={() => setAnchor(null)}
+        onSave={(x) => {
+          setAnchor(null);
+          const nv = d.type === 'date' ? fmtIso(String(x ?? '')) : String(x ?? '');
+          if (nv === cur) return;
+          const undo = editRec(scope, id, fc, nv);
+          if (toastOn) toast(`${d.label} updated`, undo);
+        }} /> : null}
+    </>
+  );
+}
 function fieldCell(c: CellDesc, rowId?: string | number): ReactNode {
   const v: string = c.v === '—' ? '' : c.v;
   switch (c.fc) {
-    case 'email': return rowId != null && isCe() ? <ContactCell f="email" id={String(rowId)} value={v} /> : <EmailCell value={v} />;
-    case 'phone': return rowId != null && isCe() ? <ContactCell f="phone" id={String(rowId)} value={v} /> : <PhoneCell value={v || null} />;
-    case 'wa': return rowId != null && isCe() ? <ContactCell f="wa" id={String(rowId)} value={v} /> : <PhoneCell value={v || null} label="Whatsapp Number" />;
+    case 'email': return rowId != null ? (isCe() ? <ContactCell f="email" id={String(rowId)} value={v} /> : <FxContactCell f="email" id={String(rowId)} value={v} />) : <EmailCell value={v} />;
+    case 'phone': return rowId != null ? (isCe() ? <ContactCell f="phone" id={String(rowId)} value={v} /> : <FxContactCell f="phone" id={String(rowId)} value={v} />) : <PhoneCell value={v || null} />;
+    case 'wa': return rowId != null ? (isCe() ? <ContactCell f="wa" id={String(rowId)} value={v} /> : <FxContactCell f="wa" id={String(rowId)} value={v} />) : <PhoneCell value={v || null} label="Whatsapp Number" />;
     case 'assigned': return rowId != null && isCe() ? <PickCell kind="assigned" id={String(rowId)} value={v.replace(/^[A-Z]{1,2}\s/, '')} /> : <AssigneeCell value={v.replace(/^[A-Z]{1,2}\s/, '') || null} />;
     case 'partner': return rowId != null && isCe() ? <PickCell kind="partner" id={String(rowId)} value={v.replace(/^[A-Z]{1,2}\s/, '')} /> : <PartnerCell value={v.replace(/^[A-Z]{1,2}\s/, '') || null} />;
     case 'stage': return <StageCell stage={v} variant="editable" />;
@@ -204,10 +271,11 @@ function fieldCell(c: CellDesc, rowId?: string | number): ReactNode {
       }
       if (c.fc === 'age' && rowId != null && isCe()) return <AgeCell id={String(rowId)} value={v} />;
       if (c.fc === 'age' && v) return <EditableField type="date" label={label} value={v} render={() => <span className="tnum">{v}</span>} />;
-      if (COPY_SHORT.has(c.fc)) return <EditableField type="short" label={label} value={v} copy />;
-      if (c.ty === 'country') return <EditableField type="country" label={label} value={v.replace(/^\p{Regional_Indicator}{2}\s*/u, '')} />;
+      const fx = (draw: (x: string) => ReactNode) => (rowId != null && FX_DEF[c.fc] ? <FxEdit fc={c.fc} id={String(rowId)} value={v}>{draw}</FxEdit> : draw(v));
+      if (COPY_SHORT.has(c.fc)) return fx((x) => <EditableField type="short" label={label} value={x} copy />);
+      if (c.ty === 'country') return fx((x) => <EditableField type="country" label={label} value={x.replace(/^\p{Regional_Indicator}{2}\s*/u, '')} />);
       if ((c.fc === 'gender' || c.fc === 'eng') && rowId != null && isCe()) return <DdCell f={c.fc} id={String(rowId)} value={v} render={render} cls={FC_CLS[c.fc]} />;
-      return <EditableField type={c.ty as FieldType} label={label} value={v} render={render} cls={FC_CLS[c.fc]} />;
+      return fx((x) => <EditableField type={c.ty as FieldType} label={label} value={x} render={x === v ? render : undefined} cls={FC_CLS[c.fc]} />);
     }
   }
 }

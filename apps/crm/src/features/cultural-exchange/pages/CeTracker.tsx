@@ -1,4 +1,6 @@
 // Page `CeTracker` — one component per state; ../routes.ts says which one each route renders.
+import { openColumnSettings } from '@crm/shared/table/useColumnSettings';
+import { toast as showToast } from '@crm/shared/toast/toast';
 import { useMemo, useState } from 'react';
 import { ListPage } from '@/components/templates/ListPage';
 import { Icon } from '@/components/atoms/Icon';
@@ -178,12 +180,12 @@ const Page = ({ view: first }: { view: TrackerView }) => {
         {layout === 'kanban' ? null : <TrackerStatusTabs stages={STAGES.map((s) => ({ stage: s, count: count(s) }))} stage={stage} view={view}
           counts={{ Completed: count('Completed'), Exited: count('Exited'), Archived: count('Archived') }}
           onStageChange={(s) => go('Active', s)} onViewChange={(v) => go(v, 'Profile', v)} />}
-        <TableToolbar variant="participants" layout={layout} onLayoutChange={setLayout} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} {...ctl.toolbar} extra={<button type="button" className="btn btn-p h-10 px-4" aria-label="Add"><Icon name="v:plus" size={18} />Add</button>} />
+        <TableToolbar variant="participants" layout={layout} onLayoutChange={setLayout} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} {...ctl.toolbar} onSettings={() => openColumnSettings('page:tracker')} extra={<button type="button" className="btn btn-p h-10 px-4" aria-label="Add" onClick={() => showToast('Add Participants — not part of this flow')}><Icon name="v:plus" size={18} />Add</button>} />
         {layout === 'kanban' ? <KanbanBoard columns={columns}
             onColumnAction={onColumn} onMoveCard={onMoveCard} onResizeColumn={(st, w) => setWidth((m) => { const n = { ...m }; if (w) n[st] = w; else delete n[st]; return n; })} onAssignCard={(_st, code, anchor) => { const c = (board.data as unknown as KanbanFile | undefined)?.cards.find((x) => x.code === code); if (c) setPick({ id: c.id, name: c.name, anchor }); }} onOpenCard={(_st, code) => { const c = (board.data as unknown as KanbanFile | undefined)?.cards.find((x) => x.code === code); if (c) setOpen(c.id); }} onExpand={(st) => setHidden((h) => h.filter((x) => x !== st))}
             onShowMore={(st) => setShown((m) => ({ ...m, [st]: (m[st] ?? PAGE) + PAGE }))} />
           : file.isError ? <LoadError what="this table" table onRetry={() => void file.refetch()} />
-          : fixture ? <FixturePageTable key={key} bulkTable="ceTrack" onRowClick={(r: { id: string }) => setOpen(r.id)} onViewRows={(rs: { id: string }[]) => setViewIds(rs.map((r) => String(r.id)))} fixture={fixture} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} />
+          : fixture ? <FixturePageTable settingsKey="page:tracker" key={key} bulkTable="ceTrack" onRowClick={(r: { id: string }) => setOpen(r.id)} onViewRows={(rs: { id: string }[]) => setViewIds(rs.map((r) => String(r.id)))} fixture={fixture} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} />
           : <DataTable variant="page" loading columns={LOADING_COLUMNS} rows={[]} />}
       </PaxCard>
       {ctl.overlays}

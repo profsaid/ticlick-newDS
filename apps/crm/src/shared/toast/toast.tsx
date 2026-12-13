@@ -1,0 +1,41 @@
+import { useSyncExternalStore } from 'react';
+import type { MouseEvent } from 'react';
+import { Toast } from '@/components/molecules/Toast';
+
+/** The prototype's `toast(message, {undo})` for any screen: one small toast at a time, bottom centre. */
+let cur: { id: number; message: string; undo?: () => void } | null = null;
+let seq = 0;
+const subs = new Set<() => void>();
+const emit = () => subs.forEach((f) => f());
+export function toast(message: string, undo?: () => void) { cur = { id: ++seq, message, undo }; emit(); }
+const close = (id: number) => { if (cur?.id === id) { cur = null; emit(); } };
+
+/** Mounted once by the app providers. */
+export function ToastHost() {
+  const t = useSyncExternalStore((f) => { subs.add(f); return () => { subs.delete(f); }; }, () => cur);
+  if (!t) return null;
+  return <Toast key={t.id} message={t.message} open autoClose onUndo={t.undo ? () => { t.undo?.(); close(t.id); } : undefined} onClose={() => close(t.id)} />;
+}
+
+/**
+ * The prototype's sample buttons that only answer with a toast (`data-act="toast" data-msg`): Add X → "Add X — not part of this flow",
+ * Export → "Export started", eye → "Opened (prototype)", edit → "Edit — not part of this flow", trash → "Deleted (prototype)", Duplicate → "… duplicated (prototype)".
+ * Put on a table card as `onClickCapture`; buttons that already do something are left alone.
+ */
+export function protoToastClick(e: MouseEvent, opts: { add?: string; duplicate?: string } = {}) {
+  const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+  if (!b || b.closest('[role=dialog],[role=menu],.pop2,.popover')) return;
+  const lab = (b.getAttribute('aria-label') ?? '').trim();
+  const txt = (b.textContent ?? '').trim();
+  let msg = '';
+  if (opts.add && txt === opts.add) msg = `${opts.add} — not part of this flow`;
+  else if (txt === 'Export') msg = 'Export started';
+  else if (b.closest('td')) {
+    if (lab === 'eye' || lab === 'View') msg = 'Opened (prototype)';
+    else if (lab === 'edit' || lab === 'Edit') msg = 'Edit — not part of this flow';
+    else if (lab === 'trash' || lab === 'Delete') msg = 'Deleted (prototype)';
+    else if (lab === 'Duplicate') msg = `${opts.duplicate ?? 'Program'} duplicated (prototype)`;
+  }
+  if (!msg) return;
+  e.stopPropagation(); toast(msg);
+}

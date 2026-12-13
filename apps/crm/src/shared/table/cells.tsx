@@ -8,7 +8,8 @@ import { Icon } from '@/components/atoms/Icon';
 import { EditableField, type FieldType } from '@/components/molecules/EditableField';
 import { InvoiceCell, type InvoiceState } from '@/components/molecules/InvoiceCell';
 import { PlacementCell, PLACEMENTS, type PlacementState } from '@/components/molecules/PlacementCell';
-import { ApplicationStatusCell, type ApplicationStatus } from '@/components/molecules/ApplicationStatusCell';
+import { ApplicationStatusCell, APPLICATION_STATUSES, type ApplicationStatus } from '@/components/molecules/ApplicationStatusCell';
+import { DropdownMenu } from '@/components/molecules/DropdownMenu';
 import { ProgramDatesCell } from '@/components/molecules/ProgramDatesCell';
 import { FlightCell } from '@/components/molecules/FlightCell';
 import { AppointmentCell, type AppointmentState } from '@/components/organisms/DataTable/cells/AppointmentCell';
@@ -77,6 +78,24 @@ function PickCell({ kind, value, id }: { kind: 'assigned' | 'partner'; value: st
           onPick={(v) => { const prev = editPax(program, id, { [kind]: v }); setMsg({ text: v ? (kind === 'assigned' ? `Assigned to ${v}` : `Partner set to ${v}`) : (kind === 'assigned' ? 'Unassigned' : 'Partner removed'), undo: () => restorePax(program, id, prev) }); setAnchor(null); }} />
       ) : null}
       {msg ? <Toast message={msg.text} open autoClose onUndo={() => { msg.undo(); setMsg(null); }} onClose={() => setMsg(null)} /> : null}
+    </>
+  );
+}
+/** Application cell of a Cultural Exchange table: the prototype's `appSt` menu of the 6 statuses, saved in the shared edits store with an Undo toast. */
+function AppStCell({ id, status, percent }: { id: string; status: ApplicationStatus; percent: number }) {
+  const { program } = useProgram('ce');
+  const e = usePaxEdits(program)[id]?.appStatus;
+  const cur = (e ?? status) as ApplicationStatus;
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
+  const [msg, setMsg] = useState<{ undo: () => void } | null>(null);
+  return (
+    <>
+      <ApplicationStatusCell status={cur} percent={percent} open={!!anchor} onClick={(ev) => { ev.stopPropagation(); setAnchor(anchor ? null : ev.currentTarget); }} />
+      {anchor ? (
+        <DropdownMenu anchor={anchor} open items={[...APPLICATION_STATUSES]} current={cur} field="application status" onClose={() => setAnchor(null)}
+          onPick={(v) => { setAnchor(null); if (v === cur) return; const prev = editPax(program, id, { appStatus: v }); setMsg({ undo: () => restorePax(program, id, prev) }); }} />
+      ) : null}
+      {msg ? <Toast message="Application status updated" open autoClose onUndo={() => { msg.undo(); setMsg(null); }} onClose={() => setMsg(null)} /> : null}
     </>
   );
 }
@@ -242,7 +261,7 @@ export function renderCell(c: CellDesc, row?: { id: string | number; cells: Cell
       return tagFrom(c.cls, c.t, c.ico);
     case 'fc': return fieldCell(c, row?.id);
     case 'flight': return <FlightCell kind={c.w} flight={c.fl ?? undefined} rowId={c.id} />;
-    case 'app': { const m = /(\d+)% answered, status (.+?) —/.exec(c.a) ?? []; return <ApplicationStatusCell status={(m[2] ?? 'Not started') as ApplicationStatus} percent={Number(m[1] ?? 0)} />; }
+    case 'app': { const m = /(\d+)% answered, status (.+?) —/.exec(c.a) ?? []; if (row?.id != null && isCe() && m[2]) return <AppStCell id={String(row.id)} status={m[2] as ApplicationStatus} percent={Number(m[1])} />; return <ApplicationStatusCell status={(m[2] ?? 'Not started') as ApplicationStatus} percent={Number(m[1] ?? 0)} />; }
     case 'doc': { const m = /^(.+?): (.+?)\. Show/.exec(c.a) ?? []; const [, why] = String(c.tip).split(' · '); const st = (m[2] ?? 'Not uploaded') as DocumentStatus; return <DocumentCell document={m[1] ?? ''} status={st} reason={st === 'Rejected' ? why : undefined} approvedAt={st === 'Approved' ? why : undefined} />; }
     case 'inv': {
       const [st, rest = ''] = String(c.tip).split(' · ');

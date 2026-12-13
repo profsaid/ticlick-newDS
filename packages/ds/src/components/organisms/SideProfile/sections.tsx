@@ -46,10 +46,12 @@ export interface SideProfileNotesData {
   openTasks?: string;
   /** Start on the "Last Notes" tab. */
   tab?: 'fu' | 'last';
+  /** The tick on the next follow-up strip ("Mark as done") was pressed. */
+  onDone?: () => void;
 }
 
 /** Notes & Tasks card body (prototype `notesCard`): next follow-up strip, Follow-up / Last Notes tabs, composer or list, Open tasks line. */
-export function SideProfileNotes({ next, notes, openTasks, tab: tab0 = 'fu' }: SideProfileNotesData) {
+export function SideProfileNotes({ next, notes, openTasks, tab: tab0 = 'fu', onDone }: SideProfileNotesData) {
   const [tab, setTab] = useState<'fu' | 'last'>(tab0);
   return (
     <div data-v1="" style={{ display: 'contents' }}>
@@ -57,7 +59,7 @@ export function SideProfileNotes({ next, notes, openTasks, tab: tab0 = 'fu' }: S
         <div className={clsx('flex items-center gap-2 rounded-lg px-2.5 py-2 mb-2 text-[12px]', next.overdue ? 'bg-red-50' : 'bg-primary-50')}>
           <span className="text-grey-600">Next follow-up</span>
           <FollowUpChip date={next.date} channel={next.channel} state={next.state} />
-          <button type="button" className="ml-auto w-7 h-7 rounded-md inline-flex items-center justify-center text-green-600 hover:bg-green-100" aria-label="Mark follow-up as done" title="Mark as done"><Icon name="v:tickCircle" size={16} color="var(--c-green-500)" /></button>
+          <button type="button" className="ml-auto w-7 h-7 rounded-md inline-flex items-center justify-center text-green-600 hover:bg-green-100" aria-label="Mark follow-up as done" title="Mark as done" onClick={onDone}><Icon name="v:tickCircle" size={16} color="var(--c-green-500)" /></button>
         </div>
       ) : null}
       <div className="flex gap-4 border-b border-primary-100 mb-2.5 text-sm" role="tablist">

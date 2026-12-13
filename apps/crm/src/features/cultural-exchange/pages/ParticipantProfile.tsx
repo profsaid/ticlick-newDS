@@ -12,13 +12,14 @@ import { NextFollowUpDialog } from '@/components/organisms/NextFollowUpDialog';
 import { Toast } from '@/components/molecules/Toast';
 import { ParticipantStatusMenu } from '@/components/molecules/ParticipantStatusMenu';
 import { PARTICIPANT_PROFILE_TABS } from '@/components/molecules/ProfileTabs';
-import type { ApplicationStatus } from '@/components/molecules/ApplicationStatusCell';
+import { APPLICATION_STATUSES, type ApplicationStatus } from '@/components/molecules/ApplicationStatusCell';
+import { DropdownMenu } from '@/components/molecules/DropdownMenu';
 import { ChannelActions, AddLabel, Assignee, InfoGrid, Initials, NextFollowUp, ProgramWithStatus } from '@/components/templates/ProfilePage/parts';
 import { useStatusFlow, type ProgramRecord } from '@crm/shared/status/useStatusFlow';
 import { useResource, type ResourceKey } from '@crm/data';
 import { useProgram } from '@crm/shared/program/useProgram';
 import { slugOf, usePaxRecord } from '@crm/shared/status/paxStatus';
-import { usePaxEdits } from '@crm/shared/status/paxEdits';
+import { usePaxEdits, editPax, restorePax } from '@crm/shared/status/paxEdits';
 import type { ParticipantCardsData } from '@/components/organisms/SideProfile/sections';
 
 const MAIN = { key: 'pmain', title: 'Main Information', fields: [
@@ -45,7 +46,7 @@ const Page = ({ initialTab = 'Application', record = PX0, live }: { initialTab?:
   const [nfuOpen, setNfuOpen] = useState(false);
   const [nfuDraft, setNfuDraft] = useState('');
   const [nfuErr, setNfuErr] = useState(false);
-  const [small, setSmall] = useState<{ message: string; undo: string } | null>(null);
+  const [small, setSmall] = useState<{ message: string; undo: string; onUndo?: () => void } | null>(null);
   const nfuText = nfu ? new Date(`${nfu}T00:00`).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : undefined;
   const nfuSave = (v: string, message: string) => { setSmall({ message, undo: nfu }); setNfu(v); setNfuOpen(false); };
   const [menu, setMenu] = useState<{ anchor: HTMLElement; kebab: boolean } | null>(null);
@@ -64,7 +65,15 @@ const Page = ({ initialTab = 'Application', record = PX0, live }: { initialTab?:
   const MAIN_ = live ? { ...MAIN, fields: [
     { label: 'Full Name', value: r.name }, { label: 'Email', value: edits?.email ?? live.email }, { label: 'Phone Number', value: edits?.phone ?? live.phone }, { label: 'Whatsapp Number', value: edits?.wa ?? edits?.phone ?? live.phone },
     { label: 'Date of Birth', value: fmtDob(live.c.dob) }, { label: 'Gender', value: edits?.gender ?? live.c.gender ?? '—' }, { label: 'English Level', value: edits?.english ?? live.c.english ?? '—' }] } : MAIN;
-  const appHead = live?.c.application ? { percent: live.c.application.percent, code: live.c.application.id, status: live.c.application.status } : { percent: 9, code: 'APP-2611000', status: appStatus };
+  const [appMenu, setAppMenu] = useState<HTMLElement | null>(null);
+  const appCur = (live ? (edits?.appStatus ?? live.c.application?.status) : appStatus) as ApplicationStatus;
+  const appPick = (v: string) => {
+    setAppMenu(null); if (v === appCur) return;
+    if (live) { const prev = editPax(r.program, live.id, { appStatus: v }); setSmall({ message: 'Application status updated', undo: '', onUndo: () => restorePax(r.program, live.id, prev) }); }
+    else { const prev = appStatus; setAppStatus(v as ApplicationStatus); setSmall({ message: 'Application status updated', undo: '', onUndo: () => setAppStatus(prev) }); }
+  };
+  const appOn = { open: !!appMenu, onClick: (e: import('react').MouseEvent<HTMLButtonElement>) => setAppMenu(appMenu ? null : e.currentTarget) };
+  const appHead = live?.c.application ? { percent: live.c.application.percent, code: live.c.application.id, status: appCur, ...appOn } : { percent: 9, code: 'APP-2611000', status: appCur, ...appOn };
   const sections = [MAIN_, PERS].map((s) => ({ ...s, open: open[s.key] !== false }));
   const onToggle = (k: string, o: boolean) => setOpen({ ...open, [k]: o });
   const body = {
@@ -78,7 +87,6 @@ const Page = ({ initialTab = 'Application', record = PX0, live }: { initialTab?:
     // Application, and the tabs whose content has no sample data in the app yet (Documents, Resume, Appointments, Payments, Activity Logs).
     <ApplicationTab layout="fields" head={appHead} sections={sections} onToggle={onToggle} />
   );
-  void setAppStatus; // the head's status menu is the design-system DropdownMenu; wiring its pick to the record waits for the data layer's mutations
   return (
     <>
       <ProfilePage
@@ -97,12 +105,13 @@ const Page = ({ initialTab = 'Application', record = PX0, live }: { initialTab?:
         }}
       />
       {statusMenu}
+      {appMenu ? <DropdownMenu anchor={appMenu} open items={[...APPLICATION_STATUSES]} current={appCur} field="application status" onClose={() => setAppMenu(null)} onPick={appPick} /> : null}
       {nfuOpen ? (
         <NextFollowUpDialog open value={nfuDraft} hasDate={!!nfu} error={nfuErr} onChange={(v) => { setNfuDraft(v); setNfuErr(false); }}
           onCancel={() => setNfuOpen(false)} onClear={() => nfuSave('', 'Follow-up date cleared')}
           onSave={() => (nfuDraft ? nfuSave(nfuDraft, 'Follow-up date saved') : setNfuErr(true))} />
       ) : null}
-      {small ? <Toast message={small.message} autoClose onUndo={() => { setNfu(small.undo); setSmall(null); }} onClose={() => setSmall(null)} /> : null}
+      {small ? <Toast message={small.message} autoClose onUndo={() => { if (small.onUndo) small.onUndo(); else setNfu(small.undo); setSmall(null); }} onClose={() => setSmall(null)} /> : null}
       {flow.ui}
     </>
   );

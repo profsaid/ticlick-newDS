@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { useColumnSettings } from './useColumnSettings';
-import type { FixtureTableRow } from './cells';
+import { removedScope, type FixtureTableRow } from './cells';
+import { useRecEdits } from './fc';
 import type { ReactNode } from 'react';
 import { Card } from '@/components/molecules/Card';
 import { DataTable } from '@/components/organisms/DataTable';
@@ -19,7 +20,8 @@ export function FixturePageTable({ fixture, settingsKey, ...rest }: { fixture: R
   const T = DataTable as unknown as (p: Record<string, unknown>) => JSX.Element;
   const q = useTableFixture(fixture);
   const cols = useMemo(() => (q.fixture ? fixtureColumns(q.fixture) : LOADING_COLUMNS), [q.fixture]);
+  const removed = useRecEdits(removedScope());
   const cs = useColumnSettings<FixtureTableRow>(settingsKey ?? `page:${location.hash.split('?')[0]}`, cols as never);
   if (q.error) return <LoadError what="this table" table onRetry={q.retry} />;
-  return <><T variant="page" loading={!q.fixture} columns={q.fixture ? cs.columns : LOADING_COLUMNS} rows={q.fixture ? fixtureRows(q.fixture) : []} {...rest} />{cs.drawer}</>;
+  return <><T variant="page" loading={!q.fixture} columns={q.fixture ? cs.columns : LOADING_COLUMNS} rows={q.fixture ? (fixtureRows(q.fixture) as FixtureTableRow[]).filter((r) => !removed[String(r.id)]?.gone) : []} {...rest} />{cs.drawer}</>;
 }

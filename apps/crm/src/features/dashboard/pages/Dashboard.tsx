@@ -1,4 +1,5 @@
 // Page `Dashboard` — one component per state; ../routes.ts says which one each route renders.
+import { toast } from '@crm/shared/toast/toast';
 import { useState } from 'react';
 import { DashboardPage } from '@/components/templates/DashboardPage';
 import { StatCard } from '@/components/molecules/StatCard';
@@ -19,14 +20,14 @@ const who = (name: string, sub?: string) => renderCell({ k: 'who', name, sub });
 const Chips = () => (
   <div className="flex items-center gap-2 mb-4">
     {['Program Name', 'Last 30 Days', 'All staff'].map((c) => (
-      <button key={c} type="button" className="h-10 px-3 rounded-xl border border-primary-200 bg-white text-sm text-grey-800 inline-flex items-center gap-2 hover:bg-primary-50">{c}<Icon name="v:chevD" size={14} /></button>
+      <button key={c} type="button" className="h-10 px-3 rounded-xl border border-primary-200 bg-white text-sm text-grey-800 inline-flex items-center gap-2 hover:bg-primary-50" onClick={() => toast(`${c} — not part of this flow`)}>{c}<Icon name="v:chevD" size={14} /></button>
     ))}
   </div>
 );
 const Kpis = ({ cols, items }: { cols: number; items: Array<[string, string, string | undefined, string]> }) => (
   <div className={`grid grid-cols-${cols} gap-4`}>{items.map(([l, v, sub, ic]) => <StatCard key={l} label={l} value={v} sub={sub} icon={ic} />)}</div>
 );
-const ViewAll = () => <button type="button" className="text-sm text-primary-1000 hover:underline">View all</button>;
+const ViewAll = () => <button type="button" className="text-sm text-primary-1000 hover:underline" onClick={() => toast('View all — not part of this flow')}>View all</button>;
 const NPS = ['Mohamed Ali', 'Aya Alaa', 'Saad Mohamed', 'Ahmed Mashaikh'];
 
 const LeadManagement = () => (

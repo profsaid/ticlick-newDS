@@ -1,4 +1,5 @@
 // Page `ParticipantProfile` — one component per state; ../routes.ts says which one each route renders.
+import { toast as showToast } from '@crm/shared/toast/toast';
 import { useState } from 'react';
 import { ProfilePage } from '@/components/templates/ProfilePage';
 import { Icon } from '@/components/atoms/Icon';
@@ -66,6 +67,8 @@ const Page = ({ initialTab = 'Application', record = PX0, live }: { initialTab?:
     { label: 'Full Name', value: r.name }, { label: 'Email', value: edits?.email ?? live.email }, { label: 'Phone Number', value: edits?.phone ?? live.phone }, { label: 'Whatsapp Number', value: edits?.wa ?? edits?.phone ?? live.phone },
     { label: 'Date of Birth', value: fmtDob(edits?.dob !== undefined ? edits.dob : live.c.dob) }, { label: 'Gender', value: edits?.gender ?? live.c.gender ?? '—' }, { label: 'English Level', value: edits?.english ?? live.c.english ?? '—' }] } : MAIN;
   const [appMenu, setAppMenu] = useState<HTMLElement | null>(null);
+  const [stageView, setStageView] = useState<string | null>(null) /* prototype `stage` / `statusDDL`: the pipeline shows the picked stage */;
+  const [stageMenu, setStageMenu] = useState<HTMLElement | null>(null);
   const appCur = (live ? (edits?.appStatus ?? live.c.application?.status) : appStatus) as ApplicationStatus;
   const appPick = (v: string) => {
     setAppMenu(null); if (v === appCur) return;
@@ -85,7 +88,7 @@ const Page = ({ initialTab = 'Application', record = PX0, live }: { initialTab?:
     'Main Info': <ApplicationTab layout="fields" hideHeader sections={[MAIN_]} />,
   }[tab] ?? (
     // Application, and the tabs whose content has no sample data in the app yet (Documents, Resume, Appointments, Payments, Activity Logs).
-    <ApplicationTab layout="fields" head={appHead} sections={sections} onToggle={onToggle} />
+    <ApplicationTab layout="fields" head={appHead} sections={sections} onToggle={onToggle} onDownload={() => showToast('Application downloaded (prototype)')} onEditSection={() => showToast('Edit section — not part of this flow')} />
   );
   return (
     <>
@@ -93,11 +96,11 @@ const Page = ({ initialTab = 'Application', record = PX0, live }: { initialTab?:
         route="profile"
         profile={{
           backLabel: 'Back to Applications', avatar: <Initials text={live ? initialsOf(r.name) : 'OK'} badge />,
-          name: <><span>{r.name}</span><span className="text-sm font-normal text-grey-600">{code}</span><button type="button" className="w-4 h-4 text-grey-600 hover:text-primary-1000" aria-label="Copy participant ID"><Icon name="vx:copy" size={16} /></button></>,
+          name: <><span>{r.name}</span><span className="text-sm font-normal text-grey-600">{code}</span><button type="button" className="w-4 h-4 text-grey-600 hover:text-primary-1000" aria-label="Copy participant ID" onClick={() => { try { void navigator.clipboard.writeText(code); } catch { /* clipboard blocked */ } showToast('Participant ID copied'); }}><Icon name="vx:copy" size={16} /></button></>,
           sub: <ProgramWithStatus program={r.program} status={r.status} exit={r.exit} archived={r.archived} withdrawalRequested={!!r.withdrawalRequest}
             open={!!menu && !menu.kebab} onClick={(e) => setMenu(menu ? null : { anchor: e.currentTarget, kebab: false })} />,
-          right: <ChannelActions skype lead={<AddLabel />} moreOpen={!!menu?.kebab} onMore={(a) => setMenu(menu ? null : { anchor: a, kebab: true })} />,
-          statusLabel: 'Current Stage', status: r.stage, stages, current: Math.max(0, stages.indexOf(r.stage)),
+          right: <ChannelActions skype onChannel={(c) => showToast(`${c} — not part of this flow`)} lead={<AddLabel onClick={() => showToast('Add label — not part of this flow')} />} moreOpen={!!menu?.kebab} onMore={(a) => setMenu(menu ? null : { anchor: a, kebab: true })} />,
+          statusLabel: 'Current Stage', status: stageView ?? r.stage, stages, current: Math.max(0, stages.indexOf(stageView ?? r.stage)), onStage: (i) => setStageView(stages[i]), onStatusClick: () => { const el = document.activeElement as HTMLElement | null; if (el && el !== document.body) setStageMenu(el); },
           info: <InfoGrid items={[['v:user', 'Assigned to', assigned ? <Assignee key="a" name={assigned} /> : 'Unassigned'], ['v:building', 'Partner', partner || '—'], ['v:calendar', 'Next Follow Up', <NextFollowUp key="n" date={nfuText} onClick={() => { setNfuDraft(nfu); setNfuErr(false); setNfuOpen(true); }} />], ['v:calendar', 'Start & End Date', live ? '—' : '01 Jun 2027 : 30 Sep 2027']]}
             last={<span className="pill !h-9 bg-secondary-100 text-secondary-1100 !text-sm shrink-0">Pending <Icon name="v:info" size={16} color="var(--c-secondary-1000)" /></span>} />,
           tabs: PARTICIPANT_PROFILE_TABS, tab, onTab: setTab,
@@ -105,6 +108,7 @@ const Page = ({ initialTab = 'Application', record = PX0, live }: { initialTab?:
         }}
       />
       {statusMenu}
+      {stageMenu ? <DropdownMenu anchor={stageMenu} open items={stages} current={stageView ?? r.stage} onClose={() => setStageMenu(null)} onPick={(v) => { setStageMenu(null); setStageView(v); }} /> : null}
       {appMenu ? <DropdownMenu anchor={appMenu} open items={[...APPLICATION_STATUSES]} current={appCur} field="application status" onClose={() => setAppMenu(null)} onPick={appPick} /> : null}
       {nfuOpen ? (
         <NextFollowUpDialog open value={nfuDraft} hasDate={!!nfu} error={nfuErr} onChange={(v) => { setNfuDraft(v); setNfuErr(false); }}

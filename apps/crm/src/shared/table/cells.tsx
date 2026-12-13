@@ -21,7 +21,7 @@ import { ParticipantActionsCell } from '@/components/organisms/DataTable/cells/P
 import { EXIT_REASONS, type ExitRecord, type ProgramStatus, type WithdrawalRequest } from '@/components/molecules/ParticipantStatusTag';
 import { SaTogCell } from './SaTogCell';
 import { usePaxRecord, requestStatus, slugOf } from '@crm/shared/status/paxStatus';
-import { useState } from 'react';
+import { createContext, useContext, useState } from 'react';
 import { Avatar } from '@/components/atoms/Avatar';
 import { PickerPopover } from '@/components/molecules/PickerPopover';
 import { Toast } from '@/components/molecules/Toast';
@@ -29,8 +29,11 @@ import { editPax, restorePax, usePaxEdits, EMPLOYEES, DD_FIELDS } from '@crm/sha
 import { useProgram } from '@crm/shared/program/useProgram';
 import { FieldEditor, type FieldEditorProps } from '@/components/molecules/FieldEditor';
 import { editRec, useRecEdits } from './fc';
-import { toast } from '@crm/shared/toast/toast';
+import { deletedToast, toast } from '@crm/shared/toast/toast';
 import { LiveNotesCell } from './notes';
+import { DocumentInfoPopover } from '@/components/molecules/DocumentInfoPopover';
+import { DocumentViewer } from '@/components/organisms/DocumentViewer';
+import { UploadDialog } from '@/components/organisms/UploadDialog';
 import { PhoneEditor } from '@/components/molecules/PhoneEditor';
 import { useResource, type ResourceKey } from '@crm/data';
 import { FitList } from '@/components/organisms/DataTable/FitList';
@@ -177,6 +180,46 @@ function FxContactCell({ f, id, value }: { f: 'email' | 'phone' | 'wa'; id: stri
     </>
   );
 }
+/** A document cell of a table (prototype `docInfo`): the details pop-up with Approve / Reject / Remind / View / Upload; the status is kept for the session. */
+function LiveDocCell({ id, name, doc, status, why }: { id: string; name: string; doc: string; status: DocumentStatus; why?: string }) {
+  const scope = `doc:${location.hash.split('?')[0]}`;
+  const e = useRecEdits(scope)[id]?.[doc] as { s: DocumentStatus; why?: string } | undefined;
+  const cur = e ?? { s: status, why };
+  const [at, setAt] = useState<{ left: number; top: number } | null>(null);
+  const [viewer, setViewer] = useState<false | 'view' | 'reject'>(false);
+  const [up, setUp] = useState(false);
+  const first = name.split(' ')[0];
+  const set = (nv: { s: DocumentStatus; why?: string }, msg: string) => { const undo = editRec(scope, id, doc, nv); toast(msg, undo); };
+  return (
+    <>
+      <DocumentCell document={doc} status={cur.s} reason={cur.s === 'Rejected' ? cur.why : undefined} approvedAt={cur.s === 'Approved' ? cur.why : undefined} open={!!at}
+        onClick={(ev) => { ev.stopPropagation(); if (at) { setAt(null); return; } const r = ev.currentTarget.getBoundingClientRect(); setAt({ left: Math.min(r.left, window.innerWidth - 310), top: r.bottom + 6 }); }} />
+      {at ? (
+        <>
+          <div className="fixed inset-0 z-[359]" onClick={() => setAt(null)} />
+          <DocumentInfoPopover doc={doc} status={cur.s} first={first} why={cur.why} style={{ position: 'fixed', left: at.left, top: at.top, zIndex: 360 }}
+            onAction={(a) => {
+              setAt(null);
+              if (a === 'ok') set({ s: 'Approved' }, `${doc} approved for ${first}`);
+              else if (a === 'remind') toast(`Reminder sent to ${first} for ${doc}`);
+              else if (a === 'up') setUp(true);
+              else setViewer(a === 'no' ? 'reject' : 'view');
+            }}
+            onPrivacy={(v) => toast(v === 'Visible' ? `${doc} is now visible to ${first}` : `${doc} is now internal — ${first} can’t see it`)} />
+        </>
+      ) : null}
+      {viewer ? (
+        <DocumentViewer participant={{ id, name, code: '', program: '', stage: '' }} documents={[{ name: doc, status: cur.s, why: cur.why }]} current={doc} reject={viewer === 'reject'}
+          onClose={() => setViewer(false)}
+          onApprove={() => { setViewer(false); set({ s: 'Approved' }, `${doc} approved`); }}
+          onReject={(_d, reason, notify) => { setViewer(false); set({ s: 'Rejected', why: reason }, `${doc} ${cur.s === 'Approved' ? 'approval revoked' : 'rejected'}${notify ? ` — ${first} was notified` : ''}`); }}
+          onRemind={() => toast(`Reminder sent to ${first}`)} onUpload={() => { setViewer(false); setUp(true); }} onDownload={() => toast(`Downloading ${doc}`)} />
+      ) : null}
+      {up ? <UploadDialog participant={name} doc={doc} documents={[{ name: doc, status: cur.s }]} onClose={() => setUp(false)}
+        onUpload={() => { setUp(false); set({ s: 'Pending' }, `${doc} uploaded for ${first}`); }} /> : null}
+    </>
+  );
+}
 /** Labels cell of a Cultural Exchange table: the multi-select editor of the prototype's `fcEdit` (search, tick several), saved in the shared edits store with an Undo toast. */
 const LABEL_OPTS = ['Design', 'VIP', 'Urgent', 'Scholarship', 'Returning', 'Docs missing'];
 function LabelsEditCell({ id, value }: { id: string; value: string[] }) {
@@ -280,23 +323,42 @@ function fieldCell(c: CellDesc, rowId?: string | number): ReactNode {
   }
 }
 
-function actions(c: CellDesc, rowId?: string | number): ReactNode {
+/** What a page does for its rows' action buttons (Preview opens the side panel, View the full profile). */
+export const RowOpsContext = createContext<{ preview?: (id: string) => void; view?: (id: string) => void }>({});
+/** Rows deleted on this page (prototype `rowDel`: at once, big toast with Undo). */
+export const removedScope = () => `rm:${location.hash.split('?')[0]}`;
+function RowActs({ c, id, name }: { c: CellDesc; id?: string; name: string }) {
+  const ops = useContext(RowOpsContext);
+  const [up, setUp] = useState(false);
   const a: string[] = c.a;
   const key = a.join('|');
-  if (key === '|Delete|View' || key === 'null|Delete|View') return <ActionsCell variant="delete-view" review onReview={() => window.dispatchEvent(new CustomEvent('sa-review', { detail: { id: String(rowId) } }))} />;
-  if (key === 'Preview|More actions') return <ParticipantActionsCell />;
-  if (key === 'Upload a document|Preview|More actions') return <ParticipantActionsCell upload />;
-  if (key === 'Preview|Delete') return <ActionsCell variant="preview" />;
-  if (key === 'Upload a document|Preview|Delete') return <ActionsCell variant="preview" upload />;
+  const first = name.split(' ')[0];
+  const preview = () => { if (id) ops.preview?.(id); };
+  const view = () => { if (id) { if (ops.view) ops.view(id); else window.location.hash = `#profile/${encodeURIComponent(id)}`; } };
+  const del = () => { if (id) deletedToast(name, editRec(removedScope(), id, 'gone', true)); };
+  const extra = (
+    <>
+      {up ? <UploadDialog participant={name} onClose={() => setUp(false)} onUpload={(r) => { setUp(false); toast(`${r.document} uploaded for ${first}`); }} /> : null}
+    </>
+  );
+  const wrap = (n: ReactNode) => <span onClick={(e) => e.stopPropagation()}>{n}{extra}</span>;
+  if (key === '|Delete|View' || key === 'null|Delete|View') return <ActionsCell variant="delete-view" review onReview={() => window.dispatchEvent(new CustomEvent('sa-review', { detail: { id: String(id) } }))} />;
+  if (key === 'Preview|More actions') return wrap(<ParticipantActionsCell onPreview={preview} />);
+  if (key === 'Upload a document|Preview|More actions') return wrap(<ParticipantActionsCell upload onPreview={preview} onUpload={() => setUp(true)} />);
+  if (key === 'Preview|Delete') return wrap(<ActionsCell variant="preview" onView={preview} onDelete={del} />);
+  if (key === 'Upload a document|Preview|Delete') return wrap(<ActionsCell variant="preview" upload onView={preview} onUpload={() => setUp(true)} onDelete={del} />);
   if (key === 'Duplicate|Edit|Delete') return <ActionsCell variant="program" />;
   if (key === 'Edit|Delete|View') return <ActionsCell variant="full" />;
-  if (key === 'Delete|View') return <ActionsCell variant="delete-view" />;
+  if (key === 'Delete|View') return wrap(<ActionsCell variant="delete-view" onDelete={del} onView={view} />);
   const ICON: Record<string, string> = { eye: 'v:eye', edit: 'v:edit', trash: 'v:trash', export: 'v:export' };
   return (
     <div className="flex items-center gap-1">
       {a.map((n) => <IconButton key={n} variant="ghost" icon={ICON[n] ?? 'v:eye'} iconSize={18} iconColor={n === 'trash' ? 'var(--c-red-600)' : undefined} danger={n === 'trash'} aria-label={n} className="!p-1.5 !rounded-lg hover:!bg-primary-100 text-grey-700" />)}
     </div>
   );
+}
+function actions(c: CellDesc, rowId?: string | number, name = ''): ReactNode {
+  return <RowActs c={c} id={rowId != null ? String(rowId) : undefined} name={name} />;
 }
 
 /** A participant's status in this program from the prototype's text: `Exited · Withdrawn · Archived`, `Completed`, `Active` … (v1.1.0). */
@@ -351,7 +413,7 @@ export function renderCell(c: CellDesc, row?: { id: string | number; cells: Cell
     case 'fc': return fieldCell(c, row?.id);
     case 'flight': return <FlightCell kind={c.w} flight={c.fl ?? undefined} rowId={c.id} />;
     case 'app': { const m = /(\d+)% answered, status (.+?) —/.exec(c.a) ?? []; if (row?.id != null && isCe() && m[2]) return <AppStCell id={String(row.id)} status={m[2] as ApplicationStatus} percent={Number(m[1])} />; return <ApplicationStatusCell status={(m[2] ?? 'Not started') as ApplicationStatus} percent={Number(m[1] ?? 0)} />; }
-    case 'doc': { const m = /^(.+?): (.+?)\. Show/.exec(c.a) ?? []; const [, why] = String(c.tip).split(' · '); const st = (m[2] ?? 'Not uploaded') as DocumentStatus; return <DocumentCell document={m[1] ?? ''} status={st} reason={st === 'Rejected' ? why : undefined} approvedAt={st === 'Approved' ? why : undefined} />; }
+    case 'doc': { const m = /^(.+?): (.+?)\. Show/.exec(c.a) ?? []; const [, why] = String(c.tip).split(' · '); const st = (m[2] ?? 'Not uploaded') as DocumentStatus; return row?.id != null ? <LiveDocCell id={String(row.id)} name={rowName(row)} doc={m[1] ?? ''} status={st} why={why} /> : <DocumentCell document={m[1] ?? ''} status={st} reason={st === 'Rejected' ? why : undefined} approvedAt={st === 'Approved' ? why : undefined} />; }
     case 'inv': {
       if (/notes?$/.test(String(c.t)) || /^Latest /.test(String(c.tip))) return renderCell({ ...c, k: 'notes' }, row); /* some fixtures mark the Notes column `inv` */
       const [st, rest = ''] = String(c.tip).split(' · ');
@@ -363,7 +425,7 @@ export function renderCell(c: CellDesc, row?: { id: string | number; cells: Cell
     case 'pl': return <PlacementCell state={c.t as PlacementState} approved={PLACEMENTS[0]} count={0} />;
     case 'fit': return <FitList items={c.items} />;
     case 'notes': { const n = parseInt(c.t, 10) || 0; const m = /Latest (.+) by (.+)$/.exec(c.tip ?? ''); const latest = m ? { on: m[1], by: m[2] } : undefined; return row?.id != null ? <LiveNotesCell scope={`fx:${location.hash.split('?')[0]}`} id={String(row.id)} name={rowName(row)} count={n} latest={latest} /> : <NotesCell count={n} latest={latest} />; }
-    case 'acts': return actions(c, row?.id);
+    case 'acts': return actions(c, row?.id, row ? rowName(row) : '');
     case 'raw':
       if (/\bcell-edit\b/.test(c.html ?? '')) return <button type="button" className="cell-edit text-grey-500" aria-label="Assign"><Icon name="v:add" size={16} /></button>;
       if (/data-act="dateAct"/.test(c.html ?? '')) return <ProgramDatesCell />;

@@ -3,6 +3,7 @@ import { KnowledgeCenterPage } from '@/components/templates/KnowledgeCenterPage'
 import { Card } from '@/components/molecules/Card';
 import { Tag } from '@/components/atoms/Tag';
 import { Icon } from '@/components/atoms/Icon';
+import { toast } from '@crm/shared/toast/toast';
 
 const ARTICLES = [['Getting started with Ticlick', 'Basics', '5 min'], ['Import leads from Excel', 'Leads', '3 min'], ['Build a program with stages', 'Programs', '8 min'], ['Send WhatsApp reminders', 'Reminders', '4 min'], ['Invoices and payments', 'Accounting', '6 min'], ['Roles & permissions', 'System Users', '4 min']];
 
@@ -17,7 +18,7 @@ export const Default = () => (
       </Card>
       <div className="grid grid-cols-3 gap-4">
         {ARTICLES.map(([t, c, m]) => (
-          <button key={t} type="button" className="card !rounded-xl p-4 text-left hover:border-primary-1000 transition">
+          <button key={t} type="button" className="card !rounded-xl p-4 text-left hover:border-primary-1000 transition" onClick={() => toast(`${t} — article not part of this flow`)}>
             <Tag tone="primary" className="!h-6 !text-xs">{c}</Tag>
             <div className="text-base font-medium text-grey-1000 mt-2">{t}</div>
             <div className="text-xs text-grey-600 mt-1">{m} read</div>

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { FilterPanel, type FilterField } from '@/components/organisms/FilterPanel';
 import { DropdownMenu } from '@/components/molecules/DropdownMenu';
-import { SavedViewsMenu } from '@/components/organisms/SavedViewsMenu';
+import { SavedViewsMenu, SavedViewEditDrawer, type ViewPrivacy } from '@/components/organisms/SavedViewsMenu';
 import { savedViews, tableKey, useSavedViews } from './savedViews';
 import type { TableFilters } from '@/components/organisms/DataTable';
 import { cellText, isoOfText, type TableFixture } from './cells';
@@ -60,6 +60,8 @@ export function useControlsCore(fields: FilterField[], groups: { label: string; 
   const [svAnchor, setSvAnchor] = useState<HTMLElement | null>(null);
   const [svSaving, setSvSaving] = useState(false);
   const svLast = useRef<HTMLElement | null>(null);
+  /** The Edit view drawer: a draft of the view (name, privacy, default, filters) until Save. */
+  const [edit, setEdit] = useState<{ id: string; name: string; privacy: ViewPrivacy; isDefault: boolean; filters: TableFilters; error: string; privacyOpen: boolean; askDiscard: boolean } | null>(null);
   const table = tableKey();
   const { views, currentId } = useSavedViews(table);
   const cur = views.find((v) => v.id === currentId) ?? null;
@@ -96,8 +98,41 @@ export function useControlsCore(fields: FilterField[], groups: { label: string; 
           views={views.map((v) => ({ id: v.id, name: v.name, shared: v.shared }))}
           onSelectView={(id) => { const v = views.find((x) => x.id === id); if (v) pick(v); }}
           onDeleteView={(id) => savedViews.remove(id)}
+          onEditView={(id) => { const v = views.find((x) => x.id === id); if (!v) return; setSvAnchor(null); setSvSaving(false); setEdit({ id, name: v.name, privacy: v.shared ? 'Public' : 'Private', isDefault: v.isDefault, filters: v.filters, error: '', privacyOpen: false, askDiscard: false }); }}
           onSave={({ name, privacy, isDefault }) => { savedViews.add({ table, name, shared: privacy === 'Public', filters, groupBy, isDefault }); setSvAnchor(null); setSvSaving(false); }} />
       ) : null}
+      {edit ? (() => {
+        const v = views.find((x) => x.id === edit.id);
+        const dirtyEdit = !!v && (v.name !== edit.name || v.shared !== (edit.privacy === 'Public') || v.isDefault !== edit.isDefault || !same(v.filters, edit.filters));
+        const setE = (k: string, val: string[]) => { const n = { ...edit.filters }; if (val.length) n[k] = val; else delete n[k]; setEdit({ ...edit, filters: n }); };
+        const cur2 = (k: string) => edit.filters[k] ?? [];
+        return (
+          <SavedViewEditDrawer
+            name={edit.name} privacy={edit.privacy} pinned={edit.isDefault} error={edit.error} privacyOpen={edit.privacyOpen} askDiscard={edit.askDiscard}
+            filter={{
+              fields: fields.map((f): FilterField => ({ ...f, selected: cur2(f.id), current: cur2(f.id)[0] ?? '' })),
+              onToggle: (id, val) => setE(id, cur2(id).includes(val) ? cur2(id).filter((x) => x !== val) : [...cur2(id), val]),
+              onSelectAll: (id) => setE(id, valuesOf(id)),
+              onClearField: (id) => setE(id, []),
+              onValue: (id, val) => setE(id, val ? [val] : []),
+            }}
+            onNameChange={(name) => setEdit({ ...edit, name, error: '' })}
+            onPrivacyToggle={() => setEdit({ ...edit, privacyOpen: !edit.privacyOpen })}
+            onPrivacyChange={(privacy) => setEdit({ ...edit, privacy, privacyOpen: false })}
+            onPinToggle={() => setEdit({ ...edit, isDefault: !edit.isDefault })}
+            onSave={() => {
+              if (!edit.name.trim()) { setEdit({ ...edit, error: 'Enter a view name' }); return; }
+              savedViews.update(edit.id, { name: edit.name.trim(), shared: edit.privacy === 'Public', isDefault: edit.isDefault, filters: edit.filters });
+              if (edit.isDefault) views.filter((x) => x.id !== edit.id && x.isDefault).forEach((x) => savedViews.update(x.id, { isDefault: false }));
+              if (currentId === edit.id) setFilters(edit.filters);
+              setEdit(null);
+            }}
+            onCancel={() => (dirtyEdit ? setEdit({ ...edit, askDiscard: true }) : setEdit(null))}
+            onKeepEditing={() => setEdit({ ...edit, askDiscard: false })}
+            onDiscard={() => setEdit(null)}
+          />
+        );
+      })() : null}
       {menu ? (
         <DropdownMenu anchor={menu} open items={['None', ...groups.map((g) => g.label)]} current={groupedLabel ?? 'None'} onClose={() => setMenu(null)}
           onPick={(label) => setGroupBy(label === 'None' ? null : groups.find((g) => g.label === label)?.key ?? null)} />

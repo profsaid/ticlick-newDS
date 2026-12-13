@@ -1,4 +1,5 @@
 // Page `Reminders` — one component per state; ../routes.ts says which one each route renders.
+import { toast } from '@crm/shared/toast/toast';
 import { useState } from 'react';
 import { ListPage } from '@/components/templates/ListPage';
 import { Tabs } from '@/components/molecules/Tabs';
@@ -25,12 +26,12 @@ const Chart = ({ title, total, r }: { title: string; total: string; r: Array<[st
     <BarList rows={rows(r)} max={Math.max(...r.map((x) => x[1]), 1)} />
   </Card>
 );
-const Overview = () => (
+const Overview = ({ onFailed }: { onFailed?: () => void }) => (
   <>
     <div className="grid grid-cols-4 gap-4">
       <StatCard label="Total Sent" value="13,098" icon="v:mail" /><StatCard label="Scheduled" value="42" icon="vx:calendar" /><StatCard label="Delivery Rate" value="75%" icon="v:tickCircle" /><StatCard label="Failed" value="1,605" icon="v:closeC" />
     </div>
-    <Banner tone="danger" layout="alert" className="mt-4" action={<button type="button" className="ml-auto font-medium underline">Failed Reminders</button>}>1,605 failed reminders need attention — resend to avoid missed follow-ups.</Banner>
+    <Banner tone="danger" layout="alert" className="mt-4" action={<button type="button" className="ml-auto font-medium underline" onClick={onFailed}>Failed Reminders</button>}>1,605 failed reminders need attention — resend to avoid missed follow-ups.</Banner>
     <div className="grid grid-cols-3 gap-4 mt-4">
       <Chart title="WhatsApp" total="8,296" r={[['Sent', 123, P5], ['Delivered', 3037, P7], ['Read', 3546, P], ['Failed', 1590, R]]} />
       <Chart title="Email" total="4,802" r={[['Sent', 1276, P5], ['Delivered', 1793, P7], ['Opened', 1443, P], ['Bounced', 275, S], ['Failed', 15, R]]} />
@@ -40,7 +41,7 @@ const Overview = () => (
 );
 const AllPills = () => {
   const [k, setK] = useState('Automated Reminders');
-  return <PillTabs tabs={[{ label: 'Automated Reminders' }, { label: 'Bulk Reminders' }]} value={k} onChange={setK} className="mb-4" />;
+  return <PillTabs tabs={[{ label: 'Automated Reminders' }, { label: 'Bulk Reminders' }]} value={k} onChange={(v) => { setK(v); toast(v); }} className="mb-4" />;
 };
 interface Tpl { id: string; name: string; body: string; cat: string; status: string }
 const Templates = () => {
@@ -50,7 +51,7 @@ const Templates = () => {
   <>
     <div className="flex justify-end gap-2 mb-4">
       <Button variant="white" className="!rounded-xl"><Icon name="v:filterQ" size={20} color="var(--c-secondary-1000)" />Filter</Button>
-      <Button iconLeft="v:plus" iconSize={18}>Create Template</Button>
+      <Button iconLeft="v:plus" iconSize={18} onClick={() => toast('Create Template — not part of this flow')}>Create Template</Button>
     </div>
     <div className="grid grid-cols-3 gap-4">
       {q.isPending ? <PanelSkeleton rows={3} /> : (q.data as unknown as Tpl[]).map((t) => (
@@ -64,12 +65,12 @@ const Templates = () => {
   </>
   );
 };
-const BODY: Record<string, () => JSX.Element> = { Overview, Templates, 'All reminders': AllPills };
+const BODY: Record<string, (p: { onFailed?: () => void }) => JSX.Element> = { Overview, Templates, 'All reminders': AllPills };
 const Page = ({ tab: first }: { tab: string }) => {
   const [tab, setTab] = useState(first);
   const B = BODY[tab];
   return (
-    <ListPage route="reminders" tabs={<Tabs tabs={TABS} value={tab} onChange={setTab} autoIcons={false} />} top={<div className="np-top"><B /></div>}>
+    <ListPage route="reminders" tabs={<Tabs tabs={TABS} value={tab} onChange={setTab} autoIcons={false} />} top={<div className="np-top"><B onFailed={() => setTab('All reminders')} /></div>}>
       {tab === 'All reminders' && <FixtureTable fixture={'reminders__all-reminders' satisfies ResourceKey} add="New Reminder" toolbar={{ groupable: false }} />}
     </ListPage>
   );

@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import type { MouseEvent } from 'react';
 import { Toast } from '@/components/molecules/Toast';
+import { BigToast } from '@/components/molecules/BigToast';
 
 /** The prototype's `toast(message, {undo})` for any screen: one small toast at a time, bottom centre. */
 let cur: { id: number; message: string; undo?: () => void } | null = null;
@@ -10,11 +11,21 @@ const emit = () => subs.forEach((f) => f());
 export function toast(message: string, undo?: () => void) { cur = { id: ++seq, message, undo }; emit(); }
 const close = (id: number) => { if (cur?.id === id) { cur = null; emit(); } };
 
+/** The prototype's `bigToast(…, {danger})` for deletes: "<Name> deleted" with Undo. */
+let big: { id: number; message: string; undo?: () => void } | null = null;
+export function deletedToast(name: string, undo?: () => void) { big = { id: ++seq, message: `${(name || 'Row').replace(/^./, (m) => m.toUpperCase())} deleted`, undo }; emit(); }
+const closeBig = (id: number) => { if (big?.id === id) { big = null; emit(); } };
+
 /** Mounted once by the app providers. */
 export function ToastHost() {
   const t = useSyncExternalStore((f) => { subs.add(f); return () => { subs.delete(f); }; }, () => cur);
-  if (!t) return null;
-  return <Toast key={t.id} message={t.message} open autoClose onUndo={t.undo ? () => { t.undo?.(); close(t.id); } : undefined} onClose={() => close(t.id)} />;
+  const b = useSyncExternalStore((f) => { subs.add(f); return () => { subs.delete(f); }; }, () => big);
+  return (
+    <>
+      {t ? <Toast key={t.id} message={t.message} open autoClose onUndo={t.undo ? () => { t.undo?.(); close(t.id); } : undefined} onClose={() => close(t.id)} /> : null}
+      {b ? <BigToast key={b.id} variant="danger" message={b.message} onUndo={b.undo ? () => { b.undo?.(); closeBig(b.id); } : undefined} onClose={() => closeBig(b.id)} /> : null}
+    </>
+  );
 }
 
 /**

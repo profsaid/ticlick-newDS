@@ -6,8 +6,8 @@ import { ParticipantStatusTag } from '@/components/molecules/ParticipantStatusTa
 import type { ParticipantStatusTagProps } from '@/components/molecules/ParticipantStatusTag';
 
 /** Channel button of the profile header (`profChan`). */
-export const ChannelBtn = ({ label, children }: { label: string; children: ReactNode }) => (
-  <button type="button" className="w-10 h-10 rounded-xl border border-primary-200 bg-white flex items-center justify-center hover:bg-primary-50" aria-label={label}>{children}</button>
+export const ChannelBtn = ({ label, children, onClick }: { label: string; children: ReactNode; onClick?: () => void }) => (
+  <button type="button" className="w-10 h-10 rounded-xl border border-primary-200 bg-white flex items-center justify-center hover:bg-primary-50" aria-label={label} onClick={onClick}>{children}</button>
 );
 const Skype = () => (
   <svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="var(--raw-00aff0)" /><text x="12" y="17" textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--c-white)" fontFamily="Poppins">S</text></svg>
@@ -16,8 +16,10 @@ const WhatsApp = () => (
   <svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="var(--raw-25d366)" /><path d="M8 8.5c0 4 3.5 7.5 7.5 7.5l1-1.6-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2Z" fill="var(--c-white)" /></svg>
 );
 /** Channel buttons + kebab (right end of the header); `lead` slot goes before the divider. */
-export const ChannelActions = ({ skype, lead, end, onMore, moreOpen }: {
+export const ChannelActions = ({ skype, lead, end, onMore, moreOpen, onChannel }: {
   skype?: boolean; lead?: ReactNode; end?: ReactNode;
+  /** A channel button pressed (`channel`): Skype, WhatsApp, Email or Call. */
+  onChannel?: (channel: 'Skype' | 'WhatsApp' | 'Email' | 'Call') => void;
   /** v1.1.0 participant profile: the ⋮ button opens the profile menu (`profKebab`) — the status rows plus Edit participant and Add label (Delete is gone). Build it with `ParticipantStatusMenu` (`extra`, `right`) anchored to the button. */
   onMore?: (anchor: HTMLButtonElement) => void;
   /** The ⋮ menu is open (`aria-expanded`). */
@@ -26,17 +28,17 @@ export const ChannelActions = ({ skype, lead, end, onMore, moreOpen }: {
   <>
     {lead}
     <span className="w-px h-10 bg-primary-200" />
-    {skype ? <ChannelBtn label="Skype"><Skype /></ChannelBtn> : null}
-    <ChannelBtn label="WhatsApp"><WhatsApp /></ChannelBtn>
-    <ChannelBtn label="Email"><Icon name="v:mail" size={24} color="var(--raw-fdba3b)" strokeWidth={2} /></ChannelBtn>
-    <ChannelBtn label="Call"><Icon name="v:phone" size={24} color="var(--c-green-500)" strokeWidth={2} /></ChannelBtn>
+    {skype ? <ChannelBtn label="Skype" onClick={() => onChannel?.('Skype')}><Skype /></ChannelBtn> : null}
+    <ChannelBtn label="WhatsApp" onClick={() => onChannel?.('WhatsApp')}><WhatsApp /></ChannelBtn>
+    <ChannelBtn label="Email" onClick={() => onChannel?.('Email')}><Icon name="v:mail" size={24} color="var(--raw-fdba3b)" strokeWidth={2} /></ChannelBtn>
+    <ChannelBtn label="Call" onClick={() => onChannel?.('Call')}><Icon name="v:phone" size={24} color="var(--c-green-500)" strokeWidth={2} /></ChannelBtn>
     {end}
     <button type="button" className="w-10 h-10 rounded-xl border border-primary-200 bg-white flex items-center justify-center hover:bg-primary-50" aria-haspopup="menu" aria-expanded={!!moreOpen} aria-label="More" onClick={(e) => onMore?.(e.currentTarget)}><Icon name="v:kebab" size={20} /></button>
   </>
 );
-export const AddLabel = () => (
+export const AddLabel = ({ onClick }: { onClick?: () => void } = {}) => (
   <div className="h-10 flex items-center gap-1 p-1 rounded-xl border border-primary-200 bg-white">
-    <button type="button" className="w-8 h-8 rounded-lg hover:bg-primary-50 inline-flex items-center justify-center text-grey-800" aria-label="Add label"><Icon name="v:plus" size={16} /></button>
+    <button type="button" className="w-8 h-8 rounded-lg hover:bg-primary-50 inline-flex items-center justify-center text-grey-800" aria-label="Add label" onClick={onClick}><Icon name="v:plus" size={16} /></button>
   </div>
 );
 export const InfoGrid = ({ items, last }: { items: [string, string, ReactNode][]; last?: ReactNode }) => (

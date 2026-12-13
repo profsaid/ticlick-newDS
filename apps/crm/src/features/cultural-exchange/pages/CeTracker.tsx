@@ -1,5 +1,6 @@
 // Page `CeTracker` — one component per state; ../routes.ts says which one each route renders.
 import { openColumnSettings } from '@crm/shared/table/useColumnSettings';
+import { RowOpsContext } from '@crm/shared/table/cells';
 import { toast as showToast } from '@crm/shared/toast/toast';
 import { useMemo, useState } from 'react';
 import { ListPage } from '@/components/templates/ListPage';
@@ -172,6 +173,7 @@ const Page = ({ view: first }: { view: TrackerView }) => {
     const missing = ti > fi ? STAGES.slice(fi, ti).flatMap((s, i) => STEPS[s].slice(c.steps[fi + i]).map((x): [string, string] => [s, x])) : [];
     if (missing.length) setAsk({ code, name: c.name, from, to, missing }); else doMove(code, c.name, to);
   };
+  const rowOps = useMemo(() => ({ preview: (id: string) => setOpen(id) }), []);
   const go = (v: TrackerView, s = stage, st = status) => { setOpen(null); ctl.reset(); setView(v); setStage(s); setStatus(st); setPage(1); };
   return (
     <ListPage route="tracker" chips={<ProgramSwitcher programs={programs} value={program} counts={counts} defaultProgram={defaultProgram} onDefaultChange={setDefault} onApplied={(m) => { setUndo(null); setToast(m); }}
@@ -185,7 +187,7 @@ const Page = ({ view: first }: { view: TrackerView }) => {
             onColumnAction={onColumn} onMoveCard={onMoveCard} onResizeColumn={(st, w) => setWidth((m) => { const n = { ...m }; if (w) n[st] = w; else delete n[st]; return n; })} onAssignCard={(_st, code, anchor) => { const c = (board.data as unknown as KanbanFile | undefined)?.cards.find((x) => x.code === code); if (c) setPick({ id: c.id, name: c.name, anchor }); }} onOpenCard={(_st, code) => { const c = (board.data as unknown as KanbanFile | undefined)?.cards.find((x) => x.code === code); if (c) setOpen(c.id); }} onExpand={(st) => setHidden((h) => h.filter((x) => x !== st))}
             onShowMore={(st) => setShown((m) => ({ ...m, [st]: (m[st] ?? PAGE) + PAGE }))} />
           : file.isError ? <LoadError what="this table" table onRetry={() => void file.refetch()} />
-          : fixture ? <FixturePageTable settingsKey="page:tracker" key={key} bulkTable="ceTrack" onRowClick={(r: { id: string }) => setOpen(r.id)} onViewRows={(rs: { id: string }[]) => setViewIds(rs.map((r) => String(r.id)))} fixture={fixture} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} />
+          : fixture ? <RowOpsContext.Provider value={rowOps}><FixturePageTable settingsKey="page:tracker" key={key} bulkTable="ceTrack" onRowClick={(r: { id: string }) => setOpen(r.id)} onViewRows={(rs: { id: string }[]) => setViewIds(rs.map((r) => String(r.id)))} fixture={fixture} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} /></RowOpsContext.Provider>
           : <DataTable variant="page" loading columns={LOADING_COLUMNS} rows={[]} />}
       </PaxCard>
       {ctl.overlays}

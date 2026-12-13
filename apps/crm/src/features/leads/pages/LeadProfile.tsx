@@ -1,5 +1,7 @@
 // Page `LeadProfile` — one component per state; ../routes.ts says which one each route renders.
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
 import { ProfilePage } from '@/components/templates/ProfilePage';
 import { Button } from '@/components/atoms/Button';
 import { Icon } from '@/components/atoms/Icon';
@@ -9,41 +11,242 @@ import { ChannelActions, Initials } from '@/components/templates/ProfilePage/par
 import { Avatar } from '@/components/atoms/Avatar';
 import { CopyText } from '@/components/molecules/CopyText';
 import { EditableField } from '@/components/molecules/EditableField';
+import { DropdownMenu, type DropdownItem } from '@/components/molecules/DropdownMenu';
+import { FieldEditor } from '@/components/molecules/FieldEditor';
+import { ConfirmDialog } from '@/components/molecules/ConfirmDialog';
+import { ChannelDialog, type ChannelKind } from '@/components/organisms/ChannelDialog';
+import { EnrollPopover } from '@/components/organisms/EnrollPopover';
+import { ProgramsInterestedTab } from '@/components/organisms/ProgramsInterestedTab';
+import { AppointmentsTab } from '@/components/organisms/AppointmentsTab';
+import { DocumentsTab } from '@/components/organisms/DocumentsTab';
+import { NotesTasksTab } from '@/components/organisms/NotesTasksTab';
+import { ActivityLogsTab } from '@/components/organisms/ActivityLogsTab';
+import type { LeadRow } from '@/components/organisms/DataTable/samples';
+import { resourceKey, useResource, type ResourceKey } from '@crm/data';
+import { toast } from '@crm/shared/toast/toast';
+import { LABEL_NAMES, LEAD_ST, PARTNERS, STAFF } from '@crm/shared/table/fc';
 
-const MAIN = { key: 'pmain', title: 'Main Information', fields: [
-  { label: 'Full Name', value: 'Omar Khaled' }, { label: 'Email', value: <CopyText value="omar.khaled@mail.com" label="Email" /> }, { label: 'Phone Number', value: <CopyText value="+20 1001234560" label="Phone number" /> }, { label: 'Whatsapp Number', value: <CopyText value="" label="WhatsApp number" /> },
-  { label: 'Date of Birth', value: '1 Jan 2002' }, { label: 'Gender', value: 'Male' }, { label: 'English Level', value: 'Beginner' }] };
-const PERS = { key: 'ppers', title: 'Personal Information', fields: [{ label: 'Nationality', value: 'Egypt' }, { label: 'Country of Residence', value: '' }, { label: 'City', value: '' }] };
+/** `lead-profiles`: header and card data of every lead (`packages/mocks/scripts/extract-lead-profiles.py`). */
+interface LeadProfileRec {
+  h: { name: string; code: string; email: string; phone: string; assigned: string; source: string; status: string; rank: string; enrolled: number };
+  c: { gender?: string; english?: string; programs: string[]; enrolledIn: string[]; majors: string[]; university?: string; dob?: string;
+    screening?: { date: string; interview?: { type: string; title: string; time: string; tz: string; platform?: string; link?: string; who?: string } } | null;
+    logs: [string, string][] };
+}
+type ProgRow = { id: string; name: string; code: string; status: string; start: string; deadline: string; stages: number; responses: number };
+type MajorCell = { k: string; a?: string; b?: string; name?: string; city?: string; t?: string };
 
-const Item = ({ icon, label, children }: { icon: string; label: string; children: React.ReactNode }) => (
-  <div className="flex items-center gap-2 text-sm text-grey-600"><Icon name={icon} size={16} color="var(--c-grey-600)" /><span>{label}</span><span className="font-medium text-grey-900">{children}</span></div>
-);
-const Info = () => (
-  <div className="flex items-center gap-x-8 gap-y-2 flex-wrap mt-4 px-1">
-    <Item icon="v:building" label="Partner"><span className="lp-edit"><EditableField type="single" label="Partner" value="" /></span></Item>
-    <Item icon="v:calendar" label="Next Follow Up">—</Item>
-    <Item icon="v:activity" label="Last Update">27 Nov 2026, 2:11 PM</Item>
-  </div>
-);
+const LSRC = ['Facebook Ads', 'Instagram', 'Website', 'WhatsApp', 'Referral', 'Walk-in'];
+const ENG = ['Beginner', 'Intermediate', 'Advanced', 'Upper intermediate'];
+const EXP = ['Travel in Turkey', 'WT USA', 'English in UK', 'Internship', 'Camp Counselor', 'Summer Work & Travel', 'Au Pair USA', 'Teach Abroad', 'Volunteer in Spain', 'Hospitality in Dubai'];
+const SAP = ['Engineering in Germany', 'Business in the UK', 'Medicine in Hungary', 'Design in Italy', 'Computer Science in the Netherlands', 'Fashion in France', 'Law in Ireland', 'Architecture in Spain'];
+const PROG_OPTS = [...EXP, ...SAP];
+const progCode = (v: string) => `#PRG-${2600 + Math.max(0, PROG_OPTS.indexOf(v)) * 7}`;
+const TABS = ['Application', 'Programs Interested', 'Majors Interested', 'Appointments', 'Documents', 'Tasks', 'Activity Logs'];
+const ME = 'Mohamed Saeed';
+const nowText = () => { const d = new Date(); return d.toLocaleTimeString('en', { hour: 'numeric', minute: '2-digit' }); };
+const fmtDob = (d?: string) => (d ? new Date(`${d}T00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
 
-const Page = () => {
-  const [open, setOpen] = useState<Record<string, boolean>>({});
-  return (
-    <ProfilePage
-      route="lead"
-      profile={{
-        backLabel: 'Back to Leads', gap: true, avatar: <Initials text="OK" />,
-        name: <><span>Omar Khaled</span><span className="text-sm font-normal text-grey-600">#9847253</span><CopyText variant="button" value={"Omar Khaled\n+20 1001234560\nomar.khaled@mail.com"} label="Name, phone and email" /></>,
-        sub: <><ProfileHeaderDropdown variant="pdd" value="Facebook Ads" /><ProfileHeaderDot /><ProfileHeaderDropdown variant="pdd" value="Beginner" /></>,
-        right: <ChannelActions end={<Button variant="primary" size="40" iconLeft="v:enroll" iconSize={18} className="!px-3">Enroll</Button>} lead={<><Button variant="white" size="40" className="!px-3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20.5 7.27V17c0 2.5-1 3.5-3.5 3.5H7c-2.5 0-3.5-1-3.5-3.5V7.27M3 3h18v4.27H3zM9.5 12h5" /></svg>Archive</Button><div className="lp-lbl min-h-10 flex items-center rounded-xl border border-primary-200 bg-white px-1 max-w-[320px]"><EditableField type="multi" label="Labels" value={['Returning']} pill={() => 'bg-primary-100 text-primary-1000'} /></div></>} />,
-        statusLabel: 'Current Status', status: 'No Answer', stages: ['Qualified', 'High Q', 'No Answer', 'Contacted', 'Canceled', 'Interested', 'Price', 'Enrolled', 'Screened', 'Not Qualified'], current: 2,
-        assigned: <span className="ml-auto text-xs text-grey-600 inline-flex items-center gap-1.5">Assigned to <span className="lp-edit"><EditableField type="single" label="Assigned to" value="Saad Mohamed" render={(v: string) => <><Avatar name={v} size={20} /><span className="cell">{v}</span></>} /></span></span>, info: <Info />,
-        tabs: ['Application', 'Programs Interested', 'Majors Interested', 'Appointments', 'Documents', 'Tasks', 'Activity Logs'], tab: 'Application',
-        children: <ApplicationTab layout="fields" lead sections={[MAIN, PERS].map((s) => ({ ...s, open: open[s.key] !== false }))} onToggle={(k, o) => setOpen({ ...open, [k]: o })} />,
-      }}
-    />
-  );
+/** `#lead` / `#lead/<id>` — `pgLead`: the lead's header (source, English level, Archive, labels, channels, Enroll, ⋮), the status pipeline, Assigned to / Partner, and the seven tabs. */
+export const Default = () => {
+  const id = decodeURIComponent(window.location.hash.replace(/^#\/?/, '').split('?')[0].split('/')[1] ?? '') || 'L0';
+  const file = useResource('lead-profiles' as ResourceKey);
+  const rec = (file.data as unknown as { rows: Record<string, LeadProfileRec> } | undefined)?.rows[id];
+  if (!rec) return file.isLoading ? null : <ProfilePage route="lead" profile={{ backLabel: 'Back to Leads', name: 'Lead not found', statusLabel: 'Current Status', status: '', stages: [], current: 0, tabs: [], tab: '' }} />;
+  return <LeadPage key={id} id={id} rec={rec} />;
 };
 
-/** `#lead` — `pgLead`: Omar Khaled #9847253, Current Status No Answer (10-stage pipeline), Application tab. */
-export const Default = () => <Page />;
+function LeadPage({ id, rec }: { id: string; rec: LeadProfileRec }) {
+  const go = useNavigate();
+  const qc = useQueryClient();
+  const leads = useResource('leads');
+  const progs = useResource('sample__programs');
+  const majorsFx = useResource('sa_majors' as ResourceKey);
+  const row = ((leads.data ?? []) as unknown as LeadRow[]).find((r) => String(r.id) === id);
+  /** Writes one field of the lead row (the Leads table and side panel read the same row). Returns the undo. */
+  const write = (patch: (r: LeadRow) => LeadRow) => {
+    const key = resourceKey('leads');
+    const old = qc.getQueryData<LeadRow[]>(key);
+    qc.setQueryData<LeadRow[]>(key, (rs) => rs?.map((r) => (String(r.id) === id ? patch(r) : r)));
+    return () => { if (old) qc.setQueryData(key, old); };
+  };
+  const h = rec.h;
+  const status = row?.status ?? h.status;
+  const source = row?.src ?? h.source;
+  const eng = row?.f.eng ?? rec.c.english ?? '';
+  const assigned = row ? row.assigned : h.assigned;
+  const partner = row?.f.partner ?? '';
+  const labels = row?.labels ?? [];
+  const archived = !!row?.archived;
+  const interested = row?.prog ?? rec.c.programs;
+  const [enrolled, setEnrolled] = useState<string[]>(rec.c.enrolledIn);
+  const [majors, setMajors] = useState<string[]>(rec.c.majors);
+  const [tab, setTab] = useState('Application');
+  const [open, setOpen] = useState<Record<string, boolean>>({});
+  const [logs, setLogs] = useState<{ action: string; time: string }[]>([]);
+  const log = (action: string) => setLogs((l) => [{ action, time: nowText() }, ...l]);
+  const [menu, setMenu] = useState<{ kind: 'source' | 'eng' | 'status' | 'enroll' | 'more' | 'progAdd' | 'majAdd'; anchor: HTMLElement } | null>(null);
+  const [edit, setEdit] = useState<{ kind: 'assigned' | 'partner' | 'labels'; anchor: HTMLElement } | null>(null);
+  const [chan, setChan] = useState<ChannelKind | null>(null);
+  const [enroll, setEnroll] = useState<{ program: string; step: 'ask' | 'enrolling' | 'done' } | null>(null);
+  const [del, setDel] = useState(false);
+  const [apTab, setApTab] = useState<'Upcoming' | 'Past'>('Upcoming');
+  const [docTab, setDocTab] = useState<'Required' | 'Other'>('Required');
+  const [ntTab, setNtTab] = useState<'Notes' | 'Tasks'>('Tasks');
+  const first = h.name.split(' ')[0];
+
+  const setStatus = (v: string) => {
+    if (v === status) return;
+    const prev = status;
+    const undo = write((r) => ({ ...r, status: v }));
+    log(`changed the status to ${v}`);
+    toast(`Status changed to ${v}`, () => { undo(); log(`changed the status back to ${prev}`); });
+  };
+  const MAIN = { key: 'main', title: 'Main Information', fields: [
+    { label: 'Full Name', value: h.name }, { label: 'Email', value: <CopyText value={h.email} label="Email" /> }, { label: 'Phone Number', value: <CopyText value={h.phone} label="Phone number" /> },
+    { label: 'Whatsapp Number', value: <CopyText value={h.phone} label="WhatsApp number" /> }, { label: 'Date of Birth', value: fmtDob(rec.c.dob) }, { label: 'Gender', value: row?.f.gender || rec.c.gender || '—' }, { label: 'English Level', value: eng || '—' }] };
+  const PERS = { key: 'pers', title: 'Personal Information', fields: [{ label: 'Nationality', value: 'Egypt' }, { label: 'Country of Residence', value: '' }, { label: 'City', value: '' }] };
+  const progRows = useMemo(() => {
+    const all = (progs.data ?? []) as unknown as ProgRow[];
+    return interested.map((n, i) => { const p = all.find((x) => x.name === n); return { id: `${i}-${n}`, name: n, code: p?.code ?? progCode(n), status: p?.status ?? 'Active', start: p?.start ?? '—', end: p?.deadline ?? '—', stages: String(p?.stages ?? '—'), responses: p?.responses ?? 0, enrolled: enrolled.includes(n) }; });
+  }, [interested, enrolled, progs.data]);
+  const majRows = useMemo(() => {
+    const fx = (majorsFx.data as unknown as { rows: { cells: MajorCell[] }[] } | undefined)?.rows ?? [];
+    return majors.map((m, i) => {
+      const [name, school = ''] = m.split(' · ');
+      const hit = fx.find((r) => r.cells[0]?.a === name && r.cells[1]?.name === school);
+      return { id: `${i}-${m}`, name, school, country: hit?.cells[1]?.city ?? '—', level: hit?.cells[0]?.b ?? '—', intake: hit?.cells[3]?.t ?? '—' };
+    });
+  }, [majors, majorsFx.data]);
+  const sc = rec.c.screening;
+  const appts = sc?.interview ? [{
+    id: 'scr', day: String(new Date(`${sc.date}T00:00`).getDate()), month: new Date(`${sc.date}T00:00`).toLocaleString('en', { month: 'short' }), title: sc.interview.title, time: `${sc.interview.time} · ${sc.interview.tz}`,
+    who: sc.interview.who ? { name: sc.interview.who, email: '' } : undefined, location: (sc.interview.type === 'Online' ? 'meet' : 'place') as 'meet' | 'place', locationText: sc.interview.platform ?? sc.interview.type,
+    status: 'Upcoming' as never, action: 'Reschedule' as never,
+  }] : [];
+  const periods = [{ title: 'Today', entries: logs.map((l) => ({ actor: ME, action: l.action, time: l.time })), empty: !logs.length }, { title: 'Earlier', entries: rec.c.logs.map(([a, t]) => ({ actor: ME, action: a, time: t })) }];
+  const download = () => {
+    const lines = [`Application — ${h.name} (${h.code})`, '', 'Main Information', ...MAIN.fields.map((f) => `  ${f.label}: ${typeof f.value === 'string' ? f.value : f.label === 'Email' ? h.email : h.phone}`), '', 'Personal Information', '  Nationality: Egypt', '  Country of Residence: —', '  City: —'];
+    try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/plain' })); a.download = `${h.code}-application.txt`; a.click(); } catch { /* download blocked */ }
+    log('downloaded the application'); toast('Application downloaded');
+  };
+  const enrollItems: DropdownItem[] = [
+    { group: 'Cultural Exchange' }, ...EXP.map((x) => (enrolled.includes(x) ? { label: x, disabled: true, badge: 'Enrolled', tip: 'Already enrolled in this program' } : x)),
+    { group: 'Study Abroad' }, ...SAP.map((x) => (enrolled.includes(x) ? { label: x, disabled: true, badge: 'Enrolled', tip: 'Already enrolled in this program' } : x)),
+  ];
+  const body = {
+    Application: <ApplicationTab layout="fields" lead sections={[MAIN, PERS].map((s) => ({ ...s, open: open[s.key] !== false }))} onToggle={(k, o) => setOpen({ ...open, [k]: o })}
+      onDownload={download} onEditSection={() => toast('Edit section — not part of this flow')} />,
+    'Programs Interested': <ProgramsInterestedTab kind="programs" first={first} rows={progRows}
+      onAdd={() => { const el = document.activeElement as HTMLElement | null; if (PROG_OPTS.every((p) => interested.includes(p))) toast('All programs are already added'); else if (el) setMenu({ kind: 'progAdd', anchor: el }); }}
+      onExport={() => toast('Export downloaded')}
+      onRemove={(rid) => { const n = progRows.find((r) => r.id === rid)?.name; if (!n) return; const undo = write((r) => ({ ...r, prog: r.prog.filter((x) => x !== n) })); log(`removed ${n} from interested programs`); toast(`${n} removed from interested programs`, undo); }} />,
+    'Majors Interested': <ProgramsInterestedTab kind="majors" first={first} rows={majRows}
+      onAdd={() => { const el = document.activeElement as HTMLElement | null; if (el) setMenu({ kind: 'majAdd', anchor: el }); }}
+      onRemove={(rid) => { const m = majRows.find((r) => r.id === rid); if (!m) return; const prev = majors; setMajors(majors.filter((x) => !x.startsWith(`${m.name} · ${m.school}`))); toast(`${m.name} removed from interested majors`, () => setMajors(prev)); }} />,
+    Appointments: <AppointmentsTab items={apTab === 'Upcoming' ? appts : []} total={appts.length} upcomingCount={appts.length} pastCount={0} tab={apTab} onTabChange={setApTab}
+      onAdd={() => toast('Add appointment — not part of this flow')} onDateRange={() => toast('Date range — not part of this flow')} />,
+    Documents: <DocumentsTab first={first} tab={docTab} onTabChange={setDocTab} items={[]} requiredCount={0} otherCount={0} noDocuments
+      onRequest={() => toast('Request documents — not part of this flow')} onUpload={() => toast('Upload — not part of this flow')} />,
+    Tasks: <NotesTasksTab tab={ntTab} onTabChange={setNtTab} notes={[]} tasks={[]} onAdd={() => toast('Add task — not part of this flow')} />,
+    'Activity Logs': <ActivityLogsTab kind="lead" periods={periods} onSelectDate={() => toast('Date range — not part of this flow')} />,
+  }[tab];
+
+  return (
+    <>
+      <ProfilePage
+        route="lead"
+        profile={{
+          backLabel: 'Back to Leads', onBack: () => go('/leads'), gap: true, avatar: <Initials text={h.name.split(' ').map((x) => x[0]).slice(0, 2).join('')} />,
+          name: <><span>{h.name}</span><span className="text-sm font-normal text-grey-600">{h.code}</span><CopyText variant="button" value={`${h.name}\n${h.phone}\n${h.email}`} label="Name, phone and email" />{archived ? <span className="pill !h-6 bg-grey-100 text-grey-700 !text-xs">Archived</span> : null}</>,
+          sub: <>
+            <ProfileHeaderDropdown variant="pdd" value={source} open={menu?.kind === 'source'} onClick={(e) => setMenu({ kind: 'source', anchor: e.currentTarget })} />
+            <ProfileHeaderDot />
+            <ProfileHeaderDropdown variant="pdd" value={eng || 'English level'} open={menu?.kind === 'eng'} onClick={(e) => setMenu({ kind: 'eng', anchor: e.currentTarget })} />
+          </>,
+          right: <ChannelActions
+            onChannel={(c) => { if (c !== 'Skype') setChan(c); }}
+            moreOpen={menu?.kind === 'more'} onMore={(a) => setMenu({ kind: 'more', anchor: a })}
+            end={<Button variant="primary" size="40" iconLeft="v:enroll" iconSize={18} className="!px-3" onClick={(e) => setMenu({ kind: 'enroll', anchor: e.currentTarget })}>Enroll</Button>}
+            lead={<>
+              <Button variant="white" size="40" className="!px-3" onClick={() => { const undo = write((r) => ({ ...r, archived: !archived })); log(archived ? 'unarchived this lead' : 'archived this lead'); toast(archived ? 'Lead unarchived' : 'Lead archived', undo); }}>
+                <Icon name="v:archive" size={18} />{archived ? 'Unarchive' : 'Archive'}
+              </Button>
+              <span className="lp-edit" onClickCapture={(e) => { const c = (e.target as HTMLElement).closest<HTMLElement>('.fc'); if (c) { e.stopPropagation(); setEdit({ kind: 'labels', anchor: c }); } }}>
+                <EditableField type="multi" label="Labels" value={labels} />
+              </span>
+            </>} />,
+          statusLabel: 'Current Status', status, stages: LEAD_ST, current: Math.max(0, LEAD_ST.indexOf(status)),
+          onStage: (i) => setStatus(LEAD_ST[i]), onStatusClick: () => { const el = document.activeElement as HTMLElement | null; if (el && el !== document.body) setMenu({ kind: 'status', anchor: el }); },
+          assigned: <span className="ml-auto text-xs text-grey-600 inline-flex items-center gap-1.5">Assigned to <span className="lp-edit" onClickCapture={(e) => { const c = (e.target as HTMLElement).closest<HTMLElement>('.fc'); if (c) { e.stopPropagation(); setEdit({ kind: 'assigned', anchor: c }); } }}><EditableField type="single" label="Assigned to" value={assigned} render={(v: string) => <><Avatar name={v} size={20} /><span className="cell">{v}</span></>} /></span></span>,
+          info: <div className="flex items-center gap-x-8 gap-y-2 flex-wrap mt-4 px-1">
+            <span className="flex items-center gap-2 text-sm text-grey-600"><Icon name="v:building" size={16} color="var(--c-grey-600)" /><span>Partner</span>
+              <span className="font-medium text-grey-900 lp-edit" onClickCapture={(e) => { const c = (e.target as HTMLElement).closest<HTMLElement>('.fc'); if (c) { e.stopPropagation(); setEdit({ kind: 'partner', anchor: c }); } }}><EditableField type="single" label="Partner" value={partner} /></span></span>
+          </div>,
+          tabs: TABS, tab, onTab: setTab,
+          children: body,
+        }}
+      />
+      {menu?.kind === 'source' || menu?.kind === 'eng' ? (
+        <DropdownMenu open anchor={menu.anchor} items={menu.kind === 'source' ? LSRC : ENG} current={menu.kind === 'source' ? source : eng} onClose={() => setMenu(null)}
+          onPick={(v) => {
+            const k = menu.kind; setMenu(null);
+            if (k === 'source') { write((r) => ({ ...r, src: v })); log(`changed the source to ${v}`); } else { write((r) => ({ ...r, f: { ...r.f, eng: v } })); log(`changed the English level to ${v}`); }
+          }} />
+      ) : null}
+      {menu?.kind === 'status' ? <DropdownMenu open anchor={menu.anchor} items={LEAD_ST} current={status} onClose={() => setMenu(null)} onPick={(v) => { setMenu(null); setStatus(v); }} /> : null}
+      {menu?.kind === 'enroll' ? <DropdownMenu open anchor={menu.anchor} items={enrollItems} search onClose={() => setMenu(null)} onPick={(v) => { setMenu(null); setEnroll({ program: v, step: 'ask' }); }} /> : null}
+      {menu?.kind === 'progAdd' ? <DropdownMenu open anchor={menu.anchor} search items={PROG_OPTS.filter((p) => !interested.includes(p))} onClose={() => setMenu(null)}
+        onPick={(v) => { setMenu(null); const undo = write((r) => ({ ...r, prog: [...r.prog, v] })); log(`added ${v} to interested programs`); toast(`${v} added to interested programs`, undo); }} /> : null}
+      {menu?.kind === 'majAdd' ? (() => {
+        const fx = (majorsFx.data as unknown as { rows: { cells: MajorCell[] }[] } | undefined)?.rows ?? [];
+        const opts = fx.map((r) => `${r.cells[0]?.a} · ${r.cells[1]?.name}`).filter((m) => !majors.includes(m));
+        return <DropdownMenu open anchor={menu.anchor} search items={opts} onClose={() => setMenu(null)} onPick={(v) => { setMenu(null); const prev = majors; setMajors([...majors, v]); toast(`${v.split(' · ')[0]} added to interested majors`, () => setMajors(prev)); }} />;
+      })() : null}
+      {menu?.kind === 'more' ? (
+        <DropdownMenu open anchor={menu.anchor} right items={[{ label: 'Edit lead info', icon: 'v:edit' }, { label: 'Add label', icon: 'v:note' }, { label: 'Delete lead', icon: 'v:trash', danger: true }]} onClose={() => setMenu(null)}
+          onPick={(v) => {
+            const a = menu.anchor; setMenu(null);
+            if (v === 'Edit lead info') { setTab('Application'); setOpen({}); }
+            else if (v === 'Add label') { const c = document.querySelector<HTMLElement>('.lp-edit .fc-multi') ?? a; setEdit({ kind: 'labels', anchor: c }); }
+            else setDel(true);
+          }} />
+      ) : null}
+      {edit ? (
+        <FieldEditor anchor={edit.anchor} onCancel={() => setEdit(null)}
+          {...(edit.kind === 'labels' ? { type: 'multi' as const, label: 'Labels', options: LABEL_NAMES, value: labels }
+            : edit.kind === 'assigned' ? { type: 'single' as const, label: 'Assigned to', options: STAFF, search: true, noneLabel: 'Unassigned', value: assigned || null }
+              : { type: 'single' as const, label: 'Partner', options: PARTNERS, noneLabel: 'No partner', value: partner || null })}
+          onSave={(v) => {
+            const k = edit.kind; setEdit(null);
+            const undo = k === 'labels' ? write((r) => ({ ...r, labels: (v as string[]) ?? [] })) : k === 'assigned' ? write((r) => ({ ...r, assigned: (v as string) || '' })) : write((r) => ({ ...r, f: { ...r.f, partner: (v as string) || '' } }));
+            const lab = k === 'labels' ? 'Labels' : k === 'assigned' ? 'Assigned to' : 'Partner';
+            log(`changed ${lab}`); toast(`${lab} updated`, undo);
+          }} />
+      ) : null}
+      {chan ? (
+        <ChannelDialog open kind={chan} name={h.name} phone={h.phone} email={h.email} whatsapp={h.phone} onClose={() => setChan(null)}
+          onCopy={() => { try { void navigator.clipboard.writeText(h.phone); } catch { /* clipboard blocked */ } toast('Phone number copied'); }}
+          onSend={() => { setChan(null); log(chan === 'Email' ? 'sent an email' : 'sent a WhatsApp message'); toast(`${chan === 'Email' ? 'Email' : 'WhatsApp message'} sent to ${first}`); }}
+          onLogCall={(r) => { setChan(null); log(`logged a call — ${r.outcome}`); toast('Call logged'); }} />
+      ) : null}
+      {enroll ? (
+        <EnrollPopover name={h.name} email={h.email} program={enroll.program} programCode={progCode(enroll.program)} step={enroll.step}
+          onClose={() => setEnroll(null)}
+          onEnroll={() => { setEnroll({ ...enroll, step: 'enrolling' }); window.setTimeout(() => { setEnrolled((e) => (e.includes(enroll.program) ? e : [...e, enroll.program])); log(`enrolled in ${enroll.program}`); setEnroll({ program: enroll.program, step: 'done' }); }, 900); }}
+          onOpenProfile={() => { setEnroll(null); go('/profile'); }} />
+      ) : null}
+      {del ? (
+        <ConfirmDialog open destructive title="Delete this lead?" confirmLabel="Delete" onCancel={() => setDel(false)}
+          onConfirm={() => {
+            setDel(false);
+            const key = resourceKey('leads'); const old = qc.getQueryData<LeadRow[]>(key);
+            qc.setQueryData<LeadRow[]>(key, (rs) => rs?.filter((r) => String(r.id) !== id));
+            go('/leads'); toast('1 record moved to Trash', () => { if (old) qc.setQueryData(key, old); });
+          }}>
+          <p className="text-sm text-grey-800"><b>{h.name}</b> ({h.code}) will be moved to Trash and removed from Leads. You can undo it right after.</p>
+        </ConfirmDialog>
+      ) : null}
+    </>
+  );
+}

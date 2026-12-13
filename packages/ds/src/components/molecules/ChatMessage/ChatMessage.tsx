@@ -31,6 +31,8 @@ export interface ChatMessageProps extends Omit<HTMLAttributes<HTMLDivElement>, '
   voiceSeconds?: number;
   /** The voice note is playing (pause button, moving bars). */
   playing?: boolean;
+  /** The play / pause button of the voice note. */
+  onPlay?: () => void;
   /** Attachments (`out`, `cm`). */
   files?: ChatFile[];
   /** Sent from a template: green tag with the template name. */
@@ -48,15 +50,14 @@ export function ChatDay({ label, className, ...rest }: { label: string } & HTMLA
   return <div className={clsx('cp-day', className)} {...rest}><i /><span>{label}</span><i /></div>;
 }
 
-const Voice = ({ dur, playing }: { dur: number; playing?: boolean }) => (
+const Voice = ({ dur, playing, onPlay }: { dur: number; playing?: boolean; onPlay?: () => void }) => (
   <div className="cp-voice">
-    <button type="button" className="cp-play" aria-label={`${playing ? 'Pause' : 'Play'} voice note`}>{playing ? ChatGlyph.pause : ChatGlyph.play}</button>
+    <button type="button" className="cp-play" aria-label={`${playing ? 'Pause' : 'Play'} voice note`} onClick={onPlay}>{playing ? ChatGlyph.pause : ChatGlyph.play}</button>
     <span className={clsx('cp-wave', playing && 'on')} style={{ ['--d' as string]: `${dur}s` }}>{Array.from({ length: 26 }, (_, i) => <i key={i} style={{ height: 6 + ((i * 7 + dur * 3) % 14) }} />)}</span>
     <span className="text-xs tnum">{mmss(dur)}</span>
   </div>
 );
 
-/** One message of the chat panel (prototype `chatDraw`, `.cp-b`): incoming, outgoing, comment or summary bubble with its tag, voice note, files, sender line and delivery ticks. */
 /** `text` with every match of `q` wrapped in a mark (prototype `hl`); the match numbered `cur` is the current one. */
 export function marked(text: string, q: string, cur: number): ReactNode[] {
   const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
@@ -70,8 +71,9 @@ export function marked(text: string, q: string, cur: number): ReactNode[] {
   return out;
 }
 
-export function ChatMessage({ who, name, at, text, highlight, currentHit, voiceSeconds, playing, files, template, channel = 'WhatsApp', ai, status, className, ...rest }: ChatMessageProps) {
-  const body: ReactNode = voiceSeconds ? <Voice dur={voiceSeconds} playing={playing} /> : text ? <div>{highlight ? marked(text, highlight, currentHit ?? -1) : text}</div> : null;
+/** One message of the chat panel (prototype `chatDraw`, `.cp-b`): incoming, outgoing, comment or summary bubble with its tag, voice note, files, sender line and delivery ticks. */
+export function ChatMessage({ who, name, at, text, highlight, currentHit, voiceSeconds, playing, onPlay, files, template, channel = 'WhatsApp', ai, status, className, ...rest }: ChatMessageProps) {
+  const body: ReactNode = voiceSeconds ? <Voice dur={voiceSeconds} playing={playing} onPlay={onPlay} /> : text ? <div>{highlight ? marked(text, highlight, currentHit ?? -1) : text}</div> : null;
   if (who === 'in') {
     const ini = name.split(' ').map((x) => x[0]).slice(0, 2).join('');
     return (

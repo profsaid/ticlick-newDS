@@ -161,6 +161,8 @@ export function ChatPanel({
   ) : null;
   const body = useRef<HTMLDivElement>(null);
   useEffect(() => { body.current?.querySelector('.cp-hit.cur')?.scrollIntoView({ block: 'center' }); }, [cur, q]);
+  /* a new message (or typing) scrolls the conversation to its end, like the prototype */
+  useEffect(() => { const b = body.current; if (b && !q) b.scrollTop = b.scrollHeight; }, [messages.length, typing]); // eslint-disable-line react-hooks/exhaustive-deps
   const hb = (on: boolean) => clsx('cp-ib', on && 'on');
   return (
     <aside

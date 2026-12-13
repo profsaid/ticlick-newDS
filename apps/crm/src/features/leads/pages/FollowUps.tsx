@@ -18,6 +18,7 @@ import { LeadPeek } from '@crm/shared/profile/LeadPeek';
 import { useRecordControls } from '@crm/shared/table/useRecordControls';
 import { FOLLOWUPS_CONTROLS } from '@crm/shared/table/controls';
 import { isoOfText } from '@crm/shared/table/cells';
+import { useColumnSettings } from '@crm/shared/table/useColumnSettings';
 import { LiveNotesCell } from '@crm/shared/table/notes';
 import { DeletedToast, useRowOps, wireFc, STAFF, LEAD_ST, RANKS, PROGS, LABEL_NAMES, type FcSpec } from '@crm/shared/table/fc';
 
@@ -117,7 +118,9 @@ const Page = ({ first = 'Unresolved' }: { first?: Tab }) => {
         onDelete={() => { const undo = ops.remove(String(r.id)); setGone({ name: r.name, undo }); }} />
     </span>
   ), [ops]); // eslint-disable-line react-hooks/exhaustive-deps
-  const columns = useMemo(() => columnsFor(tab, act), [tab, act]);
+  const columns0 = useMemo(() => columnsFor(tab, act), [tab, act]);
+  const cs = useColumnSettings<FollowFull>(`followups:${tab}`, columns0);
+  const columns = cs.columns;
   const [peek, setPeek] = useState<string | null>(null) /* the lead side panel (prototype `pvOpen`) */;
   const [viewIds, setViewIds] = useState<string[] | null>(null) /* the rows as the table lists them (filters, sort): Previous / Next follow it */;
   const peekIds = useMemo(() => viewIds ?? select(rows).map((r) => String(r.id)), [viewIds, select, rows]);
@@ -144,9 +147,10 @@ const Page = ({ first = 'Unresolved' }: { first?: Tab }) => {
       tabs={<Tabs value="leads/follow-ups" tabs={[{ label: 'Leads', value: 'leads', count: '1385' }, { label: 'Follow-ups', value: 'leads/follow-ups', count: shown.Unresolved + shown.Resolved }]}><PillTabs variant="chip" value={tab} onChange={(v) => setTab(v as Tab)} tabs={[{ label: 'Unresolved', count: shown.Unresolved }, { label: 'Resolved', count: shown.Resolved }]} /></Tabs>}
     >
       <Card className="mt-4 overflow-hidden">
-        <TableToolbar variant="leads" showAdd={false} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} {...ctl.toolbar} />
+        <TableToolbar variant="leads" showAdd={false} onSettings={cs.onSettings} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} {...ctl.toolbar} />
         <ResourceDataTable<FollowFull> key={tab} resource="followups" select={select} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} onRowClick={(r) => setPeek(String(r.id))} onViewRows={(rs) => setViewIds(rs.map((r) => String(r.id)))} openRowId={peek ?? undefined} variant="page" columns={columns} {...ctl.tableProps} />
         {ctl.overlays}
+        {cs.drawer}
         {small ? <Toast message={small.text} open autoClose onUndo={() => { small.undo(); setSmall(null); }} onClose={() => setSmall(null)} /> : null}
         {gone ? <DeletedToast name={gone.name} onUndo={() => { gone.undo(); setGone(null); }} onClose={() => setGone(null)} /> : null}
         {peek ? <LeadPeek id={peek} ids={peekIds} onChange={setPeek} onClose={() => setPeek(null)} /> : null}

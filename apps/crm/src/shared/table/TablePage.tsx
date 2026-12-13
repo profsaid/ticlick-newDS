@@ -9,6 +9,8 @@ import { LoadError } from '@crm/shared/states/LoadError';
 import type { ResourceKey } from '@crm/data';
 import { useTableControls, type ControlsSpec } from './useTableControls';
 import { LIST_CONTROLS } from './controls';
+import { useColumnSettings } from './useColumnSettings';
+import { protoToastClick } from '@crm/shared/toast/toast';
 
 const NONE: ControlsSpec = { filters: [], groups: [] };
 
@@ -29,19 +31,21 @@ export function FixtureTable({ fixture, add, exportBtn, toolbar }: FixtureTableP
   const q = useTableFixture(fixture);
   const spec = typeof fixture === 'string' ? LIST_CONTROLS[fixture] : undefined;
   const ctl = useTableControls(q.fixture, spec ?? NONE);
+  const cs = useColumnSettings<FixtureTableRow>(`fx:${typeof fixture === 'string' ? fixture : 'inline'}`, q.fixture ? fixtureColumns(q.fixture) : LOADING_COLUMNS as never);
   if (q.error) return <div className="card"><LoadError what="this table" table onRetry={q.retry} /></div>;
   return (
-    <>
+    <div className="contents" onClickCapture={(e) => protoToastClick(e, { add })}>
     <T
       variant="full"
       loading={!q.fixture}
-      columns={q.fixture ? fixtureColumns(q.fixture) : LOADING_COLUMNS}
+      columns={q.fixture ? cs.columns : LOADING_COLUMNS}
       rows={q.fixture ? (fixtureRows(q.fixture) as FixtureTableRow[]) : []}
-      toolbar={<TableToolbar variant="leads" addLabel={add ?? ''} showAdd={!!add} extra={exportBtn ? <Button variant="white"><Icon name="v:export" size={18} color="var(--c-secondary-1000)" />Export</Button> : undefined} {...(spec ? ctl.toolbar : {})} {...toolbar} />}
+      toolbar={<TableToolbar variant="leads" addLabel={add ?? ''} showAdd={!!add} extra={exportBtn ? <Button variant="white"><Icon name="v:export" size={18} color="var(--c-secondary-1000)" />Export</Button> : undefined} {...(spec ? ctl.toolbar : {})} onSettings={cs.onSettings} {...toolbar} />}
       {...(spec ? ctl.tableProps : {})}
     />
     {spec ? ctl.overlays : null}
-    </>
+    {cs.drawer}
+    </div>
   );
 }
 export type { ReactNode };

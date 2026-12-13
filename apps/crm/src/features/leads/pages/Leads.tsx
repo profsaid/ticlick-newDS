@@ -11,6 +11,8 @@ import { useResource } from '@crm/data';
 import { LeadPeek } from '@crm/shared/profile/LeadPeek';
 import { useRecordControls } from '@crm/shared/table/useRecordControls';
 import { LEADS_CONTROLS } from '@crm/shared/table/controls';
+import { toast } from '@crm/shared/toast/toast';
+import { useColumnSettings } from '@crm/shared/table/useColumnSettings';
 import { LiveNotesCell } from '@crm/shared/table/notes';
 import { wireFc, STAFF, PARTNERS, UNIS, LEAD_ST, RANKS, ENG, PROGS, LABEL_NAMES, type FcSpec } from '@crm/shared/table/fc';
 
@@ -57,13 +59,15 @@ const Page = ({ collapsed = false, stats = false }: { collapsed?: boolean; stats
   const [peek, setPeek] = useState<string | null>(null) /* the lead side panel (prototype `pvOpen`) */;
   const [viewIds, setViewIds] = useState<string[] | null>(null) /* the rows as the table lists them (filters, sort): Previous / Next follow it */;
   const peekIds = useMemo(() => viewIds ?? select(active).map((r) => String(r.id)), [viewIds, select, active]);
-  const ctl = useRecordControls<LeadRow>(active, COLUMNS, LEADS_CONTROLS, { filters: t.filters, onFiltersChange: t.onFiltersChange });
+  const cs = useColumnSettings<LeadRow>('leads', COLUMNS);
+  const ctl = useRecordControls<LeadRow>(active, cs.columns, LEADS_CONTROLS, { filters: t.filters, onFiltersChange: t.onFiltersChange });
   return (
     <ListPage route="leads" menuCollapsed={collapsed} dashboardToggle statsOpen={open} onToggleStats={() => setOpen(!open)} tabs={<LeadsTabs />}>
       <Card className="mt-6 overflow-hidden">
-        <TableToolbar variant="leads" addLabel="Add Leads" {...ctl.toolbar} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} />
-        <ResourceDataTable<LeadRow> resource="leads" select={select} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} onRowClick={(r) => setPeek(String(r.id))} onViewRows={(rows) => setViewIds(rows.map((r) => String(r.id)))} openRowId={peek ?? undefined} variant="page" columns={COLUMNS} selection={t.selection} onSelectionChange={t.onSelectionChange} {...ctl.tableProps} />
+        <TableToolbar variant="leads" addLabel="Add Leads" onAdd={() => toast('Add Leads — not part of this flow')} {...ctl.toolbar} onSettings={cs.onSettings} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} />
+        <ResourceDataTable<LeadRow> resource="leads" select={select} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} onRowClick={(r) => setPeek(String(r.id))} onViewRows={(rows) => setViewIds(rows.map((r) => String(r.id)))} openRowId={peek ?? undefined} variant="page" columns={cs.columns} selection={t.selection} onSelectionChange={t.onSelectionChange} {...ctl.tableProps} />
         {ctl.overlays}
+        {cs.drawer}
         {peek ? <LeadPeek id={peek} ids={peekIds} onChange={setPeek} onClose={() => setPeek(null)} /> : null}
       </Card>
     </ListPage>

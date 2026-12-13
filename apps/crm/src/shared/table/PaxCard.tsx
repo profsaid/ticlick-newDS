@@ -1,3 +1,6 @@
+import { useMemo } from 'react';
+import { useColumnSettings } from './useColumnSettings';
+import type { FixtureTableRow } from './cells';
 import type { ReactNode } from 'react';
 import { Card } from '@/components/molecules/Card';
 import { DataTable } from '@/components/organisms/DataTable';
@@ -12,9 +15,11 @@ export function PaxCard({ className = 'mt-6', children }: { className?: string; 
 }
 
 /** `DataTable` (page variant) of a resource (read through the data layer) or of a fixture. */
-export function FixturePageTable({ fixture, ...rest }: { fixture: ResourceKey | TableFixture } & Record<string, unknown>) {
+export function FixturePageTable({ fixture, settingsKey, ...rest }: { fixture: ResourceKey | TableFixture; /** Columns drawer of this table (`openColumnSettings(settingsKey)`). */ settingsKey?: string } & Record<string, unknown>) {
   const T = DataTable as unknown as (p: Record<string, unknown>) => JSX.Element;
   const q = useTableFixture(fixture);
+  const cols = useMemo(() => (q.fixture ? fixtureColumns(q.fixture) : LOADING_COLUMNS), [q.fixture]);
+  const cs = useColumnSettings<FixtureTableRow>(settingsKey ?? `page:${location.hash.split('?')[0]}`, cols as never);
   if (q.error) return <LoadError what="this table" table onRetry={q.retry} />;
-  return <T variant="page" loading={!q.fixture} columns={q.fixture ? fixtureColumns(q.fixture) : LOADING_COLUMNS} rows={q.fixture ? fixtureRows(q.fixture) : []} {...rest} />;
+  return <><T variant="page" loading={!q.fixture} columns={q.fixture ? cs.columns : LOADING_COLUMNS} rows={q.fixture ? fixtureRows(q.fixture) : []} {...rest} />{cs.drawer}</>;
 }

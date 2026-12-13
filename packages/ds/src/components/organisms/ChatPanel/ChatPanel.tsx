@@ -1,4 +1,4 @@
-import { Fragment } from 'react';
+import { Fragment, useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { ChannelIcon } from '@/components/atoms/ChannelIcon';
@@ -22,6 +22,8 @@ export interface ChatPanelMessage extends Omit<ChatMessageProps, 'name'> {
 export const CHAT_ACCOUNTS: [Channel, string][] = [['WhatsApp', '+20 100 123 4567'], ['Facebook', '@levntura.eg'], ['Instagram', '@levntura.eg'], ['Email', 'info@levntura.eg']];
 /** Snooze choices (`SNOOZE`). */
 export const SNOOZE_CHOICES = ['30 minutes later', '1 hour later', '3 hours later', 'Tomorrow', 'This weekend', 'Next week'];
+/** What the header says after each choice (`SNOOZE[i][1]`): "Snoozed for 1 hour". */
+export const SNOOZE_LABELS: Record<string, string> = { '30 minutes later': 'for 30 minutes', '1 hour later': 'for 1 hour', '3 hours later': 'for 3 hours', Tomorrow: 'until tomorrow', 'This weekend': 'until this weekend', 'Next week': 'until next week' };
 /** Message templates of the chat (`CH_TPL`), `{first}` = the person's first name. */
 export const CHAT_TEMPLATES: [string, string][] = [
   ['Program details', 'Hi {first}, here are the program details and the payment plan. Reply to this message if you have any questions.'],
@@ -72,6 +74,20 @@ export interface ChatPanelProps {
   onTemplatePick?: (name: string) => void;
   /** A row of the options menu picked: `close` / `unclose`. */
   onOptionPick?: (id: 'close' | 'unclose') => void;
+  /** The Snooze row of the options menu pressed (opens the snooze menu). */
+  onSnoozeOpen?: () => void;
+  /** "Snooze until" header pressed (back to the options menu). */
+  onSnoozeBack?: () => void;
+  /** A snooze choice picked: its label (`SNOOZE_CHOICES`). */
+  onSnoozePick?: (label: string) => void;
+  /** A date picked in "Select date" (`YYYY-MM-DD`). */
+  onSnoozeDate?: (iso: string) => void;
+  /** An account of the Switch conversation menu picked. */
+  onChannelPick?: (channel: Channel) => void;
+  /** The search text changed. */
+  onSearchQuery?: (q: string) => void;
+  /** Next (+1) / previous (-1) match. */
+  onSearchStep?: (dir: 1 | -1) => void;
 }
 
 const SvChev = ({ rot }: { rot: number }) => <span style={{ display: 'inline-flex', transform: `rotate(${rot}deg)` }}><FgIcon name="down" size={16} /></span>;
@@ -93,34 +109,41 @@ const Sv = ({ d, size = 20 }: { d: ReactNode; size?: number }) => <svg width={si
  * Opens at the right edge, or beside the side profile (left of its 480 px).
  */
 export function ChatPanel({
-  name, channel = 'WhatsApp', handle, messages, starred, unread, snoozed, closed, otherAdmin, search, typing, menu, composer, inlineHeight, atEdge, onClose, onSearchToggle, onUnreadToggle, onStarToggle, onOptions, onUnsnooze, onUnclose, onTemplatePick, onOptionPick,
+  name, channel = 'WhatsApp', handle, messages, starred, unread, snoozed, closed, otherAdmin, search, typing, menu, composer, inlineHeight, atEdge, onClose, onSearchToggle, onUnreadToggle, onStarToggle, onOptions, onUnsnooze, onUnclose, onTemplatePick, onOptionPick, onSnoozeOpen, onSnoozeBack, onSnoozePick, onSnoozeDate, onChannelPick, onSearchQuery, onSearchStep,
 }: ChatPanelProps) {
   const ini = name.split(' ').map((x) => x[0]).slice(0, 2).join('');
   const first = name.split(' ')[0];
   const hasIn = messages.some((m) => m.who === 'in');
+  /* search: matches per text message, the current one by `search.index` (prototype `hits`) */
+  const q = search?.query.trim() ?? '';
+  const per = messages.map((m) => (q && m.text ? (m.text.toLowerCase().split(q.toLowerCase()).length - 1) : 0));
+  const total = per.reduce((a, b) => a + b, 0);
+  const cur = total ? Math.min(search?.index ?? 0, total - 1) : -1;
+  let acc = 0;
+  const curOf = per.map((n) => { const s0 = acc; acc += n; return cur >= s0 && cur < acc ? cur - s0 : -1; });
   let last: string | null = null;
   const account = CHAT_ACCOUNTS.find((a) => a[0] === channel)?.[1] ?? '';
   const hmenu = menu === 'options' || menu === 'snooze';
   const pop = menu === 'options' ? (
     <div className="cp-pop" style={{ right: 44, top: 60, width: 232 }} role="menu">
-      <button type="button" className="cp-mi" role="menuitem"><span style={{ display: 'inline-flex', transform: 'rotate(-90deg)' }}><FgIcon name="down" size={16} /></span><span className="flex-1">Snooze</span></button>
+      <button type="button" className="cp-mi" role="menuitem" onClick={onSnoozeOpen}><span style={{ display: 'inline-flex', transform: 'rotate(-90deg)' }}><FgIcon name="down" size={16} /></span><span className="flex-1">Snooze</span></button>
       <button type="button" className="cp-mi" role="menuitem" onClick={() => onOptionPick?.(closed ? 'unclose' : 'close')}>{closed ? 'Unclose conversation' : 'Close conversation'}</button>
       <button type="button" className="cp-mi" role="menuitem">Open in Omni Channel</button>
     </div>
   ) : menu === 'snooze' ? (
     <div className="cp-pop" style={{ right: 44, top: 60, width: 264 }} role="menu">
-      <button type="button" className="cp-mi text-grey-600" role="menuitem"><SvChev rot={90} />Snooze until</button>
-      {SNOOZE_CHOICES.map((l) => <button key={l} type="button" className="cp-mi" role="menuitem">{l}</button>)}
+      <button type="button" className="cp-mi text-grey-600" role="menuitem" onClick={onSnoozeBack}><SvChev rot={90} />Snooze until</button>
+      {SNOOZE_CHOICES.map((l) => <button key={l} type="button" className="cp-mi" role="menuitem" onClick={() => onSnoozePick?.(l)}>{l}</button>)}
       <label className="cp-mi border-t border-primary-200 !h-auto py-2 flex-col !items-start gap-1">
         <Sv d={<path d="M8 2v3M16 2v3M3.5 9.1h17M21 8.5V17c0 3-1.5 5-5 5H8c-3.5 0-5-2-5-5V8.5c0-3 1.5-5 5-5h8c3.5 0 5 2 5 5z" />} />
-        <span>Select date</span><input type="date" className="w-full h-9 rounded-lg border border-primary-200 px-2 text-sm" aria-label="Snooze until date" />
+        <span>Select date</span><input type="date" className="w-full h-9 rounded-lg border border-primary-200 px-2 text-sm" aria-label="Snooze until date" onChange={(e) => { if (e.target.value) onSnoozeDate?.(e.target.value); }} />
       </label>
     </div>
   ) : menu === 'channel' ? (
     <div className="cp-pop" style={{ left: 120, bottom: 118, width: 248 }} role="menu">
       <div className="cp-mi text-grey-600 cursor-default">Switch conversation to</div>
       {CHAT_ACCOUNTS.map(([c, h]) => (
-        <button key={c} type="button" className="cp-mi justify-between" role="menuitemradio" aria-checked={channel === c}>
+        <button key={c} type="button" className="cp-mi justify-between" role="menuitemradio" aria-checked={channel === c} onClick={() => onChannelPick?.(c)}>
           <span className="flex items-center gap-2"><ChannelIcon channel={c} size={20} />{h}</span>
           <span className={clsx('cp-ck2', channel === c && 'on')}>{channel === c ? ChatGlyph.check : null}</span>
         </button>
@@ -136,6 +159,8 @@ export function ChatPanel({
       ))}
     </div>
   ) : null;
+  const body = useRef<HTMLDivElement>(null);
+  useEffect(() => { body.current?.querySelector('.cp-hit.cur')?.scrollIntoView({ block: 'center' }); }, [cur, q]);
   const hb = (on: boolean) => clsx('cp-ib', on && 'on');
   return (
     <aside
@@ -166,23 +191,23 @@ export function ChatPanel({
       {search ? (
         <div className="cp-sbar">
           <FgIcon name="search" size={20} />
-          <input defaultValue={search.query} placeholder="Search in conversation" aria-label="Search in conversation" />
-          <span className="text-xs text-grey-600 tnum">{search.query ? (search.count ? `${(search.index ?? 0) + 1} of ${search.count}` : 'No matches') : ''}</span>
-          <button type="button" className="cp-ib" aria-label="Previous match"><Sv d={<path d="M6 15l6-6 6 6" />} size={18} /></button>
-          <button type="button" className="cp-ib" aria-label="Next match"><Sv d={<path d="M6 9l6 6 6-6" />} size={18} /></button>
+          <input value={search.query} autoFocus placeholder="Search in conversation" aria-label="Search in conversation" onChange={(e) => onSearchQuery?.(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); onSearchStep?.(e.shiftKey ? -1 : 1); } if (e.key === 'Escape') { e.stopPropagation(); onSearchToggle?.(); } }} />
+          <span className="text-xs text-grey-600 tnum">{q ? (total ? `${cur + 1} of ${total}` : 'No matches') : ''}</span>
+          <button type="button" className="cp-ib" aria-label="Previous match" onClick={() => onSearchStep?.(-1)}><Sv d={<path d="M6 15l6-6 6 6" />} size={18} /></button>
+          <button type="button" className="cp-ib" aria-label="Next match" onClick={() => onSearchStep?.(1)}><Sv d={<path d="M6 9l6 6 6-6" />} size={18} /></button>
           <button type="button" className="cp-ib" aria-label="Close search" onClick={onSearchToggle}>{ChatGlyph.x}</button>
         </div>
       ) : null}
       {otherAdmin ? <div className="cp-who"><span className="cp-dot" /><b>{otherAdmin}</b>&nbsp;is already on this conversation<span className="chat-dots" aria-hidden="true"><i /><i /><i /></span></div> : null}
       {closed ? <div className="cp-state bg-green-50 text-green-800">This conversation is closed. A new message reopens it.</div> : null}
-      <div className="cp-c">
+      <div className="cp-c" ref={body}>
         {messages.length ? messages.map(({ day, by, ...m }, i) => {
           const sep = day !== last;
           last = day;
           return (
             <Fragment key={i}>
               {sep ? <ChatDay label={day} /> : null}
-              <ChatMessage {...m} name={m.who === 'in' ? name : by} />
+              <ChatMessage {...m} name={m.who === 'in' ? name : by} highlight={q || undefined} currentHit={curOf[i]} />
             </Fragment>
           );
         }) : (

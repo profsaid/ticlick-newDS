@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -p . --noEmit && vite build",
+    "build": "NODE_OPTIONS=--max-old-space-size=6144 vite build",
     "preview": "vite preview",
     "typecheck": "tsc -p . --noEmit"
   },

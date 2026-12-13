@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { ChatPanel, CHAT_ACCOUNTS, CHAT_TEMPLATES, type ChatPanelMessage } from '@/components/organisms/ChatPanel';
+import { ChatPanel, CHAT_ACCOUNTS, CHAT_TEMPLATES, SNOOZE_LABELS, type ChatPanelMessage } from '@/components/organisms/ChatPanel';
 import type { Channel } from '@/components/atoms/ChannelIcon';
+import { Toast } from '@/components/molecules/Toast';
 
 /**
  * The chat of the side profile's Send message (prototype `chatOpen` / `chatSeed` / `chatSendMsg`): a conversation per record, seeded the way the prototype does it
@@ -8,7 +9,7 @@ import type { Channel } from '@/components/atoms/ChannelIcon';
  * Kept for the session; local until the Omni Channel backend exists.
  */
 interface Msg { who: 'in' | 'out' | 'cm'; by: string; d: number; at: string; text?: string; voice?: number; tpl?: string; st?: 'sent' | 'delivered' | 'seen' }
-interface Conv { msgs: Msg[]; starred: boolean; unread: boolean; closed: boolean; draft: string; comment: boolean; tpl?: string }
+interface Conv { snooze?: string; search?: { q: string; i: number }; ch?: Channel; msgs: Msg[]; starred: boolean; unread: boolean; closed: boolean; draft: string; comment: boolean; tpl?: string }
 const convs = new Map<string, Conv>();
 const subs = new Set<() => void>();
 let ver = 0;
@@ -41,11 +42,12 @@ const REPLIES = ['Thanks! That helps a lot.', 'Great, I’ll check and get back 
 export function PeekChat({ id, name, assigned, onClose }: { id: string; name: string; assigned?: string; onClose: () => void }) {
   useVer();
   const c = convs.get(id) ?? (() => { const n = seed(id, name, assigned ?? ''); convs.set(id, n); return n; })();
-  const [menu, setMenu] = useState<'options' | 'templates' | undefined>();
+  const [menu, setMenu] = useState<'options' | 'snooze' | 'channel' | 'templates' | undefined>();
+  const [toast, setToast] = useState<{ text: string; undo?: () => void } | null>(null);
   const [typing, setTyping] = useState(false);
   const timers = useRef<number[]>([]);
   useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), []);
-  const channel = channelOf(id);
+  const channel = c.ch ?? channelOf(id);
   const handle = CHAT_ACCOUNTS.find((a) => a[0] === channel)?.[1] ?? '';
   const set = (patch: Partial<Conv>) => { Object.assign(c, patch); bump(); };
   const send = () => {
@@ -62,11 +64,22 @@ export function PeekChat({ id, name, assigned, onClose }: { id: string; name: st
   };
   const messages: ChatPanelMessage[] = c.msgs.map((m) => ({ day: dayLabel(m.d), by: m.by, who: m.who, at: m.at, text: m.text, voiceSeconds: m.voice, template: m.tpl, status: m.st, channel, name }));
   return (
-    <ChatPanel name={name} channel={channel} handle={handle} messages={messages} starred={c.starred} unread={c.unread} closed={c.closed} typing={typing} menu={menu} otherAdmin={assigned && assigned !== '—' && assigned.toLowerCase() !== 'saeed gamal' ? assigned : undefined}
+    <>
+    <ChatPanel name={name} channel={channel} handle={handle} messages={messages} starred={c.starred} unread={c.unread} closed={c.closed} typing={typing} menu={menu} snoozed={c.snooze} search={c.search ? { query: c.search.q, index: c.search.i } : undefined} otherAdmin={assigned && assigned !== '—' && assigned.toLowerCase() !== 'saeed gamal' ? assigned : undefined}
       onClose={onClose} onStarToggle={() => set({ starred: !c.starred })} onUnreadToggle={() => set({ unread: !c.unread })}
       onOptions={() => setMenu((m) => (m === 'options' ? undefined : 'options'))} onUnclose={() => set({ closed: false })}
       onOptionPick={(o) => { setMenu(undefined); set({ closed: o === 'close' }); }}
+      onSnoozeOpen={() => setMenu('snooze')} onSnoozeBack={() => setMenu('options')}
+      onSnoozePick={(l) => { const v = SNOOZE_LABELS[l] ?? l; setMenu(undefined); set({ snooze: v }); setToast({ text: `Snoozed ${v}` }); }}
+      onSnoozeDate={(d) => { const v = `until ${new Date(`${d}T00:00`).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}`; setMenu(undefined); set({ snooze: v }); setToast({ text: `Snoozed ${v}` }); }}
+      onUnsnooze={() => { set({ snooze: undefined }); setToast({ text: 'Conversation unsnoozed' }); }}
+      onChannelPick={(ch) => { setMenu(undefined); set({ ch, tpl: undefined }); setToast({ text: `Switched to ${ch}` }); }}
+      onSearchToggle={() => set({ search: c.search ? undefined : { q: '', i: 0 } })}
+      onSearchQuery={(q) => set({ search: { q, i: 0 } })}
+      onSearchStep={(dir) => { const q = c.search?.q.trim().toLowerCase(); if (!q) return; const n = c.msgs.reduce((a, m) => a + (m.text ? m.text.toLowerCase().split(q).length - 1 : 0), 0); if (n) set({ search: { q: c.search!.q, i: (((c.search!.i) + dir) % n + n) % n } }); }}
       onTemplatePick={(n) => { const t = CHAT_TEMPLATES.find((x) => x[0] === n); setMenu(undefined); if (t) set({ draft: t[1].replace(/\{first\}/g, name.split(' ')[0]), tpl: n }); }}
-      composer={{ draft: c.draft, comment: c.comment, template: c.tpl, onDraft: (v) => set({ draft: v }), onSend: send, onComment: (v) => set({ comment: v }), onTemplates: () => setMenu((m) => (m === 'templates' ? undefined : 'templates')) }} />
+      composer={{ draft: c.draft, comment: c.comment, template: c.tpl, onDraft: (v) => set({ draft: v }), onSend: send, onComment: (v) => set({ comment: v }), onTemplates: () => setMenu((m) => (m === 'templates' ? undefined : 'templates')), onChannel: () => setMenu((m) => (m === 'channel' ? undefined : 'channel')) }} />
+    {toast ? <Toast message={toast.text} open autoClose onUndo={toast.undo ? () => { toast.undo!(); setToast(null); } : undefined} onClose={() => setToast(null)} /> : null}
+    </>
   );
 }

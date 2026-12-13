@@ -23,6 +23,10 @@ export interface ChatMessageProps extends Omit<HTMLAttributes<HTMLDivElement>, '
   at: string;
   /** Message text. */
   text?: string;
+  /** Search in conversation: the query whose matches are marked in `text`. */
+  highlight?: string;
+  /** Index of the match in this message that is the current one (marked stronger); -1 or omitted = none. */
+  currentHit?: number;
   /** Voice note of this many seconds instead of text. */
   voiceSeconds?: number;
   /** The voice note is playing (pause button, moving bars). */
@@ -53,8 +57,21 @@ const Voice = ({ dur, playing }: { dur: number; playing?: boolean }) => (
 );
 
 /** One message of the chat panel (prototype `chatDraw`, `.cp-b`): incoming, outgoing, comment or summary bubble with its tag, voice note, files, sender line and delivery ticks. */
-export function ChatMessage({ who, name, at, text, voiceSeconds, playing, files, template, channel = 'WhatsApp', ai, status, className, ...rest }: ChatMessageProps) {
-  const body: ReactNode = voiceSeconds ? <Voice dur={voiceSeconds} playing={playing} /> : text ? <div>{text}</div> : null;
+/** `text` with every match of `q` wrapped in a mark (prototype `hl`); the match numbered `cur` is the current one. */
+export function marked(text: string, q: string, cur: number): ReactNode[] {
+  const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+  const out: ReactNode[] = []; let last = 0, n = 0, m: RegExpExecArray | null;
+  while ((m = re.exec(text))) {
+    if (!m[0]) { re.lastIndex += 1; continue; }
+    out.push(text.slice(last, m.index), <mark key={n} className={n === cur ? 'cp-hit cur' : 'cp-hit'} data-hit="">{m[0]}</mark>);
+    last = m.index + m[0].length; n += 1;
+  }
+  out.push(text.slice(last));
+  return out;
+}
+
+export function ChatMessage({ who, name, at, text, highlight, currentHit, voiceSeconds, playing, files, template, channel = 'WhatsApp', ai, status, className, ...rest }: ChatMessageProps) {
+  const body: ReactNode = voiceSeconds ? <Voice dur={voiceSeconds} playing={playing} /> : text ? <div>{highlight ? marked(text, highlight, currentHit ?? -1) : text}</div> : null;
   if (who === 'in') {
     const ini = name.split(' ').map((x) => x[0]).slice(0, 2).join('');
     return (

@@ -4,13 +4,19 @@ import type { TableFilters } from '@/components/organisms/DataTable';
 /** A view saved in this session: the filters and grouping of one table (prototype `S.views`). */
 export interface StoredView { id: string; table: string; name: string; shared: boolean; filters: TableFilters; groupBy: string | null; isDefault: boolean }
 
-let views: StoredView[] = [];
+/** Saved views survive a reload (the prototype keeps `S.views` in `localStorage`); the chosen view per table does not. */
+const KEY = 'ticlick.views.v2';
+const load = (): StoredView[] => {
+  try { const a = JSON.parse(localStorage.getItem(KEY) ?? '[]'); return Array.isArray(a) ? a.filter((v) => v && typeof v.id === 'string' && typeof v.table === 'string' && typeof v.name === 'string') : []; } catch { return []; }
+};
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify(views)); } catch { /* storage blocked */ } };
+let views: StoredView[] = typeof window === 'undefined' ? [] : load();
 let on: Record<string, string | null> = {};
 let snap = { views, on };
 const listeners = new Set<() => void>();
-const emit = () => { snap = { views, on }; listeners.forEach((l) => l()); };
+const emit = () => { store(); snap = { views, on }; listeners.forEach((l) => l()); };
 const subscribe = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; };
-let seq = 0;
+let seq = views.reduce((m, v) => Math.max(m, Number(v.id.slice(1)) || 0), 0);
 
 /** The table a page's views belong to: its route (the prototype keys them per page). */
 export const tableKey = () => (typeof window === 'undefined' ? '' : window.location.hash.replace(/^#\/?/, '').split('?')[0]);

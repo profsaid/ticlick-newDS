@@ -66,7 +66,7 @@ export interface SideMenuProps {
   account?: Pick<AccountButtonProps, 'initials' | 'name' | 'org'>;
   /** Account menu is open. */
   accountOpen?: boolean;
-  onAccountClick?: () => void;
+  onAccountClick?: React.MouseEventHandler<HTMLButtonElement>;
   className?: string;
 }
 

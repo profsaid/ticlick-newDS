@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
@@ -10,6 +10,7 @@ import {
 import { ShellSlotsProvider, type ShellSlots } from '@/components/organisms/AppShell';
 import { Toast } from '@/components/molecules/Toast';
 import { resourceKey, useResource } from '@crm/data';
+import { getSfxOn, setSfxOn, subscribeSfx } from '@crm/shared/sfx/sfx';
 import { setLeadsTable, useLeadsTableState } from '@crm/shared/tia/leadsTable';
 import {
   OWNERS, activeLeads, byStatus, dayAdd, daysLate, fmtDate, newSince, nextFollowUp, overdueList, ownerOf, parsePhone, phoneOf, plainOf, richTokens, today, EMAIL_RE, emailError,
@@ -701,9 +702,10 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
     </AskTiaPanel>
   );
 
-  const slots = useMemo<ShellSlots>(() => (finder ? {} : {
+  const sound = useSyncExternalStore(subscribeSfx, getSfxOn);
+  const slots = useMemo<ShellSlots>(() => ({ sound, onSound: setSfxOn, ...(finder ? {} : {
     aside: open ? column : null, onAskTia: toggle, onAskTiaHover: () => { void loadTiaKit().catch(() => undefined); }, askTiaOpen: open, askTiaListening: mic,
-  }), [finder, open, mic, column]); // eslint-disable-line react-hooks/exhaustive-deps
+  }) }), [finder, open, mic, column, sound]); // eslint-disable-line react-hooks/exhaustive-deps
   const ctx = useMemo(() => ({ open, openTia, closeTia, run: (t: string) => runR.current(t) }), [open]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (

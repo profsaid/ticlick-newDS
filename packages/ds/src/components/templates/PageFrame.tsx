@@ -3,10 +3,19 @@ import type { ReactNode } from 'react';
 import { UserMenu } from '@/components/organisms/UserMenu';
 import { Toast } from '@/components/molecules/Toast';
 import { AppShell } from '@/components/organisms/AppShell';
-import { SideMenu } from '@/components/organisms/SideMenu';
+import { SideMenu, GROUPS } from '@/components/organisms/SideMenu';
+import { CommandPalette } from '@/components/organisms/CommandPalette';
+import { NotificationsPanel, type NotificationsTab } from '@/components/organisms/NotificationsPanel';
+import { NOTIFICATIONS, NOTIFICATION_TASKS, NOTIFICATION_WITHDRAWALS } from '@/components/organisms/NotificationsPanel/fixtures';
+import { DropdownMenu } from '@/components/molecules/DropdownMenu';
+import { BigToast } from '@/components/molecules/BigToast';
 import { TooltipProvider } from '@/components/atoms/TooltipProvider';
 import { useShellSlots } from '@/components/organisms/AppShell';
-import { routeShell } from './shell';
+import { routeShell, menuActive } from './shell';
+
+/* Shell state kept while the app runs (prototype `S.menuOpen`, `S.collapsed`): which menu group is open and whether the side menu is collapsed. */
+const shell = { open: null as Record<string, boolean> | null, collapsed: null as boolean | null };
+const go = (h: string) => { window.location.hash = `#${h}`; };
 
 export interface PageFrameProps {
   /** Prototype route (`leads`, `sa/tracker`, `create/info` …): sets the side menu and the page title. */
@@ -43,6 +52,28 @@ export function PageFrame({ route, menuCollapsed, title, toolbar, from, noStatus
     return () => { document.removeEventListener('click', close); document.removeEventListener('keydown', key); };
   }, [acc]);
   const ORGS = [{ name: 'Fawry', country: 'Egypt' }, { name: 'Fawry', country: 'Jordan' }];
+  const [, force] = useState(0);
+  const [cmdk, setCmdk] = useState(false);
+  const [ntf, setNtf] = useState<{ tab: NotificationsTab; right: number; top: number } | null>(null);
+  const [ntfItems, setNtfItems] = useState(NOTIFICATIONS);
+  const [sub, setSub] = useState<HTMLElement | null>(null);
+  const [big, setBig] = useState<{ text: string; undo: () => void } | null>(null);
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setCmdk(true); } };
+    document.addEventListener('keydown', k); return () => document.removeEventListener('keydown', k);
+  }, []);
+  const [g0] = menuActive(route, from);
+  if (shell.open) s.menu = { ...s.menu, expanded: shell.open };
+  if (shell.collapsed != null && menuCollapsed == null) s.menu = { ...s.menu, collapsed: shell.collapsed };
+  /* prototype `menuGroup` (a group's name opens it and goes to its first page) / `menuChev` (the chevron opens or closes it); one group open at a time */
+  const toggleGroup = (g: string) => { const cur = shell.open ?? (s.menu.expanded as Record<string, boolean>) ?? {}; shell.open = cur[g] ? { ...cur, [g]: false } : { [g]: true }; force((n) => n + 1); };
+  s.menu = {
+    ...s.menu,
+    onToggleGroup: toggleGroup,
+    onToggleCollapsed: () => { shell.collapsed = !s.menu.collapsed; force((n) => n + 1); },
+    onSearch: () => setCmdk(true),
+  };
+  void g0;
   s.menu = {
     ...s.menu,
     account: { initials: 'SG', name: 'Saeed gamal', org: `${ORGS[org].name} - ${ORGS[org].country}` },
@@ -53,8 +84,28 @@ export function PageFrame({ route, menuCollapsed, title, toolbar, from, noStatus
       setAcc(acc ? null : { left: Math.min(r.left, window.innerWidth - 320), bottom: window.innerHeight - r.top + 8 });
     },
   };
+  const pages = [['Leads', 'leads', 'tc:leads'], ['Follow-ups', 'leads/follow-ups', 'tc:leads'], ...Object.values(GROUPS).flatMap((G) => G.subs.map((x) => [`${G.label} › ${x[1]}`, x[2], `tc:${G.icon.replace(/^tc-/, '')}`]))].map(([label, href, icon]) => ({ label, href, icon }));
+  const [gNow, subNow] = menuActive(route, from);
   const layer = (
     <>
+      {cmdk ? <CommandPalette pages={pages} onClose={() => setCmdk(false)} onPick={(_k, t) => { setCmdk(false); go(t); }} /> : null}
+      {ntf ? (
+        <>
+          <div className="fixed inset-0 z-[359]" onClick={() => setNtf(null)} />
+          <NotificationsPanel items={ntfItems} tasks={NOTIFICATION_TASKS} withdrawals={NOTIFICATION_WITHDRAWALS} tab={ntf.tab} style={{ position: 'fixed', right: ntf.right, top: ntf.top, zIndex: 360 }}
+            onTab={(t) => setNtf({ ...ntf, tab: t })} onClose={() => setNtf(null)}
+            onRead={(id) => setNtfItems((l) => l.map((x) => (x.id === id ? { ...x, unread: false } : x)))}
+            onMarkAll={() => { const prev = ntfItems; setNtfItems((l) => l.map((x) => ({ ...x, unread: false }))); setBig({ text: 'All notifications marked as read', undo: () => setNtfItems(prev) }); }}
+            onTaskOpen={() => { setNtf(null); go('tasks'); }}
+            onWithdrawalOpen={(id) => { setNtf(null); go(`profile/${id}`); }}
+            onWithdrawalAccept={(id) => { setNtf(null); go(`profile/${id}`); }} onWithdrawalReject={(id) => { setNtf(null); go(`profile/${id}`); }} />
+        </>
+      ) : null}
+      {big ? <BigToast message={big.text} onUndo={() => { big.undo(); setBig(null); }} onClose={() => setBig(null)} /> : null}
+      {sub && gNow && GROUPS[gNow] ? (
+        <DropdownMenu open anchor={sub} items={GROUPS[gNow].subs.map((x) => x[1])} current={GROUPS[gNow].subs.find((x) => x[0] === subNow)?.[1]} onClose={() => setSub(null)}
+          onPick={(v) => { setSub(null); const n = GROUPS[gNow].subs.find((x) => x[1] === v); if (n && n[0] !== subNow) go(n[2]); }} />
+      ) : null}
       {acc ? (
         <div onClick={(e) => e.stopPropagation()}>
           <UserMenu organizations={ORGS} current={org} sound={slots.sound ?? true} style={{ left: acc.left, bottom: acc.bottom, top: 'auto' }}
@@ -83,7 +134,12 @@ export function PageFrame({ route, menuCollapsed, title, toolbar, from, noStatus
     <TooltipProvider>
       <AppShell
         menu={s.menu} aside={slots.aside}
-        statusBar={{ page: { ...s.page, toolbar }, onAskTia: slots.onAskTia, onAskTiaHover: slots.onAskTiaHover, askTiaOpen: slots.askTiaOpen, askTiaListening: slots.askTiaListening }}
+        statusBar={{
+          page: { ...s.page, toolbar, menuOpen: !!sub, onTitleClick: () => { const el = document.activeElement as HTMLElement | null; if (el && el !== document.body) setSub(sub ? null : el); } },
+          notificationsOpen: !!ntf,
+          onNotifications: (tab) => { if (ntf) { setNtf(null); return; } const el = document.activeElement as HTMLElement | null; const r = el?.getBoundingClientRect(); setNtf({ tab: (tab as NotificationsTab) ?? 'ntf', right: r ? Math.max(8, window.innerWidth - r.right) : 16, top: r ? r.bottom + 8 : 64 }); },
+          onInbox: () => setMsg('Inbox — not part of this flow'),
+          onAskTia: slots.onAskTia, onAskTiaHover: slots.onAskTiaHover, askTiaOpen: slots.askTiaOpen, askTiaListening: slots.askTiaListening }}
       >{children}</AppShell>
       {layer}
     </TooltipProvider>

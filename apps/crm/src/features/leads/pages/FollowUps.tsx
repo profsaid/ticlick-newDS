@@ -1,12 +1,14 @@
 // Page `FollowUps` — one component per state; ../routes.ts says which one each route renders.
 import { useCallback, useMemo, useState } from 'react';
+import type { ReactNode } from 'react';
 import { ListPage } from '@/components/templates/ListPage';
 import { Tabs } from '@/components/molecules/Tabs';
 import { PillTabs } from '@/components/molecules/PillTabs';
 import { Card } from '@/components/molecules/Card';
 import { Icon } from '@/components/atoms/Icon';
 import { clsx } from 'clsx';
-import { AssigneeCell } from '@/components/organisms/DataTable/cells';
+import { ActionsCell, AssigneeCell } from '@/components/organisms/DataTable/cells';
+import { Toast } from '@/components/molecules/Toast';
 import { TableToolbar } from '@/components/organisms/TableToolbar';
 import { FOLLOWUP_COLUMNS, type FollowRow } from '@/components/organisms/DataTable/samples';
 import type { DataTableColumn } from '@/components/organisms/DataTable';
@@ -16,6 +18,8 @@ import { LeadPeek } from '@crm/shared/profile/LeadPeek';
 import { useRecordControls } from '@crm/shared/table/useRecordControls';
 import { FOLLOWUPS_CONTROLS } from '@crm/shared/table/controls';
 import { isoOfText } from '@crm/shared/table/cells';
+import { LiveNotesCell } from '@crm/shared/table/notes';
+import { DeletedToast, useRowOps, wireFc, STAFF, LEAD_ST, RANKS, PROGS, LABEL_NAMES, type FcSpec } from '@crm/shared/table/fc';
 
 /** A follow-up of the prototype's table: the columns' fields plus what the tabs and the sort need. */
 type FollowFull = FollowRow & { ref: string; resolved: boolean; resolvedBy: string; resolvedAt: string; resolvedAtIso: string; fdateIso: string };
@@ -53,19 +57,30 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 /** `7 Dec 2026` → `2026-12-07`, so dates sort by day and not by letters. */
 const isoOf = (d: string) => { const [day, mon, year] = d.split(' '); return `${year}-${String(MONTHS.indexOf(mon) + 1).padStart(2, '0')}-${day.padStart(2, '0')}`; };
 
+/** Editors of the follow-up cells (prototype `FC_DEF`: assigned, program, lstatus, rank, labels). */
+const FU_FC: Partial<Record<string, FcSpec<FollowFull>>> = {
+  assigned: { type: 'single', label: 'Assigned to', options: STAFF, search: true, noneLabel: 'Unassigned', searchPlaceholder: 'Search employees…', get: (r) => r.assigned || null, put: (r, v) => ({ ...r, assigned: (v as string) || '' }) },
+  program: { type: 'single', label: 'Program', options: PROGS, get: (r) => r.program, put: (r, v) => ({ ...r, program: (v as string) || '' }) },
+  lstatus: { type: 'single', label: 'Lead Status', options: LEAD_ST, get: (r) => r.lstatus, put: (r, v) => ({ ...r, lstatus: (v as string) || '' }) },
+  rank: { type: 'single', label: 'Ranks', options: RANKS, search: false, get: (r) => r.rank, put: (r, v) => ({ ...r, rank: v as FollowFull['rank'] }) },
+  lbl: { type: 'multi', label: 'Labels', options: LABEL_NAMES, searchPlaceholder: 'Search labels…', get: (r) => r.labels, put: (r, v) => ({ ...r, labels: (v as string[]) ?? [] }) },
+};
 /** Columns of the tab: Resolved has no Follow-up Status and ends with Resolved By and Resolved At (prototype `pgFollow`). */
-function columnsFor(tab: Tab): DataTableColumn<FollowFull>[] {
+function columnsFor(tab: Tab, act?: (r: FollowFull) => ReactNode): DataTableColumn<FollowFull>[] {
   const base = (FOLLOWUP_COLUMNS as unknown as DataTableColumn<FollowFull>[]).map((c) =>
     c.key === 'fdate' || c.key === 'created' || c.key === 'upd' ? { ...c, sortValue: (r: FollowFull) => isoOf(String(r[c.key as 'fdate' | 'created' | 'upd'])), filter: { kind: 'date' as const, date: (r: FollowFull) => isoOfText(String(r[c.key as 'fdate' | 'created' | 'upd'])) } }
     : c.key === 'lbl' ? { ...c, filter: { kind: 'choice' as const, values: (r: FollowFull) => r.labels } }
     : c.key === 'ln' ? { ...c, filter: { kind: 'notes' as const, dates: (r: FollowFull) => (r.lnLatest ? [r.lnLatest.at] : []), count: (r: FollowFull) => r.ln } } : c);
-  if (tab === 'Unresolved') return base;
+  const wired = wireFc('followups', base, FU_FC, 'followups').map((c) => (c.key === 'act' && act ? { ...c, render: act }
+    : c.key === 'ln' ? { ...c, render: (r: FollowFull) => <LiveNotesCell scope="followups" id={String(r.id)} name={r.name} count={r.ln} latest={r.lnLatest ? { on: r.lnLatest.at, by: r.lnLatest.by } : undefined} followUp={r.lnFollow ?? undefined} /> }
+    : c.key === 'mn' ? { ...c, render: (r: FollowFull) => <LiveNotesCell scope="followups" id={String(r.id)} name={r.name} kind="meeting" count={r.mn} /> } : c));
+  if (tab === 'Unresolved') return wired;
   const at = base.findIndex((c) => c.key === 'act');
   const extra: DataTableColumn<FollowFull>[] = [
     { key: 'resolvedBy', label: 'Resolved By', width: 180, sortable: true, icon: 'vx:profile', render: (r) => (r.resolvedBy ? <AssigneeCell value={r.resolvedBy} /> : <span className="text-grey-500">—</span>), text: (r) => r.resolvedBy },
     { key: 'resolvedAt', label: 'Resolved At', width: 150, sortable: true, icon: 'vx:calendar-tick', render: (r) => <span className="cell">{r.resolvedAt}</span>, text: (r) => r.resolvedAt, sortValue: (r) => r.resolvedAtIso },
   ];
-  return [...base.filter((c) => c.key !== 'fst').slice(0, at - 1), ...extra, ...base.slice(at)];
+  return [...wired.filter((c) => c.key !== 'fst').slice(0, at - 1), ...extra, ...wired.slice(at)];
 }
 
 const Page = ({ first = 'Unresolved' }: { first?: Tab }) => {
@@ -84,7 +99,25 @@ const Page = ({ first = 'Unresolved' }: { first?: Tab }) => {
   const counts = useMemo(() => cards.map((c) => rows.filter((r) => r.resolved === (tab === 'Resolved') && c.test(r)).length), [cards, rows, tab]);
   const only = cards.find((c) => c.key === pick)?.test;
   const select = useCallback(followsIn(tab, query, only), [tab, query, only]);
-  const columns = useMemo(() => columnsFor(tab), [tab]);
+  const ops = useRowOps<FollowFull>('followups');
+  const [small, setSmall] = useState<{ text: string; undo: () => void } | null>(null);
+  const [gone, setGone] = useState<{ name: string; undo: () => void } | null>(null);
+  /* prototype `fuResolve`: resolved by the signed-in admin today, the row leaves the tab; Undo puts it back. Delete (`rowDel`): at once, big toast with Undo. */
+  const act = useCallback((r: FollowFull) => (
+    <span onClick={(e) => e.stopPropagation()}>
+      <ActionsCell variant="follow" resolved={r.resolved}
+        onResolve={() => {
+          const now = new Date(); const iso = todayIso();
+          const undo = ops.write(String(r.id), (x) => (x.resolved
+            ? { ...x, resolved: false, resolvedBy: '', resolvedAt: '', resolvedAtIso: '' }
+            : { ...x, resolved: true, resolvedBy: 'Mohamed Saeed', resolvedAt: `${now.getDate()} ${MONTHS[now.getMonth()]} ${now.getFullYear()}`, resolvedAtIso: iso }));
+          setSmall({ text: r.resolved ? `Follow-up for ${r.name} reopened` : `Follow-up for ${r.name} resolved`, undo });
+        }}
+        onView={() => setPeek(String(r.id))}
+        onDelete={() => { const undo = ops.remove(String(r.id)); setGone({ name: r.name, undo }); }} />
+    </span>
+  ), [ops]); // eslint-disable-line react-hooks/exhaustive-deps
+  const columns = useMemo(() => columnsFor(tab, act), [tab, act]);
   const [peek, setPeek] = useState<string | null>(null) /* the lead side panel (prototype `pvOpen`) */;
   const [viewIds, setViewIds] = useState<string[] | null>(null) /* the rows as the table lists them (filters, sort): Previous / Next follow it */;
   const peekIds = useMemo(() => viewIds ?? select(rows).map((r) => String(r.id)), [viewIds, select, rows]);
@@ -114,6 +147,8 @@ const Page = ({ first = 'Unresolved' }: { first?: Tab }) => {
         <TableToolbar variant="leads" showAdd={false} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} {...ctl.toolbar} />
         <ResourceDataTable<FollowFull> key={tab} resource="followups" select={select} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} onRowClick={(r) => setPeek(String(r.id))} onViewRows={(rs) => setViewIds(rs.map((r) => String(r.id)))} openRowId={peek ?? undefined} variant="page" columns={columns} {...ctl.tableProps} />
         {ctl.overlays}
+        {small ? <Toast message={small.text} open autoClose onUndo={() => { small.undo(); setSmall(null); }} onClose={() => setSmall(null)} /> : null}
+        {gone ? <DeletedToast name={gone.name} onUndo={() => { gone.undo(); setGone(null); }} onClose={() => setGone(null)} /> : null}
         {peek ? <LeadPeek id={peek} ids={peekIds} onChange={setPeek} onClose={() => setPeek(null)} /> : null}
       </Card>
     </ListPage>

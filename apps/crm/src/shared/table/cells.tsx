@@ -122,6 +122,26 @@ function ContactCell({ f, id, value }: { f: 'email' | 'phone' | 'wa'; id: string
     </>
   );
 }
+/** Labels cell of a Cultural Exchange table: the multi-select editor of the prototype's `fcEdit` (search, tick several), saved in the shared edits store with an Undo toast. */
+const LABEL_OPTS = ['Design', 'VIP', 'Urgent', 'Scholarship', 'Returning', 'Docs missing'];
+function LabelsEditCell({ id, value }: { id: string; value: string[] }) {
+  const { program } = useProgram('ce');
+  const e = usePaxEdits(program)[id]?.labels;
+  const cur = e ?? value;
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
+  const [msg, setMsg] = useState<{ text: string; undo: () => void } | null>(null);
+  return (
+    <>
+      <LabelsCell value={cur} onOpen={(el) => setAnchor(el)} />
+      {anchor ? (
+        <FieldEditor type="multi" label="Labels" value={cur} options={LABEL_OPTS} anchor={anchor} searchPlaceholder="Search labels…"
+          onSave={(v) => { const next = Array.isArray(v) ? v : []; const prev = editPax(program, id, { labels: next }); setMsg({ text: 'Labels updated', undo: () => restorePax(program, id, prev) }); setAnchor(null); }}
+          onCancel={() => setAnchor(null)} />
+      ) : null}
+      {msg ? <Toast message={msg.text} open autoClose onUndo={() => { msg.undo(); setMsg(null); }} onClose={() => setMsg(null)} /> : null}
+    </>
+  );
+}
 const isCe = () => typeof window !== 'undefined' && !/^#\/?sa\//.test(window.location.hash);
 
 function fieldCell(c: CellDesc, rowId?: string | number): ReactNode {
@@ -133,7 +153,7 @@ function fieldCell(c: CellDesc, rowId?: string | number): ReactNode {
     case 'assigned': return rowId != null && isCe() ? <PickCell kind="assigned" id={String(rowId)} value={v.replace(/^[A-Z]{1,2}\s/, '')} /> : <AssigneeCell value={v.replace(/^[A-Z]{1,2}\s/, '') || null} />;
     case 'partner': return rowId != null && isCe() ? <PickCell kind="partner" id={String(rowId)} value={v.replace(/^[A-Z]{1,2}\s/, '')} /> : <PartnerCell value={v.replace(/^[A-Z]{1,2}\s/, '') || null} />;
     case 'stage': return <StageCell stage={v} variant="editable" />;
-    case 'labels': return <LabelsCell value={v ? v.split(/\s*,\s*/) : []} />;
+    case 'labels': return rowId != null && isCe() ? <LabelsEditCell id={String(rowId)} value={v ? v.split(/\s*,\s*/) : []} /> : <LabelsCell value={v ? v.split(/\s*,\s*/) : []} />;
     default: {
       const label = String(c.lab || '').replace(/^(Edit|Copy) /, '');
       const render = c.pcls ? () => tagFrom(c.pcls, v) : undefined;

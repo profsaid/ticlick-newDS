@@ -6,6 +6,17 @@ import { installSfx } from '@crm/shared/sfx/sfx';
 
 installSfx();
 
+/* A deploy replaced the files while this tab was open: a lazy page's file is gone. Reload once to get the new build (Vite `vite:preloadError`). */
+window.addEventListener('vite:preloadError', (e) => {
+  try {
+    const k = 'ticlick.reloadedFor';
+    if (sessionStorage.getItem(k) === location.href) return;
+    sessionStorage.setItem(k, location.href);
+    e.preventDefault();
+    location.reload();
+  } catch { /* storage blocked */ }
+});
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />

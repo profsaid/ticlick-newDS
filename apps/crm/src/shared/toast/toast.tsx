@@ -52,3 +52,9 @@ export function protoToastClick(e: MouseEvent, opts: { add?: string; duplicate?:
   if (!msg) return;
   e.stopPropagation(); toast(msg);
 }
+
+/* Copy and locked cells of the design system announce themselves; the app answers with the prototype's toasts. */
+if (typeof document !== 'undefined') {
+  document.addEventListener('tc:copied', (e) => toast(`${(e as CustomEvent<{ label: string }>).detail.label} copied`));
+  document.addEventListener('tc:locked', (e) => toast((e as CustomEvent<{ message: string }>).detail.message));
+}

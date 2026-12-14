@@ -37,10 +37,11 @@ export function CopyText({ value, label, variant = 'text', copied: copiedProp, t
   }, [done, variant]);
   const v = Array.isArray(value) ? value.join(' ') : String(value ?? '').trim();
   if (!v || v === '—') return <>—</>;
-  const copy = () => {
+  const copy = (e: { currentTarget: HTMLElement }) => {
     try { void navigator.clipboard?.writeText(v); } catch { /* clipboard unavailable */ }
     setDone(true);
-    onCopy?.(v, label);
+    if (onCopy) onCopy(v, label);
+    else e.currentTarget.dispatchEvent(new CustomEvent('tc:copied', { bubbles: true, detail: { label } })) /* the app toasts "<label> copied" */;
   };
   const on = copiedProp ?? done;
   if (variant === 'button') {

@@ -1,3 +1,4 @@
+import { FieldEditor } from '@/components/molecules/FieldEditor';
 import { useEffect, useMemo, useState } from 'react';
 import { SideProfile } from '@/components/organisms/SideProfile';
 import { participantCards, type ParticipantCardsData } from '@/components/organisms/SideProfile/sections';
@@ -42,8 +43,9 @@ function Panel({ rec, id, ids, onChange, onClose }: { rec: Rec; id: string; ids:
   const ed = usePaxEdits(h.program)[id];
   const [dd, setDd] = useState<{ f: 'gender' | 'eng'; el: HTMLElement } | null>(null) /* Gender / English level drop-down (prototype `fcEdit`) */;
   const [ddToast, setDdToast] = useState<{ text: string; undo: () => void } | null>(null);
+  const [ageEl, setAgeEl] = useState<HTMLElement | null>(null) /* Age: date of birth calendar */;
   const fu = useFollowUpDone(id, rec.c.notes);
-  const cards = useMemo(() => participantCards({ ...rec.c, notes: fu.notes, gender: ed?.gender ?? rec.c.gender, english: ed?.english ?? rec.c.english }, { onCopy: copy.onCopy, onOpenField: (f, el) => { if (f === 'gender' || f === 'eng') setDd({ f, el }); } }), [rec, ed, fu.notes]); // eslint-disable-line react-hooks/exhaustive-deps
+  const cards = useMemo(() => participantCards({ ...rec.c, dob: (ed?.dob ?? (rec.c as { dob?: string }).dob) as string, notes: fu.notes, gender: ed?.gender ?? rec.c.gender, english: ed?.english ?? rec.c.english }, { onCopy: copy.onCopy, onOpenField: (f, el) => { if (f === 'gender' || f === 'eng') setDd({ f, el }); else if (f === 'age') setAgeEl(el); } }), [rec, ed, fu.notes]); // eslint-disable-line react-hooks/exhaustive-deps
   const [menu, setMenu] = useState<HTMLElement | null>(null);
   const base: ProgramRecord = { id, name: h.name, program: h.program, stage: h.stage, status: h.pstat as ProgramStatus, exit: h.exit, done: h.done ?? null, archived: h.arch, withdrawalRequest: h.wreq };
   const r = usePaxRecord(h.program, id) ?? base /* saved in this session: the table rows, tabs and counters read the same record */;
@@ -58,6 +60,8 @@ function Panel({ rec, id, ids, onChange, onClose }: { rec: Rec; id: string; ids:
         onOpenFull={() => { window.location.hash = `#profile/${id}`; }} onOpenCard={(card) => { window.location.hash = profileHash(id, card); }} onSendMessage={() => setChat((c) => !c)} chatOpen={chat} onCopy={copy.onCopy} />
       {menu ? <ParticipantStatusMenu open anchor={menu} status={r.status} program={r.program} exit={r.exit} done={r.done} archived={r.archived} withdrawalRequest={r.withdrawalRequest} onClose={() => setMenu(null)} onSelect={(a) => requestStatus(r, a)} /> : null}
       {chat ? <PeekChat id={id} name={h.name} assigned={h.assigned || undefined} onClose={() => setChat(false)} /> : null}
+      {ageEl ? <FieldEditor type="date" label="Age" age hint="Date of birth" anchor={ageEl} value={String(ed?.dob ?? (rec.c as { dob?: string }).dob ?? '')} onCancel={() => setAgeEl(null)}
+        onSave={(v) => { setAgeEl(null); const prev = editPax(h.program, id, { dob: String(v ?? '') }); setDdToast({ text: 'Age updated', undo: () => restorePax(h.program, id, prev) }); }} /> : null}
       {dd ? (() => { const d = DD_FIELDS[dd.f]; const cur = (ed?.[d.key] ?? rec.c[d.key === 'gender' ? 'gender' : 'english']) as string | undefined; return (
         <PickerPopover anchor={dd.el} onClose={() => setDd(null)}
           items={d.opts.map((o) => ({ value: o, content: <><span className="flex-1 truncate">{o}</span>{cur === o ? <Icon name="v:tickCircle" size={16} color="var(--c-primary-1000)" /> : null}</> }))}

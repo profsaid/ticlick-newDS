@@ -70,14 +70,18 @@ export function EditableField({ type, label, value, lock, copy, editing, saved, 
   const doCopy = (text: string) => {
     try { void navigator.clipboard?.writeText(text); } catch { /* clipboard unavailable */ }
     setCopied(true);
-    onCopy?.(text);
+    if (onCopy) onCopy(text);
+    /* no host handler: tell the app (prototype `copyText` toasts "<label> copied") */
+    else ref.current?.dispatchEvent(new CustomEvent('tc:copied', { bubbles: true, detail: { label } }));
   };
   const open = () => { if (ref.current) onOpen?.(ref.current); };
+  /* locked cell pressed: the host's handler, or the app's toast (prototype `fcLocked`) */
+  const locked = (m: string) => { if (onLocked) onLocked(m); else ref.current?.dispatchEvent(new CustomEvent('tc:locked', { bubbles: true, detail: { message: m } })); };
   const key = (ev: KeyboardEvent<HTMLDivElement>) => {
     if ((ev.target as HTMLElement).closest('.fc-pen')) return;
     if (ev.key === 'Enter' || ev.key === 'F2') {
       ev.preventDefault();
-      if (lock) onLocked?.(lock);
+      if (lock) locked(lock);
       else if (copy && view && ev.key === 'Enter') doCopyFor();
       else open();
     }
@@ -89,7 +93,7 @@ export function EditableField({ type, label, value, lock, copy, editing, saved, 
 
   if (lock) {
     return (
-      <div ref={ref} className={clsx('fc fc-lock', className)} data-fc={label} tabIndex={0} data-act="fcLocked" title={lock} onClick={() => onLocked?.(lock)} onKeyDown={key}>
+      <div ref={ref} className={clsx('fc fc-lock', className)} data-fc={label} tabIndex={0} data-act="fcLocked" title={lock} onClick={() => locked(lock)} onKeyDown={key}>
         {view || <span className="fc-empty">—</span>}<span className="fc-aff"><LockIcon /></span>
       </div>
     );

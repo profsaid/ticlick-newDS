@@ -1,5 +1,11 @@
 // Page `ParticipantProfile` — one component per state; ../routes.ts says which one each route renders.
 import { toast as showToast } from '@crm/shared/toast/toast';
+import { DocumentsTab } from '@/components/organisms/DocumentsTab';
+import { ResumeTab } from '@/components/organisms/ResumeTab';
+import { AppointmentsTab } from '@/components/organisms/AppointmentsTab';
+import { PaymentsTab } from '@/components/organisms/PaymentsTab';
+import { ActivityLogsTab } from '@/components/organisms/ActivityLogsTab';
+import { PP_APPTS, PP_DOCS_OTHER, PP_DOCS_REQUIRED, PP_INVOICES, PP_LOG_PERIODS, PP_RESUME } from '@crm/shared/profile/ppSamples';
 import { useState } from 'react';
 import { ProfilePage } from '@/components/templates/ProfilePage';
 import { Icon } from '@/components/atoms/Icon';
@@ -69,6 +75,9 @@ const Page = ({ initialTab = 'Application', record = PX0, live }: { initialTab?:
   const [appMenu, setAppMenu] = useState<HTMLElement | null>(null);
   const [stageView, setStageView] = useState<string | null>(null) /* prototype `stage` / `statusDDL`: the pipeline shows the picked stage */;
   const [stageMenu, setStageMenu] = useState<HTMLElement | null>(null);
+  const [docTab, setDocTab] = useState<'Required' | 'Other'>('Required');
+  const [apTab, setApTab] = useState<'Upcoming' | 'Past'>('Upcoming');
+  const [payTab, setPayTab] = useState<'Invoices' | 'Payments'>('Invoices');
   const appCur = (live ? (edits?.appStatus ?? live.c.application?.status) : appStatus) as ApplicationStatus;
   const appPick = (v: string) => {
     setAppMenu(null); if (v === appCur) return;
@@ -80,6 +89,12 @@ const Page = ({ initialTab = 'Application', record = PX0, live }: { initialTab?:
   const sections = [MAIN_, PERS].map((s) => ({ ...s, open: open[s.key] !== false }));
   const onToggle = (k: string, o: boolean) => setOpen({ ...open, [k]: o });
   const body = {
+    Documents: <DocumentsTab first={r.name.split(' ')[0]} tab={docTab} onTabChange={setDocTab} items={docTab === 'Required' ? PP_DOCS_REQUIRED : PP_DOCS_OTHER} requiredCount={PP_DOCS_REQUIRED.length} otherCount={PP_DOCS_OTHER.length}
+      onRequest={() => showToast('Request documents — not part of this flow')} onUpload={() => showToast('Upload — not part of this flow')} onOp={(_id, op) => showToast(`${op} — not part of this flow`)}  />,
+    Resume: <ResumeTab {...PP_RESUME} onEdit={() => showToast('Edit resume — not part of this flow')} onAutofill={() => showToast('Autofill with AI — not part of this flow')} onStyle={() => showToast('Resume style — not part of this flow')} onPreview={() => showToast('Preview — not part of this flow')} onShare={() => showToast('Link copied')} onDownload={() => showToast('Download PDF (prototype)')} />,
+    Appointments: <AppointmentsTab items={apTab === 'Upcoming' ? PP_APPTS : []} total={6} upcomingCount={6} pastCount={4} tab={apTab} onTabChange={setApTab} onAdd={() => showToast('Add appointment — not part of this flow')} onDateRange={() => showToast('Date range — not part of this flow')} />,
+    Payments: <PaymentsTab tab={payTab} onTabChange={setPayTab} invoices={PP_INVOICES} onAdd={() => showToast('Add invoice — not part of this flow')} />,
+    'Activity Logs': <ActivityLogsTab periods={PP_LOG_PERIODS} onSelectDate={() => showToast('Date picker — not part of this flow')} />,
     Stages: <StagesTab />,
     Placements: <PlacementsTab />,
     'Visa Info': <VisaInfoTab />,
@@ -95,7 +110,7 @@ const Page = ({ initialTab = 'Application', record = PX0, live }: { initialTab?:
       <ProfilePage
         route="profile"
         profile={{
-          backLabel: 'Back to Applications', avatar: <Initials text={live ? initialsOf(r.name) : 'OK'} badge />,
+          backLabel: 'Back to Applications', onBack: () => { window.location.hash = '#applications'; }, avatar: <Initials text={live ? initialsOf(r.name) : 'OK'} badge />,
           name: <><span>{r.name}</span><span className="text-sm font-normal text-grey-600">{code}</span><button type="button" className="w-4 h-4 text-grey-600 hover:text-primary-1000" aria-label="Copy participant ID" onClick={() => { try { void navigator.clipboard.writeText(code); } catch { /* clipboard blocked */ } showToast('Participant ID copied'); }}><Icon name="vx:copy" size={16} /></button></>,
           sub: <ProgramWithStatus program={r.program} status={r.status} exit={r.exit} archived={r.archived} withdrawalRequested={!!r.withdrawalRequest}
             open={!!menu && !menu.kebab} onClick={(e) => setMenu(menu ? null : { anchor: e.currentTarget, kebab: false })} />,

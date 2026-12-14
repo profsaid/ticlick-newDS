@@ -13,6 +13,7 @@ import { useRecordControls } from '@crm/shared/table/useRecordControls';
 import { LEADS_CONTROLS } from '@crm/shared/table/controls';
 import { toast } from '@crm/shared/toast/toast';
 import { useColumnSettings } from '@crm/shared/table/useColumnSettings';
+import { LeadActionsCell, LeadEnrollCell, LeadScreenCell } from '../leadCells';
 import { LiveNotesCell } from '@crm/shared/table/notes';
 import { wireFc, STAFF, PARTNERS, UNIS, LEAD_ST, RANKS, ENG, PROGS, LABEL_NAMES, type FcSpec } from '@crm/shared/table/fc';
 
@@ -42,9 +43,12 @@ const LEAD_FC: Partial<Record<string, FcSpec<LeadRow>>> = {
 };
 const COLUMNS = wireFc('leads', BASE_COLUMNS, LEAD_FC, 'leads').map((c) => (
   c.key === 'ln' ? { ...c, render: (r: LeadRow) => <LiveNotesCell scope="leads" id={String(r.id)} name={r.name} partner={r.f.partner} count={r.ln} latest={r.lnLatest ? { on: r.lnLatest.at, by: r.lnLatest.by } : undefined} /> }
-  : c.key === 'mn' ? { ...c, render: (r: LeadRow) => <LiveNotesCell scope="leads" id={String(r.id)} name={r.name} kind="meeting" partner={r.f.partner} count={r.mn} /> } : c));
+  : c.key === 'mn' ? { ...c, render: (r: LeadRow) => <LiveNotesCell scope="leads" id={String(r.id)} name={r.name} kind="meeting" partner={r.f.partner} count={r.mn} /> }
+  : c.key === 'screen' ? { ...c, render: (r: LeadRow) => <LeadScreenCell r={r} /> }
+  : c.key === 'enr' ? { ...c, render: (r: LeadRow) => <LeadEnrollCell r={r} /> }
+  : c.key === 'act' ? { ...c, render: (r: LeadRow) => <LeadActionsCell r={r} /> } : c));
 
-const LeadsTabs = ({ route = 'leads' }: { route?: string }) => <Tabs value={route} tabs={[{ label: 'Leads', value: 'leads', count: '1385' }, { label: 'Follow-ups', value: 'leads/follow-ups', count: 800 }]} />;
+const LeadsTabs = ({ route = 'leads' }: { route?: string }) => <Tabs value={route} onChange={(v) => { window.location.hash = `#${v}`; }} tabs={[{ label: 'Leads', value: 'leads', count: '1385' }, { label: 'Follow-ups', value: 'leads/follow-ups', count: 800 }]} />;
 
 const Page = ({ collapsed = false, stats = false }: { collapsed?: boolean; stats?: boolean }) => {
   const [open, setOpen] = useState(stats);

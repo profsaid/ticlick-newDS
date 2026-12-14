@@ -11,7 +11,7 @@ import { PlacementCell, PLACEMENTS, type PlacementState } from '@/components/mol
 import { ApplicationStatusCell, APPLICATION_STATUSES, type ApplicationStatus } from '@/components/molecules/ApplicationStatusCell';
 import { DropdownMenu } from '@/components/molecules/DropdownMenu';
 import { ProgramDatesCell } from '@/components/molecules/ProgramDatesCell';
-import { FlightCell } from '@/components/molecules/FlightCell';
+import { FlightCell, FLIGHT_DEF, type Flight, type FlightKind } from '@/components/molecules/FlightCell';
 import { AppointmentCell, type AppointmentState } from '@/components/organisms/DataTable/cells/AppointmentCell';
 import { NameCell, EmailCell, PhoneCell, AssigneeCell, PartnerCell, LabelsCell, NotesCell, StageCell, ActionsCell, CountryCell, SchoolCell } from '@/components/organisms/DataTable/cells';
 import { ScreeningInterviewCell } from '@/components/organisms/DataTable/cells/ScreeningInterviewCell';
@@ -34,6 +34,8 @@ import { LiveNotesCell } from './notes';
 import { DocumentInfoPopover } from '@/components/molecules/DocumentInfoPopover';
 import { DocumentViewer } from '@/components/organisms/DocumentViewer';
 import { UploadDialog } from '@/components/organisms/UploadDialog';
+import { FlightDrawer } from '@/components/organisms/FlightDrawer';
+import { AssignPlacementsDialog } from '@/components/organisms/AssignPlacementsDialog';
 import { PhoneEditor } from '@/components/molecules/PhoneEditor';
 import { useResource, type ResourceKey } from '@crm/data';
 import { FitList } from '@/components/organisms/DataTable/FitList';
@@ -220,6 +222,36 @@ function LiveDocCell({ id, name, doc, status, why }: { id: string; name: string;
     </>
   );
 }
+/** Arrival / Return flight cell (prototype `flEdit` → `flDlg`): the flight drawer; "<Flight> saved / removed for <name>" + Undo. */
+function FlightLive({ kind, flight, id, name }: { kind: FlightKind; flight?: Flight; id: string; name: string }) {
+  const scope = `fl:${location.hash.split('?')[0]}`;
+  const e = useRecEdits(scope)[id];
+  const cur = e && kind in e ? (e[kind] as Flight | null) ?? undefined : flight;
+  const [open, setOpen] = useState(false);
+  const label = FLIGHT_DEF[kind].label;
+  return (
+    <span onClick={(ev) => ev.stopPropagation()}>
+      <FlightCell kind={kind} flight={cur} rowId={id} onEdit={() => setOpen(true)} />
+      {open ? <FlightDrawer open kind={kind} name={name} values={cur} onClose={() => setOpen(false)}
+        onSave={(f) => { setOpen(false); const undo = editRec(scope, id, kind, f); toast(f?.date ? `${label} saved for ${name}` : `${label} removed for ${name}`, undo); }} /> : null}
+    </span>
+  );
+}
+/** Placement cell (prototype `plAssign1` → `plAssignDlg`): Unassigned / Rejected open Assign placements; the cell moves to "Searching or selecting". */
+function PlacementLive({ state, id, name }: { state: PlacementState; id: string; name: string }) {
+  const scope = `pl:${location.hash.split('?')[0]}`;
+  const e = useRecEdits(scope)[id];
+  const cur = (e?.state as PlacementState | undefined) ?? state;
+  const [open, setOpen] = useState(false);
+  const can = cur === 'Unassigned' || cur === 'Rejected';
+  return (
+    <span onClick={(ev) => ev.stopPropagation()} onClickCapture={(ev) => { if (can && (ev.target as HTMLElement).closest('button,[role=button],.pl-cell,span')) { ev.stopPropagation(); setOpen(true); } }}>
+      <PlacementCell state={cur} approved={PLACEMENTS[0]} count={cur === 'Selecting' ? (e?.count as number | undefined) ?? 0 : 0} />
+      {open ? <AssignPlacementsDialog open participant={name} placements={PLACEMENTS.map((p, i) => ({ id: p.id ?? String(i), pos: p.pos, host: p.host, city: p.city ?? '' }))} onClose={() => setOpen(false)}
+        onAssign={(ids) => { setOpen(false); const undo = editRec(scope, id, 'state', 'Selecting'); editRec(scope, id, 'count', ids.length); toast(`${ids.length} placement${ids.length > 1 ? 's' : ''} assigned to 1 participant`, undo); }} /> : null}
+    </span>
+  );
+}
 /** Labels cell of a Cultural Exchange table: the multi-select editor of the prototype's `fcEdit` (search, tick several), saved in the shared edits store with an Undo toast. */
 const LABEL_OPTS = ['Design', 'VIP', 'Urgent', 'Scholarship', 'Returning', 'Docs missing'];
 function LabelsEditCell({ id, value }: { id: string; value: string[] }) {
@@ -262,10 +294,11 @@ const FX_DEF: Record<string, Omit<FieldEditorProps, 'value' | 'onSave' | 'onCanc
   astatus: { type: 'single', label: 'Status', options: ['Scheduled', 'Active', 'Expired'] },
   lname: { type: 'short', label: 'Full Name', required: true, max: 80 },
   mn: { type: 'long', label: 'Meetings Note', max: 500 },
+  stage: { type: 'single', label: 'Stage', options: ['Profile', 'Ticket', 'Interview', 'Visa', 'Travel'], noneLabel: undefined },
 };
 const fmtIso = (v: string) => { if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return v; const d = new Date(`${v}T00:00`); return `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`; };
 /** A cell of the other tables with its editor: the value is kept for the session (per page), toast + Undo for pickers and dates. */
-function FxEdit({ fc, id, value, children }: { fc: string; id: string; value: string; children: (v: string) => ReactNode }) {
+function FxEdit({ fc, id, value, children, msg }: { fc: string; id: string; value: string; children: (v: string) => ReactNode; msg?: (v: string) => string }) {
   const d = FX_DEF[fc];
   const scope = `fx:${location.hash.split('?')[0]}`;
   const e = useRecEdits(scope)[id];
@@ -286,12 +319,12 @@ function FxEdit({ fc, id, value, children }: { fc: string; id: string; value: st
           const nv = d.type === 'date' ? fmtIso(String(x ?? '')) : String(x ?? '');
           if (nv === cur) return;
           const undo = editRec(scope, id, fc, nv);
-          if (toastOn) toast(`${d.label} updated`, undo);
+          if (msg) toast(msg(nv), undo); else if (toastOn) toast(`${d.label} updated`, undo);
         }} /> : null}
     </>
   );
 }
-function fieldCell(c: CellDesc, rowId?: string | number): ReactNode {
+function fieldCell(c: CellDesc, rowId?: string | number, name = ''): ReactNode {
   const v: string = c.v === '—' ? '' : c.v;
   switch (c.fc) {
     case 'email': return rowId != null ? (isCe() ? <ContactCell f="email" id={String(rowId)} value={v} /> : <FxContactCell f="email" id={String(rowId)} value={v} />) : <EmailCell value={v} />;
@@ -299,7 +332,7 @@ function fieldCell(c: CellDesc, rowId?: string | number): ReactNode {
     case 'wa': return rowId != null ? (isCe() ? <ContactCell f="wa" id={String(rowId)} value={v} /> : <FxContactCell f="wa" id={String(rowId)} value={v} />) : <PhoneCell value={v || null} label="Whatsapp Number" />;
     case 'assigned': return rowId != null && isCe() ? <PickCell kind="assigned" id={String(rowId)} value={v.replace(/^[A-Z]{1,2}\s/, '')} /> : <AssigneeCell value={v.replace(/^[A-Z]{1,2}\s/, '') || null} />;
     case 'partner': return rowId != null && isCe() ? <PickCell kind="partner" id={String(rowId)} value={v.replace(/^[A-Z]{1,2}\s/, '')} /> : <PartnerCell value={v.replace(/^[A-Z]{1,2}\s/, '') || null} />;
-    case 'stage': return <StageCell stage={v} variant="editable" />;
+    case 'stage': return rowId != null ? <FxEdit fc="stage" id={String(rowId)} value={v} msg={(x) => `${name} moved to ${x}`}>{(x) => <StageCell stage={x} variant="editable" />}</FxEdit> : <StageCell stage={v} variant="editable" />;
     case 'labels': return rowId != null && isCe() ? <LabelsEditCell id={String(rowId)} value={v ? v.split(/\s*,\s*/) : []} /> : <LabelsCell value={v ? v.split(/\s*,\s*/) : []} />;
     default: {
       const label = String(c.lab || '').replace(/^(Edit|Copy) /, '');
@@ -410,8 +443,8 @@ export function renderCell(c: CellDesc, row?: { id: string | number; cells: Cell
       /* a `Pending review` pill is a button that opens the review peek (prototype `data-act="saReview"`) */
       if (c.ico === 'chevron' && c.t === 'Pending review' && row) return <button type="button" title="Preview the application to review it" className="inline-flex" onClick={() => window.dispatchEvent(new CustomEvent('sa-review', { detail: { id: String(row.id) } }))}>{tagFrom(c.cls, c.t, c.ico)}</button>;
       return tagFrom(c.cls, c.t, c.ico);
-    case 'fc': return fieldCell(c, row?.id);
-    case 'flight': return <FlightCell kind={c.w} flight={c.fl ?? undefined} rowId={c.id} />;
+    case 'fc': return fieldCell(c, row?.id, row ? rowName(row) : '');
+    case 'flight': return row?.id != null ? <FlightLive kind={c.w} flight={c.fl ?? undefined} id={String(row.id)} name={rowName(row)} /> : <FlightCell kind={c.w} flight={c.fl ?? undefined} rowId={c.id} />;
     case 'app': { const m = /(\d+)% answered, status (.+?) —/.exec(c.a) ?? []; if (row?.id != null && isCe() && m[2]) return <AppStCell id={String(row.id)} status={m[2] as ApplicationStatus} percent={Number(m[1])} />; return <ApplicationStatusCell status={(m[2] ?? 'Not started') as ApplicationStatus} percent={Number(m[1] ?? 0)} />; }
     case 'doc': { const m = /^(.+?): (.+?)\. Show/.exec(c.a) ?? []; const [, why] = String(c.tip).split(' · '); const st = (m[2] ?? 'Not uploaded') as DocumentStatus; return row?.id != null ? <LiveDocCell id={String(row.id)} name={rowName(row)} doc={m[1] ?? ''} status={st} why={why} /> : <DocumentCell document={m[1] ?? ''} status={st} reason={st === 'Rejected' ? why : undefined} approvedAt={st === 'Approved' ? why : undefined} />; }
     case 'inv': {
@@ -422,7 +455,7 @@ export function renderCell(c: CellDesc, row?: { id: string | number; cells: Cell
       const total = /due/.test(rest) ? amt : amt;
       return <InvoiceCell invoice={st as InvoiceState} total={total} paid={st === 'Paid' ? total : 0} name="" />;
     }
-    case 'pl': return <PlacementCell state={c.t as PlacementState} approved={PLACEMENTS[0]} count={0} />;
+    case 'pl': return row?.id != null ? <PlacementLive state={c.t as PlacementState} id={String(row.id)} name={rowName(row)} /> : <PlacementCell state={c.t as PlacementState} approved={PLACEMENTS[0]} count={0} />;
     case 'fit': return <FitList items={c.items} />;
     case 'notes': { const n = parseInt(c.t, 10) || 0; const m = /Latest (.+) by (.+)$/.exec(c.tip ?? ''); const latest = m ? { on: m[1], by: m[2] } : undefined; return row?.id != null ? <LiveNotesCell scope={`fx:${location.hash.split('?')[0]}`} id={String(row.id)} name={rowName(row)} count={n} latest={latest} /> : <NotesCell count={n} latest={latest} />; }
     case 'acts': return actions(c, row?.id, row ? rowName(row) : '');

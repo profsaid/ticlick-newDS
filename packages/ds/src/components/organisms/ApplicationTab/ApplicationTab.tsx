@@ -12,6 +12,8 @@ export interface ApplicationField {
   wide?: boolean;
   /** Question is required: red asterisk after the label. */
   required?: boolean;
+  /** Editor shown in place of the value while the section is in edit mode (`fields` layout, prototype `lpSection`). */
+  edit?: ReactNode;
 }
 /** A collapsible section of the application. */
 export interface ApplicationSection {
@@ -24,6 +26,8 @@ export interface ApplicationSection {
   tag?: string;
   /** Small count after the title (`11 questions`): `questions` layout. */
   count?: string;
+  /** Edit mode (`fields` layout, lead profile): a "Done" button, two columns, the fields' editors. */
+  editing?: boolean;
 }
 export interface ApplicationTabProps {
   /**
@@ -76,13 +80,15 @@ export function ApplicationTab({ layout = 'fields', lead, sections, summary, hea
           <div className="h-14 px-4 flex items-center justify-between">
             <h2 className="text-base font-medium text-grey-1000">{s.title}</h2>
             <div className="flex items-center gap-1">
-              <button type="button" className="p-1 rounded hover:bg-primary-100" aria-label="Edit" onClick={() => onEditSection?.(s.key)}><Icon name="v:edit" size={18} color="var(--c-grey-800)" /></button>
+              {s.editing
+                ? <button type="button" className="btn btn-p h-9 px-4 !text-sm" onClick={() => onEditSection?.(s.key)}><Icon name="v:tick-circle" size={16} color="#fff" />Done</button>
+                : <button type="button" className="p-1 rounded hover:bg-primary-100" aria-label={lead ? `Edit ${s.title}` : 'Edit'} title={lead ? 'Edit' : undefined} onClick={() => onEditSection?.(s.key)}><Icon name="v:edit" size={18} color="var(--c-grey-800)" /></button>}
               <button type="button" className="p-1 rounded hover:bg-primary-100" aria-expanded={open} aria-label="Toggle section" onClick={() => onToggle?.(s.key, !open)}><Chev open={open} turn="up" /></button>
             </div>
           </div>
           {open ? (
-            <div className="px-4 pb-4 flex flex-col gap-3 fade-in">
-              {s.fields.map((f) => <div key={f.label}><div className={clsx('text-sm text-grey-600', lead && 'mb-0.5')}>{f.label}</div><div className="text-sm font-medium text-grey-1000">{f.value || '—'}</div></div>)}
+            <div className={clsx('px-4 pb-4 fade-in', s.editing ? 'grid grid-cols-2 gap-x-6 gap-y-3' : 'flex flex-col gap-3')}>
+              {s.fields.map((f) => <div key={f.label} className="min-w-0"><div className={clsx('text-sm text-grey-600', lead && 'mb-0.5')}>{f.label}</div>{s.editing && f.edit ? <div className="lp-edit">{f.edit}</div> : <div className="text-sm font-medium text-grey-1000">{f.value || '—'}</div>}</div>)}
             </div>
           ) : null}
         </div>

@@ -5,6 +5,7 @@ import { Tabs } from '@/components/molecules/Tabs';
 import { Card } from '@/components/molecules/Card';
 import { EmptyState } from '@/components/molecules/EmptyState';
 import { Button } from '@/components/atoms/Button';
+import { toast } from '@crm/shared/toast/toast';
 
 const TABS = ['Organization Info', 'Billing & Subscription', 'Integration', 'Organizations', 'Preferences', 'Brand Theme', 'Bank Info'].map((label) => ({ label }));
 const InfoCard = ({ title, fields }: { title: string; fields: Array<[string, string]> }) => (
@@ -41,7 +42,7 @@ const Pre = () => (
   <div className="flex items-center gap-3 ">
     <span className="w-14 h-14 rounded-xl bg-primary-50 text-primary-1000 text-lg font-semibold flex items-center justify-center">F</span>
     <div className="leading-tight"><div className="text-lg font-medium text-grey-1000">Fawry <span className="text-sm text-grey-600 font-normal">LEV-002</span></div><div className="text-sm text-grey-600">Egypt</div></div>
-    <Button variant="white" className="ml-auto !rounded-xl">Edit Organization Profile</Button>
+    <Button variant="white" className="ml-auto !rounded-xl" onClick={() => toast('Edit Organization Profile — not part of this flow')}>Edit Organization Profile</Button>
   </div>
 );
 const Page = ({ tab: first }: { tab: string }) => {

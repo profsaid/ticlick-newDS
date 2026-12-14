@@ -10,7 +10,8 @@ import { InvoiceCell, type InvoiceState } from '@/components/molecules/InvoiceCe
 import { PlacementCell, PLACEMENTS, type PlacementState } from '@/components/molecules/PlacementCell';
 import { ApplicationStatusCell, APPLICATION_STATUSES, type ApplicationStatus } from '@/components/molecules/ApplicationStatusCell';
 import { DropdownMenu } from '@/components/molecules/DropdownMenu';
-import { ProgramDatesCell } from '@/components/molecules/ProgramDatesCell';
+import { ProgramDatesCell, type DatesState } from '@/components/molecules/ProgramDatesCell';
+import { DatesLogPopover } from '@/components/molecules/DatesLogPopover';
 import { FlightCell, FLIGHT_DEF, type Flight, type FlightKind } from '@/components/molecules/FlightCell';
 import { AppointmentCell, type AppointmentState } from '@/components/organisms/DataTable/cells/AppointmentCell';
 import { NameCell, EmailCell, PhoneCell, AssigneeCell, PartnerCell, LabelsCell, NotesCell, StageCell, ActionsCell, CountryCell, SchoolCell } from '@/components/organisms/DataTable/cells';
@@ -36,6 +37,8 @@ import { DocumentViewer } from '@/components/organisms/DocumentViewer';
 import { UploadDialog } from '@/components/organisms/UploadDialog';
 import { FlightDrawer } from '@/components/organisms/FlightDrawer';
 import { AssignPlacementsDialog } from '@/components/organisms/AssignPlacementsDialog';
+import { CreateInvoiceDrawer } from '@/components/organisms/CreateInvoiceDrawer';
+import { AddPaymentDrawer } from '@/components/organisms/AddPaymentDrawer';
 import { PhoneEditor } from '@/components/molecules/PhoneEditor';
 import { useResource, type ResourceKey } from '@crm/data';
 import { FitList } from '@/components/organisms/DataTable/FitList';
@@ -237,6 +240,48 @@ function FlightLive({ kind, flight, id, name }: { kind: FlightKind; flight?: Fli
     </span>
   );
 }
+/** Invoice cell (prototype `invCell` + `payAdd` / `invNew`): "+" opens Add payment when a balance is left, or Create Invoice when there is no invoice yet. */
+const isoDay = (d: number) => { const x = new Date(); x.setDate(x.getDate() + d); return x.toISOString().slice(0, 10); };
+const usd$ = (n: number) => `$${n.toLocaleString('en-US')}`;
+function InvoiceLive({ invoice, total, paid, id, name, email }: { invoice: InvoiceState; total: number; paid: number; id: string; name: string; email: string }) {
+  const scope = `inv:${location.hash.split('?')[0]}`;
+  const e = useRecEdits(scope)[id] as { invoice?: InvoiceState; total?: number; paid?: number } | undefined;
+  const cur = { invoice: e?.invoice ?? invoice, total: e?.total ?? total, paid: e?.paid ?? paid };
+  const [open, setOpen] = useState(false);
+  const set = (v: { invoice: InvoiceState; total: number; paid: number }) => { const u = [editRec(scope, id, 'invoice', v.invoice), editRec(scope, id, 'total', v.total), editRec(scope, id, 'paid', v.paid)]; return () => u.reverse().forEach((f) => f()); };
+  return (
+    <span onClick={(ev) => ev.stopPropagation()}>
+      <InvoiceCell {...cur} name={name} onAdd={() => setOpen(true)} />
+      {open && !cur.invoice ? <CreateInvoiceDrawer open customer={{ name, email }} today={isoDay(0)} due={isoDay(30)} onClose={() => setOpen(false)}
+        onConfirm={(v) => { setOpen(false); const undo = set({ invoice: 'Unpaid', total: v.total, paid: 0 }); toast(`Invoice created for ${name} · ${usd$(v.total)}${v.email ? ' · emailed' : ''}`, undo); }} /> : null}
+      {open && cur.invoice ? <AddPaymentDrawer open name={name} total={cur.total} paid={cur.paid} today={isoDay(0)} onClose={() => setOpen(false)}
+        onSave={(v) => { const a = v.amountNumber; setOpen(false); const p = cur.paid + a; const undo = set({ invoice: p >= cur.total ? 'Paid' : 'Partially Paid', total: cur.total, paid: p }); toast(`${usd$(a)} recorded for ${name}`, undo); }} /> : null}
+    </span>
+  );
+}
+/** Program Start & End Date cell (prototype `dateAct` → `datePop`): view the dates with Approve / Reject, or enter / change them (admin dates are approved); toast with Undo. */
+const MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const dtFmt = (iso: string) => { const d = new Date(`${iso}T00:00`); return `${String(d.getDate()).padStart(2, '0')} ${MON3[d.getMonth()]} ${d.getFullYear()}`; };
+function DatesLive({ id, name, start, end, state, why }: { id: string; name: string; start?: string; end?: string; state: DatesState; why?: string }) {
+  const scope = `dt:${location.hash.split('?')[0]}`;
+  const e = useRecEdits(scope)[id] as { start?: string; end?: string; state?: DatesState; why?: string } | undefined;
+  const cur = { start: e?.start ?? start, end: e?.end ?? end, state: e?.state ?? state, why: e && 'why' in e ? e.why : why };
+  const [el, setEl] = useState<HTMLElement | null>(null);
+  const set = (v: Partial<typeof cur>, msg: string) => {
+    setEl(null);
+    const u = Object.entries(v).map(([k, x]) => editRec(scope, id, k, x));
+    toast(`${msg} · ${name}`, () => u.reverse().forEach((f) => f()));
+  };
+  return (
+    <span onClick={(ev) => ev.stopPropagation()}>
+      <ProgramDatesCell start={cur.start} end={cur.end} state={cur.state} why={cur.why} open={!!el} onClick={(ev) => setEl(el ? null : ev.currentTarget)} />
+      {el ? <DatesLogPopover anchor={el} name={name} start={cur.start} end={cur.end} state={cur.state} onClose={() => setEl(null)}
+        onApprove={() => set({ state: 'Approved', why: undefined }, 'Dates approved')}
+        onReject={(reason) => set({ state: 'Rejected', why: reason }, 'Dates rejected')}
+        onSave={(s1, e1) => { const had = !!cur.start && cur.start !== '—'; set({ start: dtFmt(s1), end: dtFmt(e1), state: 'Approved', why: undefined }, had ? 'Dates changed' : 'Dates added'); }} /> : null}
+    </span>
+  );
+}
 /** Placement cell (prototype `plAssign1` → `plAssignDlg`): Unassigned / Rejected open Assign placements; the cell moves to "Searching or selecting". */
 function PlacementLive({ state, id, name }: { state: PlacementState; id: string; name: string }) {
   const scope = `pl:${location.hash.split('?')[0]}`;
@@ -335,7 +380,7 @@ function fieldCell(c: CellDesc, rowId?: string | number, name = ''): ReactNode {
     case 'stage': return rowId != null ? <FxEdit fc="stage" id={String(rowId)} value={v} msg={(x) => `${name} moved to ${x}`}>{(x) => <StageCell stage={x} variant="editable" />}</FxEdit> : <StageCell stage={v} variant="editable" />;
     case 'labels': return rowId != null && isCe() ? <LabelsEditCell id={String(rowId)} value={v ? v.split(/\s*,\s*/) : []} /> : <LabelsCell value={v ? v.split(/\s*,\s*/) : []} />;
     default: {
-      const label = String(c.lab || '').replace(/^(Edit|Copy) /, '');
+      const label = (() => { const l = String(c.lab || '').replace(/^(Edit|Copy) /, ''); return v && l.endsWith(` ${v}`) ? l.slice(0, -v.length - 1) : l; })();
       const render = c.pcls ? () => tagFrom(c.pcls, v) : undefined;
       if (c.fc === 'screen' && v) {
         const m = /^(\d{1,2}) (\w{3}) (\d{4})(?: · (\d{1,2}):(\d{2}) (AM|PM))?$/.exec(v);
@@ -440,6 +485,7 @@ export function renderCell(c: CellDesc, row?: { id: string | number; cells: Cell
       if (c.cls === 'cell text-grey-900' && c.cb === 'sub2') return <NameCell variant="plain" name={c.a} code={c.b} />;
       return <div className="leading-tight min-w-0"><span className={c.cls}>{c.a}</span><div className={c.cb}>{c.b}</div></div>;
     case 'pill':
+      { const dm = /^(\d{2} \w{3} \d{4}) – (\d{2} \w{3} \d{4})$/.exec(String(c.t)); if (dm && row?.id != null) return <DatesLive id={String(row.id)} name={rowName(row)} start={dm[1]} end={dm[2]} state={/green/.test(c.cls) ? 'Approved' : /red/.test(c.cls) ? 'Rejected' : 'Waiting'} why={c.tip ? String(c.tip).split(' · ')[1] : undefined} />; }
       /* a `Pending review` pill is a button that opens the review peek (prototype `data-act="saReview"`) */
       if (c.ico === 'chevron' && c.t === 'Pending review' && row) return <button type="button" title="Preview the application to review it" className="inline-flex" onClick={() => window.dispatchEvent(new CustomEvent('sa-review', { detail: { id: String(row.id) } }))}>{tagFrom(c.cls, c.t, c.ico)}</button>;
       return tagFrom(c.cls, c.t, c.ico);
@@ -451,9 +497,9 @@ export function renderCell(c: CellDesc, row?: { id: string | number; cells: Cell
       if (/notes?$/.test(String(c.t)) || /^Latest /.test(String(c.tip))) return renderCell({ ...c, k: 'notes' }, row); /* some fixtures mark the Notes column `inv` */
       const [st, rest = ''] = String(c.tip).split(' · ');
       const amt = Number((/\$([\d,]+)/.exec(rest) ?? [])[1]?.replace(/,/g, '') ?? 0);
-      if (st === 'Create invoice') return <InvoiceCell invoice="" />;
-      const total = /due/.test(rest) ? amt : amt;
-      return <InvoiceCell invoice={st as InvoiceState} total={total} paid={st === 'Paid' ? total : 0} name="" />;
+      const pm = /\$([\d,]+) of \$([\d,]+)/.exec(rest); const n2 = (x: string) => Number(x.replace(/,/g, ''));
+      const base = st === 'Create invoice' ? { invoice: '' as InvoiceState, total: 0, paid: 0 } : pm ? { invoice: 'Partially Paid' as InvoiceState, total: n2(pm[2]), paid: n2(pm[1]) } : { invoice: (st === 'Paid' ? 'Paid' : 'Unpaid') as InvoiceState, total: amt, paid: st === 'Paid' ? amt : 0 };
+      return row?.id != null ? <InvoiceLive {...base} id={String(row.id)} name={rowName(row)} email={String(row.cells.find((x) => x.fc === 'email')?.v ?? '')} /> : <InvoiceCell {...base} name="" />;
     }
     case 'pl': return row?.id != null ? <PlacementLive state={c.t as PlacementState} id={String(row.id)} name={rowName(row)} /> : <PlacementCell state={c.t as PlacementState} approved={PLACEMENTS[0]} count={0} />;
     case 'fit': return <FitList items={c.items} />;
@@ -461,7 +507,7 @@ export function renderCell(c: CellDesc, row?: { id: string | number; cells: Cell
     case 'acts': return actions(c, row?.id, row ? rowName(row) : '');
     case 'raw':
       if (/\bcell-edit\b/.test(c.html ?? '')) return <button type="button" className="cell-edit text-grey-500" aria-label="Assign"><Icon name="v:add" size={16} /></button>;
-      if (/data-act="dateAct"/.test(c.html ?? '')) return <ProgramDatesCell />;
+      if (/data-act="dateAct"/.test(c.html ?? '')) return row?.id != null ? <DatesLive id={String(row.id)} name={rowName(row)} state="Waiting" /> : <ProgramDatesCell />;
       if (/^<span class="flex items-center gap-2 min-w-0"><svg/.test(c.html ?? '')) { const code = /viewBox="0 0 30 30"/.test(c.html) ? 'UK' : /viewBox="0 0 4 4"/.test(c.html) ? 'ES' : ''; if (code) return <CountryCell code={code} />; }
       if (!/\bpst-tag\b/.test(c.html ?? '')) return <span className="cell">{c.t}</span>;
       return <PaxStatusCell base={statusOf(c.t)} program={/Status in ([^"]+?)(?: · [^"]*)?"/.exec(c.html)?.[1] ?? ''} row={row} />;

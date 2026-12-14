@@ -5,6 +5,7 @@ import { participantCards, type ParticipantCardsData } from '@/components/organi
 import type { ExitRecord, ProgramStatus, WithdrawalRequest } from '@/components/molecules/ParticipantStatusTag';
 import { ParticipantStatusMenu } from '@/components/molecules/ParticipantStatusMenu';
 import { useCopyToast } from './useCopyToast';
+import { useAppStatusMenu } from './useAppStatusMenu';
 import { useFollowUpDone } from './useFollowUpDone';
 import { PeekChat } from './PeekChat';
 import { useAssign } from './useAssign';
@@ -16,6 +17,15 @@ import { PickerPopover } from '@/components/molecules/PickerPopover';
 import { Toast } from '@/components/molecules/Toast';
 import { Icon } from '@/components/atoms/Icon';
 import { editPax, restorePax, usePaxEdits, DD_FIELDS } from '@crm/shared/status/paxEdits';
+import { DropdownMenu } from '@/components/molecules/DropdownMenu';
+import { useQueryClient } from '@tanstack/react-query';
+import { resourceKey } from '@crm/data';
+import { toast } from '@crm/shared/toast/toast';
+
+const LEAD_STATUSES = ['Qualified', 'High Q', 'No Answer', 'Contacted', 'Canceled', 'Interested', 'Price', 'Enrolled', 'Screened', 'Not Qualified'];
+const LEAD_RANKS = ['Hot', 'Warm', 'Cold'];
+type LeadLite = { id: string; email: string; status: string; rank: string };
+type LeadProfiles = { rows: Record<string, { h: { email: string; status: string; rank: string }; c: { enrolledIn?: string[] } }> };
 
 /** `ce-profiles__<program>` (`packages/mocks/scripts/extract-ce-profiles.py`): header fields and card data of every participant of a Cultural Exchange program. */
 interface ProfilesFile {
@@ -25,6 +35,7 @@ interface ProfilesFile {
 export { slugOf };
 
 type Rec = ProfilesFile['rows'][string];
+const fmtD = (v: string) => { if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return v; const d = new Date(`${v}T00:00`); return `${d.getDate()} ${d.toLocaleString('en', { month: 'short' })} ${d.getFullYear()}`; };
 
 /** The participant side panel (`pvHtml`, kind `pax`) of a Cultural Exchange record: header, the twelve cards, the status menu (Complete / Exit / Move back / Archive, with Undo), Previous / Next over `ids`, Close. */
 export function ParticipantPeek({ program, id, ids, onChange, onClose }: { program: string; id: string; ids: string[]; onChange: (id: string) => void; onClose: () => void }) {
@@ -44,29 +55,54 @@ function Panel({ rec, id, ids, onChange, onClose }: { rec: Rec; id: string; ids:
   const [dd, setDd] = useState<{ f: 'gender' | 'eng'; el: HTMLElement } | null>(null) /* Gender / English level drop-down (prototype `fcEdit`) */;
   const [ddToast, setDdToast] = useState<{ text: string; undo: () => void } | null>(null);
   const [ageEl, setAgeEl] = useState<HTMLElement | null>(null) /* Age: date of birth calendar */;
+  const [scrEl, setScrEl] = useState<HTMLElement | null>(null) /* Screening Interviews: date (prototype `fc` screen) */;
   const fu = useFollowUpDone(id, rec.c.notes);
-  const cards = useMemo(() => participantCards({ ...rec.c, dob: (ed?.dob ?? (rec.c as { dob?: string }).dob) as string, notes: fu.notes, gender: ed?.gender ?? rec.c.gender, english: ed?.english ?? rec.c.english }, { onCopy: copy.onCopy, onOpenField: (f, el) => { if (f === 'gender' || f === 'eng') setDd({ f, el }); else if (f === 'age') setAgeEl(el); } }), [rec, ed, fu.notes]); // eslint-disable-line react-hooks/exhaustive-deps
+  const app = useAppStatusMenu(h.program, id, rec.c.application?.status);
+  const cards = useMemo(() => participantCards({ ...rec.c, screening: ed?.screen !== undefined ? { ...(rec.c.screening ?? {}), date: fmtD(String(ed.screen)) } as typeof rec.c.screening : rec.c.screening, application: rec.c.application && app.status ? { ...rec.c.application, status: app.status } : rec.c.application, dob: (ed?.dob ?? (rec.c as { dob?: string }).dob) as string, notes: fu.notes, gender: ed?.gender ?? rec.c.gender, english: ed?.english ?? rec.c.english }, { onCopy: copy.onCopy, onAppStatus: app.onAppStatus, onOpenField: (f, el) => { if (f === 'gender' || f === 'eng') setDd({ f, el }); else if (f === 'age') setAgeEl(el); else if (f === 'screen') setScrEl(el); } }), [rec, ed, fu.notes, app.status]); // eslint-disable-line react-hooks/exhaustive-deps
   const [menu, setMenu] = useState<HTMLElement | null>(null);
   const base: ProgramRecord = { id, name: h.name, program: h.program, stage: h.stage, status: h.pstat as ProgramStatus, exit: h.exit, done: h.done ?? null, archived: h.arch, withdrawalRequest: h.wreq };
   const r = usePaxRecord(h.program, id) ?? base /* saved in this session: the table rows, tabs and counters read the same record */;
   const i = Math.max(0, ids.indexOf(id));
+  /* the participant came from a lead (prototype `pvLeadOf`, matched by e-mail): the lead Status • Rank row and one program tag per enrolled program (`pvTabs`) */
+  const qc = useQueryClient();
+  const leads = useResource('leads');
+  const lp = useResource('lead-profiles' as ResourceKey);
+  const lpRows = (lp.data as unknown as LeadProfiles | undefined)?.rows ?? {};
+  const lpId = Object.keys(lpRows).find((k) => k.startsWith('L') && lpRows[k].h.email === h.email);
+  const leadRow = ((leads.data ?? []) as unknown as LeadLite[]).find((x) => x.id === lpId);
+  const leadOf = lpId ? { status: leadRow?.status ?? lpRows[lpId].h.status, rank: leadRow?.rank ?? lpRows[lpId].h.rank } : undefined;
+  const enrolledIn = lpId ? lpRows[lpId].c.enrolledIn ?? [] : [];
+  const progTabs = enrolledIn.length ? (enrolledIn.includes(h.program) ? enrolledIn : [h.program, ...enrolledIn]).map((p) => ({ id: p, label: p })) : undefined;
+  const [prog, setProg] = useState(h.program);
+  const [leadMenu, setLeadMenu] = useState<{ field: 'status' | 'rank'; el: HTMLElement } | null>(null);
+  const setLeadField = (field: 'status' | 'rank', v: string) => {
+    if (!lpId || !leadOf || leadOf[field] === v) return;
+    const key = resourceKey('leads');
+    const old = qc.getQueryData(key);
+    qc.setQueryData<LeadLite[]>(key, (rs) => rs?.map((x) => (x.id === lpId ? { ...x, [field]: v } : x)));
+    toast(`${field === 'status' ? 'Status' : 'Rank'} changed to ${v}`, () => qc.setQueryData(key, old));
+  };
   useEffect(() => { if (r.deleted) onClose(); }, [r.deleted]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <>
       <SideProfile kind="participant" name={h.name} code={h.code} email={h.email} phone={h.phone} assigned={asg.assigned} onAssignedChange={asg.onChange} partner={h.partner}
         status={r.status} exit={r.exit} archived={r.archived} withdrawalRequested={!!r.withdrawalRequest} statusMenuOpen={!!menu} onOpenStatusMenu={setMenu}
-        participant={{ program: h.program, stage: h.stage }} position={i + 1} total={ids.length} cards={cards}
+        participant={{ program: prog, stage: h.stage }} leadOf={leadOf} programs={progTabs} currentProgramId={prog} onProgramSelect={setProg} onOpenLeadField={(field, el) => setLeadMenu({ field, el })} position={i + 1} total={ids.length} cards={cards}
         onNav={(d) => { const n = ids[i + d]; if (n) onChange(n); }} onClose={onClose}
         onOpenFull={() => { window.location.hash = `#profile/${id}`; }} onOpenCard={(card) => { window.location.hash = profileHash(id, card); }} onSendMessage={() => setChat((c) => !c)} chatOpen={chat} onCopy={copy.onCopy} />
       {menu ? <ParticipantStatusMenu open anchor={menu} status={r.status} program={r.program} exit={r.exit} done={r.done} archived={r.archived} withdrawalRequest={r.withdrawalRequest} onClose={() => setMenu(null)} onSelect={(a) => requestStatus(r, a)} /> : null}
       {chat ? <PeekChat id={id} name={h.name} assigned={h.assigned || undefined} onClose={() => setChat(false)} /> : null}
       {ageEl ? <FieldEditor type="date" label="Age" age hint="Date of birth" anchor={ageEl} value={String(ed?.dob ?? (rec.c as { dob?: string }).dob ?? '')} onCancel={() => setAgeEl(null)}
         onSave={(v) => { setAgeEl(null); const prev = editPax(h.program, id, { dob: String(v ?? '') }); setDdToast({ text: 'Age updated', undo: () => restorePax(h.program, id, prev) }); }} /> : null}
+      {scrEl ? <FieldEditor type="date" label="Screening Interviews" anchor={scrEl} value={String(ed?.screen ?? rec.c.screening?.date ?? '')} onCancel={() => setScrEl(null)}
+        onSave={(v) => { setScrEl(null); const prev = editPax(h.program, id, { screen: String(v ?? '') }); setDdToast({ text: 'Screening Interviews updated', undo: () => restorePax(h.program, id, prev) }); }} /> : null}
       {dd ? (() => { const d = DD_FIELDS[dd.f]; const cur = (ed?.[d.key] ?? rec.c[d.key === 'gender' ? 'gender' : 'english']) as string | undefined; return (
         <PickerPopover anchor={dd.el} onClose={() => setDd(null)}
           items={d.opts.map((o) => ({ value: o, content: <><span className="flex-1 truncate">{o}</span>{cur === o ? <Icon name="v:tickCircle" size={16} color="var(--c-primary-1000)" /> : null}</> }))}
           onPick={(v) => { const prev = editPax(h.program, id, { [d.key]: v }); setDdToast({ text: `${d.label} updated`, undo: () => restorePax(h.program, id, prev) }); setDd(null); }} />); })() : null}
       {ddToast ? <Toast message={ddToast.text} open autoClose onUndo={() => { ddToast.undo(); setDdToast(null); }} onClose={() => setDdToast(null)} /> : null}
+      {leadMenu && leadOf ? <DropdownMenu open anchor={leadMenu.el} items={leadMenu.field === 'status' ? LEAD_STATUSES : LEAD_RANKS} current={leadOf[leadMenu.field]} field={leadMenu.field} onClose={() => setLeadMenu(null)} onPick={(v) => { setLeadMenu(null); setLeadField(leadMenu.field, v); }} /> : null}
+      {app.ui}
       {fu.ui}
       {asg.toast}
       {copy.toast}

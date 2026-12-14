@@ -144,7 +144,7 @@ const Page = ({ first = 'Unresolved' }: { first?: Tab }) => {
           ))}
         </div>
       )}
-      tabs={<Tabs value="leads/follow-ups" onChange={(v) => { window.location.hash = `#${v}`; }} tabs={[{ label: 'Leads', value: 'leads', count: '1385' }, { label: 'Follow-ups', value: 'leads/follow-ups', count: shown.Unresolved + shown.Resolved }]}><PillTabs variant="chip" value={tab} onChange={(v) => setTab(v as Tab)} tabs={[{ label: 'Unresolved', count: shown.Unresolved }, { label: 'Resolved', count: shown.Resolved }]} /></Tabs>}
+      tabs={<Tabs value="leads/follow-ups" onChange={(v) => { window.location.hash = `#${v}`; }} tabs={[{ label: 'Leads', value: 'leads', count: '1500' }, { label: 'Follow-ups', value: 'leads/follow-ups', count: shown.Unresolved + shown.Resolved }]}><PillTabs variant="chip" value={tab} onChange={(v) => setTab(v as Tab)} tabs={[{ label: 'Unresolved', count: shown.Unresolved }, { label: 'Resolved', count: shown.Resolved }]} /></Tabs>}
     >
       <Card className="mt-4 overflow-hidden">
         <TableToolbar variant="leads" showAdd={false} onSettings={cs.onSettings} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} {...ctl.toolbar} />

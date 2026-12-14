@@ -10,6 +10,8 @@ import { useState } from 'react';
 import { ProfilePage } from '@/components/templates/ProfilePage';
 import { Icon } from '@/components/atoms/Icon';
 import { ApplicationTab } from '@/components/organisms/ApplicationTab';
+import { ProgramPopover } from '@/components/molecules/ProgramSwitcher';
+import { CopyText } from '@/components/molecules/CopyText';
 import { StagesTab } from '@/components/organisms/StagesTab';
 import { PlacementsTab } from '@/components/organisms/PlacementsTab';
 import { FlightInfoTab } from '@/components/organisms/FlightInfoTab';
@@ -30,7 +32,7 @@ import { usePaxEdits, editPax, restorePax } from '@crm/shared/status/paxEdits';
 import type { ParticipantCardsData } from '@/components/organisms/SideProfile/sections';
 
 const MAIN = { key: 'pmain', title: 'Main Information', fields: [
-  { label: 'Full Name', value: 'Omar Khaled' }, { label: 'Email', value: 'omar.khaled@mail.com' }, { label: 'Phone Number', value: '+20 1044331656' }, { label: 'Whatsapp Number', value: '+20 1044331656' },
+  { label: 'Full Name', value: 'Omar Khaled' }, { label: 'Email', value: <CopyText value="omar.khaled@mail.com" label="Email" /> }, { label: 'Phone Number', value: <CopyText value="+20 1044331656" label="Phone number" /> }, { label: 'Whatsapp Number', value: <CopyText value="+20 1044331656" label="WhatsApp number" /> },
   { label: 'Date of Birth', value: '12 Dec 1991' }, { label: 'Gender', value: 'Male' }, { label: 'English Level', value: 'Beginner' }] };
 const PERS = { key: 'ppers', title: 'Personal Information', fields: [{ label: 'Nationality', value: 'Egypt' }, { label: 'Country of Residence', value: 'Egypt' }, { label: 'City', value: 'Cairo' }] };
 const NOTES = [
@@ -70,7 +72,7 @@ const Page = ({ initialTab = 'Application', record = PX0, live }: { initialTab?:
   const code = live ? live.code : '#12699';
   const stages = ['Profile', 'Ticket', 'Interview', 'Visa', 'Travel'];
   const MAIN_ = live ? { ...MAIN, fields: [
-    { label: 'Full Name', value: r.name }, { label: 'Email', value: edits?.email ?? live.email }, { label: 'Phone Number', value: edits?.phone ?? live.phone }, { label: 'Whatsapp Number', value: edits?.wa ?? edits?.phone ?? live.phone },
+    { label: 'Full Name', value: r.name }, { label: 'Email', value: <CopyText value={edits?.email ?? live.email} label="Email" /> }, { label: 'Phone Number', value: <CopyText value={edits?.phone ?? live.phone} label="Phone number" /> }, { label: 'Whatsapp Number', value: <CopyText value={edits?.wa ?? edits?.phone ?? live.phone} label="WhatsApp number" /> },
     { label: 'Date of Birth', value: fmtDob(edits?.dob !== undefined ? edits.dob : live.c.dob) }, { label: 'Gender', value: edits?.gender ?? live.c.gender ?? '—' }, { label: 'English Level', value: edits?.english ?? live.c.english ?? '—' }] } : MAIN;
   const [appMenu, setAppMenu] = useState<HTMLElement | null>(null);
   const [stageView, setStageView] = useState<string | null>(null) /* prototype `stage` / `statusDDL`: the pipeline shows the picked stage */;
@@ -78,6 +80,8 @@ const Page = ({ initialTab = 'Application', record = PX0, live }: { initialTab?:
   const [docTab, setDocTab] = useState<'Required' | 'Other'>('Required');
   const [apTab, setApTab] = useState<'Upcoming' | 'Past'>('Upcoming');
   const [payTab, setPayTab] = useState<'Invoices' | 'Payments'>('Invoices');
+  const [progEl, setProgEl] = useState<HTMLElement | null>(null) /* prototype `profProgram` → `progSwitch` */;
+  const [progName, setProgName] = useState<string | null>(null);
   const appCur = (live ? (edits?.appStatus ?? live.c.application?.status) : appStatus) as ApplicationStatus;
   const appPick = (v: string) => {
     setAppMenu(null); if (v === appCur) return;
@@ -112,7 +116,7 @@ const Page = ({ initialTab = 'Application', record = PX0, live }: { initialTab?:
         profile={{
           backLabel: 'Back to Applications', onBack: () => { window.location.hash = '#applications'; }, avatar: <Initials text={live ? initialsOf(r.name) : 'OK'} badge />,
           name: <><span>{r.name}</span><span className="text-sm font-normal text-grey-600">{code}</span><button type="button" className="w-4 h-4 text-grey-600 hover:text-primary-1000" aria-label="Copy participant ID" onClick={() => { try { void navigator.clipboard.writeText(code); } catch { /* clipboard blocked */ } showToast('Participant ID copied'); }}><Icon name="vx:copy" size={16} /></button></>,
-          sub: <ProgramWithStatus program={r.program} status={r.status} exit={r.exit} archived={r.archived} withdrawalRequested={!!r.withdrawalRequest}
+          sub: <ProgramWithStatus program={progName ?? r.program} onProgram={() => setProgEl((document.activeElement as HTMLElement | null) ?? null)} status={r.status} exit={r.exit} archived={r.archived} withdrawalRequested={!!r.withdrawalRequest}
             open={!!menu && !menu.kebab} onClick={(e) => setMenu(menu ? null : { anchor: e.currentTarget, kebab: false })} />,
           right: <ChannelActions skype onChannel={(c) => showToast(`${c} — not part of this flow`)} lead={<AddLabel onClick={() => showToast('Add label — not part of this flow')} />} moreOpen={!!menu?.kebab} onMore={(a) => setMenu(menu ? null : { anchor: a, kebab: true })} />,
           statusLabel: 'Current Stage', status: stageView ?? r.stage, stages, current: Math.max(0, stages.indexOf(stageView ?? r.stage)), onStage: (i) => setStageView(stages[i]), onStatusClick: () => { const el = document.activeElement as HTMLElement | null; if (el && el !== document.body) setStageMenu(el); },
@@ -123,6 +127,7 @@ const Page = ({ initialTab = 'Application', record = PX0, live }: { initialTab?:
         }}
       />
       {statusMenu}
+      {progEl ? <ProgramPopover anchor={progEl} open programs={['Work and Travel', 'Internship', 'Teach Abroad', 'Au Pair']} value={progName ?? r.program} onClose={() => setProgEl(null)} onExpand={() => setProgEl(null)} onPick={(v) => { setProgEl(null); setProgName(v); }} /> : null}
       {stageMenu ? <DropdownMenu anchor={stageMenu} open items={stages} current={stageView ?? r.stage} onClose={() => setStageMenu(null)} onPick={(v) => { setStageMenu(null); setStageView(v); }} /> : null}
       {appMenu ? <DropdownMenu anchor={appMenu} open items={[...APPLICATION_STATUSES]} current={appCur} field="application status" onClose={() => setAppMenu(null)} onPick={appPick} /> : null}
       {nfuOpen ? (

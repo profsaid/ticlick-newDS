@@ -24,6 +24,7 @@ import { ActivityLogsTab } from '@/components/organisms/ActivityLogsTab';
 import type { LeadRow } from '@/components/organisms/DataTable/samples';
 import { resourceKey, useResource, type ResourceKey } from '@crm/data';
 import { toast } from '@crm/shared/toast/toast';
+import { LpField, type LpKind } from '../lpFields';
 import { LABEL_NAMES, LEAD_ST, PARTNERS, STAFF } from '@crm/shared/table/fc';
 
 /** `lead-profiles`: header and card data of every lead (`packages/mocks/scripts/extract-lead-profiles.py`). */
@@ -83,6 +84,9 @@ function LeadPage({ id, rec }: { id: string; rec: LeadProfileRec }) {
   const [majors, setMajors] = useState<string[]>(rec.c.majors);
   const [tab, setTab] = useState('Application');
   const [open, setOpen] = useState<Record<string, boolean>>({});
+  const [lpEdit, setLpEdit] = useState<Record<string, boolean>>({});
+  const [ov, setOvs] = useState<Record<string, string>>({});
+  const [appMore, setAppMore] = useState<HTMLElement | null>(null);
   const [logs, setLogs] = useState<{ action: string; time: string }[]>([]);
   const log = (action: string) => setLogs((l) => [{ action, time: nowText() }, ...l]);
   const [menu, setMenu] = useState<{ kind: 'source' | 'eng' | 'status' | 'enroll' | 'more' | 'progAdd' | 'majAdd'; anchor: HTMLElement } | null>(null);
@@ -102,10 +106,15 @@ function LeadPage({ id, rec }: { id: string; rec: LeadProfileRec }) {
     log(`changed the status to ${v}`);
     toast(`Status changed to ${v}`, () => { undo(); log(`changed the status back to ${prev}`); });
   };
-  const MAIN = { key: 'main', title: 'Main Information', fields: [
-    { label: 'Full Name', value: h.name }, { label: 'Email', value: <CopyText value={h.email} label="Email" /> }, { label: 'Phone Number', value: <CopyText value={h.phone} label="Phone number" /> },
-    { label: 'Whatsapp Number', value: <CopyText value={h.phone} label="WhatsApp number" /> }, { label: 'Date of Birth', value: fmtDob(rec.c.dob) }, { label: 'Gender', value: row?.f.gender || rec.c.gender || '—' }, { label: 'English Level', value: eng || '—' }] };
-  const PERS = { key: 'pers', title: 'Personal Information', fields: [{ label: 'Nationality', value: 'Egypt' }, { label: 'Country of Residence', value: '' }, { label: 'City', value: '' }] };
+  const ovv = (k: string, d: string) => (k in ov ? ov[k] : d);
+  const setOv = (k: string) => (v: string) => { const had = k in ov; const prev = ov[k]; setOvs((o) => ({ ...o, [k]: v })); return () => setOvs((o) => { const n = { ...o }; if (had) n[k] = prev; else delete n[k]; return n; }); };
+  const F = (k: string, label: string, kind: LpKind, val: string, options?: string[]) => <LpField def={{ k, label, kind, options }} value={val} onSave={setOv(k)} onLog={log} />;
+  const D = { name: ovv('lname', h.name), email: ovv('email', h.email), phone: ovv('phone', h.phone), wa: ovv('wa', h.phone), dob: ovv('age', rec.c.dob ?? ''), gender: ovv('gender', row?.f.gender || rec.c.gender || ''), eng: ovv('eng', eng), nat: ovv('nat', 'Egypt'), country: ovv('country', ''), city: ovv('city', '') };
+  const MAIN = { key: 'main', title: 'Main Information', editing: !!lpEdit.main, fields: [
+    { label: 'Full Name', value: D.name, edit: F('lname', 'Full Name', 'short', D.name) }, { label: 'Email', value: <CopyText value={D.email} label="Email" />, edit: F('email', 'Email', 'email', D.email) }, { label: 'Phone Number', value: <CopyText value={D.phone} label="Phone number" />, edit: F('phone', 'Phone Number', 'phone', D.phone) },
+    { label: 'Whatsapp Number', value: <CopyText value={D.wa} label="WhatsApp number" />, edit: F('wa', 'Whatsapp Number', 'phone', D.wa) }, { label: 'Date of Birth', value: fmtDob(D.dob), edit: F('age', 'Date of Birth', 'date', D.dob) },
+    { label: 'Gender', value: D.gender || '—', edit: F('gender', 'Gender', 'dd', D.gender, ['Male', 'Female']) }, { label: 'English Level', value: D.eng || '—', edit: F('eng', 'English Level', 'dd', D.eng, ['Beginner', 'Lower intermediate', 'Intermediate', 'Upper intermediate', 'Advanced']) }] };
+  const PERS = { key: 'pers', title: 'Personal Information', editing: !!lpEdit.pers, fields: [{ label: 'Nationality', value: D.nat, edit: F('nat', 'Nationality', 'country', D.nat) }, { label: 'Country of Residence', value: D.country, edit: F('country', 'Country', 'country', D.country) }, { label: 'City', value: D.city, edit: F('city', 'City', 'short', D.city) }] };
   const progRows = useMemo(() => {
     const all = (progs.data ?? []) as unknown as ProgRow[];
     return interested.map((n, i) => { const p = all.find((x) => x.name === n); return { id: `${i}-${n}`, name: n, code: p?.code ?? progCode(n), status: p?.status ?? 'Active', start: p?.start ?? '—', end: p?.deadline ?? '—', stages: String(p?.stages ?? '—'), responses: p?.responses ?? 0, enrolled: enrolled.includes(n) }; });
@@ -126,7 +135,7 @@ function LeadPage({ id, rec }: { id: string; rec: LeadProfileRec }) {
   }] : [];
   const periods = [{ title: 'Today', entries: logs.map((l) => ({ actor: ME, action: l.action, time: l.time })), empty: !logs.length }, { title: 'Earlier', entries: rec.c.logs.map(([a, t]) => ({ actor: ME, action: a, time: t })) }];
   const download = () => {
-    const lines = [`Application — ${h.name} (${h.code})`, '', 'Main Information', ...MAIN.fields.map((f) => `  ${f.label}: ${typeof f.value === 'string' ? f.value : f.label === 'Email' ? h.email : h.phone}`), '', 'Personal Information', '  Nationality: Egypt', '  Country of Residence: —', '  City: —'];
+    const lines = [`Application — ${D.name} (${h.code})`, '', 'Main Information', ...([['Full Name', D.name], ['Email', D.email], ['Phone Number', D.phone], ['Whatsapp Number', D.wa], ['Date of Birth', fmtDob(D.dob)], ['Gender', D.gender || '—'], ['English Level', D.eng || '—']] as const).map(([a, b]) => `  ${a}: ${b}`), '', 'Personal Information', `  Nationality: ${D.nat || '—'}`, `  Country of Residence: ${D.country || '—'}`, `  City: ${D.city || '—'}`];
     try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/plain' })); a.download = `${h.code}-application.txt`; a.click(); } catch { /* download blocked */ }
     log('downloaded the application'); toast('Application downloaded');
   };
@@ -136,7 +145,8 @@ function LeadPage({ id, rec }: { id: string; rec: LeadProfileRec }) {
   ];
   const body = {
     Application: <ApplicationTab layout="fields" lead sections={[MAIN, PERS].map((s) => ({ ...s, open: open[s.key] !== false }))} onToggle={(k, o) => setOpen({ ...open, [k]: o })}
-      onDownload={download} onEditSection={() => toast('Edit section — not part of this flow')} />,
+      onDownload={download} onEditSection={(k) => { const on = !lpEdit[k]; setLpEdit({ ...lpEdit, [k]: on }); if (on) setOpen({ ...open, [k]: true }); }}
+      onMore={() => setAppMore((document.activeElement as HTMLElement | null) ?? null)} />,
     'Programs Interested': <ProgramsInterestedTab kind="programs" first={first} rows={progRows}
       onAdd={() => { const el = document.activeElement as HTMLElement | null; if (PROG_OPTS.every((p) => interested.includes(p))) toast('All programs are already added'); else if (el) setMenu({ kind: 'progAdd', anchor: el }); }}
       onExport={() => toast('Export downloaded')}
@@ -236,6 +246,10 @@ function LeadPage({ id, rec }: { id: string; rec: LeadProfileRec }) {
           onEnroll={() => { setEnroll({ ...enroll, step: 'enrolling' }); window.setTimeout(() => { setEnrolled((e) => (e.includes(enroll.program) ? e : [...e, enroll.program])); log(`enrolled in ${enroll.program}`); setEnroll({ program: enroll.program, step: 'done' }); }, 900); }}
           onOpenProfile={() => { setEnroll(null); go('/profile'); }} />
       ) : null}
+      {appMore ? (() => { const ed = !!(lpEdit.main || lpEdit.pers); return (
+        <DropdownMenu open anchor={appMore} items={[ed ? 'Finish editing' : 'Edit all sections', 'Expand all sections', 'Collapse all sections']} onClose={() => setAppMore(null)}
+          onPick={(v) => { setAppMore(null); if (/Edit|Finish/.test(v)) { setLpEdit({ main: !ed, pers: !ed }); setOpen({ ...open, main: true, pers: true }); } else { const o = /Expand/.test(v); setOpen({ ...open, main: o, pers: o }); } }} />
+      ); })() : null}
       {del ? (
         <ConfirmDialog open destructive title="Delete this lead?" confirmLabel="Delete" onCancel={() => setDel(false)}
           onConfirm={() => {

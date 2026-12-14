@@ -1,4 +1,12 @@
 import { PeekChat } from './PeekChat';
+import { ParticipantPeek } from './ParticipantPeek';
+import { slugOf } from '@crm/shared/status/paxStatus';
+
+const CE_PROGRAMS = ['Travel in Turkey', 'WT USA', 'English in UK', 'Internship', 'Camp Counselor', 'Summer Work & Travel', 'Au Pair USA', 'Teach Abroad', 'Volunteer in Spain', 'Hospitality in Dubai'];
+import { ScheduleAppointmentDrawer } from '@/components/organisms/ScheduleAppointmentDrawer';
+import { NotesPopover, type NotesPopoverNote } from '@/components/organisms/NotesPopover';
+import { useNotes } from '@crm/shared/table/notes';
+import { toast as showToast } from '@crm/shared/toast/toast';
 import { FieldEditor } from '@/components/molecules/FieldEditor';
 import { useMemo, useState } from 'react';
 import { DropdownMenu } from '@/components/molecules/DropdownMenu';
@@ -22,7 +30,14 @@ type Rec = ProfilesFile['rows'][string];
 export function LeadPeek({ id, ids, onChange, onClose }: { id: string; ids: string[]; onChange: (id: string) => void; onClose: () => void }) {
   const file = useResource('lead-profiles' as ResourceKey);
   const rec = (file.data as unknown as ProfilesFile | undefined)?.rows[id];
+  /* a lead enrolled in a program opens as that program's participant, with one program tag per enrolled program (prototype `pvLeadOf` → `leadPaxEnsure`, matched by e-mail) */
+  const leads = useResource('leads');
+  const progs = ((leads.data ?? []) as unknown as { id: string; progs?: string[] }[]).find((x) => x.id === id)?.progs ?? (rec?.c as { enrolledIn?: string[] } | undefined)?.enrolledIn ?? [];
+  const ce = progs.find((p) => CE_PROGRAMS.includes(p)) ?? '';
+  const pax = useResource(`ce-profiles__${slugOf(ce || 'Travel in Turkey')}` as ResourceKey);
+  const paxId = ce && rec ? Object.entries((pax.data as unknown as { rows: Record<string, { h: { email: string } }> } | undefined)?.rows ?? {}).find(([, r]) => r.h.email === rec.h.email)?.[0] : undefined;
   if (!rec) return null;
+  if (ce && paxId) return <ParticipantPeek program={ce} id={paxId} ids={ids.map((x) => (x === id ? paxId : x))} onChange={(n) => onChange(n === paxId ? id : n)} onClose={onClose} />;
   /* keyed by id: every record keeps its own edits while the panel walks Previous / Next */
   return <Panel key={id} rec={rec} id={id} ids={ids} onChange={onChange} onClose={onClose} />;
 }
@@ -35,7 +50,17 @@ function Panel({ rec, id, ids, onChange, onClose }: { rec: Rec; id: string; ids:
   const [ed, setEd] = useState<{ f: string; anchor: HTMLElement } | null>(null);
   const [chat, setChat] = useState(false) /* Send message: the chat panel beside the side profile */;
   const c = useMemo(() => ({ ...rec.c, ...cf }), [rec, cf]);
-  const cards = useMemo(() => leadCards(c as typeof rec.c, { onCopy: copy.onCopy, onOpenField: (f, cell) => { if (['age', 'gender', 'eng'].includes(f)) setEd({ f, anchor: cell }); } }), [c]); // eslint-disable-line react-hooks/exhaustive-deps
+  /* Screening interview card: Schedule / Reschedule (prototype `siDlg`) and the interview notes (`siNotes` → `notePop`) */
+  const [sched, setSched] = useState(false);
+  const [noteEl, setNoteEl] = useState<HTMLElement | null>(null);
+  const sc = (c as { screening?: { date?: string; interview?: unknown; notes?: { by: string; t: string; role?: 'partner' | 'admin' }[] } }).screening;
+  const [siNotes, setSiNotes] = useNotes(`si|${id}`, () => (sc?.notes ?? []).map((n): NotesPopoverNote => ({ by: n.by, text: n.t, at: '', ...(n.role === 'partner' ? { role: 'partner' as const } : {}) })));
+  const cards = useMemo(() => leadCards({ ...(c as typeof rec.c), screening: { ...(c as typeof rec.c).screening, notes: siNotes.map((n) => ({ by: n.by, t: n.text, ...(n.role ? { role: n.role } : {}) })) } } as typeof rec.c, {
+    onCopy: copy.onCopy,
+    onOpenField: (f, cell) => { if (['age', 'gender', 'eng'].includes(f)) setEd({ f, anchor: cell }); },
+    onSchedule: () => setSched(true),
+    onInterviewNotes: () => setNoteEl((document.activeElement as HTMLElement | null) ?? null),
+  }), [c, siNotes]); // eslint-disable-line react-hooks/exhaustive-deps
   const [lead, setLead] = useState({ status: h.status, rank: h.rank });
   const [menu, setMenu] = useState<{ field: 'status' | 'rank'; anchor: HTMLElement } | null>(null);
   const [toast, setToast] = useState<{ message: string; undo: typeof lead } | null>(null);
@@ -62,6 +87,21 @@ function Panel({ rec, id, ids, onChange, onClose }: { rec: Rec; id: string; ids:
         position={i + 1} total={ids.length} cards={cards}
         onNav={(d) => { const n = ids[i + d]; if (n) onChange(n); }} onClose={onClose}
         onOpenFull={() => { window.location.hash = `#lead/${encodeURIComponent(id)}`; }} onOpenCard={() => { window.location.hash = `#lead/${encodeURIComponent(id)}`; }} onCopy={copy.onCopy} onSendMessage={() => setChat((x) => !x)} chatOpen={chat} />
+      {sched ? (
+        <ScheduleAppointmentDrawer open title={sc?.interview ? 'Reschedule screening interview' : 'Schedule screening interview'} submitLabel={sc?.interview ? 'Save' : 'Schedule'}
+          values={{ date: sc?.date && /^\d{4}-/.test(sc.date) ? sc.date : '' }} onClose={() => setSched(false)}
+          onSubmit={(v) => {
+            setSched(false); const had = !!sc?.interview; const prev = cf.screening;
+            setCf((x) => ({ ...x, screening: { ...(sc ?? {}), date: v.date, interview: { ...((sc?.interview as object) ?? {}), title: v.title || 'Screening interview', time: v.time, tz: v.tz, type: v.type } } }));
+            showToast(had ? 'Screening interview updated' : 'Screening interview scheduled', () => setCf((x) => ({ ...x, screening: prev })));
+          }} />
+      ) : null}
+      {noteEl ? (
+        <NotesPopover anchor={noteEl} name={h.name} kind="interview" notes={siNotes} onClose={() => setNoteEl(null)}
+          onSave={(text) => setSiNotes([{ by: 'Mohamed Saeed', text, at: 'Just now' }, ...siNotes])}
+          onEdit={(i, text) => setSiNotes(siNotes.map((x, j) => (j === i ? { ...x, text, edited: true } : x)))}
+          onDelete={(i) => setSiNotes(siNotes.filter((_, j) => j !== i))} />
+      ) : null}
       {chat ? <PeekChat id={id} name={h.name} assigned={h.assigned || undefined} onClose={() => setChat(false)} /> : null}
       {ed ? (
         <FieldEditor anchor={ed.anchor} onCancel={() => setEd(null)}

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { SideProfile } from '@/components/organisms/SideProfile';
 import { participantCards, type ParticipantCardsData } from '@/components/organisms/SideProfile/sections';
 import { useCopyToast } from './useCopyToast';
+import { useAppStatusMenu } from './useAppStatusMenu';
 import { useFollowUpDone } from './useFollowUpDone';
 import { PeekChat } from './PeekChat';
 import { useAssign } from './useAssign';
@@ -30,7 +31,8 @@ function Panel({ rec, id, ids, onChange, onClose }: { rec: Rec; id: string; ids:
   const [chat, setChat] = useState(false) /* Send message: the chat panel beside the side profile */;
   const asg = useAssign('app', id, h.assigned || null);
   const fu = useFollowUpDone(id, rec.c.notes);
-  const cards = useMemo(() => participantCards({ ...rec.c, notes: fu.notes }, { onCopy: copy.onCopy }), [rec, fu.notes]); // eslint-disable-line react-hooks/exhaustive-deps
+  const app = useAppStatusMenu(h.program, id, rec.c.application?.status);
+  const cards = useMemo(() => participantCards({ ...rec.c, notes: fu.notes, application: rec.c.application && app.status ? { ...rec.c.application, status: app.status } : rec.c.application }, { onCopy: copy.onCopy, onAppStatus: app.onAppStatus }), [rec, fu.notes, app.status]); // eslint-disable-line react-hooks/exhaustive-deps
   const i = Math.max(0, ids.indexOf(id));
   return (
     <>
@@ -39,6 +41,7 @@ function Panel({ rec, id, ids, onChange, onClose }: { rec: Rec; id: string; ids:
         onNav={(d) => { const n = ids[i + d]; if (n) onChange(n); }} onClose={onClose}
         onOpenFull={() => { window.location.hash = `#profile/${id}`; }} onOpenCard={(card) => { window.location.hash = profileHash(id, card); }} onSendMessage={() => setChat((c) => !c)} chatOpen={chat} onCopy={copy.onCopy} />
       {chat ? <PeekChat id={id} name={h.name} assigned={h.assigned || undefined} onClose={() => setChat(false)} /> : null}
+      {app.ui}
       {fu.ui}
       {asg.toast}
       {copy.toast}

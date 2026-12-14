@@ -209,6 +209,8 @@ export interface ParticipantCardsHandlers {
   onCopy?: (text: string, label: string) => void;
   /** Study Abroad: a school application of the Application card was pressed (its id). */
   onOpenSchoolApplication?: (id: string) => void;
+  /** The application status of the Application card was pressed: open the status menu at `el` (prototype `appSt`). */
+  onAppStatus?: (el: HTMLElement) => void;
 }
 
 /** The colour classes (`bg-… text-…`) of a prototype pill class string. */
@@ -242,7 +244,7 @@ export function participantCards(d: ParticipantCardsData, h: ParticipantCardsHan
         <PvRow label="Phone"><CopyText value={d.phone} label="Phone number" onCopy={h.onCopy} /></PvRow>
         <PvField label="Gender"><EditableField type="dd" label="Gender" value={d.gender} onOpen={o('gender')} /></PvField>
         <PvField label="English level"><EditableField type="dd" label="English Level" value={d.english} onOpen={o('eng')} /></PvField>
-        <PvField label="Screening interview"><EditableField type="date" label="Screening interview" value={d.screening?.date} after={d.screening?.time ? <span className="text-grey-500 font-normal whitespace-nowrap">&nbsp;·&nbsp;{d.screening.time}</span> : undefined} onOpen={o('screen')} /></PvField>
+        <PvField label="Screening interview"><EditableField type="date" label="Screening Interviews" value={d.screening?.date} after={d.screening?.time ? <span className="text-grey-500 font-normal whitespace-nowrap">&nbsp;·&nbsp;{d.screening.time}</span> : undefined} onOpen={o('screen')} /></PvField>
         <PvField label="Age"><EditableField type="date" label="Age" value={d.dob} age onOpen={o('age')} /></PvField>
       </>
     ) },
@@ -267,7 +269,7 @@ export function participantCards(d: ParticipantCardsData, h: ParticipantCardsHan
         <PvRow label="Progress">{d.application.percent}%</PvRow>
         <PvBar percent={d.application.percent} />
         <PvRow label="Sections">{d.application.done} / {d.application.sections} complete</PvRow>
-        <PvRow label="Status"><ApplicationStatusCell status={d.application.status} percent={d.application.percent} /></PvRow>
+        <PvRow label="Status"><ApplicationStatusCell status={d.application.status} percent={d.application.percent} onClick={h.onAppStatus ? (ev) => { ev.stopPropagation(); h.onAppStatus?.(ev.currentTarget); } : undefined} /></PvRow>
       </>
     ) : null },
     { name: 'Stages', body: d.variant === 'app' && d.stages.stageBars ? (

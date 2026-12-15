@@ -8,6 +8,7 @@ import { ScheduleAppointmentDrawer } from '@/components/organisms/ScheduleAppoin
 import { NotesPopover, type NotesPopoverNote } from '@/components/organisms/NotesPopover';
 import { useNotes } from '@crm/shared/table/notes';
 import { toast as showToast } from '@crm/shared/toast/toast';
+import { RankTag } from '@/components/atoms/RankTag';
 import { FieldEditor } from '@/components/molecules/FieldEditor';
 import { useMemo, useState } from 'react';
 import { Toast } from '@/components/molecules/Toast';
@@ -122,7 +123,7 @@ function Panel({ rec, id, ids, onChange, onClose }: { rec: Rec; id: string; ids:
           }} />
       ) : null}
       {toast2 ? <Toast message={toast2.text} open autoClose onUndo={() => { toast2.undo(); setToast2(null); }} onClose={() => setToast2(null)} /> : null}
-      {menu ? <FieldEditor type="single" anchor={menu.anchor} label={menu.field === 'status' ? 'Status' : 'Ranks'} options={menu.field === 'status' ? STATUSES : RANKS} search={menu.field === 'status' ? undefined : false} value={lead[menu.field] || null} onCancel={() => setMenu(null)} onSave={(v) => { setMenu(null); pick(String(v ?? '')); }} /> : null}
+      {menu ? <FieldEditor type="single" anchor={menu.anchor} label={menu.field === 'status' ? 'Status' : 'Ranks'} options={menu.field === 'status' ? STATUSES : RANKS} search={menu.field === 'status' ? undefined : false} renderOption={menu.field === 'rank' ? (o: string) => <RankTag value={o as 'Hot' | 'Warm' | 'Cold'} /> : undefined} value={lead[menu.field] || null} onCancel={() => setMenu(null)} onSave={(v) => { setMenu(null); pick(String(v ?? '')); }} /> : null}
       {copy.toast}
       {toast ? <Toast message={toast.message} open autoClose onUndo={() => { setLead(toast.undo); sync(toast.undo); setToast(null); }} onClose={() => setToast(null)} /> : null}
     </>

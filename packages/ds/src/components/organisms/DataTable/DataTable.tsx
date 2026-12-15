@@ -117,6 +117,8 @@ export interface DataTableProps<R extends TableRow = TableRow> {
   onClearSearch?: () => void;
   /** Tags of filters set outside the column headers (the Filter panel); shown with the column filters' tags. */
   extraChips?: FilterChipData[];
+  /** Rows the host's own filters keep (the Filter panel fields with no column); applied before the column filters. */
+  rowFilter?: (row: R) => boolean;
   /** Remove an `extraChips` tag. */
   onRemoveChip?: (id: string) => void;
   /** Clear Selection / Clear filters pressed. Column filters are cleared by the table itself; this also lets the host clear its own. */
@@ -152,7 +154,7 @@ export function DataTable<R extends TableRow = TableRow>({
   sort: sortProp, onSortChange, filters: filtersProp, onFiltersChange, selection: selProp, onSelectionChange,
   groupBy: groupProp, onGroupByChange, collapsedGroups: colProp, onCollapsedGroupsChange, page: pageProp, onPageChange, pageSize: sizeProp, onPageSizeChange,
   openRowId: openProp, onOpenRowChange, columnWidths: wProp, onColumnWidthsChange, onRowClick, onViewRows, renderSubRows, loading = false, query = '', onClearSearch,
-  extraChips = [], onRemoveChip, onClearFilters, bulkBar, bulkTable, pager = true, today, onColumnFilterOpen,
+  extraChips = [], rowFilter, onRemoveChip, onClearFilters, bulkBar, bulkTable, pager = true, today, onColumnFilterOpen,
 }: DataTableProps<R>) {
   const [sort, setSort] = useControl<TableSort>(sortProp, { key: null, dir: 1 }, onSortChange);
   const [filters, setFilters] = useControl<TableFilters>(filtersProp, {}, onFiltersChange);
@@ -181,8 +183,9 @@ export function DataTable<R extends TableRow = TableRow>({
   // column filters
   const filtered = useMemo(() => {
     const act = Object.entries(filters).filter(([, v]) => v && v.length);
-    if (!act.length) return rows;
-    return rows.filter((r) => act.every(([fk, set]) => {
+    const base = rowFilter ? rows.filter(rowFilter) : rows;
+    if (!act.length) return base;
+    return base.filter((r) => act.every(([fk, set]) => {
       const kind = fk[0] === '@' || fk[0] === '#' ? fk[0] : '';
       const c = colOf(kind ? fk.slice(1) : fk);
       if (!c) return true;
@@ -199,7 +202,7 @@ export function DataTable<R extends TableRow = TableRow>({
       return ok.length ? ok.some((v) => set.includes(v)) : set.includes('__none');
     }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rows, filters, columns, T]);
+  }, [rows, filters, columns, T, rowFilter]);
 
   // sort
   const sorted = useMemo(() => {
@@ -328,7 +331,7 @@ export function DataTable<R extends TableRow = TableRow>({
 
   // filter tags
   const chips: FilterChipData[] = [
-    ...Object.entries(filters).filter(([, v]) => v.length).map(([k, v]) => {
+    ...Object.entries(filters).filter(([k, v]) => v.length && !k.startsWith('x:') /* `x:` = Filter panel fields with no column: the host sends their tags in `extraChips` */).map(([k, v]) => {
       const c = colOf(k.replace(/^[@#]/, ''));
       const l = c ? columnTitle(c) : k.replace(/^[@#]/, '');
       return { id: k, label: k[0] === '#' ? `${l} · notes` : l, values: v.map((x) => (x === '__none' ? (k[0] === '@' ? 'No date' : 'None') : k[0] === '@' ? dateFilterLabel(x) : x)) };

@@ -1,3 +1,4 @@
+import { RankTag } from '@/components/atoms/RankTag';
 import { FieldEditor } from '@/components/molecules/FieldEditor';
 import { useEffect, useMemo, useState } from 'react';
 import { SideProfile } from '@/components/organisms/SideProfile';
@@ -100,7 +101,7 @@ function Panel({ rec, id, ids, onChange, onClose }: { rec: Rec; id: string; ids:
         <FieldEditor type="dd" anchor={dd.el} label={d.label} options={d.opts} search={false} value={cur ?? ''} onCancel={() => setDd(null)}
           onSave={(x) => { setDd(null); const v = String(x ?? ''); if (v === (cur ?? '')) return; const prev = editPax(h.program, id, { [d.key]: v }); setDdToast({ text: `${d.label} updated`, undo: () => restorePax(h.program, id, prev) }); }} />); })() : null}
       {ddToast ? <Toast message={ddToast.text} open autoClose onUndo={() => { ddToast.undo(); setDdToast(null); }} onClose={() => setDdToast(null)} /> : null}
-      {leadMenu && leadOf ? <FieldEditor type="single" anchor={leadMenu.el} label={leadMenu.field === 'status' ? 'Status' : 'Ranks'} options={leadMenu.field === 'status' ? LEAD_STATUSES : LEAD_RANKS} search={leadMenu.field === 'status' ? undefined : false} value={leadOf[leadMenu.field] || null} onCancel={() => setLeadMenu(null)} onSave={(v) => { setLeadMenu(null); setLeadField(leadMenu.field, String(v ?? '')); }} /> : null}
+      {leadMenu && leadOf ? <FieldEditor type="single" anchor={leadMenu.el} label={leadMenu.field === 'status' ? 'Status' : 'Ranks'} options={leadMenu.field === 'status' ? LEAD_STATUSES : LEAD_RANKS} search={leadMenu.field === 'status' ? undefined : false} renderOption={leadMenu.field === 'rank' ? (o: string) => <RankTag value={o as 'Hot' | 'Warm' | 'Cold'} /> : undefined} value={leadOf[leadMenu.field] || null} onCancel={() => setLeadMenu(null)} onSave={(v) => { setLeadMenu(null); setLeadField(leadMenu.field, String(v ?? '')); }} /> : null}
       {app.ui}
       {fu.ui}
       {asg.toast}

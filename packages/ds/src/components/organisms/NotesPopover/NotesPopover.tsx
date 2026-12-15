@@ -157,7 +157,7 @@ export function NotesPopover({
           </span>
         </div>
         <div className={clsx('px-4', big && 'pt-4')}>
-          <NoteEditor key={editor} compact label="Write a note" placeholder="Write a note… (⌘↵ to save)" value={html} onInput={setHtml} />
+          <NoteEditor key={editor} compact autoFocus label="Write a note" placeholder="Write a note… (⌘↵ to save)" value={html} onInput={setHtml} />
           <button type="button" className="btn btn-p h-10 w-full justify-center !text-sm whitespace-nowrap mt-2" onClick={save}>{fu && !interview ? 'Save note + follow-up' : 'Save note'}</button>
           {interview ? null : (
             <>

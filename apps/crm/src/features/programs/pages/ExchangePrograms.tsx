@@ -12,6 +12,7 @@ import { useRecordControls, type RecordControlsSpec } from '@crm/shared/table/us
 import { DeletedToast, useRowOps } from '@crm/shared/table/fc';
 import { useColumnSettings } from '@crm/shared/table/useColumnSettings';
 import { toast } from '@crm/shared/toast/toast';
+import { isoOfText } from '@crm/shared/table/cells';
 import { resetWizard } from '@crm/shared/wizard/wizardStore';
 
 /** Prototype `filterFields('programs')` / `grpList('programs')`. */
@@ -28,7 +29,7 @@ export const Default = () => {
   const ops = useRowOps<ProgramRow>('sample__programs');
   const [gone, setGone] = useState<{ name: string; undo: () => void } | null>(null);
   const [query, setQuery] = useState('');
-  const columns = useMemo(() => PROGRAM_COLUMNS.map((c) => (c.key === 'act' ? {
+  const columns = useMemo(() => PROGRAM_COLUMNS.map((c) => (c.key === 'start' || c.key === 'deadline' ? { ...c, filter: { kind: 'date' as const, date: (r: ProgramRow) => isoOfText(String(r[c.key as 'start' | 'deadline'] ?? '')) } } /* prototype: Start Date / Deadline filter by date presets */ : c.key === 'act' ? {
     ...c,
     render: (r: ProgramRow) => (
       <span onClick={(e) => e.stopPropagation()}>

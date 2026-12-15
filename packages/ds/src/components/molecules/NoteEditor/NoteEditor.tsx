@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { clsx } from 'clsx';
 
 export interface NoteEditorProps {
@@ -15,14 +15,21 @@ export interface NoteEditorProps {
   /** Asks for the link address (the prototype uses `prompt`). Return `null` to skip. Default: `window.prompt('Link URL')`. */
   askLink?: () => string | null;
   className?: string;
+  /** Focus the editable area on mount, caret at the end (prototype `notePop` focuses the composer on every draw). */
+  autoFocus?: boolean;
 }
 
 const CMDS: [string, string, string][] = [['bold', 'B', 'font-bold'], ['italic', 'I', 'italic'], ['insertUnorderedList', '•≡', ''], ['createLink', '🔗', '']];
 
 /** Note composer (`.ne-box`): small toolbar (bold, italic, bullets, link) over an editable area; the border turns primary on focus. */
-export function NoteEditor({ placeholder = 'Start typing…', label = 'Note', value = '', onInput, compact, askLink, className }: NoteEditorProps) {
+export function NoteEditor({ placeholder = 'Start typing…', label = 'Note', value = '', onInput, compact, askLink, className, autoFocus }: NoteEditorProps) {
   const ed = useRef<HTMLDivElement>(null);
   const init = useRef(value);
+  useEffect(() => {
+    const el = ed.current; if (!autoFocus || !el) return;
+    el.focus({ preventScroll: true });
+    const r = document.createRange(); r.selectNodeContents(el); r.collapse(false); const sel = window.getSelection(); sel?.removeAllRanges(); sel?.addRange(r);
+  }, [autoFocus]);
   return (
     <div className={clsx('ne-box', compact && 'np-box', className)}>
       <div className="ne-tb">

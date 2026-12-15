@@ -13,11 +13,9 @@ import { profileHash } from './profileTab';
 import { usePaxRecord, requestStatus, slugOf } from '@crm/shared/status/paxStatus';
 import type { ProgramRecord } from '@crm/shared/status/useStatusFlow';
 import { useResource, type ResourceKey } from '@crm/data';
-import { PickerPopover } from '@/components/molecules/PickerPopover';
 import { Toast } from '@/components/molecules/Toast';
-import { Icon } from '@/components/atoms/Icon';
 import { editPax, restorePax, usePaxEdits, DD_FIELDS } from '@crm/shared/status/paxEdits';
-import { DropdownMenu } from '@/components/molecules/DropdownMenu';
+import { ScheduleAppointmentDrawer } from '@/components/organisms/ScheduleAppointmentDrawer';
 import { useQueryClient } from '@tanstack/react-query';
 import { resourceKey } from '@crm/data';
 import { toast } from '@crm/shared/toast/toast';
@@ -95,14 +93,14 @@ function Panel({ rec, id, ids, onChange, onClose }: { rec: Rec; id: string; ids:
       {chat ? <PeekChat id={id} name={h.name} assigned={h.assigned || undefined} onClose={() => setChat(false)} /> : null}
       {ageEl ? <FieldEditor type="date" label="Age" age hint="Date of birth" anchor={ageEl} value={String(ed?.dob ?? (rec.c as { dob?: string }).dob ?? '')} onCancel={() => setAgeEl(null)}
         onSave={(v) => { setAgeEl(null); const prev = editPax(h.program, id, { dob: String(v ?? '') }); setDdToast({ text: 'Age updated', undo: () => restorePax(h.program, id, prev) }); }} /> : null}
-      {scrEl ? <FieldEditor type="date" label="Screening Interviews" anchor={scrEl} value={String(ed?.screen ?? rec.c.screening?.date ?? '')} onCancel={() => setScrEl(null)}
-        onSave={(v) => { setScrEl(null); const prev = editPax(h.program, id, { screen: String(v ?? '') }); setDdToast({ text: 'Screening Interviews updated', undo: () => restorePax(h.program, id, prev) }); }} /> : null}
+      {scrEl ? (() => { const has = !!(ed?.screen ?? rec.c.screening?.date); return (
+        <ScheduleAppointmentDrawer open title={has ? 'Reschedule screening interview' : 'Schedule screening interview'} submitLabel={has ? 'Save' : 'Schedule'} values={{ date: /^\d{4}-/.test(String(ed?.screen ?? '')) ? String(ed?.screen) : '' }} onClose={() => setScrEl(null)}
+          onSubmit={(v) => { setScrEl(null); const prev = editPax(h.program, id, { screen: v.date }); setDdToast({ text: has ? 'Screening interview updated' : 'Screening interview scheduled', undo: () => restorePax(h.program, id, prev) }); }} />); })() /* prototype `fcOpen` screen → `siDlg`: the screening interview is an appointment */ : null}
       {dd ? (() => { const d = DD_FIELDS[dd.f]; const cur = (ed?.[d.key] ?? rec.c[d.key === 'gender' ? 'gender' : 'english']) as string | undefined; return (
-        <PickerPopover anchor={dd.el} onClose={() => setDd(null)}
-          items={d.opts.map((o) => ({ value: o, content: <><span className="flex-1 truncate">{o}</span>{cur === o ? <Icon name="v:tickCircle" size={16} color="var(--c-primary-1000)" /> : null}</> }))}
-          onPick={(v) => { const prev = editPax(h.program, id, { [d.key]: v }); setDdToast({ text: `${d.label} updated`, undo: () => restorePax(h.program, id, prev) }); setDd(null); }} />); })() : null}
+        <FieldEditor type="dd" anchor={dd.el} label={d.label} options={d.opts} search={false} value={cur ?? ''} onCancel={() => setDd(null)}
+          onSave={(x) => { setDd(null); const v = String(x ?? ''); if (v === (cur ?? '')) return; const prev = editPax(h.program, id, { [d.key]: v }); setDdToast({ text: `${d.label} updated`, undo: () => restorePax(h.program, id, prev) }); }} />); })() : null}
       {ddToast ? <Toast message={ddToast.text} open autoClose onUndo={() => { ddToast.undo(); setDdToast(null); }} onClose={() => setDdToast(null)} /> : null}
-      {leadMenu && leadOf ? <DropdownMenu open anchor={leadMenu.el} items={leadMenu.field === 'status' ? LEAD_STATUSES : LEAD_RANKS} current={leadOf[leadMenu.field]} field={leadMenu.field} onClose={() => setLeadMenu(null)} onPick={(v) => { setLeadMenu(null); setLeadField(leadMenu.field, v); }} /> : null}
+      {leadMenu && leadOf ? <FieldEditor type="single" anchor={leadMenu.el} label={leadMenu.field === 'status' ? 'Status' : 'Ranks'} options={leadMenu.field === 'status' ? LEAD_STATUSES : LEAD_RANKS} search={leadMenu.field === 'status' ? undefined : false} value={leadOf[leadMenu.field] || null} onCancel={() => setLeadMenu(null)} onSave={(v) => { setLeadMenu(null); setLeadField(leadMenu.field, String(v ?? '')); }} /> : null}
       {app.ui}
       {fu.ui}
       {asg.toast}

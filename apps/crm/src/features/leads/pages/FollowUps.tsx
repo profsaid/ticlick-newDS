@@ -69,7 +69,8 @@ const FU_FC: Partial<Record<string, FcSpec<FollowFull>>> = {
 /** Columns of the tab: Resolved has no Follow-up Status and ends with Resolved By and Resolved At (prototype `pgFollow`). */
 function columnsFor(tab: Tab, act?: (r: FollowFull) => ReactNode): DataTableColumn<FollowFull>[] {
   const base = (FOLLOWUP_COLUMNS as unknown as DataTableColumn<FollowFull>[]).map((c) =>
-    c.key === 'fdate' || c.key === 'created' || c.key === 'upd' ? { ...c, sortValue: (r: FollowFull) => isoOf(String(r[c.key as 'fdate' | 'created' | 'upd'])), filter: { kind: 'date' as const, date: (r: FollowFull) => isoOfText(String(r[c.key as 'fdate' | 'created' | 'upd'])) } }
+    c.key === 'mn' ? { ...c, filter: { kind: 'notes' as const, dates: () => [] as string[], count: (r: FollowFull) => Number((r as unknown as { mn?: number }).mn ?? 0) } } /* prototype: Meetings Note filters by dates and number of notes */
+    : c.key === 'fdate' || c.key === 'created' || c.key === 'upd' ? { ...c, sortValue: (r: FollowFull) => isoOf(String(r[c.key as 'fdate' | 'created' | 'upd'])), filter: { kind: 'date' as const, date: (r: FollowFull) => isoOfText(String(r[c.key as 'fdate' | 'created' | 'upd'])) } }
     : c.key === 'lbl' ? { ...c, filter: { kind: 'choice' as const, values: (r: FollowFull) => r.labels } }
     : c.key === 'ln' ? { ...c, filter: { kind: 'notes' as const, dates: (r: FollowFull) => (r.lnLatest ? [r.lnLatest.at] : []), count: (r: FollowFull) => r.ln } } : c);
   const wired = wireFc('followups', base, FU_FC, 'followups').map((c) => (c.key === 'act' && act ? { ...c, render: act }
@@ -114,7 +115,7 @@ const Page = ({ first = 'Unresolved' }: { first?: Tab }) => {
             : { ...x, resolved: true, resolvedBy: 'Mohamed Saeed', resolvedAt: `${now.getDate()} ${MONTHS[now.getMonth()]} ${now.getFullYear()}`, resolvedAtIso: iso }));
           setSmall({ text: r.resolved ? `Follow-up for ${r.name} reopened` : `Follow-up for ${r.name} resolved`, undo });
         }}
-        onView={() => setPeek(String(r.id))}
+        onView={() => { location.hash = `#lead/${encodeURIComponent(String(r.id))}`; } /* prototype: View opens the lead's full profile */}
         onDelete={() => { const undo = ops.remove(String(r.id)); setGone({ name: r.name, undo }); }} />
     </span>
   ), [ops]); // eslint-disable-line react-hooks/exhaustive-deps

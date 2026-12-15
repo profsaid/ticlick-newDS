@@ -314,13 +314,15 @@ export function DataTable<R extends TableRow = TableRow>({
       );
     }
     const cnt = new Map<string, number>();
+    const fixed = f && f.kind === 'choice' && f.options ? f.options : null;
+    fixed?.forEach((v) => cnt.set(v, 0));
     rows.forEach((r) => {
       const vals = f && f.kind === 'choice' && f.values ? (f.values as (x: R) => string[])(r) : [cellOf(popCol, r)];
       const ok = vals.filter((v) => v && v !== '—');
       if (!ok.length) cnt.set('__none', (cnt.get('__none') ?? 0) + 1);
       ok.forEach((v) => cnt.set(v, (cnt.get(v) ?? 0) + 1));
     });
-    const options: ColumnFilterOption[] = [...cnt].filter(([v]) => v !== '__none').sort((a, b) => b[1] - a[1]).slice(0, 200).map(([value, count]) => ({ value, count }));
+    const options: ColumnFilterOption[] = [...cnt].filter(([v]) => v !== '__none').sort((a, b) => (fixed ? 0 : b[1] - a[1])).slice(0, 200).map(([value, count]) => ({ value, count }));
     return <ColumnFilterPopover title={title} anchor={pop.anchor} onClose={close} options={options} noneCount={cnt.get('__none') ?? 0} selected={filters[popCol.key] ?? []} onSelectedChange={(v) => setFilter(popCol.key, v)} />;
   })();
 

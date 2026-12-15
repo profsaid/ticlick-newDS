@@ -11,7 +11,7 @@ import { PlacementCell, PLACEMENTS, type PlacementState } from '@/components/mol
 import { ApplicationStatusCell, APPLICATION_STATUSES, type ApplicationStatus } from '@/components/molecules/ApplicationStatusCell';
 import { DropdownMenu } from '@/components/molecules/DropdownMenu';
 import { ProgramDatesCell, type DatesState } from '@/components/molecules/ProgramDatesCell';
-import { DatesLogPopover } from '@/components/molecules/DatesLogPopover';
+import { DatesLogPopover, type DatesLogEntry } from '@/components/molecules/DatesLogPopover';
 import { FlightCell, FLIGHT_DEF, type Flight, type FlightKind } from '@/components/molecules/FlightCell';
 import { AppointmentCell, type AppointmentState } from '@/components/organisms/DataTable/cells/AppointmentCell';
 import { NameCell, EmailCell, PhoneCell, AssigneeCell, PartnerCell, LabelsCell, NotesCell, StageCell, ActionsCell, CountryCell, SchoolCell } from '@/components/organisms/DataTable/cells';
@@ -24,7 +24,6 @@ import { SaTogCell } from './SaTogCell';
 import { usePaxRecord, requestStatus, slugOf } from '@crm/shared/status/paxStatus';
 import { createContext, useContext, useState } from 'react';
 import { Avatar } from '@/components/atoms/Avatar';
-import { PickerPopover } from '@/components/molecules/PickerPopover';
 import { Toast } from '@/components/molecules/Toast';
 import { editPax, restorePax, usePaxEdits, EMPLOYEES, DD_FIELDS } from '@crm/shared/status/paxEdits';
 import { useProgram } from '@crm/shared/program/useProgram';
@@ -43,6 +42,8 @@ import { PhoneEditor } from '@/components/molecules/PhoneEditor';
 import { useResource, type ResourceKey } from '@crm/data';
 import { FitList } from '@/components/organisms/DataTable/FitList';
 import type { DataTableColumn, TableRow } from '@/components/organisms/DataTable';
+/** Admin name in logs (prototype `ADMIN_NAME`). */
+const ADMIN = 'Saeed Gamal';
 
 /** One cell of a page table, as extracted from the prototype page by `fixtures/extract.py`. */
 export type CellDesc = { k: string; [key: string]: any }; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -83,10 +84,11 @@ function PickCell({ kind, value, id }: { kind: 'assigned' | 'partner'; value: st
     <>
       {kind === 'assigned' ? <AssigneeCell value={cur || null} onOpen={onOpen} /> : <PartnerCell value={cur || null} onOpen={onOpen} />}
       {anchor ? (
-        <PickerPopover anchor={anchor} search={kind === 'assigned' ? 'Search employees…' : 'Search partners…'} onClose={() => setAnchor(null)}
-          items={opts.map((o) => ({ value: o, content: <>{kind === 'assigned' ? <Avatar name={o} size={22} /> : <span className="w-5 h-5 rounded-md bg-secondary-1000 text-grey-1000 text-[9px] font-semibold inline-flex items-center justify-center">{o.split(' ').map((x) => x[0]).slice(0, 2).join('')}</span>}<span className="flex-1 truncate">{o}</span>{cur === o ? <Icon name="v:tickCircle" size={16} color="var(--c-primary-1000)" /> : null}</> }))}
-          footer={cur ? { label: 'Clear Selection', value: '' } : undefined}
-          onPick={(v) => { const prev = editPax(program, id, { [kind]: v }); setMsg({ text: v ? (kind === 'assigned' ? `Assigned to ${v}` : `Partner set to ${v}`) : (kind === 'assigned' ? 'Unassigned' : 'Partner removed'), undo: () => restorePax(program, id, prev) }); setAnchor(null); }} />
+        <FieldEditor type="single" anchor={anchor} label={kind === 'assigned' ? 'Assigned to' : 'Partner'} options={opts} value={cur || null} search searchPlaceholder={kind === 'assigned' ? 'Search employees…' : 'Search partners…'}
+          noneLabel={kind === 'assigned' ? 'Unassigned' : undefined}
+          renderOption={(o) => <>{kind === 'assigned' ? <Avatar name={o} size={22} /> : <span className="w-5 h-5 rounded-md bg-secondary-1000 text-grey-1000 text-[9px] font-semibold inline-flex items-center justify-center">{o.split(' ').map((x) => x[0]).slice(0, 2).join('')}</span>}<span className="flex-1 text-left truncate">{o}</span></>}
+          onCancel={() => setAnchor(null)}
+          onSave={(x) => { setAnchor(null); const v = String(x ?? ''); if (v === (cur || '')) return; const prev = editPax(program, id, { [kind]: v }); setMsg({ text: v ? (kind === 'assigned' ? `Assigned to ${v}` : `Partner set to ${v}`) : (kind === 'assigned' ? 'Unassigned' : 'Partner removed'), undo: () => restorePax(program, id, prev) }); }} />
       ) : null}
       {msg ? <Toast message={msg.text} open autoClose onUndo={() => { msg.undo(); setMsg(null); }} onClose={() => setMsg(null)} /> : null}
     </>
@@ -122,9 +124,8 @@ function DdCell({ f, id, value, render, cls }: { f: 'gender' | 'eng'; id: string
     <>
       <EditableField type="dd" label={d.label} value={cur} render={e === undefined ? render : undefined} cls={cls} editing={!!anchor} onOpen={(el) => setAnchor(el)} />
       {anchor ? (
-        <PickerPopover anchor={anchor} onClose={() => setAnchor(null)}
-          items={d.opts.map((o) => ({ value: o, content: <><span className="flex-1 truncate">{o}</span>{cur === o ? <Icon name="v:tickCircle" size={16} color="var(--c-primary-1000)" /> : null}</> }))}
-          onPick={(v) => { const prev = editPax(program, id, { [d.key]: v }); setMsg({ text: `${d.label} updated`, undo: () => restorePax(program, id, prev) }); setAnchor(null); }} />
+        <FieldEditor type="single" anchor={anchor} label={d.label} options={d.opts} value={cur || null} optionClass={cls} onCancel={() => setAnchor(null)}
+          onSave={(x) => { setAnchor(null); const v = String(x ?? ''); if (v === (cur || '')) return; const prev = editPax(program, id, { [d.key]: v }); setMsg({ text: `${d.label} updated`, undo: () => restorePax(program, id, prev) }); }} />
       ) : null}
       {msg ? <Toast message={msg.text} open autoClose onUndo={() => { msg.undo(); setMsg(null); }} onClose={() => setMsg(null)} /> : null}
     </>
@@ -267,18 +268,25 @@ function DatesLive({ id, name, start, end, state, why }: { id: string; name: str
   const e = useRecEdits(scope)[id] as { start?: string; end?: string; state?: DatesState; why?: string } | undefined;
   const cur = { start: e?.start ?? start, end: e?.end ?? end, state: e?.state ?? state, why: e && 'why' in e ? e.why : why };
   const [el, setEl] = useState<HTMLElement | null>(null);
-  const set = (v: Partial<typeof cur>, msg: string) => {
+  /* history (prototype `dlogOf`): the participant set the dates, the admin approved / rejected them */
+  const n = Number(id.replace(/\D/g, '')) || 0;
+  const day = (k: number) => { const d = new Date(); d.setDate(d.getDate() + k); return d.toISOString().slice(0, 10); };
+  const has = !!start && start !== '—';
+  const log0: DatesLogEntry[] = !has ? [] : [{ who: name, act: 'set the dates', det: `${start} – ${end}`, at: day(-((n % 20) + 10)) },
+    ...(state === 'Approved' ? [{ who: ADMIN, adm: true, act: 'approved the dates', at: day(-((n % 10) + 2)) }] : state === 'Rejected' ? [{ who: ADMIN, adm: true, act: 'rejected the dates', det: `Reason: ${why || '—'}`, at: day(-((n % 10) + 2)) }] : [])];
+  const log = (e as { log?: DatesLogEntry[] } | undefined)?.log ?? log0;
+  const set = (v: Partial<typeof cur>, msg: string, line: DatesLogEntry) => {
     setEl(null);
-    const u = Object.entries(v).map(([k, x]) => editRec(scope, id, k, x));
+    const u = [...Object.entries(v).map(([k, x]) => editRec(scope, id, k, x)), editRec(scope, id, 'log', [...log, line])];
     toast(`${msg} · ${name}`, () => u.reverse().forEach((f) => f()));
   };
   return (
     <span onClick={(ev) => ev.stopPropagation()}>
       <ProgramDatesCell start={cur.start} end={cur.end} state={cur.state} why={cur.why} open={!!el} onClick={(ev) => setEl(el ? null : ev.currentTarget)} />
-      {el ? <DatesLogPopover anchor={el} name={name} start={cur.start} end={cur.end} state={cur.state} onClose={() => setEl(null)}
-        onApprove={() => set({ state: 'Approved', why: undefined }, 'Dates approved')}
-        onReject={(reason) => set({ state: 'Rejected', why: reason }, 'Dates rejected')}
-        onSave={(s1, e1) => { const had = !!cur.start && cur.start !== '—'; set({ start: dtFmt(s1), end: dtFmt(e1), state: 'Approved', why: undefined }, had ? 'Dates changed' : 'Dates added'); }} /> : null}
+      {el ? <DatesLogPopover anchor={el} name={name} start={cur.start} end={cur.end} state={cur.state} log={log} onClose={() => setEl(null)}
+        onApprove={() => set({ state: 'Approved', why: undefined }, 'Dates approved', { who: ADMIN, adm: true, act: 'approved the dates', at: day(0) })}
+        onReject={(reason) => set({ state: 'Rejected', why: reason }, 'Dates rejected', { who: ADMIN, adm: true, act: 'rejected the dates', det: `Reason: ${reason}`, at: day(0) })}
+        onSave={(s1, e1) => { const had = !!cur.start && cur.start !== '—'; const nw = `${dtFmt(s1)} – ${dtFmt(e1)}`; set({ start: dtFmt(s1), end: dtFmt(e1), state: 'Approved', why: undefined }, had ? 'Dates changed' : 'Dates added', had ? { who: ADMIN, adm: true, act: 'edited the dates', det: `${cur.start} – ${cur.end}  →  ${nw}`, at: day(0) } : { who: ADMIN, adm: true, act: 'added the dates', det: nw, at: day(0) }); }} /> : null}
     </span>
   );
 }
@@ -535,6 +543,8 @@ const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct
 /** ISO date (`2026-11-28`) of a cell text that starts with a date (`28 Nov 2026`, `30 May 2027 · 6:00 AM`), or `''`. */
 export const isoOfText = (t: string): string => {
   if (/^\d{4}-\d{2}-\d{2}$/.test(t.trim())) return t.trim();
+  const us = /^(\w{3}) (\d{1,2}), (\d{4})/.exec(t.trim()) /* `Sep 03, 2026` */;
+  if (us && MON.includes(us[1])) return `${us[3]}-${String(MON.indexOf(us[1]) + 1).padStart(2, '0')}-${us[2].padStart(2, '0')}`;
   const m = /^(\d{1,2}) (\w{3,4}) (\d{4})/.exec(t.trim());
   const mon = m ? MON.indexOf(m[2].slice(0, 3)) + 1 : 0;
   return m && mon ? `${m[3]}-${String(mon).padStart(2, '0')}-${m[1].padStart(2, '0')}` : '';
@@ -549,6 +559,7 @@ export function cellText(x: CellDesc | undefined): string {
     case 'flight': return String(x.fl?.date ?? '');
     case 'fc': { const v = x.v === '—' ? '' : String(x.v ?? ''); return x.fc === 'assigned' || x.fc === 'partner' ? v.replace(/^[A-Z]{1,2}\s/, '') : v; }
     case 'pax': case 'who': return String(x.name ?? '');
+    case 'fit': return (x.items as string[] | undefined ?? []).join(', ');
     default: return String(x.t ?? x.name ?? x.a ?? x.v ?? x.names ?? '');
   }
 }
@@ -557,7 +568,7 @@ export function fixtureColumns(f: TableFixture): DataTableColumn<FixtureTableRow
   return f.cols.map((c, i) => {
     const act = c.label === 'Actions';
     const sample = f.rows.slice(0, 40).map((r) => cellText(r.cells[i])).filter(Boolean);
-    const isDate = !act && i > 0 && sample.length > 0 && sample.every((t) => !!isoOfText(t));
+    const isDate = !act && i > 0 && sample.length > 0 && sample.filter((t) => !!isoOfText(t)).length >= sample.length * 0.8 /* a few "Add dates" cells keep the date filter */;
     const isNotes = !act && f.rows[0]?.cells[i]?.k === 'notes';
     return {
       key: act ? 'act' : `c${i}`,
@@ -566,7 +577,7 @@ export function fixtureColumns(f: TableFixture): DataTableColumn<FixtureTableRow
       icon: colIcon(c),
       width: c.w,
       sortable: c.sort,
-      filter: i === 0 ? false : isDate ? { kind: 'date', date: (r: FixtureTableRow) => isoOfText(cellText(r.cells[i])) }
+      filter: i === 0 ? false : f.rows[0]?.cells[i]?.k === 'fc' && f.rows[0]?.cells[i]?.fc === 'age' ? { kind: 'date', date: (r: FixtureTableRow) => { const a = parseInt(String(r.cells[i]?.v ?? ''), 10); return a ? `${new Date().getFullYear() - a}-06-15` : ''; } /* prototype: Age filters by the date of birth (`dv: dob`) */ } : f.rows[0]?.cells[i]?.k === 'app' ? { kind: 'choice', options: APPLICATION_STATUSES } : isDate ? { kind: 'date', date: (r: FixtureTableRow) => isoOfText(cellText(r.cells[i])) }
         : isNotes ? { kind: 'notes', dates: () => [], count: (r: FixtureTableRow) => parseInt(String(r.cells[i]?.t ?? '0'), 10) || 0 } : undefined,
       render: (r: FixtureTableRow) => renderCell(r.cells[i], r),
       text: (r: FixtureTableRow) => cellText(r.cells[i]),

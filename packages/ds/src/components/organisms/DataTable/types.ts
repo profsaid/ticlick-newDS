@@ -26,7 +26,7 @@ export type TableFilters = Record<string, string[]>;
 
 /** How a column filters. `choice` = list of the values in the column · `date` = date presets · `notes` = date presets and Number of notes. */
 export type ColumnFilterSpec<R = never> =
-  | { kind: 'choice'; /** Values of one row (default: the cell text). Several values put the row under each one. */ values?: (row: R) => string[] }
+  | { kind: 'choice'; /** Values of one row (default: the cell text). Several values put the row under each one. */ values?: (row: R) => string[]; /** Every value, in this order, even when no row has it (prototype `fspec.vals`): the list is not sorted by count. */ options?: readonly string[] }
   | { kind: 'date'; /** ISO date (`2026-11-28`) of a row, or `''` for none. */ date: (row: R) => string }
   | { kind: 'notes'; /** ISO dates of the notes of a row. */ dates: (row: R) => string[]; /** Number of notes of a row. */ count: (row: R) => number };
 

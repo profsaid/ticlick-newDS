@@ -10,7 +10,6 @@ import { useNotes } from '@crm/shared/table/notes';
 import { toast as showToast } from '@crm/shared/toast/toast';
 import { FieldEditor } from '@/components/molecules/FieldEditor';
 import { useMemo, useState } from 'react';
-import { DropdownMenu } from '@/components/molecules/DropdownMenu';
 import { Toast } from '@/components/molecules/Toast';
 import { SideProfile } from '@/components/organisms/SideProfile';
 import { leadCards, type LeadCardsData } from '@/components/organisms/SideProfile/sections';
@@ -112,7 +111,7 @@ function Panel({ rec, id, ids, onChange, onClose }: { rec: Rec; id: string; ids:
         <FieldEditor anchor={ed.anchor} onCancel={() => setEd(null)}
           {...(ed.f === 'age' ? { type: 'date' as const, label: 'Age', age: true, hint: 'Date of birth', value: String((c as { dob?: string }).dob ?? '') }
             : ed.f === 'gender' ? { type: 'dd' as const, label: 'Gender', options: ['Male', 'Female'], search: false, value: String((c as { gender?: string }).gender ?? '') }
-              : { type: 'dd' as const, label: 'English Level', options: ['Beginner', 'Intermediate', 'Advanced', 'Upper intermediate'], search: false, value: String((c as { english?: string }).english ?? '') })}
+              : { type: 'dd' as const, label: 'English Level', options: ['Beginner', 'Lower intermediate', 'Intermediate', 'Upper intermediate', 'Advanced'], search: false, value: String((c as { english?: string }).english ?? '') })}
           onSave={(v) => {
             const f = ed.f; setEd(null);
             const key = f === 'age' ? 'dob' : f === 'gender' ? 'gender' : 'english';
@@ -123,7 +122,7 @@ function Panel({ rec, id, ids, onChange, onClose }: { rec: Rec; id: string; ids:
           }} />
       ) : null}
       {toast2 ? <Toast message={toast2.text} open autoClose onUndo={() => { toast2.undo(); setToast2(null); }} onClose={() => setToast2(null)} /> : null}
-      {menu ? <DropdownMenu open anchor={menu.anchor} items={menu.field === 'status' ? STATUSES : RANKS} current={lead[menu.field]} field={menu.field === 'status' ? 'status' : 'rank'} onPick={pick} onClose={() => setMenu(null)} /> : null}
+      {menu ? <FieldEditor type="single" anchor={menu.anchor} label={menu.field === 'status' ? 'Status' : 'Ranks'} options={menu.field === 'status' ? STATUSES : RANKS} search={menu.field === 'status' ? undefined : false} value={lead[menu.field] || null} onCancel={() => setMenu(null)} onSave={(v) => { setMenu(null); pick(String(v ?? '')); }} /> : null}
       {copy.toast}
       {toast ? <Toast message={toast.message} open autoClose onUndo={() => { setLead(toast.undo); sync(toast.undo); setToast(null); }} onClose={() => setToast(null)} /> : null}
     </>

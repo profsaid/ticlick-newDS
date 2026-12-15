@@ -165,7 +165,7 @@ function AgeCell({ id, value }: { id: string; value: string }) {
   return (
     <>
       <EditableField type="date" label="Age" value={shown} render={shown ? () => <span className="tnum">{shown}</span> : undefined} editing={!!anchor} onOpen={(el) => setAnchor(el)} />
-      {anchor ? <FieldEditor type="date" label="Age" value={dob ?? ''} age hint="Date of birth" anchor={anchor} onSave={(x) => save(String(x ?? ''))} onCancel={() => setAnchor(null)} /> : null}
+      {anchor ? <FieldEditor type="date" label="Age" value={dob ?? (/^\d+$/.test(value) ? `${new Date().getFullYear() - Number(value)}-01-01` : '')} age hint="Date of birth" anchor={anchor} onSave={(x) => save(String(x ?? ''))} onCancel={() => setAnchor(null)} /> : null}
       {msg ? <Toast message={msg.text} open autoClose onUndo={() => { msg.undo(); setMsg(null); }} onClose={() => setMsg(null)} /> : null}
     </>
   );
@@ -564,6 +564,18 @@ export function cellText(x: CellDesc | undefined): string {
   }
 }
 
+/* Column filters copied as the prototype has them, faults included (Saeed, 15 Dec: match it literally first, fix later):
+   day counts listed as raw numbers (`fv` = days), Products / Program offered date presets (`dv` set), phone numbers listed with their flag. */
+const DIAL_FLAG: Record<string, string> = { '+20': '🇪🇬', '+962': '🇯🇴', '+966': '🇸🇦', '+971': '🇦🇪', '+965': '🇰🇼', '+974': '🇶🇦', '+973': '🇧🇭', '+968': '🇴🇲', '+961': '🇱🇧', '+964': '🇮🇶', '+212': '🇲🇦', '+216': '🇹🇳', '+213': '🇩🇿', '+249': '🇸🇩', '+1': '🇺🇸', '+44': '🇬🇧' };
+export const withFlag = (t: string) => { const c = /^(\+\d{1,3})\s/.exec(t.trim()); return c && DIAL_FLAG[c[1]] ? `${DIAL_FLAG[c[1]]} ${t.trim()}` : t; };
+const dayNum = (t: string) => (/^Today/.test(t) ? '0' : /^Yesterday/.test(t) ? '1' : (/^(\d+) days?/.exec(t)?.[1] ?? t));
+function protoFilter(f: TableFixture, i: number): DataTableColumn<FixtureTableRow>['filter'] | undefined {
+  const lab = f.cols[i].label; const c0 = f.rows[0]?.cells[i];
+  if (lab === 'Applications Age' || (lab === 'Last update' && c0?.k === 'two')) return { kind: 'choice', values: (r: FixtureTableRow) => { const t = cellText(r.cells[i]); return t ? [dayNum(t)] : []; } };
+  if ((f.route === 'accounting' && lab === 'Products') || (f.route === 'commissions' && lab === 'Program')) return { kind: 'date', date: () => 'n/a' };
+  if (c0?.k === 'fc' && (c0.fc === 'wa' || (c0.fc === 'phone' && f.route === 'system-users'))) return { kind: 'choice', values: (r: FixtureTableRow) => { const t = cellText(r.cells[i]); return t ? [withFlag(t)] : []; } };
+  return undefined;
+}
 export function fixtureColumns(f: TableFixture): DataTableColumn<FixtureTableRow>[] {
   return f.cols.map((c, i) => {
     const act = c.label === 'Actions';
@@ -577,8 +589,8 @@ export function fixtureColumns(f: TableFixture): DataTableColumn<FixtureTableRow
       icon: colIcon(c),
       width: c.w,
       sortable: c.sort,
-      filter: i === 0 ? false : f.rows[0]?.cells[i]?.k === 'fc' && f.rows[0]?.cells[i]?.fc === 'age' ? { kind: 'date', date: (r: FixtureTableRow) => { const a = parseInt(String(r.cells[i]?.v ?? ''), 10); return a ? `${new Date().getFullYear() - a}-06-15` : ''; } /* prototype: Age filters by the date of birth (`dv: dob`) */ } : f.rows[0]?.cells[i]?.k === 'app' ? { kind: 'choice', options: APPLICATION_STATUSES } : isDate ? { kind: 'date', date: (r: FixtureTableRow) => isoOfText(cellText(r.cells[i])) }
-        : isNotes ? { kind: 'notes', dates: () => [], count: (r: FixtureTableRow) => parseInt(String(r.cells[i]?.t ?? '0'), 10) || 0 } : undefined,
+      filter: i === 0 ? false : protoFilter(f, i) ?? (f.rows[0]?.cells[i]?.k === 'fc' && f.rows[0]?.cells[i]?.fc === 'age' ? { kind: 'date', date: (r: FixtureTableRow) => { const a = parseInt(String(r.cells[i]?.v ?? ''), 10); return a ? `${new Date().getFullYear() - a}-06-15` : ''; } /* prototype: Age filters by the date of birth (`dv: dob`) */ } : f.rows[0]?.cells[i]?.k === 'app' ? { kind: 'choice', options: APPLICATION_STATUSES } : isDate ? { kind: 'date', date: (r: FixtureTableRow) => isoOfText(cellText(r.cells[i])) }
+        : isNotes ? { kind: 'notes', dates: () => [], count: (r: FixtureTableRow) => parseInt(String(r.cells[i]?.t ?? '0'), 10) || 0 } : undefined),
       render: (r: FixtureTableRow) => renderCell(r.cells[i], r),
       text: (r: FixtureTableRow) => cellText(r.cells[i]),
     } as DataTableColumn<FixtureTableRow>;

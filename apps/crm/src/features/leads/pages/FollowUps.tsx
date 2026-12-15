@@ -15,7 +15,7 @@ import type { DataTableColumn } from '@/components/organisms/DataTable';
 import { ResourceDataTable } from '@crm/shared/table/ResourceDataTable';
 import { useResource } from '@crm/data';
 import { LeadPeek } from '@crm/shared/profile/LeadPeek';
-import { useRecordControls } from '@crm/shared/table/useRecordControls';
+import { useRecordControls, matchExtras } from '@crm/shared/table/useRecordControls';
 import { FOLLOWUPS_CONTROLS } from '@crm/shared/table/controls';
 import { isoOfText } from '@crm/shared/table/cells';
 import { useColumnSettings } from '@crm/shared/table/useColumnSettings';
@@ -126,6 +126,8 @@ const Page = ({ first = 'Unresolved' }: { first?: Tab }) => {
   const [viewIds, setViewIds] = useState<string[] | null>(null) /* the rows as the table lists them (filters, sort): Previous / Next follow it */;
   const peekIds = useMemo(() => viewIds ?? select(rows).map((r) => String(r.id)), [viewIds, select, rows]);
   const ctl = useRecordControls<FollowFull>(rows, columns, FOLLOWUPS_CONTROLS);
+  const fx = ctl.tableProps.filters;
+  const selectX = useCallback((rs: FollowFull[]) => matchExtras(select(rs), FOLLOWUPS_CONTROLS, fx), [select, fx]) /* Filter panel fields with no column */;
   const shown = rows.length ? n : { Unresolved: 700, Resolved: 100 };
   return (
     <ListPage
@@ -149,7 +151,7 @@ const Page = ({ first = 'Unresolved' }: { first?: Tab }) => {
     >
       <Card className="mt-4 overflow-hidden">
         <TableToolbar variant="leads" showAdd={false} onSettings={cs.onSettings} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} {...ctl.toolbar} />
-        <ResourceDataTable<FollowFull> key={tab} resource="followups" select={select} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} onRowClick={(r) => setPeek(String(r.id))} onViewRows={(rs) => setViewIds(rs.map((r) => String(r.id)))} openRowId={peek ?? undefined} variant="page" columns={columns} {...ctl.tableProps} />
+        <ResourceDataTable<FollowFull> key={tab} resource="followups" select={selectX} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} onRowClick={(r) => setPeek(String(r.id))} onViewRows={(rs) => setViewIds(rs.map((r) => String(r.id)))} openRowId={peek ?? undefined} variant="page" columns={columns} {...ctl.tableProps} />
         {ctl.overlays}
         {cs.drawer}
         {small ? <Toast message={small.text} open autoClose onUndo={() => { small.undo(); setSmall(null); }} onClose={() => setSmall(null)} /> : null}

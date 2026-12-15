@@ -1,13 +1,24 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { FilterPanel, type FilterField } from '@/components/organisms/FilterPanel';
 import { DropdownMenu } from '@/components/molecules/DropdownMenu';
+import { dateFilterLabel } from '@/components/organisms/ColumnFilterPopover';
 import { SavedViewsMenu, SavedViewEditDrawer, type ViewPrivacy } from '@/components/organisms/SavedViewsMenu';
 import { savedViews, tableKey, useSavedViews } from './savedViews';
-import type { TableFilters } from '@/components/organisms/DataTable';
+import { dateFilterMatches, type TableFilters } from '@/components/organisms/DataTable';
 import { cellText, isoOfText, type TableFixture } from './cells';
 
 /** One field of the Filter panel: its label in the prototype, and the label of the table column it reads. `dq` = date presets (a date column) · `notes` = Number of notes (the notes column). */
-export interface FilterSpec { label: string; col: string; type?: 'dq' | 'notes' }
+export interface FilterSpec {
+  label: string; col: string; type?: 'dq' | 'notes';
+  /** The values to list, in this order, even when the cells hold fewer than two (prototype `fspec` lists). */
+  values?: string[];
+  /** `dq`: show the field even when no cell holds a date (the prototype offers it on that column). Multi: show it even with one value. */
+  force?: boolean;
+  /** A field with no column behind it, or whose value the cell text does not give (prototype `FSPEC` `get`): id `x:<col>`, applied through the table's `rowFilter`. */
+  x?: { type: 'multi' | 'dq'; values?: string[]; none?: boolean; get: (r: FixtureRowLike, cell: (label: string) => FixtureCellLike | undefined) => string | string[] };
+}
+export type FixtureRowLike = { id?: string | number; cells: TableFixture['rows'][number]['cells'] };
+export type FixtureCellLike = TableFixture['rows'][number]['cells'][number];
 /** One row of the Group by menu: its label in the prototype and the label of the table column it groups by. */
 export interface GroupSpec { label: string; col: string }
 /** What the Filter panel and the Group by menu of one table offer, in the prototype's order (`filterFields`, `grpList`). A row whose column the table does not have is left out. */
@@ -30,10 +41,16 @@ export function useTableControls(fixture: TableFixture | undefined, spec: Contro
     if (!fixture) return [];
     const out: FilterField[] = [];
     for (const s of spec.filters) {
+      if (s.x) {
+        const id = `x:${s.col}`;
+        out.push(s.x.type === 'dq' ? { id, label: s.label, type: 'dq', current: filters[id]?.[0] ?? '', none: s.x.none } : { id, label: s.label, values: [...(s.x.values ?? []), ...(s.x.none ? ['__none'] : [])], selected: filters[id] ?? [] });
+        continue;
+      }
       const i = index(s.col);
       if (i < 0) continue;
       const key = `c${i}`;
-      if (s.type === 'dq') { if (!fixture.rows.some((r) => isoOfText(cellText(r.cells[i])))) continue; out.push({ id: `@${key}`, label: s.label, type: 'dq', current: filters[`@${key}`]?.[0] ?? '', none: true }); continue; }
+      if (s.values) { out.push({ id: key, label: s.label, values: s.values, selected: filters[key] ?? [] }); continue; }
+      if (s.type === 'dq') { if (!s.force && !fixture.rows.some((r) => isoOfText(cellText(r.cells[i])))) continue; out.push({ id: `@${key}`, label: s.label, type: 'dq', current: filters[`@${key}`]?.[0] ?? '', none: true }); continue; }
       if (s.type === 'notes') {
         const counts = [...new Set(fixture.rows.map((r) => parseInt(String(r.cells[i]?.t ?? '0'), 10) || 0))].sort((a, b) => a - b).map(NOTE_COUNTS);
         out.push({ id: `#${key}`, label: s.label, values: counts, selected: filters[`#${key}`] ?? [] });
@@ -41,15 +58,27 @@ export function useTableControls(fixture: TableFixture | undefined, spec: Contro
       }
       const seen = new Set<string>();
       for (const r of fixture.rows) { const t = cellText(r.cells[i]); if (t && t !== '—') seen.add(t); if (seen.size > 40) break; }
-      if (seen.size < 2 || seen.size > 40) continue;
+      if ((!s.force && seen.size < 2) || seen.size > 40 || !seen.size) continue;
       out.push({ id: key, label: s.label, values: [...seen], selected: filters[key] ?? [] });
     }
     return out;
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fixture, spec, filters]);
 
+  /* the `x:` fields drop rows before the table's column filters (prototype `xfRows`) */
+  const rowFilter = useMemo(() => {
+    const on = spec.filters.filter((s) => s.x && filters[`x:${s.col}`]?.length);
+    if (!on.length) return undefined;
+    const today = new Date().toISOString().slice(0, 10);
+    return (r: FixtureRowLike) => on.every((s) => {
+      const v = filters[`x:${s.col}`]; const x = s.x!.get(r, (l) => r.cells[index(l)]); const a = (Array.isArray(x) ? x : [x]).filter(Boolean);
+      if (s.x!.type === 'dq') return v[0] === 'none' ? !a.length : a.some((d) => dateFilterMatches(v[0], d, today));
+      return a.length ? a.some((y) => v.includes(y)) : v.includes('__none');
+    });
+  }, [spec, filters, fixture]); // eslint-disable-line react-hooks/exhaustive-deps
   const groups = useMemo(() => spec.groups.filter((g) => index(g.col) >= 0).map((g) => ({ label: g.label, key: keyOf(g.col) ?? '' })), [fixture, spec]); // eslint-disable-line react-hooks/exhaustive-deps
-  return useControlsCore(fields, groups, { filters, setFilters, groupBy, setGroupBy });
+  const core = useControlsCore(fields, groups, { filters, setFilters, groupBy, setGroupBy });
+  return { ...core, tableProps: { ...core.tableProps, rowFilter } };
 }
 
 /** The state, panel and menu shared by every table: `fields` for the Filter panel, `groups` (label + column key) for the Group by menu. */
@@ -64,6 +93,9 @@ export function useControlsCore(fields: FilterField[], groups: { label: string; 
   const [edit, setEdit] = useState<{ id: string; name: string; privacy: ViewPrivacy; isDefault: boolean; filters: TableFilters; error: string; privacyOpen: boolean; askDiscard: boolean } | null>(null);
   const table = tableKey();
   const { views, currentId } = useSavedViews(table);
+  /* Leads: the lead sources as system views (prototype `SRC`: Website, Social Media, Booths); picking one filters the Source column */
+  const sysViews = table === 'leads' ? [{ label: 'Website', value: 'Website' }, { label: 'Social Media', value: 'Social Media' }, { label: 'Booths', value: 'Booths' }] : undefined;
+  const sysCur = sysViews && filters.src?.length === 1 && Object.keys(filters).filter((k) => filters[k].length).length === 1 ? filters.src[0] : null;
   const cur = views.find((v) => v.id === currentId) ?? null;
   const same = (a: TableFilters, b: TableFilters) => JSON.stringify(Object.entries(a).filter(([, v]) => v.length).sort()) === JSON.stringify(Object.entries(b).filter(([, v]) => v.length).sort());
   const dirty = !!cur && (!same(cur.filters, filters) || cur.groupBy !== groupBy);
@@ -95,7 +127,8 @@ export function useControlsCore(fields: FilterField[], groups: { label: string; 
       ) : null}
       {svAnchor ? (
         <SavedViewsMenu key={String(svSaving)} anchor={svAnchor} saving={svSaving ? true : undefined} onClose={() => { setSvAnchor(null); setSvSaving(false); }} currentViewId={currentId}
-          views={views.map((v) => ({ id: v.id, name: v.name, shared: v.shared }))}
+          views={views.map((v) => ({ id: v.id, name: v.name, shared: v.shared }))} systemViews={sysViews} currentSystem={sysCur}
+          onSelectSystem={(v) => { savedViews.use(table, null); setFilters({ src: [v] }); setGroupBy(null); setSvAnchor(null); }}
           onSelectView={(id) => { const v = views.find((x) => x.id === id); if (v) pick(v); }}
           onDeleteView={(id) => savedViews.remove(id)}
           onEditView={(id) => { const v = views.find((x) => x.id === id); if (!v) return; setSvAnchor(null); setSvSaving(false); setEdit({ id, name: v.name, privacy: v.shared ? 'Public' : 'Private', isDefault: v.isDefault, filters: v.filters, error: '', privacyOpen: false, askDiscard: false }); }}
@@ -142,7 +175,12 @@ export function useControlsCore(fields: FilterField[], groups: { label: string; 
 
   return {
     /** Props of the DataTable that apply the filters and the grouping. */
-    tableProps: { filters, onFiltersChange: setFilters, groupBy, onGroupByChange: setGroupBy },
+    tableProps: {
+      filters, onFiltersChange: setFilters, groupBy, onGroupByChange: setGroupBy,
+      /* tags of the Filter panel fields with no column (`x:` ids), labelled like the panel */
+      extraChips: fields.filter((f) => f.id.startsWith('x:') && filters[f.id]?.length).map((f) => ({ id: f.id, label: f.label, values: (filters[f.id] ?? []).map((x) => (x === '__none' || x === 'none' ? (f.type === 'dq' ? 'No date' : 'None') : f.type === 'dq' ? dateFilterLabel(x) : x)) })),
+      onRemoveChip: (id: string) => setKey(id, []),
+    },
     /** Props of the TableToolbar: the two buttons open the panel and the menu. */
     toolbar: {
       filterCount: count, filterOpen: !!panel, onFilterOpen: (a: HTMLElement) => setPanel({ anchor: a, expanded: false }),

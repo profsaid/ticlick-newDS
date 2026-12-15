@@ -10,19 +10,24 @@ import { useLeadsTable } from '@crm/shared/tia/leadsTable';
 import { useResource } from '@crm/data';
 import { LeadPeek } from '@crm/shared/profile/LeadPeek';
 import { useRecordControls } from '@crm/shared/table/useRecordControls';
-import { LEADS_CONTROLS } from '@crm/shared/table/controls';
+import { LEADS_CONTROLS, dupPass } from '@crm/shared/table/controls';
+import { matchExtras } from '@crm/shared/table/useRecordControls';
+import type { TableFilters } from '@/components/organisms/DataTable';
 import { toast } from '@crm/shared/toast/toast';
 import { useColumnSettings } from '@crm/shared/table/useColumnSettings';
 import { LeadActionsCell, LeadEnrollCell, LeadScreenCell } from '../leadCells';
 import { LiveNotesCell } from '@crm/shared/table/notes';
+import { withFlag } from '@crm/shared/table/cells';
 import { wireFc, STAFF, PARTNERS, UNIS, LEAD_ST, RANKS, ENG, PROGS, LABEL_NAMES, type FcSpec } from '@crm/shared/table/fc';
 
 
 /** The prototype's `applyRows('leads', …)`: `Active only` (archived leads are not in the table) and the search box, which looks in name, code, email, status and rank. */
 const SEARCH_IN = ['name', 'code', 'email', 'status', 'rank'] as const;
-const leadsMatching = (query: string) => (rows: LeadRow[]) => {
+const leadsMatching = (query: string, filters: TableFilters = {}) => (rows: LeadRow[]) => {
   const q = query.trim().toLowerCase();
-  return rows.filter((r) => !r.archived && (!q || SEARCH_IN.some((f) => String(r[f]).toLowerCase().includes(q))));
+  const show = filters['x:show']?.[0] ?? 'Active only' /* Filter panel "Show only" */;
+  const kept = rows.filter((r) => (show === 'Show all' || (show === 'Archived only' ? r.archived : !r.archived)) && (!q || SEARCH_IN.some((f) => String(r[f]).toLowerCase().includes(q))));
+  return matchExtras(kept, LEADS_CONTROLS, filters, dupPass as (set: string[], r: LeadRow) => boolean);
 };
 
 /** Labels is a list per lead: the column filter matches each label, not the joined text. */
@@ -31,7 +36,11 @@ const daysAgoIso = (n: number) => { const d = new Date(); d.setDate(d.getDate() 
 const BASE_COLUMNS = LEAD_COLUMNS.map((c) => (c.key === 'lbl' ? { ...c, filter: { kind: 'choice' as const, values: (r: LeadRow) => r.labels } }
   : c.key === 'status' ? { ...c, filter: { kind: 'choice' as const, options: LEAD_ST } }
     : c.key === 'upd' ? { ...c, filter: { kind: 'date' as const, date: (r: LeadRow) => (String(r.upd).match(/^\d+$/) ? daysAgoIso(+r.upd) : '') } }
-      : c.key === 'mn' ? { ...c, filter: { kind: 'notes' as const, dates: () => [] as string[], count: (r: LeadRow) => r.mn } } : c));
+      : c.key === 'mn' ? { ...c, filter: { kind: 'notes' as const, dates: () => [] as string[], count: (r: LeadRow) => r.mn } }
+        /* copied as the prototype has them, faults included (Saeed, 15 Dec): Programs lists each lead's joined list, Enroll lists every lead as None, Phone shows the flag */
+        : c.key === 'prog' ? { ...c, filter: { kind: 'choice' as const, values: (r: LeadRow) => (r.prog.length ? [r.prog.join(', ')] : []) } }
+          : c.key === 'enr' ? { ...c, filter: { kind: 'choice' as const, values: () => [] as string[] } }
+            : c.key === 'phone' ? { ...c, filter: { kind: 'choice' as const, values: (r: LeadRow) => (r.f.phone?.[1] ? [withFlag(r.f.phone.join(' '))] : []) } } : c));
 /** The editors of the Leads cells (prototype `FC_DEF`: assigned, gender, eng, uni, age, status, prog, rank, labels, partner). */
 const f = (r: LeadRow, k: keyof LeadRow['f'], v: unknown) => ({ ...r, f: { ...r.f, [k]: v } }) as LeadRow;
 const LEAD_FC: Partial<Record<string, FcSpec<LeadRow>>> = {
@@ -62,7 +71,7 @@ const Page = ({ collapsed = false, stats = false }: { collapsed?: boolean; stats
   const [query, setQueryRaw] = useState('');
   const [page, setPage] = useState(1);
   const setQuery = (q: string) => { setQueryRaw(q); setPage(1); } /* a new search starts on page 1, as the prototype does */;
-  const select = useCallback(leadsMatching(query), [query]);
+  const select = useCallback(leadsMatching(query, t.filters), [query, t.filters]);
   const all = useResource('leads');
   const active = useMemo(() => ((all.data ?? []) as unknown as LeadRow[]).filter((r) => !r.archived), [all.data]);
   const [peek, setPeek] = useState<string | null>(null) /* the lead side panel (prototype `pvOpen`) */;

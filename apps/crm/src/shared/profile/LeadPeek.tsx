@@ -2,6 +2,7 @@ import { PeekChat } from './PeekChat';
 import { ParticipantPeek } from './ParticipantPeek';
 import { slugOf } from '@crm/shared/status/paxStatus';
 
+const EX_STG = ['Profile', 'Ticket', 'Interview', 'Visa', 'Travel'];
 const CE_PROGRAMS = ['Travel in Turkey', 'WT USA', 'English in UK', 'Internship', 'Camp Counselor', 'Summer Work & Travel', 'Au Pair USA', 'Teach Abroad', 'Volunteer in Spain', 'Hospitality in Dubai'];
 import { ScheduleAppointmentDrawer } from '@/components/organisms/ScheduleAppointmentDrawer';
 import { NotesPopover, type NotesPopoverNote } from '@/components/organisms/NotesPopover';
@@ -35,9 +36,13 @@ export function LeadPeek({ id, ids, onChange, onClose }: { id: string; ids: stri
   const progs = ((leads.data ?? []) as unknown as { id: string; progs?: string[] }[]).find((x) => x.id === id)?.progs ?? (rec?.c as { enrolledIn?: string[] } | undefined)?.enrolledIn ?? [];
   const ce = progs.find((p) => CE_PROGRAMS.includes(p)) ?? '';
   const pax = useResource(`ce-profiles__${slugOf(ce || 'Travel in Turkey')}` as ResourceKey);
+  const paxRows = (pax.data as unknown as { rows: Record<string, { h: { email: string } }> } | undefined)?.rows ?? {};
   const paxId = ce && rec ? Object.entries((pax.data as unknown as { rows: Record<string, { h: { email: string } }> } | undefined)?.rows ?? {}).find(([, r]) => r.h.email === rec.h.email)?.[0] : undefined;
   if (!rec) return null;
   if (ce && paxId) return <ParticipantPeek program={ce} id={paxId} ids={ids.map((x) => (x === id ? paxId : x))} onChange={(n) => onChange(n === paxId ? id : n)} onClose={onClose} />;
+  /* no participant record with this e-mail: a copy of one, with the lead's name, e-mail and phone (prototype `leadPaxEnsure`) */
+  const keys = Object.keys(paxRows); const j = progs.indexOf(ce); const n = Number(String(id).replace(/\D/g, '')) || 0;
+  if (ce && rec && keys.length) { const tpl = keys[(n + j) % keys.length]; return <ParticipantPeek program={ce} id={tpl} ids={ids.map((x) => (x === id ? tpl : x))} onChange={(k) => onChange(k === tpl ? id : k)} onClose={onClose} as={{ name: rec.h.name, email: rec.h.email, phone: rec.h.phone, stage: EX_STG[(n + j) % EX_STG.length] }} />; }
   /* keyed by id: every record keeps its own edits while the panel walks Previous / Next */
   return <Panel key={id} rec={rec} id={id} ids={ids} onChange={onChange} onClose={onClose} />;
 }

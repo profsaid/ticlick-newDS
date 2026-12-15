@@ -38,9 +38,10 @@ type Rec = ProfilesFile['rows'][string];
 const fmtD = (v: string) => { if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return v; const d = new Date(`${v}T00:00`); return `${d.getDate()} ${d.toLocaleString('en', { month: 'short' })} ${d.getFullYear()}`; };
 
 /** The participant side panel (`pvHtml`, kind `pax`) of a Cultural Exchange record: header, the twelve cards, the status menu (Complete / Exit / Move back / Archive, with Undo), Previous / Next over `ids`, Close. */
-export function ParticipantPeek({ program, id, ids, onChange, onClose }: { program: string; id: string; ids: string[]; onChange: (id: string) => void; onClose: () => void }) {
+export function ParticipantPeek({ program, id, ids, onChange, onClose, as }: { program: string; id: string; ids: string[]; onChange: (id: string) => void; onClose: () => void; /** A lead enrolled in this program with no participant record yet: shown on a copy of a record (prototype `leadPaxEnsure`). */ as?: { name: string; email: string; phone: string; stage: string } }) {
   const file = useResource(`ce-profiles__${slugOf(program)}` as ResourceKey);
-  const rec = (file.data as unknown as ProfilesFile | undefined)?.rows[id];
+  const base = (file.data as unknown as ProfilesFile | undefined)?.rows[id];
+  const rec = base && as ? ({ ...base, h: { ...base.h, ...as, program } as Rec['h'], c: Object.fromEntries(Object.entries(base.c).map(([k, v]) => [k, k === 'name' ? as.name : k === 'email' ? as.email : k === 'phone' ? as.phone : v])) as Rec['c'] }) : base;
   if (!rec) return null;
   /* keyed by id: the panel of each record starts from its saved status while it walks Previous / Next */
   return <Panel key={id} rec={rec} id={id} ids={ids} onChange={onChange} onClose={onClose} />;

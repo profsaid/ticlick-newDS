@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { Icon } from '@/components/atoms/Icon';
 
@@ -78,6 +78,35 @@ export function PvTasksLine({ children }: { children?: ReactNode }) {
     <div data-v1="" className="flex items-center justify-between text-sm pt-2 mt-2 border-t border-primary-100">
       <span className="text-grey-600">Open tasks</span>
       <span className="text-grey-1000 font-medium">{children}</span>
+    </div>
+  );
+}
+
+/**
+ * Prototype `pvQs` (13 Dec, note e): the application questions in the side profile's Application card — question over answer, 5 at a time,
+ * "See more questions · <left>" adds 5 more and moves focus to the first one it adds.
+ */
+export function PvQuestions({ questions }: { questions: Array<[string, string]> }) {
+  const [n, setN] = useState(5);
+  const list = useRef<HTMLDivElement>(null);
+  const focus = useRef<number | null>(null);
+  useEffect(() => {
+    if (focus.current == null) return;
+    const q = list.current?.querySelectorAll<HTMLElement>('.pv-q')[focus.current];
+    focus.current = null;
+    if (q) { q.setAttribute('tabindex', '-1'); q.focus({ preventScroll: true }); }
+  }, [n]);
+  if (!questions.length) return null;
+  const shown = questions.slice(0, n);
+  const left = questions.length - shown.length;
+  return (
+    <div ref={list} className="pv-qs" role="list" aria-label="Application questions">
+      {shown.map(([q, a], i) => <div key={i} className="pv-q" role="listitem"><div className="pv-q-l">{q}</div><div className="pv-q-a">{a || '—'}</div></div>)}
+      {left ? (
+        <button type="button" className="pv-q-more" onClick={() => { focus.current = n; setN(n + 5); }}>
+          See more questions<span className="text-grey-500 font-normal">· {left}</span><Icon name="v:chevD" size={14} color="currentColor" />
+        </button>
+      ) : null}
     </div>
   );
 }

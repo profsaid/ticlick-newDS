@@ -39,7 +39,7 @@ export const GroupPrimary: Story = {
       <StatCardGroup items={[
         { label: 'In progress', value: 14, unit: 'APPLICATIONS' },
         { label: 'Under review', value: 9, unit: 'APPLICATIONS' },
-        { label: 'Pending approval', value: 5, unit: 'APPLICATIONS' },
+        { label: 'Sent by partner', value: 5, unit: 'APPLICATIONS' },
         { label: 'Approved', value: 21, unit: 'APPLICATIONS' },
       ]} />
     </div>

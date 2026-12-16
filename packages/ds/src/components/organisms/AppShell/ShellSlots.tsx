@@ -1,5 +1,6 @@
 import { createContext, useContext } from 'react';
 import type { ReactNode } from 'react';
+import type { NotificationWithdrawal } from '@/components/organisms/NotificationsPanel/NotificationsPanel';
 
 /**
  * What a feature plugs into the shell without the pages knowing about it. Ask Tia uses it: the app puts the Tia column in `aside`
@@ -21,6 +22,10 @@ export interface ShellSlots {
   sound?: boolean;
   /** The account menu's Sound effects switch was pressed. */
   onSound?: (on: boolean) => void;
+  /** Open withdrawal requests of every participant (the bell lists the signed-in member's, "Show all withdrawals" counts them all). Omit for the sample data. */
+  withdrawals?: NotificationWithdrawal[];
+  /** The bell's Withdrawals tab: "Review and accept" (`accept`), Reject (`reject`) or "Show all withdrawals" (`all`, with the first request to open on). */
+  onWithdrawal?: (action: 'accept' | 'reject' | 'all', request: NotificationWithdrawal) => void;
 }
 
 const ShellSlotsContext = createContext<ShellSlots>({});

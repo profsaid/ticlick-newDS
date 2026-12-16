@@ -1,4 +1,5 @@
 // Page `LeadProfile` — one component per state; ../routes.ts says which one each route renders.
+import { ProfileTags } from '@crm/shared/profile/ProfileTags';
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
@@ -167,6 +168,7 @@ function LeadPage({ id, rec }: { id: string; rec: LeadProfileRec }) {
       <ProfilePage
         route="lead"
         profile={{
+          tags: <ProfileTags email={h.email} current="lead" />,
           backLabel: 'Back to Leads', onBack: () => go('/leads'), gap: true, avatar: <Initials text={h.name.split(' ').map((x) => x[0]).slice(0, 2).join('')} />,
           name: <><span>{h.name}</span><span className="text-sm font-normal text-grey-600">{h.code}</span><CopyText variant="button" value={`${h.name}\n${h.phone}\n${h.email}`} label="Name, phone and email" />{archived ? <span className="pill !h-6 bg-grey-100 text-grey-700 !text-xs">Archived</span> : null}</>,
           sub: <>

@@ -51,7 +51,7 @@ export const FOLLOW_UP_TONES: Record<string, TagTone> = { Overdue: 'red', Today:
 
 /** Application status to tone (prototype `APP_ST`). */
 export const APPLICATION_STATUS_TONES: Record<string, TagTone> = {
-  'In progress': 'primary', 'Under Review': 'blue', Return: 'secondary', 'Submit to partner': 'teal', 'Pending approval': 'yellow', Approve: 'green-dark', Withdraw: 'red', Archive: 'grey',
+  'Waiting screening': 'grey', 'In progress': 'primary', 'Under review': 'blue', Returned: 'secondary', 'Sent by partner': 'yellow', Approved: 'green-dark', Withdraw: 'red', Archive: 'grey',
 };
 
 export interface TagProps extends HTMLAttributes<HTMLSpanElement> {

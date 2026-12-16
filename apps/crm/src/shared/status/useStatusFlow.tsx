@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { StatusConfirmDialog } from '@/components/organisms/StatusConfirmDialog';
 import { ExitDialog, type ExitDialogResult } from '@/components/organisms/ExitDialog';
+import { RejectWithdrawalDialog } from '@/components/organisms/RejectWithdrawalDialog';
 import { StatusToast } from '@/components/molecules/StatusToast';
 import { BigToast } from '@/components/molecules/BigToast';
 import { exitText, type ExitRecord, type ProgramStatus, type StatusToastKind, type WithdrawalRequest } from '@/components/molecules/ParticipantStatusTag';
@@ -18,13 +19,15 @@ export interface ProgramRecord {
   done?: { at: string; by: string } | null;
   archived?: boolean;
   withdrawalRequest?: WithdrawalRequest | null;
+  /** A rejected request (13 Dec): the reason, date, admin and the request it answered (prototype `r.wrej`). */
+  withdrawalRejected?: { why: string; at: string; by: string; req: WithdrawalRequest | null } | null;
   deleted?: boolean;
 }
 
 const ADMIN = 'Saeed Gamal';
 const today = () => new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
-type Open = null | { kind: 'complete' | 'back' | 'delete'; rec: ProgramRecord } | { kind: 'exit'; request: boolean; rec: ProgramRecord };
+type Open = null | { kind: 'complete' | 'back' | 'delete' | 'reject'; rec: ProgramRecord } | { kind: 'exit'; request: boolean; rec: ProgramRecord };
 type Toast = null | { kind: StatusToastKind | 'plain'; message: string; sub: string; undo: ProgramRecord };
 
 /**
@@ -46,7 +49,7 @@ export function useStatusFlowCore(onCommit: (next: ProgramRecord) => void) {
     else if (id === 'del') setOpen({ kind: 'delete', rec });
     else if (id === 'exit') setOpen({ kind: 'exit', request: false, rec });
     else if (id === 'wAccept') setOpen({ kind: 'exit', request: true, rec });
-    else if (id === 'wReject') save(rec, { ...rec, withdrawalRequest: null }, 'plain', 'Withdrawal request rejected', `${rec.name} stays active in ${rec.program}`);
+    else if (id === 'wReject') setOpen({ kind: 'reject', rec }) /* 13 Dec: a reason is required */;
     else if (id === 'arch') save(rec, { ...rec, archived: true }, 'arch', 'Archived', `${rec.name} is in the Archived tab now.`);
     else if (id === 'unarch') save(rec, { ...rec, archived: false }, 'unarch', 'Unarchived', `${rec.name} is back in the ${rec.status} tab`);
   };
@@ -60,7 +63,11 @@ export function useStatusFlowCore(onCommit: (next: ProgramRecord) => void) {
   const rec = open?.rec;
   const ui: ReactNode = (
     <>
-      {open && rec && open.kind !== 'exit' ? (
+      {open?.kind === 'reject' && rec ? (
+        <RejectWithdrawalDialog open name={rec.name} program={rec.program} request={rec.withdrawalRequest} onCancel={() => setOpen(null)}
+          onConfirm={(why) => save(rec, { ...rec, withdrawalRequest: null, withdrawalRejected: { why, at: today(), by: ADMIN, req: rec.withdrawalRequest ?? null } }, 'plain', 'Withdrawal request rejected', `${rec.name} stays active in ${rec.program} · Reason: ${why}`)} />
+      ) : null}
+      {open && rec && open.kind !== 'exit' && open.kind !== 'reject' ? (
         <StatusConfirmDialog open kind={open.kind} name={rec.name} program={rec.program} stage={rec.stage}
           status={rec.status === 'Active' ? undefined : rec.status} exit={rec.exit} archived={rec.archived}
           onCancel={() => setOpen(null)}

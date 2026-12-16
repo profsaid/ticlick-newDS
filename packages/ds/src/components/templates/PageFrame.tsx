@@ -6,7 +6,7 @@ import { AppShell } from '@/components/organisms/AppShell';
 import { SideMenu, GROUPS } from '@/components/organisms/SideMenu';
 import { CommandPalette } from '@/components/organisms/CommandPalette';
 import { NotificationsPanel, type NotificationsTab } from '@/components/organisms/NotificationsPanel';
-import { NOTIFICATIONS, NOTIFICATION_TASKS, NOTIFICATION_WITHDRAWALS } from '@/components/organisms/NotificationsPanel/fixtures';
+import { NOTIFICATIONS, NOTIFICATION_TASKS, NOTIFICATION_WITHDRAWALS, myWithdrawals } from '@/components/organisms/NotificationsPanel/fixtures';
 import { DropdownMenu } from '@/components/molecules/DropdownMenu';
 import { BigToast } from '@/components/molecules/BigToast';
 import { TooltipProvider } from '@/components/atoms/TooltipProvider';
@@ -40,6 +40,8 @@ export interface PageFrameProps {
 export function PageFrame({ route, menuCollapsed, title, toolbar, from, noStatusBar, saLocked, children }: PageFrameProps) {
   const s = { ...routeShell(route, { collapsed: menuCollapsed, from, title }) };
   const slots = useShellSlots();
+  /* open withdrawal requests: the app's live list (accepted / rejected ones leave it), else the sample data */
+  const wdAll = slots.withdrawals ?? NOTIFICATION_WITHDRAWALS;
   const [acc, setAcc] = useState<{ left: number; bottom: number } | null>(null);
   const [org, setOrg] = useState(0);
   const [msg, setMsg] = useState<string | null>(null);
@@ -92,13 +94,15 @@ export function PageFrame({ route, menuCollapsed, title, toolbar, from, noStatus
       {ntf ? (
         <>
           <div className="fixed inset-0 z-[359]" onClick={() => setNtf(null)} />
-          <NotificationsPanel items={ntfItems} tasks={NOTIFICATION_TASKS} withdrawals={NOTIFICATION_WITHDRAWALS} tab={ntf.tab} style={{ position: 'fixed', right: ntf.right, top: ntf.top, zIndex: 360 }}
+          <NotificationsPanel items={ntfItems} tasks={NOTIFICATION_TASKS} withdrawals={myWithdrawals(wdAll)} withdrawalsAll={wdAll.length} tab={ntf.tab} style={{ position: 'fixed', right: ntf.right, top: ntf.top, zIndex: 360 }}
             onTab={(t) => setNtf({ ...ntf, tab: t })} onClose={() => setNtf(null)}
             onRead={(id) => setNtfItems((l) => l.map((x) => (x.id === id ? { ...x, unread: false } : x)))}
             onMarkAll={() => { const prev = ntfItems; setNtfItems((l) => l.map((x) => ({ ...x, unread: false }))); setBig({ text: 'All notifications marked as read', undo: () => setNtfItems(prev) }); }}
             onTaskOpen={() => { setNtf(null); go('tasks'); }}
             onWithdrawalOpen={(id) => { setNtf(null); go(`profile/${id}`); }}
-            onWithdrawalAccept={(id) => { setNtf(null); go(`profile/${id}`); }} onWithdrawalReject={(id) => { setNtf(null); go(`profile/${id}`); }} />
+            onWithdrawalAccept={(id) => { setNtf(null); if (slots.onWithdrawal) slots.onWithdrawal('accept', wdAll.find((r) => r.id === id)!); else go(`profile/${id}`); }}
+            onWithdrawalReject={(id) => { setNtf(null); if (slots.onWithdrawal) slots.onWithdrawal('reject', wdAll.find((r) => r.id === id)!); else go(`profile/${id}`); }}
+            onShowAllWithdrawals={() => { setNtf(null); const r = myWithdrawals(wdAll)[0] ?? wdAll[0]; if (slots.onWithdrawal && r) slots.onWithdrawal('all', r); else go('tracker'); }} />
         </>
       ) : null}
       {big ? <BigToast message={big.text} onUndo={() => { big.undo(); setBig(null); }} onClose={() => setBig(null)} /> : null}
@@ -136,7 +140,7 @@ export function PageFrame({ route, menuCollapsed, title, toolbar, from, noStatus
         menu={s.menu} aside={slots.aside}
         statusBar={{
           page: { ...s.page, toolbar, menuOpen: !!sub, onTitleClick: () => { const el = document.activeElement as HTMLElement | null; if (el && el !== document.body) setSub(sub ? null : el); } },
-          notificationsOpen: !!ntf,
+          notificationsOpen: !!ntf, bell: { ntf: ntfItems.filter((i) => i.unread).length, tasks: NOTIFICATION_TASKS.length, wd: myWithdrawals(wdAll).length },
           onNotifications: (tab) => { if (ntf) { setNtf(null); return; } const el = document.activeElement as HTMLElement | null; const r = el?.getBoundingClientRect(); setNtf({ tab: (tab as NotificationsTab) ?? 'ntf', right: r ? Math.max(8, window.innerWidth - r.right) : 16, top: r ? r.bottom + 8 : 64 }); },
           onInbox: () => setMsg('Inbox — not part of this flow'),
           onAskTia: slots.onAskTia, onAskTiaHover: slots.onAskTiaHover, askTiaOpen: slots.askTiaOpen, askTiaListening: slots.askTiaListening }}

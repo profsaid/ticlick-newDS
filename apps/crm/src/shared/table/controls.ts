@@ -107,6 +107,8 @@ export const CONTROLS: Record<'applications' | 'all-participants' | 'placements'
       { label: 'Label', col: 'Labels' }, { label: 'Invoice', col: 'Invoice' }, { label: 'Visa status', col: 'Visa status', values: VISA_ST }, { label: 'Enrolled date', col: 'Enrolled date', type: 'dq' },
       { label: 'Reached at', col: 'Reached at', type: 'dq' }, LAST_UPD, { label: 'Application form', col: 'Application', force: true }, { label: 'Passport copy', col: 'Passport', force: true }, { label: 'Photo', col: 'Photo', force: true },
       { label: 'Program Start & End Date', col: 'Program Start & End Date', type: 'dq' }, ...FLIGHTS, ...NOTE_FIELDS,
+      /* 13 Dec (Saeed): Archived is no tab — it is the last field (prototype `ARCH_SP`). Nothing picked = archived records stay out (`pstArchOk`), applied by the Tracker page. */
+      { label: 'Archived', col: 'Archived', x: { type: 'multi', values: ['Archived', 'Not archived'], get: (r) => ((r as { arch?: number }).arch ? 'Archived' : 'Not archived') } },
     ],
     groups: [{ label: 'Stage', col: 'Stage' }, { label: 'Visa status', col: 'Visa status' }, { label: 'Assigned to', col: 'Assigned to' }, { label: 'Placement', col: 'Placement' }, { label: 'Partner', col: 'Partner' }, { label: 'Sponsor', col: 'Sponsor' }],
   },

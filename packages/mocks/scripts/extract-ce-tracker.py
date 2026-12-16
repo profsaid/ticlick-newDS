@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Full Cultural Exchange Tracker (packages/mocks/data/ce-tracker__<program>.json): for each program the 8 views of `#tracker`
-(stage tabs Profile · Ticket · Interview · Visa · Travel, then Completed · Exited · Archived), every row, as the same cell descriptors extract.py writes.
+"""Full Cultural Exchange Tracker (packages/mocks/data/ce-tracker__<program>.json): for each program the views of `#tracker`
+(stage tabs Profile · Ticket · Interview · Visa · Travel, then Completed · Exited and Exited › Pending), every row, as the same cell descriptors extract.py writes.
+13 Dec: Archived is no tab — it is the last field of the Filter panel. Completed and Exited are read with both Archived values picked, and every row says
+whether it is archived (`arch`), so the app can apply the filter (nothing picked = not archived, as the prototype's `pstArchOk`).
 Relative dates are frozen at 7 Dec 2026. Run from the repo root:  python3 -I packages/mocks/scripts/extract-ce-tracker.py [program …]"""
 import json, pathlib, re, sys, importlib.util
 from playwright.sync_api import sync_playwright
@@ -9,7 +11,7 @@ repo = pathlib.Path(__file__).resolve().parents[3]
 spec = importlib.util.spec_from_file_location("extract", repo / "packages/mocks/scripts/extract.py")
 ex = importlib.util.module_from_spec(spec); spec.loader.exec_module(ex)
 src = repo / "packages/ds/scripts/ref/proto-offline.html"
-VIEWS = ["Profile", "Ticket", "Interview", "Visa", "Travel", "Completed", "Exited", "Archived"]
+VIEWS = ["Profile", "Ticket", "Interview", "Visa", "Travel", "Completed", "Exited", "Pending"]
 slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 with sync_playwright() as p:
@@ -21,14 +23,22 @@ with sync_playwright() as p:
         pg.evaluate("p=>{S.ce.prog=p;PS.ceTrack=2000;PG.ceTrack=1;S.cf.stg=new Set();render()}", prog); pg.wait_for_timeout(900)
         out = {"program": prog, "views": {}}
         for v in VIEWS:
-            if v in ("Completed", "Exited", "Archived"):  # a status tab keeps the step columns of the stage chosen last: start from Profile, as a person opening the page does
-                pg.evaluate("()=>{const b=[...document.querySelectorAll('#page .tabrow button')].find(x=>x.innerText.trim().startsWith('Profile'));b&&b.click()}"); pg.wait_for_timeout(500)
-            pg.evaluate("t=>{const b=[...document.querySelectorAll('#page .tabrow button')].find(x=>x.innerText.trim().startsWith(t));b&&b.click()}", v); pg.wait_for_timeout(700)
+            if v in ("Completed", "Exited", "Pending"):  # a status tab keeps the step columns of the stage chosen last: start from Profile, as a person opening the page does
+                pg.evaluate("()=>{S.xf&&S.xf.ceTrack&&delete S.xf.ceTrack.arch;const b=[...document.querySelectorAll('#page .tabrow button')].find(x=>x.innerText.trim().startsWith('Profile'));b&&b.click()}"); pg.wait_for_timeout(500)
+            t = "Exited" if v == "Pending" else v
+            pg.evaluate("t=>{const b=[...document.querySelectorAll('#page .tabrow button')].find(x=>x.innerText.trim().startsWith(t));b&&b.click()}", t); pg.wait_for_timeout(700)
+            if v == "Pending": pg.evaluate("()=>{pstS().pend=true;render()}"); pg.wait_for_timeout(500)
+            if v == "Exited": pg.evaluate("()=>{pstS().pend=false;render()}"); pg.wait_for_timeout(500)
+            if v in ("Completed", "Exited"): pg.evaluate("()=>{S.xf=S.xf||{};S.xf.ceTrack=S.xf.ceTrack||{};S.xf.ceTrack.arch=new Set(['Archived','Not archived']);render()}"); pg.wait_for_timeout(500)
             d = pg.evaluate(ex.JS, ["tracker", v])
+            if d is not None:
+                arch = pg.evaluate("ids=>ids.map(id=>!!(findRow(id).row||{}).arch)", [r["id"] for r in d["rows"]])
+                for r, a in zip(d["rows"], arch):
+                    if a: r["arch"] = 1
             if d is None: print("NO TABLE", prog, v); continue
             if not out.get("tabs"): out["tabs"] = d["tabs"]
             out["views"][v] = {"cols": d["cols"], "rows": d["rows"], "pager": d["pager"]}
-        out["tabs"] = [{"t": re.sub(r"\s+\d[\d,]*$", "", t["t"]), "n": (re.search(r"(\d[\d,]*)$", t["t"]) or [None, "0"])[1]} for t in out["tabs"]]
+        out["tabs"] = [{"t": m.group(1), "n": m.group(2)} if (m := re.match(r"^(.*?)\s+(\d[\d,]*)", t["t"])) else {"t": t["t"], "n": "0"} for t in out["tabs"]]  # Exited also carries the red count of pending requests after its own count
         f = repo / f"packages/mocks/data/ce-tracker__{slug(prog)}.json"
         f.write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False))
         print(prog, {v: len(x["rows"]) for v, x in out["views"].items()}, round(f.stat().st_size / 1000), "KB")

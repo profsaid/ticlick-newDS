@@ -134,7 +134,7 @@ const K = (c: DataTableColumn<TrackerRow>) => c;
  * `view` is the Tracker tab: on Completed / Exited / Archived the pill under the name is left out because the tab already says it.
  * `open` opens one row's status tag menu (`status`) or ⋮ menu (`actions`) by row id, for stories.
  */
-export const trackerColumns = (view: TrackerView = 'Active', open: { status?: string; actions?: string } = {}): DataTableColumn<TrackerRow>[] => [
+export const trackerColumns = (view: TrackerView | 'Archived' = 'Active', open: { status?: string; actions?: string } = {}): DataTableColumn<TrackerRow>[] => [
   K({ key: 'name', label: 'Participant', width: 240, sortable: true, icon: 'tc:student', render: (r) => <NameCell variant="participant" name={r.name} code={r.code} status={r.status} exit={r.exit} archived={r.arch} withdrawalRequested={!!r.wreq} statusHidden={view !== 'Active'} />, text: (r) => r.name }),
   K({ key: 'email', label: 'Email', width: 230, sortable: true, icon: 'vx:sms', copy: (r) => r.email, render: (r) => <EmailCell value={r.email} /> }),
   K({ key: 'phone', label: 'Phone Number', width: 220, sortable: true, icon: 'vx:call', render: (r) => <PhoneCell value={r.phone} />, text: (r) => r.phone }),
@@ -180,8 +180,8 @@ export const TRACKER_STATUS_SAMPLE: Record<string, Partial<TrackerRow>> = {
   PX420: { wreq: { at: '22 Nov 2026', why: 'My family can’t cover the program fees.' } },
 };
 
-/** The rows of one Tracker view (prototype `pstIn`): Active = status Active · Completed / Exited = that status, not archived · Archived = archived, any status but Active. */
-export function trackerRowsFor(view: TrackerView, withStatuses = true): TrackerRow[] {
+/** The rows of one Tracker view (prototype `pstIn`): Active = status Active · Completed / Exited = that status, not archived · `Archived` = archived, any status but Active (13 Dec: what the Archived filter adds, no tab). */
+export function trackerRowsFor(view: TrackerView | 'Archived', withStatuses = true): TrackerRow[] {
   const all = TRACKER.map((r) => ({ ...r, ...(withStatuses ? TRACKER_STATUS_SAMPLE[r.id] : null) }));
   const st = (r: TrackerRow) => r.status ?? 'Active';
   if (view === 'Archived') return all.filter((r) => r.arch && st(r) !== 'Active');

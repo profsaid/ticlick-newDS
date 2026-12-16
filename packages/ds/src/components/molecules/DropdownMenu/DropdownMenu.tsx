@@ -19,6 +19,8 @@ export interface DropdownOption {
   disabled?: boolean;
   /** Tooltip text for a disabled row (`data-tip`). */
   tip?: string;
+  /** Help line under the label (`data-h`, drawn by CSS so the search still matches the label only — prototype application status menu `.ddm.app-st`). */
+  help?: string;
 }
 /** A small uppercase heading row that groups the options after it. */
 export interface DropdownGroup { group: string }
@@ -144,6 +146,7 @@ export function DropdownMenu({ items, onPick, current, search, field, fit, right
               data-i={i}
               className={clsx(on && 'on', o.danger && 'danger', o.disabled && 'dis', marked === i && 'hi')}
               {...(o.disabled ? { 'aria-disabled': true, 'data-tip': o.tip } : null)}
+              {...(o.help ? { 'data-h': o.help } : null)}
               onClick={() => pick(it, i)}
             >
               {o.icon ? <Icon name={o.icon} size={18} /> : null}

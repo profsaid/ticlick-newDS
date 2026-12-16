@@ -4,9 +4,21 @@ import { Icon } from '@/components/atoms/Icon';
 import { APP_STATUS_COLORS, ProgressRing } from '@/components/atoms/ProgressRing';
 import { Tooltip } from '@/components/atoms/Tooltip';
 
-/** The 6 application statuses (prototype `APP_STS`, v1.1.0: Withdraw and Archive removed — leaving a program is the Exit status). */
-export const APPLICATION_STATUSES = ['In progress', 'Under Review', 'Return', 'Submit to partner', 'Pending approval', 'Approve'] as const;
+/** The 6 application statuses (prototype `APP_STS`). 13 Dec 16:40 (Saeed): Waiting screening added; Submit to partner + Pending approval = one status "Sent by partner";
+ * names as in the Exit design doc. (7 Dec: Withdraw and Archive removed — leaving a program is the Exit status.) */
+export const APPLICATION_STATUSES = ['Waiting screening', 'In progress', 'Under review', 'Returned', 'Sent by partner', 'Approved'] as const;
 export type ApplicationStatus = (typeof APPLICATION_STATUSES)[number];
+/** The help line under each status in the status menu (prototype `APP_HELP`, 13 Dec 16:40: wording approved by Saeed). */
+export const APPLICATION_STATUS_HELP: Record<ApplicationStatus, string> = {
+  'Waiting screening': 'Applied and waiting for the screening call',
+  'In progress': 'The participant is still filling it',
+  'Under review': 'Submitted and waiting for a review',
+  Returned: 'Sent back to the participant to fix',
+  'Sent by partner': 'The partner approved it. Waiting for your final approval',
+  Approved: 'Reviewed and approved',
+};
+/** The status menu rows (`DropdownMenu` items, menu `className="app-st"`): each status with its help line (prototype `H.appSt`, 9 Dec 20:29). */
+export const APPLICATION_STATUS_ITEMS = APPLICATION_STATUSES.map((label) => ({ label, help: APPLICATION_STATUS_HELP[label] }));
 
 export interface ApplicationStatusCellProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   /** Application status. Sets the ring and word colour. */

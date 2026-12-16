@@ -15,32 +15,32 @@ export interface ParticipantStatusTagProps extends Omit<ButtonHTMLAttributes<HTM
   exit?: ExitRecord | null;
   /** Archived record: small archive-box mark after the status. */
   archived?: boolean;
-  /** Withdrawal request waiting (Active only): amber dot. */
+  /** Withdrawal request waiting (Active only): the tag turns orange and reads "Withdrawal requested" (9 Dec 20:46); the status stays Active until the request is accepted. */
   withdrawalRequested?: boolean;
   /** The menu is open (`aria-expanded`, purple halo). */
   open?: boolean;
 }
 
-/** Prototype `pstTag(r)` — `.pst-tag` pill (Active green · Completed blue · Exited red) that opens the status menu. The chevron is always there; inside `.pv-drawer` the CSS shows it only on hover / focus / open. */
+/** Prototype `pstTag(r)` — `.pst-tag` pill (Active green · Completed blue · Exited red · Withdrawal requested orange) that opens the status menu. The chevron is always there; inside `.pv-drawer` the CSS shows it only on hover / focus / open. */
 export function ParticipantStatusTag({
   status = 'Active', program, exit, archived, withdrawalRequested, open = false, className, type = 'button', ...rest
 }: ParticipantStatusTagProps) {
   const why = status === 'Exited' ? exitText(exit) : '';
+  const rq = !!withdrawalRequested && status === 'Active';
   return (
     <button
       type={type}
-      className={clsx('pst-tag', TONE[status], className)}
+      className={clsx('pst-tag', rq ? 'is-o' : TONE[status], className)}
       aria-haspopup="menu"
       aria-expanded={open}
-      aria-label={`Participant status: ${status}${why ? `, ${why}` : ''}${archived ? ', archived' : ''}. Change status`}
-      title={`Status in ${program || 'this program'}${why ? ` · ${why}` : ''}`}
+      aria-label={`Participant status: ${status}${rq ? ', withdrawal requested' : ''}${why ? `, ${why}` : ''}${archived ? ', archived' : ''}. Change status`}
+      title={`Status in ${program || 'this program'}${rq ? ' · Active, withdrawal requested' : ''}${why ? ` · ${why}` : ''}`}
       {...rest}
     >
       <i aria-hidden="true" />
-      <span>{status}</span>
+      <span>{rq ? 'Withdrawal requested' : status}</span>
       {status === 'Exited' && exit ? <span className="pst-r">· {exitReasonOf(exit.reason).label}</span> : null}
       {archived ? <span className="pst-ar" title="Archived"><PstIcon name="archive-box" size={13} /></span> : null}
-      {withdrawalRequested && status === 'Active' ? <b className="pst-dot" title="Withdrawal requested" /> : null}
       <Icon name="v:chevD" size={14} />
     </button>
   );

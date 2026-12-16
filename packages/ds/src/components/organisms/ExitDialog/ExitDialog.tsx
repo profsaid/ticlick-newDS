@@ -12,9 +12,9 @@ export interface ExitDialogValue {
   reason: ExitReasonId | null;
   /** Chosen sub-reason (Canceled / Withdrawn). */
   sub: string | null;
-  /** Typed reason (Other). */
+  /** Typed reason (Other): the first line of the Reason box, kept for the exit record. */
   other: string;
-  /** Optional note. */
+  /** The Reason box (required, 9 Dec 20:46): filled from the picked reason and sub-reason, the admin can add to it. */
   note: string;
 }
 
@@ -36,7 +36,8 @@ export interface ExitDialogProps {
   program: string;
   /** Current choices (controlled). Omit to let the dialog keep its own state, starting from `defaultValue`. */
   value?: ExitDialogValue;
-  /** Initial choices when uncontrolled (e.g. `{ reason: 'withdrawn', sub: 'Student asked to withdraw', note: '…' }` for an accepted request). */
+  /** Initial choices when uncontrolled (e.g. `{ reason: 'withdrawn', sub: 'Student asked to withdraw', note: 'Request from the Student Portal: “…”' }` for an accepted request).
+   * The Reason box starts with the picked reason's text, then this note on its own line (prototype `pstExit`). */
   defaultValue?: Partial<ExitDialogValue>;
   onChange?: (value: ExitDialogValue) => void;
   /** Opened from a withdrawal request: the title is "Accept withdrawal request" instead of "Mark as exit". */
@@ -62,15 +63,38 @@ export interface ExitDialogProps {
 const ARROWS = ['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'];
 const fwd = (k: string) => k === 'ArrowDown' || k === 'ArrowRight';
 
+/** The text a picked reason writes into the Reason box (prototype `exAutoTxt`): `Withdrawn · Student asked to withdraw`; Other writes nothing. */
+const autoText = (d: Pick<ExitDialogValue, 'reason' | 'sub'>) => {
+  const R = d.reason ? exitReasonOf(d.reason) : null;
+  return !R || R.text ? '' : R.label + (d.sub ? ` · ${d.sub}` : '');
+};
+/** Prototype `exAuto`: replaces the text the previous pick wrote with the new pick's text, keeping what the admin typed after it. */
+function reAuto(v: string, auto: string, nw: string, other: boolean): string {
+  if (other) {
+    let x = auto && v.startsWith(auto) ? v.slice(auto.length).replace(/^\n/, '') : v;
+    if (x.startsWith('Request from the Student Portal')) x = '';
+    return x;
+  }
+  if (auto && v.startsWith(auto)) return nw + v.slice(auto.length);
+  if (!v.trim()) return nw;
+  return nw ? `${nw}\n${v}` : v;
+}
+
 /**
- * Prototype `pstExit(r)` / `exModal()` (4cb1a0c): "Mark as exit" — reason cards, the chosen one slides open with its sub-reasons or the Other text field,
- * an optional note, errors inside the card that needs them (or under the subtitle when no reason is chosen). Built once and updated in place.
- * Arrow keys move between reasons (and select) and between sub-reasons; picking a reason moves focus to its field.
+ * Prototype `pstExit(r)` / `exModal()` (9 Dec 20:46): "Mark as exit" — reason cards, the chosen one slides open with its sub-reasons,
+ * then a required "Reason" box filled from the picked reason and sub-reason (Other has no field of its own: you type in Reason).
+ * Errors sit inside the card that needs them, under the subtitle when no reason is chosen, or under the Reason box. Built once and updated in place.
+ * Arrow keys move between reasons (and select) and between sub-reasons; picking a reason moves focus to its sub-reasons (Other: to the Reason box).
  */
 export function ExitDialog({
   name, program, value, defaultValue, onChange, request, error, onConfirm, onCancel, open = true, sound = true, still, autoFocus, inline, inlineHeight,
 }: ExitDialogProps) {
-  const [own, setOwn] = useState<ExitDialogValue>({ ...EMPTY_EXIT_VALUE, ...defaultValue });
+  const [own, setOwn] = useState<ExitDialogValue>(() => {
+    const v = { ...EMPTY_EXIT_VALUE, ...defaultValue };
+    const a = autoText(v);
+    return { ...v, note: a + (defaultValue?.note ? `${a ? '\n' : ''}${defaultValue.note}` : '') };
+  });
+  const auto = useRef(autoText(own));
   const d = value ?? own;
   const set = (v: ExitDialogValue) => { if (value === undefined) setOwn(v); onChange?.(v); };
   const grp = useRef<HTMLDivElement>(null);
@@ -94,11 +118,13 @@ export function ExitDialog({
     return () => cancelAnimationFrame(id);
   }, [err]);
 
-  // Prototype exSync(focus): after a pick, focus the Other field, else the chosen / first sub-reason, else the reason itself.
+  const box = useRef<HTMLTextAreaElement>(null);
+  // Prototype exSync(focus): after a pick, focus the Reason box for Other, else the chosen / first sub-reason, else the reason itself.
   const focusCard = useCallback(() => {
     later(() => {
       const c = grp.current?.querySelector('.ex-r.on');
-      const t = c && (c.querySelector('[data-exo]') || c.querySelector('.ex-sub.on') || c.querySelector('.ex-sub'));
+      const other = c?.getAttribute('data-r') === 'other';
+      const t = other ? box.current : c && (c.querySelector('.ex-sub.on') || c.querySelector('.ex-sub'));
       ((t || c?.querySelector('.ex-rb')) as HTMLElement | null)?.focus({ preventScroll: true });
     }, reducedMotion() ? 0 : 120);
   }, []);
@@ -114,24 +140,31 @@ export function ExitDialog({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
+  const withAuto = (n: ExitDialogValue): ExitDialogValue => {
+    const nw = autoText(n);
+    const note = reAuto(n.note, auto.current, nw, n.reason === 'other');
+    auto.current = nw;
+    return { ...n, note };
+  };
   const pickReason = (id: ExitReasonId) => {
-    if (d.reason !== id) set({ ...d, reason: id, sub: null });
+    set(withAuto(d.reason !== id ? { ...d, reason: id, sub: null } : d));
     setErr(null);
     focusCard();
   };
-  const pickSub = (s: string) => { set({ ...d, sub: s }); setErr(null); };
+  const pickSub = (s: string) => { set(withAuto({ ...d, sub: s })); setErr(null); };
 
   const confirm = () => {
     if (busy) return;
     const R = d.reason ? exitReasonOf(d.reason) : null;
-    const msg = !R ? 'Pick a reason.' : R.subs.length && !d.sub ? 'Pick what happened.' : R.text && !d.other.trim() ? 'Type the reason.' : '';
+    const txt = d.note.trim();
+    const msg = !R ? 'Pick a reason.' : R.subs.length && !d.sub ? 'Pick what happened.' : !txt ? 'Enter a reason.' : '';
     if (msg) {
-      setErr({ for: d.reason || 'none', msg });
+      setErr({ for: R && !txt && !(R.subs.length && !d.sub) ? 'note' : d.reason || 'none', msg });
       const g = grp.current;
-      ((!R ? g?.querySelector('.ex-rb') : R.text ? g?.querySelector('.ex-r.on [data-exo]') : g?.querySelector('.ex-r.on .ex-sub')) as HTMLElement | null)?.focus();
+      ((!R ? g?.querySelector('.ex-rb') : R.subs.length && !d.sub ? g?.querySelector('.ex-r.on .ex-sub') : box.current) as HTMLElement | null)?.focus();
       return;
     }
-    const result: ExitDialogResult = { reason: R!.id, sub: R!.subs.length ? d.sub : null, other: R!.text ? d.other.trim() : '', note: d.note.trim() };
+    const result: ExitDialogResult = { reason: R!.id, sub: R!.subs.length ? d.sub : null, other: R!.text ? txt.split('\n')[0].slice(0, 120) : '', note: txt };
     setBusy(true);
     setDone(true);
     playStatusSound('exit');
@@ -190,7 +223,7 @@ export function ExitDialog({
                 <span className="ex-dot" aria-hidden="true" />
                 <span className="min-w-0 text-left">
                   <span className="block text-sm font-medium text-grey-1000">{R.label}</span>
-                  <span className="block text-xs text-grey-600 mt-0.5">{R.help}</span>
+                  <span className="block text-xs text-grey-600 mt-0.5">{R.text ? 'Write the reason in the Reason box below.' : R.help}</span>
                 </span>
               </button>
               <div className="ex-x" {...(on ? null : ({ inert: '' } as Record<string, string>))}>
@@ -208,11 +241,6 @@ export function ExitDialog({
                       })}
                     </div>
                   ) : null}
-                  {R.text ? (
-                    <div className="ex-ot">
-                      <input className="ex-in" data-exo dir="auto" maxLength={120} placeholder="Type the reason" aria-label="Reason" value={d.other} onChange={(e) => set({ ...d, other: e.target.value })} />
-                    </div>
-                  ) : null}
                   {errOf(R.id)}
                 </div>
               </div>
@@ -221,9 +249,11 @@ export function ExitDialog({
         })}
       </div>
       <label className="block mt-4 text-sm font-medium text-grey-800">
-        Note <span className="font-normal text-grey-500">(optional)</span>
-        <textarea data-exn rows={3} dir="auto" className="ex-in ex-ta mt-1.5" placeholder="Anything the team should know" value={d.note} onChange={(e) => set({ ...d, note: e.target.value })} />
+        Reason <span className="text-red-600" aria-hidden="true">*</span>
+        <textarea ref={box} data-exn rows={3} dir="auto" required aria-required="true" className={clsx('ex-in ex-ta mt-1.5', err?.for === 'note' && 'err')} placeholder="Why is the participant leaving the program?" value={d.note}
+          onChange={(e) => { set({ ...d, note: e.target.value }); if (e.target.value.trim() && err) setErr(null); }} />
       </label>
+      {errOf('note')}
     </Modal>
   );
 }

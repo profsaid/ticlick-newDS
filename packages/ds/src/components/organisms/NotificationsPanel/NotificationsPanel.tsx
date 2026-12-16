@@ -1,7 +1,6 @@
 import { Fragment, type CSSProperties } from 'react';
 import { clsx } from 'clsx';
 import { Icon } from '@/components/atoms/Icon';
-import { Button } from '@/components/atoms/Button';
 import { NotificationCard, NotificationEmpty, NotificationGroupLabel } from '@/components/molecules/NotificationCard';
 import { NotificationSkeleton } from '@/components/atoms/Skeleton';
 import { SHELL_NAVTASK, SHELL_NTFTICK, SHELL_NTFX } from '@/components/organisms/StatusBar/shellIcons';
@@ -45,6 +44,8 @@ export interface NotificationWithdrawal {
   why: string;
   /** Date text the request was sent. */
   at: string;
+  /** Staff member the participant is assigned to (the tab lists the signed-in member's requests). */
+  assigned?: string;
 }
 
 export interface NotificationsPanelProps {
@@ -53,8 +54,12 @@ export interface NotificationsPanelProps {
   tab?: NotificationsTab;
   /** Open tasks (Tasks tab and its count). */
   tasks?: NotificationTask[];
-  /** Withdrawal requests (Withdrawals tab and its count). */
+  /** Withdrawal requests of the participants assigned to you (Withdrawals tab and its count). */
   withdrawals?: NotificationWithdrawal[];
+  /** Every open request, whoever is assigned: "Show all withdrawals <n>" is pinned at the bottom of the Withdrawals tab (hidden at 0). */
+  withdrawalsAll?: number;
+  /** "Show all withdrawals" pressed (the prototype opens Tracker › Exited › Pending on the first request's program). */
+  onShowAllWithdrawals?: () => void;
   /** First load finished; `false` shows the skeleton. */
   loaded?: boolean;
   onTab?: (tab: NotificationsTab) => void;
@@ -66,9 +71,9 @@ export interface NotificationsPanelProps {
   onTaskOpen?: (id: string) => void;
   /** A participant name pressed (opens the profile). */
   onWithdrawalOpen?: (id: string) => void;
-  /** Accept pressed (opens the exit dialog as Withdrawn). */
+  /** "Review and accept" pressed (opens the exit dialog as Withdrawn). */
   onWithdrawalAccept?: (id: string) => void;
-  /** Reject pressed (the participant stays active). */
+  /** Reject pressed (asks for the reason, then the participant stays active). */
   onWithdrawalReject?: (id: string) => void;
   onClose?: () => void;
   /** Draw in the page flow (stories) instead of `position: fixed`. */
@@ -85,7 +90,7 @@ const TASK_ICON = SHELL_NAVTASK.replace(/var\(--c-grey-800\)/g, 'var(--c-seconda
  * Notifications = cards grouped Today / Yesterday, Tasks = open tasks ("No open tasks"), Withdrawals = requests from the Student Portal with Accept / Reject ("No withdrawal requests"); loading skeleton, empty state.
  */
 export function NotificationsPanel({
-  items, tab = 'ntf', tasks = [], withdrawals = [], loaded = true, onTab, onRead, onMarkAll, onTaskOpen, onWithdrawalOpen, onWithdrawalAccept, onWithdrawalReject, onClose, inline, style, className,
+  items, tab = 'ntf', tasks = [], withdrawals = [], withdrawalsAll = 0, loaded = true, onTab, onRead, onMarkAll, onTaskOpen, onWithdrawalOpen, onWithdrawalAccept, onWithdrawalReject, onShowAllWithdrawals, onClose, inline, style, className,
 }: NotificationsPanelProps) {
   const anyUnread = loaded && items.some((i) => i.unread);
   const counts: Record<NotificationsTab, number> = { ntf: items.filter((i) => i.unread).length, tasks: tasks.length, wd: withdrawals.length };
@@ -108,9 +113,9 @@ export function NotificationsPanel({
       </>
     );
   } else if (tab === 'wd') {
-    body = !withdrawals.length ? <div className="bt-none">No withdrawal requests</div> : (
+    body = !withdrawals.length ? <div className="bt-none">No withdrawal requests for students assigned to you</div> : (
       <>
-        <NotificationGroupLabel>From the Student Portal</NotificationGroupLabel>
+        <NotificationGroupLabel>From the Student Portal · assigned to you</NotificationGroupLabel>
         {withdrawals.map((r) => (
           <div key={r.id} className="ntf-c bw-c">
             <span className="ntf-i" style={{ background: 'var(--raw-fdf2f2)' }}><Icon name="vx:logout" size={22} color="var(--c-red-600)" /></span>
@@ -119,8 +124,8 @@ export function NotificationsPanel({
               <span className="ntf-s">{r.program} · “{r.why}”</span>
               <span className="ntf-d">{r.at}</span>
               <span className="flex gap-2 mt-2">
-                <Button size="32" onClick={() => onWithdrawalAccept?.(r.id)}>Accept</Button>
-                <Button size="32" variant="white" onClick={() => onWithdrawalReject?.(r.id)}>Reject</Button>
+                <button type="button" className="btn btn-red h-8 px-3 !text-xs" onClick={() => onWithdrawalAccept?.(r.id)}>Review and accept</button>
+                <button type="button" className="btn btn-w h-8 px-3 !text-xs" onClick={() => onWithdrawalReject?.(r.id)}>Reject</button>
               </span>
             </span>
           </div>
@@ -161,6 +166,7 @@ export function NotificationsPanel({
         </div>
       </div>
       <div className="ntf-l" role="tabpanel">{body}</div>
+      {tab === 'wd' && withdrawalsAll ? <button type="button" className="ntf-all" onClick={onShowAllWithdrawals}>Show all withdrawals<span className="ntf-all-n">{withdrawalsAll}</span></button> : null}
     </div>
   );
 }

@@ -13,7 +13,7 @@ const SessionContext = createContext<Session | null>(null);
 const FlagsContext = createContext<Record<FlagKey, boolean>>({ ...FLAGS });
 
 export function newQueryClient() {
-  return new QueryClient({ defaultOptions: { queries: { retry: 1, staleTime: 30_000, refetchOnWindowFocus: false } } });
+  return new QueryClient({ defaultOptions: { queries: { retry: 1, staleTime: Infinity, refetchOnWindowFocus: false } /* sample data never changes on a server: load once, keep it */ } });
 }
 
 export interface AppProvidersProps {

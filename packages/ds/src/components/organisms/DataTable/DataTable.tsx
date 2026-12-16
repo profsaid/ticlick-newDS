@@ -1,4 +1,4 @@
-import { Fragment, useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useCallback, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, MouseEvent as ReactMouseEvent, ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { Icon } from '@/components/atoms/Icon';
@@ -249,25 +249,24 @@ export function DataTable<R extends TableRow = TableRow>({
   const all = sorted.length > 0 && sorted.every((r) => sel.has(r.id));
   const some = sorted.some((r) => sel.has(r.id));
 
-  // pinned columns: sticky `left` from each pinned header's offset (prototype `pinLayout`), edge shadows on scroll (`tblShadows`)
+  // pinned columns: sticky `left` from each pinned header's offset (prototype `pinLayout`), edge shadows on scroll (`tblShadows`).
+  // One scoped style rule per pinned column (same values as the prototype's inline styles) instead of writing every cell: only the header offsets are read.
+  const pinId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+  const [pinCss, setPinCss] = useState('');
   useLayoutEffect(() => {
     const t = tbl.current;
     if (!t) return;
-    const ths = [...t.querySelectorAll<HTMLElement>('thead th[data-pin]')];
-    if (!ths.length) return;
+    const ths = [...t.querySelectorAll<HTMLElement>(':scope>thead>tr>th[data-pin]')];
+    const T = `table[data-pt="${pinId}"]>*>tr>`;
+    let css = '';
     let last = 0;
     ths.forEach((th) => {
       const i = [...(th.parentNode as HTMLElement).children].indexOf(th) + 1;
-      const l = th.offsetLeft;
-      t.querySelectorAll<HTMLElement>(`tr>*:nth-child(${i})`).forEach((c) => {
-        c.style.position = 'sticky';
-        c.style.left = `${l}px`;
-        c.style.zIndex = c.tagName === 'TH' ? '5' : '2';
-        c.classList.remove('pin-last');
-      });
+      css += `${T}*:nth-child(${i}){position:sticky!important;left:${th.offsetLeft}px!important;z-index:2!important}${T}th:nth-child(${i}){z-index:5!important}`;
       last = i;
     });
-    t.querySelectorAll<HTMLElement>(`tr>*:nth-child(${last})`).forEach((c) => c.classList.add('pin-last'));
+    if (last) css += `${T}*:nth-child(${last}){box-shadow:8px 0 10px -8px rgb(var(--c-grey-1000-rgb) / .18)}`;
+    if (css !== pinCss) setPinCss(css);
   });
   const shadows = useCallback(() => {
     const w = wrap.current;
@@ -449,7 +448,8 @@ export function DataTable<R extends TableRow = TableRow>({
     <>
       <FilterChips data-v1="" filters={chips} onRemove={(id) => { if (extraChips.some((c) => c.id === id)) onRemoveChip?.(id); else setFilter(id, []); }} onClearAll={clearFilters} />
       <div data-v1="" className="tbl-wrap" data-tw ref={wrap} onScroll={shadows}>
-        <table ref={tbl} className={clsx('tbl', stk2 && 'stk2')} style={{ minWidth: minW } as CSSProperties}>
+        {pinCss ? <style>{pinCss}</style> : null}
+        <table ref={tbl} data-pt={pinId} className={clsx('tbl', stk2 && 'stk2')} style={{ minWidth: minW } as CSSProperties}>
           <colgroup><col style={{ width: 56 }} />{cols.map((c) => <col key={c.key} style={{ width: cw(c) }} />)}</colgroup>
           <thead>
             <tr>

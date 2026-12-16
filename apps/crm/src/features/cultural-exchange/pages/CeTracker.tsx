@@ -2,7 +2,7 @@
 import { openColumnSettings } from '@crm/shared/table/useColumnSettings';
 import { RowOpsContext } from '@crm/shared/table/cells';
 import { toast as showToast } from '@crm/shared/toast/toast';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ListPage } from '@/components/templates/ListPage';
 import { Icon } from '@/components/atoms/Icon';
 import { ProgramSwitcher } from '@/components/molecules/ProgramSwitcher';
@@ -22,7 +22,7 @@ import type { TableFixture } from '@crm/shared/table/cells';
 import { useResource, type ResourceKey } from '@crm/data';
 import { ParticipantPeek } from '@crm/shared/profile/ParticipantPeek';
 import { useProgram } from '@crm/shared/program/useProgram';
-import { usePaxChanges, trackerView } from '@crm/shared/status/paxStatus';
+import { usePaxChanges, trackerView, inPending, takeTrackerPending } from '@crm/shared/status/paxStatus';
 import type { ProgramRecord } from '@crm/shared/status/useStatusFlow';
 import { useTableControls } from '@crm/shared/table/useTableControls';
 import { EMPLOYEES, editPax, restorePax, usePaxEdits } from '@crm/shared/status/paxEdits';
@@ -36,32 +36,44 @@ const STEPS: Record<string, string[]> = { Profile: ['Application form', 'Passpor
 const PAGE = 25;
 /** `ce-kanban__<program>` (`extract-ce-kanban.py`): the Active participants a `kbCard` reads. */
 interface KanbanFile { program: string; cards: Array<{ id: string; name: string; code: string; email: string; stage: string; done: number; steps: number[]; partner: string; assigned: string; reached: string; wr: number; act: number }> }
-const STATUS_VIEWS = ['Completed', 'Exited', 'Archived'] as const;
+const STATUS_VIEWS = ['Completed', 'Exited'] as const;
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-/** One program's tracker, extracted from the prototype (`packages/mocks/scripts/extract-ce-tracker.py`): the 8 views, each with its own columns and every row. */
+/** One program's tracker, extracted from the prototype (`packages/mocks/scripts/extract-ce-tracker.py`): the 5 stage views, Completed, Exited and Exited › Pending,
+ * each with its own columns and every row. Completed / Exited hold the archived rows too, marked `arch` (13 Dec: Archived is a filter, not a tab). */
 interface TrackerFile { program: string; tabs: Array<{ t: string; n: string }>; views: Record<string, TableFixture> }
 type Cell = Record<string, unknown>;
 
 /**
  * The tracker's views after this session's status changes (prototype: `pstDo` edits the record and every tab is filtered from the records again):
- * a participant listed under the tab of its new status (Completed / Exited / Archived, or its stage again), deleted ones gone, ids in the prototype's order.
- * A row that moves keeps the 19 shared columns; the columns only the other view has are filled with a dash.
+ * a participant listed under the tab of its new status (Completed / Exited, or its stage again; archived ones marked `arch`), in Exited › Pending while a withdrawal request is open,
+ * deleted ones gone, ids in the prototype's order. A row that moves keeps the 19 shared columns; the columns only the other view has are filled with a dash.
  */
+type Row = TableFixture['rows'][number] & { arch?: number };
 function withChanges(views: Record<string, TableFixture>, changes: Record<string, ProgramRecord>): Record<string, TableFixture> {
   if (!Object.keys(changes).length) return views;
   const moved = new Set<string>();
-  const rows: Record<string, TableFixture['rows']> = Object.fromEntries(Object.keys(views).map((v) => [v, []]));
+  const rows: Record<string, Row[]> = Object.fromEntries(Object.keys(views).map((v) => [v, []]));
+  const put = (to: string, v: string, fx: TableFixture, r: Row, c?: ProgramRecord) => {
+    const arch = c ? (c.archived && c.status !== 'Active' ? 1 : undefined) : r.arch;
+    if (to === v) { rows[to].push(arch === r.arch ? r : { ...r, arch }); return; }
+    moved.add(to);
+    const from = fx.cols.map((x) => x.label);
+    rows[to].push({ ...r, arch, cells: views[to].cols.map((col) => r.cells[from.indexOf(col.label)] ?? { k: 'dash', t: '–' }) });
+  };
+  const seen = new Set<string>();
   for (const [v, fx] of Object.entries(views)) {
-    for (const r of fx.rows) {
+    if (v === 'Pending') continue;
+    for (const r of fx.rows as Row[]) {
       const c = changes[r.id];
       const to = c ? trackerView(c) : v;
-      if (!to || !rows[to]) continue;
-      if (to === v) { rows[to].push(r); continue; }
-      moved.add(to);
-      const from = fx.cols.map((x) => x.label);
-      rows[to].push({ ...r, cells: views[to].cols.map((col) => r.cells[from.indexOf(col.label)] ?? { k: 'dash', t: '–' }) });
+      if (to && rows[to]) put(to, v, fx, r, c);
+      if (c && inPending(c) && rows.Pending && !seen.has(r.id)) { seen.add(r.id); put('Pending', v, fx, r, c); }
     }
+  }
+  for (const r of (views.Pending?.rows ?? []) as Row[]) {
+    const c = changes[r.id];
+    if (!c) rows.Pending.push(r);
   }
   const n = (id: string) => Number(id.replace(/\D/g, ''));
   return Object.fromEntries(Object.entries(views).map(([v, fx]) => [v, { ...fx, rows: moved.has(v) ? [...rows[v]].sort((a, b) => n(a.id) - n(b.id)) : rows[v] }]));
@@ -91,7 +103,8 @@ const matching = (fx: TableFixture, query: string): TableFixture => {
   return { ...fx, rows: fx.rows.filter((r) => [txt(r.cells[0]), String((r.cells[0] as Cell).sub ?? '').toLowerCase(), txt(r.cells[1]), txt(r.cells[2])].some((v) => v.includes(q))) } as TableFixture;
 };
 
-const Page = ({ view: first }: { view: TrackerView }) => {
+const Page = ({ view: asked }: { view: TrackerView }) => {
+  const [first] = useState<TrackerView>(() => (takeTrackerPending() ? 'Exited' : asked)) /* the bell's "Show all withdrawals" opens Exited › Pending */;
   const { programs, program, counts, defaultProgram, setProgram, setDefault } = useProgram('ce', 'ceTrack');
   const [toast, setToast] = useState<string | null>(null);
   const [undo, setUndo] = useState<(() => void) | null>(null);
@@ -108,6 +121,7 @@ const Page = ({ view: first }: { view: TrackerView }) => {
   const [pick, setPick] = useState<{ id: string; name: string; anchor: HTMLElement } | null>(null) /* the Assigned to picker of a card (`cellPick`) */;
   const [sort, setSort] = useState<Record<string, 'name' | 'progress' | 'reached' | null>>({});
   const [status, setStatus] = useState<(typeof STATUS_VIEWS)[number]>(first === 'Active' ? 'Completed' : first);
+  const [pend, setPend] = useState(first === 'Exited') /* Exited › Pending | Confirmed: Exited opens on Pending (9 Dec 20:23) */;
   const [query, setQueryRaw] = useState('');
   const [page, setPage] = useState(1);
   const setQuery = (q: string) => { setQueryRaw(q); setPage(1); } /* a new search starts on page 1, as the prototype does */;
@@ -116,12 +130,22 @@ const Page = ({ view: first }: { view: TrackerView }) => {
   const changes = usePaxChanges(program);
   const edited = usePaxEdits(program);
   const data = useMemo(() => (raw ? { ...raw, views: withEdits(withChanges(raw.views, changes), edited) } : undefined), [raw, changes, edited]);
-  const key = view === 'Active' ? stage : status;
-  const count = (label: string) => data?.views[label]?.rows.length ?? 0;
-  const fixture = useMemo(() => (data?.views[key] ? matching(data.views[key], query) : undefined), [data, key, query]);
+  const key = view === 'Active' ? stage : view === 'Exited' && pend ? 'Pending' : status;
+  const [archSel, setArchSel] = useState<string[]>([]);
+  /** Archived filter (13 Dec, prototype `pstArchOk`): nothing picked = archived records stay out; picked values are applied by the table's row filter. */
+  const archOk = (r: Row) => archSel.length > 0 || !r.arch;
+  const shownViews = useMemo(() => (data ? Object.fromEntries(Object.entries(data.views).map(([v, fx]) => [v, { ...fx, rows: (fx.rows as Row[]).filter(archOk) }])) as Record<string, TableFixture> : undefined), [data, archSel]); // eslint-disable-line react-hooks/exhaustive-deps
+  const count = (label: string) => {
+    const rs = (data?.views[label]?.rows ?? []) as Row[];
+    if (!archSel.length) return rs.filter((r) => !r.arch).length;
+    return rs.filter((r) => (archSel.includes('Archived') && !!r.arch) || (archSel.includes('Not archived') && !r.arch)).length;
+  };
+  const fixture = useMemo(() => (shownViews?.[key] ? matching(shownViews[key], query) : undefined), [shownViews, key, query]);
   /** On the board the Filter panel offers the values of every stage (Stages included), as the prototype does; on the table, those of the tab shown. */
   const boardFx = useMemo(() => (data?.views.Profile ? { ...data.views.Profile, rows: STAGES.flatMap((st) => data.views[st]?.rows ?? []) } : undefined), [data]);
   const ctl = useTableControls(layout === 'kanban' ? boardFx : data?.views[key], CONTROLS.tracker);
+  const archNow = ctl.tableProps.filters['x:Archived'] ?? [];
+  if (archNow.join('|') !== archSel.join('|')) setArchSel(archNow);
   /** The Filter panel applies to the board too (prototype `kbBoard` → `paxFilter(r)`): a card passes when its row in the stage view passes every field. */
   const rowsById = useMemo(() => {
     const m = new Map<string, { fx: TableFixture; row: TableFixture['rows'][number] }>();
@@ -174,14 +198,19 @@ const Page = ({ view: first }: { view: TrackerView }) => {
     if (missing.length) setAsk({ code, name: c.name, from, to, missing }); else doMove(code, c.name, to);
   };
   const rowOps = useMemo(() => ({ preview: (id: string) => setOpen(id) }), []);
-  const go = (v: TrackerView, s = stage, st = status) => { setOpen(null); ctl.reset(); setView(v); setStage(s); setStatus(st); setPage(1); };
+  const go = (v: TrackerView, s = stage, st = status) => { setOpen(null); ctl.reset(); setView(v); setStage(s); setStatus(st); setPend(v === 'Exited'); setPage(1); };
+  useEffect(() => {
+    const f = () => { if (takeTrackerPending()) { setLayout('table'); setQueryRaw(''); go('Exited', 'Profile', 'Exited'); } };
+    window.addEventListener('ce-tracker-pending', f);
+    return () => window.removeEventListener('ce-tracker-pending', f);
+  });
   return (
     <ListPage route="tracker" chips={<ProgramSwitcher programs={programs} value={program} counts={counts} defaultProgram={defaultProgram} onDefaultChange={setDefault} onApplied={(m) => { setUndo(null); setToast(m); }}
       onChange={(p) => { setOpen(null); setProgram(p); setPage(1); setQueryRaw(''); ctl.reset(); }} />}>
       <PaxCard>
         {layout === 'kanban' ? null : <TrackerStatusTabs stages={STAGES.map((s) => ({ stage: s, count: count(s) }))} stage={stage} view={view}
-          counts={{ Completed: count('Completed'), Exited: count('Exited'), Archived: count('Archived') }}
-          onStageChange={(s) => go('Active', s)} onViewChange={(v) => go(v, 'Profile', v)} />}
+          counts={{ Completed: count('Completed'), Exited: count('Exited') }} pending={data?.views.Pending?.rows.length ?? 0} pendingOn={pend}
+          onStageChange={(s) => go('Active', s)} onViewChange={(v) => go(v, 'Profile', v)} onPendingChange={(v) => { setOpen(null); setPend(v); setPage(1); }} />}
         <TableToolbar variant="participants" layout={layout} onLayoutChange={setLayout} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} {...ctl.toolbar} onSettings={() => openColumnSettings('page:tracker')} extra={<button type="button" className="btn btn-p h-10 px-4" aria-label="Add" onClick={() => showToast('Add Participants — not part of this flow')}><Icon name="v:plus" size={18} />Add</button>} />
         {layout === 'kanban' ? <KanbanBoard columns={columns}
             onColumnAction={onColumn} onMoveCard={onMoveCard} onResizeColumn={(st, w) => setWidth((m) => { const n = { ...m }; if (w) n[st] = w; else delete n[st]; return n; })} onAssignCard={(_st, code, anchor) => { const c = (board.data as unknown as KanbanFile | undefined)?.cards.find((x) => x.code === code); if (c) setPick({ id: c.id, name: c.name, anchor }); }} onOpenCard={(_st, code) => { const c = (board.data as unknown as KanbanFile | undefined)?.cards.find((x) => x.code === code); if (c) setOpen(c.id); }} onExpand={(st) => setHidden((h) => h.filter((x) => x !== st))}
@@ -205,11 +234,10 @@ const Page = ({ view: first }: { view: TrackerView }) => {
   );
 };
 
-/** `#tracker` — `paxPage('ceTrack')`, Active view: stage tabs with counts, then Completed / Exited / Archived (v1.1.0), Table / Kanban switch, every participant of Travel in Turkey (Profile stage first) with the Participant status column and the Preview + ⋮ actions. */
+/** `#tracker` — `paxPage('ceTrack')`, Active view: stage tabs with counts, then Completed / Exited (13 Dec; Archived = Filter panel field) (v1.1.0), Table / Kanban switch, every participant of Travel in Turkey (Profile stage first) with the Participant status column and the Preview + ⋮ actions. */
 export const Default = () => <Page view="Active" />;
 /** Completed tab (v1.1.0): the 6 completed participants. */
 export const Completed = () => <Page view="Completed" />;
-/** Exited tab (v1.1.0): the 19 exited participants, status tag with the reason. */
+/** Exited tab (9 Dec): opens on the Pending sub-tab (Active participants with a withdrawal request); Confirmed = the exited participants, status tag with the reason. */
 export const Exited = () => <Page view="Exited" />;
-/** Archived tab (v1.1.0): archived Completed and Exited records. */
-export const Archived = () => <Page view="Archived" />;
+

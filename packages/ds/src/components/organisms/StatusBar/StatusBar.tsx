@@ -14,7 +14,7 @@ export interface StatusBarProps {
   children?: ReactNode;
   /** Notifications panel is open: bold bell, `aria-expanded`, the bell stops cycling. */
   notificationsOpen?: boolean;
-  /** What the bell counts (unread notifications, open tasks, withdrawal requests). Default: 3 · 4 · 7 as in the prototype's sample data. */
+  /** What the bell counts (unread notifications, open tasks, withdrawal requests). Default: 3 · 4 · 3 as in the prototype's sample data (9 Dec: withdrawals = requests of participants assigned to you). */
   bell?: BellCounts;
   /** Show this bell phase and do not cycle (`ntf` bell + purple badge · `tasks` · `wd`). Omit to cycle every second. */
   bellPhase?: BellKey;
@@ -35,7 +35,7 @@ export interface StatusBarProps {
 }
 
 /** The shell's top bar (`#statusbar`, 80 px): page title / sub-page dropdown on the left; Ask Tia, the cycling Notifications bell (v1.1.0: it also carries Tasks and Withdrawals; the separate Tasks icon is gone) and Inbox on the right. */
-export function StatusBar({ page = { title: 'Leads', icon: 'tc:leads' }, children, notificationsOpen = false, bell = { ntf: 3, tasks: 4, wd: 7 }, bellPhase, bellReduced, onMenu, onAskTia, onAskTiaHover, askTiaOpen, askTiaListening, onNotifications, onInbox, className }: StatusBarProps) {
+export function StatusBar({ page = { title: 'Leads', icon: 'tc:leads' }, children, notificationsOpen = false, bell = { ntf: 3, tasks: 4, wd: 3 }, bellPhase, bellReduced, onMenu, onAskTia, onAskTiaHover, askTiaOpen, askTiaListening, onNotifications, onInbox, className }: StatusBarProps) {
   return (
     <header id="statusbar" className={clsx('h-20 shrink-0 bg-white border-b border-primary-200 flex items-center justify-between gap-3 px-6', className)}>
       <div className="flex items-center gap-3 min-w-0 flex-1">

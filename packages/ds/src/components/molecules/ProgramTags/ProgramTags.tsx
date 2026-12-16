@@ -23,6 +23,8 @@ export interface ProgramTagsProps {
   onSelect?: (id: string) => void;
   /** Open the "+n more" menu from the start (stories). */
   defaultMoreOpen?: boolean;
+  /** "Lead" tag first (13 Dec): the person has a lead record. `selected` = the lead view is shown (no program tag is then chosen). */
+  lead?: { selected: boolean; onSelect?: () => void };
   className?: string;
 }
 
@@ -30,10 +32,10 @@ export interface ProgramTagsProps {
  * Program tags at the top of the side profile (prototype `pvTabs`, `.pv-ptags`): a person enrolled in 2+ programs gets one tag per program,
  * up to 4 shown, the rest behind a searchable "+n more" menu; the chosen one always stays visible.
  */
-export function ProgramTags({ tabs, currentId, max = 4, onSelect, defaultMoreOpen = false, className }: ProgramTagsProps) {
+export function ProgramTags({ tabs, currentId, max = 4, onSelect, defaultMoreOpen = false, lead, className }: ProgramTagsProps) {
   const [moreOpen, setMoreOpen] = useState(defaultMoreOpen);
   const [btn, setBtn] = useState<HTMLButtonElement | null>(null);
-  if (!tabs.length) return null;
+  if (!tabs.length && !lead) return null;
   let vis = tabs.slice(0, max);
   let rest = tabs.slice(max);
   const sel = rest.find((t) => t.id === currentId);
@@ -42,9 +44,14 @@ export function ProgramTags({ tabs, currentId, max = 4, onSelect, defaultMoreOpe
     vis = [...vis.slice(0, max - 1), sel];
   }
   return (
-    <div data-v1="" className={clsx('pv-ptags', className)} role="tablist" aria-label="Enrolled programs">
+    <div data-v1="" className={clsx('pv-ptags', className)} role="tablist" aria-label={lead ? 'Lead and enrolled programs' : 'Enrolled programs'}>
+      {lead ? (
+        <button type="button" role="tab" aria-selected={lead.selected} className={clsx('pv-ptag', lead.selected && 'on')} data-tico="1" onClick={lead.onSelect}>
+          <Icon name="vx:profile-2user" size={16} color="currentColor" /><span className="truncate">Lead</span>
+        </button>
+      ) : null}
       {vis.map((t) => {
-        const on = t.id === currentId;
+        const on = !lead?.selected && t.id === currentId;
         const tag = (
           <button key={t.id} type="button" role="tab" aria-selected={on} className={clsx('pv-ptag', on && 'on')} data-tico="1" onClick={() => onSelect?.(t.id)}>
             <span className="truncate">{t.label}</span>

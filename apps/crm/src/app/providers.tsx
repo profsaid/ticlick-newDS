@@ -7,6 +7,7 @@ import { can, type Permission } from './permissions';
 import { TiaProvider } from '@crm/features/tia/TiaProvider';
 import { PaxStatusHost } from '@crm/shared/status/paxStatus';
 import { ToastHost } from '@crm/shared/toast/toast';
+import { WithdrawalSlots } from '@crm/shared/status/WithdrawalSlots';
 
 const SessionContext = createContext<Session | null>(null);
 const FlagsContext = createContext<Record<FlagKey, boolean>>({ ...FLAGS });
@@ -52,5 +53,5 @@ export const useCan = (permission: Permission) => can(useSession().user.role, pe
 
 /** Ask Tia needs the router (it navigates and reads the route), so it is mounted inside it: `app/router.tsx` wraps the routes in this. */
 export function WithAskTia({ children }: { children: ReactNode }) {
-  return <TiaProvider userName={useSession().user.name}>{children}</TiaProvider>;
+  return <TiaProvider userName={useSession().user.name}><WithdrawalSlots>{children}</WithdrawalSlots></TiaProvider>;
 }

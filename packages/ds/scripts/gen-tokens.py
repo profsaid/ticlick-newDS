@@ -40,9 +40,13 @@ s0 = src.index("<style>")
 s1 = src.index("</style>", s0)
 css = src[s0 + len("<style>"):s1]
 # v1.1.0 (Exit feature) injects more stylesheets from JS: insertAdjacentHTML('beforeend',`<style id="exit-css…">…</style>`).
-for m in re.finditer(r"insertAdjacentHTML\('beforeend',`<style id=\"([^\"]*)\">", src):
-    css += f"\n/* injected stylesheet #{m.group(1)} */\n" + src[m.end():src.index("</style>", m.end())]
+# 9–13 Dec (Exit notes, application status help lines, 13 Dec notes) inject stylesheets with no id: insertAdjacentHTML('beforeend',`<style>…</style>`).
+for m in re.finditer(r"insertAdjacentHTML\('beforeend',`<style(?: id=\"([^\"]*)\")?>", src):
+    css += f"\n/* injected stylesheet {'#' + m.group(1) if m.group(1) else 'at ' + str(m.start())} */\n" + src[m.end():src.index("</style>", m.end())]
 
+# 13 Dec (lead name edit) builds its stylesheet with createElement('style') + textContent=`…`.
+for m in re.finditer(r"createElement\('style'\);(\w+)\.textContent=`", src):
+    css += f"\n/* created stylesheet at {m.start()} */\n" + src[m.end():src.index("`", m.end())]
 raw = {}
 
 def var_for(h):

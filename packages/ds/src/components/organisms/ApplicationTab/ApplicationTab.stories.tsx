@@ -28,7 +28,7 @@ export const MainInfoOnly: Story = { args: { layout: 'fields', hideHeader: true,
 /** Work & Travel: the program's own questions (`wtAppTab`), first section open. */
 export const Questions: Story = {
   args: {
-    layout: 'questions', head: { percent: 27, code: 'APP-2611005', status: 'Submit to partner' }, summary: '11 sections · 141 questions',
+    layout: 'questions', head: { percent: 27, code: 'APP-2611005', status: 'Sent by partner' }, summary: '11 sections · 141 questions',
     sections: [
       { key: 'wt0', title: 'Personal Information', count: '24 questions', fields: [
         { label: 'Surnames" اسم العائلة" كما هو بجواز السفر', value: 'GAMAL', required: true }, { label: 'Given Name "الاسم واسم الاب واسم الجد باللغة الانجليزية" كما هو بجواز السفر', value: 'SAEED AHMED', required: true, wide: true },

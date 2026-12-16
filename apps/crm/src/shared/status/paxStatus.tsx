@@ -4,6 +4,7 @@ import { useApi, resourceKey } from '@crm/data';
 import type { ExitRecord, ProgramStatus, WithdrawalRequest } from '@/components/molecules/ParticipantStatusTag';
 import type { StatusActionId } from '@/components/molecules/ParticipantStatusMenu';
 import { useStatusFlowCore, type ProgramRecord } from './useStatusFlow';
+import { setCeProgram } from '@crm/shared/program/useProgram';
 
 /** `Travel in Turkey` → `travel-in-turkey` (the suffix of the `ce-*__<program>` resources). */
 export const slugOf = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -37,6 +38,23 @@ export function usePaxChanges(program: string): Record<string, ProgramRecord> {
   }, [program, v]);
 }
 
+/** Every saved record of every program, keyed `<program>|<id>`. */
+export function usePaxChangesAll(): Record<string, ProgramRecord> {
+  const v = useSyncExternalStore(subscribe, snap, snap);
+  return useMemo(() => Object.fromEntries(changed), [v]); // eslint-disable-line react-hooks/exhaustive-deps
+}
+
+/** Tracker › Exited › Pending was asked for (the bell's "Show all withdrawals"): the Tracker opens on it once. */
+let pendingAsk = false;
+export const takeTrackerPending = () => { const x = pendingAsk; pendingAsk = false; return x; };
+/** Opens Tracker › Exited › Pending on this program (prototype `data-ntf="wdAll"`): sets the Cultural Exchange program, then goes to `#tracker`, or tells an open Tracker. */
+export function openTrackerPending(program: string) {
+  setCeProgram(program);
+  pendingAsk = true;
+  if (location.hash.replace(/^#\/?/, '').split('?')[0] === 'tracker') window.dispatchEvent(new CustomEvent('ce-tracker-pending'));
+  else location.hash = '#tracker';
+}
+
 /** How many participants of each program were deleted in this session (the program switcher's counts drop by them). */
 export function usePaxDeleted(): Record<string, number> {
   const v = useSyncExternalStore(subscribe, snap, snap);
@@ -47,8 +65,10 @@ export function usePaxDeleted(): Record<string, number> {
   }, [v]);
 }
 
-/** The tab a record is listed under on the Tracker (`Archived` / `Completed` / `Exited`, otherwise its stage); `null` when deleted. */
-export const trackerView = (r: ProgramRecord): string | null => (r.deleted ? null : r.archived ? 'Archived' : r.status === 'Completed' ? 'Completed' : r.status === 'Exited' ? 'Exited' : r.stage);
+/** The tab a record is listed under on the Tracker (`Completed` / `Exited`, otherwise its stage); `null` when deleted. 13 Dec: an archived record stays in its status tab, marked `arch` (the Archived filter shows it). */
+export const trackerView = (r: ProgramRecord): string | null => (r.deleted ? null : r.status === 'Completed' ? 'Completed' : r.status === 'Exited' ? 'Exited' : r.stage);
+/** Exited › Pending (prototype `pstIn` with `pend`): an Active participant with an open withdrawal request. */
+export const inPending = (r: ProgramRecord): boolean => !r.deleted && r.status === 'Active' && !!r.withdrawalRequest;
 
 let ask: ((rec: ProgramRecord, id: StatusActionId) => void) | null = null;
 /** Starts a status change (menu row picked): opens the confirm / exit dialog or saves straight away, then shows the toast with Undo. */

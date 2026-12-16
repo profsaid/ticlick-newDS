@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { NotificationsPanel, type NotificationsTab } from './NotificationsPanel';
-import { NOTIFICATIONS, NOTIFICATION_TASKS, NOTIFICATION_WITHDRAWALS } from './fixtures';
+import { NOTIFICATIONS, NOTIFICATION_TASKS, NOTIFICATION_WITHDRAWALS, myWithdrawals } from './fixtures';
 
 const meta = {
   title: 'Organisms/NotificationsPanel',
   component: NotificationsPanel,
-  args: { items: NOTIFICATIONS, tasks: NOTIFICATION_TASKS, withdrawals: NOTIFICATION_WITHDRAWALS, tab: 'ntf', loaded: true, inline: true },
+  args: { items: NOTIFICATIONS, tasks: NOTIFICATION_TASKS, withdrawals: myWithdrawals(NOTIFICATION_WITHDRAWALS), withdrawalsAll: NOTIFICATION_WITHDRAWALS.length, tab: 'ntf', loaded: true, inline: true },
   argTypes: {
     tab: { control: 'inline-radio', options: ['ntf', 'tasks', 'wd'] }, loaded: { control: 'boolean' },
     onTab: { action: 'tab' }, onRead: { action: 'read' }, onMarkAll: { action: 'mark all' }, onClose: { action: 'close' },
@@ -36,7 +36,7 @@ export const Empty: Story = { args: { items: [] } };
 export const Interactive: Story = {
   render: (a) => {
     const [items, setItems] = useState(NOTIFICATIONS);
-    const [wd, setWd] = useState(NOTIFICATION_WITHDRAWALS);
+    const [wd, setWd] = useState(myWithdrawals(NOTIFICATION_WITHDRAWALS));
     const [tab, setTab] = useState<NotificationsTab>('ntf');
     return (
       <NotificationsPanel {...a} items={items} withdrawals={wd} tab={tab} onTab={setTab}

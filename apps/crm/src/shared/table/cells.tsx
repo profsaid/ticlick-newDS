@@ -8,7 +8,7 @@ import { Icon } from '@/components/atoms/Icon';
 import { EditableField, type FieldType } from '@/components/molecules/EditableField';
 import { InvoiceCell, type InvoiceState } from '@/components/molecules/InvoiceCell';
 import { PlacementCell, PLACEMENTS, type PlacementState } from '@/components/molecules/PlacementCell';
-import { ApplicationStatusCell, APPLICATION_STATUSES, type ApplicationStatus } from '@/components/molecules/ApplicationStatusCell';
+import { ApplicationStatusCell, APPLICATION_STATUS_ITEMS, APPLICATION_STATUSES, type ApplicationStatus } from '@/components/molecules/ApplicationStatusCell';
 import { DropdownMenu } from '@/components/molecules/DropdownMenu';
 import { ProgramDatesCell, type DatesState } from '@/components/molecules/ProgramDatesCell';
 import { DatesLogPopover, type DatesLogEntry } from '@/components/molecules/DatesLogPopover';
@@ -105,7 +105,7 @@ function AppStCell({ id, status, percent }: { id: string; status: ApplicationSta
     <>
       <ApplicationStatusCell status={cur} percent={percent} open={!!anchor} onClick={(ev) => { ev.stopPropagation(); setAnchor(anchor ? null : ev.currentTarget); }} />
       {anchor ? (
-        <DropdownMenu anchor={anchor} open items={[...APPLICATION_STATUSES]} current={cur} field="application status" onClose={() => setAnchor(null)}
+        <DropdownMenu anchor={anchor} open items={APPLICATION_STATUS_ITEMS} className="app-st" current={cur} field="application status" onClose={() => setAnchor(null)}
           onPick={(v) => { setAnchor(null); if (v === cur) return; const prev = editPax(program, id, { appStatus: v }); setMsg({ undo: () => restorePax(program, id, prev) }); }} />
       ) : null}
       {msg ? <Toast message="Application status updated" open autoClose onUndo={() => { msg.undo(); setMsg(null); }} onClose={() => setMsg(null)} /> : null}

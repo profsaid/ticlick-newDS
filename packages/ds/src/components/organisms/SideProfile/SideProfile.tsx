@@ -1,8 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { DragEvent, ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { Avatar } from '@/components/atoms/Avatar';
 import { Icon } from '@/components/atoms/Icon';
+import { Tooltip } from '@/components/atoms/Tooltip';
+import { usePopupGate } from '@/components/molecules/Modal/popupGate';
 import { IconButton } from '@/components/atoms/IconButton';
 import { RankTag } from '@/components/atoms/RankTag';
 import { AssigneeDropdown } from '@/components/molecules/AssigneeDropdown';
@@ -82,8 +84,10 @@ export interface SideProfileProps {
   schoolsSummary?: { text: string; cls: string };
   /** Participant that came from a lead: the lead Status • Rank row under the program line (`pvLeadOf`). */
   leadOf?: { status: string; rank: string };
-  /** Enrolled programs (2 or more): program tags at the top (`pvTabs`). */
+  /** Enrolled programs: program tags at the top (`pvTabs`). */
   programs?: ProgramTagItem[];
+  /** "Lead" tag before the program tags (13 Dec: every lead, and every participant who has a lead). `selected` while the lead view is shown. */
+  leadTag?: { selected: boolean; onSelect?: () => void };
   /** Id of the chosen program tag. */
   currentProgramId?: string;
   /** 1-based position in the list ("3 of 1,385"). */
@@ -132,6 +136,10 @@ export interface SideProfileProps {
   onOpenStage?: (cell: HTMLDivElement) => void;
   /** Copy toast: text and label of a copied value. */
   onCopy?: (text: string, label: string) => void;
+  /** Lead view only (13 Dec): hovering the name shows a pencil; click or Enter opens one full-name field. Enter / click outside saves (gets the trimmed name; never empty, never unchanged), Esc cancels. */
+  onRename?: (name: string) => void;
+  /** Shown right under the header card (prototype `wdBanSide`: the withdrawal request banner, `WithdrawalBanner side`). */
+  banner?: ReactNode;
 }
 
 /**
@@ -143,8 +151,10 @@ export interface SideProfileProps {
 export function SideProfile({
   kind, name, code, email, phone, assigned, source, school, major, partner, status, statusHidden, schools, schoolsSummary, exit, archived, withdrawalRequested, statusMenuOpen, onOpenStatusMenu, lead, participant, leadOf, programs, currentProgramId, position, total, enrolledPrograms, chatOpen,
   cards, order: orderProp, hidden: hiddenProp, setup: setupProp, inlineHeight, onNav, onSetupChange, onOrderChange, onHiddenChange, onOpenFull, onClose, onOpenCard, onSendMessage, onEnroll,
-  onProgramSelect, onAssignedChange, onOpenLeadField, onCopy,
+  onProgramSelect, onAssignedChange, onOpenLeadField, onCopy, banner, leadTag, onRename,
 }: SideProfileProps) {
+  /* 15 Dec: a popup closes the side profile (slides out); Cancel brings it back as it was, a save leaves it closed */
+  const popupHidden = usePopupGate(onClose, !inlineHeight);
   const [orderIn, setOrderIn] = useState<string[]>(cards.map((c) => c.name));
   const [hiddenIn, setHiddenIn] = useState<string[]>([]);
   const [setupIn, setSetupIn] = useState(false);
@@ -184,7 +194,8 @@ export function SideProfile({
   );
   const allHidden = ordered.length > 0 && ordered.every((c) => hidden.includes(c.name));
   return (
-    <aside data-v1="" className={clsx('pv-drawer', inlineHeight && 'pv-still')} role="dialog" aria-label={`${name} preview`} style={inlineHeight ? { position: 'relative', height: inlineHeight, animation: 'none' } : undefined}>
+    <aside data-v1="" className={clsx('pv-drawer', inlineHeight && 'pv-still', popupHidden && 'pv-out')} role="dialog" aria-label={`${name} preview`} aria-hidden={popupHidden || undefined}
+      style={inlineHeight ? { position: 'relative', height: inlineHeight, animation: 'none' } : popupHidden ? { pointerEvents: 'none' } : undefined}>
       <div className="h-14 shrink-0 px-3 bg-white border-b border-primary-200 flex items-center gap-1">
         <IconButton icon="v:chevU" iconSize={18} size="36" aria-label={`Previous ${what}`} title="Previous (←)" disabled={position <= 1} onClick={() => onNav?.(-1)} />
         <IconButton icon="v:chevD" iconSize={18} size="36" aria-label={`Next ${what}`} title="Next (→)" disabled={position < 1 || position >= total} onClick={() => onNav?.(1)} />
@@ -201,7 +212,7 @@ export function SideProfile({
           <IconButton icon="v:x" iconSize={18} size="36" aria-label="Close preview" title="Close (Esc)" onClick={onClose} />
         </div>
       </div>
-      {programs?.length ? <ProgramTags tabs={programs} currentId={currentProgramId ?? programs[0].id} onSelect={onProgramSelect} /> : null}
+      {programs?.length || leadTag ? <ProgramTags tabs={programs ?? []} currentId={currentProgramId ?? programs?.[0]?.id ?? ''} onSelect={onProgramSelect} lead={leadTag} /> : null}
       <div className="flex-1 overflow-y-auto p-4" data-pvbody>
         {setup ? (
           <div className="rounded-xl bg-primary-50 border border-primary-200 p-3 mb-3 text-sm text-grey-800 flex items-start gap-2">
@@ -214,7 +225,7 @@ export function SideProfile({
             <div className="flex-1 min-w-0">
               <div className="cp-row">
                 <span className="flex items-center gap-2 min-w-0">
-                  <span className="text-base font-semibold text-grey-1000 truncate">{name}</span>
+                  {onRename ? <NameEdit name={name} onRename={onRename} /> : <span className="text-base font-semibold text-grey-1000 truncate">{name}</span>}
                   {kind === 'participant' && !statusHidden ? (
                     <ParticipantStatusTag status={status} program={participant?.program} exit={exit} archived={archived} withdrawalRequested={withdrawalRequested} open={statusMenuOpen} onClick={(e) => onOpenStatusMenu?.(e.currentTarget)} />
                   ) : null}
@@ -271,6 +282,7 @@ export function SideProfile({
             ) : null}
           </div>
         </div>
+        {banner}
         <div className="flex flex-col gap-3 mt-3">
           {ordered.map((c) => (
             <SideProfileCard
@@ -295,5 +307,44 @@ export function SideProfile({
         {!setup && allHidden ? <div className="card !rounded-xl mt-3"><EmptyState title="All cards are hidden" description="Use the settings icon to show the cards you need." /></div> : null}
       </div>
     </aside>
+  );
+}
+
+/** Prototype 13 Dec 19:16 (lead side profile): the lead's name, renamed in place. Hover = light background + pencil ("Edit name"); the field is selected on open;
+ * an empty name shows "Enter a name." under it and stays open; the same name closes with no change. */
+function NameEdit({ name, onRename }: { name: string; onRename: (name: string) => void }) {
+  const [edit, setEdit] = useState(false);
+  const [v, setV] = useState(name);
+  const [err, setErr] = useState('');
+  const inp = useRef<HTMLInputElement>(null);
+  const done = useRef(false);
+  useEffect(() => { if (edit) { inp.current?.focus(); inp.current?.select(); } }, [edit]);
+  const open = () => { done.current = false; setV(name); setErr(''); setEdit(true); };
+  const close = () => { done.current = true; setEdit(false); };
+  const save = () => {
+    if (done.current) return;
+    const t = v.replace(/\s+/g, ' ').trim();
+    if (!t) { setErr('Enter a name.'); inp.current?.focus(); return; }
+    close();
+    if (t !== name) onRename(t);
+  };
+  if (!edit) {
+    return (
+      <Tooltip content="Edit name">
+        <span className="pv-nm" tabIndex={0} role="button" aria-label={`Edit name, ${name}`} onClick={(e) => { e.stopPropagation(); open(); }} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } }}>
+          <span className="text-base font-semibold text-grey-1000 truncate">{name}</span>
+          <span className="pv-nm-ico" aria-hidden="true"><Icon name="v:edit" size={16} color="currentColor" /></span>
+        </span>
+      </Tooltip>
+    );
+  }
+  return (
+    <span className="pv-nm-box">
+      <input ref={inp} className={clsx('pv-nm-in', err && 'is-err')} type="text" maxLength={80} aria-label="Lead name" aria-invalid={err ? true : undefined} value={v}
+        onChange={(e) => { setV(e.target.value); setErr(''); }}
+        onKeyDown={(e) => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); save(); } else if (e.key === 'Escape') { e.preventDefault(); close(); } }}
+        onBlur={() => window.setTimeout(() => { if (!done.current && document.activeElement !== inp.current) { if (v.trim()) save(); else close(); } }, 0)} />
+      {err ? <span className="pv-nm-err" role="alert">{err}</span> : null}
+    </span>
   );
 }

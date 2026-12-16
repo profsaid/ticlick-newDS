@@ -4,6 +4,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { SideProfile } from '@/components/organisms/SideProfile';
 import { participantCards, type ParticipantCardsData } from '@/components/organisms/SideProfile/sections';
 import type { ExitRecord, ProgramStatus, WithdrawalRequest } from '@/components/molecules/ParticipantStatusTag';
+import { WithdrawalBanner } from '@/components/molecules/WithdrawalBanner';
+import { LeadPeek } from './LeadPeek';
+import { useLeadName } from './leadNames';
 import { ParticipantStatusMenu } from '@/components/molecules/ParticipantStatusMenu';
 import { useCopyToast } from './useCopyToast';
 import { useAppStatusMenu } from './useAppStatusMenu';
@@ -36,17 +39,20 @@ export { slugOf };
 type Rec = ProfilesFile['rows'][string];
 const fmtD = (v: string) => { if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return v; const d = new Date(`${v}T00:00`); return `${d.getDate()} ${d.toLocaleString('en', { month: 'short' })} ${d.getFullYear()}`; };
 
+/** Opened from the lead's side profile (13 Dec): the tags are Lead + the lead's programs; Lead goes back to the lead view, a program tag opens that program's record. */
+export interface LeadLink { programs: string[]; onLead: () => void; onProgram: (program: string) => void }
+
 /** The participant side panel (`pvHtml`, kind `pax`) of a Cultural Exchange record: header, the twelve cards, the status menu (Complete / Exit / Move back / Archive, with Undo), Previous / Next over `ids`, Close. */
-export function ParticipantPeek({ program, id, ids, onChange, onClose, as }: { program: string; id: string; ids: string[]; onChange: (id: string) => void; onClose: () => void; /** A lead enrolled in this program with no participant record yet: shown on a copy of a record (prototype `leadPaxEnsure`). */ as?: { name: string; email: string; phone: string; stage: string } }) {
+export function ParticipantPeek({ program, id, ids, onChange, onClose, as, lead }: { program: string; id: string; ids: string[]; onChange: (id: string) => void; onClose: () => void; /** A lead enrolled in this program with no participant record yet: shown on a copy of a record (prototype `leadPaxEnsure`). */ as?: { name: string; email: string; phone: string; stage: string }; lead?: LeadLink }) {
   const file = useResource(`ce-profiles__${slugOf(program)}` as ResourceKey);
   const base = (file.data as unknown as ProfilesFile | undefined)?.rows[id];
   const rec = base && as ? ({ ...base, h: { ...base.h, ...as, program } as Rec['h'], c: Object.fromEntries(Object.entries(base.c).map(([k, v]) => [k, k === 'name' ? as.name : k === 'email' ? as.email : k === 'phone' ? as.phone : v])) as Rec['c'] }) : base;
   if (!rec) return null;
   /* keyed by id: the panel of each record starts from its saved status while it walks Previous / Next */
-  return <Panel key={id} rec={rec} id={id} ids={ids} onChange={onChange} onClose={onClose} />;
+  return <Panel key={id} rec={rec} id={id} ids={ids} onChange={onChange} onClose={onClose} link={lead} />;
 }
 
-function Panel({ rec, id, ids, onChange, onClose }: { rec: Rec; id: string; ids: string[]; onChange: (id: string) => void; onClose: () => void }) {
+function Panel({ rec, id, ids, onChange, onClose, link }: { rec: Rec; id: string; ids: string[]; onChange: (id: string) => void; onClose: () => void; link?: LeadLink }) {
   const h = rec.h;
   const copy = useCopyToast();
   const [chat, setChat] = useState(false) /* Send message: the chat panel beside the side profile */;
@@ -58,7 +64,10 @@ function Panel({ rec, id, ids, onChange, onClose }: { rec: Rec; id: string; ids:
   const [scrEl, setScrEl] = useState<HTMLElement | null>(null) /* Screening Interviews: date (prototype `fc` screen) */;
   const fu = useFollowUpDone(id, rec.c.notes);
   const app = useAppStatusMenu(h.program, id, rec.c.application?.status);
-  const cards = useMemo(() => participantCards({ ...rec.c, screening: ed?.screen !== undefined ? { ...(rec.c.screening ?? {}), date: fmtD(String(ed.screen)) } as typeof rec.c.screening : rec.c.screening, application: rec.c.application && app.status ? { ...rec.c.application, status: app.status } : rec.c.application, dob: (ed?.dob ?? (rec.c as { dob?: string }).dob) as string, notes: fu.notes, gender: ed?.gender ?? rec.c.gender, english: ed?.english ?? rec.c.english }, { onCopy: copy.onCopy, onAppStatus: app.onAppStatus, onOpenField: (f, el) => { if (f === 'gender' || f === 'eng') setDd({ f, el }); else if (f === 'age') setAgeEl(el); else if (f === 'screen') setScrEl(el); } }), [rec, ed, fu.notes, app.status]); // eslint-disable-line react-hooks/exhaustive-deps
+  const lpEarly = useResource('lead-profiles' as ResourceKey);
+  const lpEarlyId = Object.entries((lpEarly.data as unknown as LeadProfiles | undefined)?.rows ?? {}).find(([k, v]) => k.startsWith('L') && v.h.email === h.email)?.[0];
+  const leadNameEarly = useLeadName(lpEarlyId) /* the lead was renamed in this session: its participant record follows (prototype `setName`) */;
+  const cards = useMemo(() => participantCards({ ...rec.c, name: leadNameEarly ?? h.name, screening: ed?.screen !== undefined ? { ...(rec.c.screening ?? {}), date: fmtD(String(ed.screen)) } as typeof rec.c.screening : rec.c.screening, application: rec.c.application && app.status ? { ...rec.c.application, status: app.status } : rec.c.application, dob: (ed?.dob ?? (rec.c as { dob?: string }).dob) as string, notes: fu.notes, gender: ed?.gender ?? rec.c.gender, english: ed?.english ?? rec.c.english }, { onCopy: copy.onCopy, onAppStatus: app.onAppStatus, onOpenField: (f, el) => { if (f === 'gender' || f === 'eng') setDd({ f, el }); else if (f === 'age') setAgeEl(el); else if (f === 'screen') setScrEl(el); } }), [rec, ed, fu.notes, app.status, leadNameEarly]); // eslint-disable-line react-hooks/exhaustive-deps
   const [menu, setMenu] = useState<HTMLElement | null>(null);
   const base: ProgramRecord = { id, name: h.name, program: h.program, stage: h.stage, status: h.pstat as ProgramStatus, exit: h.exit, done: h.done ?? null, archived: h.arch, withdrawalRequest: h.wreq };
   const r = usePaxRecord(h.program, id) ?? base /* saved in this session: the table rows, tabs and counters read the same record */;
@@ -74,6 +83,9 @@ function Panel({ rec, id, ids, onChange, onClose }: { rec: Rec; id: string; ids:
   const enrolledIn = lpId ? lpRows[lpId].c.enrolledIn ?? [] : [];
   const progTabs = enrolledIn.length ? (enrolledIn.includes(h.program) ? enrolledIn : [h.program, ...enrolledIn]).map((p) => ({ id: p, label: p })) : undefined;
   const [prog, setProg] = useState(h.program);
+  const leadName = leadNameEarly;
+  /* 13 Dec / 13 Dec 19:44 (prototype `pvLead`): a participant who has a lead gets the "Lead" tag first; it shows the lead's own side profile, the program tag comes back here */
+  const [leadOn, setLeadOn] = useState(false);
   const [leadMenu, setLeadMenu] = useState<{ field: 'status' | 'rank'; el: HTMLElement } | null>(null);
   const setLeadField = (field: 'status' | 'rank', v: string) => {
     if (!lpId || !leadOf || leadOf[field] === v) return;
@@ -83,13 +95,17 @@ function Panel({ rec, id, ids, onChange, onClose }: { rec: Rec; id: string; ids:
     toast(`${field === 'status' ? 'Status' : 'Rank'} changed to ${v}`, () => qc.setQueryData(key, old));
   };
   useEffect(() => { if (r.deleted) onClose(); }, [r.deleted]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (leadOn && lpId && !link) return <LeadPeek id={lpId} ids={[lpId]} onChange={() => undefined} onClose={onClose} back={{ program: h.program, onBack: () => setLeadOn(false) }} />;
+  const leadTag = link ? { selected: false, onSelect: link.onLead } : lpId ? { selected: false, onSelect: () => setLeadOn(true) } : undefined;
+  const tags = link ? link.programs.map((p) => ({ id: p, label: p })) : progTabs;
   return (
     <>
-      <SideProfile kind="participant" name={h.name} code={h.code} email={h.email} phone={h.phone} assigned={asg.assigned} onAssignedChange={asg.onChange} partner={h.partner}
+      <SideProfile kind="participant" name={leadName ?? h.name} code={h.code} email={h.email} phone={h.phone} assigned={asg.assigned} onAssignedChange={asg.onChange} partner={h.partner}
         status={r.status} exit={r.exit} archived={r.archived} withdrawalRequested={!!r.withdrawalRequest} statusMenuOpen={!!menu} onOpenStatusMenu={setMenu}
-        participant={{ program: prog, stage: h.stage }} leadOf={leadOf} programs={progTabs} currentProgramId={prog} onProgramSelect={setProg} onOpenLeadField={(field, el) => setLeadMenu({ field, el })} position={i + 1} total={ids.length} cards={cards}
+        participant={{ program: prog, stage: h.stage }} leadOf={leadOf} programs={tags} leadTag={leadTag} currentProgramId={link ? h.program : prog} onProgramSelect={link ? link.onProgram : setProg} onOpenLeadField={(field, el) => setLeadMenu({ field, el })} position={i + 1} total={ids.length} cards={cards}
         onNav={(d) => { const n = ids[i + d]; if (n) onChange(n); }} onClose={onClose}
-        onOpenFull={() => { window.location.hash = `#profile/${id}`; }} onOpenCard={(card) => { window.location.hash = profileHash(id, card); }} onSendMessage={() => setChat((c) => !c)} chatOpen={chat} onCopy={copy.onCopy} />
+        onOpenFull={() => { window.location.hash = `#profile/${id}`; }} onOpenCard={(card) => { window.location.hash = profileHash(id, card); }} onSendMessage={() => setChat((c) => !c)} chatOpen={chat} onCopy={copy.onCopy}
+        banner={r.withdrawalRequest && r.status === 'Active' ? <WithdrawalBanner side at={r.withdrawalRequest.at} why={r.withdrawalRequest.why} onAccept={() => requestStatus(r, 'wAccept')} onReject={() => requestStatus(r, 'wReject')} /> : undefined} />
       {menu ? <ParticipantStatusMenu open anchor={menu} status={r.status} program={r.program} exit={r.exit} done={r.done} archived={r.archived} withdrawalRequest={r.withdrawalRequest} onClose={() => setMenu(null)} onSelect={(a) => requestStatus(r, a)} /> : null}
       {chat ? <PeekChat id={id} name={h.name} assigned={h.assigned || undefined} onClose={() => setChat(false)} /> : null}
       {ageEl ? <FieldEditor type="date" label="Age" age hint="Date of birth" anchor={ageEl} value={String(ed?.dob ?? (rec.c as { dob?: string }).dob ?? '')} onCancel={() => setAgeEl(null)}

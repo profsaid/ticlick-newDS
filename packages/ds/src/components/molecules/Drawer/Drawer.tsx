@@ -1,5 +1,6 @@
 import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
 import { clsx } from 'clsx';
+import { usePopupGate } from '@/components/molecules/Modal/popupGate';
 import { IconButton } from '@/components/atoms/IconButton';
 
 /** `dim` = standard `.overlay` backdrop (45 % ink) · `light` = `.overlay.fdrawer` (6 % ink, Filter drawer) · `none` = no backdrop, the page stays usable (`.pv-drawer` preview panel). */
@@ -34,6 +35,8 @@ export interface DrawerProps {
 
 /** Right-hand drawer shell (prototype `.col-drawer` inside `.overlay` / `.overlay.fdrawer`, or the backdrop-less `.pv-drawer`): fixed header, scrolling body, fixed footer; slides in with `pvIn`. Content is up to the caller. */
 export function Drawer({ title, children, footer, header, overlay = 'dim', width = 440, bodyClassName = 'px-5 py-5', open = true, onClose, inline, inlineHeight = 560 }: DrawerProps) {
+  /* 15 Dec: a popup closes the drawer (it slides out, what was typed is kept); Cancel brings it back, a save leaves it closed */
+  const hid = usePopupGate(onClose, open && !inline);
   if (!open) return null;
   const head = header ?? (
     <div className="h-16 shrink-0 px-5 flex items-center justify-between border-b border-primary-200 bg-primary-50">
@@ -51,17 +54,17 @@ export function Drawer({ title, children, footer, header, overlay = 'dim', width
   const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose?.(); };
   if (overlay === 'none') {
     const css: CSSProperties = { width, ...(inline ? { position: 'absolute', height: '100%' } : null) };
-    const aside = <aside className="pv-drawer" role="dialog" aria-label={title} style={css} onKeyDown={onKey}>{body}</aside>;
+    const aside = <aside className={clsx('pv-drawer', hid && 'pv-out')} role="dialog" aria-label={title} style={hid ? { ...css, pointerEvents: 'none' } : css} onKeyDown={onKey}>{body}</aside>;
     return inline ? <div className="relative" style={{ height: inlineHeight, background: 'var(--c-app-bg)', overflow: 'hidden' }}>{aside}</div> : aside;
   }
   return (
     <div
       className={clsx('overlay !items-stretch !justify-end !p-0', overlay === 'light' && 'fdrawer')}
-      style={inline ? { position: 'relative', inset: 'auto', zIndex: 0, height: inlineHeight, overflow: 'hidden' } : undefined}
+      style={inline ? { position: 'relative', inset: 'auto', zIndex: 0, height: inlineHeight, overflow: 'hidden' } : hid ? { visibility: 'hidden', transition: 'visibility 0s 220ms' } : undefined}
       onMouseDown={(e) => { if (e.target === e.currentTarget) onClose?.(); }}
       onKeyDown={onKey}
     >
-      <aside className={clsx(W[width], 'max-w-full h-full bg-white flex flex-col shadow-2xl col-drawer')} style={W[width] ? undefined : { width }} role="dialog" aria-modal="true" aria-label={title}>
+      <aside className={clsx(W[width], 'max-w-full h-full bg-white flex flex-col shadow-2xl col-drawer', hid && 'mdrawer drawer-out')} style={W[width] ? undefined : { width }} role="dialog" aria-modal="true" aria-label={title}>
         {body}
       </aside>
     </div>

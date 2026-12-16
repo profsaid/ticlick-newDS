@@ -18,7 +18,7 @@ import type { DatesState } from '@/components/molecules/ProgramDatesCell';
 import { ScreeningInterviewCard } from '@/components/molecules/ScreeningInterviewCard';
 import type { InterviewNote, ScreeningInterview } from '@/components/molecules/ScreeningInterviewCard';
 import type { SideProfileCardSpec } from './SideProfile';
-import { PvAddButton, PvBar, PvEmpty, PvField, PvLogLine, PvMini, PvPill, PvRow, PvTasksLine } from './parts';
+import { PvAddButton, PvBar, PvEmpty, PvField, PvLogLine, PvMini, PvPill, PvQuestions, PvRow, PvTasksLine } from './parts';
 
 /** A note of the Notes & Tasks card ("Last Notes" tab). */
 export interface SideProfileNote {
@@ -105,6 +105,10 @@ export function PvAllTags({ values, emptyText, pill = () => NEU, onOpen }: { val
 
 /** Data of a lead's side profile (the values `pvSec` shows for a lead). */
 export interface LeadCardsData {
+  /** Full name (the first application question, 13 Dec). */
+  name?: string;
+  /** Nationality / country / city answers of the application (13 Dec questions list; the prototype's lead data: Egypt, —, —). */
+  nationality?: string; country?: string; city?: string;
   email: string; phone: string;
   /** WhatsApp number `[code, number]`. */
   whatsapp?: FieldValue;
@@ -135,6 +139,10 @@ export interface LeadCardsHandlers {
 export function leadCards(d: LeadCardsData, h: LeadCardsHandlers = {}): SideProfileCardSpec[] {
   const o = (f: string) => (c: HTMLDivElement) => h.onOpenField?.(f, c);
   const A = d.application;
+  const fv = (v: unknown) => (v == null || v === '' ? '—' : Array.isArray(v) ? v.filter(Boolean).join(' ') || '—' : String(v));
+  /* prototype `fcFmtDate`: `1997-03-04` → `4 Mar 1997` */
+  const fmtDob = (v?: string) => { if (!v) return '—'; if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return v; const x = new Date(`${v}T00:00`); return `${x.getDate()} ${x.toLocaleString('en', { month: 'short' })} ${x.getFullYear()}`; };
+  const leadQs: Array<[string, string]> = [['Degree', A.degree], ['Major', A.major], ['Year', A.year], ['Full Name', d.name || '—'], ['Email', d.email || '—'], ['Phone Number', d.phone || '—'], ['Whatsapp Number', fv(d.whatsapp)], ['Date of Birth', fmtDob(d.dob)], ['Gender', d.gender || '—'], ['English Level', d.english || '—'], ['Nationality', d.nationality ?? 'Egypt'], ['Country of Residence', d.country || '—'], ['City', d.city || '—']];
   const green = 'bg-green-100 text-green-700';
   return [
     { name: 'Main Info', body: (
@@ -150,11 +158,10 @@ export function leadCards(d: LeadCardsData, h: LeadCardsHandlers = {}): SideProf
     ) },
     { name: 'Application', body: (
       <>
-        <PvRow label="Answers">{A.answers} / {A.questions} questions</PvRow>
-        <PvBar percent={Math.round((A.answers / A.questions) * 100)} />
-        <PvRow label="Degree">{A.degree}</PvRow>
-        <PvRow label="Major">{A.major}</PvRow>
-        <PvRow label="Year">{A.year}</PvRow>
+        {/* 13 Dec (prototype `pvQs`): Degree, Major and Year become the first application questions; Answers = answered / all questions of the list */}
+        <PvRow label="Answers">{leadQs.filter(([, v]) => v && v !== '—').length} / {leadQs.length} questions</PvRow>
+        <PvBar percent={Math.round((leadQs.filter(([, v]) => v && v !== '—').length / leadQs.length) * 100)} />
+        <PvQuestions questions={leadQs} />
       </>
     ) },
     { name: 'Programs Interested', count: d.programs.length, body: (
@@ -177,6 +184,8 @@ export function leadCards(d: LeadCardsData, h: LeadCardsHandlers = {}): SideProf
 
 /** Data of a participant's side profile. Optional blocks fall back to the card's empty state, as in the prototype. */
 export interface ParticipantCardsData {
+  /** Full name (the first application question, 13 Dec). */
+  name?: string;
   email: string; phone: string; gender?: string; english?: string;
   /** Screening interview date `YYYY-MM-DD` and time `h:mm AM`. */
   screening?: { date: string; time?: string };
@@ -270,6 +279,8 @@ export function participantCards(d: ParticipantCardsData, h: ParticipantCardsHan
         <PvBar percent={d.application.percent} />
         <PvRow label="Sections">{d.application.done} / {d.application.sections} complete</PvRow>
         <PvRow label="Status"><ApplicationStatusCell status={d.application.status} percent={d.application.percent} onClick={h.onAppStatus ? (ev) => { ev.stopPropagation(); h.onAppStatus?.(ev.currentTarget); } : undefined} /></PvRow>
+        {/* 13 Dec (prototype `appQs` / `pvQs`): the application questions, 5 at a time */}
+        <PvQuestions questions={[['Full Name', d.name || '—'], ['Email', d.email || '—'], ['Phone Number', d.phone || '—'], ['Whatsapp Number', d.phone || '—'], ['Date of Birth', '12 Dec 1991'], ['Gender', d.gender || 'Male'], ['English Level', d.english && d.english !== '—' ? d.english : 'Beginner'], ['Nationality', 'Egypt'], ['Country of Residence', 'Egypt'], ['City', 'Cairo']]} />
       </>
     ) : null },
     { name: 'Stages', body: d.variant === 'app' && d.stages.stageBars ? (

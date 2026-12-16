@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { popupOpened } from './popupGate';
 import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { Button } from '@/components/atoms/Button';
@@ -61,23 +62,31 @@ export interface ModalProps {
 /** Prototype `modal({title, body, actions, wide})` — `.overlay > .modal`, centred, 440 px (520 wide), 12 px gap actions. */
 export function Modal({ title, children, actions = [], wide, open = true, onClose, focusIndex, autoFocus, inline, inlineHeight = 420, className }: ModalProps) {
   const ref = useRef<HTMLDivElement>(null);
+  /* any popup closes the open drawers; Cancel reopens them, a save leaves them closed (popupGate) */
+  const savedRef = useRef(false);
+  useEffect(() => {
+    if (!open || inline) return undefined;
+    const done = popupOpened();
+    return () => done(savedRef.current);
+  }, [open, inline]);
   useEffect(() => {
     if (!open || !(autoFocus ?? !inline)) return;
     const b = ref.current?.querySelectorAll<HTMLButtonElement>('button.btn');
     if (b?.length) b[focusIndex ?? b.length - 1].focus();
   }, [open, autoFocus, inline, focusIndex]);
   if (!open) return null;
-  const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose?.(); };
+  const close = () => { savedRef.current = false; onClose?.(); };
+  const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
   return (
-    <div className="overlay" style={inline ? inlineOverlay(inlineHeight) : undefined} onMouseDown={(e) => { if (e.target === e.currentTarget) onClose?.(); }} onKeyDown={onKey}>
+    <div className="overlay" style={inline ? inlineOverlay(inlineHeight) : undefined} onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }} onKeyDown={onKey}>
       <div ref={ref} className={clsx('modal', className)} role="dialog" aria-modal="true" aria-label={title} style={wide ? { width: 520 } : undefined}>
         <div className="flex items-start justify-between gap-3 mb-3">
           <h3 className="text-xl font-semibold text-grey-1000">{title}</h3>
-          <IconButton icon="p:x" iconSize={16} size="32" radius="lg" aria-label="Close" onClick={onClose} />
+          <IconButton icon="p:x" iconSize={16} size="32" radius="lg" aria-label="Close" onClick={close} />
         </div>
         <div className="text-sm text-grey-800">{children}</div>
         <div className="flex justify-end gap-3 mt-6">
-          {actions.map((a, i) => <ModalButton key={i} action={a} />)}
+          {actions.map((a, i) => <ModalButton key={i} action={{ ...a, onClick: () => { savedRef.current = !/^(cancel|close)$/i.test(a.label.trim()); a.onClick?.(); } }} />)}
         </div>
       </div>
     </div>

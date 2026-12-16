@@ -21,7 +21,9 @@ import { NextFollowUpDialog } from '@/components/organisms/NextFollowUpDialog';
 import { Toast } from '@/components/molecules/Toast';
 import { ParticipantStatusMenu } from '@/components/molecules/ParticipantStatusMenu';
 import { PARTICIPANT_PROFILE_TABS } from '@/components/molecules/ProfileTabs';
-import { APPLICATION_STATUSES, type ApplicationStatus } from '@/components/molecules/ApplicationStatusCell';
+import { WithdrawalBanner } from '@/components/molecules/WithdrawalBanner';
+import { ProfileTags } from '@crm/shared/profile/ProfileTags';
+import { APPLICATION_STATUS_ITEMS, type ApplicationStatus } from '@/components/molecules/ApplicationStatusCell';
 import { DropdownMenu } from '@/components/molecules/DropdownMenu';
 import { ChannelActions, AddLabel, Assignee, InfoGrid, Initials, NextFollowUp, ProgramWithStatus } from '@/components/templates/ProfilePage/parts';
 import { useStatusFlow, type ProgramRecord } from '@crm/shared/status/useStatusFlow';
@@ -114,6 +116,8 @@ const Page = ({ initialTab = 'Application', record = PX0, live }: { initialTab?:
       <ProfilePage
         route="profile"
         profile={{
+          tags: live ? <ProfileTags email={live.email} current={r.program} /> : undefined,
+          statusBanner: r.withdrawalRequest && r.status === 'Active' ? <WithdrawalBanner at={r.withdrawalRequest.at} why={r.withdrawalRequest.why} onAccept={() => flow.onSelect('wAccept')} onReject={() => flow.onSelect('wReject')} /> : undefined,
           backLabel: 'Back to Applications', onBack: () => { window.location.hash = '#applications'; }, avatar: <Initials text={live ? initialsOf(r.name) : 'OK'} badge />,
           name: <><span>{r.name}</span><span className="text-sm font-normal text-grey-600">{code}</span><button type="button" className="w-4 h-4 text-grey-600 hover:text-primary-1000" aria-label="Copy participant ID" onClick={() => { try { void navigator.clipboard.writeText(code); } catch { /* clipboard blocked */ } showToast('Participant ID copied'); }}><Icon name="vx:copy" size={16} /></button></>,
           sub: <ProgramWithStatus program={progName ?? r.program} onProgram={() => setProgEl((document.activeElement as HTMLElement | null) ?? null)} status={r.status} exit={r.exit} archived={r.archived} withdrawalRequested={!!r.withdrawalRequest}
@@ -129,7 +133,7 @@ const Page = ({ initialTab = 'Application', record = PX0, live }: { initialTab?:
       {statusMenu}
       {progEl ? <ProgramPopover anchor={progEl} open programs={['Work and Travel', 'Internship', 'Teach Abroad', 'Au Pair']} value={progName ?? r.program} onClose={() => setProgEl(null)} onExpand={() => setProgEl(null)} onPick={(v) => { setProgEl(null); setProgName(v); }} /> : null}
       {stageMenu ? <DropdownMenu anchor={stageMenu} open items={stages} current={stageView ?? r.stage} onClose={() => setStageMenu(null)} onPick={(v) => { setStageMenu(null); setStageView(v); }} /> : null}
-      {appMenu ? <DropdownMenu anchor={appMenu} open items={[...APPLICATION_STATUSES]} current={appCur} field="application status" onClose={() => setAppMenu(null)} onPick={appPick} /> : null}
+      {appMenu ? <DropdownMenu anchor={appMenu} open items={APPLICATION_STATUS_ITEMS} className="app-st" current={appCur} field="application status" onClose={() => setAppMenu(null)} onPick={appPick} /> : null}
       {nfuOpen ? (
         <NextFollowUpDialog open value={nfuDraft} hasDate={!!nfu} error={nfuErr} onChange={(v) => { setNfuDraft(v); setNfuErr(false); }}
           onCancel={() => setNfuOpen(false)} onClear={() => nfuSave('', 'Follow-up date cleared')}
@@ -156,10 +160,14 @@ function Live({ id, initialTab }: { id: string; initialTab: string }) {
   const file = useResource(`ce-profiles__${slugOf(program)}` as ResourceKey);
   const rec = (file.data as unknown as { rows: Record<string, { h: { name: string; code: string; email: string; phone: string; assigned: string; partner: string; program: string; stage: string; pstat: string; exit: ProgramRecord['exit'] | null; arch: boolean; wreq: ProgramRecord['withdrawalRequest'] | null; done?: ProgramRecord['done'] | null }; c: ParticipantCardsData }> } | undefined)?.rows[id];
   const saved = usePaxRecord(program, id);
-  if (!rec) return file.isLoading ? null : <Page initialTab={initialTab} />;
-  const h = rec.h;
+  /* `?as=<lead id>`: a lead enrolled in this program with no participant record, shown on a copy of one (prototype `leadPaxEnsure`) */
+  const asId = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('as');
+  const lp = useResource('lead-profiles' as ResourceKey, { enabled: !!asId });
+  const asH = asId ? (lp.data as unknown as { rows: Record<string, { h: { name: string; email: string; phone: string } }> } | undefined)?.rows[asId]?.h : undefined;
+  if (!rec || (asId && !asH && lp.isLoading)) return file.isLoading || lp.isLoading ? null : <Page initialTab={initialTab} />;
+  const h = asH ? { ...rec.h, name: asH.name, email: asH.email, phone: asH.phone } : rec.h;
   const base: ProgramRecord = { id, name: h.name, program: h.program, stage: h.stage, status: h.pstat as ProgramRecord['status'], exit: h.exit ?? undefined, done: h.done ?? undefined, archived: h.arch, withdrawalRequest: h.wreq ?? undefined };
-  return <Page key={`${program}|${id}`} initialTab={initialTab} record={saved ?? base} live={{ id, code: h.code, email: h.email, phone: h.phone, assigned: h.assigned, partner: h.partner, c: rec.c }} />;
+  return <Page key={`${program}|${id}|${asId ?? ''}`} initialTab={initialTab} record={saved ?? base} live={{ id, code: h.code, email: h.email, phone: h.phone, assigned: h.assigned, partner: h.partner, c: rec.c }} />;
 }
 /** Stages tab selected. */
 export const StagesTabSelected = () => <Page initialTab="Stages" />;

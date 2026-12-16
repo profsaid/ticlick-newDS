@@ -5,12 +5,12 @@ import type { ApplicationStatus } from './ApplicationStatusCell';
 
 /** Pill colours of the status in the Application header (prototype `APP_ST`). */
 export const APPLICATION_HEAD_CLASS: Record<ApplicationStatus, string> = {
+  'Waiting screening': 'bg-grey-100 text-grey-700',
   'In progress': 'bg-primary-100 text-primary-1000',
-  'Under Review': 'bg-blue-100 text-blue-700',
-  Return: 'bg-secondary-100 text-secondary-1100',
-  'Submit to partner': 'bg-teal-100 text-teal-700',
-  'Pending approval': 'bg-yellow-100 text-yellow-800',
-  Approve: 'bg-green-100 text-green-700',
+  'Under review': 'bg-blue-100 text-blue-700',
+  Returned: 'bg-secondary-100 text-secondary-1100',
+  'Sent by partner': 'bg-yellow-100 text-yellow-800',
+  Approved: 'bg-green-100 text-green-700',
 };
 
 export interface ApplicationHeadProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {

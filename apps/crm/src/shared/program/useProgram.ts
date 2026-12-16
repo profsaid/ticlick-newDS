@@ -24,6 +24,9 @@ const emit = () => {
 };
 const subscribe = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; };
 
+/** Chooses the Cultural Exchange program from outside a page (the bell's "Show all withdrawals"). */
+export const setCeProgram = (p: string) => { state.chosen.ce = p; emit(); };
+
 /**
  * The chosen program of a module, shared by every page of it (one choice for Applications, All Participants, Placements, Tracker, Documents, as the prototype's `S.ce.prog`),
  * the module's default program, and the number of rows per program of the page's table (`key`, e.g. `ceTrack`).

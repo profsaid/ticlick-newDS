@@ -1,11 +1,11 @@
 /** Ring colour per application status (prototype `APP_HEX`), as colour tokens. */
 export const APP_STATUS_COLORS: Record<string, string> = {
+  'Waiting screening': 'var(--c-grey-600)',
   'In progress': 'var(--c-primary-1000)',
-  'Under Review': 'var(--raw-1c64f2)',
-  Return: 'var(--raw-ff5a1f)',
-  'Submit to partner': 'var(--raw-0694a2)',
-  'Pending approval': 'var(--c-yellow-600)',
-  Approve: 'var(--c-green-500)',
+  'Under review': 'var(--raw-1c64f2)',
+  Returned: 'var(--raw-ff5a1f)',
+  'Sent by partner': 'var(--c-yellow-600)',
+  Approved: 'var(--c-green-500)',
   Withdraw: 'var(--c-red-600)',
   Archive: 'var(--c-grey-600)',
 };

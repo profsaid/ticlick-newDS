@@ -229,12 +229,18 @@ export const NOTIFICATION_TASKS: NotificationTask[] = [
 ];
 
 /** The prototype's withdrawal requests (`bellWd()`: Active participants with a request, from every program). */
+/** Every open withdrawal request of the Cultural Exchange participants (prototype `wdAllL()`), with the staff member each participant is assigned to.
+ * 9 Dec 19:44: requests with no assignee were given to the signed-in staff member (`ME`) in the sample data. Study Abroad requests (15 Dec) are not here: that module is paused. */
 export const NOTIFICATION_WITHDRAWALS: NotificationWithdrawal[] = [
-  { id: 'PX8', name: 'Salma Helmy', program: 'Volunteer in Spain', why: 'I want to join next year instead.', at: '23 Nov 2026' },
-  { id: 'PX429', name: 'Adam Ramadan', program: 'Hospitality in Dubai', why: 'I got a job offer and can’t travel this summer.', at: '22 Nov 2026' },
-  { id: 'PX850', name: 'Rana Hussein', program: 'Travel in Turkey', why: 'My family can’t cover the program fees.', at: '21 Nov 2026' },
-  { id: 'PX1271', name: 'Tamer Wagdy', program: 'WT USA', why: 'I want to join next year instead.', at: '20 Nov 2026' },
-  { id: 'PX1692', name: 'Farah Yassin', program: 'English in UK', why: 'I got a job offer and can’t travel this summer.', at: '23 Nov 2026' },
-  { id: 'PX2113', name: 'Mostafa Said', program: 'Internship', why: 'My family can’t cover the program fees.', at: '22 Nov 2026' },
-  { id: 'PX2955', name: 'Ali Shawky', program: 'Summer Work & Travel', why: 'I got a job offer and can’t travel this summer.', at: '20 Nov 2026' },
+  { id: 'PX8', name: 'Salma Helmy', program: 'Volunteer in Spain', why: 'I want to join next year instead.', at: '23 Nov 2026', assigned: 'Mohamed Saeed' },
+  { id: 'PX429', name: 'Adam Ramadan', program: 'Hospitality in Dubai', why: 'I got a job offer and can’t travel this summer.', at: '22 Nov 2026', assigned: 'Ahmad Al-Mashaikh' },
+  { id: 'PX850', name: 'Rana Hussein', program: 'Travel in Turkey', why: 'My family can’t cover the program fees.', at: '21 Nov 2026', assigned: 'Saad Mohamed' },
+  { id: 'PX1271', name: 'Tamer Wagdy', program: 'WT USA', why: 'I want to join next year instead.', at: '20 Nov 2026', assigned: 'Mohamed Saeed' },
+  { id: 'PX1692', name: 'Farah Yassin', program: 'English in UK', why: 'I got a job offer and can’t travel this summer.', at: '23 Nov 2026', assigned: 'Aya Alaa' },
+  { id: 'PX2113', name: 'Mostafa Said', program: 'Internship', why: 'My family can’t cover the program fees.', at: '22 Nov 2026', assigned: 'Ehab Mutaweaa' },
+  { id: 'PX2955', name: 'Ali Shawky', program: 'Summer Work & Travel', why: 'I got a job offer and can’t travel this summer.', at: '20 Nov 2026', assigned: 'Mohamed Saeed' },
 ];
+/** The signed-in staff member of the sample data (prototype `ME`). */
+export const NOTIFICATION_ME = 'Mohamed Saeed';
+/** The bell's Withdrawals tab lists only the requests of participants assigned to the signed-in staff member (prototype `bellWd()`, 9 Dec 19:44). */
+export const myWithdrawals = (all: NotificationWithdrawal[], me = NOTIFICATION_ME) => all.filter((r) => r.assigned === me);

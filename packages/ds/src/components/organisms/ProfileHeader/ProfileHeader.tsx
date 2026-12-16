@@ -8,6 +8,10 @@ import { StagePipeline } from '@/components/molecules/StagePipeline';
 export interface ProfileHeaderProps {
   /** Banner above the header (archived notice). */
   banner?: ReactNode;
+  /** Tags at the top of the header card (13 Dec, prototype `ppTags`: "Lead" + the enrolled programs, `ProgramTags className="pp-ptags"`). */
+  tags?: ReactNode;
+  /** Shown at the top of the status card block, above the stage card (prototype `wdBanPage`: the withdrawal request banner, `WithdrawalBanner`). */
+  statusBanner?: ReactNode;
   /** Label of the back button, e.g. `Back to Leads`. */
   backLabel: string;
   onBack?: () => void;
@@ -50,11 +54,12 @@ export interface ProfileHeaderProps {
  * Profile page shell (prototype `profShell`): back button + avatar + name line + actions, a status card with the stage pipeline,
  * the tab strip (`ptabs-f`) and the tab body (`prof-body`). Lead, participant and student profiles all use it.
  */
-export function ProfileHeader({ banner, backLabel, onBack, avatar, avatarName, name, sub, right, gap, statusLabel, status, onStatusClick, assigned, stages, current, onStage, info, tabs, tab, onTab, tabIcons, children, className }: ProfileHeaderProps) {
+export function ProfileHeader({ banner, statusBanner, tags, backLabel, onBack, avatar, avatarName, name, sub, right, gap, statusLabel, status, onStatusClick, assigned, stages, current, onStage, info, tabs, tab, onTab, tabIcons, children, className }: ProfileHeaderProps) {
   return (
     <div className={clsx('bg-grey-50 min-h-full flex flex-col gap-1', className)}>
       {banner}
       <div className="bg-white">
+        {tags}
         <div className="px-6 py-4 flex items-center gap-3 flex-wrap">
           <div className="flex items-center gap-2 min-w-0">
             <button type="button" className="w-10 h-10 rounded-full border border-primary-200 bg-white flex items-center justify-center text-grey-800 hover:bg-primary-50 shrink-0" aria-label={backLabel} title={backLabel} onClick={onBack}>
@@ -69,6 +74,7 @@ export function ProfileHeader({ banner, backLabel, onBack, avatar, avatarName, n
           <div className="ml-auto flex items-center gap-2">{right}</div>
         </div>
         <div className={clsx('px-6 pb-4', gap ? 'pt-4' : 'pt-0')}>
+          {statusBanner}
           <div className="rounded-xl border border-primary-200 p-4 flex flex-col gap-1">
             <div className="h-[27px] flex items-center gap-1 text-sm text-grey-600">
               {statusLabel}{' '}

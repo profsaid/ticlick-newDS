@@ -1,29 +1,115 @@
-import type { ReactNode } from 'react';
-
-const S = (p: { size?: number; sw?: number; children: ReactNode; style?: React.CSSProperties }) => (
-  <svg width={p.size ?? 20} height={p.size ?? 20} fill="none" stroke="currentColor" strokeWidth={p.sw ?? 1.6} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true" style={p.style}>{p.children}</svg>
-);
-/** The small glyphs of the Ask Tia module, drawn as in the prototype. */
-export const TiaIcons = {
-  menu: <S><path d="M3 7h18M3 12h18M3 17h18" /></S>,
-  back: <S><path d="M15 5l-7 7 7 7" /></S>,
-  plus: <S><path d="M12 5v14M5 12h14" /></S>,
-  close: <S><rect x="3" y="3" width="18" height="18" rx="6" /><path d="m9.5 9.5 5 5M14.5 9.5l-5 5" /></S>,
-  kb: <S><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z" /><path d="M4 19V5M8 7h7" /></S>,
-  mic: <S><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></S>,
-  von: <S><path d="M4 9v6h4l5 4V5L8 9z" /><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" /></S>,
-  voff: <S><path d="M4 9v6h4l5 4V5L8 9z" /><path d="m17 9 5 6M22 9l-5 6" /></S>,
-  stop: <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3" /></svg>,
-  send: <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z" /></svg>,
-  x: <S size={12} sw={2}><path d="m6 6 12 12M18 6 6 18" /></S>,
-  chev: <S size={12} sw={2}><path d="m6 9 6 6 6-6" /></S>,
-  tick: <S size={12} sw={2.4}><path d="m5 12 5 5 9-10" /></S>,
-  spark: <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2 6.5L20.5 10 14 12l-2 6.5L10 12 3.5 10 10 8.5Z" /></svg>,
-  warn: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" style={{ flex: 'none', marginTop: 1 }} aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" /></svg>,
-  clip: <S size={18} sw={1.5}><path d="m12.2 11.8-2.5 2.5a1.6 1.6 0 0 0 2.3 2.3l3.9-3.9a3.4 3.4 0 0 0-4.8-4.8L7.2 11.8a5.1 5.1 0 0 0 7.2 7.2l2.5-2.5" /></S>,
-  clock: <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M5 2.8V5l1.4 1" stroke="currentColor" strokeWidth="1.2" fill="none" strokeLinecap="round" /></svg>,
-  chevD: <S size={16} sw={1.6}><path d="m6 9 6 6 6-6" /></S>,
+/* Vuesax-style icons of the Ask Tia module (24px grid, 1.5 stroke, linear), as in the prototype's `VP` / `vi()`. Every path has its own class (p0, p1 …) so the motion CSS can move one stroke. */
+const VX: Record<string, string[]> = {
+  "arrow-left": ["M9.57 5.93L3.5 12L9.57 18.07","M20.5 12H3.67"],
+  "volume-high": ["M2 10V14C2 16 3 17 5 17H6.43C6.8 17 7.17 17.11 7.49 17.3L10.41 19.13C12.93 20.71 15 19.56 15 16.59V7.41C15 4.43 12.93 3.29 10.41 4.87L7.49 6.7C7.17 6.89 6.8 7 6.43 7H5C3 7 2 8 2 10Z","M18 8C19.78 10.37 19.78 13.63 18 16","M19.83 5.5C22.72 9.35 22.72 14.65 19.83 18.5"],
+  "volume-slash": ["M15 8.37V7.41C15 4.43 12.93 3.29 10.41 4.87L7.49 6.7C7.17 6.89 6.8 7 6.43 7H5C3 7 2 8 2 10V14C2 16 3 17 5 17H7","M10.41 19.13C12.93 20.71 15 19.56 15 16.59V12.95","M18.81 9.42C19.71 11.57 19.44 14.08 18 16","M21.15 7.8C22.62 11.29 22.18 15.37 19.83 18.5","M22 2L2 22"],
+  "book": ["M3.5 18V7C3.5 3 4.5 2 8.5 2H15.5C19.5 2 20.5 3 20.5 7V17C20.5 17.1 20.5 17.3 20.5 17.4","M6.4 15H20.5V18.5C20.5 20.4 18.9 22 17 22H7C5.1 22 3.5 20.4 3.5 18.5V17.9C3.5 16.3 4.8 15 6.4 15Z","M8 7H16","M8 10.5H13"],
+  "copy": ["M16 12.9V17.1C16 20.6 14.6 22 11.1 22H6.9C3.4 22 2 20.6 2 17.1V12.9C2 9.4 3.4 8 6.9 8H11.1C14.6 8 16 9.4 16 12.9Z","M22 6.9V11.1C22 14.6 20.6 16 17.1 16H16V12.9C16 9.4 14.6 8 11.1 8H8V6.9C8 3.4 9.4 2 12.9 2H17.1C20.6 2 22 3.4 22 6.9Z"],
+  "clock": ["M22 12C22 17.5 17.5 22 12 22C6.5 22 2 17.5 2 12C2 6.5 6.5 2 12 2C17.5 2 22 6.5 22 12Z","M15.7 15.2L12.6 13.3C12.1 13 11.6 12.2 11.6 11.6V7.5"],
+  "document-text": ["M22 10V15C22 20 20 22 15 22H9C4 22 2 20 2 15V9C2 4 4 2 9 2H14","M22 10H18C15 10 14 9 14 6V2L22 10Z","M7 13H13","M7 17H11"],
+  "message-question": ["M17 18.43H13L8.54 21.39C7.88 21.83 7 21.36 7 20.56V18.43C4 18.43 2 16.43 2 13.43V7.42C2 4.42 4 2.42 7 2.42H17C20 2.42 22 4.42 22 7.42V13.43C22 16.43 20 18.43 17 18.43Z","M12.00 11.36V11.15C12.00 10.47 12.42 10.11 12.84 9.82C13.25 9.54 13.66 9.18 13.66 8.52C13.66 7.60 12.92 6.85 12.00 6.85C11.08 6.85 10.34 7.60 10.34 8.52","M11.99 13.75H12.00"],
+  "global": ["M22 12C22 17.5 17.5 22 12 22C6.5 22 2 17.5 2 12C2 6.5 6.5 2 12 2C17.5 2 22 6.5 22 12Z","M8 3H9C7 8.8 7 15.2 9 21H8","M15 3C17 8.8 17 15.2 15 21","M3 16V15C8.8 17 15.2 17 21 15V16","M3 9C8.8 7.1 15.2 7.1 21 9"],
+  "search-normal": ["M20 11C20 16 16 20 11 20C6 20 2 16 2 11C2 6 6 2 11 2C16 2 20 6 20 11Z","M18.9 20.7C19.5 22.3 20.7 22.4 21.6 21C22.4 19.8 21.9 18.7 20.3 18.7C19.2 18.7 18.6 19.6 18.9 20.7Z"],
+  "message-text": ["M8.5 19H8C4 19 2 18 2 13V8C2 4 4 2 8 2H16C20 2 22 4 22 8V13C22 17 20 19 16 19H15.5C15.19 19 14.89 19.15 14.7 19.4L13.2 21.4C12.54 22.28 11.46 22.28 10.8 21.4L9.3 19.4C9.14 19.18 8.77 19 8.5 19Z","M7 8H17","M7 13H13"],
 };
+const vx = (n: string, fallback: string[] = []) => VX[n] ?? fallback;
+
+export const TIA_VP: Record<string, string[]> = {
+  menu: ['M3 7H21', 'M3 12H21', 'M3 17H21'],
+  back: vx('arrow-left', ['M9.57 5.93L3.5 12L9.57 18.07', 'M20.5 12H3.67']),
+  plus: ['M6 12H18', 'M12 18V6'],
+  close: ['M9.17 14.83L14.83 9.17', 'M14.83 14.83L9.17 9.17', 'M9 22H15C20 22 22 20 22 15V9C22 4 20 2 15 2H9C4 2 2 4 2 9V15C2 20 4 22 9 22Z'],
+  x: ['M17 7L7 17', 'M7 7L17 17'],
+  mic: [
+    'M12 15.5C14.21 15.5 16 13.71 16 11.5V6C16 3.79 14.21 2 12 2C9.79 2 8 3.79 8 6V11.5C8 13.71 9.79 15.5 12 15.5Z',
+    'M4.35 9.65V11.35C4.35 15.57 7.78 19 12 19C16.22 19 19.65 15.57 19.65 11.35V9.65',
+    'M10.61 6.43C11.51 6.1 12.49 6.1 13.39 6.43',
+    'M11.2 8.55C11.73 8.41 12.28 8.41 12.81 8.55',
+    'M12 19V22',
+  ],
+  von: vx('volume-high'),
+  voff: vx('volume-slash'),
+  stop: ['M9 8H15C15.55 8 16 8.45 16 9V15C16 15.55 15.55 16 15 16H9C8.45 16 8 15.55 8 15V9C8 8.45 8.45 8 9 8Z'],
+  send: [
+    'M7.4 6.32L15.89 3.49C19.7 2.22 21.77 4.3 20.51 8.11L17.68 16.6C15.78 22.31 12.66 22.31 10.76 16.6L9.92 14.08L7.4 13.24C1.69 11.34 1.69 8.23 7.4 6.32Z',
+    'M10.11 13.65L13.69 10.06',
+  ],
+  chev: ['M19.92 8.95L13.4 15.47C12.63 16.24 11.37 16.24 10.6 15.47L4.08 8.95'],
+  tick: ['M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z', 'M7.75 12L10.58 14.83L16.25 9.17'],
+  spark: ['M12 3L13.9 8.1L19 10L13.9 11.9L12 17L10.1 11.9L5 10L10.1 8.1L12 3Z', 'M19 16V20', 'M17 18H21'],
+  warn: [
+    'M12 7.75V13',
+    'M21.08 8.58V15.42C21.08 16.54 20.48 17.58 19.51 18.15L13.57 21.58C12.6 22.14 11.4 22.14 10.42 21.58L4.48 18.15C3.51 17.59 2.91 16.55 2.91 15.42V8.58C2.91 7.46 3.51 6.42 4.48 5.85L10.42 2.42C11.39 1.86 12.59 1.86 13.57 2.42L19.51 5.85C20.48 6.42 21.08 7.45 21.08 8.58Z',
+    'M12 16.2V16.25',
+  ],
+  kb: vx('book', ['M2 6C2 4 3 3 5 3H11V21H5C3 21 2 20 2 18V6Z', 'M22 6C22 4 21 3 19 3H13V21H19C21 21 22 20 22 18V6Z']),
+  copy: vx('copy'),
+  clock: vx('clock'),
+  like: [
+    'M7.48 18.35L10.58 20.75C10.98 21.15 11.88 21.35 12.48 21.35H16.28C17.48 21.35 18.78 20.45 19.08 19.25L21.48 11.95C21.98 10.55 21.08 9.35 19.58 9.35H15.58C14.98 9.35 14.48 8.85 14.58 8.15L15.08 4.95C15.28 4.05 14.68 3.05 13.78 2.75C12.98 2.45 11.98 2.85 11.58 3.45L7.48 9.55',
+    'M2.38 18.35V8.55C2.38 7.15 2.98 6.65 4.38 6.65H5.38C6.78 6.65 7.38 7.15 7.38 8.55V18.35C7.38 19.75 6.78 20.25 5.38 20.25H4.38C2.98 20.25 2.38 19.75 2.38 18.35Z',
+  ],
+  arrow: ['M5 12H19', 'M13 6L19 12L13 18'],
+  task: ['M9 22H15C20 22 22 20 22 15V9C22 4 20 2 15 2H9C4 2 2 4 2 9V15C2 20 4 22 9 22Z', 'M7.75 12L10.58 14.83L16.25 9.17'],
+  cal: ['M8 2V5', 'M16 2V5', 'M3.5 9.09H20.5', 'M21 8.5V17C21 20 19.5 22 16 22H8C4.5 22 3 20 3 17V8.5C3 5.5 4.5 3.5 8 3.5H16C19.5 3.5 21 5.5 21 8.5Z'],
+  receipt: ['M3 6.5C3 3.5 4 2 7 2H17C20 2 21 3.5 21 6.5V21L18 19.5L15 21L12 19.5L9 21L6 19.5L3 21V6.5Z', 'M8 8H16', 'M8 12H13'],
+  building: ['M2 22H22', 'M3 22V6C3 4 4 3 6 3H14C16 3 17 4 17 6V22', 'M17 10H18C20 10 21 11 21 13V22', 'M7 8H13', 'M7 12H13', 'M7 16H13'],
+  bell: [
+    'M12 6.44V9.77',
+    'M12.02 2C8.34 2 5.36 4.98 5.36 8.66V10.76C5.36 11.44 5.08 12.48 4.73 13.06L3.46 15.18C2.68 16.49 3.22 17.95 4.66 18.43C9.44 20.02 14.61 20.02 19.39 18.43C20.74 17.98 21.32 16.4 20.59 15.18L19.32 13.06C18.97 12.48 18.69 11.44 18.69 10.76V8.66C18.68 5 15.68 2 12.02 2Z',
+    'M15.33 18.82C15.33 20.65 13.83 22.15 12 22.15C11.09 22.15 10.25 21.77 9.65 21.17C9.05 20.57 8.67 19.73 8.67 18.82',
+  ],
+  user: [
+    'M12 12C14.76 12 17 9.76 17 7C17 4.24 14.76 2 12 2C9.24 2 7 4.24 7 7C7 9.76 9.24 12 12 12Z',
+    'M20.59 22C20.59 18.13 16.74 15 12 15C7.26 15 3.41 18.13 3.41 22',
+  ],
+  undo: ['M9 14.5L4.5 10L9 5.5', 'M4.5 10H15C18.31 10 21 12.69 21 16C21 19.31 18.31 22 15 22H8'],
+  note: ['M9 22H15C20 22 22 20 22 15V9C22 4 20 2 15 2H9C4 2 2 4 2 9V15C2 20 4 22 9 22Z', 'M7 9H17', 'M7 13H17', 'M7 17H12'],
+  download: ['M12 3V15', 'M7.5 11L12 15.5L16.5 11', 'M4 20H20'],
+  kfile: vx('document-text'),
+  ktext: ['M3 6H21', 'M3 11H15', 'M3 16H21', 'M3 21H12'],
+  kfaq: vx('message-question'),
+  kweb: vx('global'),
+  ksearch: vx('search-normal'),
+  kq: vx('message-question'),
+  ka: vx('message-text'),
+  lock: [
+    'M6 10V8C6 4.69 7 2 12 2C17 2 18 4.69 18 8V10',
+    'M17 22H7C3 22 2 21 2 17V15C2 11 3 10 7 10H17C21 10 22 11 22 15V17C22 21 21 22 17 22Z',
+    'M15.996 16H16.005',
+    'M11.995 16H12.004',
+    'M7.995 16H8.003',
+  ],
+  help: [
+    'M12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22Z',
+    'M9.09 9C9.33 8.33 9.8 7.76 10.41 7.4C11.02 7.04 11.74 6.9 12.45 7.02C13.15 7.14 13.79 7.5 14.25 8.05C14.71 8.6 14.96 9.29 14.96 10C14.96 12 11.96 13 11.96 13',
+    'M12 17H12.01',
+  ],
+  file: ['M20 8.94V16C20 20 19 21 15 21H9C5 21 4 20 4 16V8C4 4 5 3 9 3H14.06', 'M20 8.94H17C15 8.94 14.06 8 14.06 6V3L20 8.94Z'],
+};
+TIA_VP.dislike = TIA_VP.like;
+TIA_VP.book = TIA_VP.kb;
+
+export type TiaViName = keyof typeof TIA_VP | string;
+/** A Vuesax-style icon with motion hooks (`data-vi` + one class per stroke). `dislike` is `like` turned upside down. */
+export function TiaVi({ name, size = 20 }: { name: TiaViName; size?: number }) {
+  return (
+    <svg className="vi" data-vi={name} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <g {...(name === 'dislike' ? { transform: 'rotate(180 12 12)', style: { transformOrigin: '0 0' } } : {})}>{(TIA_VP[name] ?? []).map((p, i) => <path key={i} className={`p${i}`} d={p} />)}</g>
+    </svg>
+  );
+}
+const vi = (n: string, s = 20) => <TiaVi name={n} size={s} />;
+
+/** The small glyphs of the Ask Tia module (the prototype's `IC` after the Vuesax pass). */
+export const TiaIcons = {
+  set: <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" /><path d="M2 12.88v-1.76c0-1.04.85-1.9 1.9-1.9 1.81 0 2.55-1.28 1.64-2.85-.52-.9-.21-2.07.7-2.59l1.73-.99c.79-.47 1.81-.19 2.28.6l.11.19c.9 1.57 2.38 1.57 3.29 0l.11-.19c.47-.79 1.49-1.07 2.28-.6l1.73.99c.91.52 1.22 1.69.7 2.59-.91 1.57-.17 2.85 1.64 2.85 1.04 0 1.9.85 1.9 1.9v1.76c0 1.04-.85 1.9-1.9 1.9-1.81 0-2.55 1.28-1.64 2.85.52.91.21 2.07-.7 2.59l-1.73.99c-.79.47-1.81.19-2.28-.6l-.11-.19c-.9-1.57-2.38-1.57-3.29 0l-.11.19c-.47.79-1.49 1.07-2.28.6l-1.73-.99a1.9 1.9 0 0 1-.7-2.59c.91-1.57.17-2.85-1.64-2.85-1.05 0-1.9-.86-1.9-1.9Z" /></svg>,
+  menu: vi('menu'), back: vi('back'), plus: vi('plus'), close: vi('close'), kb: vi('kb'), mic: vi('mic'), von: vi('von'), voff: vi('voff'),
+  stop: vi('stop', 14), send: vi('send', 16), x: vi('x', 12), chev: vi('chev', 12), tick: vi('tick', 12), spark: vi('spark', 14), warn: vi('warn', 18),
+  clip: vi('plus', 18), clock: vi('clock', 10),
+  chevD: <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>,
+};
+export { vi as tiaVi };
 
 /** Tia's head, drawn as SVG: the placeholder before the images load. */
 export const TiaHeadSvg = () => (

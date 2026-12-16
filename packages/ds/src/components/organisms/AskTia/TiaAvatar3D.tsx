@@ -32,8 +32,18 @@ export function releaseTiaEngine(host?: HTMLElement | null) {
 }
 /** State of the engine's current host (`welcome / thinking / typing / doing / waiting / success`). */
 export function setTiaEngineState(state: TiaEngineState) { const k = loadedTiaKit(); if (curHost && k) try { k.getTiaEngine().setState(state); } catch { /* engine busy */ } }
-/** Tia's eyes follow this element (not with reduced motion). */
-export function setTiaLookAt(el: HTMLElement | null | undefined) { const k = loadedTiaKit(); if (!el || !k || reducedMotion()) return; try { k.getTiaEngine().setLookAt(el); } catch { /* engine busy */ } }
+let lookT = 0;
+/** Tia's eyes follow this element (not with reduced motion). They let go after 1.4 s unless `hold` is set (a waiting confirm card keeps them). */
+export function setTiaLookAt(el: HTMLElement | null | undefined, hold?: boolean) {
+  const k = loadedTiaKit();
+  if (!el || !k || reducedMotion()) return;
+  try {
+    const e = k.getTiaEngine();
+    e.setLookAt(el);
+    window.clearTimeout(lookT);
+    if (!hold) lookT = window.setTimeout(() => { try { e.setLookAt(null); } catch { /* engine busy */ } }, 1400);
+  } catch { /* engine busy */ }
+}
 /** Tia is speaking (her mouth moves). */
 export function setTiaTalking(on: boolean) { const k = loadedTiaKit(); if (curHost && k) try { k.getTiaEngine().setTalking(on); } catch { /* engine busy */ } }
 

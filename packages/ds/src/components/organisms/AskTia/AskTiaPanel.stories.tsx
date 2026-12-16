@@ -4,6 +4,9 @@ import { AskTiaPanel, TiaHeader, TIA_DEFAULT_WIDTH } from './AskTiaPanel';
 import { TiaComposer, TiaContextChip } from './AskTiaComposer';
 import { TiaEmptyState } from './AskTiaViews';
 import { AskTiaMessage, TiaText, TiaUserBubble } from './AskTiaMessages';
+import { TiaSettingsView } from './AskTiaViews';
+import { TiaAskSheet, TiaFileCard } from './AskTiaSheet';
+import { TiaGlow } from './AskTiaViews';
 
 const meta = { title: 'Organisms/AskTia/Panel', component: AskTiaPanel, parameters: { layout: 'fullscreen' } } satisfies Meta<typeof AskTiaPanel>;
 export default meta;
@@ -31,7 +34,7 @@ export const Busy: Story = {
 /** On a lead profile the footer carries the context chip. */
 export const WithContext: Story = {
   render: () => (
-    <Frame><AskTiaPanel header={<TiaHeader micOn voiceOn />} hint="Listening for “Hey Tia”" footer={<TiaComposer value="" onChange={() => undefined} onSend={() => undefined} context={<TiaContextChip>Omar Khaled · #9847253</TiaContextChip>} />}>
+    <Frame><AskTiaPanel header={<TiaHeader />} hint="Listening for “Hey Tia”" footer={<TiaComposer value="" onChange={() => undefined} onSend={() => undefined} context={<TiaContextChip>Omar Khaled · #9847253</TiaContextChip>} />}>
       <AskTiaMessage phase="done" steps={['Reading the lead']}><TiaText>Opened <b>Omar Khaled</b> for you.</TiaText></AskTiaMessage>
     </AskTiaPanel></Frame>
   ),
@@ -43,5 +46,34 @@ export const ResizeTooltip: Story = {
 };
 /** Header forms. */
 export const Headers: Story = {
-  render: () => <div className="grid gap-2 w-[396px]">{(['chat', 'history', 'kb', 'kbnew'] as const).map((v) => <div key={v} className="tx-th tia" style={{ height: 80, display: 'flex', alignItems: 'center', border: '1px solid var(--c-primary-200)' }}><TiaHeader view={v} /></div>)}</div>,
+  render: () => <div className="grid gap-2 w-[396px]">{(['chat', 'history', 'sheet'] as const).map((v) => <div key={v} className="tx-th tia" style={{ height: 80, display: 'flex', alignItems: 'center', border: '1px solid var(--c-primary-200)' }}><TiaHeader view={v} title="Settings" /></div>)}</div>,
+};
+/** A menu view (Settings): sheet mode, no composer. Switch `viewKey` in your own story to see the rise / slide-down / cross-fade. */
+export const SettingsSheet: Story = {
+  render: () => (
+    <Frame><AskTiaPanel sheet viewKey="settings" header={<TiaHeader view="sheet" title="Settings" />} footer={null}>
+      <TiaSettingsView items={[{ id: 'a', label: '“Hey Tia” voice commands', hint: 'Say “Hey Tia” to open and ask', on: true, onToggle: () => undefined }, { id: 'b', label: 'Read replies aloud', hint: 'Tia speaks her answers', on: false, onToggle: () => undefined }, { id: 'c', label: 'Sound effects', hint: 'Soft sounds for actions', on: true, onToggle: () => undefined }]} />
+    </AskTiaPanel></Frame>
+  ),
+};
+/** Tia asks a question: the sheet replaces the box (1–9 to pick, ↑↓, Esc). */
+export const Asking: Story = {
+  render: () => (
+    <Frame><AskTiaPanel header={<TiaHeader />} footer={<TiaComposer value="" onChange={() => undefined} onSend={() => undefined} sheet={<TiaAskSheet questions={[{ q: 'Is it online or onsite?', opts: ['Online', 'Onsite'] }, { q: 'Who is the appointment with?', opts: ['Omar Khaled', 'Hana Khaled'] }]} onDone={() => undefined} onCancel={() => undefined} />} />}>
+      <TiaUserBubble fly={false}>Add Appointment</TiaUserBubble>
+    </AskTiaPanel></Frame>
+  ),
+};
+/** Attach PDF states above the box. */
+export const AttachedPdf: Story = {
+  render: () => (
+    <Frame><AskTiaPanel header={<TiaHeader />} footer={<TiaComposer value="" onChange={() => undefined} onSend={() => undefined} file={<TiaFileCard name="passport-scan.pdf" state="up" progress={51} message="Uploading… 51%" />} />} /></Frame>
+  ),
+};
+export const AttachedPdfFailed: Story = {
+  render: () => <Frame><AskTiaPanel header={<TiaHeader />} footer={<TiaComposer value="" onChange={() => undefined} onSend={() => undefined} file={<TiaFileCard name="error.pdf" state="fail" message="Upload failed — check your connection and try again" />} />} /></Frame>,
+};
+/** The light around the Tia box while she listens or works. */
+export const WithGlow: Story = {
+  render: () => <Frame><AskTiaPanel header={<TiaHeader />} footer={footer()} glow={<TiaGlow on />} /></Frame>,
 };

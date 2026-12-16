@@ -12,7 +12,7 @@ export type MockMode = 'ok' | 'slow' | 'empty' | 'error';
 
 export interface MockApiOptions {
   mode?: MockMode;
-  /** Delay before answering, in ms. Default 250 (`slow`: 2500, tests and stories: 0). */
+  /** Delay before answering, in ms. Default 0 (`slow`: 2500). */
   latency?: number;
 }
 
@@ -30,7 +30,7 @@ function emptyOf<T>(data: T): T {
 
 /** The API backed by packages/mocks. The sample files load as their own chunk the first time a screen asks for data. */
 export function createMockApi({ mode = 'ok', latency }: MockApiOptions = {}): TiclickApi {
-  const wait = latency ?? (mode === 'slow' ? 2500 : 250);
+  const wait = latency ?? (mode === 'slow' ? 2500 : 0) /* no fake wait: the data is in the app, like the prototype */;
   const load = (resource: ResourceKey) => import('@ticlick/mocks').then((m) => m.loadResource(resource));
   return {
     async get<K extends ResourceKey>(resource: K): Promise<ResourceData<K>> {

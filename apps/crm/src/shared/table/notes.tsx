@@ -50,6 +50,13 @@ export function useNotes(key: string, seed: () => NotesPopoverNote[]) {
   return [list, set] as const;
 }
 
+/** Adds a note to a record's list from outside the popover (Ask Tia "Add a note"); returns the Undo. */
+export function addNote(key: string, seed: () => NotesPopoverNote[], note: NotesPopoverNote): () => void {
+  const prev = lists.get(key);
+  lists.set(key, [note, ...(prev ?? seed())]); emit();
+  return () => { if (prev) lists.set(key, prev); else lists.delete(key); emit(); };
+}
+
 /** Lead Notes / Meetings Note cell: the count button opens the notes popover; saving, editing and deleting change the count. */
 export function LiveNotesCell({ scope, id, name, kind = 'notes', partner, count = 0, latest, followUp }: {
   scope: string; id: string; name: string; kind?: NotesKind; partner?: string; count?: number;

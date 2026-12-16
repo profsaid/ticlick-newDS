@@ -28,7 +28,7 @@ import { DropdownMenu } from '@/components/molecules/DropdownMenu';
 import { ChannelActions, AddLabel, Assignee, InfoGrid, Initials, NextFollowUp, ProgramWithStatus } from '@/components/templates/ProfilePage/parts';
 import { useStatusFlow, type ProgramRecord } from '@crm/shared/status/useStatusFlow';
 import { useResource, type ResourceKey } from '@crm/data';
-import { useProgram } from '@crm/shared/program/useProgram';
+import { programOfPax, useProgram } from '@crm/shared/program/useProgram';
 import { slugOf, usePaxRecord } from '@crm/shared/status/paxStatus';
 import { usePaxEdits, editPax, restorePax } from '@crm/shared/status/paxEdits';
 import type { ParticipantCardsData } from '@/components/organisms/SideProfile/sections';
@@ -156,7 +156,8 @@ export const Default = () => {
 
 /** The profile of one participant (`#profile/<id>`): the record of the chosen program, like the prototype's `pgProfile` built from the row. Unknown ids show the story record. */
 function Live({ id, initialTab }: { id: string; initialTab: string }) {
-  const { program } = useProgram('ce');
+  const { program: cur, programs } = useProgram('ce');
+  const program = programOfPax(id, programs, cur);
   const file = useResource(`ce-profiles__${slugOf(program)}` as ResourceKey);
   const rec = (file.data as unknown as { rows: Record<string, { h: { name: string; code: string; email: string; phone: string; assigned: string; partner: string; program: string; stage: string; pstat: string; exit: ProgramRecord['exit'] | null; arch: boolean; wreq: ProgramRecord['withdrawalRequest'] | null; done?: ProgramRecord['done'] | null }; c: ParticipantCardsData }> } | undefined)?.rows[id];
   const saved = usePaxRecord(program, id);

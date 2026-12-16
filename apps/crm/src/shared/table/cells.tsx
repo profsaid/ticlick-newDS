@@ -1,3 +1,4 @@
+import { useLeadNameByEmail } from '@crm/shared/profile/leadNames';
 import type { ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { Tag, TAG_TONES, type TagTone } from '@/components/atoms/Tag';
@@ -473,6 +474,11 @@ function PaxStatusCell({ base, program, row }: { base: ReturnType<typeof statusO
     onSelect={row ? (id) => requestStatus(cur, id) : undefined} />;
 }
 
+/** A participant's name cell; the name follows a rename of the lead it came from (13 Dec, prototype `setName` renames `l.pax`). */
+function PaxName({ name, email, code, st }: { name: string; email: string; code: string; st: ReturnType<typeof statusOf> }) {
+  const renamed = useLeadNameByEmail(email || undefined);
+  return <NameCell variant="participant" name={renamed ?? name} code={code} {...st} />;
+}
 /** Renders one extracted cell with the library's cell components. */
 /** Name of a fixture row (its first cell). */
 const rowName = (row: { cells: CellDesc[] }) => { const c0 = row.cells[0] ?? {}; return String(c0.a ?? c0.name ?? c0.t ?? ''); };
@@ -488,7 +494,7 @@ export function renderCell(c: CellDesc, row?: { id: string | number; cells: Cell
         <div className="leading-tight min-w-0"><div className="cell text-grey-900 truncate">{c.name}</div>{c.sub && <div className="text-xs text-grey-600">{c.sub}</div>}</div>
       </div>
     );
-    case 'pax': { const [code, ...st] = String(c.sub).split(' '); return <NameCell variant="participant" name={c.name} code={code} {...statusOf(st.join(' '))} />; }
+    case 'pax': { const [code, ...st] = String(c.sub).split(' '); return <PaxName name={c.name} email={String(row?.cells.find((x) => x.k === 'fc' && x.fc === 'email')?.v ?? '')} code={code} st={statusOf(st.join(' '))} />; }
     case 'two':
       if (c.cls === 'cell text-grey-900' && c.cb === 'sub2') return <NameCell variant="plain" name={c.a} code={c.b} />;
       return <div className="leading-tight min-w-0"><span className={c.cls}>{c.a}</span><div className={c.cb}>{c.b}</div></div>;

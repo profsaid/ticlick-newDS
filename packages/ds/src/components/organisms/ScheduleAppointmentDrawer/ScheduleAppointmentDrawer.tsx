@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
+import { clsx } from 'clsx';
 import { Avatar } from '@/components/atoms/Avatar';
 import { DateTimeInput } from '@/components/atoms/DateTimeInput';
 import { Icon } from '@/components/atoms/Icon';
@@ -53,6 +54,8 @@ export type AppointmentErrors = Partial<Record<'title' | 'date' | 'time' | 'link
 export const EMPTY_APPOINTMENT: AppointmentValues = { type: 'Online', title: '', desc: '', date: '', time: '', tz: 'Africa/Cairo (GMT+2)', platform: 'Google Meet', link: '', loc: '', country: '', city: '', who: null };
 
 export interface ScheduleAppointmentDrawerProps {
+  /** A short message to show (e.g. "Choose an image" when the avatar file is not an image). */
+  onToast?: (text: string) => void;
   /** Drawer title: "Schedule Appointment" (default), "Reschedule screening interview", "Add Appointment" or "Reschedule appointment". */
   title?: string;
   /** Primary button text: "Schedule" (default), "Save changes", "Add" or "Save". */
@@ -90,15 +93,6 @@ export interface ScheduleAppointmentDrawerProps {
 
 const TZ = ['Africa/Cairo (GMT+2)', 'Asia/Riyadh (GMT+3)', 'Asia/Dubai (GMT+4)', 'Europe/London (GMT+0)', 'Europe/Berlin (GMT+1)', 'America/New_York (GMT-5)'];
 
-function Seg<T extends string>({ value, options, onPick }: { value: T; options: T[]; onPick: (v: T) => void }) {
-  return (
-    <div className="inline-flex p-1 rounded-xl bg-primary-50 border border-primary-100" role="radiogroup">
-      {options.map((o) => (
-        <button key={o} type="button" role="radio" aria-checked={value === o} className={`h-9 px-4 rounded-lg text-sm font-medium ${value === o ? 'bg-white text-primary-1000 shadow-sm' : 'text-grey-700'}`} onClick={() => onPick(o)}>{o}</button>
-      ))}
-    </div>
-  );
-}
 
 function Field({ label, req, error, children }: { label: string; req?: boolean; error?: string; children: ReactNode }) {
   return (
@@ -111,18 +105,19 @@ function Field({ label, req, error, children }: { label: string; req?: boolean; 
 }
 
 /** Prototype `siDlg(r, o)` / `apptDlg(a)` (6 Dec) — ONE Schedule Appointment drawer: screening interviews and the lead profile's Add / Reschedule appointment. Online / Onsite, title, description, date, time, time zone, platform + link + interviewer (Online) or country / city / location link (Onsite). "Choose interviewer" and "Add interviewer" open in a sub-drawer to the left (External / Member tabs, search by email, + Add interviewer). Built on `DrawerDialog`. */
-export function ScheduleAppointmentDrawer({
+export function ScheduleAppointmentDrawer({ onToast,
   title = 'Schedule Appointment', submitLabel = 'Schedule', values, errors, view: v0 = 'form', tab: t0 = 'External', query: q0 = '', external = [], members = [], timezones = TZ,
   countries = {}, onSubmit, onAddInterviewer, onClose, open, motion, inline, inlineHeight,
 }: ScheduleAppointmentDrawerProps) {
-  const [st, setSt] = useState<AppointmentValues>({ ...EMPTY_APPOINTMENT, ...values });
+  /* 16 Dec (Saeed): appointments are online only — the type choice is gone */
+  const [st, setSt] = useState<AppointmentValues>({ ...EMPTY_APPOINTMENT, ...values, type: 'Online' });
   const [err, setErr] = useState<AppointmentErrors>(errors ?? {});
   const [view, setView] = useState<DrawerView>(v0);
   const [tab, setTab] = useState<InterviewerTab>(t0);
   const [q, setQ] = useState(q0);
   const [ext, setExt] = useState<Interviewer[]>(external);
-  const [add, setAdd] = useState({ name: '', email: '', title: '', company: '' });
-  const [menu, setMenu] = useState<{ k: 'tz' | 'country' | 'city'; el: HTMLElement } | null>(null);
+  const [add, setAdd] = useState<{ name: string; email: string; title: string; company: string; avatar?: string; avName?: string }>({ name: '', email: '', title: '', company: '' });
+  const [menu, setMenu] = useState<{ k: 'tz' | 'country' | 'city' | 'platform'; el: HTMLElement } | null>(null);
   const set = <K extends keyof AppointmentValues>(k: K, v: AppointmentValues[K]) => setSt((s) => ({ ...s, [k]: v }));
   const clr = (k: keyof AppointmentErrors) => setErr((e) => { const n = { ...e }; delete n[k]; return n; });
 
@@ -169,7 +164,7 @@ export function ScheduleAppointmentDrawer({
     </button>
   );
   const pool = (tab === 'Member' ? members : ext).filter((x) => !q || x.email.toLowerCase().includes(q.toLowerCase()) || x.name.toLowerCase().includes(q.toLowerCase()));
-  const menuItems = menu ? (menu.k === 'tz' ? timezones : menu.k === 'country' ? Object.keys(countries) : countries[st.country] ?? []) : [];
+  const menuItems = menu ? (menu.k === 'platform' ? ['Google Meet', 'Zoom'] : menu.k === 'tz' ? timezones : menu.k === 'country' ? Object.keys(countries) : countries[st.country] ?? []) : [];
 
   const sub = view === 'choose' ? {
     title: 'Choose interviewer',
@@ -208,16 +203,26 @@ export function ScheduleAppointmentDrawer({
           const er = ek ? err[ek] : undefined;
           return (
             <label key={k} className="flex flex-col gap-1.5 text-sm font-medium text-grey-900">
-              {l}{req ? <> <span className="text-red-600">*</span></> : <> <span className="text-grey-500 font-normal">(optional)</span></>}
-              <TextInput size="44" type={t} value={add[k]} error={!!er} aria-label={l} onChange={(e) => { setAdd({ ...add, [k]: e.target.value }); if (ek) clr(ek); }} />
+              <span>{l}{req ? <> <span className="text-red-600">*</span></> : <> <span className="text-grey-500 font-normal">(optional)</span></>}</span>
+              <TextInput size="44" type={t} value={add[k]} error={!!er} aria-label={l} placeholder={{ name: 'e.g. Sarah Weber', email: 'name@university.edu', title: 'e.g. Admissions Officer', company: 'e.g. University of Göttingen' }[k]} onChange={(e) => { setAdd({ ...add, [k]: e.target.value }); if (ek) clr(ek); }} />
               {er ? <span className="text-xs font-normal text-red-600" role="alert">{er}</span> : null}
             </label>
           );
         })}
-        <label className="flex flex-col gap-1.5 text-sm font-medium text-grey-900">
-          Avatar <span className="text-grey-500 font-normal">(optional)</span>
-          <input type="file" accept="image/*" className="text-sm" aria-label="Avatar" />
-        </label>
+        {/* 16 Dec: styled avatar upload with a preview */}
+        <div className="flex flex-col gap-1.5 text-sm font-medium text-grey-900">
+          <span>Avatar <span className="text-grey-500 font-normal">(optional)</span></span>
+          <label className="flex items-center gap-3 h-14 px-3 rounded-xl border border-dashed border-primary-300 bg-white cursor-pointer hover:bg-primary-50">
+            {add.avatar ? <img src={add.avatar} alt="" className="w-9 h-9 rounded-full object-cover" /> : <span className="w-9 h-9 rounded-full bg-primary-50 border border-primary-100 grid place-items-center"><Icon name="v:user" size={18} color="var(--c-primary-1000)" /></span>}
+            <span className={clsx('flex-1 min-w-0 text-sm truncate', add.avatar ? 'font-normal text-grey-1000' : 'font-medium text-primary-1000')}>{add.avatar ? add.avName || 'Image attached' : 'Upload image'}</span>
+            {add.avatar ? <span className="text-xs font-medium text-primary-1000">Replace</span> : null}
+            <input type="file" accept="image/*" className="sr-only" aria-label="Avatar" onChange={(e) => {
+              const f = e.target.files?.[0]; if (!f) return;
+              if (!/^image\//.test(f.type)) { onToast?.('Choose an image'); return; }
+              const rd = new FileReader(); rd.onload = () => setAdd((a) => ({ ...a, avatar: String(rd.result), avName: f.name })); rd.readAsDataURL(f);
+            }} />
+          </label>
+        </div>
       </div>
     ),
   } : undefined;
@@ -235,7 +240,6 @@ export function ScheduleAppointmentDrawer({
         sub={sub}
       >
         <div className="flex flex-col gap-4">
-          <div className="flex flex-col gap-1.5"><span className="text-sm font-medium text-grey-900">Appointment type</span><Seg value={st.type} options={['Online', 'Onsite']} onPick={(t) => { set('type', t); setErr({}); }} /></div>
           <Field label="Name / title" req error={err.title}><TextInput size="44" value={st.title} error={!!err.title} placeholder="e.g. Screening interview" aria-label="title" onChange={(e) => { set('title', e.target.value); clr('title'); }} /></Field>
           <Field label="Description"><Textarea rows={3} value={st.desc} placeholder="What should the lead prepare?" onChange={(e) => set('desc', e.target.value)} /></Field>
           <div className="grid grid-cols-2 gap-3">
@@ -245,8 +249,15 @@ export function ScheduleAppointmentDrawer({
           <Field label="Timezone" error={err.tz}>{ddb('tz', 'Choose timezone')}</Field>
           {st.type === 'Online' ? (
             <>
-              <div className="flex flex-col gap-1.5"><span className="text-sm font-medium text-grey-900">Meeting platform</span><Seg value={st.platform} options={['Google Meet', 'Zoom']} onPick={(p) => set('platform', p)} /></div>
-              <Field label="Meeting link" req error={err.link}><TextInput size="44" value={st.link} error={!!err.link} placeholder="https://" aria-label="link" onChange={(e) => { set('link', e.target.value); clr('link'); }} /></Field>
+              {/* 16 Dec: the platform is a drop-down at the end of the Meeting link field */}
+              <Field label="Meeting link" req error={err.link}>
+                <div className={clsx('flex items-stretch h-11 rounded-xl border bg-app-input overflow-hidden focus-within:border-primary-1000 focus-within:ring-1 focus-within:ring-primary-1000', err.link ? 'border-red-600' : 'border-primary-200')}>
+                  <input type="url" className="flex-1 min-w-0 border-0 bg-transparent px-3 text-sm font-normal focus:ring-0 focus:outline-none" value={st.link} placeholder={st.platform === 'Zoom' ? 'https://zoom.us/j/…' : 'https://meet.google.com/…'} aria-label="Meeting link" onChange={(e) => { set('link', e.target.value); clr('link'); }} />
+                  <button type="button" className="shrink-0 px-3 inline-flex items-center gap-1.5 text-sm font-medium text-grey-1000 bg-white border-l border-primary-200 hover:bg-primary-50" aria-haspopup="listbox" aria-expanded={menu?.k === 'platform'} aria-label="Meeting platform" onClick={(e) => setMenu({ k: 'platform', el: e.currentTarget })}>
+                    {st.platform}<Icon name="v:chevD" size={14} color="var(--c-grey-800)" />
+                  </button>
+                </div>
+              </Field>
               <div className="flex flex-col gap-1.5">
                 <span className="text-sm font-medium text-grey-900">Interviewer</span>
                 {st.who ? (
@@ -275,12 +286,12 @@ export function ScheduleAppointmentDrawer({
           anchor={menu.el}
           items={menuItems}
           current={st[menu.k]}
-          field={menu.k === 'tz' ? 'timezone' : menu.k}
+          field={menu.k === 'tz' ? 'timezone' : menu.k === 'platform' ? 'meeting platform' : menu.k}
           onClose={() => setMenu(null)}
           onPick={(label) => {
             if (menu.k === 'country') setSt((s) => ({ ...s, country: label, city: (countries[label] ?? []).includes(s.city) ? s.city : '' }));
             else set(menu.k, label);
-            clr(menu.k);
+            if (menu.k !== 'platform') clr(menu.k);
           }}
         />
       ) : null}

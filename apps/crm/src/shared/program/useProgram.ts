@@ -55,3 +55,9 @@ export function useProgram(scope: ProgramScope, key?: string) {
     },
   };
 }
+
+/** The program a participant id belongs to: the prototype's `PAX` ids are `PX<n>` and row n is in program `n % 10` of the list (`#profile/<id>` opens that record whatever program is chosen). Other ids stay on `fallback`. */
+export const programOfPax = (id: string, programs: string[], fallback: string) => {
+  const n = /^PX(\d+)$/.exec(id)?.[1];
+  return n !== undefined && programs.length === 10 ? programs[Number(n) % 10] : fallback;
+};

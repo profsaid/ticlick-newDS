@@ -1,5 +1,7 @@
 // Page `LeadProfile` — one component per state; ../routes.ts says which one each route renders.
 import { ProfileTags } from '@crm/shared/profile/ProfileTags';
+import { useLeadAppts } from '@crm/shared/profile/leadAppts';
+import { useWantedTab } from '@crm/shared/tia/pageTab';
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
@@ -96,6 +98,7 @@ function LeadPage({ id, rec }: { id: string; rec: LeadProfileRec }) {
   const [enroll, setEnroll] = useState<{ program: string; step: 'ask' | 'enrolling' | 'done' } | null>(null);
   const [del, setDel] = useState(false);
   const [apTab, setApTab] = useState<'Upcoming' | 'Past'>('Upcoming');
+  useWantedTab('lead', (t) => { setTab(t); setApTab('Upcoming'); }) /* Ask Tia added an appointment: open on Appointments (prototype `S.lead.tab`) */;
   const [docTab, setDocTab] = useState<'Required' | 'Other'>('Required');
   const [ntTab, setNtTab] = useState<'Notes' | 'Tasks'>('Tasks');
   const first = h.name.split(' ')[0];
@@ -134,6 +137,8 @@ function LeadPage({ id, rec }: { id: string; rec: LeadProfileRec }) {
     who: sc.interview.who ? { name: sc.interview.who, email: '' } : undefined, location: (sc.interview.type === 'Online' ? 'meet' : 'place') as 'meet' | 'place', locationText: sc.interview.platform ?? sc.interview.type,
     status: 'Upcoming' as never, action: 'Reschedule' as never,
   }] : [];
+  const added = useLeadAppts(id) /* Ask Tia's "Add Appointment" (prototype `lpApList`) */;
+  const allAppts = [...appts, ...added];
   const periods = [{ title: 'Today', entries: logs.map((l) => ({ actor: ME, action: l.action, time: l.time })), empty: !logs.length }, { title: 'Earlier', entries: rec.c.logs.map(([a, t]) => ({ actor: ME, action: a, time: t })) }];
   const download = () => {
     const lines = [`Application — ${D.name} (${h.code})`, '', 'Main Information', ...([['Full Name', D.name], ['Email', D.email], ['Phone Number', D.phone], ['Whatsapp Number', D.wa], ['Date of Birth', fmtDob(D.dob)], ['Gender', D.gender || '—'], ['English Level', D.eng || '—']] as const).map(([a, b]) => `  ${a}: ${b}`), '', 'Personal Information', `  Nationality: ${D.nat || '—'}`, `  Country of Residence: ${D.country || '—'}`, `  City: ${D.city || '—'}`];
@@ -155,7 +160,7 @@ function LeadPage({ id, rec }: { id: string; rec: LeadProfileRec }) {
     'Majors Interested': <ProgramsInterestedTab kind="majors" first={first} rows={majRows}
       onAdd={() => { const el = document.activeElement as HTMLElement | null; if (el) setMenu({ kind: 'majAdd', anchor: el }); }}
       onRemove={(rid) => { const m = majRows.find((r) => r.id === rid); if (!m) return; const prev = majors; setMajors(majors.filter((x) => !x.startsWith(`${m.name} · ${m.school}`))); toast(`${m.name} removed from interested majors`, () => setMajors(prev)); }} />,
-    Appointments: <AppointmentsTab items={apTab === 'Upcoming' ? appts : []} total={appts.length} upcomingCount={appts.length} pastCount={0} tab={apTab} onTabChange={setApTab}
+    Appointments: <AppointmentsTab items={apTab === 'Upcoming' ? allAppts : []} total={allAppts.length} upcomingCount={allAppts.length} pastCount={0} tab={apTab} onTabChange={setApTab}
       onAdd={() => toast('Add appointment — not part of this flow')} onDateRange={() => toast('Date range — not part of this flow')} />,
     Documents: <DocumentsTab first={first} tab={docTab} onTabChange={setDocTab} items={[]} requiredCount={0} otherCount={0} noDocuments
       onRequest={() => toast('Request documents — not part of this flow')} onUpload={() => toast('Upload — not part of this flow')} />,

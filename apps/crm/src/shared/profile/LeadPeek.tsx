@@ -88,7 +88,7 @@ function Panel({ rec, id, ids, onChange, onClose, tags, onProgram }: { rec: Rec;
   const leadsRows = (qc.getQueryData(resourceKey('leads')) as Record<string, unknown>[] | undefined);
   const renamed = useLeadName(id);
   const nm = renamed ?? String(leadsRows?.find((r) => r.id === id)?.name ?? h.name);
-  const setNm = (v: string) => setLeadName(id, v === h.name ? null : v);
+  const setNm = (v: string) => setLeadName(id, v === h.name ? null : v, h.email);
   const rename = (v: string) => {
     const key = resourceKey('leads');
     const old = qc.getQueryData(key); const was = nm;

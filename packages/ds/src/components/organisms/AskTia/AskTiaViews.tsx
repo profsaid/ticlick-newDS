@@ -1,7 +1,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { clsx } from 'clsx';
 import './AskTia.css';
-import { TiaIcons as I } from './icons';
+import { TiaIcons as I, TiaVi } from './icons';
 import { TiaAvatar3D } from './TiaAvatar3D';
 import { TiaChips } from './AskTiaMessages';
 import { reducedMotion } from './tiaKit';
@@ -44,15 +44,16 @@ export function TiaEmptyState({ chips, onChip, onChipHover, listening, greeting 
 }
 
 export interface TiaChatItem { t: string; d: string }
-/** The history view: Knowledge Base, New Chat, search, the chats (the first one marked when nothing is typed). */
-export function TiaHistoryView({ chats, onKnowledgeBase, onNewChat, onOpenChat }: { chats: TiaChatItem[]; onKnowledgeBase?: () => void; onNewChat?: () => void; onOpenChat?: (chat: TiaChatItem) => void }) {
+/** The menu (history view): Settings, Knowledge Base, New Chat, search, the chats (the first one marked when nothing is typed). */
+export function TiaHistoryView({ chats, onSettings, onKnowledgeBase, onNewChat, onOpenChat }: { chats: TiaChatItem[]; onSettings?: () => void; onKnowledgeBase?: () => void; onNewChat?: () => void; onOpenChat?: (chat: TiaChatItem) => void }) {
   const [q, setQ] = useState('');
   const v = q.toLowerCase();
   const m = chats.filter((c) => c.t.toLowerCase().includes(v));
   return (
     <>
-      <button type="button" className="tx-kbrow" onClick={onKnowledgeBase}>{I.kb}Knowledge Base</button>
-      <button type="button" className="tx-kbrow" onClick={onNewChat}>{I.plus}New Chat</button>
+      <button type="button" className="tx-kbrow" id="tiaSetOpen" onClick={onSettings}>{I.set}Settings</button>
+      <button type="button" className="tx-kbrow" id="tiaKbOpen" onClick={onKnowledgeBase}>{I.kb}Knowledge Base</button>
+      <button type="button" className="tx-kbrow" id="tiaHNew2" onClick={onNewChat}>{I.plus}New Chat</button>
       <input className="inp !h-10" placeholder="Search chats" aria-label="Search chats" value={q} onChange={(e) => setQ(e.target.value)} />
       <div className="tx-hist">
         {m.length ? m.map((c, i) => <button key={c.t} type="button" className={i === 0 && !v ? 'on' : ''} onClick={() => onOpenChat?.(c)}><span>{c.t}</span><small>{c.d}</small></button>)
@@ -62,61 +63,39 @@ export function TiaHistoryView({ chats, onKnowledgeBase, onNewChat, onOpenChat }
   );
 }
 
-/** Knowledge Base list: search, Add Base, and the empty state. */
-export function TiaKnowledgeBase({ onAdd }: { onAdd?: () => void }) {
+export interface TiaSettingItem { id: string; label: string; hint: string; on: boolean; onToggle: () => void }
+/** Settings (v1.9): switches for "Hey Tia" voice commands, Read replies aloud and Sound effects. */
+export function TiaSettingsView({ items }: { items: TiaSettingItem[] }) {
   return (
-    <>
-      <div style={{ display: 'flex', gap: 8 }}>
-        <input className="inp !h-10" placeholder="Search in knowledge base" aria-label="Search in knowledge base" style={{ flex: 1 }} />
-        <button type="button" className="btn btn-p h-10 px-3" onClick={onAdd}>Add Base</button>
-      </div>
-      <div className="tx-kbe">
-        <div className="ill">{I.kb}</div>
-        <h3>No Knowledge Base Yet</h3>
-        <button type="button" className="btn btn-p h-10 px-4" onClick={onAdd}>Add Knowledge Base</button>
-      </div>
-    </>
-  );
-}
-
-/** New Knowledge Base form: name (required), description, agents (none to add), Active switch, Continue / Cancel. */
-export function TiaNewKnowledgeBase({ onContinue, onCancel }: { onContinue?: (name: string) => void; onCancel?: () => void }) {
-  const [name, setName] = useState('');
-  const [desc, setDesc] = useState('');
-  const [active, setActive] = useState(true);
-  const [bad, setBad] = useState(false);
-  return (
-    <form className="tx-frm" noValidate style={{ padding: 0 }} onSubmit={(e) => { e.preventDefault(); const n = name.trim(); setBad(!n); if (n) onContinue?.(n); }}>
-      <label className={clsx('tx-fld', bad && 'bad')}>
-        <span>Knowledge Base Name <span className="tx-req">*</span></span>
-        <input className="inp" autoComplete="off" value={name} onChange={(e) => setName(e.target.value)} />
-        <span className="tx-er" hidden={!bad}>Name is required</span>
-      </label>
-      <label className="tx-fld"><span>Description</span><textarea className="inp" placeholder="e.g. What this base covers…" value={desc} onChange={(e) => setDesc(e.target.value)} /></label>
-      <div className="tx-fld">
-        <span>Agents</span><span className="tx-fh">Pick the agents that answer from this base</span>
-        <div className="inp" style={{ height: 40, color: 'var(--c-grey-600)', display: 'flex', alignItems: 'center' }}>No more agents to add.</div>
-        <span className="tx-fh">An agent answers only from the bases attached to it.</span>
-      </div>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontWeight: 500, color: 'var(--c-grey-1000)' }}>
-        Active<button type="button" className="tx-sw" role="switch" aria-checked={active} aria-label="Active" onClick={() => setActive(!active)} />
-      </div>
-      <div className="tx-act" style={{ padding: 0 }}>
-        <button type="submit" className="btn btn-p h-10 px-4">Continue</button>
-        <button type="button" className="btn btn-w h-10 px-4" onClick={onCancel}>Cancel</button>
-      </div>
-    </form>
+    <div className="tx-set" role="group" aria-label="Settings">
+      {items.map((s) => (
+        <div key={s.id} className="tx-sr">
+          <span><b>{s.label}</b><small>{s.hint}</small></span>
+          <button type="button" className="tx-sw" role="switch" aria-checked={s.on} aria-label={s.label} id={s.id} onClick={s.onToggle} />
+        </div>
+      ))}
+    </div>
   );
 }
 
 /* ------------------------------------------------------------------ floating pieces */
 export interface TiaGlowHandle { /** Loudness 0–1: the edge light thickens and blurs with it. */ setLevel: (level: number) => void }
-/** The Siri-style light around the screen edge while Tia listens (`fast` while she answers a voice command). */
-export const TiaGlow = forwardRef<TiaGlowHandle, { on?: boolean; fast?: boolean }>(function TiaGlow({ on, fast }, ref) {
+/** The Siri-style light around the Tia box (not the whole screen) while Tia listens (`fast` while she answers a voice command) and, slowly, while she works (`work`). Put it in the panel's `glow` slot. */
+export const TiaGlow = forwardRef<TiaGlowHandle, { on?: boolean; fast?: boolean; work?: boolean }>(function TiaGlow({ on, fast, work }, ref) {
   const el = useRef<HTMLDivElement>(null);
   useImperativeHandle(ref, () => ({ setLevel: (l) => el.current?.style.setProperty('--lv', l.toFixed(3)) }));
-  return <div ref={el} className={clsx('tia-glow', on && 'on', fast && 'fast')} aria-hidden="true"><i className="g2" /><i className="g1" /></div>;
+  return <div ref={el} id="tia-glow" className={clsx('tia-glow', on && 'on', fast && 'fast', work && 'work')} aria-hidden="true"><i className="g2" /><i className="g1" /></div>;
 });
+
+/** The tip under the menu button after "Hey Tia" is switched on: "I'm listening — just say “Hey Tia”". `arrowRight` is where its arrow points (px from the right edge). */
+export function TiaHeyTip({ onDismiss, arrowRight }: { onDismiss?: () => void; arrowRight?: number }) {
+  return (
+    <div className="tx-heytip" role="status" style={arrowRight !== undefined ? { ['--ax' as string]: `${arrowRight}px` } : undefined}>
+      <span>I&apos;m listening — just say &quot;Hey Tia&quot;. Turn it off in the menu.</span>
+      <button type="button" aria-label="Dismiss" data-tip="Dismiss" onClick={onDismiss}><TiaVi name="x" size={12} /></button>
+    </div>
+  );
+}
 
 /** The daily peek card ("3 follow-ups are overdue today. Want to see them?"). */
 export function TiaPeek({ count, onShow, onDismiss }: { count: number; onShow?: () => void; onDismiss?: () => void }) {

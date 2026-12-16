@@ -12,6 +12,7 @@ import { Tag } from '@/components/atoms/Tag';
 import { Button } from '@/components/atoms/Button';
 import { Icon } from '@/components/atoms/Icon';
 import { FixtureTable } from '@crm/shared/table/TablePage';
+import { useWantedTab } from '@crm/shared/tia/pageTab';
 import { useResource, type ResourceKey } from '@crm/data';
 import { LoadError } from '@crm/shared/states/LoadError';
 import { PanelSkeleton } from '@/components/atoms/Skeleton';
@@ -68,6 +69,7 @@ const Templates = () => {
 const BODY: Record<string, (p: { onFailed?: () => void }) => JSX.Element> = { Overview, Templates, 'All reminders': AllPills };
 const Page = ({ tab: first }: { tab: string }) => {
   const [tab, setTab] = useState(first);
+  useWantedTab('reminders', setTab);
   const B = BODY[tab];
   return (
     <ListPage route="reminders" tabs={<Tabs tabs={TABS} value={tab} onChange={setTab} autoIcons={false} />} top={<div className="np-top"><B onFailed={() => setTab('All reminders')} /></div>}>

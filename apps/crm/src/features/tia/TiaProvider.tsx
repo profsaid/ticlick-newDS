@@ -3,22 +3,27 @@ import type { ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import {
-  AskTiaPanel, TiaComposer, TiaContextChip, TiaEmptyState, TiaGlow, TiaHeader, TiaHistoryView, TiaKnowledgeBase, TiaNewKnowledgeBase, TiaPeek, TiaSelectionPill,
-  loadTiaKit, releaseTiaEngine, setTiaEngineState, setTiaLookAt, setTiaTalking, tiaSparks, useTiaHint, TIA_DEFAULT_WIDTH,
-  type TiaComposerHandle, type TiaField, type TiaGlowHandle,
+  AskTiaPanel, TiaAskSheet, TiaComposer, TiaContextChip, TiaEmptyState, TiaFileCard, TiaGlow, TiaHeader, TiaHeyTip, TiaHistoryView, TiaKnowledgeBase, TiaKnowledgeBaseDetail, TiaNewKnowledgeBase,
+  TiaPeek, TiaSelectionPill, TiaSettingsView, TiaUiContext, loadTiaKit, releaseTiaEngine, setTiaEngineState, setTiaLookAt, setTiaTalking, useTiaHint, TIA_DEFAULT_WIDTH,
+  type TiaComposerHandle, type TiaErrors, type TiaField, type TiaGlowHandle, type TiaKb, type TiaUi, type TiaValues,
 } from '@/components/organisms/AskTia';
 import { ShellSlotsProvider, type ShellSlots } from '@/components/organisms/AppShell';
 import { Toast } from '@/components/molecules/Toast';
-import { resourceKey, useResource } from '@crm/data';
+import { resourceKey, useApi, useResource, type ResourceKey } from '@crm/data';
+import { setCeProgram } from '@crm/shared/program/useProgram';
 import { getSfxOn, setSfxOn, subscribeSfx } from '@crm/shared/sfx/sfx';
 import { setLeadsTable, useLeadsTableState } from '@crm/shared/tia/leadsTable';
+import { wantTab } from '@crm/shared/tia/pageTab';
 import {
   OWNERS, activeLeads, byStatus, dayAdd, daysLate, fmtDate, newSince, nextFollowUp, overdueList, ownerOf, parsePhone, phoneOf, plainOf, richTokens, today, EMAIL_RE, emailError,
   isoFromText, type FollowRow, type LeadRow, type Rich,
 } from './data';
+import { CK, FL, checkFlow, flowCard, flowFields, money, type FlowCtx, type FlowKind, type FlowValues } from './flows';
+import { invoiceRow, participantRow, placementRow, programSlug, reminderRow, taskRow, type Fix, type NewRow } from './records';
 import { sfx } from './sfx';
 import { TiaMessageView, type MessageActions } from './TiaMessages';
-import type { Action, Block, BasedPart, Cell, ConfirmKind, DoneInfo, Msg, Phase, TiaMsg, View } from './types';
+import type { Action, Block, BasedPart, ConfirmKind, ConfirmNote, ListRowData, Msg, Phase, ResultData, TiaMsg, View } from './types';
+import { XT, dlTable } from './xlsx';
 
 /* ------------------------------------------------------------------ small helpers */
 function useRS<T>(init: T) {
@@ -32,6 +37,16 @@ const uid = (p: string) => `${p}${(uidN += 1)}`;
 const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ENG: Record<Phase, 'thinking' | 'typing' | 'doing'> = { thinking: 'thinking', searching: 'thinking', asking: 'thinking', typing: 'typing', doing: 'doing' };
 const CHATS = [{ t: 'Give me a summary for today.', d: 'Today' }, { t: 'Which leads are Qualified?', d: 'Today' }, { t: 'Help me add a new lead.', d: '25 Nov' }];
+const SHEET_VIEWS: View[] = ['history', 'settings', 'kb', 'kbd', 'kbnew'];
+const AR = /[؀-ۿ]/;
+const PDF_MAX = 20 * 1048576;
+const fsz = (n: number) => (n < 1048576 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${(n / 1048576).toFixed(1)} MB`);
+const slugOf = programSlug;
+/** The team a task can go to: the people the Tasks table already shows (prototype `NPS`); the lead owners until it is loaded. */
+const staffOf = (tasks: unknown) => { const f = tasks as Fix | undefined; const i = f?.cols.findIndex((c) => c.label === 'Created by') ?? -1; const n = i < 0 ? [] : [...new Set((f?.rows ?? []).map((r) => String(r.cells[i]?.name ?? '')).filter(Boolean))].slice(0, 4); return n.length ? n : OWNERS; };
+/* the prototype's sample hosts and products, used until the tables are loaded */
+const HOSTS = ['Cedar Point', 'Six Flags', 'Hyatt Resort', 'Camp Pinewood'];
+const PRODS: [string, number][] = [['Summer Work & Travel 2027', 2750], ['Camp Counselor 2027', 1450], ['Canada Visa Application', 120], ['United Kingdom Visiting Visa', 60], ['Internship Asia', 2250]];
 
 /** The person Tia is talking about on a lead profile: a lead, or the follow-up row's person. Fields a source does not have are `undefined`. */
 interface Person { id: string; name: string; code: string; email: string; phone: string; status: string; assigned: string; created: string; prog: string[]; rank: string; age?: string; eng?: string; fromLead: boolean }
@@ -44,14 +59,23 @@ const pageCard = () => document.querySelector('#page .card') ?? document.querySe
 interface SR { lang: string; continuous: boolean; interimResults: boolean; onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null; onerror: ((e: { error: string }) => void) | null; onend: (() => void) | null; start(): void; stop(): void; abort(): void }
 type SRCtor = new () => SR;
 const getSR = (): SRCtor | undefined => (window as unknown as { SpeechRecognition?: SRCtor; webkitSpeechRecognition?: SRCtor }).SpeechRecognition ?? (window as unknown as { webkitSpeechRecognition?: SRCtor }).webkitSpeechRecognition;
-const WAKE = /(?:^|\b)(?:hey|hay|hi|okay|ok)[\s,.!:;-]*(?:tia|tea|tiya|thia|tya|teah|t[\s.]*i[\s.]*a)\b[\s,.!:;-]*/i;
+/** "Hey Tia" — fuzzy, so the ways a recogniser mishears it still wake her. */
+const WAKE = /(?:^|\b)(?:hey|hay|hi|hello|okay|ok|he)[\s,.!:;-]*(?:tia|tea|tiya|tiyah|thia|thea|tya|teah|tiah|tier|tear|teya|t[\s.]*i[\s.]*a)\b[\s,.!:;-]*/i;
 
 const TiaContext = createContext<{ open: boolean; openTia: () => void; closeTia: () => void; run: (t: string) => void } | null>(null);
 /** Open / close Ask Tia or send it a command from anywhere in the app. */
 export const useTia = () => { const c = useContext(TiaContext); if (!c) throw new Error('useTia() needs <TiaProvider>.'); return c; };
 
+const LEAD_FIELDS = (programs: string[]): TiaField[] => [
+  { key: 'n', label: 'Full name', required: true, maxLength: 80, value: '' },
+  { key: 'e', label: 'Email', required: true, kind: 'email', maxLength: 80, value: '' },
+  { key: 'p', label: 'Phone Number', placeholder: '+20 10 0000 0000', value: '' },
+  { key: 'g', label: 'Programs', kind: 'select', options: programs, value: programs[0] ?? '', menuField: 'Programs' },
+];
+const newKb = (name: string, desc: string, active: boolean): TiaKb => ({ id: uid('kb'), name, desc, active, files: [], texts: [], faqs: [], urls: [], tab: 'files' });
+
 /**
- * Ask Tia: the docked AI assistant (prototype v1.2.0). Mounted once inside the router. It owns the conversation, reads leads and follow-ups through the data layer,
+ * Ask Tia: the docked AI assistant (prototype v1.10 + Knowledge Base). Mounted once inside the router. It owns the conversation, reads leads and follow-ups through the data layer,
  * writes through the query cache (Undo restores the old rows), and plugs its column and the status-bar button into the shell through `ShellSlotsProvider`.
  * Program Finder (`sa/finder`) keeps its own Tia: here the button and Ctrl+J do nothing on that route.
  */
@@ -59,10 +83,16 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
   const navigate = useNavigate();
   const route = useLocation().pathname.replace(/^\/+/, '');
   const qc = useQueryClient();
+  const api = useApi();
+  const [open, setOpen, openR] = useRS(false);
   const leadsQ = useResource('leads');
   const fuQ = useResource('sample__followups');
   const progQ = useResource('sample__programs');
   const saQ = useResource('sa_programs');
+  const hostQ = useResource('host-companies', { enabled: open });
+  const prodQ = useResource('accounting__products', { enabled: open });
+  const taskQ = useResource('tasks', { enabled: open });
+  const profQ = useResource('lead-profiles' as ResourceKey, { enabled: open });
   const table = useLeadsTableState();
   const leads = useMemo(() => (leadsQ.data ?? []) as unknown as LeadRow[], [leadsQ.data]);
   const fu = useMemo(() => (fuQ.data ?? []) as unknown as FollowRow[], [fuQ.data]);
@@ -71,12 +101,16 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
     const sa = ((saQ.data as unknown as { rows?: { cells: { a?: string }[] }[] } | undefined)?.rows ?? []).map((r) => r.cells[0]?.a ?? '').filter(Boolean);
     return [...ex, ...sa];
   }, [progQ.data, saQ.data]);
+  const fixRows = (d: unknown) => ((d as Fix | undefined)?.rows ?? []);
+  const hosts = useMemo(() => fixRows(hostQ.data).map((r) => (r.cells[0]?.name as string) ?? '').filter(Boolean), [hostQ.data]);
+  const products = useMemo<[string, number][]>(() => fixRows(prodQ.data).map((r): [string, number] => [(r.cells[0]?.a as string) ?? '', parseFloat(String(r.cells[4]?.t ?? '0'))]).filter((p) => p[0]), [prodQ.data]);
+  const noteCount = (id: string) => ((profQ.data as unknown as { rows?: Record<string, { c?: { notes?: { notes?: { t: string; by: string; at: string }[] } } }> } | undefined)?.rows?.[id]?.c?.notes?.notes ?? []);
 
   const finder = route === 'sa/finder';
   const onLeads = route === 'leads';
   const selection = onLeads ? table.selection.map(String) : [];
-  const D = useRef({ leads, fu, progs, route, selection, me: userName, finder });
-  D.current = { leads, fu, progs, route, selection, me: userName, finder };
+  const D = useRef({ leads, fu, progs, route, selection, me: userName, finder, hosts, products, tasks: taskQ.data, noteCount });
+  D.current = { leads, fu, progs, route, selection, me: userName, finder, hosts, products, tasks: taskQ.data, noteCount };
 
   const person = useMemo<Person | null>(() => {
     const m = /^lead(?:\/(.+))?$/.exec(route);
@@ -93,7 +127,6 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
   personR.current = person;
 
   /* ---------------- state */
-  const [open, setOpen, openR] = useRS(false);
   const [view, setView, viewR] = useRS<View>('empty');
   const [msgs, setMsgsS] = useState<Msg[]>([]);
   const msgsR = useRef<Msg[]>([]);
@@ -101,6 +134,8 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
   const [busy, setBusyS, busyR] = useRS<Phase | null>(null);
   const [voice, setVoice, voiceR] = useRS(false);
   const [mic, setMicS, micR] = useRS(false);
+  const [micSw, setMicSw] = useState(false);
+  const [sndOn, setSndOn] = useState(() => { try { return localStorage.getItem('tiaSfx') !== '0'; } catch { return true; } });
   const [draft, setDraft] = useState('');
   const [recording, setRecording] = useState(false);
   const [liveId, setLiveId] = useState<string | null>(null);
@@ -112,21 +147,36 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
   const [wPref, setWPref] = useState(() => { try { return +(localStorage.getItem('tiaW') ?? '') || TIA_DEFAULT_WIDTH; } catch { return TIA_DEFAULT_WIDTH; } });
   const [hint, showHint] = useTiaHint();
   const hintR = useRef(showHint); hintR.current = showHint;
+  const [kbs, setKbs] = useState<TiaKb[]>([]);
+  const [kbCur, setKbCur] = useState(-1);
+  const [kbEd, setKbEd] = useState(-1);
+  const [sheetQ, setSheetQ] = useState<{ questions: { q: string; opts: string[] }[]; onDone: (a: string[]) => void; onCancel: () => void } | null>(null);
+  const sheetR = useRef(sheetQ); sheetR.current = sheetQ;
+  const [pf, setPfS] = useState<{ name: string; size: number; st: 'up' | 'ok' | 'bad' | 'fail'; p: number; err?: string; nofail?: boolean } | null>(null);
+  const pfR = useRef(pf);
+  const setPf = (n: typeof pf) => { pfR.current = n; setPfS(n); };
+  const pfT = useRef(0);
+  const fileIn = useRef<HTMLInputElement>(null);
+  const [tip, setTip] = useState<number | null>(null);
+  const tipPend = useRef(false);
   const composer = useRef<TiaComposerHandle>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const glowEl = useRef<TiaGlowHandle>(null);
+  const undos = useRef(new Map<string, { fn: () => void; base: ResultData }>());
+  const invN = useRef(0);
   const toast = (m: string) => setToastMsg(m);
 
   /* ---------------- chips, context, placeholders */
   const sel = selection.length;
-  const chips = sel ? ['Summarize these leads', 'Assign them'] : person ? ['Summarize this lead', 'Draft a follow-up', 'Add a note', 'Set a follow-up date'] : ['Summary for today', 'Show qualified leads', 'Overdue follow-ups', 'Add Lead', 'Add Task', 'Add Invoice'];
-  const hints = useMemo(() => ['Ask TIA anything…', ...chips.filter((x) => !/^Add (Task|Invoice)$/.test(x)).map((x) => `${x}…`)], [chips.join('|')]); // eslint-disable-line react-hooks/exhaustive-deps
+  const chips = sel ? ['Summarize these leads', 'Assign them'] : person ? ['Summarize this lead', 'Draft a follow-up', 'Add a note', 'Set a follow-up date'] : ['Summary for today', 'Add Lead', 'Add Participant', 'Add Appointment', 'Add Task', 'Add Reminder', 'Add Placement', 'Add Invoice'];
+  const hints = useMemo(() => ['Ask TIA anything…', ...chips.map((x) => `${x}…`)], [chips.join('|')]); // eslint-disable-line react-hooks/exhaustive-deps
   const commands = useMemo(() => [...new Set([...chips, 'Summary for today', 'Show qualified leads', 'Overdue follow-ups', 'Add Lead'])], [chips.join('|')]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /* ---------------- messages */
   const mapMsg = (mid: string, fn: (m: TiaMsg) => TiaMsg) => setMsgs((ms) => ms.map((m) => (m.id === mid && m.role === 'tia' ? fn(m) : m)));
   const addBlock = (mid: string, b: Block) => mapMsg(mid, (m) => ({ ...m, blocks: [...m.blocks, b] }));
   const patchBlock = (mid: string, bid: string, patch: Partial<Block>) => mapMsg(mid, (m) => ({ ...m, blocks: m.blocks.map((b) => (b.id === bid ? ({ ...b, ...patch } as Block) : b)) }));
+  const replaceBlock = (mid: string, bid: string, nb: Block | null) => mapMsg(mid, (m) => ({ ...m, blocks: nb ? m.blocks.map((b) => (b.id === bid ? nb : b)) : m.blocks.filter((b) => b.id !== bid) }));
   const timers = useRef<number[]>([]);
   const later = (fn: () => void, ms: number) => { const t = window.setTimeout(fn, ms); timers.current.push(t); return t; };
   const engS = (st: Parameters<typeof setTiaEngineState>[0]) => setTiaEngineState(st);
@@ -183,10 +233,8 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
     }
     setBusy(null);
   };
-  const addUser = (text: string) => {
-    if (viewR.current !== 'chat') { releaseTiaEngine(); setView('chat'); setMsgs(() => []); }
-    setMsgs((ms) => [...ms, { id: uid('u'), role: 'user', text }]);
-  };
+  const toChat = () => { if (viewR.current !== 'chat') { releaseTiaEngine(); setView('chat'); setMsgs(() => []); } };
+  const addUser = (text: string, file?: { name: string; size: string }) => { toChat(); setMsgs((ms) => [...ms, { id: uid('u'), role: 'user', text, file }]); };
   const respond = (steps: string[], fn: (mid: string) => void, phase: Phase = 'searching') => {
     setBusy('thinking');
     const mid = uid('m');
@@ -214,17 +262,25 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
     };
     tick();
   };
-  const finish = (mid: string, based?: BasedPart[] | null, fuChips?: string[]) => {
+  /** Closes an answer: "Based on" chips (+ "Your records only"), follow-up chips, the hover tools row. */
+  const finish = (mid: string, based?: BasedPart[] | null, fuChips?: string[] | null, scope = true) => {
     sfx('done');
-    if (based) addBlock(mid, { id: uid('b'), t: 'based', parts: based });
+    if (based) addBlock(mid, { id: uid('b'), t: 'based', parts: based, scope });
     if (fuChips) addBlock(mid, { id: uid('b'), t: 'chips', items: fuChips });
-    addBlock(mid, { id: uid('b'), t: 'copy' });
+    addBlock(mid, { id: uid('b'), t: 'tools', at: Date.now(), feedback: null });
     setBusy(null);
   };
-  const waitCard = (mid: string, kind: ConfirmKind, title: string, fields: TiaField[], note?: string) => {
-    addBlock(mid, { id: uid('b'), t: 'confirm', kind, title, fields, note, state: 'pending' });
-    window.setTimeout(() => setTiaLookAt(document.querySelector<HTMLElement>('.tia .tx-conf .tx-glow')), 60);
+  const waitCard = (mid: string, kind: ConfirmKind, title: string, fields: TiaField[], note?: ConfirmNote, flow?: FlowKind) => {
+    const p = title.split(' — ');
+    const ck = flow ?? kind;
+    addBlock(mid, { id: uid('b'), t: 'confirm', kind, flow, title: p[0], name: p.slice(1).join(' — '), icon: CK[ck]?.ic ?? 'task', fields, note, saving: false });
+    window.setTimeout(() => setTiaLookAt(document.querySelector<HTMLElement>('.tia .tx-conf .tx-glow'), true), 60);
     setBusy(null); engS('waiting');
+  };
+  /** One result card (v1.6) in place of a confirm card, or at the end of a message. */
+  const result = (mid: string, r: ResultData, bid?: string) => {
+    const b: Block = { id: bid ?? uid('b'), t: 'result', r };
+    if (bid) replaceBlock(mid, bid, b); else addBlock(mid, b);
   };
 
   /* ---------------- data writes (through the query cache; Undo restores the old rows) */
@@ -235,6 +291,16 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
   };
   const writeLeads = (fn: (r: LeadRow[]) => LeadRow[]) => write<LeadRow>('leads', fn);
   const writeFu = (fn: (r: FollowRow[]) => FollowRow[]) => write<FollowRow>('sample__followups', fn);
+  /** Adds a row to a table resource (loads it first when it is not in the cache). Returns the undo, or `null` when the table has no row to copy. */
+  const addRow = async (resource: string, build: (f: Fix) => NewRow | null): Promise<{ made: NewRow; undo: () => void } | null> => {
+    const key = resourceKey(resource as ResourceKey);
+    qc.setQueryDefaults(key, { staleTime: Infinity });
+    const old = (qc.getQueryData(key) ?? await qc.fetchQuery({ queryKey: key, queryFn: () => api.get(resource as ResourceKey) })) as Fix;
+    const made = build(old);
+    if (!made) return null;
+    qc.setQueryData(key, { ...old, rows: [made.row, ...old.rows] });
+    return { made, undo: () => qc.setQueryData(key, (cur: Fix | undefined) => (cur ? { ...cur, rows: cur.rows.filter((r) => r.id !== made.row.id) } : cur)) };
+  };
 
   /* ---------------- navigation + page reactions */
   const go = (path: string) => navigate(`/${path.replace(/^\/+/, '')}`);
@@ -246,10 +312,19 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
     else if (a.k === 'filter') { setStatusFilter(a.status); setLeadsTable({ selection: [] }); goLeads(() => { touch(tableCard()); flashRows([...document.querySelectorAll<HTMLElement>('#page tbody tr[data-id]')].slice(0, 5).map((tr) => tr.dataset.id ?? '')); }); }
     else runR.current(a.text);
   };
-  const celebrate = (mid: string) => { const who = document.querySelector<HTMLElement>(`[data-mid="${mid}"] .tx-who`); if (who) { who.style.position = 'relative'; tiaSparks(who, 8, true); } };
+
+  /* ---------------- flows context */
+  const flowCtx = (): FlowCtx => {
+    const d = D.current;
+    const p = personR.current;
+    return {
+      me: d.me, programs: d.progs.length ? d.progs : ['Travel in Turkey'], leadNames: activeLeads(d.leads).slice(0, 8).map((l) => l.name), ctxLead: p?.name,
+      staff: staffOf(d.tasks), people: activeLeads(d.leads).slice(0, 8).map((l) => l.name), hosts: d.hosts.length ? d.hosts : HOSTS, products: d.products.length ? d.products : PRODS,
+    };
+  };
 
   /* ---------------- intents */
-  const row = (r: LeadRow): { key: string; cells: Cell[]; act: Action } => ({ key: r.id, cells: [r.name, { pill: r.status }, ownerOf(r) || 'Unassigned'], act: { k: 'open', id: r.id } });
+  const leadRow = (r: LeadRow, right?: ListRowData['right']): ListRowData => ({ key: r.id, name: r.name, sub: `Assigned to ${ownerOf(r) || 'no one yet'}`, right: right ?? { pill: r.status }, act: { k: 'open', id: r.id } });
   const lastList = useRef<string[]>([]);
   const R = {
     say(h: string, fuChips?: string[]) { respond(['Reading your message'], (m) => stream(m, [h], () => finish(m, null, fuChips)), 'asking'); },
@@ -276,7 +351,7 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
         const r = byStatus(D.current.leads, s);
         lastList.current = r.slice(0, 5).map((x) => x.id);
         stream(m, ['You have ', { b: `${r.length} ${s} leads` }, '. Here are the newest 5.'], () => {
-          addBlock(m, { id: uid('b'), t: 'mini', title: 'Leads', small: `5 of ${r.length}`, head: ['Lead', 'Status', 'Assigned to'], rows: r.slice(0, 5).map(row), footer: { label: 'Open in Leads with this filter →', act: { k: 'filter', status: s } } });
+          addBlock(m, { id: uid('b'), t: 'list', icon: 'user', title: 'Leads', count: `5 of ${r.length}`, rows: r.slice(0, 5).map((x) => leadRow(x)), footer: { label: `View all ${r.length} in Leads`, act: { k: 'filter', status: s } } });
           finish(m, [{ label: `Leads · Status = ${s}`, act: { k: 'filter', status: s } }, ' · newest first · archived not included'], ['Only mine', 'Export to Excel', 'Assign them']);
         });
       });
@@ -284,11 +359,14 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
     overdue() {
       respond(['Looking through your follow-ups'], (m) => {
         const r = overdueList(D.current.fu);
-        if (!r.length) { stream(m, ['Nothing is overdue — every follow-up is on time.'], () => finish(m, null, ['Summary for today'])); return; }
+        if (!r.length) {
+          stream(m, ['Nothing is overdue — every follow-up is on time.'], () => { addBlock(m, { id: uid('b'), t: 'nil', title: 'No overdue follow-ups', text: 'Every follow-up is on time.', icon: 'clock' }); finish(m, null, ['Summary for today']); });
+          return;
+        }
         const o = r[0];
         stream(m, [{ b: `${r.length} follow-up${r.length > 1 ? 's' : ''}` }, ` ${r.length > 1 ? 'are' : 'is'} past ${r.length > 1 ? 'their' : 'its'} date. ${o.row.name.split(' ')[0]} is the oldest — ${daysLate(o.iso)} day${daysLate(o.iso) > 1 ? 's' : ''}.`], () => {
-          addBlock(m, { id: uid('b'), t: 'mini', title: 'Overdue follow-ups', small: r.length > 5 ? `5 of ${r.length}` : String(r.length), head: ['Lead', 'Due', 'Assigned to'],
-            rows: r.slice(0, 5).map((x) => ({ key: x.row.id, cells: [x.row.name, { late: fmtDate(x.iso) }, ownerOf(x.row) || 'Unassigned'], act: { k: 'open', id: x.row.id } as Action })), footer: { label: 'Open Follow-ups →', act: { k: 'go', path: 'leads/follow-ups' } } });
+          addBlock(m, { id: uid('b'), t: 'list', icon: 'clock', title: 'Overdue follow-ups', count: r.length > 5 ? `5 of ${r.length}` : String(r.length),
+            rows: r.slice(0, 5).map((x) => ({ key: x.row.id, name: x.row.name, sub: `Assigned to ${ownerOf(x.row) || 'no one yet'}`, right: { late: fmtDate(x.iso) }, act: { k: 'open', id: x.row.id } as Action })), footer: { label: 'Open Follow-ups', act: { k: 'go', path: 'leads/follow-ups' } } });
           finish(m, [{ label: 'Follow-ups', act: { k: 'go', path: 'leads/follow-ups' } }, ` · due before ${fmtDate(today())} · not resolved`], [`Open ${o.row.name}`, 'Show qualified leads']);
         });
       });
@@ -300,31 +378,122 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
         stream(m, [mine.length ? `${mine.length} of them are yours.` : `None of the Qualified leads are assigned to you — most are with ${by.slice(0, 2).map((x) => `${x[0]} (${x[1]})`).join(' and ')}.`], () => finish(m, [`Leads · Status = Qualified · Assigned to = ${me}`], ['Assign them', 'Show qualified leads']));
       });
     },
-    exportX() {
-      respond(['Preparing the export'], (m) => stream(m, ["I'll export the Qualified leads. Change anything before you confirm."], () => waitCard(m, 'export', 'Export leads to Excel', [
-        { key: 's', label: 'Status', kind: 'select', options: ['Qualified', 'Contacted', 'All statuses'], value: 'Qualified' }, { key: 'a', label: 'Include archived', kind: 'select', options: ['No', 'Yes'], value: 'No' }])), 'asking');
+    exportX(t = '') {
+      const d = (XT.find((x) => new RegExp(x[0].replace(/s$/, ''), 'i').test(t)) ?? XT[0])[0];
+      respond(['Preparing the sheet'], (m) => stream(m, ["I'll download that table as Excel and CSV — only the columns you see, with your current filters. Pick the table and confirm."], () => waitCard(m, 'export', 'Download table as a sheet', [
+        { key: 's', label: 'Table', kind: 'select', options: XT.map((x) => x[0]), value: d },
+      ])), 'asking');
     },
     addLead() {
-      respond(['Reading your message'], (m) => stream(m, ["Sure — fill what you know. I'll check for duplicates before anything is saved."], () => {
-        addBlock(m, { id: uid('b'), t: 'form', programs: D.current.progs.length ? D.current.progs : ['Travel in Turkey'], state: 'open' });
+      respond(['Reading your message'], (m) => stream(m, ["Fill what you know — I'll check for duplicates first."], () => {
+        addBlock(m, { id: uid('b'), t: 'form', kind: 'lead', title: 'New lead', fields: LEAD_FIELDS(D.current.progs.length ? D.current.progs : ['Travel in Turkey']) });
         setBusy(null);
       }), 'asking');
     },
-    error() {
+    /** Failure cards share one pattern: the head turns red, the result card says what did not happen and offers Retry. */
+    fail(errorText: string, r: ResultData, ms: number, steps?: string[]) {
       setBusy('thinking');
       const mid = uid('m');
-      setMsgs((ms) => [...ms, { id: mid, role: 'tia', phase: 'working', status: 'Thinking…', steps: [], blocks: [] }]);
+      setMsgs((ms2) => [...ms2, { id: mid, role: 'tia', phase: 'working', status: 'Thinking…', steps: [], blocks: [] }]);
       setLiveId(mid);
-      later(() => { setBusy(null); setErrPulse(true); mapMsg(mid, (m) => ({ ...m, phase: 'error', blocks: [{ id: uid('b'), t: 'error', retry: 'Summary for today' }] })); later(() => setErrPulse(false), 3000); }, 1400);
+      const end = () => { setBusy(null); setErrPulse(true); mapMsg(mid, (m) => ({ ...m, phase: 'error', errorText, blocks: [{ id: uid('b'), t: 'result', r }] })); later(() => setErrPulse(false), 3000); };
+      if (!steps) { later(end, ms); return; }
+      let i = 0;
+      later(() => setBusy('searching'), 500);
+      const nx = () => { if (i < steps.length) { mapMsg(mid, (m) => ({ ...m, status: `${steps[i]}…` })); i += 1; later(nx, i < steps.length ? 650 : ms); } else end(); };
+      nx();
+    },
+    error() { R.fail('Something went wrong', { tone: 'err', kind: 'error', title: 'Something went wrong', sub: 'Nothing was changed.', name: 'Leads', meta: "Couldn't reach your leads right now.", icon: 'user', retry: 'Summary for today' }, 1400); },
+    stepFail() {
+      R.fail('Stopped at “Looking through your follow-ups”', { tone: 'err', kind: 'step', title: "A step didn't finish", sub: 'Nothing was changed.', name: 'Looking through your follow-ups', meta: 'Step 3 of 3 · the tool did not respond', icon: 'clock', retry: 'Summary for today' }, 1000,
+        ['Checking your notes', 'Looking through your leads', 'Looking through your follow-ups']);
+    },
+    offline(t: string) { R.fail("You're offline", { tone: 'err', kind: 'net', title: "Can't reach Tia right now", sub: 'Check your connection — nothing was sent or changed.', name: 'Connection lost', meta: 'Tia needs a connection to read your data.', icon: 'warn', retry: t || 'Summary for today' }, 900); },
+    noAccess() {
+      respond(['Checking what you can see'], (m) => stream(m, ["That one isn't something I can open for you."], () => {
+        result(m, { tone: 'lock', kind: 'perm', title: 'No access', sub: 'Tia only reads your own records. This is outside them.', name: 'Your records only', meta: 'Ask an admin if you need wider access.', icon: 'user' });
+        finish(m, null, ['Summary for today', 'Show qualified leads']);
+      }), 'asking');
+    },
+    noSub() {
+      respond(['Looking for the application'], (m) => stream(m, ["There's no application open to read."], () => {
+        addBlock(m, { id: uid('b'), t: 'nil', title: 'No application in context', text: 'Open a participant first, then ask about their answers.', icon: 'user' });
+        finish(m, null, ['Summary for today']);
+      }), 'asking');
+    },
+    notSure() {
+      respond(['Reading your message', 'Checking the answer'], (m) => stream(m, ["I couldn't confirm that from the data I retrieved — can you rephrase or narrow it?"], () => {
+        addBlock(m, { id: uid('b'), t: 'unsure' });
+        finish(m, null, ['Summary for today', 'Show qualified leads', 'Overdue follow-ups']);
+      }), 'asking');
+    },
+    items(k: 'programs' | 'members' | 'hosts' | 'statuses' | 'products') {
+      const d = D.current;
+      const fx = (x: unknown) => ((x as Fix | undefined)?.rows ?? []);
+      const L = ((): { ic: string; ttl: string; noun: string; rows: [string, string][]; go: string; lbl: string } => {
+        if (k === 'programs') {
+          const ex = ((progQ.data ?? []) as unknown as { name: string }[]).map((p): [string, string] => [p.name, 'Cultural Exchange']);
+          const sa = ((saQ.data as unknown as { rows?: { cells: { a?: string }[] }[] } | undefined)?.rows ?? []).map((r): [string, string] => [r.cells[0]?.a ?? '', 'Study Abroad']).filter((x) => x[0]);
+          return { ic: 'cal', ttl: 'Programs', noun: 'programs', rows: [...ex, ...sa], go: 'programs', lbl: 'View all in Programs' };
+        }
+        if (k === 'members') return { ic: 'user', ttl: 'Members', noun: 'members', rows: OWNERS.map((o): [string, string] => [o, `${activeLeads(d.leads).filter((r) => ownerOf(r) === o).length} leads assigned`]), go: 'system-users', lbl: 'View all in Users' };
+        if (k === 'hosts') return { ic: 'building', ttl: 'Host companies', noun: 'host companies', rows: fx(hostQ.data).map((r): [string, string] => [String(r.cells[0]?.name ?? ''), [r.cells[6]?.t, r.cells[7]?.t].filter(Boolean).join(', ')]), go: 'host-companies', lbl: 'View all in Host Companies' };
+        if (k === 'statuses') {
+          const c: Record<string, number> = {};
+          fx(d.tasks).forEach((r) => { const s = String(r.cells[4]?.v ?? ''); if (s) c[s] = (c[s] ?? 0) + 1; });
+          return { ic: 'task', ttl: 'Task statuses', noun: 'task statuses', rows: Object.keys(c).map((s): [string, string] => [s, `${c[s]} task${c[s] > 1 ? 's' : ''}`]), go: 'tasks', lbl: 'View all in Tasks' };
+        }
+        return { ic: 'receipt', ttl: 'Products', noun: 'products', rows: fx(prodQ.data).map((r): [string, string] => [String(r.cells[0]?.a ?? ''), `${String(r.cells[0]?.b ?? '').replace('#', '')} · ${r.cells[3]?.t ?? 0} purchases · ${money(parseFloat(String(r.cells[4]?.t ?? '0'))).replace('.00', '')}`]), go: 'accounting', lbl: 'View all in Accounting' };
+      })();
+      respond([`Looking through ${L.noun}`, 'Checking the answer'], (m) => {
+        const n = L.rows.length;
+        if (!n) {
+          stream(m, [`There are no ${L.noun} yet.`], () => { addBlock(m, { id: uid('b'), t: 'nil', title: `No ${L.noun} found`, text: 'Nothing to show here yet.', icon: L.ic }); finish(m, null, ['Summary for today']); });
+          return;
+        }
+        stream(m, [`There ${n === 1 ? 'is' : 'are'} `, { b: `${n} ${n === 1 ? L.noun.replace(/ies$/, 'y').replace(/s$/, '') : L.noun}` }, `${n > 5 ? '. Here are the first 5' : ''}. The full table is on its page.`], () => {
+          addBlock(m, { id: uid('b'), t: 'list', icon: L.ic, title: L.ttl, count: n, rows: L.rows.slice(0, 5).map((x, i) => ({ key: `${i}`, name: x[0], sub: x[1] })), footer: { label: L.lbl, act: { k: 'go', path: L.go } } });
+          finish(m, [{ label: L.ttl, act: { k: 'go', path: L.go } }], ['Summary for today', 'Show qualified leads'], false);
+        });
+      });
+    },
+    search(term: string) {
+      respond(['Looking through your leads'], (m) => {
+        const t = term.toLowerCase();
+        const r = D.current.leads.filter((x) => String(x.name).toLowerCase().includes(t) || String(x.email ?? '').toLowerCase().includes(t)).slice(0, 5);
+        if (!r.length) {
+          stream(m, [`I couldn't find a lead matching “${term}”.`], () => { addBlock(m, { id: uid('b'), t: 'nil', title: 'No leads found', text: `Nothing matches “${term}”. Try a name or an email.`, icon: 'user' }); finish(m, null, ['Show qualified leads', 'Add Lead']); });
+          return;
+        }
+        stream(m, ['Found ', { b: `${r.length} lead${r.length > 1 ? 's' : ''}` }, ` matching “${term}”.`], () => {
+          addBlock(m, { id: uid('b'), t: 'list', icon: 'user', title: 'Leads', count: String(r.length), rows: r.map((x) => leadRow(x)), footer: { label: 'Open Leads', act: { k: 'go', path: 'leads' } } });
+          finish(m, [`Leads · name or email contains “${term}”`], ['Show qualified leads']);
+        });
+      });
+    },
+    notes() {
+      const l = personR.current; if (!l) return;
+      respond(['Reading the notes'], (m) => {
+        const n = D.current.noteCount(l.id);
+        if (!n.length) {
+          stream(m, [{ b: l.name }, ' has no notes yet.'], () => { addBlock(m, { id: uid('b'), t: 'nil', title: 'No notes yet', text: `Nothing has been written about ${l.name.split(' ')[0]} so far.`, icon: 'task' }); finish(m, null, ['Add a note', 'Summarize this lead']); });
+          return;
+        }
+        stream(m, [{ b: l.name }, ' has ', { b: `${n.length} note${n.length > 1 ? 's' : ''}` }, '.'], () => {
+          addBlock(m, { id: uid('b'), t: 'list', icon: 'task', title: 'Notes', count: n.length, rows: n.slice(0, 3).map((x, i) => ({ key: `${i}`, name: x.t, sub: `${x.by} · ${x.at}` })) });
+          finish(m, [`${l.name} · notes`], ['Add a note', 'Summarize this lead']);
+        });
+      });
     },
     leadSummary() {
       const l = personR.current; if (!l) return;
       respond(['Reading the lead', 'Checking notes and follow-ups', 'Checking programs'], (m) => {
         const f = nextFollowUp(l, D.current.fu);
+        const n = D.current.noteCount(l.id).length;
         const gaps = [!f && 'No follow-up date', !l.rank && 'No rank', l.age === '' && 'No birth date', l.eng === '' && 'No English level'].filter(Boolean) as string[];
         stream(m, [{ b: l.name }, ' is ', l.status ? { b: l.status } : 'without a status', l.prog.length ? `, interested in ${l.prog.join(', ')}` : '', `, ${l.assigned ? `assigned to ${l.assigned}` : 'not assigned yet'}.${gaps.length ? ' The gaps to act on are below.' : ''}`], () => {
           addBlock(m, { id: uid('b'), t: 'record', title: 'Lead', small: l.code, rows: [['Email', l.email], ['Phone Number', l.phone || '—'], ['Status', l.status || '—'], ['Next follow-up', f ? fmtDate(f) : '—'], ['Assigned to', l.assigned || 'Unassigned'], ['Created', fmtDate(l.created)]], gaps });
-          finish(m, [`${l.name} · lead record, follow-ups`], ['Set a follow-up date', 'Draft a follow-up', 'Add a note']);
+          finish(m, [`${l.name} · lead record, notes (${n}), follow-ups`], ['Set a follow-up date', 'Draft a follow-up', 'Add a note']);
         });
       });
     },
@@ -364,7 +533,7 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
         const load = OWNERS.map((o): [string, number] => [o, activeLeads(D.current.leads).filter((x) => ownerOf(x) === o).length]).sort((a, b) => a[1] - b[1]);
         const pick = load[0][0];
         stream(m, [`${pick.split(' ')[0]} has the lightest load (${load[0][1]} active leads), so I'd assign them to ${pick.split(' ')[0]}.`], () => waitCard(m, 'assign', `Assign ${r.length} lead${r.length > 1 ? 's' : ''}`,
-          [{ key: 'o', label: 'Assigned to', kind: 'select', options: OWNERS, value: pick, menuField: 'Assigned to' }], `${r.slice(0, 6).map((x) => x.name).join(', ')}${r.length > 6 ? ` and ${r.length - 6} more` : ''}`));
+          [{ key: 'o', label: 'Assigned to', kind: 'select', options: OWNERS, value: pick, menuField: 'Assigned to' }], { text: `${r.slice(0, 6).map((x) => x.name).join(', ')}${r.length > 6 ? ` and ${r.length - 6} more` : ''}` }));
       }, 'asking');
     },
     assignFiltered() {
@@ -373,6 +542,35 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
       D.current.selection = ids;
       if (D.current.route !== 'leads') { go('leads'); later(() => R.assign(), 700); } else R.assign();
     },
+    open(path: string, label: string) {
+      respond([`Opening ${label}`], (m) => {
+        go(path);
+        stream(m, ['Opened ', { b: label }, ' for you.'], () => { window.setTimeout(() => touch(tableCard() ?? pageCard()), 700); finish(m, null, null); });
+      }, 'asking');
+    },
+    /** "Add …": the question sheet first (when the flow has questions), then the form, the confirm card and the result card. */
+    flow(kind: FlowKind) {
+      const d = FL[kind];
+      respond(d.steps, (m) => stream(m, [d.intro], () => {
+        const c = flowCtx();
+        const form = (mid: string, pre: FlowValues) => {
+          addBlock(mid, { id: uid('b'), t: 'form', kind, title: d.title, fields: flowFields(kind, flowCtx(), pre) });
+          setBusy(null);
+        };
+        const qs = d.ask?.(c);
+        if (!qs?.length) { form(m, {}); return; }
+        setBusy(null);
+        finish(m, null, null);
+        setSheetQ({
+          questions: qs,
+          onDone: (ans) => respond(['Preparing the form'], (m2) => stream(m2, ["Got it — here's the form with your answers filled in. Complete the rest."], () => form(m2, d.pre?.(ans) ?? {})), 'asking'),
+          onCancel: () => respond(['Reading your message'], (m2) => stream(m2, ['No problem.'], () => {
+            result(m2, { tone: 'cancel', kind, title: 'Cancelled', sub: 'Nothing was changed.', name: d.title, meta: 'No record was created', icon: CK[kind].ic });
+            finish(m2, null, ['Summary for today', d.title.replace('New ', 'Add ')]);
+          }), 'asking'),
+        });
+      }), 'asking');
+    },
   };
 
   const run = (text: string) => {
@@ -380,21 +578,41 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
     if (!openR.current) openTia();
     addUser(text);
     const t = text.toLowerCase(), n = D.current.selection.length, l = personR.current;
+    if (navigator.onLine === false || /offline|network|time ?out|timed out|connection/.test(t)) return R.offline(text);
+    if (/tool (fail|error)|step (fail|error)|stopped at/.test(t)) return R.stepFail();
     if (/error|fail/.test(t)) return R.error();
+    if (/answers?\b/.test(t) && /program|application|submission|show|their/.test(t)) return R.noSub();
+    if (/commissions?|payroll|salary|salaries|all agencies|other users|billing|subscription/.test(t)) return R.noAccess();
+    if (!/\b(add|new|create|schedule|set up)\b/.test(t)) {
+      if (/\bprograms?\b/.test(t) && /\b(show|list|what|which|how many|see|all)\b/.test(t)) return R.items('programs');
+      if (/\b(members?|team|users?)\b/.test(t) && /\b(show|list|what|which|how many|see|who|all)\b/.test(t)) return R.items('members');
+      if (/\bhosts?\b|host compan/.test(t)) return R.items('hosts');
+      if (/task status|statuses/.test(t)) return R.items('statuses');
+      if (/\bproducts?\b/.test(t)) return R.items('products');
+    }
     if (n && /summarize these/.test(t)) return R.selSummary();
     if (n && /assign/.test(t)) return R.assign();
     if (l && /this lead/.test(t)) return R.leadSummary();
     if (l && /draft|follow-up message|formal|shorter/.test(t)) return R.draft(/formal/.test(t) ? 'formal' : /shorter/.test(t) ? 'short' : '');
+    if (l && /\b(show|see|list|what|any|read)\b.*\bnotes?\b|^notes?\??$/.test(t)) return R.notes();
     if (l && /note/.test(t)) return R.note();
     if (l && /follow-up date|follow up date|set a follow/.test(t)) return R.setFu();
+    const flw = ([['participant', /participant/], ['appointment', /appointment/], ['task', /\btasks?\b/], ['reminder', /reminder/], ['placement', /placement/], ['invoice', /invoice/]] as [FlowKind, RegExp][]).find((x) => x[1].test(t));
+    if (flw && /\b(add|new|create|schedule|set up|help me)\b/.test(t)) return R.flow(flw[0]);
+    if (flw && flw[0] !== 'appointment' && /\b(show|open|view|list|go to|see)\b/.test(t)) {
+      const M: Record<string, [string, string]> = { participant: ['all-participants', 'Participants'], task: ['tasks', 'Tasks'], reminder: ['reminders', 'Reminders'], placement: ['all-placements', 'Placements'], invoice: ['accounting', 'Invoices'] };
+      return R.open(M[flw[0]][0], M[flw[0]][1]);
+    }
     if (/summary|today|my day/.test(t)) return R.summary();
     if (/overdue/.test(t)) return R.overdue();
     if (/qualified|show.*lead|all leads/.test(t)) return R.list('Qualified');
     if (/contacted/.test(t)) return R.list('Contacted');
     if (/add lead|new lead|create lead/.test(t)) return R.addLead();
     if (/only mine/.test(t)) return R.mine();
-    if (/export/.test(t)) return R.exportX();
+    if (/export|download|spreadsheet|\bsheet\b|excel|csv|xlsx/i.test(t)) return R.exportX(t);
     if (/assign them/.test(t)) return R.assignFiltered();
+    const fm = /^(?:find|search)\s+(?:for\s+)?(?:a\s+)?(?:lead\s+)?(.{2,})$/.exec(text.trim().toLowerCase());
+    if (fm) return R.search(fm[1].replace(/[?.!]+$/, ''));
     const om = /^open (.+)$/.exec(t);
     if (om) {
       const nm = om[1].trim();
@@ -403,43 +621,65 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
       const f = D.current.fu.find((r) => r.name.toLowerCase() === nm); // **[OUT OF SCOPE – suggestion]** the sample follow-ups belong to people who are not in the 25 sample leads
       if (f) return R.openLead(f.id, f.name, isoFromText(f.fdate));
     }
-    if (/add task|add invoice/.test(t)) return R.say('I can do that in the full product. In this prototype, try a lead flow:', ['Add Lead', 'Show qualified leads']);
-    return R.say('I can help with your leads, follow-ups, notes and tasks. Here are a few things to try:', ['Summary for today', 'Show qualified leads', 'Add Lead']);
+    if (AR.test(text)) return R.say('أقدر أساعدك في العملاء والمشاركين والمواعيد والمهام والتذكيرات. جرّب واحد من دول:', ['Summary for today', 'Add Lead', 'Add Task']);
+    if (/\?\s*$|^(how|what|which|who|when|why|where|is|are|do|does|can|could|show|list|find|give|tell)\b/.test(t)) return R.notSure();
+    return R.say('I can help with leads, participants, appointments, tasks, reminders, placements and invoices. Here are a few things to try:', ['Summary for today', 'Add Lead', 'Add Task', 'Add Appointment']);
   };
   const runR = useRef(run); runR.current = run;
 
   /* ---------------- forms and confirmations */
-  const validateLead = (v: Record<string, string>) => {
-    const er: Record<string, string> = {};
+  const validateLead = (v: TiaValues) => {
+    const er: TiaErrors = {};
     if (!v.n.trim()) er.n = 'Enter the full name';
     const e = emailError(v.e.trim().toLowerCase());
     if (e) er.e = e;
     return er;
   };
-  const submitLead = (bid: string, v: Record<string, string>) => {
-    const n = v.n.trim(), e = v.e.trim().toLowerCase(), p = v.p.trim(), g = v.g;
-    const last = [...msgsR.current].reverse().find((m) => m.role === 'tia' && m.blocks.some((b) => b.id === bid));
-    if (!last) return;
-    patchBlock(last.id, bid, { state: 'sent', sent: `${n} · ${e}` } as Partial<Block>);
-    const digits = p.replace(/\D/g, '').slice(-9);
-    const dup = D.current.leads.find((l) => l.email === e || (digits && phoneOf(l).replace(/\D/g, '').endsWith(digits)));
-    respond(['Checking for duplicates'], (m) => stream(m, dup ? ['Heads up — ', { b: `${dup.name} (${dup.code})` }, ` already has this ${dup.email === e ? 'email' : 'phone number'}. Create anyway?`] : ['No duplicates found. Please review — nothing changes until you confirm.'], () => {
-      if (dup) addBlock(m, { id: uid('b'), t: 'mini', title: 'Possible duplicate', small: '1', head: ['Lead', 'Status', 'Assigned to'], rows: [row(dup)] });
-      waitCard(m, 'lead', `Create lead — ${n}`, [
-        { key: 'n', label: 'Full name', required: true, maxLength: 80, value: n }, { key: 'e', label: 'Email', required: true, maxLength: 80, value: e }, { key: 'p', label: 'Phone Number', value: p },
-        { key: 'g', label: 'Programs', kind: 'select', options: D.current.progs, value: g, menuField: 'Programs' }]);
-    }), 'asking');
+  const validateForm = (b: Extract<Block, { t: 'form' }>, v: TiaValues) => (b.kind === 'lead' ? validateLead(v) : checkFlow(b.kind, v));
+  const trimmed = (v: TiaValues): FlowValues => Object.fromEntries(Object.entries(v).map(([k, x]) => [k, x.trim()]));
+  const submitForm = (mid: string, bid: string, raw: TiaValues) => {
+    const msg = msgsR.current.find((m) => m.id === mid && m.role === 'tia') as TiaMsg | undefined;
+    const b = msg?.blocks.find((x) => x.id === bid);
+    if (!b || b.t !== 'form') return;
+    replaceBlock(mid, bid, null);
+    const v = trimmed(raw);
+    if (b.kind === 'lead') {
+      const n = v.n, e = v.e.toLowerCase(), p = v.p, g = v.g;
+      const digits = p.replace(/\D/g, '').slice(-9);
+      const dup = D.current.leads.find((l) => l.email === e || (digits && phoneOf(l).replace(/\D/g, '').endsWith(digits)));
+      respond(['Checking for duplicates'], (m) => stream(m, dup ? ['Heads up — ', { b: `${dup.name} (${dup.code})` }, ` already has this ${dup.email === e ? 'email' : 'phone number'}. Create anyway?`] : ['No duplicates found. Review and confirm.'], () => {
+        if (dup) addBlock(m, { id: uid('b'), t: 'list', icon: 'user', title: 'Possible duplicate', count: '1', rows: [leadRow(dup)] });
+        waitCard(m, 'lead', `Create lead — ${n}`, [
+          { key: 'n', label: 'Full name', required: true, maxLength: 80, value: n }, { key: 'e', label: 'Email', required: true, maxLength: 80, value: e }, { key: 'p', label: 'Phone Number', value: p },
+          { key: 'g', label: 'Programs', kind: 'select', options: D.current.progs, value: g, menuField: 'Programs' }]);
+      }), 'asking');
+      return;
+    }
+    const kind = b.kind, c = flowCtx();
+    respond(['Checking the details'], (m) => stream(m, FL[kind].say(v, c), () => waitCard(m, 'gen', FL[kind].conf(v), flowFields(kind, c, v), kind === 'invoice' ? { total: true } : undefined, kind)), 'asking');
   };
-  const doing = (mid: string, bid: string, fn: () => void) => { patchBlock(mid, bid, { state: 'saving' } as Partial<Block>); setBusy('doing'); later(() => { setBusy(null); fn(); }, 900); };
-  const done = (mid: string, bid: string, info: Omit<DoneInfo, 'undo'> & { undo?: () => void }) => {
-    patchBlock(mid, bid, { state: 'done', done: { ...info, undo: info.undo ? () => { info.undo!(); patchBlock(mid, bid, { state: 'undone' } as Partial<Block>); } : undefined } } as Partial<Block>);
-    celebrate(mid);
+  const doing = (mid: string, bid: string, fn: () => void | Promise<void>) => { patchBlock(mid, bid, { saving: true } as Partial<Block>); setBusy('doing'); later(() => { setBusy(null); void fn(); }, 900); };
+  /** The confirm card turns into the "created" result card; Undo puts everything back. */
+  const done = (mid: string, bid: string, kind: string, o: { name: string; meta?: string; chips?: string[]; open?: Action; dl?: string }, undo?: () => void) => {
+    const k = CK[kind];
+    const base: ResultData = { tone: 'ok', kind, title: k.ttl, sub: k.sub, name: o.name, meta: o.meta, person: k.person, icon: k.ic };
+    if (undo) undos.current.set(bid, { fn: undo, base });
+    result(mid, { ...base, chips: o.chips, open: o.open, dl: o.dl, undoable: !!undo, burst: true }, bid);
   };
-  const confirm = (mid: string, bid: string, kind: ConfirmKind, v: Record<string, string>) => {
-    const p = personR.current;
-    if (kind === 'lead') {
+  const undo = (mid: string, bid: string) => {
+    const u = undos.current.get(bid); if (!u) return;
+    u.fn(); undos.current.delete(bid);
+    result(mid, { ...u.base, tone: 'undo', title: 'Undone', sub: 'Change reverted — nothing was kept.' }, bid);
+  };
+  const failCard = (mid: string, bid: string, r: ResultData) => { result(mid, r, bid); };
+  const confirm = (mid: string, b: Extract<Block, { t: 'confirm' }>, v: TiaValues): TiaErrors | void => {
+    const bid = b.id, p = personR.current;
+    if (b.kind === 'lead') {
       const name = (v.n ?? '').trim(), email = (v.e ?? '').trim();
-      if (!name || !EMAIL_RE.test(email)) { toast('Enter a full name and a valid email'); return; }
+      const er: TiaErrors = {};
+      if (!name) er.n = 'Enter the full name';
+      if (!EMAIL_RE.test(email)) er.e = emailError(email.toLowerCase());
+      if (Object.keys(er).length) { toast('Enter a full name and a valid email'); return er; }
       doing(mid, bid, () => {
         const i = D.current.leads.length;
         const l = {
@@ -449,44 +689,89 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
         writeLeads((r) => [l, ...r]);
         setStatusFilter(null);
         goLeads(() => { touch(tableCard()); flashRows([l.id]); });
-        done(mid, bid, { text: `Lead created · ${l.code}`, link: { label: 'Open', act: { k: 'open', id: l.id } }, undo: () => writeLeads((r) => r.filter((x) => x.id !== l.id)) });
+        done(mid, bid, 'lead', { name: l.name, meta: `${l.email} · ${l.code}`, chips: [v.g, 'New lead'].filter(Boolean), open: { k: 'open', id: l.id } }, () => writeLeads((r) => r.filter((x) => x.id !== l.id)));
       });
-    } else if (kind === 'note' && p) {
+    } else if (b.kind === 'note' && p) {
       const t = (v.t ?? '').trim();
-      if (!t) { toast('Write the note first'); return; }
+      if (!t) { toast('Write the note first'); return { t: 'Write the note first' }; }
       doing(mid, bid, () => {
         const stamp = { on: today(), by: D.current.me, at: fmtDate(today()) };
         const before = p.fromLead ? D.current.leads.find((x) => x.id === p.id) : D.current.fu.find((x) => x.id === p.id);
         if (p.fromLead) writeLeads((r) => r.map((x) => (x.id === p.id ? { ...x, ln: x.ln + 1, lnLatest: stamp } : x)));
         else writeFu((r) => r.map((x) => (x.id === p.id ? { ...x, ln: x.ln + 1, lnLatest: { at: stamp.at, by: stamp.by } } : x)));
         window.setTimeout(() => touch(pageCard()), 50);
-        done(mid, bid, { text: 'Note added', undo: () => { if (p.fromLead) writeLeads((r) => r.map((x) => (x.id === p.id ? (before as LeadRow) : x))); else writeFu((r) => r.map((x) => (x.id === p.id ? (before as FollowRow) : x))); } });
+        done(mid, bid, 'note', { name: t.length > 70 ? `${t.slice(0, 68)}…` : t, meta: `Note on ${p.name}`, chips: ['Note added'], open: { k: 'open', id: p.id } },
+          () => { if (p.fromLead) writeLeads((r) => r.map((x) => (x.id === p.id ? (before as LeadRow) : x))); else writeFu((r) => r.map((x) => (x.id === p.id ? (before as FollowRow) : x))); });
       });
-    } else if (kind === 'fu' && p) {
+    } else if (b.kind === 'fu' && p) {
       const d = v.d, ch = v.c;
-      if (!d || d < today()) { toast('Pick today or a later date'); return; }
+      if (!d || d < today()) { toast('Pick today or a later date'); return { d: 'Pick today or a later date' }; }
       doing(mid, bid, () => {
         const src = D.current.fu.find((x) => x.id === p.id);
         const f = { ...(src ?? {}), id: `FUT${Date.now().toString(36)}`, name: p.name, code: p.code, email: p.email, phone: p.phone, assigned: p.assigned, program: p.prog[0] ?? '', lstatus: p.status, ln: 1, lnLatest: { at: fmtDate(today()), by: D.current.me }, fst: d === today() ? 'Due today' : 'Upcoming', mn: 0, src: src?.src ?? '', rank: p.rank, labels: [], created: fmtDate(p.created), upd: fmtDate(today()), fdate: fmtDate(d), channel: ch, lnFollow: { kind: d === today() ? 'today' : 'upcoming', date: fmtDate(d) } } as unknown as FollowRow;
         writeFu((r) => [f, ...r]);
         window.setTimeout(() => touch(pageCard()), 50);
-        done(mid, bid, { text: `Follow-up set for ${fmtDate(d)} · ${ch}`, undo: () => writeFu((r) => r.filter((x) => x.id !== f.id)) });
+        done(mid, bid, 'fu', { name: `Follow-up · ${fmtDate(d)}`, meta: `With ${p.name}`, chips: [ch], open: { k: 'open', id: p.id } }, () => writeFu((r) => r.filter((x) => x.id !== f.id)));
       });
-    } else if (kind === 'assign') {
+    } else if (b.kind === 'assign') {
       const o = v.o, ids = [...D.current.selection];
       doing(mid, bid, () => {
         const before = new Map(D.current.leads.filter((r) => ids.includes(r.id)).map((r) => [r.id, r.assigned]));
+        const names = D.current.leads.filter((r) => before.has(r.id)).map((r) => r.name);
         writeLeads((r) => r.map((x) => (before.has(x.id) ? { ...x, assigned: o } : x)));
         setLeadsTable({ selection: [] });
         goLeads(() => { touch(tableCard()); flashRows(ids); });
-        done(mid, bid, { text: `${before.size} lead${before.size > 1 ? 's' : ''} assigned to ${o}`, undo: () => writeLeads((r) => r.map((x) => (before.has(x.id) ? { ...x, assigned: before.get(x.id) ?? '' } : x))) });
+        done(mid, bid, 'assign', { name: `${before.size} lead${before.size > 1 ? 's' : ''} assigned`, meta: `Owner: ${o}`, chips: [...names.slice(0, 3), ...(names.length > 3 ? [`+${names.length - 3} more`] : [])] },
+          () => writeLeads((r) => r.map((x) => (before.has(x.id) ? { ...x, assigned: before.get(x.id) ?? '' } : x))));
       });
-    } else if (kind === 'export') {
-      const s = v.s;
-      doing(mid, bid, () => done(mid, bid, { text: `Export ready · ${s.replace(/ /g, '_')}_leads.xlsx (sample)` }));
+    } else if (b.kind === 'export') {
+      const s = v.s, t = XT.find((x) => x[0] === s) ?? XT[0];
+      doing(mid, bid, () => {
+        const same = D.current.route === t[1];
+        if (!same) go(t[1]);
+        window.setTimeout(() => dlTable(t[0], (d) => {
+          if (!d) { failCard(mid, bid, { tone: 'err', kind: 'error', title: 'Something went wrong', sub: 'Nothing was downloaded.', name: s, meta: "Couldn't read this table.", icon: 'download', retry: 'Download a table' }); return; }
+          done(mid, bid, 'export', { name: d.base, meta: `${d.rows.length} rows · ${d.cols.length} columns · .xlsx + .csv`, chips: [s, 'Excel', 'CSV', ...d.flt.slice(0, 3)], open: { k: 'go', path: t[1] }, dl: t[1] });
+        }), same ? 400 : 900);
+      });
+    } else if (b.kind === 'gen' && b.flow) {
+      const kind = b.flow, vv = trimmed(v), c = flowCtx();
+      const er = checkFlow(kind, vv);
+      if (Object.keys(er).length) { toast('Check the highlighted fields'); return er; }
+      const failGen = () => failCard(mid, bid, { tone: 'err', kind: 'error', title: 'Something went wrong', sub: 'Nothing was saved.', name: FL[kind].title, meta: "Couldn't reach this table.", icon: CK[kind].ic, retry: FL[kind].title.replace('New ', 'Add ') });
+      doing(mid, bid, async () => {
+       try {
+        let made: NewRow | null = null, undoFn: (() => void) | undefined, go1: string | undefined, flash: string | undefined, openA: Action | undefined;
+        if (kind === 'task') { const r = await addRow('tasks', (f) => taskRow(f, vv, D.current.me)); if (r) { made = r.made; undoFn = r.undo; flash = r.made.row.id; } }
+        else if (kind === 'reminder') { const r = await addRow('reminders__all-reminders', (f) => reminderRow(f, vv)); if (r) { made = r.made; undoFn = r.undo; } }
+        else if (kind === 'placement') { const r = await addRow('all-placements', (f) => placementRow(f, vv)); if (r) { made = r.made; undoFn = r.undo; } }
+        else if (kind === 'invoice') { invN.current += 1; const t = FL.invoice.total!(vv, c); const r = await addRow('accounting__invoices', (f) => invoiceRow(f, vv, t, 700 + invN.current - 1)); if (r) { made = r.made; undoFn = r.undo; } }
+        else if (kind === 'participant') {
+          const r = await addRow(`ce-all-participants__${slugOf(vv.prog)}`, (f) => participantRow(f, vv, f.rows.length));
+          if (r) { made = r.made; undoFn = r.undo; setCeProgram(vv.prog); flash = r.made.row.id; }
+        }
+        /* appointments have no table in the app yet: the card is shown, nothing is stored */
+        if (kind === 'appointment') { const l = D.current.leads.find((x) => x.name === vv.who); if (l) openA = { k: 'open', id: l.id }; go1 = l ? `lead/${l.id}` : undefined; }
+        else if (!made) { failGen(); return; }
+        else { go1 = FL[kind].go; openA = { k: 'go', path: go1 }; }
+        if (kind === 'reminder') wantTab('reminders', 'All reminders');
+        if (go1) { go(go1); window.setTimeout(() => { if (flash) flashRows([flash]); touch(tableCard() ?? pageCard()); }, 700); }
+        const o = flowCard(kind, vv, c, made?.code ?? '');
+        done(mid, bid, kind, { ...o, open: openA }, undoFn);
+       } catch { failGen(); }
+      });
     }
   };
-  const cancel = (mid: string, bid: string) => patchBlock(mid, bid, { state: 'cancelled' } as Partial<Block>);
+  const cancel = (mid: string, b: Extract<Block, { t: 'confirm' }>) => {
+    const ck = CK[b.flow ?? b.kind] ?? CK.note;
+    result(mid, { tone: 'cancel', kind: b.flow ?? b.kind, title: 'Cancelled', sub: 'Nothing was changed.', name: b.name || b.title, meta: b.name ? b.title : 'No change was made', icon: ck.ic, person: ck.person }, b.id);
+  };
+  const download = (route: string) => {
+    const t = XT.find((x) => x[1] === route) ?? XT[0];
+    const go2 = () => dlTable(t[0], (d) => hintR.current(d ? 'Downloaded again' : "Couldn't read this table"));
+    if (D.current.route === t[1]) go2(); else { go(t[1]); window.setTimeout(go2, 900); }
+  };
+  const feedback = (mid: string, bid: string, v: 'up' | 'down' | null) => patchBlock(mid, bid, { feedback: v } as Partial<Block>);
 
   /* ---------------- open / close / new chat */
   const [peekGone, setPeekGone] = useState(false);
@@ -499,10 +784,11 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
   function closeTia() {
     if (!openR.current) return;
     setOpen(false);
+    setSheetQ(null);
     stop(true); releaseTiaEngine(); setLiveId(null); endCap(true); if (drec.current) dictEnd(); try { speechSynthesis.cancel(); } catch { /* none */ }
     (document.querySelector('[data-act=askTia]') as HTMLElement | null)?.focus();
   }
-  const newChat = () => { stop(true); setMsgs(() => []); setLiveId(null); setView('empty'); };
+  const newChat = () => { setSheetQ(null); stop(true); setMsgs(() => []); setLiveId(null); setView('empty'); };
   const toggle = () => (openR.current ? closeTia() : openTia());
 
   /* ---------------- "Hey Tia" + dictation */
@@ -512,13 +798,13 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
   const drec = useRef<SR | null>(null);
   const dStream = useRef<MediaStream | null>(null), dAc = useRef<AudioContext | null>(null), dRaf = useRef(0);
   const stopRec = () => { const r = rec.current; rec.current = null; if (r) { r.onend = r.onerror = r.onresult = null; try { r.abort(); } catch { /* idle */ } } };
-  function endCap(cancel?: boolean) {
+  function endCap(cancelIt?: boolean) {
     window.clearTimeout(silT.current);
     if (mode.current !== 'cap') return;
     mode.current = 'wake'; wakeFrom.current = curFull.current.length;
     const cmd = lastCmd.current; lastCmd.current = '';
     setDraft('');
-    if (cancel || !cmd) { voiceTurn.current = false; glow.off(); return; }
+    if (cancelIt || !cmd) { voiceTurn.current = false; glow.off(); return; }
     glow.on('reply'); runR.current(cmd);
     window.setTimeout(() => { if (!busyR.current && mode.current !== 'cap') { voiceTurn.current = false; glow.off(); } }, 1500);
   }
@@ -545,28 +831,44 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
     }
   };
   const capStart = useRef(0);
-  const micUI = () => { /* header + button read `mic` from state */ };
   const listen = () => {
     if (!SRC || rec.current || !micR.current) return;
     const r = new SRC();
     r.continuous = true; r.interimResults = true; r.lang = 'en-US';
     r.onresult = (e) => { curFull.current = [...Array.from(e.results)].map((x) => x[0].transcript).join(' ').replace(/\s+/g, ' ').trim(); glow.pulse(0.6); feed(); };
-    r.onerror = (e) => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { setMicS(false); stopRec(); glow.untap(); endCap(true); glow.off(); toast('Microphone is blocked. Allow it in the browser to use “Hey Tia”'); } };
+    r.onerror = (e) => {
+      if (e.error === 'network') toast('Voice needs an internet connection to Google speech');
+      else if (e.error === 'audio-capture') toast('No microphone found');
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { setMicS(false); stopRec(); glow.untap(); endCap(true); glow.off(); toast('Microphone is blocked. Allow it in the browser to use “Hey Tia”'); }
+    };
     r.onend = () => {
       rec.current = null; wakeFrom.current = 0;
       if (mode.current === 'cap') { capStart.current = 0; endCap(); }
       if (!micR.current) return;
       const now = Date.now(); restarts.current = restarts.current.filter((t) => now - t < 5000); restarts.current.push(now);
-      if (restarts.current.length > 6) { setMicS(false); glow.untap(); micUI(); return; }
+      if (restarts.current.length > 6) { setMicS(false); glow.untap(); toast('Voice stopped — click the mic to turn it back on'); return; }
       window.setTimeout(listen, 300);
     };
     try { r.start(); rec.current = r; } catch { /* already started */ }
   };
+  /** The "I'm listening" tip: the first time voice is on and Tia is open; it waits when she is closed. */
+  const heyTip = () => {
+    let seen = false; try { seen = localStorage.getItem('tiaHeyTip2') === '1'; } catch { /* storage blocked */ }
+    if (seen) return;
+    if (!openR.current) { tipPend.current = true; return; }
+    tipPend.current = false;
+    const mb = document.getElementById('tiaHMenu'), pan = document.getElementById('tiaPan');
+    const ax = mb && pan ? Math.max(14, pan.getBoundingClientRect().right - mb.getBoundingClientRect().right + mb.getBoundingClientRect().width / 2 - 5) : 28;
+    setTip(ax);
+    window.setTimeout(() => setTip(null), 15000);
+  };
+  const dismissTip = () => { setTip(null); try { localStorage.setItem('tiaHeyTip2', '1'); } catch { /* storage blocked */ } };
   const setMic = (on: boolean, quiet?: boolean) => {
     if (on && !SRC && !fake.current) { toast('Voice commands need Chrome or Edge'); return; }
     setMicS(on);
     if (on) { void glow.tap(); listen(); } else { stopRec(); glow.untap(); endCap(true); glow.off(); }
     if (on && !quiet) { glow.on('listen'); window.setTimeout(() => { if (mode.current !== 'cap' && !voiceTurn.current) glow.off(); }, 1600); }
+    if (on && !quiet) heyTip();
     try { localStorage.setItem('tiaMic', on ? '1' : ''); } catch { /* storage blocked */ }
     if (!quiet) { if (openR.current) hintR.current(on ? 'Listening for “Hey Tia”' : 'Voice commands are off'); else toast(on ? 'Listening for “Hey Tia”' : 'Voice commands are off'); }
   };
@@ -609,8 +911,37 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
   }
   const draftR = useRef(draft); draftR.current = draft;
 
+  /* ---------------- Attach PDF */
+  const fUp = () => {
+    const f = pfR.current; if (!f || f.st !== 'up') return;
+    const p = Math.min(100, f.p + 17);
+    if (!f.nofail && /fail|error/i.test(f.name) && p >= 51) { setPf({ ...f, p, st: 'fail', err: 'Upload failed — check your connection and try again' }); return; }
+    if (p >= 100) { setPf({ ...f, p, st: 'ok' }); return; }
+    setPf({ ...f, p });
+    pfT.current = window.setTimeout(fUp, 260);
+  };
+  const onAttach = () => { if (pfR.current?.st === 'up') { toast('Wait for the upload to finish'); return; } fileIn.current?.click(); };
+  const onFile = (f?: File) => {
+    if (!f) return;
+    window.clearTimeout(pfT.current);
+    if (!(/\.pdf$/i.test(f.name) || f.type === 'application/pdf')) { setPf({ name: f.name, size: f.size, st: 'bad', p: 0, err: 'Only PDF files can be attached' }); return; }
+    if (f.size > PDF_MAX) { setPf({ name: f.name, size: f.size, st: 'bad', p: 0, err: `Too large (${fsz(f.size)}) — the limit is 20 MB` }); return; }
+    setPf({ name: f.name, size: f.size, st: 'up', p: 0 });
+    pfT.current = window.setTimeout(fUp, 220);
+  };
+  const dropFile = () => { window.clearTimeout(pfT.current); setPf(null); if (fileIn.current) fileIn.current.value = ''; };
+  const sendFile = (v: string) => {
+    const f = pfR.current; if (!f) return;
+    dropFile();
+    if (!openR.current) openTia();
+    addUser(v, { name: f.name, size: fsz(f.size) });
+    respond(['Reading the PDF'], (m) => stream(m, ['Got ', { b: f.name }, ` (${fsz(f.size)}). Tell me what you'd like me to do with it.`], () => finish(m, null, ['Summary for today'])), 'asking');
+  };
+
   /* the composer's send: typed "Hey Tia, <command>" behaves like the voice command */
   const onSend = (v: string) => {
+    if (pfR.current?.st === 'up') { toast('Wait for the upload to finish'); return; }
+    if (pfR.current?.st === 'ok') { sendFile(v); return; }
     const w = /^(?:hey|hi|ok|okay)[\s,.!:;-]*tia\b[\s,.!:;-]*/i.exec(v);
     if (w) {
       const cmd = v.slice(w[0].length).trim();
@@ -623,14 +954,18 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
   };
 
   /* ---------------- effects */
-  useLayoutEffect(() => { const b = bodyRef.current; if (b) b.scrollTop = b.scrollHeight; }, [msgs, view, open]);
+  useLayoutEffect(() => { const b = bodyRef.current; if (b) b.scrollTop = b.scrollHeight; }, [msgs, view, open, sheetQ]);
   useEffect(() => { if (open && view === 'empty') { const t = window.setTimeout(() => speak('Hey, how can I help you today?'), 300); return () => window.clearTimeout(t); } return undefined; }, [open, view]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (view !== 'settings') setMicSw(mic); }, [view, mic]);
+  /* the "I'm listening" tip waits for Tia to open */
+  useEffect(() => { if (open && tipPend.current && micR.current) { const t = window.setTimeout(heyTip, 600); return () => window.clearTimeout(t); } return undefined; }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!open) setTip(null); }, [open]);
   /* Ctrl/⌘ + J opens Ask Tia (⌘K stays search); Esc closes it */
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (D.current.finder) return;
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'j') { e.preventDefault(); if (!openR.current) openTia(); else composer.current?.focus(); }
-      if (e.key === 'Escape' && openR.current && !document.querySelector('.popover') && !document.querySelector('[role=dialog],.overlay') && !e.defaultPrevented) {
+      if (e.key === 'Escape' && openR.current && !sheetR.current && !document.querySelector('.popover') && !document.querySelector('[role=dialog],.overlay,#tiaM') && !e.defaultPrevented) {
         const a = document.activeElement; const col = document.getElementById('tia');
         if ((col && a && col.contains(a)) || a === document.body) closeTia();
       }
@@ -652,14 +987,29 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
     return () => window.clearTimeout(t);
   }, [!!fuQ.data, peekGone]); // eslint-disable-line react-hooks/exhaustive-deps
   const dismissPeek = () => { try { localStorage.setItem('tiaPeek', today()); } catch { /* storage blocked */ } setPeek(null); setPeekGone(true); };
-  /* mic setting comes back when the browser already allows the microphone */
+  /* "Hey Tia" listens from page load (default on): at once when the browser already allows the microphone, after the first click or key press when it will ask */
   useEffect(() => {
-    if (!SRC) return;
-    try { if (localStorage.getItem('tiaMic') === '1' && navigator.permissions) void navigator.permissions.query({ name: 'microphone' as PermissionName }).then((p) => { if (p.state === 'granted') setMic(true, true); }).catch(() => undefined); } catch { /* none */ }
+    if (!SRC) return undefined;
+    try { if (localStorage.getItem('tiaMic') !== '' && localStorage.getItem('tiaHeyTip2') !== '1') tipPend.current = true; } catch { /* none */ }
+    let off: (() => void) | undefined;
+    try {
+      if (localStorage.getItem('tiaMic') !== '' && navigator.permissions) {
+        const start = () => { if (!micR.current) setMic(true, true); };
+        void navigator.permissions.query({ name: 'microphone' as PermissionName }).then((p) => {
+          if (p.state === 'granted') start();
+          else if (p.state === 'prompt') {
+            const once = () => { window.removeEventListener('pointerdown', once, true); window.removeEventListener('keydown', once, true); start(); };
+            window.addEventListener('pointerdown', once, true); window.addEventListener('keydown', once, true);
+            off = () => { window.removeEventListener('pointerdown', once, true); window.removeEventListener('keydown', once, true); };
+          }
+        }).catch(() => undefined);
+      }
+    } catch { /* none */ }
+    return () => off?.();
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   /* test hook (prototype `window.__TIA`) */
   useEffect(() => {
-    (window as unknown as { __TIA?: unknown }).__TIA = { open: openTia, close: closeTia, run: (t: string) => runR.current(t), hear: (t: string) => { fake.current = true; if (!micR.current) setMic(true, true); curFull.current = `${curFull.current} ${t}`.trim(); glow.pulse(0.8); feed(); }, width: () => wPref };
+    (window as unknown as { __TIA?: unknown }).__TIA = { heard: () => curFull.current, open: openTia, close: closeTia, run: (t: string) => runR.current(t), hear: (t: string) => { fake.current = true; if (!micR.current) setMic(true, true); curFull.current = `${curFull.current} ${t}`.trim(); glow.pulse(0.8); feed(); }, width: () => wPref };
   });
 
   /* selection pill position */
@@ -676,30 +1026,71 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
   }, [sel, open, wPref, route]);
 
   /* ---------------- actions for messages */
-  const A: MessageActions = { act, run, submitLead, confirm, cancel, validateLead };
+  const A: MessageActions = { act, run, submitForm, validateForm, confirm, cancel, undo, download, feedback, sound: sfx, total: (v) => FL.invoice.total!(trimmed(v), flowCtx()) };
   const onWidthChange = (w: number, persist: boolean) => { setWPref(w); if (persist) { try { if (w === TIA_DEFAULT_WIDTH) localStorage.removeItem('tiaW'); else localStorage.setItem('tiaW', String(w)); } catch { /* storage blocked */ } } };
+  const ui = useMemo<TiaUi>(() => ({ hint: (t) => hintR.current(t), sound: sfx, lookAt: setTiaLookAt }), []);
 
   /* ---------------- the column */
   const ctxText = person ? `${person.name} · ${person.code}` : sel ? `${sel} selected lead${sel > 1 ? 's' : ''}` : '';
   const dropCtx = () => { if (person) go('leads'); else setLeadsTable({ selection: [] }); };
-  const back = () => setView(viewR.current === 'kbnew' ? 'kb' : viewR.current === 'kb' ? 'history' : msgsR.current.length ? 'chat' : 'empty');
+  const isSheet = SHEET_VIEWS.includes(view);
+  const back = () => {
+    const v = viewR.current;
+    setKbEd(-1);
+    if (v === 'kb') setView(msgsR.current.length ? 'chat' : 'empty');
+    else if (v === 'settings') setView('history');
+    else if (v === 'history') setView(msgsR.current.length ? 'chat' : 'empty');
+    else setView('kb');
+  };
+  const kb = kbs[kbCur];
+  const headerView = view === 'empty' || view === 'chat' ? 'chat' : view === 'history' ? 'history' : view === 'kb' ? 'kb' : view === 'kbnew' ? 'kbnew' : 'sheet';
+  const headerTitle = view === 'settings' ? 'Settings' : view === 'kbd' ? kb?.name || 'Knowledge Base' : undefined;
+  const flipSetting = (id: 'mic' | 'voice' | 'snd') => {
+    if (id === 'mic') { setMic(!micR.current); window.setTimeout(() => setMicSw(micR.current), 350); return; }
+    if (id === 'voice') { const on = !voiceR.current; setVoice(on); try { speechSynthesis.cancel(); } catch { /* none */ } hintR.current(on ? 'Tia will read her replies aloud' : 'Voice is off'); return; }
+    const on = !sndOn; setSndOn(on);
+    try { localStorage.setItem('tiaSfx', on ? '' : '0'); } catch { /* storage blocked */ }
+    if (on) sfx('tick');
+    hintR.current(on ? 'Sound is on' : 'Sound is off');
+  };
+  const body: ReactNode = view === 'empty' ? <TiaEmptyState chips={chips} onChip={run} onChipHover={setTiaLookAt} listening={mic} />
+    : view === 'chat' ? msgs.map((m) => <TiaMessageView key={m.id} msg={m} A={A} head3d={liveId === m.id} speaking={speakId === m.id} />)
+      : view === 'history' ? <TiaHistoryView chats={CHATS} onSettings={() => setView('settings')} onKnowledgeBase={() => setView('kb')} onNewChat={newChat} onOpenChat={() => setView(msgs.length ? 'chat' : 'empty')} />
+        : view === 'settings' ? <TiaSettingsView items={[
+          { id: 'tiaSMic', label: '“Hey Tia” voice commands', hint: 'Say “Hey Tia” to open and ask', on: micSw, onToggle: () => flipSetting('mic') },
+          { id: 'tiaSVoice', label: 'Read replies aloud', hint: 'Tia speaks her answers', on: voice, onToggle: () => flipSetting('voice') },
+          { id: 'tiaSSnd', label: 'Sound effects', hint: 'Soft sounds for actions', on: sndOn, onToggle: () => flipSetting('snd') }]} />
+          : view === 'kb' ? <TiaKnowledgeBase bases={kbs} onAdd={() => { setKbEd(-1); setView('kbnew'); }} onOpen={(i) => { setKbCur(i); setView('kbd'); }} onEdit={(i) => { setKbEd(i); setKbCur(i); setView('kbnew'); }} onDelete={(i) => setKbs((a) => a.filter((_, k) => k !== i))} />
+            : view === 'kbd' ? (kb ? <TiaKnowledgeBaseDetail kb={kb} onChange={(n) => setKbs((a) => a.map((x, i) => (i === kbCur ? n : x)))} /> : null)
+              : <TiaNewKnowledgeBase kb={kbEd >= 0 ? kbs[kbEd] : undefined} onCancel={() => { const ed = kbEd >= 0; setKbEd(-1); setView(ed ? 'kbd' : 'kb'); }}
+                onSubmit={({ name, desc, active }) => {
+                  if (kbEd >= 0) { setKbs((a) => a.map((x, i) => (i === kbEd ? { ...x, name, desc, active } : x))); setKbEd(-1); setView('kbd'); hintR.current('Knowledge base updated'); return; }
+                  setKbs((a) => [newKb(name, desc, active), ...a]); setKbCur(0); setView('kbd'); sfx('done'); hintR.current('Knowledge base created');
+                }} />;
+  const fileCard = pf ? <TiaFileCard name={pf.name} state={pf.st} progress={pf.p} message={pf.st === 'up' ? `Uploading… ${pf.p}%` : pf.st === 'ok' ? fsz(pf.size) : pf.err ?? ''} onRemove={dropFile}
+    onRetry={() => { setPf({ ...pf, st: 'up', p: 0, nofail: true }); pfT.current = window.setTimeout(fUp, 220); }} /> : undefined;
   const column = (
-    <AskTiaPanel
-      width={wPref} onWidthChange={onWidthChange} busy={!!busy} phase={busy} bodyRef={bodyRef} hint={hint} error={errPulse}
-      header={<TiaHeader view={view === 'chat' || view === 'empty' ? 'chat' : view} micOn={mic} voiceOn={voice}
-        onHistory={() => setView('history')} onBack={back} onMic={() => setMic(!micR.current)} onNewChat={newChat} onClose={closeTia}
-        onVoice={() => { setVoice(!voiceR.current); try { speechSynthesis.cancel(); } catch { /* none */ } hintR.current(!voiceR.current ? 'Tia will read her replies aloud' : "Tia's voice is off"); }} />}
-      footer={<TiaComposer
-        ref={composer} value={draft} onChange={setDraft} onSend={onSend} onStop={() => stop()} busy={!!busy} recording={recording} hints={hints} commands={commands}
-        onMic={() => (drec.current ? dictEnd() : void dictStart())} onAttach={() => toast('Attach PDF — not part of this flow')} onFocusBox={setTiaLookAt} onSound={sfx}
-        context={ctxText ? <TiaContextChip onDrop={dropCtx}>{ctxText}</TiaContextChip> : undefined} />}
-    >
-      {view === 'empty' ? <TiaEmptyState chips={chips} onChip={run} onChipHover={setTiaLookAt} listening={mic} />
-        : view === 'chat' ? msgs.map((m) => <TiaMessageView key={m.id} msg={m} A={A} head3d={liveId === m.id} speaking={speakId === m.id} />)
-          : view === 'history' ? <TiaHistoryView chats={CHATS} onKnowledgeBase={() => setView('kb')} onNewChat={newChat} onOpenChat={() => setView(msgs.length ? 'chat' : 'empty')} />
-            : view === 'kb' ? <TiaKnowledgeBase onAdd={() => setView('kbnew')} />
-              : <TiaNewKnowledgeBase onCancel={() => setView('kb')} onContinue={() => toast('Knowledge base setup is not part of this prototype')} />}
-    </AskTiaPanel>
+    <TiaUiContext.Provider value={ui}>
+      <AskTiaPanel
+        width={wPref} onWidthChange={onWidthChange} busy={!!busy} phase={busy} bodyRef={bodyRef} hint={hint} error={errPulse}
+        viewKey={view} sheet={isSheet} bodyClassName={view === 'kbd' ? 'kbdv' : undefined} onScrim={closeTia}
+        glow={<TiaGlow ref={glowEl} on={glowS.on} fast={glowS.fast} work={!!busy} />}
+        overlayContent={<>
+          {tip !== null ? <TiaHeyTip arrowRight={tip} onDismiss={dismissTip} /> : null}
+          <input ref={fileIn} id="tiaFile" type="file" accept="application/pdf,.pdf" hidden onChange={(e) => onFile(e.target.files?.[0])} />
+        </>}
+        header={<TiaHeader view={headerView} title={headerTitle} onHistory={() => setView('history')} onBack={back} onNewChat={newChat} onClose={closeTia} />}
+        footer={isSheet ? null : <TiaComposer
+          ref={composer} value={draft} onChange={setDraft} onSend={onSend} onStop={() => { stop(); }} busy={!!busy} recording={recording} hints={hints} commands={commands}
+          onMic={() => (drec.current ? dictEnd() : void dictStart())} onAttach={onAttach} onFocusBox={setTiaLookAt} onSound={sfx}
+          file={fileCard} fileReady={pf?.st === 'ok'}
+          sheet={sheetQ ? <TiaAskSheet questions={sheetQ.questions} onAnswer={(a) => { setMsgs((ms) => [...ms, { id: uid('u'), role: 'user', text: a }]); }}
+            onDone={(ans) => { const q = sheetQ; setSheetQ(null); q.onDone(ans); }} onCancel={() => { const q = sheetQ; setSheetQ(null); q.onCancel(); }} /> : undefined}
+          context={ctxText ? <TiaContextChip onDrop={dropCtx}>{ctxText}</TiaContextChip> : undefined} />}
+      >
+        {body}
+      </AskTiaPanel>
+    </TiaUiContext.Provider>
   );
 
   const sound = useSyncExternalStore(subscribeSfx, getSfxOn);
@@ -711,7 +1102,6 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
   return (
     <TiaContext.Provider value={ctx}>
       <ShellSlotsProvider value={slots}>{children}</ShellSlotsProvider>
-      <TiaGlow ref={glowEl} on={glowS.on} fast={glowS.fast} />
       {peek ? <TiaPeek count={peek} onDismiss={dismissPeek} onShow={() => { dismissPeek(); openTia(); runR.current('Overdue follow-ups'); }} /> : null}
       {!open && sel > 0 && pillPos && !finder ? <TiaSelectionPill count={sel} left={pillPos.left} bottom={pillPos.bottom} onAsk={() => { openTia(); newChat(); }} /> : null}
       {toastMsg ? <Toast message={toastMsg} open autoClose onClose={() => setToastMsg(null)} /> : null}

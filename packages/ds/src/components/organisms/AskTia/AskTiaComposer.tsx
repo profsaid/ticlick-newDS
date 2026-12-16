@@ -2,7 +2,7 @@ import { forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useRef, us
 import type { KeyboardEvent, ReactNode } from 'react';
 import { clsx } from 'clsx';
 import './AskTia.css';
-import { TiaIcons as I } from './icons';
+import { TiaIcons as I, TiaVi } from './icons';
 import { reducedMotion } from './tiaKit';
 
 /** Sounds the composer asks for (the app plays them). */
@@ -38,10 +38,21 @@ export interface TiaComposerProps {
   onSound?: (kind: TiaSound) => void;
   /** The context chip above the box (`TiaContextChip`). */
   context?: ReactNode;
+  /** The attached PDF card (`TiaFileCard`) between the context chip and the box. */
+  file?: ReactNode;
+  /** A PDF is attached and uploaded: the box can send without text. */
+  fileReady?: boolean;
+  /** Tia is asking a question: the bottom sheet (`TiaAskSheet`) replaces the box. */
+  sheet?: ReactNode;
   className?: string;
 }
 
 const CMD_IC: Record<string, string> = { Summary: '☀', Show: '≡', Overdue: '⏱', Add: '+', Summarize: '✦', Draft: '✎', Set: '◷', Assign: '⇄' };
+/** v1.9: an icon per command. */
+const CMD_VI: Record<string, string> = {
+  'Add Lead': 'user', 'Add Participant': 'user', 'Add Appointment': 'cal', 'Add Task': 'task', 'Add Reminder': 'bell', 'Add Placement': 'building', 'Add Invoice': 'receipt',
+  'Show qualified leads': 'user', 'Overdue follow-ups': 'clock', 'Download a table': 'download',
+};
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /** The context chip: "Context: <b>Omar Khaled · #9847253</b>" with an x to drop it. */
@@ -59,7 +70,7 @@ export function TiaContextChip({ children, onDrop }: { children: ReactNode; onDr
  * mic ↔ send morph, send fly, empty-send shake, spinning stop button, dictation waveform and the "/" command menu.
  */
 export const TiaComposer = forwardRef<TiaComposerHandle, TiaComposerProps>(function TiaComposer(
-  { value, onChange, onSend, onStop, busy, recording, hints = ['Ask TIA anything…'], commands = [], onMic, onAttach, onFocusBox, onSound, context, className }, ref,
+  { value, onChange, onSend, onStop, busy, recording, hints = ['Ask TIA anything…'], commands = [], onMic, onAttach, onFocusBox, onSound, context, file, fileReady, sheet, className }, ref,
 ) {
   const ta = useRef<HTMLTextAreaElement>(null);
   const bars = useRef<HTMLElement[]>([]);
@@ -67,7 +78,7 @@ export const TiaComposer = forwardRef<TiaComposerHandle, TiaComposerProps>(funct
   const [sent, setSent] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
   const [cmdOn, setCmdOn] = useState(0);
-  const has = !!value.trim();
+  const has = !!value.trim() || !!fileReady;
   const sound = (k: TiaSound) => onSound?.(k);
 
   const nudge = () => { setShake(false); window.requestAnimationFrame(() => setShake(true)); sound('nope'); window.setTimeout(() => setShake(false), 400); ta.current?.focus(); };
@@ -107,9 +118,11 @@ export const TiaComposer = forwardRef<TiaComposerHandle, TiaComposerProps>(funct
   const submit = () => {
     if (busy) { onStop?.(); sound('stop'); return; }
     const v = value.trim();
+    if (submitEmpty()) return;
     if (!v) { nudge(); return; }
     onChange(''); setCmdOpen(false); sentFx(); onSend(v);
   };
+  const submitEmpty = () => { if (!busy && !value.trim() && fileReady) { sentFx(); onSend(''); return true; } return false; };
   const onKey = (e: KeyboardEvent<HTMLTextAreaElement>) => {
     if (menu && items.length) {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setCmdOn((on + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length); sound('tick'); return; }
@@ -120,8 +133,10 @@ export const TiaComposer = forwardRef<TiaComposerHandle, TiaComposerProps>(funct
   };
 
   return (
-    <div className={clsx('tx-foot', className)}>
-      <div>{context}</div>
+    <div className={clsx('tx-foot', sheet && 'asking', className)}>
+      {sheet}
+      <div id="tiaCtx">{context}</div>
+      <div id="tiaFileBox">{file}</div>
       {menu ? (
         <div className="tx-cmd" role="listbox" aria-label="Commands">
           <h5>Commands</h5>
@@ -130,18 +145,18 @@ export const TiaComposer = forwardRef<TiaComposerHandle, TiaComposerProps>(funct
             const m = t ? new RegExp(`(${esc(t)})`, 'i').exec(c) : null;
             return (
               <button key={c} type="button" role="option" id={`tiaCmd${i}`} className={i === on ? 'on' : ''} aria-selected={i === on} onMouseDown={(e) => e.preventDefault()} onClick={() => pick(i)}>
-                <i>{CMD_IC[k] || '›'}</i>
+                <i>{CMD_VI[c] ? <TiaVi name={CMD_VI[c]} size={14} /> : CMD_IC[k] || '›'}</i>
                 <span>{m ? <>{c.slice(0, m.index)}<mark>{m[1]}</mark>{c.slice(m.index + m[1].length)}</> : c}</span>
               </button>
             );
           }) : <p className="tx-note" style={{ padding: '4px 10px 8px', margin: 0 }}>No command matches “{t}”. Press Enter to ask Tia anyway.</p>}
         </div>
       ) : null}
-      <form className={clsx('tx-inp', has && 'has', busy && 'busy', recording && 'rec', shake && 'shake', sent && 'sent')} onSubmit={(e) => { e.preventDefault(); submit(); }}>
+      <form id="tiaFrm" className={clsx('tx-inp', has && 'has', busy && 'busy', recording && 'rec', shake && 'shake', sent && 'sent')} onSubmit={(e) => { e.preventDefault(); submit(); }}>
         <button type="button" className="tx-ib tx-clip" aria-label="Attach PDF" data-tip="Attach PDF" onClick={onAttach}>{I.clip}</button>
         <div className="tx-tw">
           <textarea
-            ref={ta} rows={1} aria-label="Message Tia" autoComplete="off" value={value} aria-activedescendant={menu && items.length ? `tiaCmd${on}` : undefined}
+            ref={ta} id="tiaQ" dir="auto" rows={1} aria-label="Message Tia" autoComplete="off" value={value} aria-activedescendant={menu && items.length ? `tiaCmd${on}` : undefined}
             onChange={(e) => { onChange(e.target.value); setCmdOpen(e.target.value.startsWith('/')); }}
             onFocus={(e) => onFocusBox?.(e.currentTarget)} onBlur={() => window.setTimeout(() => setCmdOpen(false), 120)} onKeyDown={onKey}
           />

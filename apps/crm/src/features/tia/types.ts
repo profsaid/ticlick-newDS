@@ -1,5 +1,6 @@
-import type { TiaField } from '@/components/organisms/AskTia';
+import type { TiaField, TiaResultTone } from '@/components/organisms/AskTia';
 import type { Rich } from './data';
+import type { FlowKind } from './flows';
 
 /** What a click inside a message does (prototype `data-topen / data-tgo / data-tfilter / data-trun`). */
 export type Action =
@@ -8,29 +9,59 @@ export type Action =
   | { k: 'filter'; status: string }
   | { k: 'run'; text: string };
 
-export type Cell = string | { pill: string } | { late: string };
 export type BasedPart = string | { label: string; act: Action };
 
-export type ConfirmKind = 'lead' | 'note' | 'fu' | 'assign' | 'export';
-export interface DoneInfo { text: string; link?: { label: string; act: Action }; undo?: () => void }
+/** The right side of a list row: a status pill or a due date. */
+export type ListRight = { pill: string } | { late: string };
+export interface ListRowData { key: string; name: string; sub?: string; right?: ListRight; act?: Action }
+
+/** One result card (created / undone / cancelled / error / no access). */
+export interface ResultData {
+  tone: TiaResultTone;
+  title: string;
+  sub: string;
+  name?: string;
+  meta?: string;
+  person?: boolean;
+  icon?: string;
+  chips?: string[];
+  kind?: string;
+  open?: Action;
+  /** Table label to download again. */
+  dl?: string;
+  /** Text to run again. */
+  retry?: string;
+  /** The change can be undone (the undo function lives in the provider). */
+  undoable?: boolean;
+  burst?: boolean;
+}
+
+/** What sits under the fields of a confirm card. */
+export type ConfirmNote = { text: string } | { total: true };
+
+/** Kinds of confirm card: the five fixed ones and `gen` (the six "Add …" flows). */
+export type ConfirmKind = 'lead' | 'note' | 'fu' | 'assign' | 'export' | 'gen';
 
 /** The blocks of one Tia answer. State of a card lives here, so a card keeps its place when the column closes and opens. */
 export type Block =
   | { id: string; t: 'text'; rich: Rich; upto: number }
   | { id: string; t: 'stats'; stats: { value: number; label: string; warn?: boolean; act: Action }[] }
-  | { id: string; t: 'mini'; title: string; small: string; head: string[]; rows: { key: string; cells: Cell[]; act: Action }[]; footer?: { label: string; act: Action } }
+  | { id: string; t: 'list'; icon: string; title: string; count: string | number; rows: ListRowData[]; footer?: { label: string; act: Action } }
   | { id: string; t: 'record'; title: string; small: string; rows: [string, string][]; gaps: string[] }
   | { id: string; t: 'draft'; title: string; small: string; text: string }
-  | { id: string; t: 'error'; retry: string }
+  | { id: string; t: 'nil'; title: string; text: string; icon: string }
+  | { id: string; t: 'unsure' }
   | { id: string; t: 'chips'; items: string[] }
-  | { id: string; t: 'based'; parts: BasedPart[] }
-  | { id: string; t: 'copy' }
-  | { id: string; t: 'form'; programs: string[]; state: 'open' | 'sent'; sent?: string }
-  | { id: string; t: 'confirm'; kind: ConfirmKind; title: string; fields: TiaField[]; note?: string; state: 'pending' | 'saving' | 'cancelled' | 'done' | 'undone'; done?: DoneInfo };
+  | { id: string; t: 'based'; parts: BasedPart[]; scope: boolean }
+  | { id: string; t: 'tools'; at: number; feedback: 'up' | 'down' | null }
+  | { id: string; t: 'form'; kind: 'lead' | FlowKind; fields: TiaField[]; title: string }
+  | { id: string; t: 'confirm'; kind: ConfirmKind; flow?: FlowKind; title: string; name: string; icon: string; fields: TiaField[]; note?: ConfirmNote; saving: boolean }
+  | { id: string; t: 'result'; r: ResultData };
 
-export interface UserMsg { id: string; role: 'user'; text: string }
-export interface TiaMsg { id: string; role: 'tia'; phase: 'working' | 'done' | 'error' | 'stopped'; status: string; steps: string[]; blocks: Block[] }
+export interface UserMsg { id: string; role: 'user'; text: string; file?: { name: string; size: string } }
+export interface TiaMsg { id: string; role: 'tia'; phase: 'working' | 'done' | 'error' | 'stopped'; status: string; steps: string[]; errorText?: string; blocks: Block[] }
 export type Msg = UserMsg | TiaMsg;
 
-export type View = 'empty' | 'chat' | 'history' | 'kb' | 'kbnew';
+/** Views of the column. `history`, `settings`, `kb`, `kbd`, `kbnew` are the menu sheets (no composer). */
+export type View = 'empty' | 'chat' | 'history' | 'settings' | 'kb' | 'kbd' | 'kbnew';
 export type Phase = 'thinking' | 'searching' | 'asking' | 'typing' | 'doing';

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { popupOpened } from './popupGate';
 import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
 import { clsx } from 'clsx';
@@ -12,6 +12,8 @@ export interface ModalAction {
   variant?: ButtonVariant | 'danger';
   onClick?: () => void;
   disabled?: boolean;
+  /** Counts as a save for `popupGate` (the side profile / drawers it hid stay closed). Default: every button but Cancel / Close. */
+  saves?: boolean;
 }
 
 /** Footer button for the dialog family (Modal, SuccessModal, ConfirmDialog). */
@@ -64,6 +66,18 @@ export function Modal({ title, children, actions = [], wide, open = true, onClos
   const ref = useRef<HTMLDivElement>(null);
   /* any popup closes the open drawers; Cancel reopens them, a save leaves them closed (popupGate) */
   const savedRef = useRef(false);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const [scrolls, setScrolls] = useState(false);
+  useEffect(() => {
+    const b = bodyRef.current;
+    if (!open || !b) return undefined;
+    const fit = () => setScrolls(b.scrollHeight > b.clientHeight + 2);
+    fit();
+    const mo = new MutationObserver(() => requestAnimationFrame(fit));
+    mo.observe(b, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    addEventListener('resize', fit);
+    return () => { mo.disconnect(); removeEventListener('resize', fit); };
+  }, [open]);
   useEffect(() => {
     if (!open || inline) return undefined;
     const done = popupOpened();
@@ -79,14 +93,15 @@ export function Modal({ title, children, actions = [], wide, open = true, onClos
   const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
   return (
     <div className="overlay" style={inline ? inlineOverlay(inlineHeight) : undefined} onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }} onKeyDown={onKey}>
-      <div ref={ref} className={clsx('modal', className)} role="dialog" aria-modal="true" aria-label={title} style={wide ? { width: 520 } : undefined}>
-        <div className="flex items-start justify-between gap-3 mb-3">
+      <div ref={ref} className={clsx('modal flex flex-col', className)} role="dialog" aria-modal="true" aria-label={title} style={{ maxHeight: 'calc(100vh - 48px)', ...(wide ? { width: 520 } : null) }}>
+        <div className="shrink-0 flex items-start justify-between gap-3 mb-3">
           <h3 className="text-xl font-semibold text-grey-1000">{title}</h3>
           <IconButton icon="p:x" iconSize={16} size="32" radius="lg" aria-label="Close" onClick={close} />
         </div>
-        <div className="text-sm text-grey-800">{children}</div>
-        <div className="flex justify-end gap-3 mt-6">
-          {actions.map((a, i) => <ModalButton key={i} action={{ ...a, onClick: () => { savedRef.current = !/^(cancel|close)$/i.test(a.label.trim()); a.onClick?.(); } }} />)}
+        {/* 16 Dec (prototype `mFit`): header and buttons stay, the middle scrolls; a line above the buttons only when it scrolls */}
+        <div ref={bodyRef} className="mbody text-sm text-grey-800 min-h-0 flex-1 overflow-y-auto" style={{ margin: '0 -24px', padding: '2px 24px', paddingBottom: scrolls ? 16 : 2 }}>{children}</div>
+        <div className={clsx('mfoot shrink-0 flex justify-end gap-3', scrolls ? 'border-t border-primary-100 pt-4' : 'mt-6')}>
+          {actions.map((a, i) => <ModalButton key={i} action={{ ...a, saves: undefined, onClick: () => { savedRef.current = a.saves ?? !/^(cancel|close)$/i.test(a.label.trim()); a.onClick?.(); } }} />)}
         </div>
       </div>
     </div>

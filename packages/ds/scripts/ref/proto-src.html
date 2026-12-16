@@ -1081,10 +1081,10 @@ function toast(m,o={}){document.querySelector('.tst-s')?.remove();const t=docume
  if(o.undo)t.querySelector('button').onclick=()=>{o.undo();t.remove();toast('Undone')};
  clearTimeout(toastT);toastT=setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),180)},o.undo?5000:2600)}
 let bigT=0;
-function bigToast(msg,undo,o={}){document.querySelector('.tst-b')?.remove();const t=document.createElement('div');t.className='tst-b';t.setAttribute('role','status');t.setAttribute('aria-live','polite');const ms=o.ms||6000;
- t.innerHTML=`<span class="tst-i ${o.danger?'dng':''} ${o.tone?'tn-'+o.tone:''}">${o.svg||(o.icon==='archive'?ARCH_ICO:ic(o.icon||'tickCircle',20,o.danger?'#E02424':'#0E9F6E'))}</span><div class="min-w-0 flex-1"><div class="tst-m">${esc(msg)}</div>${o.sub?`<div class="tst-sub">${esc(o.sub)}</div>`:''}</div>${undo?`<button type="button" class="tst-u">${esc(o.label||'Undo')}</button>`:''}<button type="button" class="tst-x" aria-label="Dismiss">${ic('x',14)}</button><span class="tst-bar" style="animation-duration:${ms}ms${o.bar?';background:'+o.bar:''}"></span>`;
+function bigToast(msg,undo,o={}){document.querySelector('.tst-b')?.remove();const t=document.createElement('div');t.className='tst-b'+(o.view?' has-v':'');t.setAttribute('role','status');t.setAttribute('aria-live','polite');const ms=o.ms||6000;
+ t.innerHTML=`<span class="tst-i ${o.danger?'dng':''} ${o.tone?'tn-'+o.tone:''}">${o.svg||(o.icon==='archive'?ARCH_ICO:ic(o.icon||'tickCircle',20,o.danger?'#E02424':'#0E9F6E'))}</span><div class="min-w-0 flex-1"><div class="tst-m">${esc(msg)}</div>${o.sub?`<div class="tst-sub">${esc(o.sub)}</div>`:''}</div>${o.view?`<button type="button" class="tst-u tst-v">${esc(o.view[0])}</button>`:''}${undo?`<button type="button" class="tst-u">${esc(o.label||'Undo')}</button>`:''}<button type="button" class="tst-x" aria-label="Dismiss">${ic('x',14)}</button><span class="tst-bar" style="animation-duration:${ms}ms${o.bar?';background:'+o.bar:''}"></span>`;
  document.body.appendChild(t);const close=()=>{clearTimeout(bigT);t.classList.add('out');setTimeout(()=>t.remove(),200)};
- t.querySelector('.tst-x').onclick=close;if(undo)t.querySelector('.tst-u').onclick=()=>{undo();close();toast('Undone')};
+ t.querySelector('.tst-x').onclick=close;if(o.view)t.querySelector('.tst-v').onclick=()=>{close();o.view[1]()};if(undo)t.querySelector('.tst-u:not(.tst-v)').onclick=()=>{undo();close();toast('Undone')};
  let left=ms,start=Date.now();const arm=()=>{start=Date.now();bigT=setTimeout(close,left)};clearTimeout(bigT);arm();
  t.addEventListener('mouseenter',()=>{clearTimeout(bigT);left-=Date.now()-start;t.classList.add('hold')});t.addEventListener('mouseleave',()=>{t.classList.remove('hold');arm()})}
 function closePop(){$$('.popover,.pop2').forEach(p=>p.remove());$$('[aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'))}
@@ -1117,10 +1117,11 @@ function modal({title,body,actions=[],wide,focus,drawer,sub}){
    if(oldHtml&&!sub&&!RM()){const g=document.createElement('div');g.innerHTML=oldHtml;const el=g.firstElementChild;el.classList.remove('sub-in');el.classList.add('sub-out');el.style.cssText+=`;position:fixed;left:${oldRect.left}px;top:${oldRect.top}px;width:${oldRect.width}px;height:${oldRect.height}px;margin:0;pointer-events:none`;L.querySelector('.overlay').appendChild(el);setTimeout(()=>el.remove(),240)}
    if(sub)(L.querySelector('.msub input,.msub button:not([data-act=subClose])'))?.focus();else if(focus!=null)(L.querySelector('.mdrawer-b input,.mdrawer-b button,.mdrawer-b textarea'))?.focus();else L.querySelector('.mdrawer button.btn:last-child')?.focus();
    return}
-  $('#layer').innerHTML=`<div class="overlay" data-act="ovl"><div class="modal" role="dialog" aria-modal="true" aria-label="${esc(title)}" ${wide?'style="width:520px"':''}>
-   <div class="flex items-start justify-between gap-3 mb-3"><h3 class="text-xl font-semibold text-grey-1000">${esc(title)}</h3><button class="iconbtn !w-8 !h-8 !rounded-lg" data-act="closeModal" aria-label="Close">${ic('x',16)}</button></div>
-   <div class="text-sm text-grey-800">${body}</div>
-   <div class="flex justify-end gap-3 mt-6">${actions.map((a,i)=>`<button class="btn h-12 px-5 ${a.cls||'btn-w'}" data-act="modalBtn" data-i="${i}">${esc(a.label)}</button>`).join('')}</div></div></div>`;
+  $('#layer').innerHTML=`<div class="overlay" data-act="ovl"><div class="modal flex flex-col" role="dialog" aria-modal="true" aria-label="${esc(title)}" style="max-height:calc(100vh - 48px);${wide?'width:520px':''}">
+   <div class="shrink-0 flex items-start justify-between gap-3 mb-3"><h3 class="text-xl font-semibold text-grey-1000">${esc(title)}</h3><button class="iconbtn !w-8 !h-8 !rounded-lg" data-act="closeModal" aria-label="Close">${ic('x',16)}</button></div>
+   <div class="mbody text-sm text-grey-800 min-h-0 flex-1 overflow-y-auto" style="margin:0 -24px;padding:2px 24px">${body}</div>
+   <div class="mfoot shrink-0 flex justify-end gap-3 mt-6">${actions.map((a,i)=>`<button class="btn h-12 px-5 ${a.cls||'btn-w'}" data-act="modalBtn" data-i="${i}">${esc(a.label)}</button>`).join('')}</div></div></div>`;
+  window.mFit?.();
   $('#layer')._acts=actions;$('#layer')._sub=null;(focus!=null?$$('#layer .modal button.btn')[focus]:$('#layer .modal button.btn:last-child'))?.focus();
 }
 const closeModal=()=>{const L=$('#layer'),dr=L.querySelector('.mdrawer');if(dr&&!RM()&&!L._closing){L._closing=1;L._sub=null;dr.classList.add('drawer-out');L.querySelector('.msub')?.classList.add('sub-out');L.querySelector('.overlay')?.classList.add('ovl-out');setTimeout(()=>{L._closing=0;if(L.querySelector('.mdrawer.drawer-out'))L.innerHTML=''},230);if(typeof S!=='undefined')S.tpl=null;return}$('#layer').innerHTML='';if(typeof S!=='undefined')S.tpl=null};
@@ -3285,7 +3286,7 @@ function payDlg(r){const {tot,paid}=invAmt(r),left=tot-paid;let err='',amt=Strin
  const draw=()=>{modal({drawer:1,title:'Add payment',wide:1,focus:0,body:`<div class="flex flex-col gap-4">${uaNote(`${esc(r.name)} · paid ${$$m(paid)} of ${$$m(tot)} · <b>${$$m(left)} remaining</b>`)}
   ${uaGrid(uaF('<span>Amount ($) <span class="text-red-600" aria-hidden="true">*</span></span>',uaIn('number',amt,`data-uf="amt" min="1" max="${left}" step="1" aria-required="true" ${err?'aria-invalid="true"':''}`)),uaF('<span>Paid on</span>',uaIn('date',pon,'data-uf="pon"')))}
   ${err?`<div class="text-xs text-red-600 -mt-2" role="alert">${esc(err)}</div>`:''}
-  ${uaF('<span>Method</span>',uaOpts('pm',['Bank transfer','Card','Cash','Other'],pm))}${uaF('<span>Note (optional)</span>',`<textarea class="w-full rounded-xl border border-primary-200 px-3 py-2 text-sm font-normal" rows="2" data-uf="pnote" placeholder="e.g. second installment">${esc(note)}</textarea>`)}</div>`,
+  ${uaF('<span>Method</span>',uaOpts('pm',['Bank transfer','Card','Cash','Other'],pm))}${uaF('<span>Receipt (optional)</span>',uaFile('Attach receipt','prc'))}${uaF('<span>Note (optional)</span>',`<textarea class="w-full rounded-xl border border-primary-200 px-3 py-2 text-sm font-normal" rows="2" data-uf="pnote" placeholder="e.g. second installment">${esc(note)}</textarea>`)}</div>`,
   actions:[{label:'Cancel'},{label:'Save payment',cls:'btn-p',fn:()=>{amt=uaVal('amt');pon=uaVal('pon')||pon;pm=uaV('pm')||pm;note=uaVal('pnote');const a=+amt;if(!(a>0)){err='Enter an amount above $0';draw();throw 'keep'}if(a>left){err=`The amount is more than the ${$$m(left)} remaining`;draw();throw 'keep'}
    const prev={paid:r.paid,total:r.total,invoice:r.invoice,upd:r.upd,updWhat:r.updWhat};r.total=tot;r.paid=paid+a;r.invoice=r.paid>=tot?'Paid':'Partially Paid';r.upd=0;r.updWhat='Payment recorded';render();if(S.pv?.open)pvRender();
    undoToast(`${$$m(a)} recorded for ${r.name}`,()=>{Object.assign(r,prev);render();if(S.pv?.open)pvRender()})}}]})};draw()}
@@ -3848,7 +3849,7 @@ function siCard(r,row,emptyC){siSeed(r);const si=r.si?.type?r.si:null,sv=fcGet(r
 /* 2 Dec (p): ONE Schedule Appointment dialog — screening interviews (side panel) and the lead profile's Add / Reschedule appointment.
    o = {title, ok, init, save(data)}; without o it schedules the lead's screening interview. */
 function siDlg(r,o={}){const old=o.save?null:r.si,prevScreen=o.save?'':fcGet(r,'screen');
- const st=Object.assign({type:'Online',title:'',desc:'',date:prevScreen&&/^\d{4}-/.test(prevScreen)?prevScreen:'',time:'',tz:SI_TZ[0],platform:'Google Meet',link:'',loc:'',country:'',city:'',who:null,view:'form',tab:'External',q:'',err:{}},old?{...old,view:'form',tab:'External',q:'',err:{}}:{},o.init||{});
+ const st=Object.assign({type:'Online',title:'',desc:'',date:prevScreen&&/^\d{4}-/.test(prevScreen)?prevScreen:'',time:'',tz:SI_TZ[0],platform:'Google Meet',link:'',loc:'',country:'',city:'',who:null,view:'form',tab:'External',q:'',err:{}},old?{...old,view:'form',tab:'External',q:'',err:{}}:{},o.init||{});st.type='Online';
  const grab=()=>{const g=k=>$('#layer [data-si="'+k+'"]');['title','desc','date','time','link','loc'].forEach(k=>{const e=g(k);if(e)st[k]=e.value})};
  const fld=(k,label,inner,req)=>`<label class="flex flex-col gap-1.5 text-sm font-medium text-grey-900"><span>${label}${req?' <span class="text-red-600" aria-hidden="true">*</span>':''}</span>${inner}${st.err[k]?`<span class="text-xs font-normal text-red-600" role="alert">${st.err[k]}</span>`:''}</label>`;
  const inp=(k,ph,t='text')=>`<input type="${t}" class="inp !h-11 !text-sm ${st.err[k]?'!border-red-600':''}" data-si="${k}" value="${esc(st[k])}" placeholder="${ph||''}" aria-label="${k}">`;
@@ -3863,15 +3864,14 @@ function siDlg(r,o={}){const old=o.save?null:r.si,prevScreen=o.save?'':fcGet(r,'
     <div class="flex flex-col gap-1">${L.map(x=>`<button type="button" class="flex items-center gap-2.5 rounded-xl p-2.5 text-left hover:bg-primary-50 ${st.who?.id===x.id?'bg-primary-100':''}" data-sipick="${x.id}">${avatar(x.name,32)}<span class="min-w-0 flex-1 leading-tight"><span class="block text-sm font-medium text-grey-1000 truncate">${esc(x.name)}</span><span class="block text-xs text-grey-600 truncate">${esc(x.email)}</span></span>${st.who?.id===x.id?ic('tickCircle',16,'#5B31AA'):''}</button>`).join('')||`<div class="py-6 text-center text-sm text-grey-500">No interviewers match</div>`}</div>
     ${st.tab==='External'?`<button type="button" class="h-10 rounded-xl border border-dashed border-primary-300 text-sm font-medium text-primary-1000 hover:bg-primary-50" data-siview="add">+ Add interviewer</button>`:''}</div>`,actions:[]}}
   if(st.view==='add'){const a=st.add||(st.add={name:'',email:'',title:'',company:'',avatar:''});
-   const af=(k,l,req,t='text')=>`<label class="flex flex-col gap-1.5 text-sm font-medium text-grey-900">${l}${req?' <span class="text-red-600">*</span>':' <span class="text-grey-500 font-normal">(optional)</span>'}<input type="${t}" class="inp !h-11 !text-sm ${st.err['a'+k]?'!border-red-600':''}" data-sia="${k}" value="${esc(a[k])}" aria-label="${l}">${st.err['a'+k]?`<span class="text-xs font-normal text-red-600" role="alert">${st.err['a'+k]}</span>`:''}</label>`;
-   sub={title:'Add interviewer',close:()=>{st.view='choose';draw()},body:`<div class="flex flex-col gap-3">${af('name','Name',1)}${af('email','Email',1,'email')}${af('title','Job Title')}${af('company','Company')}<label class="flex flex-col gap-1.5 text-sm font-medium text-grey-900">Avatar <span class="text-grey-500 font-normal">(optional)</span><input type="file" accept="image/*" class="text-sm" data-siav aria-label="Avatar"></label></div>`,actions:[{label:'Back',fn:()=>{st.view='choose';draw()}},{label:'Add interviewer',cls:'btn-p',fn:()=>{['name','email','title','company'].forEach(k=>{const e=$('#layer [data-sia="'+k+'"]');if(e)a[k]=e.value.trim()});st.err={};if(!a.name)st.err.aname='Enter a name.';if(!/^\S+@\S+\.\S+$/.test(a.email))st.err.aemail='Enter a valid email.';if(Object.keys(st.err).length)return draw();const x={id:uid(),...a};S.interviewers.External.push(x);st.who=x;st.add=null;st.view='form';draw()}}]}}
+   const af=(k,l,req,t='text')=>`<label class="flex flex-col gap-1.5 text-sm font-medium text-grey-900"><span>${l}${req?' <span class="text-red-600">*</span>':' <span class="text-grey-500 font-normal">(optional)</span>'}</span><input type="${t}" class="inp !h-11 !text-sm ${st.err['a'+k]?'!border-red-600':''}" data-sia="${k}" value="${esc(a[k])}" placeholder="${{name:'e.g. Sarah Weber',email:'name@university.edu',title:'e.g. Admissions Officer',company:'e.g. University of Göttingen'}[k]||''}" aria-label="${l}">${st.err['a'+k]?`<span class="text-xs font-normal text-red-600" role="alert">${st.err['a'+k]}</span>`:''}</label>`;
+   sub={title:'Add interviewer',close:()=>{st.view='choose';draw()},body:`<div class="flex flex-col gap-3">${af('name','Name',1)}${af('email','Email',1,'email')}${af('title','Job Title')}${af('company','Company')}<div class="flex flex-col gap-1.5 text-sm font-medium text-grey-900"><span>Avatar <span class="text-grey-500 font-normal">(optional)</span></span><label class="flex items-center gap-3 h-14 px-3 rounded-xl border border-dashed border-primary-300 bg-white cursor-pointer hover:bg-primary-50">${a.avatar?`<img src="${a.avatar}" alt="" class="w-9 h-9 rounded-full object-cover">`:`<span class="w-9 h-9 rounded-full bg-primary-50 border border-primary-100 grid place-items-center">${ic('user',18,'#5B31AA')}</span>`}<span class="flex-1 min-w-0 text-sm ${a.avatar?'font-normal text-grey-1000':'font-medium text-primary-1000'} truncate">${a.avatar?esc(a.avName||'Image attached'):'Upload image'}</span>${a.avatar?`<span class="text-xs font-medium text-primary-1000">Replace</span>`:''}<input type="file" accept="image/*" class="sr-only" data-siav aria-label="Avatar"></label></div></div>`,actions:[{label:'Back',fn:()=>{st.view='choose';draw()}},{label:'Add interviewer',cls:'btn-p',fn:()=>{['name','email','title','company'].forEach(k=>{const e=$('#layer [data-sia="'+k+'"]');if(e)a[k]=e.value.trim()});st.err={};if(!a.name)st.err.aname='Enter a name.';if(!/^\S+@\S+\.\S+$/.test(a.email))st.err.aemail='Enter a valid email.';if(Object.keys(st.err).length)return draw();const x={id:uid(),...a};S.interviewers.External.push(x);st.who=x;st.add=null;st.view='form';draw()}}]}}
   modal({drawer:1,sub,title:o.title||(old?'Reschedule screening interview':'Schedule Appointment'),wide:1,focus:null,body:`<div class="flex flex-col gap-4">
-   <div class="flex flex-col gap-1.5"><span class="text-sm font-medium text-grey-900">Appointment type</span>${seg('type',['Online','Onsite'])}</div>
    ${fld('title','Name / title',inp('title','e.g. Screening interview'),1)}
    ${fld('desc','Description',`<textarea class="w-full rounded-xl border border-primary-200 px-3 py-2 text-sm font-normal" rows="3" data-si="desc" placeholder="What should the lead prepare?">${esc(st.desc)}</textarea>`)}
    <div class="grid grid-cols-2 gap-3">${fld('date','Date',inp('date','','date'),1)}${fld('time','Time',inp('time','','time'),1)}</div>
    ${fld('tz','Timezone',ddb('tz','Choose timezone'))}
-   ${st.type==='Online'?`<div class="flex flex-col gap-1.5"><span class="text-sm font-medium text-grey-900">Meeting platform</span>${seg('platform',['Google Meet','Zoom'])}</div>${fld('link','Meeting link',inp('link','https://'),1)}<div class="flex flex-col gap-1.5"><span class="text-sm font-medium text-grey-900">Interviewer</span>${whoBox()}</div>`
+   ${st.type==='Online'?`${fld('link','Meeting link',`<div class="flex items-stretch h-11 rounded-xl border ${st.err.link?'border-red-600':'border-primary-200'} bg-app-input overflow-hidden focus-within:border-primary-1000 focus-within:ring-1 focus-within:ring-primary-1000"><input type="url" class="flex-1 min-w-0 border-0 bg-transparent px-3 text-sm font-normal focus:ring-0 focus:outline-none" data-si="link" value="${esc(st.link)}" placeholder="${st.platform==='Zoom'?'https://zoom.us/j/…':'https://meet.google.com/…'}" aria-label="Meeting link"><button type="button" class="shrink-0 px-3 inline-flex items-center gap-1.5 text-sm font-medium text-grey-1000 bg-white border-l border-primary-200 hover:bg-primary-50" data-sidd="platform" aria-haspopup="listbox" aria-expanded="false" aria-label="Meeting platform">${esc(st.platform)}${ic('chevD',14,'#584777')}</button></div>`,1)}<div class="flex flex-col gap-1.5"><span class="text-sm font-medium text-grey-900">Interviewer</span>${whoBox()}</div>`
     :`<div class="grid grid-cols-2 gap-3">${fld('country','Country',ddb('country','Choose country'),1)}${fld('city','City',ddb('city',st.country?'Choose city':'Choose a country first'),1)}</div>${fld('loc','Location link',inp('loc','https://maps.google.com/…'),1)}`}</div>`,
    actions:[{label:'Cancel'},{label:o.ok||(old?'Save changes':'Schedule'),cls:'btn-p',fn:()=>{grab();st.err={};if(!st.title.trim())st.err.title='Enter a title.';if(!st.date)st.err.date='Pick a date.';if(!st.time)st.err.time='Pick a time.';if(st.type==='Online'&&!st.link.trim())st.err.link='Add the meeting link.';if(st.type==='Onsite'){if(!st.country)st.err.country='Choose a country.';if(!st.city)st.err.city='Choose a city.';if(!st.loc.trim())st.err.loc='Add the location link.'}if(Object.keys(st.err).length){draw();throw 'keep'}
     if(o.save){o.save({type:st.type,title:st.title.trim(),desc:st.desc,date:st.date,time:st.time,tz:st.tz,platform:st.platform,link:st.type==='Online'?st.link.trim():'',country:st.type==='Onsite'?st.country:'',city:st.type==='Onsite'?st.city:'',loc:st.type==='Onsite'?st.loc.trim():'',who:st.type==='Online'?st.who:null});closeModal();return}
@@ -3880,13 +3880,13 @@ function siDlg(r,o={}){const old=o.save?null:r.si,prevScreen=o.save?'':fcGet(r,'
   $('#layer')?.querySelectorAll('input,select,textarea').forEach(()=>{})};
  draw();
  const ly=$('#layer');if(ly._siC)ly.removeEventListener('click',ly._siC);if(ly._siI)ly.removeEventListener('input',ly._siI);ly._siC=e=>{const t=e.target;let x;
-  if(x=t.closest('[data-sidd]')){grab();const k=x.dataset.sidd,L=k==='tz'?SI_TZ:k==='country'?Object.keys(COUNTRIES):(COUNTRIES[st.country]||[]);if(!L.length){st.err.city='Choose a country first.';return draw()}e.stopPropagation();openMenu(x,L.map(v=>({label:v})),v=>{st[k]=v;if(k==='country'&&!(COUNTRIES[v]||[]).includes(st.city))st.city='';delete st.err[k];draw();setTimeout(()=>$(`#layer [data-sidd="${k}"]`)?.focus(),0)},{cur:st[k],field:k==='tz'?'timezone':k});return}
+  if(x=t.closest('[data-sidd]')){grab();const k=x.dataset.sidd,L=k==='platform'?['Google Meet','Zoom']:k==='tz'?SI_TZ:k==='country'?Object.keys(COUNTRIES):(COUNTRIES[st.country]||[]);if(!L.length){st.err.city='Choose a country first.';return draw()}e.stopPropagation();openMenu(x,L.map(v=>({label:v})),v=>{st[k]=v;if(k==='country'&&!(COUNTRIES[v]||[]).includes(st.city))st.city='';delete st.err[k];draw();setTimeout(()=>$(`#layer [data-sidd="${k}"]`)?.focus(),0)},{cur:st[k],field:k==='tz'?'timezone':k==='platform'?'meeting platform':k});return}
   if(x=t.closest('[data-siset]')){grab();st[x.dataset.siset]=x.dataset.v;st.err={};return draw()}
   if(x=t.closest('[data-siview]')){grab();st.view=x.dataset.siview;st.q='';return draw()}
   if(x=t.closest('[data-sitab]')){st.tab=x.dataset.sitab;return draw()}
   if(x=t.closest('[data-sipick]')){const L=[...S.interviewers.External,...siMembers()];st.who=L.find(i=>i.id===x.dataset.sipick);st.view='form';return draw()}
   if(t.closest('[data-siclr]')){grab();st.who=null;draw()}};ly.addEventListener('click',ly._siC);
- ly._siI=e=>{if(e.target.matches('[data-siq]')){st.q=e.target.value;const pos=e.target.selectionStart;draw();const n=$('#layer [data-siq]');n?.focus();n?.setSelectionRange(pos,pos)}};ly.addEventListener('input',ly._siI)}
+ ly.onchange=e=>{if(!e.target.matches('[data-siav]'))return;const f=e.target.files?.[0];if(!f)return;if(!/^image\//.test(f.type)){toast('Choose an image');return}const rd=new FileReader();rd.onload=()=>{['name','email','title','company'].forEach(k=>{const x=$('#layer [data-sia="'+k+'"]');if(x&&st.add)st.add[k]=x.value});if(st.add){st.add.avatar=rd.result;st.add.avName=f.name}draw()};rd.readAsDataURL(f)};ly._siI=e=>{if(e.target.matches('[data-siq]')){st.q=e.target.value;const pos=e.target.selectionStart;draw();const n=$('#layer [data-siq]');n?.focus();n?.setSelectionRange(pos,pos)}};ly.addEventListener('input',ly._siI)}
 function pvCard(name,r){
  const open=`<button class="text-sm text-primary-1000 font-medium inline-flex items-center gap-1 hover:underline" data-act="pvGo" data-t="${name}">Open ${ic('chevR',14,'#5B31AA')}</button>`;
  const row=(l,v)=>`<div class="flex items-center justify-between gap-3 text-sm py-1"><span class="text-grey-600">${l}</span><span class="text-grey-1000 font-medium text-right truncate">${v}</span></div>`;
@@ -6004,8 +6004,8 @@ function pstSeg(key){return '';/* 9 Dec 20:23: replaced by the Pending | Confirm
  const ex=P.filter(r=>pstOf(r)==='Exited'&&!r.arch).length,q=P.filter(r=>pstOf(r)==='Active'&&r.wreq).length;
  const b=(v,l,n,a)=>`<button type="button" class="h-8 px-3 rounded-lg text-sm font-medium inline-flex items-center gap-1.5 ${a?'bg-white text-primary-1000 shadow-sm':'text-grey-700 hover:text-primary-1000'}" data-act="pstPend" data-v="${v}" aria-pressed="${a}">${l}<span class="pst-seg-n${v&&n?' is-q':''}">${n}</span></button>`;
  return `<span class="pst-seg inline-flex p-1 rounded-xl bg-primary-50 border border-primary-100 shrink-0" role="group" aria-label="Exited view">${b(0,'Exited',ex,!on)}${b(1,'Pending',q,on)}</span>`}
-{const _v=H.pstView;Object.assign(H,{pstView:t=>{pstS().pend=t.dataset.v==='Exited';_v(t)},
- pstPend:t=>{pstS().pend=t.dataset.v==='1';if(S.sel?.ceTrack)S.sel.ceTrack.clear?.();render()}})}
+{const _v=H.pstView;Object.assign(H,{pstView:t=>{const s=pstS();if(t.dataset.v==='Exited')s.pend=s.lastPend??true;_v(t)},
+ pstPend:t=>{pstS().pend=t.dataset.v==='1';pstS().lastPend=pstS().pend;if(S.sel?.ceTrack)S.sel.ceTrack.clear?.();render()}})}
 /* row 3-dots of a pending request: the status menu already shows the request card with Accept / Reject */
 document.head.insertAdjacentHTML('beforeend',`<style>
 .tabrow button.pst-tab{font-weight:500}.tabrow button.pst-tab .tab-n{color:inherit!important;opacity:.85}
@@ -7586,9 +7586,10 @@ const leadTag=on=>`<button type="button" role="tab" aria-selected="${on}" class=
    Exit = 8 reasons · Rejoin = back to the stage it was in · Defer = Exit for now · Hide Visa / Accommodation / Flight only at program creation. ===== */
 (()=>{
 /* 14 Dec 19:39–19:41 (Saeed): Deposit stage after Offer; order Apply · Application · Offer · Deposit · Accommodation · Visa · Flight · Join; Deposit, Accommodation, Visa, Flight can be hidden at creation */
-const STG=['Apply','Application','Offer','Deposit','Accommodation','Visa','Flight','Join'],HIDABLE=['Deposit','Accommodation','Visa','Flight'];
+/* 16 Dec 2026 (Saeed): Shortlist (was Apply) · Preparing (was Application) · Uni Application (new) · Offer · Deposit · Final Offer (new) · Visa · Flight · Accommodation (moved) · Join */
+const STG=['Shortlist','Preparing','Uni Application','Offer','Deposit','Final Offer','Visa','Flight','Accommodation','Join'],HIDABLE=['Deposit','Accommodation','Visa','Flight'];
 const EXR8=['Rejected by school','Declined by student','Withdrawn by student','Accepted another offer','Deadline passed','Not eligible','Visa refused','Other'];
-S.saHide=S.saHide||{};S.saT=S.saT||{tab:'Apply',cf:'All'};
+S.saHide=S.saHide||{};S.saT=S.saT||{tab:'Shortlist',cf:'All'};
 const hidden=r=>S.saHide[r.program]||[];
 const stgsOf=r=>STG.filter(s=>!hidden(r).includes(s));
 const nextOf=r=>{const L=stgsOf(r),i=L.indexOf(r.stg);return i>=0&&i<L.length-1?L[i+1]:null};
@@ -7597,51 +7598,61 @@ GROUPS.sa.subs=[['track','Tracker','sa/tracker'],['docs','Documents','sa/documen
 REDIR['sa/school-applications']='sa/applications';
 /* ---- seeding: stage + participant status from the current school-application status */
 const MAPX={'Rejected by agency':'Not eligible','Rejected by school':'Rejected by school','Declined by student':'Declined by student','Withdrawn by student':'Withdrawn by student','Accepted another offer':'Accepted another offer','Deadline passed':'Deadline passed','Not eligible':'Not eligible','Visa refused':'Visa refused'};
-const STOF={Shortlisted:'Apply',Preparing:'Application',Submitted:'Offer','Offer received':'Offer','Offer accepted':'Deposit',Confirmed:'Visa',Enrolled:'Join',Closed:'Apply'};
+const STOF={Shortlisted:'Shortlist',Preparing:'Preparing',Submitted:'Offer','Offer received':'Offer','Offer accepted':'Deposit',Confirmed:'Visa',Enrolled:'Join',Closed:'Shortlist'};
 function seed(){uaSeed();prioOnce();S.T.saSch.forEach((r,i)=>{if(r.stg)return norm(r);
   const n=+String(r.id).replace(/\D/g,'')||i;
-  if(r.status==='Closed'){const w=STOF[r.was]||'Application';Object.assign(r,{stg:w,pst:'Exited',xr:MAPX[r.detail]||MAPX[r.reason]||'Other',xs:w})}
+  if(r.status==='Closed'){const w=STOF[r.was]||'Preparing';Object.assign(r,{stg:w,pst:'Exited',xr:MAPX[r.detail]||MAPX[r.reason]||'Other',xs:w})}
   else if(r.status==='Enrolled')Object.assign(r,{stg:'Join',pst:'Completed'});
-  else{let s=STOF[r.status];if(r.status==='Preparing'&&r._await)s='Apply';if(r.status==='Confirmed')s=r.doc?['Flight','Join'][n%2]:['Accommodation','Visa','Visa'][n%3];r.stg=s;r.pst='Active';ssSeed(r,n)}
+  else{let s=STOF[r.status];if(r.status==='Preparing'&&r._await)s='Shortlist';if(r.status==='Confirmed')s=r.doc?['Flight','Accommodation','Join'][n%3]:['Final Offer','Visa','Visa'][n%3];if(s==='Preparing'&&n%4===1)s='Uni Application';r.stg=s;r.pst='Active';ssSeed(r,n)}
   if(!stgsOf(r).includes(r.stg)&&r.pst==='Active')r.stg=stgsOf(r)[0];norm(r)})}
 /* 14 Dec review: a record closed by any dialog (school rejected, student declined, other offers withdrawn, agency rejected) goes to Exited with its reason; Enrolled = Completed; no deferral data (Defer = Exit) */
 /* stage statuses (ss), 14 Dec 19:20 / 19:39 (Saeed): Application = In progress · Pending review · Fixing (→ Approved & submitted = Offer);
    Offer = Waiting school decision · Accepted (waiting student decision) · Offer accepted · Rejected; Deposit = Deposit due · Deposit paid */
-function ssSeed(r,n){if(r.stg==='Application')r.ss=n%7===3?'Fixing':['In progress','Pending review'][n%2];if(r.ss==='Fixing')r.fixNote=r.fixNote||['Passport copy is not clear','Personal statement is missing','Transcript needs a stamp'][n%3];
+function ssSeed(r,n){if(r.stg==='Preparing'){const k=(n>>4)+n%13;r.ss=k%7===3?'Fixing':k%3===0?'Pending review':'In progress'}if(r.ss==='Fixing')r.fixNote=r.fixNote||['Passport copy is not clear','Personal statement is missing','Transcript needs a stamp'][n%3];
  else if(r.stg==='Offer')r.ss=r.status==='Submitted'?(n%6===0?'Rejected':'Waiting school decision'):'Accepted';
  else if(r.stg==='Deposit'){if(r.status==='Confirmed'){r.dep=r.dep||1500;r.depPaid=1}r.ss=r.depPaid?'Deposit paid':'Deposit due';if(!r.dep)r.dep=1500}}
-function norm(r){if(r.pst==='Active'&&r.stg==='Application'&&r.status==='Submitted')Object.assign(r,{stg:'Offer',ss:'Waiting school decision'});
+function norm(r){if(r.pst==='Active'&&r.stg==='Preparing'&&r.status==='Submitted')Object.assign(r,{stg:'Offer',ss:'Waiting school decision'});
  /* 15 Dec 17:01 (Saeed): Offer has no student decision — school accepts → next stage; school rejects → Exited · Rejected by school */
  if(r.pst==='Active'&&r.stg==='Offer'){if(r.ss==='Rejected')Object.assign(r,{pst:'Exited',xr:'Rejected by school',xs:'Offer',was:r.status,status:'Closed',detail:'Rejected by school',closedOn:r.closedOn||uaAdd(0)});else if(['Accepted','Offer accepted'].includes(r.ss)){Object.assign(r,{ss:'',status:'Offer accepted',detail:'Accepted by school'});r.stg=nextOf(r)||r.stg;ssSeed(r,0)}}
- {const OK={Application:['In progress','Pending review','Fixing'],Offer:['Waiting school decision'],Deposit:['Deposit due','Deposit paid']}[r.stg];if(r.pst==='Active'&&OK&&!OK.includes(r.ss))r.ss=r.stg==='Deposit'&&r.depPaid?'Deposit paid':OK[0]}
+ if(r.pst==='Active'&&r.stg==='Deposit'&&(r.depPaid||r.ss==='Deposit paid')){r.stg=nextOf(r)||r.stg;r.ss=''}
+ if(r.pst==='Active'&&r.stg==='Uni Application'&&r.ss!=='Deferred')r.ss='';
+ {const OK={Preparing:['In progress','Pending review','Fixing'],Offer:['Waiting school decision','Waitlisted','Interview requested','More info requested'],Deposit:['Deposit due']}[r.stg];if(r.pst==='Active'&&OK&&!OK.includes(r.ss))r.ss=OK[0]}
  if(r.status==='Closed'&&r.pst==='Active')Object.assign(r,{pst:'Exited',xr:MAPX[r.detail]||MAPX[r.reason]||'Other',xs:r.stg,closedOn:r.closedOn||uaAdd(0)});
- else if(r.status==='Enrolled'&&r.pst==='Active'&&r.ss!=='Waiting commission')Object.assign(r,{stg:'Join',pst:'Completed'});
- if(r.deferTo||r.detail==='Deferral requested'||r.detail==='Deferred by school'){r.deferTo='';r.detail=r.detail==='Deferral requested'?'Waiting for student':r.detail==='Deferred by school'?'Waiting for school':r.detail}}
+ else if(r.status==='Enrolled'&&r.pst==='Active'&&!['Waiting commission','Waiting invoice','Waiting payment'].includes(r.ss))Object.assign(r,{stg:'Join',pst:'Completed'});
+ if(r.ss!=='Deferred'&&(r.deferTo||r.detail==='Deferral requested'||r.detail==='Deferred by school')){r.deferTo='';r.detail=r.detail==='Deferral requested'?'Waiting for student':r.detail==='Deferred by school'?'Waiting for school':r.detail}}
 /* priority = order applied, inside the same program */
 function prioOnce(){if(S._saPrio)return;S._saPrio=1;const g={};S.T.saSch.forEach(r=>(g[r.name+'|'+r.program]=g[r.name+'|'+r.program]||[]).push(r));Object.values(g).forEach(L=>{L.sort((a,b)=>(a.prio||9)-(b.prio||9)).forEach((r,i)=>{r.prio=i+1;r.of=L.length})})}
-const comLbl=r=>!r.com?'Without commission':r.comSt==='Received'?'Paid':r.comSt==='Invoice sent'?'Invoice created':r.pst==='Completed'||r.comSt==='Can be claimed'?'Not invoiced':'After join';
+const comLbl=r=>r.invs?.length?(r.invs.every(x=>x.paid)?'Paid':'Invoice created'):!r.com?'Without commission':r.comSt==='Received'?'Paid':r.comSt==='Invoice sent'?'Invoice created':r.pst==='Completed'||r.comSt==='Can be claimed'?'Not invoiced':'After join';
 const comCls=l=>({'Paid':'bg-green-100 text-green-700','Invoice created':'bg-blue-100 text-blue-700','Not invoiced':'bg-secondary-100 text-secondary-1100','Without commission':'bg-grey-100 text-grey-700','After join':'bg-grey-100 text-grey-700'}[l]);
 /* ---- what the primary button does on a record */
 function step(r){
  if(r.pst==='Exited')return {l:'Rejoin',f:()=>rejoin(r),w:1};
  if(r.pst==='Completed')return null;
  const s=r.stg,st=r.status;
- if(s==='Apply'&&r._await)return {l:'Review lead',f:()=>{const a=S.T.saApps.find(x=>x.name===r.name&&x.program===r.program);if(a){S.peekU=r.id;S.peekKeep=1;saPeek(a.id)}},o:1,soft:'p'};
- if(s==='Apply')return {l:'Accept for Application',f:()=>move(r,'Application',{status:'Preparing',detail:'Collecting documents',ss:'In progress'})};
- if(s==='Application'){const ss=r.ss||'In progress';if(ss==='Pending review')return {l:'Review Application',f:()=>window.saReview(r),d:1,soft:'o'};return {none:ss,tone:ss==='Fixing'?'r':'b'}} /* 15 Dec 14:10: the status is the action */
- if(s==='Offer'){const ss=r.ss||'Waiting school decision';if(ss==='Waiting school decision')return {l:'Record decision',f:()=>window.saSchoolDec(r),d:1};}
- if(s==='Deposit'&&r.ss!=='Deposit paid')return {l:'Record deposit',f:()=>window.saDepDlg(r),d:1};
- if(s==='Visa'&&!r.doc)return {l:'Add visa document',f:()=>{if(r.status!=='Confirmed')Object.assign(r,{status:'Confirmed',detail:'Waiting for confirmation document'});uaNext(r)},d:1};
- if(s==='Join'){if(r.ss==='Waiting commission')return {l:'Commission received',f:()=>comRecvDlg(r)};return {l:'Confirm join',f:()=>joinDlg(r)}}
+ if(s==='Shortlist'&&r._await)return {l:'Review lead',f:()=>{const a=S.T.saApps.find(x=>x.name===r.name&&x.program===r.program);if(a){S.peekU=r.id;S.peekKeep=1;saPeek(a.id)}},o:1,soft:'p'};
+ if(s==='Shortlist')return {l:'Accept for Application',f:()=>move(r,'Preparing',{status:'Preparing',detail:'Collecting documents',ss:'In progress'})};
+ if(s==='Preparing'){const ss=r.ss||'In progress';if(ss==='Pending review')return {l:'Review Application',f:()=>window.saReview(r),d:1,soft:'o'};return {none:ss,tone:ss==='Fixing'?'r':'b'}} /* 15 Dec 14:10: the status is the action */
+ if(s==='Offer')return {l:'Record decision',f:()=>window.saSchoolDec(r),d:1};
+ if(s==='Deposit')return {l:'Record decision',f:()=>window.saDepDlg(r),d:1};
+ if(s==='Uni Application')return r.ss==='Deferred'?{l:'Record deferral answer',f:()=>window.saDeferAns(r)}:{l:'Submit',f:()=>window.saSubmitDlg(r)};
+ if(s==='Final Offer')return {l:'Record final offer',f:()=>window.saFinalDlg(r)};
+ if(s==='Visa')return {l:'Record visa info',f:()=>window.saVisaInt(r)};
+ if(s==='Join'){if(r.ss==='Waiting invoice')return {l:'Create invoice',f:()=>window.saInvDlg(r)};if(r.ss==='Waiting payment'||r.ss==='Waiting commission')return {l:'Add payment',f:()=>window.saPayDlg(r)};return {l:'Confirm join',f:()=>window.saJoinDlg(r)}}
  if(s==='Flight'&&nextOf(r))return {l:'Add flight info',f:()=>flDlg(r)};
  const n=nextOf(r);return n?{l:'Move to '+n,f:()=>move(r,n)}:null}
 function move(r,to,patch={}){const prev={...r};Object.assign(r,patch,{stg:to,upd:'Just now'});render();undoToast(`${r.name}: moved to ${to}`,()=>{for(const k in r)delete r[k];Object.assign(r,prev);render()})}
 /* 15 Dec 18:08 (Saeed): Flight stage action = Add flight info (arrival required, return optional — same data as the CE flight info) → next stage */
-function flDlg(r){const F=flOf(r),a=F.arr||{},b=F.ret||{},nx=nextOf(r);
- const box=(w,f,req)=>`<div class="rounded-xl border border-primary-200 p-3 flex flex-col gap-3"><div class="text-sm font-semibold text-grey-1000">${esc(FL_DEF[w].label)}${req?'':' <span class="font-normal text-grey-600">(optional)</span>'}</div>${uaGrid(uaF('Flight Number',uaIn('text',f.no||'',`data-uf="${w}no" placeholder="e.g. TK 1453"`)),uaF(FL_DEF[w].air,uaIn('text',f.air||'',`data-uf="${w}air"`)))}${uaGrid(uaF(FL_DEF[w].date+(req?' *':''),uaIn('date',f.date||'',`data-uf="${w}d"`)),uaF(FL_DEF[w].time,uaIn('time',f.time||'',`data-uf="${w}t"`)))}</div>`;
- modal({wide:1,title:'Add flight info',body:`<div class="flex flex-col gap-4">${uaNote(`${esc(r.name)} · ${esc(r.major)} · ${esc(r.school)}`)}${box('arr',a,1)}${box('ret',b,0)}</div>`,
-  actions:[{label:'Confirm',cls:'btn-p',fn:()=>{uaReq([['[data-uf=arrd]','Enter the arrival date']]);const g=w=>({no:uaVal(w+'no'),air:uaVal(w+'air'),date:uaVal(w+'d'),time:uaVal(w+'t')}),ar=g('arr'),re=g('ret');const prev={...r,fl:r.fl};
-   r.fl={arr:ar,...(re.date||re.no?{ret:re}:{})};Object.assign(r,{stg:nx||r.stg,upd:'Just now'});render();if(S.pv?.open)pvRender();undoToast(`${r.name}: flight info added → ${r.stg}`,()=>{for(const k in r)delete r[k];Object.assign(r,prev);render();if(S.pv?.open)pvRender()})}}]});
+function flDlg(r){const F=flOf(r),a=F.arr||{},b=F.ret||{},nx=nextOf(r),retOn=!!(b.date||b.no||b.air);
+ const ico=(ret)=>`<span class="w-11 h-11 rounded-full bg-white grid place-items-center shrink-0 text-primary-1000">${ret?window.FL_TAKEOFF:window.FL_LANDING}</span>`;
+ const head=(w,t2,s2,tog)=>`<div class="flex items-center gap-3">${ico(w==='ret')}<span class="min-w-0 flex-1"><span class="block text-base font-medium text-grey-1000">${t2}</span><span class="block text-sm text-grey-600">${s2}</span></span>${tog||''}</div>`;
+ const fields=(w,f,req)=>`<div class="flex flex-col gap-4 ${w==='ret'&&!retOn?'hidden':''}" data-flw="${w}">${uaF('Flight Number',uaIn('text',f.no||'',`data-uf="${w}no" placeholder="e.g. AF006"`))}${uaF('Arrival Airport',uaIn('text',f.air||'',`data-uf="${w}air" placeholder="e.g. New York JFK"`))}${uaGrid(uaF('Arrival Date'+(req?' *':''),uaIn('date',f.date||'',`data-uf="${w}d"`)),uaF('Arrival Time',uaIn('time',f.time||'',`data-uf="${w}t"`)))}</div>`;
+ modal({wide:1,title:'Add flight info',body:`<div class="flex flex-col gap-4"><p class="-mt-2 text-sm text-grey-600">${esc(r.name)} · ${esc(r.major)} · ${esc(r.school)}</p>
+  <div class="rounded-xl bg-primary-50 p-4 flex flex-col gap-4">${head('arr','Destination Flight','Flight that lands you at your destination')}${fields('arr',a,1)}</div>
+  <div class="rounded-xl bg-primary-50 p-4 flex flex-col gap-4">${head('ret','Return Home Flight <span class="font-normal text-grey-600">(optional)</span>','The flight that lands you back home',`<button type="button" class="toggle shrink-0" role="switch" aria-checked="${retOn}" data-flret aria-label="Add the return home flight"></button>`)}${fields('ret',b,0)}</div></div>`,
+  actions:[{label:'Confirm',cls:'btn-p',fn:()=>{uaReq([['[data-uf=arrd]','Enter the arrival date']]);const on=$('#layer [data-flret]')?.getAttribute('aria-checked')==='true';if(on)uaReq([['[data-uf=retd]','Enter the arrival date']]);
+   const g=w=>({no:uaVal(w+'no'),air:uaVal(w+'air'),date:uaVal(w+'d'),time:uaVal(w+'t')}),ar=g('arr'),re=g('ret');const prev={...r,fl:r.fl};
+   r.fl={arr:ar,...(on?{ret:re}:{})};Object.assign(r,{stg:nx||r.stg,upd:'Just now'});render();if(S.pv?.open)pvRender();undoToast(`${r.name}: flight info added → ${r.stg}`,()=>{for(const k in r)delete r[k];Object.assign(r,prev);render();if(S.pv?.open)pvRender()})}}]});
+ $('#layer [data-flret]')?.addEventListener('click',e=>{const s=e.currentTarget,on=s.getAttribute('aria-checked')!=='true';s.setAttribute('aria-checked',on);$('#layer [data-flw="ret"]').classList.toggle('hidden',!on);window.mFit?.()});
  window.saMoveBtn?.(r)}
 /* 15 Dec 17:49 (Saeed): in Join, one step = confirm the join and create the commission invoice (programs with commission); one full-width button */
 function joinDlg(r){const amt=r.com?uaMoney(r,r.com):'';
@@ -7665,7 +7676,7 @@ function rejoin(r){const s=S.T.saSch.find(y=>y!==r&&y.name===r.name&&y.program==
 function changeDecision(r){const h=r._hist;if(!h)return toast('No decision to change');const cur={...r};for(const k in r)delete r[k];Object.assign(r,h);delete r._hist;render();undoToast(`${r.name}: last decision undone`,()=>{for(const k in r)delete r[k];Object.assign(r,cur);render()})}
 /* ---- ⋮ menu (replaces the old one: Close → Exit with 8 reasons, Rejoin, no deferral) */
 uaMenu=function(anchor,r){seed();const act=r.pst==='Active',n=nextOf(r);
- const items=[...(act&&n&&(step(r)?.d||r.stg==='Application')?[{label:(r.stg==='Application'&&r.ss!=='Pending review'?'Move to '+n+' without review':'Move to '+n),icon:'chevR'}]:[]),...(r.pst==='Exited'?[{label:'Rejoin',icon:'chevR'}]:[]),...(r._hist?[{label:'Change decision',icon:'edit'}]:[]),...(r.of>1?[{label:'Change priority',icon:'sort'}]:[]),{label:'Edit details',icon:'edit'},{label:'Send reminder',icon:'bell'},{label:'Open documents',icon:'note'},...(act?[{label:'Exit',icon:'x',danger:1}]:[])];
+ const items=[...(act&&n&&(step(r)?.d||r.stg==='Preparing')?[{label:(r.stg==='Preparing'&&r.ss!=='Pending review'?'Move to '+n+' without review':'Move to '+n),icon:'chevR'}]:[]),...(r.pst==='Exited'?[{label:'Rejoin',icon:'chevR'}]:[]),...(r._hist?[{label:'Change decision',icon:'edit'}]:[]),...(r.of>1?[{label:'Change priority',icon:'sort'}]:[]),{label:'Edit details',icon:'edit'},{label:'Send reminder',icon:'bell'},{label:'Open documents',icon:'note'},...(act?[{label:'Exit',icon:'x',danger:1}]:[])];
  openMenu(anchor,items,v=>{
   if(v.endsWith('without review'))H.saForce({dataset:{id:r.id}});else if(v.startsWith('Move to'))move(r,n);else if(v==='Rejoin')rejoin(r);else if(v==='Exit')exitDlg(r);else if(v==='Change decision')changeDecision(r);
   else if(v==='Change priority'){const grp=S.T.saSch.filter(a=>a.name===r.name&&a.program===r.program).sort((a,b)=>a.prio-b.prio);modal({wide:1,title:'Change priority',body:`<div class="flex flex-col gap-3">${uaNote(`${esc(r.name)} has ${grp.length} applications. Priority 1 is the first applied.`)}${uaF('New priority for '+esc(r.major),uaOpts('np',grp.map((_,i)=>String(i+1)),String(r.prio)))}</div>`,actions:[{label:'Cancel'},{label:'Save',cls:'btn-p',fn:()=>{const k=+uaV('np'),prev=grp.map(a=>[a,{prio:a.prio}]),rest=grp.filter(a=>a!==r);rest.splice(k-1,0,r);rest.forEach((a,i)=>a.prio=i+1);render();undoToast(`${r.name}: ${r.major} is now priority ${k}`,()=>{prev.forEach(([a,p])=>Object.assign(a,p));render()})}}]})}
@@ -7686,17 +7697,17 @@ function nxW(stg){if(Date.now()-NXC.t>400){NXC.t=Date.now();NXC.m={}}if(stg in N
 window.__saNxW=nxW;
 const COM={k:'com',label:'Commission',w:230,r:r=>window.saComCell(r)};
 const XC={k:'xr',label:'Exit reason',sort:1,w:230,r:r=>`<div class="leading-tight"><span class="pill !h-7 bg-red-100 text-red-600">${esc(r.xr||'Other')}</span>${r.xn?`<span class="sub2 mt-1 truncate">${esc(r.xn)}</span>`:''}</div>`};
-const EXTRA={Apply:['adl','tuit','fee','ch'],Application:['adl','upd'],Offer:['sub','ref','offer','dl'],Deposit:['dep','upd'],Accommodation:['upd'],Visa:['doc','upd'],Flight:[],Join:['doc','dep','upd'],Completed:['enr','doc'],Exited:[]};
-const SS_CLS={'Waiting commission':'bg-yellow-100 text-yellow-800','Joined':'bg-green-100 text-green-700','In progress':'bg-grey-100 text-grey-700','Pending review':'bg-secondary-100 text-secondary-1100','Fixing':'bg-yellow-100 text-yellow-800','Waiting school decision':'bg-blue-100 text-blue-700','Accepted':'bg-green-100 text-green-700','Offer accepted':'bg-green-100 text-green-700','Rejected':'bg-red-100 text-red-600','Deposit due':'bg-secondary-100 text-secondary-1100','Deposit paid':'bg-green-100 text-green-700'};
-const SS_SUB={'Waiting commission':'Invoice sent to the school','Joined':'','In progress':'Student is filling in','Pending review':'Waiting for your review','Fixing':'Sent back with comments','Waiting school decision':'Submitted to the school','Accepted':'Waiting for student decision','Offer accepted':'Student accepted','Rejected':'Rejected by the school','Deposit due':'Not paid yet','Deposit paid':'Paid to the school'};
+const EXTRA={Shortlist:['adl','tuit','fee','ch','added'],Preparing:['pgr','adl','ch','fee','upd'],'Uni Application':['pgr','adl','ch','fee','upd'],Offer:['ans','sub','wait','nd','ref'],Deposit:['offer','od','ab','dep','depdue','cond','schl'],'Final Offer':['deppaid','doc','cond','ps','upd'],Visa:['vint','vres','ps','upd'],Flight:['ps'],Accommodation:['ps','upd'],Join:['enr','doc','pstd','t1','upd'],Completed:['t1','rate','cst2','invsent','recv'],Exited:['by','xnote']};
+const SS_CLS={'Waiting invoice':'bg-yellow-100 text-yellow-800','Waiting payment':'bg-blue-100 text-blue-800','Deferred':'bg-purple-100 text-purple-800','Waitlisted':'bg-yellow-100 text-yellow-800','Interview requested':'bg-blue-100 text-blue-800','More info requested':'bg-orange-100 text-orange-800','Waiting commission':'bg-yellow-100 text-yellow-800','Joined':'bg-green-100 text-green-700','In progress':'bg-grey-100 text-grey-700','Pending review':'bg-secondary-100 text-secondary-1100','Fixing':'bg-yellow-100 text-yellow-800','Waiting school decision':'bg-blue-100 text-blue-700','Accepted':'bg-green-100 text-green-700','Offer accepted':'bg-green-100 text-green-700','Rejected':'bg-red-100 text-red-600','Deposit due':'bg-secondary-100 text-secondary-1100','Deposit paid':'bg-green-100 text-green-700'};
+const SS_SUB={'Waiting invoice':'Commission invoice not created yet','Waiting payment':'Waiting for the school to pay','Deferred':'Waiting for the school','Waitlisted':'','Interview requested':'','More info requested':'','Waiting commission':'Invoice sent to the school','Joined':'','In progress':'Student is filling in','Pending review':'Waiting for your review','Fixing':'Sent back with comments','Waiting school decision':'Submitted to the school','Accepted':'Waiting for student decision','Offer accepted':'Student accepted','Rejected':'Rejected by the school','Deposit due':'Not paid yet','Deposit paid':'Paid to the school'};
 /* 14 Dec 19:59 (Saeed: shape and alignment): one tag size, one line unless the second line adds something */
 const SS_2=r=>r.ss==='Fixing'?(r.fixNote||''):r.ss==='Accepted'?'Waiting for student decision':'';
 /* 14 Dec 19:59 (Saeed: colours): same palette and look as the CE Application status (APP_HEX) — dot + word in the status colour, no tag */
-const SS_HEX={'Waiting commission':'#C27803','Joined':'#057A55','In progress':'#1C64F2','Pending review':'#FF5A1F','Fixing':'#E02424','Waiting school decision':APP_HEX['Sent by partner'],'Accepted':APP_HEX['Approved'],'Offer accepted':APP_HEX['Approved'],'Rejected':'#E02424','Deposit due':APP_HEX['Sent by partner'],'Deposit paid':APP_HEX['Approved']};
+const SS_HEX={'Waiting invoice':'#C27803','Waiting payment':'#1C64F2','Deferred':'#7E3AF2','Waitlisted':'#C27803','Interview requested':'#1C64F2','More info requested':'#D03801','Waiting commission':'#C27803','Joined':'#057A55','In progress':'#1C64F2','Pending review':'#FF5A1F','Fixing':'#E02424','Waiting school decision':APP_HEX['Sent by partner'],'Accepted':APP_HEX['Approved'],'Offer accepted':APP_HEX['Approved'],'Rejected':'#E02424','Deposit due':APP_HEX['Sent by partner'],'Deposit paid':APP_HEX['Approved']};
 const ssWord=r=>{if(!r.ss)return '<span class="text-grey-500">—</span>';const c=SS_HEX[r.ss]||'#827599';return `<span class="inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap" style="color:${c}"><span class="w-2 h-2 rounded-full shrink-0" style="background:${c}" aria-hidden="true"></span>${esc(r.ss)}</span>`};
 const ssCell=r=>{const s2=SS_2(r);return `<div class="flex flex-col items-start justify-center gap-0.5 min-w-0">${ssWord(r)}${s2?`<span class="text-xs text-grey-600 truncate max-w-full" title="${esc(s2)}">${esc(s2)}</span>`:''}</div>`};
 const SSC={k:'ss',label:'Status',sort:1,w:230,r:r=>r.ss?ssCell(r):dashC};
-const TAB_IC={Apply:'tc-lead',Application:'tc-application',Offer:'tc-offer-letter',Deposit:'money',Accommodation:'tc-accommodation',Visa:'tc-visa',Flight:'tc-flight-info',Join:'tc-enrolled',Completed:'tick-square'};
+const TAB_IC={Shortlist:'tc-lead',Preparing:'tc-application','Uni Application':'document-upload','Final Offer':'medal-star',Offer:'tc-offer-letter',Deposit:'money',Accommodation:'tc-accommodation',Visa:'tc-visa',Flight:'tc-flight-info',Join:'tc-enrolled',Completed:'tick-square'};
 /* 14 Dec 19:23/19:43 (Saeed): icons on every Study Abroad Tracker tab — fixed stages only; T-010 (no icons) stays for the CE Tracker */
 /* 15 Dec 16:10 (Saeed): Completed and Exited tabs look like the CE Tracker ones — divider, green tick / red exit icon, coloured text and count */
 const icoTabs=h=>icoTabs0(h).replace(/<button role="tab" aria-selected="(true|false)" class="([^"]*)" data-act="saTab" data-v="(Completed|Exited)" data-tico="1"><span class="tico">.*?<\/span>/g,(m,a,c,v)=>`${v==='Completed'?'<span class="pst-div" aria-hidden="true"></span>':''}<button role="tab" aria-selected="${a}" class="pst-tab ${v==='Completed'?'is-g':'is-r'}${a==='true'?' on':''}" data-act="saTab" data-v="${v}" data-tico="0">${vx(v==='Completed'?'tick-circle':'logout',18,'currentColor')}`);
@@ -7706,12 +7717,12 @@ const stgC={k:'stg',label:'Stage',w:150,r:r=>`<span class="pill !h-6 !text-[12px
 const xsC={k:'xs',label:'Left at stage',w:150,r:r=>txtC(r.xs)},xdC={k:'closedOn',label:'Exited on',sort:1,w:140,r:r=>txtC(uaDate(r.closedOn))};
 /* 14 Dec (Saeed): a student's applications sit together, in priority order, unless the admin sorts a column */
 const byStu=rows=>{if(S.sort.saSch?.k)return rows;const o={};rows.forEach((r,i)=>{const k=r.name+'|'+r.program;if(!(k in o))o[k]=i});return rows.slice().sort((a,b)=>o[a.name+'|'+a.program]-o[b.name+'|'+b.program]||(a.prio||0)-(b.prio||0))};
-pgSaTrack=function(){seed();if(S.sa.prog==='All programs'||!SA_PROGS.includes(S.sa.prog))S.sa.prog=DEFP.sa&&DEFP.sa!=='All programs'&&SA_PROGS.includes(DEFP.sa)?DEFP.sa:SA_PROGS.find(p=>p!=='All programs');const T=S.saT;if(!TABS().includes(T.tab))T.tab='Apply';const tab=T.tab,base=S.T.saSch.filter(saProg);
+pgSaTrack=function(){seed();if(S.sa.prog==='All programs'||!SA_PROGS.includes(S.sa.prog))S.sa.prog=DEFP.sa&&DEFP.sa!=='All programs'&&SA_PROGS.includes(DEFP.sa)?DEFP.sa:SA_PROGS.find(p=>p!=='All programs');const T=S.saT;if(!TABS().includes(T.tab))T.tab='Shortlist';const tab=T.tab,base=S.T.saSch.filter(saProg);
  const prog=S.sa.prog!=='All programs',L=prog?STG.filter(s=>!(S.saHide[S.sa.prog]||[]).includes(s)):STG;
  if(tab!=='Completed'&&tab!=='Exited'&&!L.includes(tab)){T.tab=L[0];return pgSaTrack()}
  const wp=tab==='Exited'&&T.wp,pre=r=>saProg(r)&&(wp?r.pst==='Active'&&!!r.wreq:inTab(r,tab))&&(tab!=='Completed'||T.cf==='All'||(T.cf==='Paid'?comLbl(r)==='Paid':comLbl(r)!=='Paid'&&comLbl(r)!=='Without commission'));
  let rows=byStu(tRows('saSch',pre,['name','school','major','intake','status']));LIST.saSch=()=>byStu(tRows('saSch',pre,['name','school','major','intake','status']));
- const cols=wp&&window.__saWd?window.__saWd.cols():[UA_C.st,UA_C.prog,UA_C.intake,...(tab==='Exited'?[XC,xsC,xdC]:[]),...EXTRA[tab].map(k=>UA_C[k]),...(tab==='Flight'?[...flCols(),UA_C.upd]:[]),...(tab==='Join'||tab==='Completed'?[COM]:[]),UA_C.asg,...(['Offer','Deposit','Join'].includes(tab)?[SSC]:[]),{k:'act',label:tab==='Exited'?'Action':'Next action',w:tab==='Exited'?190:Math.max(150,nxW(['Completed'].includes(tab)?'':tab)+42+40),r:nx}].filter(Boolean);
+ const cols=wp&&window.__saWd?window.__saWd.cols():[UA_C.st,UA_C.prog,UA_C.intake,...(tab==='Exited'?[XC,xsC,xdC]:[]),...EXTRA[tab].map(k=>UA_C[k]),...(tab==='Flight'?[...flCols(),UA_C.upd]:[]),COM,UA_C.asg,...(['Uni Application','Offer','Deposit','Join'].includes(tab)?[SSC]:[]),{k:'act',label:tab==='Exited'?'Action':'Next action',w:tab==='Exited'?190:Math.max(150,nxW(['Completed'].includes(tab)?'':tab)+42+40),r:nx}].filter(Boolean);
  const tabs=[...L,'Completed','Exited'].map(t=>[t,base.filter(r=>inTab(r,t)).length]);
  const empty=!rows.length&&!S.q.saSch;
  const chip=l=>`<button class="h-8 px-3 rounded-full border text-sm ${T.cf===l?'border-primary-1000 bg-primary-100 text-primary-1000 font-medium':'border-primary-200 bg-white text-grey-700 hover:bg-primary-50'}" data-act="saCf" data-v="${l}" aria-pressed="${T.cf===l}">${l}</button>`;
@@ -7758,13 +7769,13 @@ const aTabs=()=>{const L=S.sa.prog!=='All programs'?STG.filter(s=>!(S.saHide[S.s
 const kb=r=>`<button class="iconbtn !w-9 !h-9 !rounded-lg" data-act="uaMenu" data-id="${r.id}" aria-label="More actions" aria-haspopup="menu" aria-expanded="false">${ic('kebab',18)}</button>`;
 const nx=r=>A.nx(r); /* same action cell as the Tracker */
 const PST={Active:'bg-primary-100 text-primary-1000',Completed:'bg-green-100 text-green-700',Exited:'bg-red-100 text-red-600'};
-const stgCell=u=>`<div class="leading-tight min-w-0"><span class="pill !h-6 !text-[12px] ${PST[u.pst]}">${u.pst==='Exited'?'Exited':u.pst==='Completed'?'Completed':esc(u.stg)}</span><span class="sub2 mt-0.5 truncate ${u.pst==='Exited'?'text-red-600':''}">${u.pst==='Exited'?esc(u.xr||'Other')+' · left at '+esc(u.xs||u.stg):u.pst==='Completed'?'Joined '+esc(uaDate(u.enr)):u.ss&&['Application','Offer','Deposit'].includes(u.stg)?esc(u.ss):'Stage '+(stgsOf(u).indexOf(u.stg)+1)+' of '+stgsOf(u).length}</span></div>`;
+const stgCell=u=>`<div class="leading-tight min-w-0"><span class="pill !h-6 !text-[12px] ${PST[u.pst]}">${u.pst==='Exited'?'Exited':u.pst==='Completed'?'Completed':esc(u.stg)}</span><span class="sub2 mt-0.5 truncate ${u.pst==='Exited'?'text-red-600':''}">${u.pst==='Exited'?esc(u.xr||'Other')+' · left at '+esc(u.xs||u.stg):u.pst==='Completed'?'Joined '+esc(uaDate(u.enr)):u.ss&&['Preparing','Offer','Deposit'].includes(u.stg)?esc(u.ss):'Stage '+(stgsOf(u).indexOf(u.stg)+1)+' of '+stgsOf(u).length}</span></div>`;
 const comC=u=>{const l=comLbl(u);return `<span class="pill !h-6 !text-[12px] ${{'Paid':'bg-green-100 text-green-700','Invoice created':'bg-blue-100 text-blue-700','Not invoiced':'bg-secondary-100 text-secondary-1100'}[l]||'bg-grey-100 text-grey-700'}">${l}</span>`};
 function subRows(r,span){const tab=S.saA?.tab||'All';if(!S.saOpen.has(r.id)&&tab==='All')return '';
  let L=saAppsOf(r);if(tab!=='All'&&tab!=='Pending review')L=L.filter(u=>inTab(u,tab));if(!L.length)return '';
  const C=[['School program',300,u=>`<div class="sa-pn min-w-0" data-act="saSubOpen" data-id="${u.id}" data-stu="${r.id}" role="button" tabindex="0" aria-label="Open ${esc(u.major)} at ${esc(u.school)}">${uaPrg(u)}</div>`],['Intake',120,u=>txtC(u.intake)],
-  ['Stage',210,u=>u._await?`<div class="leading-tight"><span class="pill !h-6 !text-[12px] bg-primary-100 text-primary-1000">Apply</span><span class="sub2 mt-0.5">Awaiting agency review</span></div>`:stgCell(u)],
-  ['Status',230,u=>u._await?dashC:u.pst==='Active'&&u.ss&&['Application','Offer','Deposit'].includes(u.stg)?window.saSSCell(u):uaStC(u)],['Next deadline',190,u=>u._await||u.pst!=='Active'?dashC:uaDl(u)],['Offer',170,u=>u._await?dashC:UA_C.offer.r(u)],['Deposit',130,u=>u._await?dashC:uaDep(u)],
+  ['Stage',210,u=>u._await?`<div class="leading-tight"><span class="pill !h-6 !text-[12px] bg-primary-100 text-primary-1000">Shortlist</span><span class="sub2 mt-0.5">Awaiting agency review</span></div>`:stgCell(u)],
+  ['Status',230,u=>u._await?dashC:u.pst==='Active'&&u.ss&&['Preparing','Offer','Deposit'].includes(u.stg)?window.saSSCell(u):uaStC(u)],['Next deadline',190,u=>u._await||u.pst!=='Active'?dashC:uaDl(u)],['Offer',170,u=>u._await?dashC:UA_C.offer.r(u)],['Deposit',130,u=>u._await?dashC:uaDep(u)],
   ['Priority',110,u=>u.of>1?`<span class="pill !h-6 !text-[12px] bg-primary-100 text-primary-1000">${u.prio} of ${u.of}</span>`:'<span class="text-grey-500">Only one</span>'],['Commission',230,u=>u._await||!u.com?'<span class="text-grey-500">—</span>':window.saComCell(u)],['Documents',150,u=>saDocC(r)],['Counsellor',190,u=>saCnsC(r)],['Submitted',140,u=>txtC(uaDate(u.sub))],['Last activity',130,u=>txtC(u.upd)],
   ['Next action',230,u=>u._await?`<button class="btn btn-sor h-9 px-3 text-sm whitespace-nowrap" data-act="saReview" data-id="${r.id}" data-u="${u.id}">Review lead</button>`:nx(u)]];
  const w=C.reduce((a,c)=>a+c[1],0);
@@ -7803,7 +7814,7 @@ function stepper(r){const L=stgsOf(r),at=r.pst==='Exited'?(r.xs||r.stg):r.stg,cu
   return `<li class="flex items-start gap-3 ${i<L.length-1?'pb-2':''} relative" ${on?'aria-current="step"':''}>${i<L.length-1?`<span class="absolute left-3 top-6 bottom-0 w-px ${done?'bg-primary-1000':'bg-primary-200'}" aria-hidden="true"></span>`:''}${dot}<div class="min-w-0 leading-tight pt-0.5"><div class="text-sm ${on?'font-semibold text-grey-1000':done?'text-grey-900':'text-grey-600'}">${s}</div>${sub?`<div class="text-xs ${ex?'text-red-600':'text-grey-600'} truncate">${sub}</div>`:''}</div></li>`}).join('')}</ol>`}
 function panelBody(r){A.seed();
  const head=`<div class="flex items-center gap-2 flex-wrap mb-3 empty:hidden">${r.of>1?`<span class="pill !h-6 bg-grey-100 text-grey-700" data-tip="Order the student applied">Priority ${r.prio} of ${r.of}</span>`:''}</div>`;
- const base=row('Program',esc(r.major))+row('Intake',esc(r.intake))+(r.pst==='Active'&&r.ss&&['Application','Offer','Deposit'].includes(r.stg)?row('Status',A.ssWord(r)):'')+(r.ss==='Fixing'&&r.fixNote?row('Your comment',esc(r.fixNote)):'');
+ const base=row('Program',esc(r.major))+row('Intake',esc(r.intake))+(r.pst==='Active'&&r.ss&&['Preparing','Offer','Deposit'].includes(r.stg)?row('Status',A.ssWord(r)):'')+(r.ss==='Fixing'&&r.fixNote?row('Your comment',esc(r.fixNote)):'');
  const dl=r.pst==='Active'?`<div class="py-1">${uaDl(r)}</div>`:'';
  const past=i=>STG.indexOf(r.stg)>=i||r.pst==='Completed'; /* record has reached the stage */
  const offer=r.offer&&past(2)?sec('School decision',row('Offer',esc(r.offer))+(r.met?row('Conditions',esc(r.met)):'')+(r.acceptBy?row('Student must accept by',esc(uaDate(r.acceptBy))):'')):'';
@@ -7812,7 +7823,7 @@ function panelBody(r){A.seed();
  const fl=past(STG.indexOf('Flight'))&&!hid(r).includes('Flight')?sec('Flight',['arr','ret'].map(w=>{const f=flOf(r)[w];return row(FL_DEF[w].label,f?.date?`<button type="button" class="text-primary-1000 hover:underline" data-act="flEdit" data-id="${r.id}" data-w="${w}">${esc(fcFmtDate(f.date))}${f.time?' · '+esc(t12(f.time)):''}${f.no?' · '+esc(f.no):''}</button>`:`<button type="button" class="text-primary-1000 hover:underline" data-act="flEdit" data-id="${r.id}" data-w="${w}">+ Add</button>`)}).join('')):'';
  const com=r.com&&(r.stg==='Join'||r.pst==='Completed')?sec('Commission',`<div class="py-1">${window.saComCell(r)}</div>`):'';
  const ex=r.pst==='Exited'?sec('Exit',row('Reason',esc(r.xr||'Other'))+row('Left at stage',esc(r.xs||r.stg))+row('Exited on',esc(uaDate(r.closedOn)))+(r.xn?row('Note',esc(r.xn)):'')):'';
- return window.saUniTags(r)+head+base+dl+(r.stg==='Apply'&&window.saLeadQA?window.saLeadQA(r):'')+sec('Stages',stepper(r))+offer+dep+visa+fl+com+ex+(r._await&&r.pst==='Active'?'':`<div class="mt-3">${nx(r)}</div>`)+(window.saForceBtn?window.saForceBtn(r):'')}
+ return window.saUniTags(r)+head+base+dl+(r.stg==='Shortlist'&&window.saLeadQA?window.saLeadQA(r):'')+sec('Stages',stepper(r))+offer+dep+visa+fl+com+ex+(r._await&&r.pst==='Active'?'':`<div class="mt-3">${nx(r)}</div>`)+(window.saForceBtn?window.saForceBtn(r):'')}
 {const _pc=pvCard;pvCard=function(name,r){const out=_pc.apply(this,arguments);
  if(S.pv.kind==='sch'&&name==='Application'&&!S.pv.setup){try{const old=pvSec(name,r,'sch');if(old&&out.includes(old))return out.replace(old,()=>panelBody(r))}catch(e){console.warn('sa panel',e)}}
  return out}}
@@ -7845,10 +7856,10 @@ function paidDlg(r){modal({wide:1,title:'Mark commission as paid',body:`<div cla
   undoToast(`${r.name}: commission paid`,()=>{Object.assign(r,prev);redraw()})}}]})}
 /* tab change shows the table skeleton, like a page change */
 const skel=f=>function(){const x=f.apply(this,arguments);S.tload=true;render();clearTimeout(window._satl);window._satl=setTimeout(()=>{S.tload=false;render()},350);return x};
-Object.assign(H,{saInv:(t,e)=>{e?.stopPropagation?.();const r=rec(t.dataset.id);if(r)invDlg(r)},saPaid:(t,e)=>{e?.stopPropagation?.();const r=rec(t.dataset.id);if(r)paidDlg(r)},
+Object.assign(H,{saInv:(t,e)=>{e?.stopPropagation?.();const r=rec(t.dataset.id);if(r)(window.saInvDlg||invDlg)(r)},saPaid:(t,e)=>{e?.stopPropagation?.();const r=rec(t.dataset.id);if(r)paidDlg(r)},
  saTab:skel(H.saTab),saaTab:skel(H.saaTab),saRetry:()=>{S.saErr=0;history.replaceState(null,'',location.pathname+location.hash);render()}});
 /* Apply = the agency review: approving the student moves his applications from Apply to Application (Undo restores them); rejecting closes them → Exited · Not eligible */
-{const _a=saApprove;saApprove=function(r){const L=saAppsOf(r);const res=_a.apply(this,arguments);L.forEach(u=>{if(u.pst==='Active'&&u.stg==='Apply')u.stg='Application'});render();return res}}
+{const _a=saApprove;saApprove=function(r){const L=saAppsOf(r);const res=_a.apply(this,arguments);L.forEach(u=>{if(u.pst==='Active'&&u.stg==='Shortlist')u.stg='Preparing'});render();return res}}
 /* a program published from the wizard shows in the program switcher (no records yet → empty states) */
 {const _p=H.wpublish;H.wpublish=function(){const nm=(S.wiz.info.name||'').trim();const out=_p.apply(this,arguments);if(isSA()&&nm&&!SA_PROGS.includes(nm))SA_PROGS.push(nm);return out}}
 /* error state — [OUT OF SCOPE – suggestion: copy] the prototype has no API; open the page with ?state=error to see it */
@@ -7883,17 +7894,28 @@ function snap(r){const L=mine(r),a=STU(r);return {L:L.map(u=>[u,{...u}]),a:a&&[a
 function back(s,r){s.L.forEach(([u,c])=>{for(const k in u)delete u[k];Object.assign(u,c)});if(s.a){const[a,c]=s.a;for(const k in a)delete a[k];Object.assign(a,c)}after(r)}
 const scopeF=(r,W,verb)=>W.length>1?uaF(`${verb} *`,uaOpts('sc',[`Only ${lbl(r)}`,`All ${W.length} waiting applications`],'')):'';
 const needPick=(g,msg)=>{if(uaV(g))return;const el=$(`#layer [data-ug="${g}"]`);if(el&&!el.parentElement.querySelector('.ua-err')){const m=document.createElement('span');m.className='ua-err text-xs text-red-600';m.setAttribute('role','alert');m.textContent=msg;el.after(m)}throw 'keep'};
-function doApprove(r,L){const s=snap(r);L.forEach(u=>{delete u._await;Object.assign(u,{stg:'Application',status:'Preparing',detail:'Collecting documents'})});stuSync(r);after(r);
+function doApprove(r,L){const s=snap(r);L.forEach(u=>{delete u._await;Object.assign(u,{stg:'Preparing',status:'Preparing',detail:'Collecting documents'})});stuSync(r);after(r);
  undoToast(L.length>1?`${r.name}: ${L.length} applications can start`:`${r.name}: ${lbl(L[0])} can start`,()=>back(s,r))}
-function apU(r){const W=waiting(r);if(W.length<2)return doApprove(r,[r]);
- modal({wide:1,title:'Approve & start application',body:`<div class="flex flex-col gap-4">${uaNote(`${esc(r.name)} has ${W.length} applications waiting for review.`)}${scopeF(r,W,'Approve')}</div>`,
-  actions:[{label:'Cancel'},{label:'Approve & start',cls:'btn-p',fn:()=>{needPick('sc','Choose which applications');doApprove(r,uaV('sc').startsWith('All')?W:[r])}}]})}
-function rejU(r){const W=waiting(r);
- modal({wide:1,title:'Reject application',body:`<div class="flex flex-col gap-4">${uaNote(`${esc(r.major)} · ${esc(r.school)}. Rejected applications move to <b>Exited</b>.`)}${scopeF(r,W,'Reject')}${uaF('Reason *',uaOpts('rx',A.EXR8,''))}${uaF('Note (optional)','<textarea class="w-full rounded-xl border border-primary-200 px-3 py-2 text-sm" rows="2" data-uf="rn"></textarea>')}</div>`,
-  actions:[{label:'Cancel'},{label:'Reject',cls:'btn-p !bg-red-600 hover:!bg-red-800',fn:()=>{if(W.length>1)needPick('sc','Choose which applications');needPick('rx','Pick a reason');
-   const L=W.length>1&&uaV('sc').startsWith('All')?W:[r],why=uaV('rx'),s=snap(r);
-   L.forEach(u=>{delete u._await;Object.assign(u,{was:u.status,status:'Closed',detail:why,pst:'Exited',xr:why,xs:'Apply',xn:uaVal('rn'),closedOn:uaAdd(0),closedBy:'Saeed Gamal'})});stuSync(r,why);after(r);
-   undoToast(L.length>1?`${r.name}: ${L.length} applications rejected`:`${r.name}: ${lbl(r)} rejected`,()=>back(s,r))}}]})}
+function apU(r){const W=waiting(r).slice().sort((x,y)=>(x.prio||0)-(y.prio||0));if(W.length<2)return doApprove(r,[r]);
+ const row=u=>`<label class="flex items-center gap-3 min-h-14 px-3 py-2 rounded-xl border border-primary-200 cursor-pointer hover:bg-primary-50 has-[:checked]:border-primary-1000 has-[:checked]:bg-primary-100"><input type="checkbox" class="ck shrink-0" data-apk="${u.id}" ${u.id===r.id?'checked':''}><span class="min-w-0 flex-1"><span class="block text-sm font-medium text-grey-1000 truncate">${esc(u.major)}</span><span class="block text-xs text-grey-600 truncate">${esc(u.school)}</span></span><span class="text-xs text-grey-600 shrink-0">Priority ${u.prio||'—'}</span></label>`;
+ modal({wide:1,title:'Approve & start application',body:`<div class="flex flex-col gap-4">${uaNote(`${esc(r.name)} has ${W.length} applications waiting for review. Check the ones you approve.`)}<div class="flex flex-col gap-2" data-apl>${W.map(row).join('')}</div><span class="ua-err hidden text-xs text-red-600" role="alert" data-aperr>Check at least one application</span></div>`,
+  actions:[{label:'Approve & start',cls:'btn-p',fn:()=>{const ids=[...document.querySelectorAll('#layer [data-apk]:checked')].map(i=>i.dataset.apk);if(!ids.length){$('#layer [data-aperr]')?.classList.remove('hidden');throw 'keep'}doApprove(r,W.filter(u=>ids.includes(u.id)))}}]});
+ const btn=$('#layer [data-act="modalBtn"][data-i="0"]');if(btn)btn.classList.add('flex-1','w-full','justify-center');
+ const upd=()=>{const n=document.querySelectorAll('#layer [data-apk]:checked').length;if(btn){btn.textContent=n>1?`Approve & start ${n} applications`:'Approve & start application';btn.disabled=!n;btn.classList.toggle('opacity-50',!n)}if(n)$('#layer [data-aperr]')?.classList.add('hidden')};
+ $('#layer [data-apl]')?.addEventListener('change',upd);upd()}
+function rejU(r){const W=waiting(r).slice().sort((x,y)=>(x.prio||0)-(y.prio||0)),many=W.length>1;
+ const row=u=>`<label class="flex items-center gap-3 min-h-14 px-3 py-2 rounded-xl border border-primary-200 cursor-pointer hover:bg-primary-50 has-[:checked]:border-red-600 has-[:checked]:bg-red-50"><input type="checkbox" class="ck shrink-0" data-rjk="${u.id}" ${u.id===r.id?'checked':''}><span class="min-w-0 flex-1"><span class="block text-sm font-medium text-grey-1000 truncate">${esc(u.major)}</span><span class="block text-xs text-grey-600 truncate">${esc(u.school)}</span></span><span class="text-xs text-grey-600 shrink-0">Priority ${u.prio||'—'}</span></label>`;
+ const radio=(vals)=>`<div class="grid grid-cols-2 gap-2" data-radio data-ug="rx" data-v="">${vals.map(v=>`<button type="button" class="ua-opt min-h-11 py-2 px-3 rounded-xl border text-sm text-left inline-flex items-center gap-2.5 border-primary-200 bg-white text-grey-800" data-act="uaOpt" data-v="${esc(v)}" aria-pressed="false"><span class="w-4 h-4 rounded-full border-2 border-grey-400 grid place-items-center shrink-0"></span><span class="leading-tight">${esc(v)}</span></button>`).join('')}</div>`;
+ modal({wide:1,title:'Reject application',body:`<div class="flex flex-col gap-4"><p class="text-sm text-grey-600">${esc(r.name)} · rejected applications move to <b class="font-medium text-grey-900">Exited</b>.</p>
+  ${many?`<div class="flex flex-col gap-1.5"><span class="text-sm font-medium text-grey-900">Applications to reject *</span><div class="flex flex-col gap-2" data-rjl>${W.map(row).join('')}</div><span class="ua-err hidden text-xs text-red-600" role="alert" data-rjerr>Check at least one application</span></div>`:`<div class="text-sm text-grey-800"><b class="font-medium">${esc(r.major)}</b> · ${esc(r.school)}</div>`}
+  ${uaF('Reason *',radio(A.EXR8))}${uaF('Note (optional)','<textarea class="w-full min-h-[72px] rounded-xl border border-primary-200 px-3 py-2.5 text-sm font-normal resize-y focus:border-primary-1000 focus:ring-1 focus:ring-primary-1000" rows="3" data-uf="rn" placeholder="Why the application is rejected"></textarea>')}</div>`,
+  actions:[{label:'Reject application',cls:'btn-red',fn:()=>{const ids=many?[...document.querySelectorAll('#layer [data-rjk]:checked')].map(i=>i.dataset.rjk):[r.id];if(!ids.length){$('#layer [data-rjerr]')?.classList.remove('hidden');throw 'keep'}needPick('rx','Pick a reason');
+   const L=W.length?W.filter(u=>ids.includes(u.id)):[r],why=uaV('rx'),s=snap(r);
+   L.forEach(u=>{delete u._await;Object.assign(u,{was:u.status,status:'Closed',detail:why,pst:'Exited',xr:why,xs:'Shortlist',xn:uaVal('rn'),closedOn:uaAdd(0),closedBy:'Saeed Gamal'})});stuSync(r,why);after(r);
+   undoToast(L.length>1?`${r.name}: ${L.length} applications rejected`:`${r.name}: ${lbl(L[0])} rejected`,()=>back(s,r))}}]});
+ const btn=$('#layer [data-act="modalBtn"][data-i="0"]');if(btn)btn.classList.add('flex-1','w-full','justify-center','inline-flex','items-center','gap-1.5');
+ const upd=()=>{const n=many?document.querySelectorAll('#layer [data-rjk]:checked').length:1;if(btn){btn.innerHTML=`${vx('logout',18,'currentColor')}<span>${n>1?`Reject ${n} applications`:'Reject application'}</span>`;btn.dataset.nochk=n?'':'1'}if(n)$('#layer [data-rjerr]')?.classList.add('hidden');window.reqBtn?.()};
+ $('#layer [data-rjl]')?.addEventListener('change',upd);upd()}
 const rec=id=>S.T.saSch.find(x=>x.id===id);
 Object.assign(H,{saApU:(t,e)=>{e?.stopPropagation?.();const r=rec(t.dataset.id);if(r)apU(r)},saRejU:(t,e)=>{e?.stopPropagation?.();const r=rec(t.dataset.id);if(r)rejU(r)},
  saUniSw:(t,e)=>{e?.stopPropagation?.();const u=rec(t.dataset.id);if(!u)return;if(onProfile()){S.profUni=u.id;render();return}const a=STU(u);H.saSubOpen({dataset:{id:u.id,stu:a?.id||''}})}});
@@ -7944,7 +7966,7 @@ window.saAppReview=r=>{const stu=S.T.saApps.find(a=>a.name===r.name&&a.program==
   ${uaF('Decision *',uaOpts('rv',['Approve & submit','Request changes'],''))}${uaF('Comment for the student (required to request changes)',ta('rc','What should the student fix?'))}</div>`,
   actions:[{label:'Cancel'},{label:'Continue',cls:'btn-p',fn:()=>{pick('rv','Choose a decision');const v=uaV('rv');
    if(v==='Request changes'){const c=uaVal('rc').trim();if(!c){uaReq([['[data-uf=rc]','Write what the student should fix']]);throw 'keep'}const s=snap([r]);Object.assign(r,{ss:'Fixing',fixNote:c,upd:'Just now'});redraw();undoToast(`${r.name}: sent back to fix · student notified`,()=>back(s));return}
-   if(r.status!=='Preparing')Object.assign(r,{status:'Preparing'});setTimeout(()=>uaNext(r),60)}}]})};
+   window.saToUni(r)}}]})};
 H.saOpenFull=(t,e)=>{e?.stopPropagation?.();closeModal();saOpenReview(t.dataset.id)};
 /* Offer · Waiting school decision */
 /* 15 Dec 17:32 (Saeed): School decision = Accepted / Rejected only (offer type, conditions and dates removed — they came from the old School applications dialog, not from Saeed),
@@ -7972,7 +7994,7 @@ window.saDepDlg=r=>{modal({wide:1,title:'Record deposit',body:`<div class="flex 
 /* 15 Dec 17:40–17:42 (Saeed): stage dialogs have one full-width button "Confirm and move to › <next stage>", no Cancel */
 window.saMoveBtn=r=>{const b=$('#layer [data-act="modalBtn"][data-i="0"]');if(!b)return;b.classList.add('inline-flex','items-center','justify-center','gap-1.5','flex-1','w-full');b.innerHTML=`<span>Confirm and move to</span>${ic('chevR',16)}<span>${esc(A.nextOf(r)||'the next stage')}</span>`};
 /* Application · In progress / Fixing: the admin can push it on from the profile only */
-window.saForceBtn=r=>r.pst==='Active'&&r.stg==='Application'&&r.ss!=='Pending review'?`<button type="button" class="mt-2 text-sm font-medium text-primary-1000 hover:underline" data-act="saForce" data-id="${r.id}">Move to ${esc(A.nextOf(r)||'Offer')} without review</button>`:'';
+window.saForceBtn=r=>r.pst==='Active'&&r.stg==='Preparing'&&r.ss!=='Pending review'?`<button type="button" class="mt-2 text-sm font-medium text-primary-1000 hover:underline" data-act="saForce" data-id="${r.id}">Move to ${esc(A.nextOf(r)||'Offer')} without review</button>`:'';
 H.saForce=(t,e)=>{e?.stopPropagation?.();const r=rec(t.dataset.id);if(!r)return;const n=A.nextOf(r)||'Offer';
  modal({title:`Move to ${n} without review?`,body:uaNote(`${esc(r.name)}'s application is <b>${esc(r.ss)}</b>. It moves to ${esc(n)} as submitted to the school.`),actions:[{label:'Cancel'},{label:`Move to ${n}`,cls:'btn-p',fn:()=>{const s=snap([r]);Object.assign(r,{stg:n,status:'Submitted',ss:'',detail:'Waiting for school',upd:'Just now'});redraw();undoToast(`${r.name}: moved to ${n}`,()=>back(s))}}]})};
 })();
@@ -8057,7 +8079,7 @@ const rec=id=>S.T.saSch.find(x=>x.id===id);
 /* b) review drawer: survey answers as Q&A */
 const qa=(title,rows)=>rows&&rows.length?`<div class="mt-1"><div class="text-xs font-semibold text-grey-600 uppercase tracking-wide mb-2">${esc(title)}</div><ol class="flex flex-col">${rows.map(([q,a])=>`<li class="py-2.5 border-b border-primary-100 last:border-0"><div class="text-xs text-grey-600">${esc(q)}</div><div class="text-sm font-medium text-grey-1000 mt-0.5 break-words">${a==null||a===''?'<span class="text-grey-500 font-normal">Not answered</span>':esc(a)}</div></li>`).join('')}</ol></div>`:'';
 {const _p=saPeek;saPeek=function(id){_p.apply(this,arguments);const l=$('#peek-layer'),a=S.T.saApps.find(x=>x.id===id);if(!l||!a)return;
- const L=saAppsOf(a),U=L.find(u=>u.id===S.peekU)||L[0];if(!U||U.stg!=='Apply')return;
+ const L=saAppsOf(a),U=L.find(u=>u.id===S.peekU)||L[0];if(!U||U.stg!=='Shortlist')return;
  const A=saAns(a),body=l.querySelector('.overflow-y-auto');if(!body)return;
  const note=[...body.querySelectorAll('.rounded-xl.bg-primary-50')].find(x=>/One application for all/.test(x.textContent));
  const secs=[...body.querySelectorAll(':scope > .card, :scope .card')].filter(c=>/^(Main Information|Education|English test|Program questions)/.test(c.querySelector('.font-semibold')?.textContent.trim()||''));
@@ -8135,7 +8157,7 @@ window.saLeadFor=leadFor;
 ['click','keydown'].forEach(ev=>window.addEventListener(ev,e=>{if(S.pv._saSwap||S.pv.kind!=='sch'||!e.target.closest?.('#pv-layer [data-sa-leadcard] [data-act]'))return;if(ev==='keydown'&&e.key!=='Enter')return;
  const r=rec(S.pv.open);if(!r)return;const l=leadFor(r),o={open:S.pv.open,kind:S.pv.kind};S.pv._saSwap=1;S.pv.open=l.id;S.pv.kind='lead';
  setTimeout(()=>{if(S.pv.kind==='lead'&&S.pv.open===l.id){S.pv.open=o.open;S.pv.kind=o.kind}S.pv._saSwap=0;if(S.pv.open)pvRender()},0)},true));
-function cards(){if(S.pv.kind!=='sch'||!S.pv.open||S.pv.setup)return;const r=rec(S.pv.open);if(!r||r.stg!=='Apply'||r.pst!=='Active')return;
+function cards(){if(S.pv.kind!=='sch'||!S.pv.open||S.pv.setup)return;const r=rec(S.pv.open);if(!r||r.stg!=='Shortlist'||r.pst!=='Active')return;
  const box=$('#pv-layer [data-pvbody] .flex.flex-col.gap-3.mt-3');if(!box||box.dataset.saLead===r.id)return;const l=leadFor(r);
  const k=S.pv.kind;S.pv.kind='lead';let html='';try{html=CARDS.map(c=>pvCard(c,l)).join('')}finally{S.pv.kind=k}
  box.innerHTML=html;box.dataset.saLead=r.id}
@@ -8165,18 +8187,20 @@ const card=(name,body,extra)=>`<div class="rounded-xl border border-primary-200 
 const row=(l,v)=>`<div class="flex items-center justify-between gap-3 text-sm py-1"><span class="text-grey-600 shrink-0">${l}</span><span class="text-grey-1000 font-medium text-right truncate min-w-0">${v}</span></div>`;
 const dash='<span class="text-grey-500 font-normal">—</span>';
 const SEC={
- Application:r=>window.saAppSection?window.saAppSection(r):'',
- Offer:r=>(r.stg==='Offer'&&r.ss?row('Status',A.ssWord(r)):'')+row('Offer',r.offer?esc(r.offer):dash)+(r.met?row('Conditions',esc(r.met)):'')+(r.acceptBy?row('Accept by',esc(uaDate(r.acceptBy))):'')+(r.accepted?row('Student accepted',esc(uaDate(r.accepted))):''),
+  'Uni Application':r=>(r.ss==='Deferred'?row('Status',A.ssWord(r))+row('Asked to move to',esc(r.deferTo||'—'))+row('Reason',esc(r.deferWhy||'—')):'')+(r.sub?row('Submitted',esc(uaDate(r.sub))):'')+(r.ch?row('Channel',esc(r.ch)):'')+(r.sub?row('School reference',r.ref?esc(r.ref):dash):'')+(r.fee&&r.sub?row('Application fee',esc(r.fee)+(r.feeSt?` · ${esc(r.feeSt)}`:'')):'')+(r.respBy?row('Response expected',esc(uaDate(r.respBy))):'')+(!r.sub&&r.ss!=='Deferred'?'<div class="text-sm text-grey-600">Ready to submit to the university.</div>':''),
+  'Final Offer':r=>r.finalOn?row('Final approval on',esc(uaDate(r.finalOn)))+row('Final approval letter',r.finalFile?esc(r.finalFile):dash)+((r.finalDocs2||(r.doc?[{type:r.doc,no:r.docNo}]:[])).map(d=>row(esc(d.type),esc(d.no||(d.file?'Attached':'—')))).join('')):'<div class="text-sm text-grey-600">Waiting for the final approval from the university.</div>',
+  Preparing:r=>window.saAppSection?window.saAppSection(r):'',
+ Offer:r=>(r.stg==='Offer'&&r.ss?row('Status',A.ssWord(r)):'')+(r.stg==='Offer'&&r.pst==='Active'?(r.waitDate&&r.ss==='Waitlisted'?row('Review date',esc(uaDate(r.waitDate))):'')+(r.intAt&&r.ss==='Interview requested'?row('Interview',esc(uaDate(r.intAt.slice(0,10)))+(r.intAt.slice(11)?' · '+esc(t12(r.intAt.slice(11))):'')):'')+(r.infoAsk&&r.ss==='More info requested'?row('School asked for',esc(r.infoAsk))+(r.infoDue?row('Due',esc(uaDate(r.infoDue))):''):''):row('Decision',r.pst==='Exited'&&r.xs==='Offer'?'<span class="text-red-600">Rejected</span>':'<span class="text-green-700">Accepted</span>'))+(r.offer?row('Offer type',esc(r.offer)):'')+(r.acceptBy?row('Accept by',esc(uaDate(r.acceptBy))):'')+(r.depAmt?row('Deposit',esc(r.depAmt)):'')+(r.offerFile?row('Offer letter',esc(r.offerFile)):'')+(r.pst==='Exited'&&r.xs==='Offer'&&r.rejWhy?row('Reason',esc(r.rejWhy)):''),
  Deposit:r=>row('Amount',r.dep?uaMoney(r,r.dep):dash)+row('Status',r.depPaid?'<span class="text-green-700">Paid</span>':'Due')+(r.depOn?row('Paid on',esc(uaDate(r.depOn))):''),
- Visa:r=>row('Confirmation document',r.doc?esc(r.doc):dash)+(r.docNo?row('Reference',esc(r.docNo)):''),
- Flight:r=>['arr','ret'].map(w=>{const f=flOf(r)[w];return row(FL_DEF[w].label,`<button type="button" class="text-primary-1000 hover:underline" data-act="flEdit" data-id="${r.id}" data-w="${w}">${f?.date?esc(fcFmtDate(f.date))+(f.time?' · '+esc(t12(f.time)):''):'+ Add'}</button>`)}).join(''),
- Join:r=>row('Joined',r.pst==='Completed'?esc(uaDate(r.enr)||'—'):'Waiting for confirmation')+(r.com?`<div class="py-1">${window.saComCell(r)}</div>`:'')};
-function stageCards(r){const hid=S.saHide[r.program]||[],L=A.STG.filter(s=>!hid.includes(s)&&s!=='Apply'&&s!=='Accommodation');
+ Visa:r=>window.saVisaSec?window.saVisaSec(r):'',
+ Flight:r=>{const F=r.fl||flOf(r);return [['arr','Destination flight'],['ret','Return home flight']].map(([w,l])=>{const f=F[w];return row(l,f?.date?esc(uaDate(f.date))+(f.time?' · '+esc(t12(f.time)):'')+(f.no?' · '+esc(f.no):''):dash)}).join('')},
+ Join:r=>row('Joined',r.enr?esc(uaDate(r.enr)):'Waiting for confirmation')+(r.stuNo?row('Student number',esc(r.stuNo)):'')+(window.saInvSec?window.saInvSec(r):'')};
+function stageCards(r){const hid=S.saHide[r.program]||[],L=A.STG.filter(s=>!hid.includes(s)&&s!=='Shortlist'&&s!=='Accommodation');
  const at=r.pst==='Exited'?(r.xs||r.stg):r.pst==='Completed'?'Join':r.stg,i=A.STG.indexOf(at);
  const reached=L.filter(s=>A.STG.indexOf(s)<=i).reverse();let h='';
  if(r.pst==='Exited')h+=card('Exit',row('Reason',esc(r.xr||'Other'))+row('Left at',esc(r.xs||r.stg))+(r.closedOn?row('Exited on',esc(uaDate(r.closedOn))):'')+(r.xn?row('Note',esc(r.xn)):'')+`<div class="mt-2">${A.nx(r)}</div>`,'!border-red-200');
- reached.forEach(s=>{const cur=r.pst==='Active'&&s===r.stg;h+=card(s,SEC[s](r)+(cur&&s!=='Application'?`<div class="mt-3">${A.nx(r)}</div>`:''),cur?'!border-primary-1000':'')});
- if(r.pst==='Active'&&!reached.includes(r.stg)&&r.stg!=='Apply')h=card(r.stg,`<div class="text-sm text-grey-600">No details for this stage yet.</div><div class="mt-3">${A.nx(r)}</div>`,'!border-primary-1000')+h;
+ reached.forEach(s=>{const cur=r.pst==='Active'&&s===r.stg;h+=card(s,SEC[s](r)+(cur&&s!=='Preparing'?`<div class="mt-3">${A.nx(r)}</div>`:''),cur?'!border-primary-1000':'')});
+ if(r.pst==='Active'&&!reached.includes(r.stg)&&r.stg!=='Shortlist')h=card(r.stg,`<div class="text-sm text-grey-600">No details for this stage yet.</div><div class="mt-3">${A.nx(r)}</div>`,'!border-primary-1000')+h;
  return h}
 function build(){if(S.pv.kind!=='sch'||!S.pv.open||S.pv.setup)return;const r=rec(S.pv.open);const box=$('#pv-layer [data-pvbody] .flex.flex-col.gap-3.mt-3');if(!r||!box||box.dataset.saProg===r.id+r.stg+r.pst+(r.ss||''))return;
  const l=window.saLeadFor(r),k=S.pv.kind;let main='',tail='';S.pv.kind='lead';try{main=pvCard('Main Info',l);tail=pvCard('Notes & Tasks',l)+pvCard('Activity Logs',l)}finally{S.pv.kind=k}
@@ -8216,19 +8240,19 @@ function paint(){const r=rec(RV.id);if(!r)return close();const D=data(r);D.forEa
  const secState=s=>{const ok=s.qs.filter(q=>!blank(q.val)).length,iss=open(r,s.k).length>0;return {ok,n:s.qs.length,done:ok===s.qs.length&&!iss,iss:iss||ok<s.qs.length&&ok>0}};
  const side=D.map((s,i)=>{const x=secState(s),on=i===RV.sec;
   const ico=on?`<span class="w-9 h-9 rounded-full bg-secondary-200 shrink-0"></span>`:x.done?`<span class="w-9 h-9 rounded-full bg-green-100 grid place-items-center shrink-0">${vx('tick-circle',18,'#0E9F6E')}</span>`:x.iss?`<span class="w-9 h-9 rounded-full bg-red-100 grid place-items-center shrink-0">${ic('info',18,'#E02424')}</span>`:`<span class="w-9 h-9 rounded-full bg-white/70 shrink-0"></span>`;
-  return `<button type="button" class="w-full flex items-center gap-3 rounded-2xl px-4 py-4 text-left ${on?'bg-white shadow-sm':'hover:bg-white/50'}" data-rv="sec" data-i="${i}" aria-current="${on}">${ico}<span class="flex-1 min-w-0"><span class="block text-base ${on?'font-semibold text-grey-1000':'text-grey-800'}">${esc(s.title)} (${x.ok}/${x.n})</span>${!on&&x.iss&&x.ok<x.n?'<span class="block text-xs text-grey-600">Please complete this section</span>':!on&&open(r,s.k).length?`<span class="block text-xs text-red-600">${open(r,s.k).length} open comment${open(r,s.k).length>1?'s':''}</span>`:''}</span>${open(r,s.k).length?`<span class="min-w-[22px] h-[22px] px-1.5 rounded-full bg-red-100 text-red-700 text-xs font-semibold inline-flex items-center justify-center shrink-0 tabular-nums" aria-label="${open(r,s.k).length} open comment${open(r,s.k).length>1?'s':''}">${open(r,s.k).length}</span>`:''}${on?ic('chevR',20,'#5B31AA'):''}</button>`}).join('');
+  return `<button type="button" class="w-full flex items-center gap-3 rounded-2xl px-3 xl:px-4 py-3 xl:py-4 text-left ${on?'bg-white shadow-sm':'hover:bg-white/50'}" data-rv="sec" data-i="${i}" aria-current="${on}">${ico}<span class="flex-1 min-w-0"><span class="block text-sm xl:text-base ${on?'font-semibold text-grey-1000':'text-grey-800'}">${esc(s.title)} (${x.ok}/${x.n})</span>${!on&&x.iss&&x.ok<x.n?'<span class="block text-xs text-grey-600">Please complete this section</span>':!on&&open(r,s.k).length?`<span class="block text-xs text-red-600">${open(r,s.k).length} open comment${open(r,s.k).length>1?'s':''}</span>`:''}</span>${open(r,s.k).length?`<span class="min-w-[22px] h-[22px] px-1.5 rounded-full bg-red-100 text-red-700 text-xs font-semibold inline-flex items-center justify-center shrink-0 tabular-nums" aria-label="${open(r,s.k).length} open comment${open(r,s.k).length>1?'s':''}">${open(r,s.k).length}</span>`:''}${on?ic('chevR',20,'#5B31AA'):''}</button>`}).join('');
  const q=S0.qs.map(x=>`<div class="flex flex-col gap-2"><label class="text-sm text-grey-900" for="rvq-${x.key}">${esc(x.q)}</label><input id="rvq-${x.key}" class="inp !h-12 !bg-grey-50" data-rvq="${x.key}" value="${esc(x.val||'')}" placeholder="Not answered"></div>`).join('');
  const soc=open(r,S0.k).length,pop=RV.pop===S0.k?`<div class="mt-3 w-[420px] max-w-full rounded-xl border border-primary-200 bg-white shadow-lg p-3 flex flex-col gap-2" data-rv-pop><textarea class="w-full rounded-lg border border-primary-300 px-3 py-2 text-sm" rows="3" placeholder="Write your comment on ${esc(S0.title)}" data-rvc></textarea><label class="flex items-center gap-2 text-sm text-grey-800"><input type="checkbox" data-rvn checked> Notify the student with this comment</label><div class="flex gap-2"><button class="btn btn-w h-10 flex-1 justify-center" data-rv="cmx">Cancel</button><button class="btn btn-p h-10 flex-1 justify-center" data-rv="cmadd" data-k="${S0.k}">Add Comment</button></div></div>`:'';
  const f=RV.filter,L=C.filter(c=>f==='All'||(f==='Unresolved'?!c.resolved:c.resolved)),qn=k=>{const s=D.find(s=>s.k===String(k).split(':')[0]);return s?s.title:''};
  const drawer='';
- const tst=RV.toast?`<div class="fixed left-[449px] bottom-[96px] z-[93] w-[320px] rounded-xl bg-white shadow-xl border border-primary-100 p-4" role="status"><div class="flex items-start gap-3"><span class="w-8 h-8 rounded-lg bg-green-100 grid place-items-center shrink-0">${vx('tick-square',18,'#0E9F6E')}</span><div class="flex-1 min-w-0"><div class="text-sm font-semibold text-grey-1000">${esc(RV.toast.t)}</div><div class="text-sm text-grey-700">${esc(RV.toast.d)}</div></div><button class="iconbtn !w-7 !h-7" data-rv="tx" aria-label="Close">${ic('x',14)}</button></div><button class="btn btn-w h-9 w-full justify-center mt-3 !text-sm" data-rv="undo">Undo</button></div>`:'';
+ const tst=RV.toast?`<div class="fixed left-[324px] xl:left-[384px] 2xl:left-[449px] bottom-[96px] z-[93] w-[320px] rounded-xl bg-white shadow-xl border border-primary-100 p-4" role="status"><div class="flex items-start gap-3"><span class="w-8 h-8 rounded-lg bg-green-100 grid place-items-center shrink-0">${vx('tick-square',18,'#0E9F6E')}</span><div class="flex-1 min-w-0"><div class="text-sm font-semibold text-grey-1000">${esc(RV.toast.t)}</div><div class="text-sm text-grey-700">${esc(RV.toast.d)}</div></div><button class="iconbtn !w-7 !h-7" data-rv="tx" aria-label="Close">${ic('x',14)}</button></div><button class="btn btn-w h-9 w-full justify-center mt-3 !text-sm" data-rv="undo">Undo</button></div>`:'';
  l.innerHTML=`<div class="fixed inset-0 z-[90] flex bg-white" role="dialog" aria-modal="true" aria-label="Review application · ${esc(r.name)}">
-  <aside class="w-[425px] shrink-0 flex flex-col p-10" style="background:linear-gradient(160deg,#EEE9F7 0%,#FBF5F2 60%,#FDF1E7 100%)"><h1 class="text-2xl font-semibold text-grey-1000 leading-tight">${esc(r.name)}’s application</h1><p class="text-sm text-grey-700 mt-2">${esc(r.major)} · ${esc(r.school)}</p><div class="mt-3">${A.ssWord(r)}</div>
-   <nav class="mt-10 flex flex-col gap-2" aria-label="Sections">${side}</nav><button class="mt-auto iconbtn !w-11 !h-11 self-start" data-rv="close" aria-label="Close the application" data-tip="Close">${vx('logout',24,'#5B31AA')}</button></aside>
-  <main class="flex-1 min-w-0 flex flex-col"><div class="flex-1 overflow-y-auto px-10 pt-10 pb-6"><div class="flex items-center gap-6"><div class="flex-1 h-1.5 rounded-full bg-secondary-100 overflow-hidden"><div class="h-full bg-secondary-1000 rounded-full" style="width:${st.pct}%"></div></div><span class="text-sm font-semibold text-grey-1000 tabular-nums">${st.pct}%</span></div>
-   <div class="flex items-center gap-3 mt-10"><h2 class="text-xl font-semibold text-grey-1000">${esc(S0.title)}</h2><span class="flex-1"></span>${(()=>{const n=cm(r).filter(c=>c.key===S0.k).length;return n?`<button type="button" class="btn btn-w h-10 px-3 !text-sm" data-rv="cml" data-k="${S0.k}" aria-haspopup="dialog">${vx('message-text',18,'#5B31AA')}Comments<span class="ml-1 min-w-[22px] h-[22px] px-1.5 rounded-full text-xs font-semibold inline-flex items-center justify-center tabular-nums ${soc?'bg-red-100 text-red-700':'bg-primary-100 text-primary-1000'}">${n}</span></button>`:`<button type="button" class="btn btn-w h-10 px-3 !text-sm" data-rv="cmd" data-k="${S0.k}" aria-haspopup="dialog">${vx('message-question',18,'#5B31AA')}Add comment</button>`})()}</div><div class="mb-6"></div><div class="flex flex-col gap-5 max-w-[1000px]">${q}</div></div>
-   <footer class="shrink-0 border-t border-primary-200 px-6 py-4 flex items-center gap-3"><button class="iconbtn !w-12 !h-12 !rounded-xl" data-rv="prev" ${RV.sec===0?'disabled':''} aria-label="Previous section">${ic('chevL',18)}</button><button class="iconbtn !w-12 !h-12 !rounded-xl" data-rv="next" ${RV.sec===D.length-1?'disabled':''} aria-label="Next section">${ic('chevR',18)}</button><button class="btn h-12 px-4 !bg-secondary-100 !text-secondary-1100 !border-secondary-100" data-rv="save">Save Changes</button>
-    <span class="flex-1"></span><button class="btn h-12 px-8 !bg-red-100 !text-red-600 !border-red-100" data-rv="reject">Reject</button><button class="btn h-12 px-8 !bg-green-100 !text-green-700 !border-green-100" data-rv="approve">Approve</button></footer></main></div>${drawer}${tst}`;
+  <aside class="w-[300px] xl:w-[360px] 2xl:w-[425px] shrink-0 flex flex-col p-6 xl:p-8 2xl:p-10 overflow-y-auto" style="background:linear-gradient(160deg,#EEE9F7 0%,#FBF5F2 60%,#FDF1E7 100%)"><h1 class="text-xl xl:text-2xl font-semibold text-grey-1000 leading-tight">${esc(r.name)}’s application</h1><p class="text-sm text-grey-700 mt-2">${esc(r.major)} · ${esc(r.school)}</p><div class="mt-3">${A.ssWord(r)}</div>
+   <nav class="mt-6 xl:mt-10 flex flex-col gap-2" aria-label="Sections">${side}</nav><button class="mt-auto iconbtn !w-11 !h-11 self-start" data-rv="close" aria-label="Close the application" data-tip="Close">${vx('logout',24,'#5B31AA')}</button></aside>
+  <main class="flex-1 min-w-0 flex flex-col"><div class="flex-1 overflow-y-auto px-6 xl:px-10 pt-8 xl:pt-10 pb-6"><div class="w-full"><div class="flex items-center gap-6"><div class="flex-1 h-1.5 rounded-full bg-secondary-100 overflow-hidden"><div class="h-full bg-secondary-1000 rounded-full" style="width:${st.pct}%"></div></div><span class="text-sm font-semibold text-grey-1000 tabular-nums">${st.pct}%</span></div>
+   <div class="flex items-center gap-3 mt-8 xl:mt-10"><h2 class="text-xl font-semibold text-grey-1000 min-w-0 truncate">${esc(S0.title)}</h2><span class="flex-1"></span>${(()=>{const n=cm(r).filter(c=>c.key===S0.k).length;return n?`<button type="button" class="btn btn-w h-10 px-3 !text-sm" data-rv="cml" data-k="${S0.k}" aria-haspopup="dialog">${vx('message-text',18,'#5B31AA')}Comments<span class="ml-1 min-w-[22px] h-[22px] px-1.5 rounded-full text-xs font-semibold inline-flex items-center justify-center tabular-nums ${soc?'bg-red-100 text-red-700':'bg-primary-100 text-primary-1000'}">${n}</span></button>`:`<button type="button" class="btn btn-w h-10 px-3 !text-sm" data-rv="cmd" data-k="${S0.k}" aria-haspopup="dialog">${vx('message-question',18,'#5B31AA')}Add comment</button>`})()}</div><div class="mb-6"></div><div class="flex flex-col gap-5">${q}</div></div></div>
+   <footer class="shrink-0 border-t border-primary-200 px-4 xl:px-6 py-4 flex items-center gap-2 xl:gap-3"><button class="iconbtn !w-12 !h-12 !rounded-xl" data-rv="prev" ${RV.sec===0?'disabled':''} aria-label="Previous section">${ic('chevL',18)}</button><button class="iconbtn !w-12 !h-12 !rounded-xl" data-rv="next" ${RV.sec===D.length-1?'disabled':''} aria-label="Next section">${ic('chevR',18)}</button><button class="btn h-12 px-4 !bg-secondary-100 !text-secondary-1100 !border-secondary-100" data-rv="save">Save Changes</button>
+    <span class="flex-1"></span><button class="btn h-12 px-5 xl:px-8 !bg-red-100 !text-red-600 !border-red-100" data-rv="reject">Reject</button><button class="btn h-12 px-5 xl:px-8 !bg-green-100 !text-green-700 !border-green-100" data-rv="approve">Approve</button></footer></main></div>${drawer}${tst}`;
  clearTimeout(window.__rvT);if(RV.toast){const tt=RV.toast;window.__rvT=setTimeout(()=>{if(RV&&RV.toast===tt){RV.toast=null;paint()}},6000)}if(RV.drawer){RV.drawer=false;setTimeout(()=>cmDrawer(r,0,'Unresolved'),0)}if(RV.pop)l.querySelector('[data-rvc]')?.focus();if(RV.write)l.querySelector('[data-rvw]')?.focus()}
 function fix(r,c){const was=r.ss,note=r.fixNote;Object.assign(r,{ss:'Fixing',fixNote:c.text,upd:'Just now'});render();undoToast(was==='Fixing'?'Comment added · status stays Fixing':`Comment added · status changed to Fixing${c.notify?' · student notified':''}`,()=>{const C=cm(r),i=C.indexOf(c);if(i>-1)C.splice(i,1);Object.assign(r,{ss:was,fixNote:note});render();if(RV){paint();$('#layer .mdrawer')&&window.__rvRedraw?.()}})}
 function cmDrawer(r,add,flt){if(!RV)return;const C=cm(r),D=data(r),sec=D[RV.sec],tn=x=>{const s=D.find(s=>s.k===String(x).split(':')[0]);return s?s.title:''};let f=flt&&flt!=='All'?flt:'Unresolved',err='',txt='',ntf=true;const direct=add&&!C.length;
@@ -8255,25 +8279,26 @@ document.addEventListener('click',e=>{const b=e.target.closest('#sa-rv [data-rv]
  else if(k==='save'){const a=STU(r),prev={...(a.ansEdit||{})};Object.assign(a.ansEdit,RV.draft);RV.draft={};r.upd='Just now';render();
   undoToast('Changes saved',()=>{a.ansEdit=prev;render();if(RV)paint()})}
  else if(k==='reject'){close();A.exitDlg(r);return}
- else if(k==='approve'){close();if(r.status!=='Preparing')r.status='Preparing';setTimeout(()=>uaNext(r),60);return}
+ else if(k==='approve'){close();window.saToUni(r);return}
  paint()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&RV&&!$('#layer .overlay')){if(RV.pop||RV.drawer){RV.pop=null;RV.drawer=false;paint()}else close()}});
 window.saAppReview=r=>window.saReview(r);
 
 /* ---------- b) side profile: Application section + footer ---------- */
-window.saAppSection=r=>{const D=data(r);if(!D)return '';const st=stat(D),oc=open(r).length,cur=r.pst==='Active'&&r.stg==='Application';
+window.saAppPct=r=>{const D=data(r);return D?stat(D).pct:null};
+window.saAppSection=r=>{const D=data(r);if(!D)return '';const st=stat(D),oc=open(r).length,cur=r.pst==='Active'&&r.stg==='Preparing';
  const rowS=s=>{const ok=s.qs.filter(q=>!blank(q.val)).length,n=s.qs.length,iss=open(r,s.k).length>0;return `<div class="flex items-center gap-2 py-1.5 text-sm"><span class="shrink-0">${iss?ic('info',16,'#E02424'):ok===n?vx('tick-circle',16,'#0E9F6E'):`<span class="block w-4 h-4 rounded-full border-2 border-grey-300"></span>`}</span><span class="flex-1 text-grey-800">${esc(s.title)}</span><span class="tabular-nums text-grey-600">${ok}/${n}</span></div>`};
- return `<div class="flex items-center justify-between gap-2 text-sm py-1"><span class="text-grey-600">Status</span>${cur&&r.ss?A.ssWord(r):'<span class="text-green-700 font-medium">Approved &amp; submitted</span>'}</div>
+ return `<div class="flex items-center justify-between gap-2 text-sm py-1"><span class="text-grey-600">Status</span>${cur&&r.ss?A.ssWord(r):'<span class="text-green-700 font-medium">Approved</span>'}</div>
   ${r.ss==='Fixing'&&r.fixNote&&cur?`<div class="rounded-lg bg-red-50 border border-red-100 px-3 py-2 text-xs text-red-700 my-1">${esc(r.fixNote)}</div>`:''}
   <div class="flex items-center justify-between text-sm mt-2"><span class="text-grey-600">Answers</span><span class="font-medium text-grey-1000 tabular-nums">${st.ok} / ${st.all} questions</span></div><div class="h-1.5 rounded-full bg-primary-100 mt-1.5 overflow-hidden"><div class="h-full rounded-full bg-primary-1000" style="width:${st.pct}%"></div></div>
   <div class="mt-2 border-t border-primary-100 pt-1">${D.map(rowS).join('')}</div>
   ${oc?`<button type="button" class="mt-1 w-full flex items-center justify-between text-sm py-1.5 text-red-600 hover:underline" data-act="saRvOpen" data-id="${r.id}" data-d="1"><span class="inline-flex items-center gap-1.5">${vx('message-text',16,'#E02424')}${oc} unresolved comment${oc>1?'s':''}</span>${ic('chevR',14)}</button>`:''}
-  <div class="mt-1 border-t border-primary-100 pt-1">${r.sub?`<div class="flex items-center justify-between text-sm py-1"><span class="text-grey-600">Submitted</span><span class="font-medium text-grey-1000">${esc(uaDate(r.sub))}</span></div>`:''}<div class="flex items-center justify-between text-sm py-1"><span class="text-grey-600">Last update</span><span class="font-medium text-grey-1000">${esc(r.upd||'—')}</span></div>${r.ref?`<div class="flex items-center justify-between text-sm py-1"><span class="text-grey-600">School reference</span><span class="font-medium text-grey-1000">${esc(r.ref)}</span></div>`:''}</div>`};
+  ${cur?`<div class="mt-1 border-t border-primary-100 pt-1"><div class="flex items-center justify-between text-sm py-1"><span class="text-grey-600">Last update</span><span class="font-medium text-grey-1000">${esc(r.upd||'—')}</span></div></div>`:''}`};
 H.saRvOpen=(t,e)=>{e?.stopPropagation?.();const r=rec(t.dataset.id);if(r)window.saReview(r,{drawer:t.dataset.d==='1'})};
-function foot(){if(S.pv.kind!=='sch'||!S.pv.open)return;const r=rec(S.pv.open),d=$('#pv-layer .pv-drawer');if(!r||!d||!(r.pst==='Active'&&r.stg==='Application'))return;d.querySelector('[data-sa-foot]')?.remove();
+function foot(){if(S.pv.kind!=='sch'||!S.pv.open)return;const r=rec(S.pv.open),d=$('#pv-layer .pv-drawer');if(!r||!d||!(r.pst==='Active'&&r.stg==='Preparing'))return;d.querySelector('[data-sa-foot]')?.remove();
  d.insertAdjacentHTML('beforeend',`<div class="shrink-0 bg-white border-t border-primary-200 px-4 py-3 flex items-center gap-2" data-sa-foot><button class="btn btn-w !h-10 px-3 !text-red-600 shrink-0" data-act="saRvReject" data-id="${r.id}">Reject</button><button class="btn btn-w !h-10 px-3 flex-1 min-w-0 justify-center" data-act="saRvOpen" data-id="${r.id}">${vx('document-text',18,'#5B31AA')}<span class="truncate">Review Application</span></button><button class="btn btn-gr !h-10 px-3 shrink-0" data-act="saRvApprove" data-id="${r.id}">Approve</button><button class="iconbtn !w-10 !h-10 !rounded-lg shrink-0" data-act="uaMenu" data-id="${r.id}" aria-label="More actions" aria-haspopup="menu" aria-expanded="false">${ic('kebab',18)}</button></div>`)}
 {const _r=pvRender;pvRender=function(){const x=_r.apply(this,arguments);try{foot()}catch(e){console.warn('sa app foot',e)}return x}}
-Object.assign(H,{saRvReject:(t,e)=>{e?.stopPropagation?.();const r=rec(t.dataset.id);if(r)A.exitDlg(r)},saRvApprove:(t,e)=>{e?.stopPropagation?.();const r=rec(t.dataset.id);if(!r)return;if(r.status!=='Preparing')r.status='Preparing';uaNext(r)}});
+Object.assign(H,{saRvReject:(t,e)=>{e?.stopPropagation?.();const r=rec(t.dataset.id);if(r)A.exitDlg(r)},saRvApprove:(t,e)=>{e?.stopPropagation?.();const r=rec(t.dataset.id);if(r)window.saToUni(r)}});
 })();
 </script>
 <script>
@@ -8285,16 +8310,16 @@ Object.assign(H,{saRvReject:(t,e)=>{e?.stopPropagation?.();const r=rec(t.dataset
 const A=__sa,rec=id=>S.T.saSch.find(x=>x.id===id);
 const WHY=['I got a better offer from another university','I can’t afford the tuition this year','I want to apply next intake instead','Family reasons'];
 let seeded=0;
-function wdSeed(){if(seeded)return;A.seed();seeded=1;let k=0;S.T.saSch.forEach((r,i)=>{if(r.pst==='Active'&&r.stg!=='Apply'&&i%53===7){r.wreq={at:['Today','Yesterday','2 days ago','3 days ago'][k%4],why:WHY[k%4]};if(k%2===0)r.assigned=ME;k++}})}
+function wdSeed(){if(seeded)return;A.seed();seeded=1;let k=0;S.T.saSch.forEach((r,i)=>{if(r.pst==='Active'&&r.stg!=='Shortlist'&&i%53===7){r.wreq={at:['Today','Yesterday','2 days ago','3 days ago'][k%4],why:WHY[k%4]};if(k%2===0)r.assigned=ME;k++}})}
 const redraw=()=>{render();if(S.pv?.open)pvRender()};
 function accept(r){const was=r.wreq;r._wdAcc=1;A.exitDlg(r,'Withdrawn by student');setTimeout(()=>{const n=$('#layer [data-uf=xn]');if(n&&!n.value)n.value=`Request from the Student Portal: “${was.why}”`},30)}
 function reject(r){const q=r.wreq;modal({title:'Reject withdrawal request',body:`<p class="text-grey-700">${esc(r.name)} · ${esc(r.school)} · ${esc(r.major)}</p><p class="text-sm text-grey-600 mt-2">Request from the Student Portal · ${esc(q.at)}</p><p class="text-sm text-grey-800 mt-1">“${esc(q.why)}”</p><label class="block mt-4 text-sm font-medium text-grey-800">Reason <span class="text-red-600" aria-hidden="true">*</span><textarea data-swrj rows="3" dir="auto" aria-required="true" class="w-full mt-1.5 rounded-xl border border-primary-200 px-3 py-2 text-sm font-normal focus:border-primary-1000 focus:ring-0" placeholder="Why is the request rejected?"></textarea></label><p class="text-xs text-red-600 mt-1 hidden" data-swrj-e role="alert">Enter a reason.</p>`,
  actions:[{label:'Cancel'},{label:'Reject request',cls:'btn-p',fn:()=>{const ta=$('#layer [data-swrj]'),why=(ta?.value||'').trim();if(!why){$('#layer [data-swrj-e]').classList.remove('hidden');ta.classList.add('!border-red-600');ta.focus();throw 'keep'}
   const prev={wreq:r.wreq,wrej:r.wrej};r.wrej={why,at:'Today',by:ME,req:r.wreq};r.wreq=null;redraw();undoToast(`Withdrawal request rejected · ${r.name} stays active at ${r.school}`,()=>{Object.assign(r,prev);redraw()})}}]})}
 Object.assign(H,{saWdAcc:(t,e)=>{e?.stopPropagation?.();const r=rec(t.dataset.id);if(r?.wreq)accept(r)},saWdRej:(t,e)=>{e?.stopPropagation?.();const r=rec(t.dataset.id);if(r?.wreq)reject(r)},
- saWdP:t=>{S.saT.wp=t.dataset.v==='1';PG.saSch=1;render()}});
+ saWdP:t=>{S.saT.wp=t.dataset.v==='1';S.saT.wpSet=1;PG.saSch=1;render()}});
 /* Tracker tabs: count on Exited + Pending / Confirmed chips */
-function tabs(h,base,tab){wdSeed();const q=base.filter(r=>r.pst==='Active'&&r.wreq).length,ex=base.filter(r=>r.pst==='Exited').length;if(tab!=='Exited')S.saT.wp=false;
+function tabs(h,base,tab){wdSeed();const q=base.filter(r=>r.pst==='Active'&&r.wreq).length,ex=base.filter(r=>r.pst==='Exited').length;if(S.saT.wp===undefined)S.saT.wp=q>0;
  h=h.replace(/(data-act="saTab" data-v="Exited"[^>]*>[\s\S]*?)(<\/button>)/,(m,a,b)=>a+(q?`<span class="pst-q" data-tip="${q} pending withdrawal request${q>1?'s':''}" aria-label="${q} pending">${q}</span>`:'')+b+(tab==='Exited'?`<span class="fu-chips pst-subs"><span class="w-px h-6 bg-primary-200 mr-1"></span>${[[1,'Pending',q,'is-o'],[0,'Confirmed',ex,'']].map(([v,l,c,x])=>`<span role="button" tabindex="0" aria-pressed="${!!v===!!S.saT.wp}" class="fu-chip ${x}${!!v===!!S.saT.wp?' on':''}" data-act="saWdP" data-v="${v}">${l}<span class="text-xs pst-sn">${c}</span></span>`).join('')}</span>`:''));
  return h}
 const btns=(r,sm)=>`<span class="flex items-center gap-1.5"><button type="button" class="btn ${sm?'!h-9 px-3 text-sm':'h-9 px-3 !text-sm'} !bg-red-100 !text-red-700 !border-red-100 hover:!bg-red-200 whitespace-nowrap" data-act="saWdAcc" data-id="${r.id}">Review and accept</button><button type="button" class="btn ${sm?'!h-9 px-3 text-sm':'h-9 px-3 !text-sm'} !bg-grey-100 !text-grey-800 !border-grey-100 hover:!bg-grey-200" data-act="saWdRej" data-id="${r.id}">Reject</button></span>`;
@@ -8331,6 +8356,533 @@ document.addEventListener('dragover',e=>{const t=e.target.closest?.('[data-act="
 document.addEventListener('dragleave',e=>{const t=e.target.closest?.('[data-act="uaFileT"]');if(t)t.classList.remove('!bg-primary-100')});
 document.addEventListener('drop',e=>{const t=e.target.closest?.('[data-act="uaFileT"]');if(!t)return;e.preventDefault();t.classList.remove('!bg-primary-100');set(t,e.dataTransfer?.files?.[0])});
 window.uaFileName=sel=>$('#layer '+sel)?.dataset.fname||'';
+})();
+</script>
+<script>
+/* ===== 16 Dec 2026 (Saeed 08:31–09:11): Study Abroad stage dialogs for the 10-stage model.
+   Preparing → Approve → Uni Application. Uni Application: Submit ("Mark as submitted") → Offer · Waiting school decision;
+   Deferred → Record deferral answer → Deposit. Offer: Record school decision (Offer / Waitlisted / Interview requested /
+   More information requested / Rejected), editable any time. Deposit: Record student decision (Accepts / Declines / Asks to defer).
+   Final Offer: Record final offer → Visa. Every stage dialog has one full-width button. ===== */
+(()=>{
+const A=__sa;
+const redraw=()=>{render();if(S.pv?.open)pvRender()};
+const snap=r=>({...r}),back=(r,p)=>{for(const k in r)delete r[k];Object.assign(r,p);redraw()};
+const ta=(id,ph='')=>`<textarea data-uf="${id}" rows="2" dir="auto" class="w-full rounded-xl border border-primary-200 px-3 py-2 text-sm font-normal focus:border-primary-1000 focus:ring-0" placeholder="${esc(ph)}"></textarea>`;
+const fname=ff=>$(`#layer [data-ff="${ff}"]`)?.dataset.fname||'';
+const req=(cond,sel,msg)=>{if(cond)return;uaReq([[sel,msg]]);throw 'keep'};
+const radios=(name,vals,cur,desc)=>`<div class="grid grid-cols-2 gap-2" data-radio data-ug="${name}" data-v="${esc(cur||'')}">${vals.map(v=>`<button type="button" class="ua-opt min-h-11 py-2 px-3 rounded-xl border text-sm text-left inline-flex items-center gap-2.5 ${v===cur?'border-primary-1000 bg-primary-100 text-primary-1000 font-medium':'border-primary-200 bg-white text-grey-800'}" data-act="uaOpt" data-v="${esc(v)}" aria-pressed="${v===cur}"><span class="w-4 h-4 rounded-full border-2 ${v===cur?'border-primary-1000':'border-grey-400'} grid place-items-center shrink-0">${v===cur?'<span class="w-2 h-2 rounded-full bg-primary-1000"></span>':''}</span><span class="leading-tight">${esc(v)}</span>${desc?.[v]?`<span class="ml-auto text-xs text-grey-600 font-normal truncate">${esc(desc[v])}</span>`:''}</button>`).join('')}</div>`;
+// one full-width button; label/colour can change with the choice
+function oneBtn(html,red){const b=$('#layer [data-act="modalBtn"][data-i="0"]');if(!b)return;b.classList.add('inline-flex','items-center','justify-center','gap-1.5','flex-1','w-full');b.classList.toggle('btn-red',!!red);b.classList.toggle('btn-p',!red);b.innerHTML=html}
+const moveH=st=>`<span>Confirm and move to</span>${ic('chevR',16)}<span>${esc(st)}</span>`,exitH=`${vx('logout',18,'currentColor')}<span>Confirm and mark as exit</span>`;
+// a choice group that redraws part of the dialog
+const restyle=g=>g.querySelectorAll('.ua-opt').forEach(b=>{const on=b.dataset.v===g.dataset.v;b.className=`ua-opt min-h-11 py-2 px-3 rounded-xl border text-sm text-left inline-flex items-center gap-2.5 ${on?'border-primary-1000 bg-primary-100 text-primary-1000 font-medium':'border-primary-200 bg-white text-grey-800'}`;b.setAttribute('aria-pressed',on);const d=b.firstElementChild;if(d)d.outerHTML=`<span class="w-4 h-4 rounded-full border-2 ${on?'border-primary-1000':'border-grey-400'} grid place-items-center shrink-0">${on?'<span class="w-2 h-2 rounded-full bg-primary-1000"></span>':''}</span>`});
+document.addEventListener('click',e=>{const g=e.target.closest?.('[data-radio]');if(g)setTimeout(()=>restyle(g),0)});
+function onPick(name,fn){const g=$(`#layer [data-ug="${name}"]`);if(!g)return;g.addEventListener('click',()=>setTimeout(()=>fn(g.dataset.v),0))}
+const nextOf=r=>A.nextOf(r);
+const toStage=(r,st,extra,msg)=>{const p=snap(r);Object.assign(r,extra||{},{stg:st,upd:'Just now'});redraw();undoToast(msg,()=>back(r,p))};
+
+/* Preparing → Approve → Uni Application */
+window.saToUni=r=>{const nx=nextOf(r)||'Uni Application';toStage(r,nx,{ss:'',status:'Approved',detail:'Ready to submit'},`${r.name}: approved → ${nx}`)};
+
+/* Uni Application · Submit = Mark as submitted (Saeed's screen) */
+window.saSubmitDlg=r=>{const nx=nextOf(r)||'Offer';
+ modal({wide:1,title:'Mark as submitted',body:`<div class="flex flex-col gap-4"><p class="-mt-2 text-sm text-grey-600">${esc(r.name)} · ${esc(r.major)} · ${esc(r.school)}</p>
+  ${uaF('Submission channel',radios('ch',['Direct','ApplyBoard','Edvoy'],r.ch||'Direct').replace('grid grid-cols-2','grid grid-cols-3'))}
+  ${uaGrid(uaF('Submitted on *',uaIn('date',uaAdd(0),'data-uf="so"')),uaF('School reference number',uaIn('text',r.ref||'','data-uf="ref" placeholder="e.g. REF-30417"')))}
+  ${uaGrid(uaF('Application deadline',uaIn('text',r.appDl?uaDate(r.appDl):'—','disabled')),uaF('Response expected (optional)',uaIn('date',r.respBy||'','data-uf="re"')))}
+  ${r.fee?uaF('Application fee',radios('fee',['Paid by student','Paid by agency','Not paid yet','Waived'],r.feeSt||'Not paid yet')):''}
+  ${uaF('Proof of submission (optional)',uaFile('Attach file','sp'))}
+  ${uaNote(`After saving, the application moves to <b>${esc(nx)} · Waiting school decision</b>. If you pick a response date, the table shows it as the next deadline.`)}</div>`,
+  actions:[{label:'Confirm',cls:'btn-p',fn:()=>{req(uaVal('so'),'[data-uf=so]','Enter the submission date');
+   toStage(r,nx,{ss:'Waiting school decision',status:'Submitted',detail:'Submitted to the school',sub:uaVal('so'),ch:uaV('ch'),ref:uaVal('ref'),respBy:uaVal('re'),feeSt:r.fee?uaV('fee'):r.feeSt,subFile:fname('sp')},`${r.name}: submitted to ${r.school} → ${nx}`)}}]});
+ oneBtn(moveH(nx))};
+
+/* Uni Application · Deferred → Record deferral answer → Deposit */
+window.saDeferAns=r=>{const nx='Deposit';
+ modal({wide:1,title:'Record deferral answer',body:`<div class="flex flex-col gap-4"><p class="-mt-2 text-sm text-grey-600">${esc(r.name)} · ${esc(r.major)} · ${esc(r.school)}</p>
+  ${uaGrid(uaF('Asked to move to',uaIn('text',r.deferTo||'—','disabled')),uaF('Current intake',uaIn('text',r.intake||'—','disabled')))}
+  ${uaGrid(uaF('Requested on',uaIn('text',r.deferOn?uaDate(r.deferOn):'—','disabled')),uaF('Reason',uaIn('text',r.deferWhy||'—','disabled')))}
+  ${uaF('New accept-by date, if the school gave one',uaIn('date','','data-uf="nab"'))}
+  ${uaF('What did the school say? *',radios('da',['Approved by school','Rejected by school','Student cancelled it'],''))}
+  ${uaF('School email or updated offer letter (optional)',uaFile('Attach file','dfl'))}
+  <div data-dnote>${uaNote('Pick the school’s answer.')}</div></div>`,
+  actions:[{label:'Confirm',cls:'btn-p',fn:()=>{const v=uaV('da');if(!v){toast('Choose what the school said');throw 'keep'}
+   const ok=v==='Approved by school',ex=ok?{intakeOld:r.intake,intake:r.deferTo||r.intake}:{};
+   toStage(r,nx,{...ex,ss:'Deposit due',deferAns:v,deferTo:'',acceptBy:uaVal('nab')||r.acceptBy,deferFile:fname('dfl'),detail:v},`${r.name}: deferral ${ok?'approved — intake '+(ex.intake||''):v==='Rejected by school'?'rejected by the school':'cancelled'} → ${nx}`)}}]});
+ oneBtn(moveH(nx));
+ onPick('da',v=>{$('#layer [data-dnote]').innerHTML=uaNote(v==='Approved by school'?`The intake changes to <b>${esc(r.deferTo||'the new intake')}</b> and the old intake (${esc(r.intake||'—')}) stays in the history. The student confirms the deposit again for the new intake.`:`The intake stays <b>${esc(r.intake||'—')}</b>. The student goes back to Deposit to accept or decline the offer.`)})};
+
+/* Offer · Record school decision — editable any time */
+const REJ=['Grades below requirement','English below requirement','Program is full','Documents incomplete','Applied too late','No reason given'];
+const DEC={'Waitlisted':'Waitlisted','Interview requested':'Interview requested','More information requested':'More info requested'};
+window.saSchoolDec=r=>{const nx=nextOf(r)||'Deposit',cur=r.ss==='Waitlisted'?'Waitlisted':r.ss==='Interview requested'?'Interview requested':r.ss==='More info requested'?'More information requested':'';
+ const part={
+  'Offer':()=>`<div class="flex flex-col gap-4">${uaF('Offer type',radios('ot',['Conditional','Unconditional'],r.offer||'Conditional'))}${uaGrid(uaF('Student must accept by',uaIn('date',r.acceptBy||'','data-uf="ab"')),uaF('Deposit amount',window.saMoneyIn(r,'da',r.depAmt||'')))}${uaF('Offer letter (required)',uaFile('Attach file','ol'))}${uaNote(`After saving, the application moves to <b>${esc(nx)}</b>, where the student accepts, declines or asks to defer.`)}</div>`,
+  'Waitlisted':()=>`<div class="flex flex-col gap-4">${uaF('Review date, if the school gave one',uaIn('date',r.waitDate||'','data-uf="wd"'))}${uaNote('After saving, it stays in Offer and shows Waitlisted. Record the school’s new answer any time.')}</div>`,
+  'Interview requested':()=>`<div class="flex flex-col gap-4">${r.intAt?`<div class="text-sm text-grey-700">Current interview: <b class="text-grey-1000">${esc(r.intAt.replace('T',' · '))}</b></div>`:''}${uaNote('Next, schedule the interview in Schedule Appointment (online or onsite, date, time, timezone, link or location, interviewer). The application stays in Offer with the status Interview Requested.')}</div>`,
+  'More information requested':()=>`<div class="flex flex-col gap-4">${uaF('What did the school ask for? *',`<textarea class="w-full min-h-[96px] rounded-xl border border-primary-200 px-3 py-2.5 text-sm font-normal resize-y focus:border-primary-1000 focus:ring-1 focus:ring-primary-1000" rows="4" data-uf="ia" placeholder="For example final transcript" aria-label="What did the school ask for?">${esc(r.infoAsk||'')}</textarea>`)}${uaF('Due date',uaIn('date',r.infoDue||'','data-uf="idu"'))}${uaNote('After saving, it stays in Offer. The student gets a document request with your due date.')}</div>`,
+  'Rejected':()=>`<div class="flex flex-col gap-4">${uaF('Reason the school gave *',radios('rr',REJ,''))}${uaF('Note',uaIn('text','','data-uf="rn" placeholder="Anything the school wrote"'))}${uaF('Rejection letter (optional)',uaFile('Attach file','rl'))}${uaNote('After saving, the application moves to <b>Exited · Rejected by school</b> with the reason you picked.')}</div>`};
+ modal({wide:1,title:'Record school decision',body:`<div class="flex flex-col gap-4"><p class="-mt-2 text-sm text-grey-600">${esc(r.name)} · ${esc(r.major)} · ${esc(r.school)}</p>${uaF('What did the school say? *',[['Offer','Accepted'],['Waitlisted','Waitlist'],['Interview requested','Interview Requested'],['More information requested','More Info Requested']].reduce((h,[v,l])=>h.replace(`<span class="leading-tight">${v}</span>`,`<span class="leading-tight">${l}</span>`),radios('sd',['Offer','Rejected','Waitlisted','Interview requested','More information requested'],cur)))}<div data-sdp>${cur?part[cur]():''}</div></div>`,
+  actions:[{label:'Save decision',cls:'btn-p',fn:()=>{const v=uaV('sd');if(!v){toast('Choose what the school said');throw 'keep'}const p=snap(r);
+   if(v==='Offer'){req(fname('ol'),'[data-ff=ol]','Attach the offer letter');toStage(r,nx,{ss:nx==='Deposit'?'Deposit due':'',status:'Offer accepted',detail:'Offer received',offer:uaV('ot'),acceptBy:uaVal('ab'),depAmt:uaVal('da')?window.saMoneyFmt('da',+uaVal('da')):'',offerFile:fname('ol'),offerOn:uaAdd(0)},`${r.name}: offer from ${r.school} → ${nx}`);return}
+   if(v==='Rejected'){const why=uaV('rr');if(!why){toast('Pick the reason the school gave');throw 'keep'}Object.assign(r,{pst:'Exited',xr:'Rejected by school',xs:'Offer',xn:[why,uaVal('rn')].filter(Boolean).join(' · '),rejWhy:why,decFile:fname('rl'),was:r.status,status:'Closed',detail:'Rejected by school',closedOn:uaAdd(0),closedBy:'You',ss:'',upd:'Just now'});redraw();undoToast(`${r.name}: rejected by ${r.school} → Exited`,()=>back(r,p));return}
+   if(v==='Interview requested'){setTimeout(()=>siDlg(r,{title:'Schedule Appointment',ok:'Schedule interview',init:{title:`Interview with ${r.school}`,desc:`${r.major} · ${r.school}`},save:d=>{const p2=snap(r);Object.assign(r,{ss:DEC[v],intAt:d.date+'T'+d.time,intAppt:d,upd:'Just now'});r.appts=r.appts||[];r.appts.push({at:r.intAt,what:d.title,...d});redraw();undoToast(`${r.name}: interview with ${r.school} scheduled · ${uaDate(d.date)}`,()=>back(r,p2))}}),0);return}
+   if(v==='More information requested')req(uaVal('ia').trim(),'[data-uf=ia]','Write what the school asked for');
+   Object.assign(r,{ss:DEC[v],waitDate:v==='Waitlisted'?uaVal('wd'):r.waitDate,intAt:v==='Interview requested'?uaVal('it'):r.intAt,infoAsk:v==='More information requested'?uaVal('ia'):r.infoAsk,infoDue:v==='More information requested'?uaVal('idu'):r.infoDue,upd:'Just now'});
+   if(v==='Interview requested'){r.appts=r.appts||[];r.appts.push({at:r.intAt,what:`Interview with ${r.school}`})}
+   redraw();undoToast(`${r.name}: ${DEC[v]}`,()=>back(r,p))}}]});
+ const paint=v=>{$('#layer [data-sdp]').innerHTML=v?part[v]():'';oneBtn(v==='Offer'?moveH(nx):v==='Rejected'?exitH:v==='Interview requested'?`<span>Continue to schedule</span>${ic('chevR',16)}`:'<span>Save decision</span>',v==='Rejected');
+  if(v==='Offer'||v==='Rejected'){const g=$('#layer [data-ug="'+(v==='Offer'?'ot':'rr')+'"]');}};
+ paint(cur);onPick('sd',paint)};
+
+/* Deposit · Record student decision */
+const intakes=r=>{const M=['Jan','May','Sep'],m=/([A-Za-z]{3})\w*\s+(\d{4})/.exec(r.intake||'Sep 2027')||[0,'Sep','2027'];let mi=Math.max(0,M.indexOf(m[1].slice(0,3))),y=+m[2];const o=[];for(let k=0;k<4;k++){mi++;if(mi>2){mi=0;y++}o.push(M[mi]+' '+y)}return o};
+window.saDepDlg=r=>{const nx=nextOf(r)||'Final Offer',back2=A.STG.indexOf('Uni Application')>=0?'Uni Application':'Preparing';
+ const part={
+  'Accepts':()=>`<div class="flex flex-col gap-4">${uaGrid(uaF('Deposit amount *',window.saMoneyIn(r,'dam',r.depAmt||r.dep||'')),uaF('Paid on *',uaIn('date',uaAdd(0),'data-uf="dpo"')))}${uaF('Receipt (optional)',uaFile('Attach receipt','drc'))}${uaNote(`After saving, the deposit is sent to the school and the application moves to <b>${esc(nx)}</b>.`)}</div>`,
+  'Declines':()=>`<div class="flex flex-col gap-4">${uaF('Note (optional)',ta('dnn','Why the student declined'))}${uaNote('After saving, the application moves to <b>Exited · Declined by student</b>.')}</div>`,
+  'Asks to defer':()=>`<div class="flex flex-col gap-4">${uaF('Which intake does the student want instead? *',window.saMonthPick('di',r.intake))}${uaF('Reason (optional)',uaIn('text','','data-uf="dr" placeholder="For example visa timing or funding"'))}${uaNote(`After saving, the application goes back to <b>${esc(back2)}</b> with the status <b>Deferred</b>. The intake only changes if the school approves.`)}</div>`};
+ modal({wide:1,title:'Record student decision',body:`<div class="flex flex-col gap-4"><p class="-mt-2 text-sm text-grey-600">${esc(r.name)} · ${esc(r.major)} · ${esc(r.school)}</p>${uaF('What did the student decide? *',radios('sdd',['Accepts','Declines','Asks to defer'],'',{Accepts:'Pays the deposit',Declines:'Closes the application','Asks to defer':'A later intake'}).replace('grid grid-cols-2','grid grid-cols-1'))}<div data-sdp></div></div>`,
+  actions:[{label:'Save decision',cls:'btn-p',fn:()=>{const v=uaV('sdd');if(!v){toast('Choose what the student decided');throw 'keep'}const p=snap(r);
+   if(v==='Accepts'){uaReq([['[data-uf=dam]','Enter the amount'],['[data-uf=dpo]','Enter the payment date']]);toStage(r,nx,{ss:'',depPaid:1,depAmt:window.saMoneyFmt('dam',+uaVal('dam')),dep:+uaVal('dam')||r.dep,depOn:uaVal('dpo'),depFile:fname('drc'),status:'Confirmed',detail:'Deposit paid'},`${r.name}: deposit recorded → ${nx}`);return}
+   if(v==='Declines'){Object.assign(r,{pst:'Exited',xr:'Declined by student',xs:'Deposit',xn:uaVal('dnn'),was:r.status,status:'Closed',detail:'Declined by student',closedOn:uaAdd(0),closedBy:'You',ss:'',upd:'Just now'});redraw();undoToast(`${r.name}: declined → Exited`,()=>back(r,p));return}
+   const to=$('#layer [data-mp="di"]')?.dataset.v||'';if(!to){const w=$('#layer [data-mp="di"]');if(w&&!w.querySelector('.ua-err')){w.querySelector('[data-mpb]').classList.add('!border-red-500');w.querySelector('[data-mpb]').insertAdjacentHTML('afterend','<span class="ua-err block mt-1 text-xs text-red-600" role="alert">Pick the month and year</span>')}throw 'keep'}toStage(r,back2,{ss:'Deferred',deferTo:to,deferWhy:uaVal('dr'),deferOn:uaAdd(0),detail:'Deferral requested'},`${r.name}: asked to defer to ${to} → ${back2} · Deferred`)}}]});
+ const paint=v=>{$('#layer [data-sdp]').innerHTML=v?part[v]():'';oneBtn(v==='Accepts'?moveH(nx):v==='Declines'?exitH:v==='Asks to defer'?moveH(back2):'<span>Save decision</span>',v==='Declines')};
+ paint('');onPick('sdd',paint)};
+
+/* Final Offer · Record final offer → next stage */
+window.saFinalDlg=r=>{const nx=nextOf(r)||'Join';
+ modal({wide:1,title:'Record final offer',body:`<div class="flex flex-col gap-4"><p class="-mt-2 text-sm text-grey-600">${esc(r.name)} · ${esc(r.major)} · ${esc(r.school)}</p>${uaF('Final approval on *',uaIn('date',uaAdd(0),'data-uf="fo"'))}${uaF('Final approval letter *',uaFile('Attach the letter','fol'))}${uaF('Other documents for the student (optional)',uaFile('Attach file','fod'))}${uaF('Note (optional)',ta('fon','Anything the school sent with it'))}${uaNote(`The school confirms the final approval and sends the documents to the student. After saving, the application moves to <b>${esc(nx)}</b>.`)}</div>`,
+  actions:[{label:'Confirm',cls:'btn-p',fn:()=>{req(uaVal('fo'),'[data-uf=fo]','Enter the date');req(fname('fol'),'[data-ff=fol]','Attach the final approval letter');toStage(r,nx,{ss:'',finalOn:uaVal('fo'),finalFile:fname('fol'),finalDocs:fname('fod'),finalNote:uaVal('fon'),detail:'Final offer received'},`${r.name}: final offer recorded → ${nx}`)}}]});
+ oneBtn(moveH(nx))};
+})();
+</script>
+<script>
+/* ===== 16 Dec 2026 (Saeed 09:17–09:30): Final Offer carries the school's confirmation document; Visa works like the live CRM
+   (lock / unlock, visa interviews with date, time, confirmation and visa result, notes); Join = Confirm join → Create invoice →
+   Add payment → Completed when every year's invoice is paid. Commission = % of tuition or a fixed amount, per year;
+   set per school when the program is created, editable in Create invoice. ===== */
+(()=>{
+const A=__sa,rec=id=>S.T.saSch.find(x=>x.id===id);
+const redraw=()=>{render();if(S.pv?.open)pvRender()};
+const snap=r=>JSON.parse(JSON.stringify(r)),back=(r,p)=>{for(const k in r)delete r[k];Object.assign(r,p);redraw()};
+const fname=ff=>$(`#layer [data-ff="${ff}"]`)?.dataset.fname||'';
+const req=(c,sel,m)=>{if(c)return;uaReq([[sel,m]]);throw 'keep'};
+const one=(html,red)=>{const b=$('#layer [data-act="modalBtn"][data-i="0"]');if(!b)return;b.classList.add('inline-flex','items-center','justify-center','gap-1.5','flex-1','w-full');b.classList.toggle('btn-red',!!red);b.classList.toggle('btn-p',!red);if(html)b.innerHTML=html};
+const moveH=st=>`<span>Confirm and move to</span>${ic('chevR',16)}<span>${esc(st)}</span>`;
+const radios=(name,vals,cur)=>`<div class="grid grid-cols-2 gap-2" data-radio data-ug="${name}" data-v="${esc(cur||'')}">${vals.map(v=>`<button type="button" class="ua-opt min-h-11 py-2 px-3 rounded-xl border text-sm text-left inline-flex items-center gap-2.5 ${v===cur?'border-primary-1000 bg-primary-100 text-primary-1000 font-medium':'border-primary-200 bg-white text-grey-800'}" data-act="uaOpt" data-v="${esc(v)}" aria-pressed="${v===cur}"><span class="w-4 h-4 rounded-full border-2 ${v===cur?'border-primary-1000':'border-grey-400'} grid place-items-center shrink-0">${v===cur?'<span class="w-2 h-2 rounded-full bg-primary-1000"></span>':''}</span><span class="leading-tight">${esc(v)}</span></button>`).join('')}</div>`;
+const money=(r,n)=>uaMoney(r,Math.round(n));
+const addY=(iso,y)=>{if(!iso)return iso;const d=new Date(iso+'T00:00');d.setFullYear(d.getFullYear()+y);return uaIso(d)},addD=(iso,n)=>{const d=new Date((iso||uaAdd(0))+'T00:00');d.setDate(d.getDate()+n);return uaIso(d)};
+
+/* ---------- commission plan: per program + school (set in the wizard), else from the record */
+S.saCom=S.saCom||{};
+const planOf=r=>{if(r.comPlan)return r.comPlan;const p=S.saCom[r.program+'|'+r.school];if(p)return r.comPlan=JSON.parse(JSON.stringify(p));
+ if(!r.com)return r.comPlan={type:'none',years:[]};const n=+String(r.id).replace(/\D/g,'')||0;
+ if(r.comRate==='fixed')return r.comPlan={type:'fixed',years:[{v:r.com}]};
+ return r.comPlan={type:'percent',years:n%4===1?[{v:5},{v:3},{v:3}]:[{v:parseFloat(r.comRate)||10}]}};
+const yAmt=(r,p,y)=>p.type==='fixed'?(+y.v||0):(+r.tuition||0)*(+y.v||0)/100;
+const planTxt=(r,p)=>p.type==='none'?'No commission':p.years.map((y,i)=>`Year ${i+1}: ${p.type==='fixed'?money(r,+y.v||0):(+y.v||0)+'%'}`).join(' · ');
+window.saPlanTxt=r=>planTxt(r,planOf(r));
+// editor used in the wizard (no dates) and in Create invoice (with dates)
+const pmo=(r,p,n)=>p.type==='fixed'&&p.cur?p.cur+Math.round(+n||0).toLocaleString():money(r,n);
+function planEd(r,p,withDates,join){const tu=+r.tuition||0,pc=p.type==='percent',cur=esc(r.cur||'€');
+ const card=(y,i)=>`<div class="rounded-xl bg-primary-50 p-3.5 flex flex-col gap-3">
+   <div class="flex items-center justify-between"><span class="text-sm font-semibold text-grey-1000">Year ${i+1}</span><button type="button" class="iconbtn !w-8 !h-8 !rounded-lg" data-pdel="${i}" ${p.years.length<2?'disabled':''} aria-label="Remove year ${i+1}">${ic('trash',14)}</button></div>
+   <div class="grid grid-cols-2 gap-3 items-start">
+    <div class="flex flex-col gap-1.5"><span class="text-sm font-medium text-grey-900">${pc?'% of tuition fee':'Commission amount'}</span><span class="flex items-stretch h-11 rounded-xl border border-primary-200 bg-white overflow-hidden focus-within:border-primary-1000">${pc?'':`<button type="button" class="px-3 inline-flex items-center gap-1 text-sm font-medium text-grey-800 bg-primary-50 border-r border-primary-200 hover:bg-primary-100" data-curb aria-label="Currency">${esc(p.cur||r.cur||'€')}${ic('chevD',12,'#584777')}</button>`}<input data-py="${i}" type="number" min="0" ${pc?'max="100"':''} step="any" value="${esc(y.v)}" class="flex-1 min-w-0 border-0 px-3 text-sm tnum focus:ring-0 focus:outline-none" aria-label="Year ${i+1} ${pc?'percentage of tuition fee':'commission amount'}">${pc?'<span class="px-3 grid place-items-center text-sm font-medium text-grey-700 bg-primary-50 border-l border-primary-200">%</span>':''}</span>
+     <span class="hidden text-xs text-red-600" data-perr="${i}" role="alert">Enter 0–100%</span>${pc&&tu?`<span class="text-xs text-grey-600">of the yearly tuition ${money(r,tu)}</span>`:''}</div>
+    <div class="flex flex-col gap-1.5"><span class="text-sm font-medium text-grey-900">Invoice amount</span><span class="h-11 px-3 rounded-xl bg-white border border-primary-100 flex items-center text-sm font-semibold tnum text-grey-1000" data-pa="${i}">${pmo(r,p,yAmt(r,p,y))}</span></div></div>
+   ${withDates?uaGrid(uaF('Invoice date',uaIn('date',y.d||addY(join,i),`data-pd="${i}" aria-label="Year ${i+1} invoice date"`)),uaF('Due date',uaIn('date',y.u||addD(y.d||addY(join,i),30),`data-pu="${i}" aria-label="Year ${i+1} due date"`)+'<span class="text-xs text-grey-600">30 days after the invoice date</span>')):''}</div>`;
+ return `<div class="flex flex-col gap-3" data-plan>${uaF('Commission type',radios('ct',['% of tuition fee','Fixed amount','No commission'],p.type==='fixed'?'Fixed amount':p.type==='none'?'No commission':'% of tuition fee'))}
+  ${p.type==='none'?'':`<div class="flex flex-col gap-1 mt-1"><span class="text-sm font-semibold text-grey-1000">Commission per year</span><span class="text-xs text-grey-600">The school pays you one invoice for each year the student studies. Set how much each year${withDates?' and when it is invoiced':''}.</span></div>
+  <div class="flex flex-col gap-2">${p.years.map(card).join('')}</div>
+  <button type="button" class="h-10 self-start px-1 inline-flex items-center gap-2 text-sm font-medium text-primary-1000 hover:underline" data-padd>${ic('plus',16,'#5B31AA')}Add year</button>
+  <div class="flex items-center justify-between text-sm border-t border-primary-100 pt-3"><span class="text-grey-700" data-ptl>Total commission (${p.years.length} year${p.years.length>1?'s':''})</span><b class="tnum text-grey-1000" data-ptot>${pmo(r,p,p.years.reduce((a,y)=>a+yAmt(r,p,y),0))}</b></div>`}</div>`}
+
+function wirePlan(r,p,redrawFn){const L=$('#layer');if(!L)return;const grab=()=>{L.querySelectorAll('[data-py]').forEach(e=>{p.years[+e.dataset.py].v=e.value});L.querySelectorAll('[data-pd]').forEach(e=>{p.years[+e.dataset.pd].d=e.value});L.querySelectorAll('[data-pu]').forEach(e=>{p.years[+e.dataset.pu].u=e.value})};
+ L.querySelector('[data-ug="ct"]')?.addEventListener('click',()=>setTimeout(()=>{grab();const v=L.querySelector('[data-ug="ct"]').dataset.v;const nt=v==='Fixed amount'?'fixed':v==='No commission'?'none':'percent';if(nt!==p.type){p.type=nt;if(nt!=='none'&&!p.years.length)p.years=[{v:''}];redrawFn()}},0));
+ L.querySelectorAll('[data-py]').forEach(e=>e.addEventListener('input',()=>{const bad=p.type==='percent'&&+e.value>100;L.querySelector(`[data-perr="${e.dataset.py}"]`)?.classList.toggle('hidden',!bad);e.parentElement.classList.toggle('!border-red-600',bad);grab();L.querySelector(`[data-pa="${e.dataset.py}"]`).textContent=pmo(r,p,yAmt(r,p,p.years[+e.dataset.py]));const tt=L.querySelector('[data-ptot]');if(tt)tt.textContent=pmo(r,p,p.years.reduce((a,y)=>a+yAmt(r,p,y),0))}));
+ L.querySelectorAll('[data-curb]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();grab();openMenu(b,(window.CURS||[]).map(c=>({label:c})),v=>{p.cur=v.split(' ')[0];redrawFn()},{cur:(window.CURS||[]).find(c=>c.split(' ')[0]===(p.cur||r.cur))})}));
+ L.querySelector('[data-padd]')?.addEventListener('click',()=>{grab();const last=p.years[p.years.length-1];p.years.push({v:last?.v||''});redrawFn()});
+ L.querySelectorAll('[data-pdel]').forEach(b=>b.addEventListener('click',()=>{grab();p.years.splice(+b.dataset.pdel,1);redrawFn()}));
+ return grab}
+
+/* ---------- Final Offer: final approval + the school's confirmation document (I-20, CAS, CoE …) */
+const DOCT=['I-20 (USA)','CAS (UK)','CoE (Australia)','Letter of acceptance','Enrolment confirmation','Other'];
+window.saFinalDlg=r=>{const nx=A.nextOf(r)||'Visa',c=SA_DATA?.c?.[r.cc]||r.cc||'—',def=r.cc==='UK'?'CAS (UK)':r.cc==='US'||r.cc==='USA'?'I-20 (USA)':r.cc==='AU'?'CoE (Australia)':'Letter of acceptance';
+ modal({wide:1,title:'Record final offer',body:`<div class="flex flex-col gap-4"><p class="-mt-2 text-sm text-grey-600">${esc(r.name)} · ${esc(r.major)} · ${esc(r.school)}</p>
+  ${uaGrid(uaF('Destination country',uaIn('text',c,'disabled')),uaF('Program starts',uaIn('text',r.intake||'To be confirmed','disabled')))}
+  ${uaGrid(uaF('Final approval on *',uaIn('date',uaAdd(0),'data-uf="fo"')),uaF('Final approval letter *',uaFile('Attach the letter','fol')))}
+  <div class="rounded-xl border border-primary-200 p-3 flex flex-col gap-3"><div class="text-sm font-semibold text-grey-1000">Confirmation document from the school</div>
+   ${uaF('Type',radios('dt',DOCT,def))}${uaGrid(uaF('Number',uaIn('text','','data-uf="dn" placeholder="Required for CAS, I-20 and CoE"')),uaF('Issued on',uaIn('date',uaAdd(0),'data-uf="di"')))}${uaF('Document',uaFile('Attach the document','fdc'))}</div>
+  ${uaF('Other documents for the student (optional)',uaFile('Attach file','fod'))}
+  ${uaNote(`The type is picked from the country and you can change it. The documents are shown to the student in the portal. After saving, the application moves to <b>${esc(nx)}</b>.`)}</div>`,
+  actions:[{label:'Confirm',cls:'btn-p',fn:()=>{req(uaVal('fo'),'[data-uf=fo]','Enter the date');req(fname('fol'),'[data-ff=fol]','Attach the final approval letter');const ty=uaV('dt');if(/CAS|I-20|CoE/.test(ty))req(uaVal('dn').trim(),'[data-uf=dn]','Enter the document number');
+   const p=snap(r);Object.assign(r,{ss:'',finalOn:uaVal('fo'),finalFile:fname('fol'),doc:ty.replace(/ \(.*\)/,''),docNo:uaVal('dn'),docOn:uaVal('di'),docFile:fname('fdc'),finalDocs:fname('fod'),detail:'Final offer received',stg:nx,upd:'Just now'});redraw();undoToast(`${r.name}: final offer recorded → ${nx}`,()=>back(r,p))}}]});
+ one(moveH(nx))};
+
+/* ---------- Visa — same as the live CRM "Visa Info" */
+const VRES=['Approved','Refused','On hold'],VCONF=['Not Yet','Confirmed','Declined'];
+const seedV=r=>{if(r._vs)return;r._vs=1;if(r.stg!=='Visa'||r.visaOpen!==undefined)return;const n=+String(r.id).replace(/\D/g,'')||0;r.visaOpen=n%3!==0;if(r.visaOpen&&n%3===2)r.vints=[{id:'v'+n,date:addD(uaAdd(0),5+n%20),time:'10:30',conf:'Not Yet',res:''}]};
+window.saVisaUnlock=r=>{modal({title:'Unlock Visa Stage?',body:'<p class="text-grey-700">Are you sure you want to unlock the Visa stage to the student?</p>',actions:[{label:'Back'},{label:'Yes, Unlock',cls:'btn-p',fn:()=>{const p=snap(r);r.visaOpen=true;r.upd='Just now';redraw();undoToast('Visa Stage Unlocked. The Visa stage has been unlocked successfully.',()=>back(r,p))}}]})};
+window.saVisaLock=r=>{modal({title:'Lock Visa Stage?',body:'<p class="text-grey-700">The student won’t be able to edit his visa info. You can unlock and lock the stage any time.</p>',actions:[{label:'Back'},{label:'Yes, Lock',cls:'btn-p',fn:()=>{const p=snap(r);r.visaOpen=false;redraw();undoToast('Visa stage has been locked successfully.',()=>back(r,p))}}]})};
+// add or reschedule an interview; picking the visa result moves the application
+window.saVisaInt=(r,idx)=>{const L=r.vints||(r.vints=[]),cur=idx!=null?L[idx]:null,nx=A.nextOf(r)||'Flight';
+ modal({wide:1,title:cur?'Reschedule Interview':'Add Interview',body:`<div class="flex flex-col gap-4"><p class="-mt-2 text-sm text-grey-600">${esc(r.name)} · ${esc(r.school)}</p>
+  ${uaGrid(uaF('Interview Date *',uaIn('date',cur?.date||'','data-uf="vd"')),uaF('Interview Time *',uaIn('time',cur?.time||'','data-uf="vt"')))}
+  ${uaF('Interview',radios('vc',VCONF,cur?.conf||'Not Yet').replace('grid-cols-2','grid-cols-3'))}
+  ${uaF('Visa Result',radios('vr',VRES,cur?.res||'').replace('grid-cols-2','grid-cols-3'))}
+  <div data-vnote>${uaNote('Pick the visa result once the embassy answers. Approved moves the application to <b>'+esc(nx)+'</b>; Refused moves it to <b>Exited · Visa refused</b>.')}</div></div>`,
+  actions:[{label:'Confirm',cls:'btn-p',fn:()=>{uaReq([['[data-uf=vd]','Enter the interview date'],['[data-uf=vt]','Enter the interview time']]);const p=snap(r),res=uaV('vr')||'';
+   const it={id:cur?.id||'v'+Date.now(),date:uaVal('vd'),time:uaVal('vt'),conf:uaV('vc'),res};if(cur)Object.assign(cur,it);else L.push(it);r.upd='Just now';
+   if(res==='Approved')Object.assign(r,{stg:nx,visaOk:it.date,detail:'Visa approved'});
+   if(res==='Refused')Object.assign(r,{pst:'Exited',xr:'Visa refused',xs:'Visa',was:r.status,status:'Closed',detail:'Visa refused',closedOn:uaAdd(0),closedBy:'You',ss:''});
+   redraw();undoToast(res==='Approved'?`${r.name}: visa approved → ${nx}`:res==='Refused'?`${r.name}: visa refused → Exited`:cur?'Interview rescheduled':'Interview added',()=>back(r,p))}}]});
+ const paint=v=>one(v==='Approved'?moveH(nx):v==='Refused'?`${vx('logout',18,'currentColor')}<span>Confirm and mark as exit</span>`:'<span>Confirm</span>',v==='Refused');paint(cur?.res||'');
+ const g=$('#layer [data-ug="vr"]');g?.addEventListener('click',()=>setTimeout(()=>paint(g.dataset.v),0))};
+window.saVisaSec=r=>{seedV(r);if(!r.visaOpen)return `<div class="flex items-center gap-3 py-1"><span class="w-9 h-9 rounded-lg bg-secondary-100 grid place-items-center shrink-0">${ic('lock',16,'#FD8100')}</span><div class="min-w-0 flex-1"><div class="text-sm font-medium text-grey-1000">Visa stage hasn’t been unlocked yet</div><div class="text-xs text-grey-600">This stage is currently unavailable to the student.</div></div></div><button class="btn h-9 px-3 !text-sm mt-2 !bg-primary-100 !text-primary-1000 !border-primary-100" data-act="saVisaU" data-id="${r.id}">Unlock stage</button>`;
+ const L=[...(r.vints||[])].sort((a,b)=>(b.date||'').localeCompare(a.date||'')),c=L[0];
+ const cls={Approved:'bg-green-100 text-green-700',Refused:'bg-red-100 text-red-600','On hold':'bg-yellow-100 text-yellow-800',Confirmed:'bg-green-100 text-green-700',Declined:'bg-red-100 text-red-600','Not Yet':'bg-grey-100 text-grey-700'};
+ const card=(v,big)=>`<div class="rounded-xl border ${big?'border-primary-300 bg-primary-50/40':'border-primary-200'} p-3 flex flex-col gap-1.5"><div class="flex items-center gap-2"><span class="text-sm font-medium text-grey-1000">${esc(uaDate(v.date))} · ${esc(typeof t12==='function'?t12(v.time):v.time)}</span><span class="pill !h-6 !text-[12px] ${cls[v.conf]}">${esc(v.conf)}</span>${v.res?`<span class="pill !h-6 !text-[12px] ${cls[v.res]}">${esc(v.res)}</span>`:''}</div><div class="flex gap-3 text-xs"><button class="text-primary-1000 font-medium hover:underline" data-act="saVisaR" data-id="${r.id}" data-v="${esc(v.id)}">Reschedule</button><button class="text-red-600 font-medium hover:underline" data-act="saVisaD" data-id="${r.id}" data-v="${esc(v.id)}">Delete</button></div></div>`;
+ const notes=(r.vnotes||[]).map(n=>`<div class="text-sm text-grey-800 border-t border-primary-100 pt-2">${esc(n.t)}<div class="text-xs text-grey-500">${esc(n.by)} · ${esc(n.at)}</div></div>`).join('');
+ return `<div class="flex items-center justify-between mb-2"><span class="text-xs text-green-700 inline-flex items-center gap-1">${ic('tickCircle',14,'#0E9F6E')}Unlocked for the student</span><button class="text-xs text-grey-700 hover:underline" data-act="saVisaL" data-id="${r.id}">Lock stage</button></div>
+  ${c?`<div class="text-xs font-semibold text-grey-600 uppercase tracking-wide mb-1">Current Visa Interview</div>${card(c,1)}${L.length>1?`<div class="text-xs font-semibold text-grey-600 uppercase tracking-wide mt-3 mb-1">Earlier interviews</div><div class="flex flex-col gap-2">${L.slice(1).map(v=>card(v)).join('')}</div>`:''}`:`<div class="text-sm font-medium text-grey-1000">No Visa Interviews Yet</div><div class="text-xs text-grey-600">Add the visa interview appointment to track the visa journey.</div>`}
+  <button class="btn h-9 px-3 !text-sm mt-2 !bg-primary-100 !text-primary-1000 !border-primary-100" data-act="saVisaA" data-id="${r.id}">${ic('plus',14)}Add Interview</button>
+  <div class="mt-3"><div class="text-xs font-semibold text-grey-600 uppercase tracking-wide mb-1">Visa interview notes</div>${notes||'<div class="text-xs text-grey-500">No notes yet</div>'}<div class="flex gap-2 mt-2"><input class="inp flex-1 !h-9 text-sm" placeholder="Write a note..." data-vn="${r.id}" aria-label="Visa interview note"><button class="btn btn-w h-9 px-3 !text-sm" data-act="saVisaN" data-id="${r.id}">Add</button></div></div>`};
+Object.assign(H,{saVisaU:(t,e)=>{e?.stopPropagation?.();const r=rec(t.dataset.id);if(r)saVisaUnlock(r)},saVisaL:(t,e)=>{e?.stopPropagation?.();const r=rec(t.dataset.id);if(r)saVisaLock(r)},
+ saVisaA:(t,e)=>{e?.stopPropagation?.();const r=rec(t.dataset.id);if(r)saVisaInt(r)},saVisaR:(t,e)=>{e?.stopPropagation?.();const r=rec(t.dataset.id);if(r)saVisaInt(r,(r.vints||[]).findIndex(v=>v.id===t.dataset.v))},
+ saVisaD:(t,e)=>{e?.stopPropagation?.();const r=rec(t.dataset.id);if(!r)return;modal({title:'Delete interview?',body:'<p class="text-grey-700">Are you sure you want to delete this visa interview?</p>',actions:[{label:'Cancel'},{label:'Delete',cls:'btn-red',fn:()=>{const p=snap(r);r.vints=r.vints.filter(v=>v.id!==t.dataset.v);redraw();undoToast('Interview deleted',()=>back(r,p))}}]})},
+ saVisaN:(t,e)=>{e?.stopPropagation?.();const r=rec(t.dataset.id),i=$(`[data-vn="${t.dataset.id}"]`),v=(i?.value||'').trim();if(!r||!v){i?.focus();return}(r.vnotes=r.vnotes||[]).push({t:v,by:'Saeed Gamal',at:'Just now'});redraw()}});
+{const _s=A.step;}
+// seed visa state once the Tracker renders
+{const _p=pgSaTrack;pgSaTrack=function(){S.T.saSch.forEach(seedV);return _p.apply(this,arguments)}}
+
+/* ---------- Join: Confirm join → Create invoice → Add payment → Completed */
+window.saJoinDlg=r=>{const p0=planOf(r);
+ modal({wide:1,title:'Confirm join',body:`<div class="flex flex-col gap-4"><p class="-mt-2 text-sm text-grey-600">${esc(r.name)} · ${esc(r.major)} · ${esc(r.school)}</p>${uaGrid(uaF('Join date *',uaIn('date',uaAdd(0),'data-uf="jd"')),uaF('Student number (optional)',uaIn('text','','data-uf="jsn"')))}${uaF('Proof (optional)',uaFile('Attach proof','jpf'))}
+  ${uaNote(p0.type==='none'?'This school pays no commission, so the application becomes <b>Completed</b>.':`Next, create the commission invoice${p0.years.length>1?'s':''} (${esc(planTxt(r,p0))}). The application stays in Join until ${p0.years.length>1?'every invoice is':'the invoice is'} paid.`)}</div>`,
+  actions:[{label:'Confirm join',cls:'btn-p',fn:()=>{req(uaVal('jd'),'[data-uf=jd]','Enter the join date');const p=snap(r),none=planOf(r).type==='none';
+   Object.assign(r,{status:'Enrolled',detail:'Enrolment confirmed',enr:uaVal('jd'),stuNo:uaVal('jsn'),joinFile:fname('jpf'),pst:none?'Completed':'Active',ss:none?'':'Waiting invoice',upd:'Just now'});redraw();undoToast(none?`${r.name}: joined — Completed`:`${r.name}: joined · create the commission invoice next`,()=>back(r,p))}}]});
+ one()};
+window.saInvDlg=r=>{const p=JSON.parse(JSON.stringify(planOf(r))),join=r.enr||uaAdd(0);let mail=true;
+ const draw=()=>{modal({drawer:1,title:'Create Invoice',body:`<div class="flex flex-col gap-5">
+   <div class="flex flex-col gap-1.5"><span class="text-sm font-medium text-grey-900">Customer</span><div class="rounded-xl border border-primary-200 p-3 flex items-center gap-3"><span class="w-10 h-10 rounded-lg bg-primary-50 border border-primary-100 grid place-items-center shrink-0">${ic('building',18,'#5B31AA')}</span><div class="min-w-0"><div class="text-sm font-medium text-grey-1000 truncate">${esc(r.school)}</div><div class="text-xs text-grey-600 truncate">Commission for ${esc(r.name)} · ${esc(r.major)}</div></div></div></div>
+   ${planEd(r,p,1,join)}
+   ${p.type==='none'?uaNote('No commission: the application becomes <b>Completed</b>.'):uaNote(p.years.length>1?`One invoice is created for each year, with its own dates. The application becomes Completed when all ${p.years.length} are paid.`:'The application becomes Completed when the invoice is paid.')}
+   ${p.type==='none'?'':`<label class="inline-flex items-center gap-2 text-sm text-grey-900 cursor-pointer"><input type="checkbox" class="ck" data-imail ${mail?'checked':''}>Send an email to the customer</label>`}</div>`,
+   actions:[{label:'Confirm',cls:'btn-p',fn:()=>{grab();mail=!!$('#layer [data-imail]')?.checked;const s0=snap(r);
+    if(p.type==='none'){Object.assign(r,{comPlan:p,pst:'Completed',ss:'',upd:'Just now'});redraw();undoToast(`${r.name}: no commission — Completed`,()=>back(r,s0));return}
+    const bad=p.years.findIndex(y=>!(+y.v>0)||(p.type==='percent'&&+y.v>100));if(bad>-1){toast(p.type==='percent'&&+p.years[bad].v>100?`Year ${bad+1}: enter 0–100%`:`Enter the ${p.type==='fixed'?'amount':'percentage'} for year ${bad+1}`);$(`#layer [data-py="${bad}"]`)?.focus();throw 'keep'}
+    r.comPlan=p;r.invs=p.years.map((y,i)=>({cur:p.type==='fixed'&&p.cur?p.cur:r.cur,no:'INV-'+String(r.id).replace(/\D/g,'').slice(-4)+'-'+(i+1),y:i+1,amt:Math.round(yAmt(r,p,y)),d:y.d||addY(join,i),u:y.u||addD(y.d||addY(join,i),30),paid:0}));
+    Object.assign(r,{ss:'Waiting payment',comSt:'Invoice sent',com:r.invs.reduce((a,x)=>a+x.amt,0),upd:'Just now'});redraw();undoToast(`${r.invs.length} invoice${r.invs.length>1?'s':''} created for ${r.school}${mail?' · email sent':''}`,()=>back(r,s0))}}]});
+  grab=wirePlan(r,p,()=>{grab&&grab();draw()});one(p.type==='none'?'<span>Confirm and mark as completed</span>':`<span>Create ${p.years.length} invoice${p.years.length>1?'s':''}</span>`)};
+ let grab=null;draw()};
+window.saPayDlg=r=>{const L=(r.invs||[]).filter(x=>!x.paid);if(!L.length){if(!r.invs)return saInvDlg(r);}
+ const first=L[0];
+ modal({wide:1,title:'Add payment',body:`<div class="flex flex-col gap-4"><p class="-mt-2 text-sm text-grey-600">${esc(r.school)} · commission for ${esc(r.name)}</p>
+  ${uaF('Invoice *',`<div class="flex flex-col gap-2" data-radio data-ug="pi" data-v="${esc(first.no)}">${L.map(x=>`<button type="button" class="ua-opt min-h-11 py-2 px-3 rounded-xl border text-sm text-left inline-flex items-center gap-2.5 ${x===first?'border-primary-1000 bg-primary-100 text-primary-1000 font-medium':'border-primary-200 bg-white text-grey-800'}" data-act="uaOpt" data-v="${esc(x.no)}"><span class="w-4 h-4 rounded-full border-2 ${x===first?'border-primary-1000':'border-grey-400'} grid place-items-center shrink-0">${x===first?'<span class="w-2 h-2 rounded-full bg-primary-1000"></span>':''}</span><span class="leading-tight">Year ${x.y} · ${esc(x.no)} · ${money(r,x.amt)}</span><span class="ml-auto text-xs text-grey-600 font-normal">Due ${esc(uaDate(x.u))}</span></button>`).join('')}</div>`)}
+  ${uaGrid(uaF('Paid on *',uaIn('date',uaAdd(0),'data-uf="ppo"')),uaF('Payment method',radios('pm',['Bank Transfer','Cash','Card'],'Bank Transfer').replace('grid-cols-2','grid-cols-3')))}
+  ${uaF('Receipt (optional)',uaFile('Attach receipt','prc'))}
+  ${uaNote(L.length>1?`${L.length} invoices are still unpaid. The application becomes <b>Completed</b> when all of them are paid. Payments recorded in Accounting count too.`:'This is the last unpaid invoice: after saving, the application becomes <b>Completed</b>.')}</div>`,
+  actions:[{label:'Confirm',cls:'btn-p',fn:()=>{req(uaVal('ppo'),'[data-uf=ppo]','Enter the payment date');const s0=snap(r),x=r.invs.find(i=>i.no===uaV('pi'));if(!x)throw 'keep';Object.assign(x,{paid:1,paidOn:uaVal('ppo'),pm:uaV('pm'),file:fname('prc')});
+   const done=r.invs.every(i=>i.paid);Object.assign(r,{upd:'Just now',...(done?{pst:'Completed',ss:'',comSt:'Received',comPaidOn:uaVal('ppo')}:{})});redraw();undoToast(done?`${r.name}: all commission paid — Completed`:`${x.no} paid · ${r.invs.filter(i=>!i.paid).length} left`,()=>back(r,s0))}}]});
+ one()};
+window.saInvSec=r=>{const p=planOf(r);if(p.type==='none')return row('Commission','<span class="text-grey-600">No commission</span>');
+ if(!r.invs?.length)return row('Commission',esc(planTxt(r,p)))+(r.ss==='Waiting invoice'?row('Status',A.ssWord(r)):'');
+ return `<div class="mt-1 flex flex-col gap-1.5">${r.invs.map(x=>`<div class="flex items-center justify-between gap-2 text-sm"><span class="text-grey-800">Year ${x.y} · <span class="tnum">${money(r,x.amt)}</span></span>${x.paid?`<span class="pill !h-6 !text-[12px] bg-green-100 text-green-700">Paid ${esc(uaDate(x.paidOn))}</span>`:`<span class="pill !h-6 !text-[12px] bg-blue-100 text-blue-700">Due ${esc(uaDate(x.u))}</span>`}</div>`).join('')}</div>`};
+// commission cell in the tables
+{const _c=window.saComCell;window.saComCell=r=>{if(!r.invs?.length)return _c(r);const paid=r.invs.filter(x=>x.paid).length,n=r.invs.length;return paid===n?`<span class="pill !h-7 bg-green-100 text-green-700">Paid · ${money(r,r.com)}</span>`:`<div class="leading-tight"><span class="pill !h-7 bg-blue-100 text-blue-700">${paid} of ${n} paid</span><span class="sub2 mt-0.5">${money(r,r.invs.filter(x=>!x.paid).reduce((a,x)=>a+x.amt,0))} left</span></div>`}}
+
+/* ---------- wizard › Schools: commission per selected school */
+const SCH=id=>SCH_ALL.find(s=>s[0]===id);
+window.saWizCom=id=>{const w=S.wiz,nm=(w.info?.name||'').trim()||'New program',s=SCH(id);if(!s)return;w.com=w.com||{};const p=w.com[id]||(w.com[id]={type:'percent',years:[{v:10}]});const fake={tuition:0,cur:'€'};
+ const draw=()=>{modal({wide:1,title:'Commission · '+s[1],body:`<div class="flex flex-col gap-4"><p class="-mt-2 text-sm text-grey-600">What ${esc(s[1])} pays you for each student who joins. It is filled in when you create the invoice, and you can change it there.</p>${planEd(fake,p,0)}</div>`,actions:[{label:'Save',cls:'btn-p',fn:()=>{grab();const bad=p.type!=='none'&&p.years.findIndex(y=>!(+y.v>0)||(p.type==='percent'&&+y.v>100));if(bad>-1&&bad!==false){toast(`Year ${bad+1}: enter ${p.type==='percent'?'0–100%':'an amount'}`);throw 'keep'}render();toast('Commission saved for '+s[1])}}]});grab=wirePlan(fake,p,()=>{grab&&grab();draw()});one()};let grab=null;draw()};
+{const _s=stepSchools;stepSchools=function(){const h=_s.apply(this,arguments);if(!/^sa\//.test(route))return h;const w=S.wiz,sc=w.sch||{pick:[]};w.com=w.com||{};
+  return h.replace(/(<label data-key="sch-([^"]+)"[\s\S]*?)(<\/label>)/g,(m,a,id,c)=>{if(!sc.pick.includes(id))return m;const p=w.com[id];const txt=!p?'Set commission':p.type==='none'?'No commission':'Commission '+p.years.map((y,i)=>(p.type==='fixed'?y.v:y.v+'%')).join(' · ');
+   return a+`<button type="button" class="ml-auto shrink-0 h-9 px-3 rounded-lg border ${p?'border-primary-200 text-grey-800':'border-dashed border-primary-300 text-primary-1000'} text-sm inline-flex items-center gap-1.5 hover:bg-primary-50" data-act="saWizComB" data-id="${id}" aria-label="Commission for this school">${vx('tc-commission',16,'#5B31AA')}${esc(txt)}</button>`+c})}}
+ROUTES['sa/create/schools']=stepSchools;
+H.saWizComB=(t,e)=>{e?.stopPropagation?.();e?.preventDefault?.();saWizCom(t.dataset.id)};
+{const _p=H.wpublish;H.wpublish=function(){if(/^sa\//.test(route)){const w=S.wiz,nm=(w.info?.name||'').trim();if(nm&&w.com)Object.entries(w.com).forEach(([id,p])=>{const s=SCH(id);if(s)S.saCom[nm+'|'+s[1]]=JSON.parse(JSON.stringify(p))})}return _p.apply(this,arguments)}}
+})();
+</script>
+<script>
+/* 16 Dec 10:01 (Saeed): deferral intake = month + year from a picker (custom, no native control); only months after the current intake */
+(()=>{const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const parse=s=>{const m=/^(\w{3})\w*\s+(\d{4})$/.exec(String(s||'').trim());return m&&M.indexOf(m[1])>-1?{m:M.indexOf(m[1]),y:+m[2]}:null};
+const minOf=cur=>{const c=parse(cur);if(c)return c.m===11?{m:0,y:c.y+1}:{m:c.m+1,y:c.y};const d=new Date();return {m:d.getMonth(),y:d.getFullYear()}};
+const panel=(id,y,min,val)=>`<div class="mt-2 rounded-xl border border-primary-200 bg-white p-3 shadow-sm" data-mpp><div class="flex items-center justify-between mb-2"><button type="button" class="iconbtn !w-8 !h-8 !rounded-lg" data-mpy="${y-1}" ${y-1<min.y?'disabled':''} aria-label="Previous year">${ic('chevL',16)}</button><span class="text-sm font-semibold text-grey-1000 tnum">${y}</span><button type="button" class="iconbtn !w-8 !h-8 !rounded-lg" data-mpy="${y+1}" aria-label="Next year">${ic('chevR',16)}</button></div>
+ <div class="grid grid-cols-4 gap-1.5">${M.map((m,i)=>{const off=y<min.y||(y===min.y&&i<min.m),on=val===`${m} ${y}`;return `<button type="button" class="h-9 rounded-lg text-sm ${on?'bg-primary-1000 text-white font-medium':off?'text-grey-400 cursor-not-allowed':'text-grey-900 hover:bg-primary-100'}" data-mpm="${m} ${y}" ${off?'disabled':''}>${m}</button>`}).join('')}</div></div>`;
+window.saMonthPick=(id,cur)=>{const min=minOf(cur);return `<div data-mp="${id}" data-v="" data-min="${min.m},${min.y}" data-y="${min.y}"><button type="button" data-mpb class="inp w-full h-11 px-3 rounded-xl border border-primary-200 bg-white text-left text-sm inline-flex items-center gap-2"><span data-mpt class="flex-1 text-grey-500">Select month and year</span>${ic('calendar',18,'#6B7280')}</button><div data-mpw></div>${cur?`<div class="mt-1 text-xs text-grey-600">Current intake: ${esc(cur)}</div>`:''}</div>`};
+document.addEventListener('click',e=>{const w=e.target.closest('[data-mp]');if(!w)return;const [mm,my]=w.dataset.min.split(',').map(Number),min={m:mm,y:my},box=w.querySelector('[data-mpw]');
+ const draw=()=>{box.innerHTML=panel(w.dataset.mp,+w.dataset.y,min,w.dataset.v)};
+ if(e.target.closest('[data-mpb]')){e.preventDefault();box.innerHTML?box.innerHTML='':draw();return}
+ const yb=e.target.closest('[data-mpy]');if(yb&&!yb.disabled){w.dataset.y=yb.dataset.mpy;draw();return}
+ const mb=e.target.closest('[data-mpm]');if(mb&&!mb.disabled){w.dataset.v=mb.dataset.mpm;const t=w.querySelector('[data-mpt]');t.textContent=w.dataset.v;t.className='flex-1 text-grey-1000';box.innerHTML='';w.querySelector('.ua-err')?.remove();w.querySelector('[data-mpb]').classList.remove('!border-red-500')}},true);
+})();
+</script>
+<script>
+/* 16 Dec 10:03 (Saeed): every Study Abroad toast that moves an application to another stage (or to Completed / Exited)
+   gets a "View in <stage>" button: opens that Tracker tab and page, scrolls to the row and highlights it for a second */
+(()=>{let before=null;const key=r=>r.stg+'|'+r.pst;
+const snapAll=()=>{if(!S.T?.saSch)return;before=new Map(S.T.saSch.map(r=>[r.id,key(r)]))};
+document.addEventListener('click',snapAll,true);document.addEventListener('keydown',e=>{if(e.key==='Enter')snapAll()},true);
+const tabOf=r=>r.pst==='Active'?r.stg:r.pst;
+window.saViewRec=id=>{const r=S.T.saSch.find(x=>x.id===id);if(!r)return;S.pv.open&&H.pvClose?.();S.sa.prog=r.program;S.saT.tab=tabOf(r);S.saT.wp=0;if(route!=='sa/tracker')navigate('sa/tracker');PG.saSch=1;render();
+ const L=LIST.saSch?LIST.saSch():[],i=L.findIndex(x=>x.id===id),ps=+(PS.saSch||25);if(i>=0){PG.saSch=Math.floor(i/ps)+1;render()}
+ requestAnimationFrame(()=>{const tr=document.querySelector(`tbody tr[data-id="${id}"]`);if(!tr){toast('The application is hidden by the current search or filters');return}
+  tr.scrollIntoView({block:'center',behavior:'smooth'});tr.classList.remove('sa-hl');void tr.offsetWidth;tr.classList.add('sa-hl');setTimeout(()=>tr.classList.remove('sa-hl'),1200)})};
+const st=document.createElement('style');st.textContent=`@keyframes saHl{0%,70%{background:#FFE6CC}100%{background:transparent}}@keyframes saHlb{0%,70%{box-shadow:inset 3px 0 0 #FD8100}100%{box-shadow:inset 3px 0 0 transparent}}
+ tbody tr.sa-hl>td{animation:saHl 1.2s ease-out}tbody tr.sa-hl>td:first-child{animation:saHl 1.2s ease-out,saHlb 1.2s ease-out}
+ .tst-b.has-v{width:540px}.tst-b .tst-u{white-space:nowrap}.tst-v{margin-right:-4px}@media (prefers-reduced-motion:reduce){tbody tr.sa-hl>td{animation:none;background:#FFE6CC}}`;document.head.appendChild(st);
+const _u=undoToast;undoToast=function(msg,undo,label){if(!before||!S.T?.saSch)return _u.apply(this,arguments);
+ const moved=S.T.saSch.filter(r=>before.has(r.id)&&before.get(r.id)!==key(r));before=null;if(!moved.length)return _u.apply(this,arguments);
+ const r=moved[0],lab=moved.length>1?`View in ${tabOf(r)}`:`View in ${tabOf(r)}`;
+ bigToast(msg,undo,{label:label||'Undo',danger:/Trash|deleted|removed/.test(msg),icon:/archiv/i.test(msg)?'archive':'tickCircle',view:[lab,()=>saViewRec(r.id)]})};
+})();
+</script>
+<script>
+/* 16 Dec: a required field's error clears as soon as you type in it (stage dialogs) */
+document.addEventListener('input',e=>{const el=e.target;if(!el.closest?.('#layer')||!el.matches('[data-uf]')||!el.value)return;el.classList.remove('!border-red-500');const m=el.parentElement.querySelector('.ua-err');if(m)m.remove()});
+</script>
+<script>
+/* 16 Dec 10:20 (Saeed): every date / time field opens its picker on click, not only typing (all dialogs, drawers and forms) */
+
+
+</script>
+<script>
+/* ===== 16 Dec 2026 (Saeed 10:22–11:06, "نفذ الكل" 11:12) =====
+   popups fit the screen · date / time fields with icon + picker (month and year quick pick) · Visa = Record visa info ·
+   Final Offer documents list · commission cell · Add payment = the system's Add payment drawer · money field with fixed currency */
+(()=>{
+const A=__sa,rec=id=>S.T.saSch.find(x=>x.id===id);
+const redraw=()=>{render();if(S.pv?.open)pvRender()};
+const snap=r=>JSON.parse(JSON.stringify(r)),back=(r,p)=>{for(const k in r)delete r[k];Object.assign(r,p);redraw()};
+const fname=ff=>$(`#layer [data-ff="${ff}"]`)?.dataset.fname||'';
+const money=(r,n)=>uaMoney(r,Math.round(+n||0));
+const radios=(name,vals,cur,cols=2)=>`<div class="grid grid-cols-${cols} gap-2" data-radio data-ug="${name}" data-v="${esc(cur||'')}">${vals.map(v=>`<button type="button" class="ua-opt min-h-11 py-2 px-3 rounded-xl border text-sm text-left inline-flex items-center gap-2.5 ${v===cur?'border-primary-1000 bg-primary-100 text-primary-1000 font-medium':'border-primary-200 bg-white text-grey-800'}" data-act="uaOpt" data-v="${esc(v)}" aria-pressed="${v===cur}"><span class="w-4 h-4 rounded-full border-2 ${v===cur?'border-primary-1000':'border-grey-400'} grid place-items-center shrink-0">${v===cur?'<span class="w-2 h-2 rounded-full bg-primary-1000"></span>':''}</span><span class="leading-tight">${esc(v)}</span></button>`).join('')}</div>`;
+const one=(html,red)=>{const b=$('#layer [data-act="modalBtn"][data-i="0"]');if(!b)return;b.classList.add('inline-flex','items-center','justify-center','gap-1.5','flex-1','w-full');b.classList.toggle('btn-red',!!red);b.classList.toggle('btn-p',!red);if(html)b.innerHTML=html};
+const moveH=st=>`<span>Confirm and move to</span>${ic('chevR',16)}<span>${esc(st)}</span>`;
+const exitH=`${vx('logout',18,'currentColor')}<span>Confirm and mark as exit</span>`;
+const onPick=(g,fn)=>{const el=$(`#layer [data-ug="${g}"]`);el?.addEventListener('click',()=>setTimeout(()=>fn(el.dataset.v),0))};
+
+/* ---------- popups: header and button stay, the middle scrolls; a line above the button only when it scrolls */
+window.mFit=()=>{const b=$('#layer .mbody'),f=$('#layer .mfoot');if(!b||!f)return;const s=b.scrollHeight>b.clientHeight+2;f.classList.toggle('border-t',s);f.classList.toggle('border-primary-100',s);f.classList.toggle('pt-4',s);f.style.marginTop=s?'0':'';b.style.paddingBottom=s?'16px':'2px'};
+{let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;mFit()})}).observe(document.getElementById('layer')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});addEventListener('resize',()=>mFit())}
+
+/* ---------- money field with a fixed currency sign (program currency) */
+window.saMoneyIn=(r,uf,val)=>`<div class="flex items-stretch h-11 rounded-xl border border-primary-200 bg-white overflow-hidden focus-within:border-primary-1000 focus-within:ring-1 focus-within:ring-primary-1000"><span class="px-3 grid place-items-center text-sm font-medium text-grey-700 bg-primary-50 border-r border-primary-200 select-none">${esc(r.cur||'$')}</span><input type="number" min="0" step="any" inputmode="decimal" class="flex-1 min-w-0 border-0 px-3 text-sm tnum focus:ring-0 focus:outline-none" data-uf="${uf}" value="${esc(String(val??'').replace(/[^\d.]/g,''))}" placeholder="0"></div>`;
+
+/* ---------- date and time fields: icon at the end, click opens our picker, typing still works.
+   The value stays ISO (2026-12-16) / 24 h (14:30) for the code; the field shows 16 Dec 2026 / 2:30 PM. */
+{const MS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ML=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const D=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value'),pad=n=>String(n).padStart(2,'0');
+const iso=(y,m,d)=>{const x=new Date(y,m-1,d);return x.getFullYear()===y&&x.getMonth()===m-1&&x.getDate()===d?`${y}-${pad(m)}-${pad(d)}`:null};
+const fD=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?`${+m[3]} ${MS[+m[2]-1]} ${m[1]}`:''};
+const pD=s=>{s=(s||'').trim();if(!s)return '';let m;if(m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s))return iso(+m[1],+m[2],+m[3]);if(m=/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/.exec(s))return iso(+m[3],+m[2],+m[1]);
+ if(m=/^(\d{1,2})\s+([A-Za-z]{3,})\.?\s+(\d{4})$/.exec(s)){const i=MS.findIndex(x=>x.toLowerCase()===m[2].slice(0,3).toLowerCase());if(i>-1)return iso(+m[3],i+1,+m[1])}return null};
+const fT=v=>{const m=/^(\d{1,2}):(\d{2})/.exec(v||'');if(!m)return '';const h=+m[1];return `${h%12||12}:${m[2]} ${h<12?'AM':'PM'}`};
+const pT=s=>{s=(s||'').trim().toLowerCase().replace(/\s+/g,'');if(!s)return '';const m=/^(\d{1,2})(?::?(\d{2}))?(am|pm|a|p)?$/.exec(s);if(!m)return null;let h=+m[1],mi=+(m[2]||0);if(mi>59)return null;if(m[3]){if(h<1||h>12)return null;h=h%12+(m[3][0]==='p'?12:0)}else if(h>23)return null;return `${pad(h)}:${pad(mi)}`};
+const ICO={date:`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23584777' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M8 2v3M16 2v3M3.5 9.09h17M21 8.5V17c0 3-1.5 5-5 5H8c-3.5 0-5-2-5-5V8.5c0-3 1.5-5 5-5h8c3.5 0 5 2 5 5Z'/%3E%3Cpath d='M15.7 13.7h.01M15.7 16.7h.01M11.995 13.7h.01M11.995 16.7h.01M8.294 13.7h.01M8.294 16.7h.01' stroke-width='2'/%3E%3C/svg%3E")`,
+ time:`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23584777' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M22 12c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2s10 4.48 10 10Z'/%3E%3Cpath d='m15.71 15.18-3.1-1.85c-.54-.32-.98-1.09-.98-1.72v-4.1'/%3E%3C/svg%3E")`};
+const st=document.createElement('style');st.textContent=`input[type=number].tnum::-webkit-inner-spin-button,input[type=number].tnum::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}input[type=number].tnum{-moz-appearance:textfield}input[data-dt]{background-image:var(--dti)!important;background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:20px!important;padding-right:42px!important;cursor:pointer}input[data-dt]:disabled{cursor:default;opacity:.7}`;document.head.appendChild(st);
+const conv=el=>{if(el.dataset.dt||el.closest('[data-nodt]'))return;const k=el.type==='date'?'date':'time',v=D.get.call(el);el.dataset.dt=k;el.type='text';el.autocomplete='off';if(!el.placeholder)el.placeholder=k==='date'?'dd/mm/yyyy':'hh:mm AM';el.style.setProperty('--dti',ICO[k]);
+ Object.defineProperty(el,'value',{configurable:true,get(){return el.dataset.v||''},set(x){x=x==null?'':String(x);const n=x===''?'':(k==='date'?pD(x):pT(x));el.dataset.v=n||'';D.set.call(el,n?(k==='date'?fD(n):fT(n)):'')}});el.value=v;
+ el.addEventListener('blur',()=>{const raw=D.get.call(el),n=raw.trim()===''?'':(k==='date'?pD(raw):pT(raw));if(n===null){D.set.call(el,k==='date'?fD(el.dataset.v):fT(el.dataset.v));toast(k==='date'?'Use a date like 16/12/2026':'Use a time like 2:30 PM');return}if(n!==el.dataset.v){el.value=n;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))}else el.value=n})};
+const scan=root=>root.querySelectorAll?.('input[type=date],input[type=time]').forEach(conv);
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.matches?.('input[type=date],input[type=time]'))conv(n);scan(n)}))).observe(document.body,{childList:true,subtree:true});scan(document);
+let pop=null,inp=null;const close=()=>{pop?.remove();pop=null;inp=null};
+const set=v=>{const i=inp;i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));close();i.focus()};
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const btn=(cls,attrs,txt)=>`<button type="button" class="${cls}" ${attrs}>${txt}</button>`;
+const drawD=()=>{const v=inp.value,tdy=today(),mn=inp.getAttribute('min')||'',mx=inp.getAttribute('max')||'',y=+pop.dataset.y,m=+pop.dataset.m,view=pop.dataset.view;const out=s=>(mn&&s<mn)||(mx&&s>mx);
+ const nav=(l,lab)=>`<div class="flex items-center justify-between gap-1 mb-2">${btn('iconbtn !w-8 !h-8 !rounded-lg','data-dpn="-1" aria-label="Previous"',ic('chevL',16))}${lab}${btn('iconbtn !w-8 !h-8 !rounded-lg','data-dpn="1" aria-label="Next"',ic('chevR',16))}</div>`;
+ let h='';
+ if(view==='days'){const f=new Date(y,m,1),s0=(f.getDay()+6)%7,nd=new Date(y,m+1,0).getDate();let c='';for(let i=0;i<s0;i++)c+='<span></span>';for(let d=1;d<=nd;d++){const s=`${y}-${pad(m+1)}-${pad(d)}`,o=out(s),on=s===v;c+=btn(`h-9 rounded-lg text-sm tnum ${on?'bg-primary-1000 text-white font-semibold':o?'text-grey-400 cursor-not-allowed':s===tdy?'text-primary-1000 font-semibold ring-1 ring-inset ring-primary-300 hover:bg-primary-100':'text-grey-900 hover:bg-primary-100'}`,`data-dpd="${s}" ${o?'disabled':''}`,d)}
+  h=nav(0,`<span class="flex items-center gap-1">${btn('h-8 px-2 rounded-lg text-sm font-semibold text-grey-1000 hover:bg-primary-50 inline-flex items-center gap-1','data-dpv="months" aria-label="Choose month"',ML[m]+ic('chevD',14,'#584777'))}${btn('h-8 px-2 rounded-lg text-sm font-semibold text-grey-1000 hover:bg-primary-50 inline-flex items-center gap-1','data-dpv="years" aria-label="Choose year"',y+ic('chevD',14,'#584777'))}</span>`)+`<div class="grid grid-cols-7 gap-1 text-center text-xs text-grey-500 mb-1">${['Mo','Tu','We','Th','Fr','Sa','Su'].map(x=>`<span>${x}</span>`).join('')}</div><div class="grid grid-cols-7 gap-1">${c}</div>
+  <div class="flex items-center justify-between mt-2 pt-2 border-t border-primary-100">${btn('text-sm font-medium text-grey-600 hover:underline','data-dpx','Clear')}${btn('text-sm font-medium text-primary-1000 hover:underline disabled:text-grey-400',`data-dpd="${tdy}" ${out(tdy)?'disabled':''}`,'Today')}</div>`}
+ else if(view==='months'){h=nav(0,btn('h-8 px-2 rounded-lg text-sm font-semibold text-grey-1000 hover:bg-primary-50','data-dpv="years"',y))+`<div class="grid grid-cols-3 gap-1.5">${MS.map((x,i)=>btn(`h-10 rounded-lg text-sm ${i===m?'bg-primary-1000 text-white font-semibold':'text-grey-900 hover:bg-primary-100'}`,`data-dpm="${i}"`,x)).join('')}</div>`}
+ else{const s=y-y%12;h=nav(0,`<span class="text-sm font-semibold text-grey-1000 tnum">${s} – ${s+11}</span>`)+`<div class="grid grid-cols-3 gap-1.5">${Array.from({length:12},(_,i)=>s+i).map(x=>btn(`h-10 rounded-lg text-sm tnum ${x===y?'bg-primary-1000 text-white font-semibold':'text-grey-900 hover:bg-primary-100'}`,`data-dpy="${x}"`,x)).join('')}</div>`}
+ pop.innerHTML=h};
+const drawT=()=>{const v=inp.value;let h='';for(let i=0;i<96;i++){const s=`${pad(i/4|0)}:${pad(i%4*15)}`;h+=btn(`w-full h-9 px-3 rounded-lg text-left text-sm tnum ${s===v?'bg-primary-1000 text-white font-semibold':'text-grey-900 hover:bg-primary-100'}`,`data-dpt="${s}"`,fT(s))}pop.innerHTML=`<div class="max-h-[240px] overflow-y-auto pr-1" data-tl>${h}</div>`;const on=pop.querySelector(`[data-dpt="${v||'09:00'}"]`)||pop.querySelector('[data-dpt="09:00"]');const L=pop.querySelector('[data-tl]');L.scrollTop=on.offsetTop-L.clientHeight/2+18};
+const open=el=>{if(pop&&inp===el)return;close();inp=el;const k=el.dataset.dt;pop=document.createElement('div');pop.className=`fixed z-[400] ${k==='date'?'w-[296px]':'w-[180px]'} rounded-xl border border-primary-200 bg-white shadow-xl p-2.5`;pop.setAttribute('role','dialog');pop.setAttribute('aria-label',k==='date'?'Choose date':'Choose time');
+ if(k==='date'){const d=el.value?new Date(el.value+'T00:00'):new Date();pop.dataset.y=d.getFullYear();pop.dataset.m=d.getMonth();pop.dataset.view='days';document.body.appendChild(pop);drawD()}else{document.body.appendChild(pop);drawT()}
+ const r=el.getBoundingClientRect(),h=pop.offsetHeight;pop.style.left=Math.max(8,Math.min(r.right-pop.offsetWidth,innerWidth-pop.offsetWidth-8))+'px';pop.style.top=(r.bottom+6+h>innerHeight-8?Math.max(8,r.top-6-h):r.bottom+6)+'px';
+ pop.addEventListener('mousedown',e=>e.preventDefault());
+ pop.addEventListener('click',e=>{e.stopPropagation();let x;const d=pop.dataset;
+  if(x=e.target.closest('[data-dpn]')){const n=+x.dataset.dpn;if(d.view==='days'){let m=+d.m+n,y=+d.y;if(m<0){m=11;y--}if(m>11){m=0;y++}d.m=m;d.y=y}else d.y=+d.y+(d.view==='years'?12:1)*n;return drawD()}
+  if(x=e.target.closest('[data-dpv]')){d.view=x.dataset.dpv;return drawD()}
+  if(x=e.target.closest('[data-dpm]')){d.m=x.dataset.dpm;d.view='days';return drawD()}
+  if(x=e.target.closest('[data-dpy]')){d.y=x.dataset.dpy;d.view='months';return drawD()}
+  if(x=e.target.closest('[data-dpd]'))return x.disabled||set(x.dataset.dpd);
+  if(x=e.target.closest('[data-dpt]'))return set(x.dataset.dpt);
+  if(e.target.closest('[data-dpx]'))set('')})};
+document.addEventListener('click',e=>{if(pop&&!pop.contains(e.target)&&e.target!==inp)close();const el=e.target.closest?.('input[data-dt]');if(el&&!el.disabled&&!el.readOnly)open(el)},true);
+document.addEventListener('keydown',e=>{if(!pop){const el=document.activeElement;if(el?.dataset?.dt&&e.key==='ArrowDown'){e.preventDefault();open(el)}return}if(e.key==='Escape'){e.stopPropagation();close()}if(e.key==='Tab')close()},true);
+addEventListener('scroll',e=>{if(pop&&!pop.contains(e.target))close()},true);addEventListener('resize',close);}
+
+/* ---------- Visa: never locked; one action "Record visa info" */
+const lastInt=r=>[...(r.vints||[])].sort((a,b)=>((b.date||'')+(b.time||'')).localeCompare((a.date||'')+(a.time||'')))[0];
+const RES_HEX={Approved:'#057A55',Refused:'#E02424','On hold':'#C27803','Not yet':'#6B7280'},CONF_HEX={Confirmed:'#057A55',Declined:'#E02424','Not yet':'#6B7280','Not Yet':'#6B7280'};
+const dotW=(t,hex,sub)=>`<div class="leading-tight min-w-0"><span class="inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap" style="color:${hex}"><span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${hex}"></span>${esc(t)}</span>${sub?`<span class="sub2 mt-0.5 pl-3">${sub}</span>`:''}</div>`;
+UA_C.vint={k:'vintAt',label:'Visa interview',w:200,r:r=>{const v=lastInt(r);return v?`<div class="leading-tight"><span class="cell">${esc(uaDate(v.date))}${v.time?' · '+esc(t12(v.time)):''}</span><span class="sub2" style="color:${CONF_HEX[v.conf]||'#6B7280'}">${esc(v.conf==='Not Yet'?'Not yet':v.conf||'Not yet')}</span></div>`:'<span class="text-grey-500">—</span>'}};
+UA_C.vres={k:'vres',label:'Visa result',w:150,r:r=>{const v=lastInt(r);const x=v?.res||'Not yet';return dotW(x,RES_HEX[x]||'#6B7280')}};
+{const _p=pgSaTrack;pgSaTrack=function(){S.T.saSch.forEach(r=>{if(r.stg!=='Visa')return;r.visaOpen=true;const v=lastInt(r);r.vintAt=v?(v.date||'')+'T'+(v.time||''):'';r.vres=v?.res||'Not yet'});return _p.apply(this,arguments)}}
+window.saVisaInt=(r,idx)=>{const L=r.vints||(r.vints=[]),lst=lastInt(r),cur=idx!=null?L[idx]:(lst&&lst.conf!=='Declined'?lst:null),nx=A.nextOf(r)||'Flight';
+ const conf0=cur?(cur.conf==='Not Yet'?'Not yet':cur.conf):'Not yet',res0=cur?.res||'Not yet';
+ modal({wide:1,title:'Record visa info',body:`<div class="flex flex-col gap-4"><p class="-mt-2 text-sm text-grey-600">${esc(r.name)} · ${esc(r.school)}</p>
+  ${uaGrid(uaF('Interview date *',uaIn('date',cur?.date||'','data-uf="vd"')),uaF('Interview time *',uaIn('time',cur?.time||'','data-uf="vt"')))}
+  ${uaF('Interview status',radios('vc',['Not yet','Confirmed','Declined'],conf0,3))}
+  <div data-vres class="${conf0==='Confirmed'?'':'hidden'}">${uaF('Visa result',radios('vr',['Not yet','Approved','Refused','On hold'],res0,2))}</div>
+  <div data-vdec class="${conf0==='Declined'?'':'hidden'}">${uaNote('The interview was declined. Book a new date: the application stays in Visa.')}</div>
+  ${uaF('Notes (optional)','<textarea class="w-full min-h-[72px] rounded-xl border border-primary-200 px-3 py-2.5 text-sm font-normal resize-y focus:border-primary-1000 focus:ring-1 focus:ring-primary-1000" rows="3" data-uf="vn" placeholder="Anything about the interview or the embassy"></textarea>')}</div>`,
+  actions:[{label:'Save',cls:'btn-p',fn:()=>{uaReq([['[data-uf=vd]','Enter the interview date'],['[data-uf=vt]','Enter the interview time']]);const p=snap(r),conf=uaV('vc')||'Not yet',res=conf==='Confirmed'?(uaV('vr')||'Not yet'):'',note=uaVal('vn').trim();
+   const it={id:cur?.id||'v'+Date.now(),date:uaVal('vd'),time:uaVal('vt'),conf,res:res==='Not yet'?'':res};if(cur)Object.assign(cur,it);else L.push(it);if(note)(r.vnotes=r.vnotes||[]).push({t:note,by:'Saeed Gamal',at:'Just now'});r.upd='Just now';r.visaOpen=true;
+   if(res==='Approved')Object.assign(r,{stg:nx,visaOk:it.date,detail:'Visa approved'});
+   if(res==='Refused')Object.assign(r,{pst:'Exited',xr:'Visa refused',xs:'Visa',was:r.status,status:'Closed',detail:'Visa refused',closedOn:uaAdd(0),closedBy:'You',ss:''});
+   redraw();undoToast(res==='Approved'?`${r.name}: visa approved → ${nx}`:res==='Refused'?`${r.name}: visa refused → Exited`:`${r.name}: visa info saved`,()=>back(r,p))}}]});
+ const paint=()=>{const c=$('#layer [data-ug="vc"]')?.dataset.v,v=$('#layer [data-ug="vr"]')?.dataset.v;$('#layer [data-vres]')?.classList.toggle('hidden',c!=='Confirmed');$('#layer [data-vdec]')?.classList.toggle('hidden',c!=='Declined');
+  const res=c==='Confirmed'?v:'';one(res==='Approved'?moveH(nx):res==='Refused'?exitH:'<span>Save</span>',res==='Refused')};
+ paint();onPick('vc',paint);onPick('vr',paint)};
+window.saVisaSec=r=>{const L=[...(r.vints||[])].sort((a,b)=>((b.date||'')+(b.time||'')).localeCompare((a.date||'')+(a.time||''))),c=L[0];
+ const card=(v,big)=>`<div class="rounded-xl border ${big?'border-primary-300 bg-primary-50/40':'border-primary-200'} p-3 flex flex-col gap-1.5"><div class="flex items-center gap-3 flex-wrap"><span class="text-sm font-medium text-grey-1000">${esc(uaDate(v.date))}${v.time?' · '+esc(t12(v.time)):''}</span>${dotW(v.conf==='Not Yet'?'Not yet':v.conf||'Not yet',CONF_HEX[v.conf]||'#6B7280')}${v.res?dotW(v.res,RES_HEX[v.res]):''}</div><div class="flex gap-3 text-xs"><button class="text-primary-1000 font-medium hover:underline" data-act="saVisaR" data-id="${r.id}" data-v="${esc(v.id)}">Edit</button><button class="text-red-600 font-medium hover:underline" data-act="saVisaD" data-id="${r.id}" data-v="${esc(v.id)}">Delete</button></div></div>`;
+ const notes=(r.vnotes||[]).map(n=>`<div class="text-sm text-grey-800 border-t border-primary-100 pt-2">${esc(n.t)}<div class="text-xs text-grey-500">${esc(n.by)} · ${esc(n.at)}</div></div>`).join('');
+ return `${c?`<div class="text-xs font-semibold text-grey-600 uppercase tracking-wide mb-1">Current visa interview</div>${card(c,1)}${L.length>1?`<div class="text-xs font-semibold text-grey-600 uppercase tracking-wide mt-3 mb-1">Earlier interviews</div><div class="flex flex-col gap-2">${L.slice(1).map(v=>card(v)).join('')}</div>`:''}`:`<div class="text-sm font-medium text-grey-1000">No visa interviews yet</div>`}
+  <div class="mt-3"><div class="text-xs font-semibold text-grey-600 uppercase tracking-wide mb-1">Visa interview notes</div>${notes||'<div class="text-xs text-grey-500">No notes yet</div>'}<div class="flex gap-2 mt-2"><input class="inp flex-1 !h-9 text-sm" placeholder="Write a note..." data-vn="${r.id}" aria-label="Visa interview note"><button class="btn btn-w h-9 px-3 !text-sm" data-act="saVisaN" data-id="${r.id}">Add</button></div></div>`};
+
+/* ---------- Final Offer: one list of documents from the school */
+const DOCT=['CAS (UK)','I-20 (USA)','CoE (Australia)','Letter of acceptance','Enrolment confirmation','Other'],NUM={'CAS (UK)':'CAS number','I-20 (USA)':'SEVIS ID','CoE (Australia)':'CoE number'};
+window.saFinalDlg=r=>{const nx=A.nextOf(r)||'Visa',c=SA_DATA?.c?.[r.cc]||r.cc||'',def=r.cc==='UK'?'CAS (UK)':r.cc==='US'||r.cc==='USA'?'I-20 (USA)':r.cc==='AU'?'CoE (Australia)':'Letter of acceptance';let n=0;
+ const row=(ty)=>{const i=n++;return `<div class="rounded-xl bg-primary-50 p-3 flex flex-col gap-3" data-fdr="${i}"><div class="flex items-center gap-2"><button type="button" class="flex-1 min-w-0 h-11 px-3 rounded-xl border border-primary-200 bg-white text-left text-sm text-grey-1000 inline-flex items-center justify-between gap-2" data-fdt="${i}" data-v="${esc(ty)}" aria-haspopup="listbox" aria-label="Document type"><span class="truncate">${esc(ty)}</span>${ic('chevD',16,'#584777')}</button><button type="button" class="iconbtn !w-10 !h-10 !rounded-xl" data-fdx="${i}" aria-label="Remove document">${ic('trash',16)}</button></div>
+  <div class="grid grid-cols-2 gap-3"><div data-fdnw="${i}" class="${NUM[ty]?'':'hidden'}">${uaF(`<span><span data-fdnl="${i}">${NUM[ty]||'Number'}</span> *</span>`,uaIn('text','',`data-uf="fdn${i}"`))}</div><div>${uaF('Issued on',uaIn('date','',`data-uf="fdi${i}"`))}</div></div>${uaFile('Attach the document','fdf'+i)}</div>`};
+ modal({wide:1,title:'Record final offer',body:`<div class="flex flex-col gap-4"><p class="-mt-2 text-sm text-grey-600">${esc(r.name)} · ${esc(r.major)} · ${esc(r.school)}<br>${esc([c,r.intake?'Starts '+r.intake:''].filter(Boolean).join(' · '))}</p>
+  ${uaF('Final approval on *',uaIn('date',uaAdd(0),'data-uf="fo"'))}
+  <div class="flex flex-col gap-2"><span class="text-sm font-semibold text-grey-1000">Documents from the school</span>
+   <div class="rounded-xl bg-primary-50 p-3 flex items-center gap-3"><span class="text-sm font-medium text-grey-900 shrink-0">Final approval letter *</span><div class="flex-1 min-w-0">${uaFile('Attach the letter','fol')}</div></div>
+   <div class="flex flex-col gap-2" data-fdl>${row(def)}</div>
+   <button type="button" class="h-10 self-start px-1 inline-flex items-center gap-2 text-sm font-medium text-primary-1000 hover:underline" data-fda>${ic('plus',16,'#5B31AA')}Add another document</button></div>
+  <p class="text-xs text-grey-600">Shown to the student in the portal.</p></div>`,
+  actions:[{label:'Confirm',cls:'btn-p',fn:()=>{uaReq([['[data-uf=fo]','Enter the date'],['[data-ff=fol]','Attach the final approval letter']]);const docs=[];let bad=0;
+   $$('#layer [data-fdr]').forEach(el=>{const i=el.dataset.fdr,ty=el.querySelector('[data-fdt]').dataset.v,no=uaVal('fdn'+i).trim(),f=fname('fdf'+i);const L=[];if(NUM[ty]&&!no)L.push([`[data-uf=fdn${i}]`,'Enter the '+NUM[ty]]);if(!f)L.push([`[data-ff=fdf${i}]`,'Attach the document']);if(L.length){try{uaReq(L)}catch(e){bad=1}}docs.push({type:ty,no,on:uaVal('fdi'+i),file:f})});if(bad)throw 'keep';
+   const p=snap(r),d0=docs[0];Object.assign(r,{ss:'',finalOn:uaVal('fo'),finalFile:fname('fol'),finalDocs2:docs,doc:d0?d0.type.replace(/ \(.*\)/,''):'',docNo:d0?.no||'',docOn:d0?.on||'',docFile:d0?.file||'',detail:'Final offer received',stg:nx,upd:'Just now'});redraw();undoToast(`${r.name}: final offer recorded → ${nx}`,()=>back(r,p))}}]});
+ one(moveH(nx));
+ const lay=$('#layer'),wire=()=>{};
+ lay.querySelector('[data-fda]').addEventListener('click',()=>{lay.querySelector('[data-fdl]').insertAdjacentHTML('beforeend',row('Other'));mFit()});
+ lay.querySelector('[data-fdl]').addEventListener('click',e=>{let x;if(x=e.target.closest('[data-fdx]')){x.closest('[data-fdr]').remove();mFit();return}
+  if(x=e.target.closest('[data-fdt]')){e.stopPropagation();openMenu(x,DOCT.map(v=>({label:v})),v=>{x.dataset.v=v;x.querySelector('span').textContent=v;const i=x.dataset.fdt;lay.querySelector(`[data-fdnw="${i}"]`).classList.toggle('hidden',!NUM[v]);const l=lay.querySelector(`[data-fdnl="${i}"]`);if(l)l.textContent=NUM[v]||'Number'},{cur:x.dataset.v,field:'document type'})}})};
+
+/* ---------- commission cell: word in the status colour, second line under it, aligned */
+const COM_HEX={grey:'#6B7280',blue:'#1C64F2',green:'#057A55'};
+window.saComCell=r=>{if(r.invs?.length){const paid=r.invs.filter(x=>x.paid).length,n=r.invs.length;return paid===n?dotW('Paid',COM_HEX.green,esc(money(r,r.com))):dotW(`${paid} of ${n} paid`,COM_HEX.blue,esc(money(r,r.invs.filter(x=>!x.paid).reduce((a,x)=>a+x.amt-(x.paidAmt||0),0)))+' left')}
+ const l=A.comLbl(r);
+ if(l==='Without commission')return dotW(l,COM_HEX.grey);
+ if(l==='After join')return dotW(l,COM_HEX.grey,esc(money(r,r.com))+' on join');
+ if(l==='Not invoiced')return `<button class="btn h-8 px-3 text-sm whitespace-nowrap !bg-primary-100 !text-primary-1000 !border-primary-100" data-act="saInv" data-id="${r.id}">Create invoice · ${esc(money(r,r.com))}</button>`;
+ if(l==='Invoice created')return dotW(l,COM_HEX.blue,`<button class="text-primary-1000 font-medium hover:underline" data-act="saPaid" data-id="${r.id}">Mark as paid</button>`);
+ return dotW('Paid',COM_HEX.green,r.comPaidOn?esc(uaDate(r.comPaidOn)):'')};
+
+/* ---------- Add payment = the system's Add payment drawer (amount, paid on, method, note) + the invoice to pay */
+window.saPayDlg=r=>{const L=(r.invs||[]).filter(x=>!x.paid);if(!L.length)return window.saInvDlg?.(r);let sel=L[0].no,err='',amt=null,pon=uaAdd(0),pm='Bank transfer',note='';
+ const lab=x=>`Year ${x.y} · ${x.no} · ${money(r,x.amt)} · due ${uaDate(x.u)}`;
+ const draw=()=>{const x=r.invs.find(i=>i.no===sel),paid=x.paidAmt||0,left=x.amt-paid;if(amt==null)amt=String(left);
+  modal({drawer:1,title:'Add payment',wide:1,focus:0,body:`<div class="flex flex-col gap-4">${uaNote(`${esc(r.school)} · commission for ${esc(r.name)} · paid ${paid?money(r,paid):esc(r.cur||'')+'0'} of ${money(r,x.amt)} · <b>${money(r,left)} remaining</b>`)}
+   ${L.length>1?uaF('<span>Invoice <span class="text-red-600" aria-hidden="true">*</span></span>',`<button type="button" class="w-full h-11 px-3 rounded-xl border border-primary-200 bg-white text-left text-sm text-grey-1000 inline-flex items-center justify-between gap-2" data-pinv aria-haspopup="listbox"><span class="truncate">${esc(lab(x))}</span>${ic('chevD',16,'#584777')}</button>`):`<div class="text-sm text-grey-700">${esc(lab(x))}</div>`}
+   ${uaGrid(uaF('<span>Amount <span class="text-red-600" aria-hidden="true">*</span></span>',window.saMoneyIn(r,'amt',amt)),uaF('<span>Paid on</span>',uaIn('date',pon,'data-uf="pon"')))}
+   ${err?`<div class="text-xs text-red-600 -mt-2" role="alert">${esc(err)}</div>`:''}
+   ${uaF('<span>Method</span>',uaOpts('pm',['Bank transfer','Card','Cash','Other'],pm))}${uaF('<span>Receipt (optional)</span>',uaFile('Attach receipt','prc'))}${uaF('<span>Note (optional)</span>',`<textarea class="w-full rounded-xl border border-primary-200 px-3 py-2 text-sm font-normal" rows="2" data-uf="pnote" placeholder="e.g. paid by the school's finance office">${esc(note)}</textarea>`)}
+   <p class="text-xs text-grey-600">Payments recorded in Accounting count too.</p></div>`,
+   actions:[{label:'Cancel'},{label:'Save payment',cls:'btn-p',fn:()=>{amt=uaVal('amt');pon=uaVal('pon')||pon;pm=uaV('pm')||pm;note=uaVal('pnote');const a=+amt;if(!(a>0)){err='Enter an amount above 0';draw();throw 'keep'}if(a>left+0.001){err=`The amount is more than the ${money(r,left)} remaining`;draw();throw 'keep'}
+    const s0=snap(r),y=r.invs.find(i=>i.no===sel);y.paidAmt=(y.paidAmt||0)+a;(y.pays=y.pays||[]).push({a,on:pon,pm,note,file:fname('prc'),cur:$('#layer [data-mp-cur="amt"]')?.dataset.cur||r.cur});if(y.paidAmt>=y.amt-0.001)Object.assign(y,{paid:1,paidOn:pon});
+    const done=r.invs.every(i=>i.paid);Object.assign(r,{upd:'Just now',...(done?{pst:'Completed',ss:'',comSt:'Received',comPaidOn:pon}:{})});redraw();
+    undoToast(done?`${r.name}: all commission paid — Completed`:`${money(r,a)} recorded for ${y.no}`,()=>back(r,s0))}}]});
+  $('#layer [data-pinv]')?.addEventListener('click',e=>{e.stopPropagation();openMenu(e.currentTarget,L.map(i=>({label:lab(i)})),v=>{const f=L.find(i=>lab(i)===v);if(f&&f.no!==sel){sel=f.no;amt=null;err=''}draw()},{cur:lab(x),fit:1})})};
+ draw()};
+})();
+</script>
+<script>
+/* ===== 16 Dec 2026 (Saeed 11:22–11:51, "نفذ" 11:51) =====
+   required choice → button disabled · placeholders on every text field · currency dropdown in amount fields ·
+   popup subtitle · takeoff / landing icons · stage columns · visible sub-tabs · side profile review */
+(()=>{
+const A=__sa,rec=id=>S.T.saSch.find(x=>x.id===id),money=(r,n)=>uaMoney(r,Math.round(+n||0));
+
+/* ---------- takeoff / landing icons (Vuesax style: 1.5 stroke, round caps) — Ticlick extra icons flight-landing / flight-takeoff */
+window.FL_LANDING=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 21.5h19"/><path d="M3.3 9.2 4.6 5.6l1.6.45.95 3.05 3.6 1-1.9-7.2 1.95.55 3.95 7.7 4.35 1.2c1.12.3 1.78 1.45 1.48 2.56-.13.5-.65.8-1.15.66L4.1 11.06a1.5 1.5 0 0 1-.8-1.86Z"/></svg>`;
+window.FL_TAKEOFF=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 21.5h19"/><path d="M6.4 17.1 4.1 16.8l-1.9-3.7 1.05-.5a1.9 1.9 0 0 1 1.7 0l.18.1a1.9 1.9 0 0 0 1.7 0l1.5-.75L5.4 6.2l.9-.45a1.9 1.9 0 0 1 2 .2l3.85 2.9a1.9 1.9 0 0 0 2 .18l4-1.98a2.3 2.3 0 0 1 1.66-.16l.9.27c.83.25 1.24 1.18.85 1.95l-.36.72c-.22.44-.58.8-1.03 1.03L7.57 16.92a1.9 1.9 0 0 1-1.17.18Z"/></svg>`;
+
+/* ---------- amount fields: currency in a dropdown at the start (default = program currency) */
+window.CURS=['$ USD','€ EUR','£ GBP','EGP','SAR','AED','CA$ CAD','A$ AUD'];
+const sym=c=>c.split(' ')[0];
+window.saMoneyIn=(r,uf,val)=>{const c=r.cur||'$';return `<div class="flex items-stretch h-11 rounded-xl border border-primary-200 bg-white overflow-hidden focus-within:border-primary-1000 focus-within:ring-1 focus-within:ring-primary-1000" data-mp-cur="${uf}" data-cur="${esc(c)}"><button type="button" class="px-3 inline-flex items-center gap-1 text-sm font-medium text-grey-800 bg-primary-50 border-r border-primary-200 hover:bg-primary-100 shrink-0" data-curpick aria-label="Currency" aria-haspopup="listbox"><span>${esc(c)}</span>${ic('chevD',12,'#584777')}</button><input type="number" min="0" step="any" inputmode="decimal" class="tnum flex-1 min-w-0 border-0 px-3 text-sm focus:ring-0 focus:outline-none" data-uf="${uf}" value="${esc(String(val??'').replace(/[^\d.]/g,''))}" placeholder="0"></div>`};
+window.saMoneyFmt=(uf,n)=>{const c=$(`#layer [data-mp-cur="${uf}"]`)?.dataset.cur||'$';return c+Math.round(+n||0).toLocaleString()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-curpick]');if(!b)return;e.preventDefault();e.stopPropagation();const w=b.closest('[data-mp-cur]');openMenu(b,CURS.map(c=>({label:c})),v=>{w.dataset.cur=sym(v);b.querySelector('span').textContent=sym(v)},{cur:CURS.find(c=>sym(c)===w.dataset.cur)})},true);
+
+/* ---------- popups: a required choice (radio cards, checklist) not made yet → the main button is disabled */
+window.reqBtn=()=>{const L=$('#layer');if(!L)return;const btns=[...L.querySelectorAll('[data-act="modalBtn"]')],b=btns.find(x=>/btn-p|btn-red/.test(x.className));if(!b)return;
+ let miss=b.dataset.nochk==='1';L.querySelectorAll('[data-radio][data-ug],[data-ug]').forEach(g=>{if(miss||g.closest('.hidden'))return;const lab=g.closest('label');const t=lab?[...lab.childNodes].filter(n=>n!==g&&!(n.contains&&n.contains(g))).map(n=>n.textContent).join(' '):'';if(/\*/.test(t)&&!g.dataset.v)miss=true});
+ b.disabled=miss;b.classList.toggle('opacity-50',miss);b.classList.toggle('cursor-not-allowed',miss)};
+{let q=0;const run=()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;reqBtn()})};document.addEventListener('click',e=>{if(e.target.closest('#layer'))setTimeout(run,0)},true);new MutationObserver(run).observe(document.getElementById('layer')||document.body,{childList:true,subtree:true})}
+
+/* ---------- every text field has a placeholder */
+const PH=el=>{if(el.placeholder||el.disabled||el.readOnly||el.type==='hidden'||el.dataset.dt)return;const t=el.type;if(el.tagName==='INPUT'&&!['text','email','url','tel','number','search',''].includes(t))return;
+ const lab=el.closest('label');let l=el.getAttribute('aria-label')||(lab?[...lab.childNodes].filter(n=>n!==el&&!(n.contains&&n.contains(el))).map(n=>n.textContent).join(' '):'')||el.closest('div')?.previousElementSibling?.textContent||'';
+ l=l.replace(/\*|\(optional\)/gi,'').replace(/\s+/g,' ').trim();if(!l||l.length>40)l=el.tagName==='TEXTAREA'?'details':'a value';
+ el.placeholder=t==='email'?'name@example.com':t==='url'?'https://':t==='tel'?'+20 1001234567':t==='number'?'0':el.tagName==='TEXTAREA'?(/note/i.test(l)?'Add a note':`Write ${l.toLowerCase()}`):`Enter ${l.toLowerCase()}`};
+{const scan=root=>root.querySelectorAll?.('input,textarea').forEach(PH);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.matches?.('input,textarea'))PH(n);scan(n)}))).observe(document.body,{childList:true,subtree:true});scan(document)}
+
+/* ---------- popup subtitle under the title: never clipped; side profile fixes; tinted cards */
+{const s=document.createElement('style');s.textContent=`.mbody .-mt-2{margin-top:0!important}
+ #pv-layer [data-card="Main Info"] .pv-fc .fc{min-height:20px!important;height:20px!important;padding-top:0!important;padding-bottom:0!important}
+ #pv-layer .pv-asg{display:flex;min-width:0;max-width:100%}#pv-layer .pv-asg .fc{min-width:0;max-width:100%;display:inline-flex}#pv-layer .pv-asg .fc-v{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .bg-primary-50 [data-act="uaFileT"]{background:#fff}`;document.head.appendChild(s)}
+{const _r=pvRender;pvRender=function(){const x=_r.apply(this,arguments);try{const m=[...document.querySelectorAll('#pv-layer .text-xs.text-grey-600')].find(e=>e.textContent.trim()==='Major');if(m)m.parentElement.style.gridColumn='1 / -1'}catch(e){}return x}}
+
+/* ---------- Join section: invoices (fixes the Completed / Join side profile) */
+const row=(l,v)=>`<div class="flex items-center justify-between gap-3 text-sm py-1"><span class="text-grey-600 shrink-0">${l}</span><span class="text-grey-1000 font-medium text-right truncate min-w-0">${v}</span></div>`;
+const dash='<span class="text-grey-500 font-normal">—</span>';
+const fmt=(x,n)=>(x.cur||'')+Math.round(+n||0).toLocaleString();
+window.saInvSec=r=>{const p=r.comPlan||(r.com?null:{type:'none'});if(p?.type==='none'||!r.com&&!r.invs?.length)return row('Commission','<span class="text-grey-600 font-normal">No commission</span>');
+ if(!r.invs?.length)return row('Commission',window.saPlanTxt?esc(saPlanTxt(r)):esc(money(r,r.com)))+(r.ss==='Waiting invoice'?row('Status',A.ssWord(r)):'');
+ return row('Commission',window.saComCell(r))+r.invs.map(x=>row(`Year ${x.y} · ${esc(x.no)}`,x.paid?`<span class="text-green-700">${fmt(x,x.amt)} · paid ${esc(uaDate(x.paidOn))}</span>`:`<span>${fmt(x,x.amt-(x.paidAmt||0))} due ${esc(uaDate(x.u))}</span>`)).join('')};
+
+/* ---------- Visa section: rows like the other cards */
+const lastInt=r=>[...(r.vints||[])].sort((a,b)=>((b.date||'')+(b.time||'')).localeCompare((a.date||'')+(a.time||'')))[0];
+const HX={Approved:'#057A55',Refused:'#E02424','On hold':'#C27803',Confirmed:'#057A55',Declined:'#E02424'};
+const col=(t)=>`<span style="color:${HX[t]||'#4B5563'}">${esc(t)}</span>`;
+window.saVisaSec=r=>{const L=[...(r.vints||[])].sort((a,b)=>((b.date||'')+(b.time||'')).localeCompare((a.date||'')+(a.time||''))),c=L[0];
+ let h=c?row('Interview',`<button type="button" class="text-primary-1000 hover:underline" data-act="saVisaR" data-id="${r.id}" data-v="${esc(c.id)}">${esc(uaDate(c.date))}${c.time?' · '+esc(t12(c.time)):''}</button>`)+row('Interview status',col(c.conf==='Not Yet'?'Not yet':c.conf||'Not yet'))+row('Visa result',col(c.res||'Not yet')):row('Interview',dash);
+ if(L.length>1)h+=row('Earlier interviews',String(L.length-1));
+ const N=r.vnotes||[];h+=`<div class="mt-2 pt-2 border-t border-primary-100">${N.length?N.map(n=>`<div class="text-sm text-grey-800 py-1">${esc(n.t)}<div class="text-xs text-grey-500">${esc(n.by)} · ${esc(n.at)}</div></div>`).join(''):row('Notes',dash)}<button type="button" class="mt-1 text-sm font-medium text-primary-1000 hover:underline" data-act="saVisaNote" data-id="${r.id}">+ Add note</button></div>`;return h};
+H.saVisaNote=(t,e)=>{e?.stopPropagation?.();const r=rec(t.dataset.id);if(!r)return;modal({title:'Add visa note',body:`<div class="flex flex-col gap-4"><p class="text-sm text-grey-600">${esc(r.name)} · ${esc(r.school)}</p>${uaF('Note *','<textarea class="w-full min-h-[96px] rounded-xl border border-primary-200 px-3 py-2.5 text-sm font-normal resize-y focus:border-primary-1000 focus:ring-1 focus:ring-primary-1000" rows="4" data-uf="vnn" placeholder="Anything about the interview or the embassy"></textarea>')}</div>`,actions:[{label:'Add note',cls:'btn-p',fn:()=>{const v=uaVal('vnn').trim();if(!v){uaReq([['[data-uf=vnn]','Write the note']]);throw 'keep'}(r.vnotes=r.vnotes||[]).push({t:v,by:'Saeed Gamal',at:'Just now'});render();if(S.pv?.open)pvRender();toast('Note added')}}]});const b=$('#layer [data-act="modalBtn"][data-i="0"]');b?.classList.add('flex-1','w-full','justify-center')};
+
+/* ---------- sample data: applications past Final Offer have their final approval recorded */
+const fixSeed=()=>{const fi=A.STG.indexOf('Final Offer');S.T.saSch.forEach(r=>{if(r._fo)return;r._fo=1;const at=r.pst==='Completed'?A.STG.length:A.STG.indexOf(r.pst==='Exited'?(r.xs||r.stg):r.stg);if(at>fi&&!r.finalOn){const n=+String(r.id).replace(/\D/g,'')||0;r.finalOn=uaAdd(-(10+n%30));r.finalFile='Final approval letter.pdf';r.finalDocs2=[r.doc?{type:r.doc,no:r.docNo||'',file:'Confirmation.pdf'}:{type:'Letter of acceptance',no:'',file:'Letter of acceptance.pdf'}]}if(r.met)delete r.met})};
+{const _p=pgSaTrack;pgSaTrack=function(){fixSeed();return _p.apply(this,arguments)}}
+{const _r=pvRender;pvRender=function(){try{fixSeed()}catch(e){}return _r.apply(this,arguments)}}
+
+/* ---------- stage columns (from the old School applications tabs) */
+const txt=v=>v?`<span class="cell">${esc(v)}</span>`:'<span class="text-grey-500">—</span>';
+const two=(a,b)=>`<div class="leading-tight"><span class="cell">${a}</span>${b?`<span class="sub2">${b}</span>`:''}</div>`;
+Object.assign(UA_C,{
+ added:{k:'enrolled',label:'Added',sort:1,w:130,r:r=>txt(uaDate(r.added||r.enrolled||r.created))},
+ pgr:{k:'_pg',label:'Progress',w:150,r:r=>{const p=window.saAppPct?.(r);return p==null?txt(''):`<div class="flex items-center gap-2 min-w-0"><span class="flex-1 h-1.5 rounded-full bg-primary-100 overflow-hidden"><span class="block h-full rounded-full ${p===100?'bg-green-600':'bg-primary-1000'}" style="width:${p}%"></span></span><span class="text-xs tnum text-grey-700 w-9 text-right">${p}%</span></div>`}},
+ nd:{...UA_C.dl,label:'Next date'},
+ ab:{k:'acceptBy',label:'Accept by',sort:1,w:140,r:r=>txt(uaDate(r.acceptBy))},
+ depdue:{k:'depDue',label:'Deposit due',w:140,r:r=>r.depPaid?txt('Paid'):txt(uaDate(r.depDue||r.acceptBy))},
+ cond:{k:'met',label:'Conditions',w:140,r:r=>txt(r.offer==='Unconditional'?'None':r.offer==='Conditional'?'Conditional offer':'')},
+ schl:{k:'scholarship',label:'Scholarship',w:140,r:r=>txt(r.scholarship||'')},
+ deppaid:{k:'depOn',label:'Deposit paid',w:150,r:r=>r.depPaid?two(esc(r.depAmt||money(r,r.dep)),r.depOn?esc(uaDate(r.depOn)):''):txt('')},
+ ps:{k:'intake',label:'Program starts',sort:1,w:140,r:r=>txt(r.intake)},
+ pstd:{k:'enr',label:'Program started',w:150,r:r=>txt(r.enr?uaDate(r.enr):'')},
+ cst2:{k:'comSt',label:'Commission status',w:180,r:r=>{const l=A.comLbl(r),c={Paid:'#057A55','Invoice created':'#1C64F2','Not invoiced':'#C27803'}[l]||'#6B7280';return `<span class="inline-flex items-center gap-1.5 text-sm font-medium" style="color:${c}"><span class="w-1.5 h-1.5 rounded-full" style="background:${c}"></span>${esc(l)}</span>`}},
+ invsent:{k:'invOn',label:'Invoice sent',w:140,r:r=>txt(uaDate(r.invs?.[0]?.d||r.invOn))},
+ recv:{k:'comPaidOn',label:'Received',w:140,r:r=>txt(uaDate(r.comPaidOn))},
+ xnote:{k:'xn',label:'Note',w:220,r:r=>r.xn?`<span class="cell truncate block max-w-[200px]" title="${esc(r.xn)}">${esc(r.xn)}</span>`:txt('')}});
+UA_C.by={...UA_C.by,label:'Closed by'};
+
+/* ---------- sub-tabs (Exited: Pending / Confirmed) in their own row under the tabs, always visible */
+const moveSubs=()=>document.querySelectorAll('.tabrow .pst-subs').forEach(s=>{const row=s.closest('.tabrow');s.querySelectorAll(':scope > .w-px').forEach(x=>x.remove());const w=document.createElement('div');w.className='px-4 pt-3 flex items-center gap-2 text-sm text-grey-600 sub-row';w.innerHTML='<span>Show</span>';w.appendChild(s);s.classList.remove('pst-subs');s.style.marginLeft='0';row.insertAdjacentElement('afterend',w)});
+{const _r=render;render=function(){const x=_r.apply(this,arguments);try{moveSubs()}catch(e){}return x}}
 })();
 </script>
 </body>

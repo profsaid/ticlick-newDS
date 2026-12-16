@@ -1,3 +1,5 @@
+import { addNote, sampleNotes } from '@crm/shared/table/notes';
+import { addLeadAppt } from '@crm/shared/profile/leadAppts';
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -10,7 +12,7 @@ import {
 import { ShellSlotsProvider, type ShellSlots } from '@/components/organisms/AppShell';
 import { Toast } from '@/components/molecules/Toast';
 import { resourceKey, useApi, useResource, type ResourceKey } from '@crm/data';
-import { setCeProgram } from '@crm/shared/program/useProgram';
+import { programOfPax, setCeProgram, useProgram } from '@crm/shared/program/useProgram';
 import { getSfxOn, setSfxOn, subscribeSfx } from '@crm/shared/sfx/sfx';
 import { setLeadsTable, useLeadsTableState } from '@crm/shared/tia/leadsTable';
 import { wantTab } from '@crm/shared/tia/pageTab';
@@ -93,6 +95,14 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
   const prodQ = useResource('accounting__products', { enabled: open });
   const taskQ = useResource('tasks', { enabled: open });
   const profQ = useResource('lead-profiles' as ResourceKey, { enabled: open });
+  /* v1.10 submission context (prototype `subRow`): on a participant's full profile Tia reads that record's application */
+  const { program: ceCur, programs: cePrograms } = useProgram('ce');
+  const subId = /^profile\/([^/?]+)/.exec(route)?.[1];
+  const ceProg = subId ? programOfPax(subId, cePrograms, ceCur) : ceCur;
+  const subQ = useResource(`ce-profiles__${slugOf(ceProg)}` as ResourceKey, { enabled: !!subId });
+  type SubRec = { h: { name: string; email: string; phone: string; program: string; code: string }; c: { application?: { id: string; percent: number; status: string } } };
+  const subRec = subId ? (subQ.data as unknown as { rows?: Record<string, SubRec> } | undefined)?.rows?.[subId] : undefined;
+  const sub = subRec && subId ? { id: subId, ...subRec.h, app: subRec.c.application } : null;
   const table = useLeadsTableState();
   const leads = useMemo(() => (leadsQ.data ?? []) as unknown as LeadRow[], [leadsQ.data]);
   const fu = useMemo(() => (fuQ.data ?? []) as unknown as FollowRow[], [fuQ.data]);
@@ -109,8 +119,8 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
   const finder = route === 'sa/finder';
   const onLeads = route === 'leads';
   const selection = onLeads ? table.selection.map(String) : [];
-  const D = useRef({ leads, fu, progs, route, selection, me: userName, finder, hosts, products, tasks: taskQ.data, noteCount });
-  D.current = { leads, fu, progs, route, selection, me: userName, finder, hosts, products, tasks: taskQ.data, noteCount };
+  const D = useRef({ leads, fu, progs, route, selection, me: userName, finder, hosts, products, tasks: taskQ.data, noteCount, sub });
+  D.current = { leads, fu, progs, route, selection, me: userName, finder, hosts, products, tasks: taskQ.data, noteCount, sub };
 
   const person = useMemo<Person | null>(() => {
     const m = /^lead(?:\/(.+))?$/.exec(route);
@@ -168,7 +178,7 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
 
   /* ---------------- chips, context, placeholders */
   const sel = selection.length;
-  const chips = sel ? ['Summarize these leads', 'Assign them'] : person ? ['Summarize this lead', 'Draft a follow-up', 'Add a note', 'Set a follow-up date'] : ['Summary for today', 'Add Lead', 'Add Participant', 'Add Appointment', 'Add Task', 'Add Reminder', 'Add Placement', 'Add Invoice'];
+  const chips = sel ? ['Summarize these leads', 'Assign them'] : person ? ['Summarize this lead', 'Draft a follow-up', 'Add a note', 'Set a follow-up date'] : sub ? ['Summarize this application', 'Show program answers'] : ['Summary for today', 'Add Lead', 'Add Participant', 'Add Appointment', 'Add Task', 'Add Reminder', 'Add Placement', 'Add Invoice'];
   const hints = useMemo(() => ['Ask TIA anything…', ...chips.map((x) => `${x}…`)], [chips.join('|')]); // eslint-disable-line react-hooks/exhaustive-deps
   const commands = useMemo(() => [...new Set([...chips, 'Summary for today', 'Show qualified leads', 'Overdue follow-ups', 'Add Lead'])], [chips.join('|')]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -415,6 +425,28 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
         finish(m, null, ['Summary for today', 'Show qualified leads']);
       }), 'asking');
     },
+    subSummary() {
+      const r = D.current.sub; if (!r) return;
+      respond(['Reading the application', 'Checking the answers'], (m) => {
+        const pc = r.app ? `${r.app.percent}%` : ''; const st = r.app?.status ?? '';
+        stream(m, [{ b: r.name }, "'s application", ...(pc ? [' is ', { b: pc }, ' answered'] : []), ...(st ? [' and its status is ', { b: st }] : []), '.'], () => {
+          addBlock(m, { id: uid('b'), t: 'record', title: 'Submission', small: r.app?.id ?? r.code, rows: [['Participant', r.name], ['Email', r.email || '—'], ['Phone', r.phone || '—'], ['Program', r.program || '—'], ...(st ? [['Status', st] as [string, string]] : [])], gaps: [] });
+          finish(m, [{ label: `${r.name} · Application`, act: { k: 'go', path: `profile/${r.id}` } }], ['Show program answers']);
+        });
+      });
+    },
+    answers() {
+      const r = D.current.sub; if (!r) return;
+      /* prototype `saAns(r).main`: the answers are made from the id number */
+      const n = Number(String(r.id).replace(/\D/g, '')) || 0;
+      const a: [string, string][] = [['Full Name', r.name], ['Email', r.email], ['Phone Number', r.phone], ['Date of Birth', ['12 Mar 2004', '02 Aug 2003', '21 Jan 2005', '09 Nov 2002'][n % 4]], ['Gender', n % 2 ? 'Female' : 'Male'], ['Nationality', 'Egypt']];
+      respond(['Reading the application', 'Checking the answer'], (m) => {
+        stream(m, ['Here are the answers ', { b: r.name.split(' ')[0] }, ' gave in the application.'], () => {
+          addBlock(m, { id: uid('b'), t: 'record', title: 'Program answers', small: r.app?.id ?? r.code, rows: a.map(([k, v]) => [k, v || '—']), gaps: [] });
+          finish(m, [{ label: `${r.name} · Application tab`, act: { k: 'go', path: `profile/${r.id}` } }], ['Summarize this application']);
+        });
+      });
+    },
     noSub() {
       respond(['Looking for the application'], (m) => stream(m, ["There's no application open to read."], () => {
         addBlock(m, { id: uid('b'), t: 'nil', title: 'No application in context', text: 'Open a participant first, then ask about their answers.', icon: 'user' });
@@ -581,7 +613,9 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
     if (navigator.onLine === false || /offline|network|time ?out|timed out|connection/.test(t)) return R.offline(text);
     if (/tool (fail|error)|step (fail|error)|stopped at/.test(t)) return R.stepFail();
     if (/error|fail/.test(t)) return R.error();
-    if (/answers?\b/.test(t) && /program|application|submission|show|their/.test(t)) return R.noSub();
+    const sb = D.current.sub;
+    if (/answers?\b/.test(t) && /program|application|submission|show|their/.test(t)) return sb ? R.answers() : R.noSub();
+    if (sb && /application|submission|this/.test(t) && /summar|this|overview/.test(t)) return R.subSummary();
     if (/commissions?|payroll|salary|salaries|all agencies|other users|billing|subscription/.test(t)) return R.noAccess();
     if (!/\b(add|new|create|schedule|set up)\b/.test(t)) {
       if (/\bprograms?\b/.test(t) && /\b(show|list|what|which|how many|see|all)\b/.test(t)) return R.items('programs');
@@ -697,11 +731,14 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
       doing(mid, bid, () => {
         const stamp = { on: today(), by: D.current.me, at: fmtDate(today()) };
         const before = p.fromLead ? D.current.leads.find((x) => x.id === p.id) : D.current.fu.find((x) => x.id === p.id);
+        /* the note joins the record's notes list too (the Lead Notes popover shows it) */
+        const lr = p.fromLead ? (before as LeadRow | undefined) : undefined;
+        const undoNote = addNote(`${p.fromLead ? 'leads' : 'followups'}|${p.id}|notes`, () => sampleNotes(p.id, 'notes', lr?.f?.partner ?? '', (before as { ln?: number } | undefined)?.ln ?? 0), { by: stamp.by, text: t, at: 'Just now' });
         if (p.fromLead) writeLeads((r) => r.map((x) => (x.id === p.id ? { ...x, ln: x.ln + 1, lnLatest: stamp } : x)));
         else writeFu((r) => r.map((x) => (x.id === p.id ? { ...x, ln: x.ln + 1, lnLatest: { at: stamp.at, by: stamp.by } } : x)));
         window.setTimeout(() => touch(pageCard()), 50);
         done(mid, bid, 'note', { name: t.length > 70 ? `${t.slice(0, 68)}…` : t, meta: `Note on ${p.name}`, chips: ['Note added'], open: { k: 'open', id: p.id } },
-          () => { if (p.fromLead) writeLeads((r) => r.map((x) => (x.id === p.id ? (before as LeadRow) : x))); else writeFu((r) => r.map((x) => (x.id === p.id ? (before as FollowRow) : x))); });
+          () => { undoNote(); if (p.fromLead) writeLeads((r) => r.map((x) => (x.id === p.id ? (before as LeadRow) : x))); else writeFu((r) => r.map((x) => (x.id === p.id ? (before as FollowRow) : x))); });
       });
     } else if (b.kind === 'fu' && p) {
       const d = v.d, ch = v.c;
@@ -750,8 +787,19 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
           const r = await addRow(`ce-all-participants__${slugOf(vv.prog)}`, (f) => participantRow(f, vv, f.rows.length));
           if (r) { made = r.made; undoFn = r.undo; setCeProgram(vv.prog); flash = r.made.row.id; }
         }
-        /* appointments have no table in the app yet: the card is shown, nothing is stored */
-        if (kind === 'appointment') { const l = D.current.leads.find((x) => x.name === vv.who); if (l) openA = { k: 'open', id: l.id }; go1 = l ? `lead/${l.id}` : undefined; }
+        /* appointments go to the lead's Appointments tab (prototype `lpApList(lead).push(f)`, `S.lead.tab = "Appointments"`) */
+        if (kind === 'appointment') {
+          const l = D.current.leads.find((x) => x.name === vv.who);
+          if (l) {
+            const [, mo, dd] = vv.date.split('-').map(Number); const [hh, mi] = vv.time.split(':').map(Number); const on = vv.type === 'Online';
+            undoFn = addLeadAppt(l.id, { id: `tia-${Date.now()}`, day: String(dd), month: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][mo - 1], title: vv.title,
+              time: `${hh % 12 || 12}:${String(mi).padStart(2, '0')} ${hh < 12 ? 'AM' : 'PM'}, Time Zone (Cairo)`, who: { name: vv.who, email: String((l as { email?: string }).email ?? '') },
+              location: on ? 'meet' : 'place', locationText: on ? 'Online' : 'Onsite', status: 'Pending Schedule' as never, action: (on ? 'Join Meeting' : 'Go Location') as never });
+            wantTab('lead', 'Appointments');
+            openA = { k: 'open', id: l.id };
+          }
+          go1 = l ? `lead/${l.id}` : undefined;
+        }
         else if (!made) { failGen(); return; }
         else { go1 = FL[kind].go; openA = { k: 'go', path: go1 }; }
         if (kind === 'reminder') wantTab('reminders', 'All reminders');
@@ -1031,8 +1079,8 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
   const ui = useMemo<TiaUi>(() => ({ hint: (t) => hintR.current(t), sound: sfx, lookAt: setTiaLookAt }), []);
 
   /* ---------------- the column */
-  const ctxText = person ? `${person.name} · ${person.code}` : sel ? `${sel} selected lead${sel > 1 ? 's' : ''}` : '';
-  const dropCtx = () => { if (person) go('leads'); else setLeadsTable({ selection: [] }); };
+  const ctxText = person ? `${person.name} · ${person.code}` : sub ? `Submission · ${sub.app?.id ?? sub.code} · ${sub.name}` : sel ? `${sel} selected lead${sel > 1 ? 's' : ''}` : '';
+  const dropCtx = () => { if (person) go('leads'); else if (sub) go('all-participants'); else setLeadsTable({ selection: [] }); };
   const isSheet = SHEET_VIEWS.includes(view);
   const back = () => {
     const v = viewR.current;

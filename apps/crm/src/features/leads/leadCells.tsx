@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ActionsCell, EnrollCell, ScreeningInterviewCell } from '@/components/organisms/DataTable/cells';
 import { DropdownMenu, type DropdownItem } from '@/components/molecules/DropdownMenu';
 import { EnrollPopover } from '@/components/organisms/EnrollPopover';
-import { ScheduleAppointmentDrawer } from '@/components/organisms/ScheduleAppointmentDrawer';
+import { ScheduleAppointmentDrawer, type AppointmentValues, type Interviewer } from '@/components/organisms/ScheduleAppointmentDrawer';
 import type { LeadRow } from '@/components/organisms/DataTable/samples';
 import { useRowOps } from '@crm/shared/table/fc';
 import { deletedToast, toast } from '@crm/shared/toast/toast';
@@ -24,17 +24,29 @@ export function LeadScreenCell({ r }: { r: LeadRow }) {
         <ScreeningInterviewCell value={r.f.screen} time={r.si?.time} />
       </span>
       {open ? (
-        <ScheduleAppointmentDrawer open title={had ? 'Reschedule screening interview' : 'Schedule screening interview'} submitLabel={had ? 'Save' : 'Schedule'}
-          values={{ date: /^\d{4}-/.test(r.f.screen) ? r.f.screen : '' }}
+        <ScheduleAppointmentDrawer open title={had ? 'Reschedule screening interview' : 'Schedule Appointment'} submitLabel={had ? 'Save changes' : 'Schedule'}
+          values={had ? siSeed(r) : { date: '' }} members={SI_MEMBERS}
           onClose={() => setOpen(false)}
           onSubmit={(v) => {
             setOpen(false);
-            const undo = ops.write(String(r.id), (x) => ({ ...x, f: { ...x.f, screen: v.date }, si: { time: `${v.time} · ${v.tz}` } }));
+            const undo = ops.write(String(r.id), (x) => ({ ...x, f: { ...x.f, screen: v.date }, si: { time: v.time, appt: v } }));
             toast(had ? 'Screening interview updated' : 'Screening interview scheduled', undo);
           }} />
       ) : null}
     </span>
   );
+}
+
+/** Prototype `siMembers()`: the members who can run an interview. */
+const SI_MEMBERS: Interviewer[] = ['Mohamed Saeed', 'Ahmad Al-Mashaikh', 'Saad Mohamed', 'Aya Alaa', 'Ehab Mutaweaa'].map((n, i) => ({ id: `IM${i}`, name: n, email: `${n.toLowerCase().replace(/[^a-z]+/g, '.')}@ticlick.com`, title: ['Design Lead', 'Product Owner', 'Counselor', 'Counselor', 'Partner Manager'][i % 5], company: 'Ticlick' }));
+
+/** Prototype `siSeed(r)`: a lead that already has a screening date gets a full appointment (the dialog then forces Online, so an onsite seed has no link or interviewer). */
+function siSeed(r: LeadRow): Partial<AppointmentValues> {
+  const saved = (r.si as { appt?: AppointmentValues } | undefined)?.appt;
+  if (saved) return saved;
+  const n = Number(String(r.id).replace(/\D/g, '')) || 0;
+  const on = n % 3 !== 1;
+  return { title: 'Screening interview', desc: '', date: /^\d{4}-/.test(r.f.screen) ? r.f.screen : '', time: r.si?.time || ['10:00', '11:30', '13:00', '15:30'][n % 4], platform: (['Google Meet', 'Zoom'] as const)[n % 2], link: on ? 'https://meet.google.com/abc-defg-hij' : '', who: on ? SI_MEMBERS[n % SI_MEMBERS.length] : null };
 }
 
 /** Enroll cell (prototype `enroll` → `enrItems` → `enrollPop`): pick a program, confirm, the lead becomes Enrolled. */

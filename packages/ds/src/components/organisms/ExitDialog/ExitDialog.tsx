@@ -209,7 +209,7 @@ export function ExitDialog({
       inlineHeight={inlineHeight}
       autoFocus={false}
       onClose={onCancel}
-      actions={[{ label: 'Cancel', onClick: onCancel, disabled: busy }, { label: 'Mark as exit', variant: 'danger', onClick: confirm, disabled: busy }]}
+      actions={[{ label: 'Cancel', onClick: onCancel, disabled: busy, saves: true /* prototype: this Cancel runs code (`S.exD=null`), so it counts as a save and the side profile stays closed */ }, { label: 'Mark as exit', variant: 'danger', onClick: confirm, disabled: busy }]}
     >
       <div className={clsx('pst-mi is-r', done && 'done')} aria-hidden="true"><StatusAnimIcon kind="r" size={28} still={still} /></div>
       <p className="text-grey-700">{name} · {program}. Only this program changes.</p>

@@ -154,6 +154,10 @@ export interface WizardFrameProps {
   onBack?: () => void;
   /** Hide the back arrow. Default shows it when `onBack` is given. */
   showBack?: boolean;
+  /** After the title, e.g. the "Template: …" pill of a program started from a template (prototype `ptPill`). */
+  titleExtra?: ReactNode;
+  /** Right end of the header, e.g. the "Save as template" button (prototype `ptHead`). */
+  headerAction?: ReactNode;
   /** Exchange / Study Abroad tabs under the title (Core Application creation page). */
   coreTabs?: ReactNode;
   /** Step bar (`WizardStepper`). */
@@ -167,7 +171,7 @@ export interface WizardFrameProps {
 }
 
 /** Full-page frame of the program / core application wizards (`wizFrame`): 80 px header with back arrow and title, step bar, scrolling body, 76 px footer. */
-export function WizardFrame({ title, onBack, showBack, coreTabs, steps, children, footer = null, height }: WizardFrameProps) {
+export function WizardFrame({ title, titleExtra, headerAction, onBack, showBack, coreTabs, steps, children, footer = null, height }: WizardFrameProps) {
   const back = showBack ?? !!onBack;
   return (
     <div className="h-full flex flex-col" style={height != null ? { height } : undefined}>
@@ -179,7 +183,9 @@ export function WizardFrame({ title, onBack, showBack, coreTabs, steps, children
             </button>
           )}
           <h1 className="text-2xl font-semibold text-grey-1000">{title}</h1>
+          {titleExtra}
         </div>
+        {headerAction}
       </div>
       {coreTabs}
       {steps}

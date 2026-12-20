@@ -3,18 +3,17 @@ import { clsx } from 'clsx';
 import { Icon } from '@/components/atoms/Icon';
 import { Switch } from '@/components/atoms/Switch';
 
-/** The 20 answer types of an application question and their icon (prototype `QTYPES`). The first eight are in Figma, the rest are the prototype's own proposal. */
+/** The 13 answer types of an application question and their icon (prototype `QTYPES`, 20 Dec: Saeed's list, in this order). */
 export const QTYPES: ReadonlyArray<readonly [string, string]> = [
-  ['Short Answer', 'qText'], ['Paragraph', 'qPara'], ['Checklist', 'qCheck'], ['Radio', 'qCheck'], ['Dropdown', 'qDrop'], ['Date', 'calendar'], ['Phone Number', 'qPhone'], ['URL Link', 'qLink'],
-  ['Email', 'mail'], ['Number', 'math'], ['Time', 'clock'], ['Date Range', 'calendar'], ['Yes / No', 'qCheck'], ['Rating', 'crown'], ['Linear Scale', 'activity'], ['Country', 'globe'], ['Address', 'pin'], ['Full Name', 'userP'], ['Signature', 'edit'], ['File Upload', 'paperclip'],
+  ['Short Answer', 'qText'], ['Paragraph', 'qPara'], ['Checklist', 'qCheck'], ['Radio', 'qCheck'], ['Dropdown', 'qDrop'], ['Date', 'calendar'], ['Phone Number', 'qPhone'], ['Email', 'mail'], ['URL Link', 'qLink'], ['Numbers', 'math'], ['Country', 'globe'], ['Multi Country', 'globe'], ['Address', 'pin'],
 ];
 /** Types whose answers are a list the admin writes (prototype `CHOICE`). */
-export const CHOICE_TYPES = ['Checklist', 'Radio', 'Dropdown', 'Countries Multi-select', 'Yes / No'] as const;
+export const CHOICE_TYPES = ['Checklist', 'Radio', 'Dropdown'] as const;
 
 export interface QuestionCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onSelect' | 'title'> {
   /** Question text. Empty shows "Untitled question". */
   title: string;
-  /** Answer type: one of `QTYPES` or `Countries Multi-select`. */
+  /** Answer type: one of `QTYPES`. */
   type?: string;
   /** `question` (default) or `core`: a core question of the profile, only shown, hidden or made required. */
   kind?: 'question' | 'core';
@@ -68,13 +67,13 @@ const FootBtn = ({ icon, label, onClick }: { icon: string; label: string; onClic
   <button type="button" className="inline-flex items-center gap-2 h-8 px-1 rounded hover:text-primary-1000 transition" onClick={onClick}><Icon name={icon} size={18} />{label}</button>
 );
 
-/** Question card of the application builder (prototype `qCard`): collapsed summary or open editor, for all 20 answer types, fixed (locked type) and core questions. */
+/** Question card of the application builder (prototype `qCard`): collapsed summary or open editor, for all 13 answer types, fixed (locked type) and core questions. */
 export function QuestionCard({
   title, type = 'Short Answer', kind = 'question', selected, required, fixed, sysName, hidden, child, answers = [], followUps = 0, followUpCounts = [], noteOpen, note,
   onSelect, onTitle, onNote, onToggleNote, onTypeClick, onAnswer, onAddAnswer, onDeleteAnswer, onFollowUp, onDelete, onDuplicate, onToggleHide, onRequired, className, ...rest
 }: QuestionCardProps) {
   const ti = QTYPES.find((t) => t[0] === type)?.[1] ?? 'question';
-  const tIcon = `v:${type === 'Countries Multi-select' ? 'question' : ti}`;
+  const tIcon = `v:${ti}`;
   const choice = (CHOICE_TYPES as readonly string[]).includes(type);
   const root = child ? { 'data-child': '1' } : { draggable: true, 'data-drag': 'q' };
   const drag = <div className="flex justify-center -mt-1 mb-2 cursor-grab"><Icon name="v:drag" size={16} color="var(--c-primary-300)" /></div>;
@@ -160,7 +159,6 @@ export function QuestionCard({
       {noteOpen ? <div className="fl mt-3"><label>Note</label><input placeholder="Helper text shown to the student" {...bind(note, onNote)} /></div> : null}
       <div className="flex gap-3 mt-3">
         <label className="dash h-10 px-4 inline-flex items-center gap-2 cursor-pointer !text-grey-600 !font-normal text-xs"><Icon name="v:upload" size={16} color="var(--c-primary-1000)" /><span className="text-[13px]">Upload file</span><span className="text-[10px]">Max size 10 Mb</span><input type="file" className="hidden" /></label>
-        <button type="button" className="dash h-10 px-4 inline-flex items-center gap-2 text-[13px] !font-normal"><Icon name="v:calAdd" size={16} color="var(--c-primary-1000)" />Link any answers with date</button>
       </div>
       {choice ? (
         <>

@@ -2,10 +2,10 @@ import { Fragment, type ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { Icon } from '@/components/atoms/Icon';
 import { AddRow } from '@/components/molecules/AddRow';
-import { CollapsiblePanel, ListPanel } from '@/components/molecules/CollapsiblePanel';
+import { CollapsiblePanel, ListPanel, usePanelAccordion } from '@/components/molecules/CollapsiblePanel';
 import { QTYPES, QuestionCard, type QuestionCardProps } from '@/components/molecules/QuestionCard';
 import { SortableListItem } from '@/components/molecules/SortableListItem';
-import { HintBox } from '@/components/organisms/StagesBuilder';
+import { HintBox } from '@/components/molecules/HintBox';
 import { LINKED_QUESTIONS, RECOMMENDED_SECTIONS } from './builderData';
 
 export { LINKED_QUESTIONS, RECOMMENDED_SECTIONS } from './builderData';
@@ -37,6 +37,9 @@ const PANEL_TIPS = {
   'Recommended Sections': 'Ready-made sections from Ticlick. Preview, adjust and add them in one click.',
 };
 
+/** The side panels of this step form one single-open group (prototype `PGROUP.app`); "Sections" is open first. */
+export const APP_PANELS = ['Sections', 'Recommended Sections', 'Fixed Questions', 'Custom Questions'] as const;
+
 export interface ApplicationBuilderProps {
   /** `program` = a program's application (sections show "Appears at"); `core` = the Core Application (explainer banner, no "Appears at"). */
   context?: 'program' | 'core';
@@ -59,6 +62,9 @@ export interface ApplicationBuilderProps {
   /** A section was renamed in the list (double-click). */
   onRenameSection?: (index: number, name: string) => void;
   onAddSection?: () => void;
+  /** Open side panel (accordion). `undefined` = none chosen yet (the first, "Sections", is open), `null` = all closed. Omit with `onPanelOpen` for an uncontrolled accordion. */
+  panelOpen?: string | null;
+  onPanelOpen?: (title: string | null) => void;
   /** "Appears at" chip pressed. */
   onSectionWhen?: () => void;
   onSelectQuestion?: (id: string) => void;
@@ -103,8 +109,9 @@ function CoreHint({ onBuild, onClose }: { onBuild?: () => void; onClose?: () => 
 /** Application step of the program wizard and of the Core Application (`appBody`, `stepApp`, `coreApp`, `renderQs`): section navigator, questions with follow-ups (QuestionCard), empty states, and the Sections / Recommended Sections / Fixed Questions / Custom Questions panels. Body only, for the WizardFrame. */
 export function ApplicationBuilder({
   context = 'program', sections, sectionIdx = 0, selectedQuestion, addedTemplates = [], fixedQuestions = LINKED_QUESTIONS, showCoreHint = false, showCoreBanner = false,
-  onSectionNav, onSelectSection, onDeleteSection, onRenameSection, onAddSection, onSectionWhen, onSelectQuestion, onAddFixed, onAddCustom, onOpenTemplate, onBuildCore, onCloseCoreHint, onCloseBanner, questionProps,
+  onSectionNav, onSelectSection, onDeleteSection, onRenameSection, onAddSection, panelOpen, onPanelOpen, onSectionWhen, onSelectQuestion, onAddFixed, onAddCustom, onOpenTemplate, onBuildCore, onCloseCoreHint, onCloseBanner, questionProps,
 }: ApplicationBuilderProps) {
+  const acc = usePanelAccordion('Sections', panelOpen, onPanelOpen);
   const sec = sections[sectionIdx];
   const noSec = !sections.length;
   const hint: ReactNode = noSec ? <HintBox>Add a section first. Questions live inside sections.</HintBox> : null;
@@ -196,7 +203,7 @@ export function ApplicationBuilder({
       <div className="flex gap-4 items-start">
         <div className="flex-1 min-w-0">{left}</div>
         <div className="w-[400px] shrink-0">
-          <CollapsiblePanel title="Sections">
+          <CollapsiblePanel title="Sections" {...acc.props('Sections')}>
             <AddRow icon="v:cardList" label="Add Section" onClick={onAddSection} />
             <div className="flex flex-col gap-3">
               {sections.map((s, i) => (
@@ -204,7 +211,7 @@ export function ApplicationBuilder({
               ))}
             </div>
           </CollapsiblePanel>
-          <CollapsiblePanel title="Recommended Sections" tip={PANEL_TIPS['Recommended Sections']}>
+          <CollapsiblePanel title="Recommended Sections" tip={PANEL_TIPS['Recommended Sections']} {...acc.props('Recommended Sections')}>
             {RECOMMENDED_SECTIONS.map(([n, qs]) => (
               <button key={n} type="button" className="w-full h-12 shrink-0 px-3 rounded-xl border border-primary-200 bg-white flex items-center gap-2 text-sm font-medium text-grey-900 hover:bg-primary-50 hover:border-primary-300 transition text-left" onClick={() => onOpenTemplate?.(n)}>
                 <span className="text-primary-1000"><Icon name="v:cardList" size={20} /></span>
@@ -215,8 +222,8 @@ export function ApplicationBuilder({
               </button>
             ))}
           </CollapsiblePanel>
-          <ListPanel key={`fx${noSec}`} title="Fixed Questions" tip={PANEL_TIPS['Fixed Questions']} defaultOpen={!noSec} hint={hint} items={fixedQuestions.map(([l, i, t]) => ({ label: l, node: <AddRow icon={`v:${i}`} label={l} disabled={noSec} onClick={() => onAddFixed?.(l, t)} /> }))} />
-          <ListPanel key={`cu${noSec}`} title="Custom Questions" tip={PANEL_TIPS['Custom Questions']} defaultOpen={!noSec} hint={hint} items={QTYPES.map(([l, i]) => ({ label: l, node: <AddRow icon={`v:${i}`} label={l} disabled={noSec} onClick={() => onAddCustom?.(l)} /> }))} />
+          <ListPanel title="Fixed Questions" tip={PANEL_TIPS['Fixed Questions']} {...acc.props('Fixed Questions')} hint={hint} items={fixedQuestions.map(([l, i, t]) => ({ label: l, node: <AddRow icon={`v:${i}`} label={l} disabled={noSec} onClick={() => onAddFixed?.(l, t)} /> }))} />
+          <ListPanel title="Custom Questions" tip={PANEL_TIPS['Custom Questions']} {...acc.props('Custom Questions')} hint={hint} items={QTYPES.map(([l, i]) => ({ label: l, node: <AddRow icon={`v:${i}`} label={l} disabled={noSec} onClick={() => onAddCustom?.(l)} /> }))} />
         </div>
       </div>
     </div>

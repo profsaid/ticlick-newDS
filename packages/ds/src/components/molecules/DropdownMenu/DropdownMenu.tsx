@@ -37,8 +37,10 @@ export interface DropdownMenuProps {
   onPick?: (label: string, index: number) => void;
   /** Label of the current value: that row gets the purple tint and a tick. */
   current?: string;
-  /** Always show the search field. It also shows by itself when there are more than 5 options (groups do not count) or `field` contains "assign". */
+  /** Always show the search field (when there is at least one option). It also shows by itself when there are more than 5 options (groups do not count) or `field` contains "assign". */
   search?: boolean;
+  /** Text shown when `items` is empty (prototype `o.empty`). Default "No options". */
+  empty?: string;
   /** Field name: placeholder becomes "Search <field>…". */
   field?: string;
   /** Minimum width = the trigger width (anchored mode). Default 160 px. */
@@ -53,7 +55,7 @@ export interface DropdownMenuProps {
   onClose?: () => void;
   /** Focus the search field on open (prototype does). Default: on in anchored mode, off inline. */
   autoFocus?: boolean;
-  /** Initial search text (stories: shows the "No matches" state). */
+  /** Initial search text (stories: shows the "No results" state). */
   defaultQuery?: string;
   className?: string;
   /** Frozen v1.0.0 colour scope (`data-v1`): set by the frozen table components so the portalled menu keeps the v1.0.0 colours. */
@@ -66,13 +68,13 @@ const labelOf = (x: DropdownItem) => (typeof x === 'string' ? x : (x as Dropdown
 const textOf = (x: DropdownItem) => (typeof x === 'string' ? x : `${(x as DropdownOption).label} ${(x as DropdownOption).sub ?? ''}`);
 
 /** Prototype `openMenu()` — `.popover.ddm`: optional search (fixed), scrolling list (T-005), groups, tick, danger and disabled rows. */
-export function DropdownMenu({ items, onPick, current, search, field, fit, right, anchor, open = true, onClose, autoFocus, defaultQuery, className, 'data-v1': dataV1 }: DropdownMenuProps) {
+export function DropdownMenu({ items, onPick, current, search, empty, field, fit, right, anchor, open = true, onClose, autoFocus, defaultQuery, className, 'data-v1': dataV1 }: DropdownMenuProps) {
   const ref = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const [q, setQ] = useState(defaultQuery ?? '');
   const [hi, setHi] = useState(0);
   const optCount = items.filter((x) => !isGroup(x)).length;
-  const showSearch = !!search || optCount > 5 || /assign/i.test(String(field ?? ''));
+  const showSearch = (!!search && items.length > 0) || optCount > 5 || /assign/i.test(String(field ?? ''));
 
   const visible = useMemo(() => {
     const t = q.toLowerCase();
@@ -168,7 +170,7 @@ export function DropdownMenu({ items, onPick, current, search, field, fit, right
             </button>
           );
         })}
-        <div className="ddm-none" hidden={!none}>No matches</div>
+        <div className="ddm-none" hidden={!none}>{items.length ? 'No results' : empty || 'No options'}</div>
       </div>
     </div>
   );

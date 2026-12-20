@@ -2,7 +2,7 @@ import { Icon } from '@/components/atoms/Icon';
 import { Tooltip } from '@/components/atoms/Tooltip';
 
 export interface ActionsCellProps {
-  /** Which buttons: `full` Edit · Delete · View (`actions`) · `delete-view` (`actDV`) · `program` Duplicate · Edit · Delete with tooltips (`actProg`) · `preview` Preview · More ⋮ (`actPax`, v1.1.0: the trash icon moved into the Exited status menu) · `follow` Mark resolved · View · Delete (Follow-ups), with an Upload button when `upload`. */
+  /** Which buttons: `full` Edit · Delete · View (`actions`) · `delete-view` (`actDV`) · `program` Duplicate · Edit · Save as template (optional) · Delete with tooltips (`actProg`) · `preview` Preview · More ⋮ (`actPax`, v1.1.0: the trash icon moved into the Exited status menu) · `follow` Mark resolved · View · Delete (Follow-ups), with an Upload button when `upload`. */
   variant?: 'full' | 'delete-view' | 'program' | 'preview' | 'follow';
   /** `preview` only: the Documents view adds an Upload button. */
   upload?: boolean;
@@ -14,6 +14,8 @@ export interface ActionsCellProps {
   /** `follow`: the follow-up is resolved — the first button reads "Reopen". */
   resolved?: boolean;
   onDuplicate?: () => void;
+  /** `program`: a "Save as template" button between Edit and Delete (Exchange programs, 20 Dec). Without it the button is not drawn. */
+  onSaveTemplate?: () => void;
   onUpload?: () => void;
   /** `delete-view`: a Review button before the icons (Study Abroad Applications, rows waiting for the agency: `saReview`). */
   review?: boolean;
@@ -30,7 +32,7 @@ const ICON_BTN = 'p-1 rounded hover:bg-primary-100';
 const DEL_BTN = 'p-1 rounded hover:bg-red-100';
 
 /** Actions column cell (prototype `actions`, `actDV`, `actProg`, `actPax`): the last, sticky column. Icons are grey and darken on row hover; Delete goes red. */
-export function ActionsCell({ variant = 'full', upload = false, review = false, onReview, onEdit, onDelete, onView, onResolve, resolved = false, onDuplicate, onUpload, onMore, moreOpen = false }: ActionsCellProps) {
+export function ActionsCell({ variant = 'full', upload = false, review = false, onReview, onEdit, onDelete, onView, onResolve, resolved = false, onDuplicate, onSaveTemplate, onUpload, onMore, moreOpen = false }: ActionsCellProps) {
   if (variant === 'follow') {
     return (
       <div className="flex items-center gap-2">
@@ -56,6 +58,7 @@ export function ActionsCell({ variant = 'full', upload = false, review = false, 
       <div className="flex items-center gap-2">
         <Tooltip content="Duplicate"><button className={`${ICON_BTN} tip`} aria-label="Duplicate" onClick={onDuplicate}><Icon name="v:copy" size={20} color={GREY} /></button></Tooltip>
         <Tooltip content="Edit"><button className={`${ICON_BTN} tip`} aria-label="Edit" onClick={onEdit}><Icon name="v:edit" size={20} color={GREY} /></button></Tooltip>
+        {onSaveTemplate ? <Tooltip content="Save as template"><button className={`${ICON_BTN} tip`} aria-label="Save as template" onClick={onSaveTemplate}><Icon name="vx:layer" size={20} color={GREY} /></button></Tooltip> : null}
         <Tooltip content="Delete"><button className={`${DEL_BTN} tip`} aria-label="Delete" onClick={onDelete}><Icon name="v:trash" size={20} color={RED} /></button></Tooltip>
       </div>
     );

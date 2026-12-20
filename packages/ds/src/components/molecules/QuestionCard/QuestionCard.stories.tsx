@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { QTYPES, QuestionCard } from './QuestionCard';
 
-const TYPES = [...QTYPES.map((t) => t[0]), 'Countries Multi-select'];
+const TYPES = QTYPES.map((t) => t[0]);
 const meta = {
   title: 'Molecules/QuestionCard',
   component: QuestionCard,
@@ -21,9 +21,9 @@ const ANS = ['Arabic', 'English', 'German'];
 
 /** Collapsed: title and type chip. */
 export const Collapsed: Story = {};
-/** Every one of the 20 answer types, collapsed. */
+/** Every one of the 13 answer types, collapsed. */
 export const AllTypesCollapsed: Story = {
-  render: (args) => (<div>{TYPES.map((t) => <QuestionCard key={t} {...args} title={`${t} question`} type={t} answers={t === 'Checklist' || t === 'Radio' || t === 'Dropdown' || t === 'Yes / No' ? ['Yes', 'No'] : []} />)}</div>),
+  render: (args) => (<div>{TYPES.map((t) => <QuestionCard key={t} {...args} title={`${t} question`} type={t} answers={t === 'Checklist' || t === 'Radio' || t === 'Dropdown' ? ['Yes', 'No'] : []} />)}</div>),
 };
 /** Collapsed and required: red asterisk. */
 export const CollapsedRequired: Story = { args: { required: true } };

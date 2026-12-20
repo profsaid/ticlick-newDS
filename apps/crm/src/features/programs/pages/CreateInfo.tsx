@@ -3,7 +3,7 @@ import { ProgramInfoForm, type ProgramInfoValue } from '@/components/organisms/P
 import { PLAN_DUE, type PlanDue } from '@/components/molecules/PaymentPlan';
 import { removedToast, toast } from '@crm/shared/toast/toast';
 import { ExchangeWizardPage } from '@crm/shared/wizard/WizardShells';
-import { addImages, COUNTRIES, PROGRAM_TYPES, patchInfo, plan, setInfoSelect, useWiz } from '@crm/shared/wizard/wizardStore';
+import { addImages, COUNTRIES, COUNTRY_LIST, PROGRAM_TYPES, patchInfo, plan, setInfoSelect, useWiz } from '@crm/shared/wizard/wizardStore';
 import type { WizardUi } from '@crm/shared/wizard/useWizardUi';
 
 function InfoStep({ ui }: { ui: WizardUi }) {
@@ -20,8 +20,9 @@ function InfoStep({ ui }: { ui: WizardUi }) {
       onChange={patchInfo}
       onFiles={addImages}
       onSelect={(field) => {
-        const opts = field === 'ptype' ? PROGRAM_TYPES : field === 'country' ? Object.keys(COUNTRIES) : COUNTRIES[i.country ?? ''] ?? [];
-        ui.openMenu(opts, (v) => setInfoSelect(field, v), { current: i[field], fit: true });
+        /* 20 Dec: Country = the full list, and Country / City always have search; a country with no sample cities says "No cities available" */
+        const opts = field === 'ptype' ? PROGRAM_TYPES : field === 'country' ? [...COUNTRY_LIST] : COUNTRIES[i.country ?? ''] ?? [];
+        ui.openMenu(opts, (v) => setInfoSelect(field, v), { current: i[field], fit: true, ...(field === 'ptype' ? null : { search: true, ...(field === 'city' ? { empty: 'No cities available' } : null) }) });
       }}
       planHandlers={{
         onUnit: plan.unit,

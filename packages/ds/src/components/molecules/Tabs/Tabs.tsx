@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from 'react';
 import type { HTMLAttributes, ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { Icon, iconNames } from '@/components/atoms/Icon';
@@ -56,8 +57,10 @@ export function tabIcon(label: string): string | undefined {
 
 /** Page / card tab row (`.tabrow`): label + orange count, 64 px high, active tab has a 2 px primary underline. Scrolls horizontally when it overflows. */
 export function Tabs({ tabs, value, onChange, children, autoIcons = true, className, ...rest }: TabsProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => glideTabRow(ref.current));
   return (
-    <div className={clsx('tabrow', className)} role="tablist" {...rest}>
+    <div ref={ref} className={clsx('tabrow', className)} role="tablist" {...rest}>
       {tabs.map((t) => {
         const v = t.value ?? t.label;
         const on = v === value;
@@ -90,4 +93,27 @@ export function Tabs({ tabs, value, onChange, children, autoIcons = true, classN
       {children}
     </div>
   );
+}
+
+/* 16 Dec (prototype `showSubs`, Saeed 12:09): the table page's tab row keeps its last sideways position across renders,
+   then glides to the sub-tabs (`.pst-subs`) when they show, or to the active tab when it is cut off on the left. */
+let tabX = 0;
+const glued = new WeakSet<HTMLElement>();
+function glideTabRow(row: HTMLDivElement | null) {
+  if (!row || row !== document.querySelector('.tbl-page .tabrow')) return;
+  if (!glued.has(row)) { glued.add(row); row.addEventListener('scroll', () => { tabX = row.scrollLeft; }, { passive: true }); }
+  row.style.scrollBehavior = 'auto';
+  row.scrollLeft = tabX;
+  const rr = row.getBoundingClientRect();
+  const s = row.querySelector('.pst-subs');
+  let to = row.scrollLeft;
+  if (s) {
+    const sr = s.getBoundingClientRect();
+    if (sr.right > rr.right - 8) to = row.scrollLeft + sr.right - rr.right + 16;
+    else if (sr.left < rr.left) to = row.scrollLeft + sr.left - rr.left - 16;
+  } else {
+    const a = row.querySelector('[aria-selected="true"],.on,[aria-current="true"]');
+    if (a) { const ar = a.getBoundingClientRect(); if (ar.left < rr.left) to = row.scrollLeft + ar.left - rr.left - 16; }
+  }
+  if (to !== row.scrollLeft) row.scrollTo({ left: to, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }

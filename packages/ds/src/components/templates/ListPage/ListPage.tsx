@@ -7,6 +7,10 @@ export interface ListPageProps {
   route: string;
   /** Side menu collapsed. */
   menuCollapsed?: boolean;
+  /** Replaces the route's page title (the Partner / Sub-agent profile and My Profile have their own). */
+  title?: string;
+  /** Replaces the route's page title icon. */
+  icon?: string;
   /** Status-bar chips after the title (program chip, workspace chip …) — `PAGE_TB` without the dashboard toggle. */
   chips?: ReactNode;
   /** Block above the tabs (`o.pre`, e.g. the organisation header of Settings). */
@@ -28,11 +32,11 @@ export interface ListPageProps {
 }
 
 /** List page (`npShell`, `paxPage`, `trackPage`): status-bar title with page chips and dashboard toggle, tabs, optional collapsible stat cards, then the toolbar + table card; `.tbl-page` makes the table fill the page. */
-export function ListPage({ route, menuCollapsed, chips, pre, tabs, stats, statsOpen = true, onToggleStats, top, children, dashboardToggle }: ListPageProps) {
+export function ListPage({ route, menuCollapsed, title, icon, chips, pre, tabs, stats, statsOpen = true, onToggleStats, top, children, dashboardToggle }: ListPageProps) {
   const toggle = stats != null || dashboardToggle;
   const toolbar = chips || toggle ? <>{chips}{toggle && <DashboardToggle on={statsOpen} onClick={onToggleStats} />}</> : undefined;
   return (
-    <PageFrame route={route} menuCollapsed={menuCollapsed} toolbar={toolbar}>
+    <PageFrame route={route} menuCollapsed={menuCollapsed} title={title} icon={icon} toolbar={toolbar}>
       <div className="p-6 pb-8 tbl-page">
         {pre && <div className="np-top">{pre}</div>}
         {tabs}

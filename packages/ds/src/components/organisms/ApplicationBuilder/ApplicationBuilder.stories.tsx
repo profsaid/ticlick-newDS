@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { ApplicationBuilder, type BuilderQuestion, type BuilderSection } from './ApplicationBuilder';
 
-const mkQ = (id: string, o: Partial<BuilderQuestion> = {}): BuilderQuestion => ({ id, title: 'First installment', type: 'Countries Multi-select', answers: ['Approved', 'Approved', 'Approved'], ...o });
+const mkQ = (id: string, o: Partial<BuilderQuestion> = {}): BuilderQuestion => ({ id, title: 'First installment', type: 'Multi Country', answers: [], ...o });
 const SECTIONS: BuilderSection[] = [
   { id: 's0', name: 'Personal Information', badge: 'Core', questions: [mkQ('q0', { kind: 'core', type: 'Date', answers: [] }), mkQ('q1', { kind: 'core', type: 'Date', answers: [], hidden: true }), mkQ('q2')] },
   { id: 's1', name: 'Education Information', badge: 'Core', questions: [] },
@@ -17,7 +17,7 @@ const meta = {
   parameters: { layout: 'padded' },
   decorators: [(S) => <div className="bg-app-bg" style={{ width: 1248 }}><S /></div>],
   args: { context: 'program', sections: SECTIONS, sectionIdx: 0 },
-  argTypes: { context: { control: 'inline-radio', options: ['program', 'core'] }, onSectionNav: { action: 'nav' }, onSelectSection: { action: 'select section' }, onSelectQuestion: { action: 'select question' }, onOpenTemplate: { action: 'template' }, onAddSection: { action: 'add section' } },
+  argTypes: { context: { control: 'inline-radio', options: ['program', 'core'] }, onSectionNav: { action: 'nav' }, onSelectSection: { action: 'select section' }, onSelectQuestion: { action: 'select question' }, onOpenTemplate: { action: 'template' }, onAddSection: { action: 'add section' }, onPanelOpen: { action: 'panel' } },
 } satisfies Meta<typeof ApplicationBuilder>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -39,7 +39,9 @@ export const WithFollowUps: Story = {
 export const CoreHint: Story = { args: { showCoreHint: true, addedTemplates: ['Language'] } };
 /** Core Application: explainer banner, no "Appears at". */
 export const Core: Story = { args: { context: 'core', showCoreBanner: true, sections: SECTIONS.map((s) => ({ ...s, badge: undefined })) } };
+/** The Fixed Questions panel open: opening it closed Sections (single-open accordion). */
+export const FixedQuestionsOpen: Story = { args: { panelOpen: 'Fixed Questions' } };
 /** Section without questions. */
 export const EmptySection: Story = { args: { sectionIdx: 1 } };
-/** No section yet: empty state with the recommended section chips; question panels closed and disabled. */
+/** No section yet: empty state with the recommended section chips; question rows disabled with the hint. */
 export const NoSections: Story = { args: { sections: [] } };

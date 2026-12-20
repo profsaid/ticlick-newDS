@@ -3,14 +3,17 @@ import { useNavigate } from 'react-router-dom';
 import { ApplicationBuilder, LINKED_QUESTIONS, RECOMMENDED_SECTIONS, type BuilderQuestion, type BuilderSection } from '@/components/organisms/ApplicationBuilder';
 import { AddSectionModal, TemplateDialog, type TemplateItem } from '@/components/organisms/TemplateDialog';
 import { QTYPES, type QuestionCardProps } from '@/components/molecules/QuestionCard';
+import type { DropdownItem } from '@/components/molecules/DropdownMenu';
 import { deletedToast, toast } from '@crm/shared/toast/toast';
 import {
-  appApi, CHOICE, coreStore, curSec, defAns, kidsOf, mkQ, START_LABEL, storeOf, uid, useCore, useWiz, withUndo, wizStore,
+  appApi, CHOICE, coreStore, curSec, defAns, kidsOf, mkQ, setPane, START_LABEL, storeOf, uid, useCore, usePane, useWiz, withUndo, wizStore,
   type AnySlice, type BuilderSlice, type Ctx,
 } from './wizardStore';
 import type { WizardUi } from './useWizardUi';
 
-const TYPE_NAMES = [...QTYPES.map((x) => x[0]), 'Countries Multi-select'];
+/** The 13 types with their icon (`QTYPES.map(([label, icon]) => ({label, icon}))`). */
+const TYPE_ITEMS: DropdownItem[] = QTYPES.map(([label, icon]) => ({ label, icon: `v:${icon}` }));
+const TYPE_NAMES = QTYPES.map((x) => x[0]);
 
 /** The prototype's `confirmDel`: the change runs at once; the big toast "<Name> deleted" carries Undo. */
 export function confirmDel(ctx: Ctx, label: string, fn: (s: AnySlice) => void) {
@@ -19,12 +22,12 @@ export function confirmDel(ctx: Ctx, label: string, fn: (s: AnySlice) => void) {
 }
 
 /** Scroll the new card into view and focus its first field (`focusNew`). */
-export function reveal(sel: string) {
+export function reveal(sel: string, input = 'input, textarea') {
   setTimeout(() => {
     const el = document.querySelector<HTMLElement>(sel);
     if (!el) return;
     el.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    el.querySelector<HTMLElement>('input, textarea')?.focus({ preventScroll: true });
+    el.querySelector<HTMLElement>(input)?.focus({ preventScroll: true });
   }, 90);
 }
 
@@ -38,12 +41,13 @@ export function AppBuilderPane({ ctx, ui }: { ctx: Ctx; ui: WizardUi }) {
   const core = useCore();
   const st: BuilderSlice = ctx === 'wiz' ? wiz : core;
   const stages = wiz.stages;
+  const panel = usePane('app');
   const [addSec, setAddSec] = useState<AddSecDraft | null>(null);
   const [tpl, setTpl] = useState<TplDraft | null>(null);
 
   const sections: BuilderSection[] = st.sections.map((s) => ({ ...s, stage: ctx === 'wiz' ? stages.find((x) => x.id === s.stage)?.name : undefined }));
   const cur = st.sections[st.secIdx];
-  const qMenu = (onPick: (label: string, i: number) => void, items = TYPE_NAMES, current?: string) => ui.openMenu(items, onPick, { current, fit: true });
+  const qMenu = (onPick: (label: string, i: number) => void, items: DropdownItem[] = TYPE_ITEMS, current?: string) => ui.openMenu(items, onPick, { current, fit: true });
 
   /* ---- sections */
   const onAddSection = () => {
@@ -90,7 +94,7 @@ export function AppBuilderPane({ ctx, ui }: { ctx: Ctx; ui: WizardUi }) {
       { label: 'Keep as regular questions', fn: () => { storeOf(ctx).update((w) => { kidsOf(curSec(w), q.id).forEach((k) => { delete k.parent; delete k.when; }); }); apply(); } },
       { label: 'Delete follow-ups', variant: 'danger', fn: () => { storeOf(ctx).update((w) => { const s = curSec(w); s.questions = s.questions.filter((x) => x.parent !== q.id); }); apply(); } },
     ]);
-  }, TYPE_NAMES, q.type);
+  }, TYPE_ITEMS, q.type);
   const deleteAnswer = (q: BuilderQuestion, j: number) => {
     const kids = kidsOf(curSec(storeOf(ctx).get()), q.id).filter((k) => k.when === j);
     const doIt = (keep?: boolean) => storeOf(ctx).update((w) => {
@@ -110,7 +114,7 @@ export function AppBuilderPane({ ctx, ui }: { ctx: Ctx; ui: WizardUi }) {
   const addFollowUp = (q: BuilderQuestion, j: number) => {
     const place = (nq: BuilderQuestion) => { appApi.addFollowUp(ctx, q.id, j, nq); toast('Follow-up added'); reveal(`[data-qk="${nq.id}"]`); };
     ui.openMenu(['Custom question', 'Fixed question'], (_v, i) => setTimeout(() => {
-      if (i === 0) ui.openMenu(QTYPES.map((x) => x[0]), (tv) => place(mkQ({ title: '', type: tv, answers: defAns(tv) })));
+      if (i === 0) ui.openMenu(TYPE_NAMES, (tv) => place(mkQ({ title: '', type: tv, answers: defAns(tv) })));
       else ui.openMenu(LINKED_QUESTIONS.map((x) => x[0]), (_l, li) => { const L = LINKED_QUESTIONS[li]; place(mkQ({ fixed: true, sysName: L[0], title: L[0], type: L[2], answers: defAns(L[2]) })); });
     }, 0));
   };
@@ -170,6 +174,8 @@ export function AppBuilderPane({ ctx, ui }: { ctx: Ctx; ui: WizardUi }) {
         onDeleteSection={onDeleteSection}
         onRenameSection={(i, name) => { appApi.rename(ctx, i, name); toast('Section renamed'); }}
         onAddSection={onAddSection}
+        panelOpen={panel}
+        onPanelOpen={(t) => setPane('app', t)}
         onSectionWhen={onSectionWhen}
         onSelectQuestion={(id) => appApi.selectQuestion(ctx, id)}
         onAddFixed={addFixed}
@@ -191,9 +197,9 @@ export function AppBuilderPane({ ctx, ui }: { ctx: Ctx; ui: WizardUi }) {
           onName={(name) => patchTpl((t) => ({ ...t, name }))}
           onToggle={(key, on) => patchTpl((t) => ({ ...t, items: t.items.map((i) => (i.key === key && !i.already ? { ...i, on } : i)) }))}
           onTitle={(key, title) => patchTpl((t) => ({ ...t, items: t.items.map((i) => (i.key === key ? { ...i, title } : i)) }))}
-          onTypeClick={(key) => ui.openMenu(QTYPES.map((x) => x[0]), (v) => patchTpl((t) => ({ ...t, items: t.items.map((i) => (i.key === key ? { ...i, type: v } : i)) })), { current: tpl.items.find((i) => i.key === key)?.type, fit: true })}
+          onTypeClick={(key) => ui.openMenu(TYPE_NAMES, (v) => patchTpl((t) => ({ ...t, items: t.items.map((i) => (i.key === key ? { ...i, type: v } : i)) })), { current: tpl.items.find((i) => i.key === key)?.type, fit: true })}
           onDelete={(key) => patchTpl((t) => ({ ...t, items: t.items.filter((i) => i.key !== key) }))}
-          onAddQuestion={() => ui.openMenu(QTYPES.map((x) => x[0]), (v) => patchTpl((t) => ({ ...t, items: [...t.items, { key: uid(), fixed: false, title: '', type: v, on: true }] })), { fit: true })}
+          onAddQuestion={() => ui.openMenu(TYPE_NAMES, (v) => patchTpl((t) => ({ ...t, items: [...t.items, { key: uid(), fixed: false, title: '', type: v, on: true }] })), { fit: true })}
           onClose={() => setTpl(null)}
           onAdd={addTemplate}
         />

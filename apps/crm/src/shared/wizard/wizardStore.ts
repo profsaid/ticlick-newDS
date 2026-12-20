@@ -1,9 +1,15 @@
 import { useSyncExternalStore } from 'react';
 import type { BuilderQuestion, BuilderSection } from '@/components/organisms/ApplicationBuilder';
 import type { BuilderDocument } from '@/components/organisms/DocumentsBuilder';
+import { checkMedia } from '@/components/molecules/FileDropzone';
+import type { RuleReminder, RuleType } from '@/components/molecules/RuleCard';
 import type { ProgramInfoErrors, ProgramInfoValue } from '@/components/organisms/ProgramInfoForm';
 import type { PlanItem, PlanUnit } from '@/components/molecules/PaymentPlan';
 import { DOCS, EMPTY_INFO, RULES, SECTIONS, STAGES } from '@crm/shared/wizard-samples';
+import { COUNTRY_LIST } from './countries';
+import { WT_APP } from './wt-app';
+
+export { COUNTRY_LIST };
 
 /**
  * The prototype's wizard session state: `S.wiz` (new program, 4 steps) and `S.core` (core application, 3 steps).
@@ -14,13 +20,14 @@ export const START_LABEL = 'From application start';
 export const WIZ_STEPS = ['create/info', 'create/stages', 'create/application', 'create/documents'] as const;
 export const CORE_STEPS = ['core/creation', 'core/application', 'core/documents'] as const;
 export const PROGRAM_TYPES = ['Work and Travel', 'Camp Counselor', 'Internship'];
+/** Sample cities (`COUNTRIES`); a country that is not here shows "No cities available". */
 export const COUNTRIES: Record<string, string[]> = {
   Egypt: ['Cairo', 'Alexandria', 'Giza'], Germany: ['Berlin', 'Munich', 'Hamburg'], Spain: ['Madrid', 'Barcelona', 'Valencia'],
-  Turkey: ['Istanbul', 'Ankara', 'Izmir'], 'United States': ['New York', 'Chicago', 'Los Angeles'],
+  Turkey: ['Istanbul', 'Ankara', 'Izmir'], 'United States': ['New York', 'Chicago', 'Los Angeles'], 'United Kingdom': ['London', 'Manchester', 'Edinburgh'], France: ['Paris', 'Lyon', 'Marseille'],
 };
-export const DOC_TYPES = ['Embassy Picture', 'Passport', 'Video', 'National ID', 'Cover Letter', 'University Transcript', 'Personal Photo', 'Birth Certificate', 'Enrollment Certificate', 'English Test Certificate', 'CV', 'Police Clearance', 'Medical Certificate', 'Vaccination Record', 'Bank Statement', 'Sponsor Letter', 'Recommendation Letter', 'Employer Offer Letter', 'Insurance Policy', 'Visa Copy', 'Flight Ticket', 'DS-2019', "Driver's License", 'Other'];
-export const CHOICE = ['Checklist', 'Radio', 'Dropdown', 'Countries Multi-select', 'Yes / No'];
-export const defAns = (t: string) => (t === 'Yes / No' ? ['Yes', 'No'] : CHOICE.includes(t) ? ['', ''] : []);
+/** Types whose answers are a list the admin writes (`CHOICE`, 20 Dec: Yes / No and Countries Multi-select are gone). */
+export const CHOICE = ['Checklist', 'Radio', 'Dropdown'];
+export const defAns = (t: string) => (CHOICE.includes(t) ? ['', ''] : []);
 
 let seq = 0;
 export const uid = () => `w${++seq}${Math.random().toString(36).slice(2, 5)}`;
@@ -30,11 +37,22 @@ export interface RuleItem {
   kind: 'rule' | 'reminder';
   name: string;
   msg?: string;
-  type?: 'Payment' | 'True/False';
+  type?: RuleType;
   cond?: string;
   amount?: string;
   opts?: string[];
   pick?: number;
+  /** Required. */
+  req?: boolean;
+  vis?: 'Public' | 'Internal';
+  note?: string;
+  noteOpen?: boolean;
+  rems?: RuleReminder[];
+  /** Program question: id of the linked question and the required answer. */
+  qid?: string;
+  ans?: string;
+  /** Document type: id of the linked document. */
+  did?: string;
 }
 export interface WizStage { id: string; name: string; desc: string; docName: string; videoName: string; items: RuleItem[] }
 /** A section of the store: `stage` is a stage id (DS sections carry the stage name). */
@@ -59,6 +77,10 @@ export interface WizState extends BuilderSlice {
   draw: string | null;
   coreHint: boolean;
   editName?: string;
+  /** Id of the rule open for editing (`S.wiz.ruleSel`). */
+  ruleSel?: string | null;
+  /** Name of the template the program was started from ("Template: …" pill). */
+  tplName?: string;
 }
 export interface CoreState extends BuilderSlice {
   created: boolean;
@@ -69,11 +91,11 @@ export interface CoreState extends BuilderSlice {
 
 const initWiz = (coreHint = true): WizState => {
   const stages: WizStage[] = STAGES.map((s) => ({ id: s.id, name: s.name, desc: s.desc ?? '', docName: '', videoName: '', items: [] }));
-  stages[0].items = RULES.map((r) => ({ id: uid(), kind: 'rule' as const, name: r.name, type: r.type, cond: r.cond ?? '=', amount: 'amount' in r ? r.amount : '', opts: 'opts' in r ? [...(r.opts ?? [])] : [], pick: 'pick' in r ? r.pick : 0 }));
+  stages[0].items = RULES.map((r) => ({ id: uid(), kind: 'rule' as const, name: r.name, type: r.type, cond: '=', amount: '', opts: [...r.opts], pick: r.pick, req: r.req, vis: r.vis }));
   const sections: StoreSection[] = SECTIONS.map(({ stage, ...s }) => ({ ...structuredClone(s), stage: stage ? stages.find((x) => x.name === stage)?.id ?? null : null }));
   return {
     info: structuredClone(EMPTY_INFO), err: {}, stages, stageIdx: 0, sections, secIdx: 0, docs: structuredClone(DOCS) as BuilderDocument[], docSel: 1,
-    doneR: [], draw: null, coreHint, tplAdded: [],
+    doneR: [], draw: null, coreHint, tplAdded: [], ruleSel: null, tplName: '',
   };
 };
 const initCore = (): CoreState => ({ created: false, bannerOpen: true, sections: [], secIdx: 0, docs: [], docSel: 0, tplAdded: [], doneC: [], draw: -1 });
@@ -97,11 +119,27 @@ export const coreStore = createStore<CoreState>(initCore);
 export const useWiz = () => useSyncExternalStore(wizStore.subscribe, wizStore.get);
 export const useCore = () => useSyncExternalStore(coreStore.subscribe, coreStore.get);
 
-/** The prototype's `resetWiz()` / `newProgram` / `progEdit`: back to the sample defaults (the Core hint keeps its dismissed state). */
+/** The prototype's `resetWiz()`: back to the sample defaults (the Core hint keeps its dismissed state). */
 export function resetWizard(opts: { editName?: string } = {}) {
   const w = initWiz(wizStore.get().coreHint);
   if (opts.editName) { w.editName = opts.editName; w.info.name = opts.editName; }
   wizStore.reset(w);
+}
+
+const isWT = (n?: string) => /work\s*&\s*travel/i.test(String(n ?? ''));
+/** The live CRM's "Summer work and travel" application: 11 sections, labels as written (prototype `wtSections`). */
+export const wtSections = (): StoreSection[] => WT_APP.map((sec) => ({
+  id: uid(), name: sec.name, badge: '', questions: sec.qs.map((q) => mkQ({ title: q.t, type: q.type, required: !!q.req, answers: q.opts.length ? q.opts.slice() : [], kind: 'question' })),
+}));
+/** The prototype's `wizFromRow(row)` (Edit on a programs row): the sample program, named like the row; "Work & Travel" programs open with the live application. */
+export function wizFromRow(row?: { name: string } | null) {
+  const w = initWiz(wizStore.get().coreHint);
+  if (row) {
+    w.editName = row.name;
+    w.info.name = row.name;
+    if (isWT(row.name)) { w.sections = wtSections(); w.secIdx = 0; }
+  }
+  return w;
 }
 
 export type Ctx = 'wiz' | 'core';
@@ -185,10 +223,15 @@ export function setInfoSelect(field: 'ptype' | 'country' | 'city', v: string) {
     delete w.err[field as 'ptype' | 'country'];
   });
 }
+/** Program Media (`addMedia`): images (.jpg .png .svg .zip) and videos (.mp4 .mov, max 50 MB); the files that fail are listed in `mediaErr`. */
 export function addImages(files: File[]) {
-  wizStore.update((w) => { files.forEach((f) => (w.info.images ??= []).push({ name: f.name, url: URL.createObjectURL(f), zip: /\.zip$/i.test(f.name) })); });
+  const { ok, errors } = checkMedia(files);
+  wizStore.update((w) => {
+    ok.forEach((f) => (w.info.images ??= []).push({ name: f.name, url: URL.createObjectURL(f), zip: /\.zip$/i.test(f.name), video: /\.(mp4|mov)$/i.test(f.name) }));
+    w.info.mediaErr = errors.join(' · ');
+  });
 }
-export function removeImage(k: number) { wizStore.update((w) => { w.info.images = (w.info.images ?? []).filter((_, n) => n !== k); }); }
+export function removeImage(k: number) { wizStore.update((w) => { w.info.images = (w.info.images ?? []).filter((_, n) => n !== k); w.info.mediaErr = ''; }); }
 
 export const plan = {
   count: (n: number) => wizStore.update((w) => planSplit(w.info, n)),
@@ -271,18 +314,73 @@ export const stagesApi = {
   name: (v: string) => wizStore.update((w) => { const s = w.stages[w.stageIdx]; if (s) s.name = v.trim() || 'Untitled stage'; }),
   desc: (html: string) => wizStore.update((w) => { const s = w.stages[w.stageIdx]; if (s) s.desc = html; }),
   file: (kind: 'docName' | 'videoName', name: string) => wizStore.update((w) => { const s = w.stages[w.stageIdx]; if (s) s[kind] = name; }),
-  /** Adds a rule / reminder at the top of the current stage; `false` when there is no stage. */
-  addItem: (kind: 'rule' | 'reminder') => {
-    if (!wizStore.get().stages.length) return false;
+  /** Adds a rule / reminder at the top of the current stage and opens the rule; returns its id, or `null` when there is no stage. */
+  addItem: (kind: 'rule' | 'reminder'): string | null => {
+    if (!wizStore.get().stages.length) return null;
+    const id = uid();
     wizStore.update((w) => {
       const st = w.stages[w.stageIdx];
-      st.items.unshift(kind === 'rule' ? { id: uid(), kind, name: '', type: 'Payment', cond: '=', amount: '', opts: [], pick: 0 } : { id: uid(), kind, name: '', msg: '' });
+      st.items.unshift(kind === 'rule' ? newRule(id) : { id, kind, name: '', msg: '' });
+      if (kind === 'rule') w.ruleSel = id;
     });
-    return true;
+    return id;
   },
   item: (i: number, fn: (it: RuleItem) => void) => wizStore.update((w) => { const it = w.stages[w.stageIdx]?.items[i]; if (it) fn(it); }),
-  delItem: (i: number) => wizStore.update((w) => { w.stages[w.stageIdx].items.splice(i, 1); }),
+  /** Opens a rule for editing (`selRule`). */
+  selectRule: (id: string | null) => wizStore.update((w) => { w.ruleSel = id; }),
+  /** Removes an item and returns what Undo needs. */
+  delItem: (i: number) => {
+    const si = wizStore.get().stageIdx;
+    const x = structuredClone(wizStore.get().stages[si]?.items[i]);
+    wizStore.update((w) => { w.stages[w.stageIdx].items.splice(i, 1); });
+    return { item: x, undo: () => wizStore.update((w) => { w.stages[si]?.items.splice(i, 0, x); }) };
+  },
+  /** `dupRule`: a copy right after the rule, open for editing; returns the copy's id. */
+  duplicate: (i: number): string => {
+    const id = uid();
+    wizStore.update((w) => { const L = w.stages[w.stageIdx].items; L.splice(i + 1, 0, { ...structuredClone(L[i]), id }); w.ruleSel = id; });
+    return id;
+  },
+  /** `ruleType` (20 Dec): a new type clears what the old one held; returns Undo when something was filled in. */
+  setType: (i: number, v: RuleType): (() => void) | null => {
+    const si = wizStore.get().stageIdx;
+    const old = structuredClone(wizStore.get().stages[si].items[i]);
+    if (old.type === v) return null;
+    const had = old.qid || old.did || old.amount || (old.type === 'True/False' && (old.opts ?? []).join() !== 'Yes,No');
+    wizStore.update((w) => { Object.assign(w.stages[si].items[i], { type: v, opts: v === 'True/False' ? ['Yes', 'No'] : [], pick: 0, cond: '=', amount: '', qid: '', did: '', ans: '' }); });
+    return had ? () => wizStore.update((w) => { Object.assign(w.stages[si].items[i], old); }) : null;
+  },
 };
+
+/** A new rule (`newRule`): True/False Yes / No, required, public. Payment is Study Abroad only. */
+export const newRule = (id = uid()): RuleItem => ({ id, kind: 'rule', name: '', type: 'True/False', cond: '=', amount: '', opts: ['Yes', 'No'], pick: 0, req: true, vis: 'Public', note: '', rems: [] });
+
+/* rules and what they link to (`ruleQs`, `ruleQ`, `ruleDs`, `ruleD`, `ruleUnlinked`, `ruleIssues`) */
+export interface RuleQuestion { g: string; q: BuilderQuestion }
+/** Every question a Program question rule can link to: Core Application first, then the program's own; hidden and untitled ones are left out, a title shows once. */
+export function ruleQs(): RuleQuestion[] {
+  const o: RuleQuestion[] = [];
+  const seen = new Set<string>();
+  const add = (g: string, secs: StoreSection[]) => secs.forEach((s) => s.questions.forEach((q) => {
+    const n = (q.title || '').trim();
+    if (!n || q.hidden || seen.has(n)) return;
+    seen.add(n);
+    o.push({ g: `${g} · ${s.name}`, q });
+  }));
+  add('Core', coreStore.get().sections ?? []);
+  (wizStore.get().sections ?? []).forEach((s) => add(s.badge === 'Core' ? 'Core' : 'This program', [s]));
+  return o;
+}
+export const ruleQ = (it: RuleItem): BuilderQuestion | null => (it.qid ? ruleQs().find((x) => x.q.id === it.qid)?.q ?? null : null);
+export const ruleDs = (): BuilderDocument[] => wizStore.get().docs.filter((d) => (d.name || d.sysName || '').trim());
+export const ruleD = (it: RuleItem): BuilderDocument | null => (it.did ? ruleDs().find((d) => d.id === it.did) ?? null : null);
+export const ruleUnlinked = (it: RuleItem) => it.kind === 'rule' && (it.type === 'Program question' ? !ruleQ(it) || !String(it.ans || '').trim() : it.type === 'Document type' ? !ruleD(it) : false);
+/** Rules that stop publishing: no name, or required and not linked. */
+export function ruleIssues() {
+  return wizStore.get().stages.flatMap((s, si) => s.items.filter((x) => x.kind === 'rule').flatMap((it) => (!it.name.trim()
+    ? [{ s, si, it, t: 'has no name' }]
+    : it.req && ruleUnlinked(it) ? [{ s, si, it, t: it.type === 'Document type' ? 'has no document linked' : ruleQ(it) ? 'has no required answer' : 'has no question linked' }] : [])));
+}
 
 /* ------------------------------------------------------------------ steps 3: application (wiz + core) */
 
@@ -341,11 +439,41 @@ export { kidsOf, curSec };
 
 export const docsApi = {
   select: (c: Ctx, i: number) => storeOf(c).update((w) => { w.docSel = i; }),
-  add: (c: Ctx) => storeOf(c).update((w) => { w.docs.push({ id: uid(), name: '', type: 'Passport', required: false }); w.docSel = w.docs.length - 1; }),
-  addFixed: (c: Ctx, name: string) => storeOf(c).update((w) => { w.docs.push({ id: uid(), fixed: true, sysName: name, name, type: DOC_TYPES.includes(name) ? name : 'Other', required: false }); w.docSel = w.docs.length - 1; }),
+  /** A custom document of one of the 4 formats (`addDoc`); returns the new document's id. */
+  add: (c: Ctx, format = 'Image'): string => {
+    const id = uid();
+    storeOf(c).update((w) => { w.docs.push({ id, name: '', type: format, note: '', file: '', required: false }); w.docSel = w.docs.length - 1; });
+    return id;
+  },
+  /** A fixed document, each used once (`addLinkedDoc`); `false` when it is already in the list. */
+  addFixed: (c: Ctx, name: string): string | false => {
+    if (docUsed(storeOf(c).get().docs, name)) return false;
+    const id = uid();
+    storeOf(c).update((w) => { w.docs.push({ id, fixed: true, sysName: name, name, required: false }); w.docSel = w.docs.length - 1; });
+    return id;
+  },
   patch: (c: Ctx, i: number, p: Partial<BuilderDocument>) => storeOf(c).update((w) => { if (w.docs[i]) Object.assign(w.docs[i], p); }),
-  duplicate: (c: Ctx, i: number) => storeOf(c).update((w) => { const nd = { ...structuredClone(w.docs[i]), id: uid() }; w.docs.splice(i + 1, 0, nd); w.docSel = i + 1; }),
+  /** The note button: opens / closes the field and selects the document (`docNote`). */
+  toggleNote: (c: Ctx, i: number) => storeOf(c).update((w) => { const d = w.docs[i]; if (d) { d.noteOpen = !d.noteOpen; w.docSel = i; } }),
+  /** A fixed document switches to another fixed document (`docType`): the name follows unless it was renamed. */
+  switchFixed: (c: Ctx, i: number, to: string) => storeOf(c).update((w) => { const d = w.docs[i]; if (!d) return; if (d.name === d.sysName || !d.name.trim()) d.name = to; d.sysName = to; }),
+  duplicate: (c: Ctx, i: number): string => {
+    const id = uid();
+    storeOf(c).update((w) => { w.docs.splice(i + 1, 0, { ...structuredClone(w.docs[i]), id }); w.docSel = i + 1; });
+    return id;
+  },
 };
+/** Is the fixed document `name` already in the list (`docUsed`)? `but` = a document to leave out (the one being switched). */
+export const docUsed = (docs: BuilderDocument[], name: string, but?: string) => docs.some((d) => d.id !== but && d.fixed && d.sysName === name);
+
+/* ------------------------------------------------------------------ side panels (accordion) */
+
+/** `S.pone`: which panel is open in each group of side panels. `undefined` = the group's first; `null` = all closed. Shared by the program wizard and the Core Application. Reset when a program is started. */
+export type PaneGroup = 'app' | 'docs' | 'stages';
+type PaneState = Partial<Record<PaneGroup, string | null>>;
+export const paneStore = createStore<PaneState>(() => ({}));
+export const usePane = (g: PaneGroup) => useSyncExternalStore(paneStore.subscribe, () => paneStore.get()[g]);
+export const setPane = (g: PaneGroup, v: string | null) => paneStore.update((p) => { p[g] = v; });
 
 /* ------------------------------------------------------------------ wizard flow */
 

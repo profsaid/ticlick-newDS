@@ -3,6 +3,9 @@ import { ListPage } from '../ListPage';
 
 export interface SettingsPageProps {
   route?: string;
+  /** Replaces the route's page title and icon (My Profile and the Partner profile use this page). */
+  title?: string;
+  icon?: string;
   menuCollapsed?: boolean;
   /** Organisation header above the tabs (`o.pre`). */
   pre?: ReactNode;
@@ -13,6 +16,6 @@ export interface SettingsPageProps {
 }
 
 /** Settings page (`pgSettings`): organisation header, section tabs and the section body, on the list-page frame. */
-export function SettingsPage({ route = 'settings', menuCollapsed, pre, tabs, children }: SettingsPageProps) {
-  return <ListPage route={route} menuCollapsed={menuCollapsed} pre={pre} tabs={tabs} top={<div className="np-top">{children}</div>} />;
+export function SettingsPage({ route = 'settings', title, icon, menuCollapsed, pre, tabs, children }: SettingsPageProps) {
+  return <ListPage route={route} title={title} icon={icon} menuCollapsed={menuCollapsed} pre={pre} tabs={tabs} top={<div className="np-top">{children}</div>} />;
 }

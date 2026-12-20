@@ -5,6 +5,7 @@ import type { PageTitleProps } from '@/components/molecules/PageTitle';
 export function menuActive(route: string, from: 'tracker' | 'other' = 'other'): [string | null, string | null] {
   const sa = route.startsWith('sa/');
   const b = route.replace(/^sa\//, '');
+  if (route.startsWith('partner/')) return ['system-users', null]; /* Partner / Sub-agent profile (17 Dec) */
   if (route === 'all-placements') return ['plc', 'view'];
   if (route === 'host-companies') return ['plc', 'hosts'];
   if (['dashboard', 'reminders', 'tasks', 'universities', 'announcements', 'system-users', 'accounting', 'commissions', 'settings', 'knowledge-center'].includes(route)) return [route, null];

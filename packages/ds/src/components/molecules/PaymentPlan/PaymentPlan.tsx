@@ -143,7 +143,7 @@ export function PaymentPlan({
               <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-grey-600 pointer-events-none">days</span>
             </div>
           ) : it.due === 'date' ? (
-            <input type="date" className={clsx('inp w-[170px] shrink-0', er.date && '!border-red-600')} max={maxDate || undefined} aria-label={`Due date for ${nm}`} {...bind(it.date ?? '', onField ? (v) => onField(k, 'date', v) : undefined)} />
+            <input type="date" className={clsx('inp !w-[170px] shrink-0', er.date && '!border-red-600')} max={maxDate || undefined} aria-label={`Due date for ${nm}`} {...bind(it.date ?? '', onField ? (v) => onField(k, 'date', v) : undefined)} />
           ) : it.due === 'stage' ? (
             <button type="button" className={clsx('inp !w-[170px] shrink-0 flex items-center justify-between gap-2 text-left', er.stage && '!border-red-600')} aria-haspopup="menu" onClick={() => onStageClick?.(k)}>
               <span className={clsx('truncate', it.stage ? 'text-grey-1000' : 'text-grey-500')}>{it.stage || 'Select stage'}</span><Icon name="v:chevD" size={16} />

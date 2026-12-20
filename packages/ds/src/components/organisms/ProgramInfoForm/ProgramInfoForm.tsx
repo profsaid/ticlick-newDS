@@ -45,6 +45,8 @@ export interface ProgramInfoValue {
   /** Installments. */
   plan?: Pick<PaymentPlanProps, 'unit' | 'items'>;
   images?: DropzoneImage[];
+  /** Red line under the media zone: files that were refused (wrong type / over 50 MB), joined with " · ". Cleared when a media file is removed. */
+  mediaErr?: string;
   /** "This program includes" checkboxes (Exchange only). */
   inc?: { pl: boolean; visa: boolean; flight: boolean };
 }
@@ -60,7 +62,7 @@ export interface ProgramInfoFormProps {
   onChange?: (patch: Partial<ProgramInfoValue>) => void;
   /** A select (Program Type, Country, City) pressed; the app opens its menu. */
   onSelect?: (field: 'ptype' | 'country' | 'city') => void;
-  /** Images chosen in "Program Images". */
+  /** Files chosen or dropped in "Program Media" (Exchange) / "Program Images" (Study Abroad). */
   onFiles?: (files: File[]) => void;
   /** Payment plan callbacks (see PaymentPlan). */
   planHandlers?: Pick<PaymentPlanProps, 'onCount' | 'onEven' | 'onFix' | 'onAdd' | 'onDelete' | 'onField' | 'onDueClick' | 'onStageClick' | 'onUnit'>;
@@ -97,7 +99,8 @@ export function ProgramInfoForm({ module = 'exchange', value: v, errors: e = {},
       <RichTextEditor label="Program Description" max={1000} placeholder={DESC_PH} value={v.desc} onChange={(h) => set({ desc: h })} />
     </>
   );
-  const images = <FileDropzone images={v.images ?? []} onFiles={onFiles} onRemoveImage={(i) => set({ images: (v.images ?? []).filter((_, k) => k !== i) })} />;
+  const exchange = module === 'exchange';
+  const images = <FileDropzone media={exchange} error={exchange ? v.mediaErr : undefined} images={v.images ?? []} onFiles={onFiles} onRemoveImage={(i) => set({ images: (v.images ?? []).filter((_, k) => k !== i), ...(exchange ? { mediaErr: '' } : null) })} />;
   if (module === 'studyAbroad') {
     return (
       <div className="p-6 pb-10">
@@ -174,7 +177,7 @@ export function ProgramInfoForm({ module = 'exchange', value: v, errors: e = {},
         )}
       </div>
       <div className="wcard p-6 mb-3">
-        <div className="text-sm text-grey-600 mb-3">Program Images</div>
+        <div className="text-sm text-grey-600 mb-3">Program Media</div>
         {images}
       </div>
       <div className="wcard p-6">

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { Icon } from '@/components/atoms/Icon';
@@ -91,13 +91,15 @@ export interface ListPanelProps extends Omit<CollapsiblePanelProps, 'children' |
   hint?: ReactNode;
 }
 
-/** Searchable list panel (prototype `lpanel`): scrolling body, rows filtered by the search text, "No results" when none match. */
+/** Searchable list panel (prototype `lpanel`): scrolling body, rows filtered by the search text, "No results" when none match. Opening the search also opens the panel; closing the panel clears the search. */
 export function ListPanel({ items, hint, ...panel }: ListPanelProps) {
   const [q, setQ] = useState<string | undefined>(undefined);
   const t = (q ?? '').trim().toLowerCase();
   const none = !!t && !items.some((it) => it.label.toLowerCase().includes(t));
+  /* accordion: another panel opened (controlled `open` went false) → the search of this one is gone (prototype `pSet`) */
+  useEffect(() => { if (panel.open === false) setQ(undefined); }, [panel.open]);
   return (
-    <CollapsiblePanel {...panel} scroll searchable query={q} onQueryChange={setQ}>
+    <CollapsiblePanel {...panel} scroll searchable query={q} onQueryChange={(v) => { setQ(v); if (v !== undefined) panel.onOpenChange?.(true); }}>
       {hint}
       {items.map((it) => (
         <div key={it.label} data-lbl={it.label.toLowerCase()} className="shrink-0" hidden={!!t && !it.label.toLowerCase().includes(t)}>{it.node}</div>
@@ -105,4 +107,21 @@ export function ListPanel({ items, hint, ...panel }: ListPanelProps) {
       <div data-pempty className={clsx('text-sm text-grey-600 text-center py-6', !none && 'hidden')}>No results</div>
     </CollapsiblePanel>
   );
+}
+
+/**
+ * Single-open accordion of a builder's side panels (prototype `PGROUP`, `PFIRST`, `pOpen`, `pSet`, 20 Dec):
+ * opening one panel closes the others of its group; closing it leaves all closed; before the first click `first` is open.
+ * Controlled with `value` / `onChange` (`undefined` = nothing chosen yet, `null` = all closed), else it keeps its own state.
+ */
+export function usePanelAccordion(first: string, value?: string | null, onChange?: (v: string | null) => void) {
+  const [own, setOwn] = useState<string | null | undefined>(undefined);
+  const controlled = onChange !== undefined;
+  const cur = controlled ? value : own;
+  const open = cur === undefined ? first : cur;
+  const set = (v: string | null) => { if (controlled) onChange?.(v); else setOwn(v); };
+  return {
+    /** Props of one panel: `open` and `onOpenChange`. */
+    props: (title: string) => ({ open: open === title, onOpenChange: (on: boolean) => set(on ? title : null) }),
+  };
 }

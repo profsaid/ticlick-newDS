@@ -438,9 +438,11 @@ function RowActs({ c, id, name }: { c: CellDesc; id?: string; name: string }) {
   if (key === 'Edit|Delete|View') return <ActionsCell variant="full" />;
   if (key === 'Delete|View') return wrap(<ActionsCell variant="delete-view" onDelete={del} onView={view} />);
   const ICON: Record<string, string> = { eye: 'v:eye', edit: 'v:edit', trash: 'v:trash', export: 'v:export' };
+  /* `open`: the eye opens that page (the Partners table: `data-act="bkPartner"`, "Open profile") */
+  const open = (n: string) => (n === 'eye' && c.open ? { 'aria-label': 'Open profile', onClick: (e: { stopPropagation: () => void }) => { e.stopPropagation(); window.location.hash = `#${c.open}`; } } : { 'aria-label': n });
   return (
     <div className="flex items-center gap-1">
-      {a.map((n) => <IconButton key={n} variant="ghost" icon={ICON[n] ?? 'v:eye'} iconSize={18} iconColor={n === 'trash' ? 'var(--c-red-600)' : undefined} danger={n === 'trash'} aria-label={n} className="!p-1.5 !rounded-lg hover:!bg-primary-100 text-grey-700" />)}
+      {a.map((n) => <IconButton key={n} variant="ghost" icon={ICON[n] ?? 'v:eye'} iconSize={18} iconColor={n === 'trash' ? 'var(--c-red-600)' : undefined} danger={n === 'trash'} {...open(n)} className="!p-1.5 !rounded-lg hover:!bg-primary-100 text-grey-700" />)}
     </div>
   );
 }
@@ -488,12 +490,16 @@ export function renderCell(c: CellDesc, row?: { id: string | number; cells: Cell
     case 'dash': return dash(c.t);
     case 'muted': return <span className={c.cls}>{c.t}</span>;
     case 'num': return <span className="tnum text-grey-900">{c.t}</span>;
-    case 'who': return (
-      <div className="flex items-center gap-2 min-w-0">
-        <NameAvatar name={c.name} />
-        <div className="leading-tight min-w-0"><div className="cell text-grey-900 truncate">{c.name}</div>{c.sub && <div className="text-xs text-grey-600">{c.sub}</div>}</div>
-      </div>
-    );
+    case 'who': {
+      const who = (
+        <div className="flex items-center gap-2 min-w-0">
+          <NameAvatar name={c.name} />
+          <div className="leading-tight min-w-0"><div className="cell text-grey-900 truncate">{c.name}</div>{c.sub && <div className="text-xs text-grey-600">{c.sub}</div>}</div>
+        </div>
+      );
+      /* a name that opens a page (the Partners table: `data-act="bkPartner"`) */
+      return c.open ? <button type="button" className="text-left min-w-0 max-w-full hover:underline" aria-label={`Open ${c.name}`} onClick={(e) => { e.stopPropagation(); window.location.hash = `#${c.open}`; }}>{who}</button> : who;
+    }
     case 'pax': { const [code, ...st] = String(c.sub).split(' '); return <PaxName name={c.name} email={String(row?.cells.find((x) => x.k === 'fc' && x.fc === 'email')?.v ?? '')} code={code} st={statusOf(st.join(' '))} />; }
     case 'two':
       if (c.cls === 'cell text-grey-900' && c.cb === 'sub2') return <NameCell variant="plain" name={c.a} code={c.b} />;

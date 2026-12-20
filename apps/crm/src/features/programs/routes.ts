@@ -4,6 +4,7 @@ import { defineRoutes } from '@crm/app/routes';
 export const programsRoutes = defineRoutes('programs', [
   { path: 'programs', page: () => import('./pages/ExchangePrograms').then((m) => m.Default) },
   { path: 'sa/programs', page: () => import('./pages/StudyAbroadPrograms').then((m) => m.Default) },
+  { path: 'create/start', page: () => import('./pages/CreateStart').then((m) => m.Default) },
   { path: 'create/info', page: () => import('./pages/CreateInfo').then((m) => m.Default) },
   { path: 'create/stages', page: () => import('./pages/CreateStages').then((m) => m.Default) },
   { path: 'create/application', page: () => import('./pages/CreateApplication').then((m) => m.Default) },

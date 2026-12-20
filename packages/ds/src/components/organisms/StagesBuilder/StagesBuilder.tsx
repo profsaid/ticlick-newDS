@@ -1,20 +1,12 @@
-import type { ReactNode } from 'react';
 import { Icon } from '@/components/atoms/Icon';
 import { AddRow } from '@/components/molecules/AddRow';
-import { CollapsiblePanel } from '@/components/molecules/CollapsiblePanel';
+import { CollapsiblePanel, usePanelAccordion } from '@/components/molecules/CollapsiblePanel';
+import { HintBox } from '@/components/molecules/HintBox';
 import { RichTextEditor } from '@/components/molecules/RichTextEditor';
 import { RuleCard, type RuleCardProps } from '@/components/molecules/RuleCard';
 import { SortableListItem } from '@/components/molecules/SortableListItem';
 
-/** Orange hint box of the builder panels (`hintBox`). */
-export function HintBox({ children }: { children: ReactNode }) {
-  return (
-    <div className="flex items-start gap-2 rounded-lg bg-secondary-100 text-secondary-1100 px-3 py-2 text-xs leading-snug" data-hint>
-      <span className="shrink-0 mt-px"><Icon name="v:info" size={16} /></span>
-      <span>{children}</span>
-    </div>
-  );
-}
+export { HintBox };
 
 export interface BuilderStage {
   id: string;
@@ -33,6 +25,9 @@ export interface StagesBuilderProps {
   stageIdx?: number;
   /** Rules and reminders of the current stage. */
   rules?: RuleCardProps[];
+  /** Open side panel (accordion). `undefined` = none chosen yet ("Content" is open, or "Stages" when there is no stage), `null` = all closed. Omit with `onPanelOpen` for an uncontrolled accordion. */
+  panelOpen?: string | null;
+  onPanelOpen?: (title: string | null) => void;
   onStageNav?: (delta: -1 | 1) => void;
   onSelectStage?: (index: number) => void;
   onDeleteStage?: (index: number) => void;
@@ -46,9 +41,10 @@ export interface StagesBuilderProps {
 }
 
 /** Stages step of the program wizard (`stepStages`): stage navigator, content editor, optional document / video, rules and reminders (RuleCard), with the Content and Stages panels on the right. Body only, for the WizardFrame. */
-export function StagesBuilder({ stages, stageIdx = 0, rules = [], onStageNav, onSelectStage, onDeleteStage, onAddStage, onAddRule, onAddReminder, onStageName, onDesc, onPickFile }: StagesBuilderProps) {
+export function StagesBuilder({ stages, stageIdx = 0, rules = [], panelOpen, onPanelOpen, onStageNav, onSelectStage, onDeleteStage, onAddStage, onAddRule, onAddReminder, onStageName, onDesc, onPickFile }: StagesBuilderProps) {
   const st = stages[stageIdx];
   const none = !stages.length;
+  const acc = usePanelAccordion(none ? 'Stages' : 'Content', panelOpen, onPanelOpen);
   const optional = (kind: 'docName' | 'videoName', icon: string, title: string, fallback: string) => (
     <label className="h-14 rounded-xl border border-primary-200 px-3 flex items-center gap-3 cursor-pointer hover:bg-primary-50 transition" onClick={(e) => { e.preventDefault(); onPickFile?.(kind); }}>
       <span className="w-9 h-9 rounded-lg bg-primary-100 flex items-center justify-center"><Icon name={icon} size={20} color="var(--c-grey-700)" /></span>
@@ -79,7 +75,7 @@ export function StagesBuilder({ stages, stageIdx = 0, rules = [], onStageNav, on
                 {optional('videoName', 'v:video', 'Add onboarding video', 'MP4 or MOV, max 50 MB')}
               </div>
             </div>
-            {rules.map((r, k) => <RuleCard key={k} {...r} />)}
+            {rules.map((r, k) => <RuleCard key={r['data-key'] ?? k} {...r} />)}
           </>
         ) : (
           <div className="wcard py-16 flex flex-col items-center gap-2 text-center">
@@ -91,12 +87,12 @@ export function StagesBuilder({ stages, stageIdx = 0, rules = [], onStageNav, on
         )}
       </div>
       <div className="w-[400px] shrink-0">
-        <CollapsiblePanel key={`ct${none}`} title="Content" defaultOpen={!none}>
+        <CollapsiblePanel title="Content" {...acc.props('Content')}>
           {none ? <HintBox>Add a stage first. Rules and reminders belong to a stage.</HintBox> : null}
           <AddRow icon="v:ruleF" label="Add Rule" disabled={none} onClick={onAddRule} />
           <AddRow icon="v:remF" label="Add Reminder" disabled={none} onClick={onAddReminder} />
         </CollapsiblePanel>
-        <CollapsiblePanel title="Stages">
+        <CollapsiblePanel title="Stages" {...acc.props('Stages')}>
           <AddRow icon="v:stages" label="Add Stage" onClick={onAddStage} />
           <div className="flex flex-col gap-3">
             {stages.map((s, i) => (

@@ -13,3 +13,5 @@ export const Integration_: Story = { name: 'Integration', render: () => <P.Integ
 export const BrandThemeTab: Story = { name: 'Brand Theme', render: () => <P.BrandThemeTab /> };
 /** A section that is not designed yet (Preferences). */
 export const NotDesigned: Story = { render: () => <P.NotDesigned /> };
+/** Bank Info tab: bank accounts and E-Wallets (`?bank=empty|error|view|noaccess|full` shows the other states). */
+export const BankInfo: Story = { render: () => <P.BankInfo /> };

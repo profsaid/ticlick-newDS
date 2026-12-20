@@ -1,13 +1,15 @@
 import { useCallback, useRef, useState, type MouseEvent, type ReactNode } from 'react';
-import { DropdownMenu } from '@/components/molecules/DropdownMenu';
+import { DropdownMenu, type DropdownItem } from '@/components/molecules/DropdownMenu';
 import { Modal, type ModalAction } from '@/components/molecules/Modal';
 import { SuccessModal } from '@/components/molecules/SuccessModal';
 import { toast } from '@crm/shared/toast/toast';
 
-interface MenuSpec { items: string[]; onPick: (label: string, index: number) => void; current?: string; fit?: boolean; anchor: HTMLElement | null }
+interface MenuSpec { id: number; items: DropdownItem[]; onPick: (label: string, index: number) => void; current?: string; fit?: boolean; search?: boolean; empty?: string; right?: boolean; anchor: HTMLElement | null }
 type DlgSpec =
   | { kind: 'modal'; title: string; body: ReactNode; actions: ModalAction[]; wide?: boolean }
   | { kind: 'success'; title: string; body: ReactNode; actions: ModalAction[] };
+
+let menuSeq = 0;
 
 export interface DialogAction { label: string; variant?: ModalAction['variant']; fn?: () => void }
 
@@ -21,8 +23,8 @@ export function useWizardUi() {
   const [menu, setMenu] = useState<MenuSpec | null>(null);
   const [dlg, setDlg] = useState<DlgSpec | null>(null);
 
-  const openMenu = useCallback((items: string[], onPick: MenuSpec['onPick'], o: { current?: string; fit?: boolean } = {}) => {
-    setMenu({ items, onPick, anchor: anchor.current, ...o });
+  const openMenu = useCallback((items: DropdownItem[], onPick: MenuSpec['onPick'], o: { current?: string; fit?: boolean; search?: boolean; empty?: string; right?: boolean } = {}) => {
+    setMenu({ id: ++menuSeq, items, onPick, anchor: anchor.current, ...o });
   }, []);
   const wire = (actions: DialogAction[]): ModalAction[] => actions.map((a) => ({ label: a.label, variant: a.variant, onClick: () => { setDlg(null); a.fn?.(); } }));
   const openModal = useCallback((title: string, body: ReactNode, actions: DialogAction[], wide?: boolean) => {
@@ -47,7 +49,7 @@ export function useWizardUi() {
 
   const node: ReactNode = (
     <>
-      {menu ? <DropdownMenu anchor={menu.anchor} items={menu.items} current={menu.current} fit={menu.fit} onPick={menu.onPick} onClose={() => setMenu(null)} /> : null}
+      {menu ? <DropdownMenu key={menu.id} anchor={menu.anchor} items={menu.items} current={menu.current} fit={menu.fit} search={menu.search} empty={menu.empty} right={menu.right} onPick={menu.onPick} onClose={() => setMenu(null)} /> : null}
       {dlg?.kind === 'modal' ? <Modal title={dlg.title} wide={dlg.wide} actions={dlg.actions} onClose={closeDialog}>{dlg.body}</Modal> : null}
       {dlg?.kind === 'success' ? <SuccessModal title={dlg.title} actions={dlg.actions} onClose={closeDialog}>{dlg.body}</SuccessModal> : null}
     </>

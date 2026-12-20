@@ -16,6 +16,8 @@ import { routeShell, menuActive } from './shell';
 /* Shell state kept while the app runs (prototype `S.menuOpen`, `S.collapsed`): which menu group is open and whether the side menu is collapsed. */
 const shell = { open: null as Record<string, boolean> | null, collapsed: null as boolean | null };
 const go = (h: string) => { window.location.hash = `#${h}`; };
+/** Where "My Profile" was opened from (prototype `S.bkFrom`): its back button returns there. */
+export const myProfileOrigin = { from: null as string | null };
 
 export interface PageFrameProps {
   /** Prototype route (`leads`, `sa/tracker`, `create/info` …): sets the side menu and the page title. */
@@ -24,6 +26,8 @@ export interface PageFrameProps {
   menuCollapsed?: boolean;
   /** Replaces the route's page title. */
   title?: string;
+  /** Replaces the route's page title icon (`vx:` / `tc:` name). */
+  icon?: string;
   /** Status-bar toolbar after the title (`PAGE_TB`): program chip, page chips, dashboard toggle. */
   toolbar?: ReactNode;
   /** Page came from the Tracker (profile pages keep the Tracker active in the menu). */
@@ -37,8 +41,9 @@ export interface PageFrameProps {
 }
 
 /** The CRM shell for one route: SideMenu + StatusBar + `<main id="page">`. Every page template sits inside it. */
-export function PageFrame({ route, menuCollapsed, title, toolbar, from, noStatusBar, saLocked, children }: PageFrameProps) {
+export function PageFrame({ route, menuCollapsed, title, icon, toolbar, from, noStatusBar, saLocked, children }: PageFrameProps) {
   const s = { ...routeShell(route, { collapsed: menuCollapsed, from, title }) };
+  if (icon) s.page = { ...s.page, icon };
   const slots = useShellSlots();
   /* open withdrawal requests: the app's live list (accepted / rejected ones leave it), else the sample data */
   const wdAll = slots.withdrawals ?? NOTIFICATION_WITHDRAWALS;
@@ -114,7 +119,11 @@ export function PageFrame({ route, menuCollapsed, title, toolbar, from, noStatus
         <div onClick={(e) => e.stopPropagation()}>
           <UserMenu organizations={ORGS} current={org} sound={slots.sound ?? true} style={{ left: acc.left, bottom: acc.bottom, top: 'auto' }}
             onOrganization={(i) => { setAcc(null); if (i !== org) { setOrg(i); setMsg(`Switched to ${ORGS[i].name} ${ORGS[i].country}`); } }}
-            onAction={(a) => { setAcc(null); setMsg(`${a} — not part of this flow`); }}
+            onAction={(a) => {
+              setAcc(null);
+              if (a === 'My Profile') { if (route !== 'my-profile') myProfileOrigin.from = window.location.hash || null; go('my-profile'); return; }
+              setMsg(`${a} — not part of this flow`);
+            }}
             onSound={(v) => slots.onSound?.(v)} />
         </div>
       ) : null}

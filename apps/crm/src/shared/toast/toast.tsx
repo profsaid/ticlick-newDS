@@ -12,10 +12,12 @@ export function toast(message: string, undo?: () => void) { cur = { id: ++seq, m
 const close = (id: number) => { if (cur?.id === id) { cur = null; emit(); } };
 
 /** The prototype's `bigToast(…, {danger})` for deletes: "<Name> deleted" with Undo. */
-let big: { id: number; message: string; undo?: () => void } | null = null;
-export function deletedToast(name: string, undo?: () => void) { big = { id: ++seq, message: `${(name || 'Row').replace(/^./, (m) => m.toUpperCase())} deleted`, undo }; emit(); }
+let big: { id: number; message: string; undo?: () => void; variant: 'success' | 'danger' } | null = null;
+export function deletedToast(name: string, undo?: () => void) { big = { id: ++seq, message: `${(name || 'Row').replace(/^./, (m) => m.toUpperCase())} deleted`, undo, variant: 'danger' }; emit(); }
 /** The prototype's `undoToast("… removed")`: the same red big toast with a free message ("Installment 2 removed"). */
-export function removedToast(message: string, undo?: () => void) { big = { id: ++seq, message, undo }; emit(); }
+export function removedToast(message: string, undo?: () => void) { big = { id: ++seq, message, undo, variant: 'danger' }; emit(); }
+/** The prototype's `bigToast(message, undo)` without `danger`: the same card with the green tick ("… is now the default account"). */
+export function bigToast(message: string, undo?: () => void) { big = { id: ++seq, message, undo, variant: 'success' }; emit(); }
 const closeBig = (id: number) => { if (big?.id === id) { big = null; emit(); } };
 
 /** Mounted once by the app providers. */
@@ -25,7 +27,7 @@ export function ToastHost() {
   return (
     <>
       {t ? <Toast key={t.id} message={t.message} open autoClose onUndo={t.undo ? () => { t.undo?.(); close(t.id); } : undefined} onClose={() => close(t.id)} /> : null}
-      {b ? <BigToast key={b.id} variant="danger" message={b.message} onUndo={b.undo ? () => { b.undo?.(); closeBig(b.id); } : undefined} onClose={() => closeBig(b.id)} /> : null}
+      {b ? <BigToast key={b.id} variant={b.variant} message={b.message} onUndo={b.undo ? () => { b.undo?.(); closeBig(b.id); } : undefined} onClose={() => closeBig(b.id)} /> : null}
     </>
   );
 }

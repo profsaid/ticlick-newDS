@@ -1,11 +1,12 @@
 // Page `Settings` — one component per state; ../routes.ts says which one each route renders.
-import { useState } from 'react';
 import { SettingsPage } from '@/components/templates/SettingsPage';
 import { Tabs } from '@/components/molecules/Tabs';
 import { Card } from '@/components/molecules/Card';
 import { EmptyState } from '@/components/molecules/EmptyState';
 import { Button } from '@/components/atoms/Button';
 import { toast } from '@crm/shared/toast/toast';
+import { useRememberedTab } from '@crm/shared/tabs/rememberedTab';
+import { BankInfoPanel } from '@crm/shared/bank-info/BankInfoPanel';
 
 const TABS = ['Organization Info', 'Billing & Subscription', 'Integration', 'Organizations', 'Preferences', 'Brand Theme', 'Bank Info'].map((label) => ({ label }));
 const InfoCard = ({ title, fields }: { title: string; fields: Array<[string, string]> }) => (
@@ -45,17 +46,19 @@ const Pre = () => (
     <Button variant="white" className="ml-auto !rounded-xl" onClick={() => toast('Edit Organization Profile — not part of this flow')}>Edit Organization Profile</Button>
   </div>
 );
-const Page = ({ tab: first }: { tab: string }) => {
-  const [tab, setTab] = useState(first);
-  const body = tab === 'Organization Info' ? <Org /> : tab === 'Integration' ? <Integration /> : tab === 'Brand Theme' ? <BrandLink /> : <Empty tab={tab} />;
+const Page = ({ tab: first, remember }: { tab: string; remember?: boolean }) => {
+  const [tab, setTab] = useRememberedTab('settings', TABS.map((t) => t.label), first, remember);
+  const body = tab === 'Organization Info' ? <Org /> : tab === 'Integration' ? <Integration /> : tab === 'Brand Theme' ? <BrandLink /> : tab === 'Bank Info' ? <BankInfoPanel owner="org" /> : <Empty tab={tab} />;
   return <SettingsPage pre={<Pre />} tabs={<Tabs tabs={TABS} value={tab} onChange={setTab} autoIcons={false} />}>{body}</SettingsPage>;
 };
 
 /** `#settings` — `pgSettings`, Organization Info tab. */
-export const OrganizationInfo = () => <Page tab="Organization Info" />;
+export const OrganizationInfo = () => <Page tab="Organization Info" remember />;
 /** Integration tab. */
 export const Integration_ = () => <Page tab="Integration" />;
 /** Brand Theme tab (link to `#brand-theme`). */
 export const BrandThemeTab = () => <Page tab="Brand Theme" />;
 /** A section that is not designed yet (Preferences). */
 export const NotDesigned = () => <Page tab="Preferences" />;
+/** Bank Info tab: bank accounts and E-Wallets of the organization (review states: `?bank=empty|error|view|noaccess|full` before the `#`). */
+export const BankInfo = () => <Page tab="Bank Info" />;

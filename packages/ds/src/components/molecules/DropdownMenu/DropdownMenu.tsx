@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import type { CSSProperties, KeyboardEvent } from 'react';
+import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { clsx } from 'clsx';
 import { Icon } from '@/components/atoms/Icon';
@@ -11,6 +11,10 @@ export interface DropdownOption {
   label: string;
   /** Registry icon shown before the label (18 px), e.g. `v:edit`. */
   icon?: string;
+  /** Own graphic before the label instead of `icon` (a country flag). */
+  svg?: ReactNode;
+  /** Helper line under the label (`ddm-2`, e.g. the currency's name). The search also matches it. */
+  sub?: string;
   /** Green "tick" pill after the label (the "Enrolled" mark). */
   badge?: string;
   /** Red text (`danger`). */
@@ -58,6 +62,8 @@ export interface DropdownMenuProps {
 
 const isGroup = (x: DropdownItem): x is DropdownGroup => typeof x !== 'string' && 'group' in x && x.group !== undefined;
 const labelOf = (x: DropdownItem) => (typeof x === 'string' ? x : (x as DropdownOption).label);
+/** What the search matches: the label and the helper line. */
+const textOf = (x: DropdownItem) => (typeof x === 'string' ? x : `${(x as DropdownOption).label} ${(x as DropdownOption).sub ?? ''}`);
 
 /** Prototype `openMenu()` — `.popover.ddm`: optional search (fixed), scrolling list (T-005), groups, tick, danger and disabled rows. */
 export function DropdownMenu({ items, onPick, current, search, field, fit, right, anchor, open = true, onClose, autoFocus, defaultQuery, className, 'data-v1': dataV1 }: DropdownMenuProps) {
@@ -70,7 +76,7 @@ export function DropdownMenu({ items, onPick, current, search, field, fit, right
 
   const visible = useMemo(() => {
     const t = q.toLowerCase();
-    const rows = items.map((it, i) => ({ it, i, hide: !isGroup(it) && !labelOf(it).toLowerCase().includes(t) }));
+    const rows = items.map((it, i) => ({ it, i, hide: !isGroup(it) && !textOf(it).toLowerCase().includes(t) }));
     return rows.map((r, n) => {
       if (!isGroup(r.it)) return r;
       let v = false;
@@ -144,13 +150,15 @@ export function DropdownMenu({ items, onPick, current, search, field, fit, right
               type="button"
               role="menuitem"
               data-i={i}
-              className={clsx(on && 'on', o.danger && 'danger', o.disabled && 'dis', marked === i && 'hi')}
+              className={clsx(on && 'on', o.danger && 'danger', o.disabled && 'dis', o.sub && 'ddm-2', marked === i && 'hi')}
               {...(o.disabled ? { 'aria-disabled': true, 'data-tip': o.tip } : null)}
               {...(o.help ? { 'data-h': o.help } : null)}
               onClick={() => pick(it, i)}
             >
-              {o.icon ? <Icon name={o.icon} size={18} /> : null}
-              <span className="flex-1 truncate">{o.label}</span>
+              {o.svg ?? (o.icon ? <Icon name={o.icon} size={18} /> : null)}
+              {o.sub
+                ? <span className="flex-1 min-w-0 flex flex-col gap-0.5"><span className="truncate font-medium">{o.label}</span><span className="truncate text-xs text-grey-600 font-normal">{o.sub}</span></span>
+                : <span className="flex-1 truncate">{o.label}</span>}
               {o.badge ? (
                 <span className="pill !h-6 !px-2 !text-[11px] bg-green-100 text-green-700 shrink-0 inline-flex items-center gap-1">
                   <Icon name="v:tickCircle" size={12} color="var(--c-green-500)" />{o.badge}

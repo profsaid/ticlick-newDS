@@ -60,9 +60,10 @@
 {
 "k": "who",
 "name": "Travel Gates",
-"sub": "",
+"sub": "Partner",
 "w": "32px",
-"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0",
+"open": "partner/travel-gates"
 },
 {
 "k": "txt",
@@ -90,13 +91,16 @@
 {
 "k": "acts",
 "a": [
+"eye",
 "edit",
 "trash"
 ],
 "act": [
+"open",
 "toast",
 "toast"
-]
+],
+"open": "partner/travel-gates"
 }
 ]
 },
@@ -107,9 +111,10 @@
 {
 "k": "who",
 "name": "Microsoft",
-"sub": "",
+"sub": "Partner",
 "w": "32px",
-"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0",
+"open": "partner/microsoft"
 },
 {
 "k": "txt",
@@ -137,18 +142,72 @@
 {
 "k": "acts",
 "a": [
+"eye",
 "edit",
 "trash"
 ],
 "act": [
+"open",
 "toast",
 "toast"
+],
+"open": "partner/microsoft"
+}
 ]
+},
+{
+"id": "np_PartnerEmailPhoneNumberLeadsStatusAddedDateActio-2",
+"cls": "",
+"cells": [
+{
+"k": "who",
+"name": "Nile Edu",
+"sub": "Sub-agent",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0",
+"open": "partner/nile-edu"
+},
+{
+"k": "txt",
+"t": "nile@partner.example",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "txt",
+"t": "0"
+},
+{
+"k": "pill",
+"t": "Active",
+"cls": "pill bg-green-100 text-green-500"
+},
+{
+"k": "txt",
+"t": "Dec 02, 2026",
+"cls": "cell"
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"edit",
+"trash"
+],
+"act": [
+"open",
+"toast",
+"toast"
+],
+"open": "partner/nile-edu"
 }
 ]
 }
 ],
-"pager": "Showing 1-2 of 2 25 per page 1",
+"pager": "Showing 1-3 of 3 25 per page 1",
 "btns": [
 "Add Partner"
 ],
@@ -158,7 +217,7 @@
 "on": false
 },
 {
-"t": "Partners 2",
+"t": "Partners 3",
 "on": true
 },
 {

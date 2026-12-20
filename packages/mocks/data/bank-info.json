@@ -1,0 +1,134 @@
+{
+ "accounts": {
+  "org": [
+   {
+    "id": "BK1",
+    "cc": "EG",
+    "bank": "National Bank of Egypt",
+    "ben": "Fawry",
+    "cur": "EGP",
+    "acc": "000263180002",
+    "nat": "EG380019000500000000263180002",
+    "swift": "NBEGEGCX",
+    "tax": "",
+    "a1": "1187 Corniche El Nil",
+    "city": "Cairo",
+    "state": "Cairo",
+    "zip": "11221",
+    "label": "National Bank of Egypt – EGP",
+    "def": true,
+    "portal": true
+   },
+   {
+    "id": "BK2",
+    "cc": "AR",
+    "bank": "Banco Galicia",
+    "ben": "Fawry Argentina",
+    "cur": "USD",
+    "acc": "",
+    "nat": "2850590940090418135201",
+    "alias": "EMPRESA.GALICIA.USD",
+    "tax": "30700000008",
+    "swift": "",
+    "city": "Buenos Aires",
+    "label": "Banco Galicia – USD",
+    "portal": true
+   },
+   {
+    "id": "BK3",
+    "cc": "US",
+    "bank": "First Sample Bank",
+    "ben": "Fawry LLC",
+    "cur": "USD",
+    "acc": "4009750-2 171-5",
+    "nat": "123456780",
+    "swift": "",
+    "tax": "",
+    "a1": "200 Sample Street",
+    "city": "New York",
+    "state": "NY",
+    "zip": "10001",
+    "label": "First Sample Bank – USD",
+    "portal": false
+   }
+  ],
+  "me": [
+   {
+    "id": "BK21",
+    "cc": "EG",
+    "bank": "Banque Misr",
+    "ben": "Saeed Gamal",
+    "cur": "EGP",
+    "acc": "000123456789",
+    "nat": "EG800002000156789012345180002",
+    "swift": "",
+    "city": "Mansoura",
+    "label": "Banque Misr – EGP",
+    "def": true
+   }
+  ],
+  "travel-gates": [
+   {
+    "id": "BK31",
+    "cc": "AR",
+    "bank": "Banco Galicia",
+    "ben": "Travel Gates",
+    "cur": "ARS",
+    "acc": "",
+    "nat": "2850590940090418135201",
+    "alias": "EMPRESA.GALICIA.USD",
+    "tax": "20123456786",
+    "swift": "",
+    "city": "Buenos Aires",
+    "label": "Banco Galicia – ARS",
+    "def": true
+   }
+  ],
+  "microsoft": [],
+  "nile-edu": [
+   {
+    "id": "BK41",
+    "cc": "US",
+    "bank": "First Sample Bank",
+    "ben": "Nile Edu",
+    "cur": "USD",
+    "acc": "4009750-2 171-5",
+    "nat": "123456780",
+    "swift": "",
+    "city": "New York",
+    "state": "NY",
+    "label": "First Sample Bank – USD",
+    "def": true
+   }
+  ]
+ },
+ "wallets": {
+  "org": [
+   {
+    "id": "WL1",
+    "w": 1,
+    "wname": "Fawra",
+    "rec": "Fawry",
+    "num": "01000000000",
+    "logo": "",
+    "logoN": "",
+    "def": true,
+    "portal": true
+   },
+   {
+    "id": "WL2",
+    "w": 1,
+    "wname": "Sample Wallet",
+    "rec": "Fawry Egypt",
+    "num": "FWR-20456",
+    "logo": "",
+    "logoN": "",
+    "portal": false
+   }
+  ],
+  "me": [],
+  "travel-gates": [],
+  "microsoft": [],
+  "nile-edu": []
+ }
+}

@@ -9,6 +9,7 @@ import all_participants from '../data/all-participants.json';
 import all_placements from '../data/all-placements.json';
 import announcements from '../data/announcements.json';
 import applications from '../data/applications.json';
+import bank_info from '../data/bank-info.json';
 import commissions from '../data/commissions.json';
 import dashboard__employee from '../data/dashboard__employee.json';
 import documents from '../data/documents.json';
@@ -53,6 +54,7 @@ export const RESOURCES = {
   'all-placements': all_placements,
   'announcements': announcements,
   'applications': applications,
+  'bank-info': bank_info,
   'commissions': commissions,
   'dashboard__employee': dashboard__employee,
   'documents': documents,

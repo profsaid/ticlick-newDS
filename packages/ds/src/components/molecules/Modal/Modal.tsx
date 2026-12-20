@@ -5,6 +5,7 @@ import { clsx } from 'clsx';
 import { Button } from '@/components/atoms/Button';
 import type { ButtonVariant } from '@/components/atoms/Button';
 import { IconButton } from '@/components/atoms/IconButton';
+import { Spinner } from '@/components/atoms/Spinner';
 
 /** A footer button. `danger` = the primary button turned red (`btn-p !bg-red-600 hover:!bg-red-800`). Default `white` (the prototype's default `btn-w`). */
 export interface ModalAction {
@@ -12,6 +13,8 @@ export interface ModalAction {
   variant?: ButtonVariant | 'danger';
   onClick?: () => void;
   disabled?: boolean;
+  /** Shows a spinner and this text instead of the label while the action is saving (`Saving…`); the button is locked. */
+  busy?: string;
   /** Counts as a save for `popupGate` (the side profile / drawers it hid stay closed). Default: every button but Cancel / Close. */
   saves?: boolean;
 }
@@ -25,9 +28,9 @@ export function ModalButton({ action, className, size = '48' }: { action: ModalA
       size={size}
       className={clsx(danger && '!bg-red-600 hover:!bg-red-800', className)}
       onClick={action.onClick}
-      disabled={action.disabled}
+      disabled={action.disabled || !!action.busy}
     >
-      {action.label}
+      {action.busy ? <><Spinner />{action.busy}</> : action.label}
     </Button>
   );
 }

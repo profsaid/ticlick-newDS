@@ -14,7 +14,7 @@ export type MenuEntry = readonly ['L', string, string, string] | readonly ['G', 
 export const MENU: readonly MenuEntry[] = [
   ['L', 'dashboard', 'Dashboard', 'tc-dashboard'], ['L', 'leads', 'Leads', 'tc-leads'], ['G', 'programs'], ['G', 'ce'], ['G', 'sa'], ['G', 'schools'], ['G', 'plc'],
   ['L', 'reminders', 'Reminders', 'tc-reminder'], ['L', 'tasks', 'Tasks', 'taskSquare'], ['L', 'universities', 'Local Universities', 'tc-graduate'], ['L', 'announcements', 'Announcements', 'tc-broadcast'],
-  ['L', 'system-users', 'System Users', 'personalcard'], ['L', 'accounting', 'Accounting', 'math'], ['L', 'commissions', 'Commissions', 'tc-commission'], ['G', 'setup'], ['L', 'settings', 'Settings', 'setting'], ['L', 'knowledge-center', 'Knowledge Center', 'tc-knowledge-center'],
+  ['L', 'system-users', 'System Users', 'personalcard'], ['L', 'accounting', 'Accounting', 'math'], ['L', 'commissions', 'Commissions', 'tc-commission'], ['G', 'setup'], ['L', 'knowledge-center', 'Knowledge Center', 'tc-knowledge-center'], ['L', 'settings', 'Settings', 'setting'],
 ];
 
 export interface MenuGroup {

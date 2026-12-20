@@ -39,39 +39,34 @@ const TABS: Array<{ view: Exclude<TrackerView, 'Active'>; tone: 'is-g' | 'is-r';
 /**
  * CE Tracker tab row (prototype `paxPage` `.tabrow` + `pstTabs`, 13 Dec): the stage tabs (Active participants), a divider,
  * then Completed (green) · Exited (red) as underline tabs with an icon, in their own colour. Exited carries a red count of pending withdrawal requests;
- * when it is chosen, Pending (orange) | Confirmed sit in their own row under the tabs (16 Dec), after "Show".
+ * when it is chosen, Pending (orange) | Confirmed sub-tabs sit right after it, like Follow-ups Unresolved | Resolved.
  */
 export function TrackerStatusTabs({ stages, stage, view = 'Active', counts = {}, pending = 0, pendingOn = false, onStageChange, onViewChange, onPendingChange, className, ...rest }: TrackerStatusTabsProps) {
   const tabs: TabItem[] = stages.map((s) => ({ label: s.stage, count: s.count }));
   const key = (v: boolean) => (e: KeyboardEvent<HTMLSpanElement>) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPendingChange?.(v); } };
-  const subs = view === 'Exited' ? (
-    /* 16 Dec (prototype `moveSubs`): Pending | Confirmed sit in their own row under the tabs, after "Show" */
-    <div className="px-4 pt-3 flex items-center gap-2 text-sm text-grey-600 sub-row">
-      <span>Show</span>
-      <span className="fu-chips" style={{ marginLeft: 0 }}>
-        {([[true, 'Pending', pending, 'is-o'], [false, 'Confirmed', counts.Exited ?? 0, '']] as const).map(([v, l, n, x]) => (
-          <span key={l} role="button" tabIndex={0} aria-pressed={v === pendingOn} className={clsx('fu-chip', x, v === pendingOn && 'on')} onClick={() => onPendingChange?.(v)} onKeyDown={key(v)}>
-            {l}<span className="text-xs pst-sn">{n}</span>
-          </span>
-        ))}
-      </span>
-    </div>
-  ) : null;
   return (
-    <>
     <Tabs tabs={tabs} value={view === 'Active' ? stage : undefined} onChange={onStageChange} autoIcons={false} className={clsx(className)} {...rest}>
       <span className="pst-div" aria-hidden="true" />
       {TABS.map((c) => (
-        <button key={c.view} type="button" role="tab" aria-selected={view === c.view} data-tico="0" className={clsx('pst-tab', c.tone, view === c.view && 'on')} onClick={() => onViewChange?.(c.view)}>
-          <Icon name={c.icon} size={18} color="currentColor" />
-          <span>{c.view}</span>
-          <span className="tab-n">{counts[c.view] ?? 0}</span>
-          {c.view === 'Exited' && pending ? <span className="pst-q" data-tip={`${pending} pending withdrawal request${pending > 1 ? 's' : ''}`} aria-label={`${pending} pending`}>{pending}</span> : null}
-        </button>
+        <span key={c.view} style={{ display: 'contents' }}>
+          <button type="button" role="tab" aria-selected={view === c.view} data-tico="0" className={clsx('pst-tab', c.tone, view === c.view && 'on')} onClick={() => onViewChange?.(c.view)}>
+            <Icon name={c.icon} size={18} color="currentColor" />
+            <span>{c.view}</span>
+            <span className="tab-n">{counts[c.view] ?? 0}</span>
+            {c.view === 'Exited' && pending ? <span className="pst-q" data-tip={`${pending} pending withdrawal request${pending > 1 ? 's' : ''}`} aria-label={`${pending} pending`}>{pending}</span> : null}
+          </button>
+          {c.view === 'Exited' && view === 'Exited' ? (
+            <span className="fu-chips pst-subs">
+              <span className="w-px h-6 bg-primary-200 mr-1" />
+              {([[true, 'Pending', pending, 'is-o'], [false, 'Confirmed', counts.Exited ?? 0, '']] as const).map(([v, l, n, x]) => (
+                <span key={l} role="button" tabIndex={0} aria-pressed={v === pendingOn} className={clsx('fu-chip', x, v === pendingOn && 'on')} onClick={() => onPendingChange?.(v)} onKeyDown={key(v)}>
+                  {l}<span className="text-xs pst-sn">{n}</span>
+                </span>
+              ))}
+            </span>
+          ) : null}
+        </span>
       ))}
     </Tabs>
-    {subs}
-    </>
   );
-
 }

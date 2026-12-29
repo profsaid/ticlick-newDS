@@ -139,7 +139,8 @@ function LeadPage({ id, rec }: { id: string; rec: LeadProfileRec }) {
   const sc = rec.c.screening;
   const appts = sc?.interview ? [{
     id: 'scr', day: String(new Date(`${sc.date}T00:00`).getDate()), month: new Date(`${sc.date}T00:00`).toLocaleString('en', { month: 'short' }), title: sc.interview.title, time: `${sc.interview.time} · ${sc.interview.tz}`,
-    who: sc.interview.who ? { name: sc.interview.who, email: '' } : undefined, location: (sc.interview.type === 'Online' ? 'meet' : 'place') as 'meet' | 'place', locationText: sc.interview.platform ?? sc.interview.type,
+    who: sc.interview.who ? { name: sc.interview.who, email: '' } : undefined, location: (sc.interview.type === 'Online' ? 'meet' : 'place') as 'meet' | 'place', locationText: sc.interview.type === 'Online' ? (sc.interview.link ? sc.interview.platform ?? 'Online' : `${sc.interview.platform ?? 'Online'} · Link not added yet`)
+      : ([(sc.interview as { country?: string }).country, (sc.interview as { city?: string }).city].filter(Boolean).join(', ') || 'Location not added yet'),
     status: 'Upcoming' as never, action: 'Reschedule' as never,
   }] : [];
   const added = useLeadAppts(id) /* Ask Tia's "Add Appointment" (prototype `lpApList`) */;

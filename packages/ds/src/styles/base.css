@@ -25,3 +25,7 @@ body:has(aside.pv-drawer[data-v1]) .overlay:not(.\!justify-end):not([style*="rel
 .vs-unl{opacity:0;transition:opacity .15s}tr:hover .vs-unl,.vs-unl:focus-visible,[data-vs-lock]:focus-within .vs-unl{opacity:1}@media (hover:none){.vs-unl{opacity:1}}
 /* the soft secondary button of "Unlock Visa Stage?" */
 .vs-unlock .mfoot>button:nth-child(2){background:var(--c-primary-100)!important;color:var(--c-primary-1000)!important;border-color:var(--c-primary-100)!important}.vs-unlock .mfoot>button:nth-child(2):hover{background:var(--c-primary-200)!important}
+
+/* 20 Dec: checkboxes in destructive choices (reject, exit, delete) are red (prototype `.ck.ck-red`; not picked up by gen-tokens) */
+.ck.ck-red:checked,.ck.ck-red:indeterminate,.modal.mdestr .ck:checked,.modal.mdestr .ck:indeterminate,[class*="has-[:checked]:bg-red-50"] .ck:checked{background-color:#E02424;border-color:#E02424}
+.ck.ck-red:focus-visible,.modal.mdestr .ck:focus-visible{outline-color:#E02424}

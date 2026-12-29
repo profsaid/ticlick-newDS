@@ -1,8 +1,11 @@
+import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { Icon } from '@/components/atoms/Icon';
 import { Switch } from '@/components/atoms/Switch';
 import { SelectButton } from '@/components/atoms/SelectButton';
+import { Checkbox } from '@/components/atoms/Checkbox';
+import { Modal } from '@/components/molecules/Modal';
 import { Card } from '@/components/molecules/Card';
 import { GeoSelect, type CitySel } from '@/components/molecules/GeoSelect';
 import { FileDropzone, type DropzoneImage } from '@/components/molecules/FileDropzone';
@@ -54,6 +57,21 @@ export interface ProgramInfoValue {
   mediaErr?: string;
   /** "This program includes" checkboxes (Exchange only). */
   inc?: { pl: boolean; visa: boolean; flight: boolean };
+  /** Ids of the placements picked for this program (Exchange only, "Placements for this program"). */
+  plc?: string[];
+}
+
+/** A placement the program can use (prototype `PL_LIST[]`). */
+export interface ProgramPlacement {
+  id: string;
+  pos: string;
+  host: string;
+  city?: string;
+  state?: string;
+  start?: string;
+  end?: string;
+  /** Other programs that already use it (the tag in the picker). */
+  usedIn?: string[];
 }
 
 export type ProgramInfoErrors = Partial<Record<'name' | 'ptype' | 'country' | 'start' | 'end' | 'amount', string>> & { plan?: PaymentPlanProps['errors']; planSum?: boolean };
@@ -69,6 +87,10 @@ export interface ProgramInfoFormProps {
   onSelect?: (field: 'ptype') => void;
   /** Files chosen or dropped in "Program Media" (Exchange) / "Program Images" (Study Abroad). */
   onFiles?: (files: File[]) => void;
+  /** Placements to pick from. When given, "This program includes" ends with "Placements for this program" (while Placements is ticked). */
+  placements?: ProgramPlacement[];
+  /** Start with the "Choose placements" dialog open (stories). */
+  choosing?: boolean;
   /** Payment plan callbacks (see PaymentPlan). */
   planHandlers?: Pick<PaymentPlanProps, 'onCount' | 'onEven' | 'onFix' | 'onAdd' | 'onDelete' | 'onField' | 'onDueClick' | 'onStageClick' | 'onUnit'>;
 }
@@ -93,8 +115,78 @@ function DateField({ label, value, error, disabled, onChange }: { label: string;
   );
 }
 
+const plSub = (p: ProgramPlacement) => [p.host, [p.city, p.state].filter(Boolean).join(', '), p.start && p.end ? `${p.start} – ${p.end}` : ''].filter(Boolean).join(' · ');
+
+/** Prototype `wizPlc` / `wizPlcOpen` (24 Dec): placements picked for the program; picked = linked, so one placement can be in several programs. */
+function ProgramPlacements({ placements, picked, choosing = false, onPick }: { placements: ProgramPlacement[]; picked: string[]; choosing?: boolean; onPick: (ids: string[]) => void }) {
+  const [sel, setSel] = useState<string[] | null>(choosing ? picked : null);
+  const [q, setQ] = useState('');
+  const chosen = picked.map((id) => placements.find((p) => p.id === id)).filter((p): p is ProgramPlacement => !!p);
+  const needle = q.trim().toLowerCase();
+  const list = placements.filter((p) => !needle || `${p.pos} ${plSub(p)} ${(p.usedIn ?? []).join(' ')}`.toLowerCase().includes(needle));
+  const close = () => setSel(null);
+  return (
+    <div className="mt-5 pt-5 border-t border-primary-100">
+      <div className="flex items-center justify-between gap-3 mb-3">
+        <div>
+          <div className="text-sm font-semibold text-grey-1000">Placements for this program{chosen.length ? <> <span className="font-normal text-grey-600">· {chosen.length}</span></> : null}</div>
+          <div className="text-xs text-grey-600 mt-0.5">Pick from the placements you already have, also those used in other programs.</div>
+        </div>
+        <button type="button" className="btn btn-w h-10 px-4 shrink-0" onClick={() => { setQ(''); setSel(picked); }}><Icon name="v:plus" size={16} strokeWidth={2} />Choose placements</button>
+      </div>
+      {chosen.length ? (
+        <div className="flex flex-col gap-2">
+          {chosen.map((p) => (
+            <div key={p.id} className="flex items-center gap-3 px-3 py-2.5 rounded-xl border border-primary-200 bg-white">
+              <span className="w-9 h-9 rounded-lg bg-primary-50 inline-flex items-center justify-center shrink-0"><Icon name="vx:building" size={18} color="var(--c-primary-1000)" /></span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-medium text-grey-1000 truncate">{p.pos}</span>
+                <span className="block text-xs text-grey-600 truncate">{plSub(p)}</span>
+              </span>
+              <button type="button" className="p-2 rounded-lg hover:bg-red-100" aria-label={`Remove ${p.pos} from this program`} onClick={() => onPick(picked.filter((x) => x !== p.id))}><Icon name="v:trash" size={18} color="var(--c-grey-800)" /></button>
+            </div>
+          ))}
+        </div>
+      ) : <div className="rounded-xl border border-dashed border-primary-200 px-4 py-5 text-center text-sm text-grey-600">No placements picked yet. You can also add them later.</div>}
+      {sel ? (
+        <Modal
+          title="Choose placements"
+          wide
+          focusIndex={0}
+          onClose={close}
+          actions={[{ label: 'Cancel', onClick: close }, { label: sel.length ? `Use ${sel.length} placement${sel.length > 1 ? 's' : ''}` : 'Use no placements', variant: 'primary', onClick: () => { onPick(sel); close(); } }]}
+        >
+          <div className="flex flex-col gap-3">
+            <div className="text-sm text-grey-700">The tag shows the program that already uses a placement. You can use it here too.</div>
+            <div className="flex items-center gap-2 h-10 rounded-xl border border-primary-200 bg-app-input px-3 focus-within:border-primary-1000">
+              <Icon name="v:search" size={16} color="var(--c-grey-800)" />
+              <input className="flex-1 min-w-0 bg-transparent border-0 p-0 text-sm focus:ring-0 outline-none" placeholder="Search by position, host or program…" aria-label="Search placements" value={q} onChange={(e) => setQ(e.target.value)} />
+            </div>
+            <div className="flex flex-col gap-2 max-h-[340px] overflow-y-auto">
+              {list.length ? list.map((p) => {
+                const on = sel.includes(p.id);
+                const used = p.usedIn ?? [];
+                return (
+                  <label key={p.id} className={clsx('flex items-center gap-3 px-3 py-2.5 rounded-xl border cursor-pointer', on ? 'border-primary-1000 bg-primary-50' : 'border-primary-200 hover:bg-primary-50')}>
+                    <Checkbox checked={on} onChange={(e) => setSel(e.target.checked ? [...sel, p.id] : sel.filter((x) => x !== p.id))} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-medium text-grey-1000 truncate">{p.pos}</span>
+                      <span className="block text-xs text-grey-600 truncate">{plSub(p)}</span>
+                    </span>
+                    {used.length ? <span className="pill !h-6 !px-2.5 !text-xs bg-primary-100 text-primary-1000 shrink-0 max-w-[190px] truncate" data-tip={`Used in ${used.join(', ')}`}>{used[0]}{used.length > 1 ? ` +${used.length - 1}` : ''}</span> : null}
+                  </label>
+                );
+              }) : <div className="py-6 text-center text-sm text-grey-500">{placements.length ? 'No placements match' : 'No placements yet. Add them from Placements or ask Tia.'}</div>}
+            </div>
+          </div>
+        </Modal>
+      ) : null}
+    </div>
+  );
+}
+
 /** Step 1 of the program wizard (`stepInfo`, `stepInfoSA`): name, description, type, location, dates, payments with installments, images and "This program includes". Body only, for the WizardFrame. */
-export function ProgramInfoForm({ module = 'exchange', value: v, errors: e = {}, onChange, onSelect, onFiles, planHandlers }: ProgramInfoFormProps) {
+export function ProgramInfoForm({ module = 'exchange', value: v, errors: e = {}, onChange, onSelect, onFiles, planHandlers, placements, choosing }: ProgramInfoFormProps) {
   const set = (patch: Partial<ProgramInfoValue>) => onChange?.(patch);
   const nameField = (
     <>
@@ -205,6 +297,7 @@ export function ProgramInfoForm({ module = 'exchange', value: v, errors: e = {},
             );
           })}
         </div>
+        {placements && inc.pl !== false ? <ProgramPlacements placements={placements} picked={v.plc ?? []} choosing={choosing} onPick={(plc) => set({ plc })} /> : null}
       </div>
     </div>
   );

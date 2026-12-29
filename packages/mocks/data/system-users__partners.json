@@ -58,12 +58,9 @@
 "cls": "",
 "cells": [
 {
-"k": "who",
-"name": "Travel Gates",
-"sub": "Partner",
-"w": "32px",
-"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0",
-"open": "partner/travel-gates"
+"k": "raw",
+"t": "TG Travel Gates Partner",
+"html": "<button type=\"button\" class=\"text-left min-w-0 max-w-full hover:underline\" data-act=\"bkPartner\" data-id=\"travel-gates\" aria-label=\"Open Travel Gates\"><div class=\"flex items-center gap-2 min-w-0\"><span class=\"w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0\">TG</span><div class=\"leading-tight min-w-0\"><div class=\"cell text-"
 },
 {
 "k": "txt",
@@ -81,7 +78,8 @@
 {
 "k": "pill",
 "t": "Active",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
 },
 {
 "k": "txt",
@@ -91,16 +89,15 @@
 {
 "k": "acts",
 "a": [
-"eye",
+"Open profile",
 "edit",
 "trash"
 ],
 "act": [
-"open",
+"bkPartner",
 "toast",
 "toast"
-],
-"open": "partner/travel-gates"
+]
 }
 ]
 },
@@ -109,12 +106,9 @@
 "cls": "",
 "cells": [
 {
-"k": "who",
-"name": "Microsoft",
-"sub": "Partner",
-"w": "32px",
-"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0",
-"open": "partner/microsoft"
+"k": "raw",
+"t": "M Microsoft Partner",
+"html": "<button type=\"button\" class=\"text-left min-w-0 max-w-full hover:underline\" data-act=\"bkPartner\" data-id=\"microsoft\" aria-label=\"Open Microsoft\"><div class=\"flex items-center gap-2 min-w-0\"><span class=\"w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0\">M</span><div class=\"leading-tight min-w-0\"><div class=\"cell text-grey-90"
 },
 {
 "k": "txt",
@@ -132,7 +126,8 @@
 {
 "k": "pill",
 "t": "Active",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
 },
 {
 "k": "txt",
@@ -142,16 +137,15 @@
 {
 "k": "acts",
 "a": [
-"eye",
+"Open profile",
 "edit",
 "trash"
 ],
 "act": [
-"open",
+"bkPartner",
 "toast",
 "toast"
-],
-"open": "partner/microsoft"
+]
 }
 ]
 },
@@ -160,12 +154,9 @@
 "cls": "",
 "cells": [
 {
-"k": "who",
-"name": "Nile Edu",
-"sub": "Sub-agent",
-"w": "32px",
-"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0",
-"open": "partner/nile-edu"
+"k": "raw",
+"t": "NE Nile Edu Sub-agent",
+"html": "<button type=\"button\" class=\"text-left min-w-0 max-w-full hover:underline\" data-act=\"bkPartner\" data-id=\"nile-edu\" aria-label=\"Open Nile Edu\"><div class=\"flex items-center gap-2 min-w-0\"><span class=\"w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0\">NE</span><div class=\"leading-tight min-w-0\"><div class=\"cell text-grey-900"
 },
 {
 "k": "txt",
@@ -183,7 +174,8 @@
 {
 "k": "pill",
 "t": "Active",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
 },
 {
 "k": "txt",
@@ -193,16 +185,15 @@
 {
 "k": "acts",
 "a": [
-"eye",
+"Open profile",
 "edit",
 "trash"
 ],
 "act": [
-"open",
+"bkPartner",
 "toast",
 "toast"
-],
-"open": "partner/nile-edu"
+]
 }
 ]
 }

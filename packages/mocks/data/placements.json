@@ -60,7 +60,7 @@
 },
 {
 "label": "Visa status",
-"w": 180,
+"w": 290,
 "sort": true,
 "dot": "",
 "ico": "tc-visa"
@@ -143,14 +143,14 @@
 "ico": "calendar"
 },
 {
-"label": "Arrival Flight",
-"w": 230,
+"label": "Destination flight",
+"w": 233,
 "sort": true,
 "dot": "",
 "ico": "tc-flight-info"
 },
 {
-"label": "Return Flight",
+"label": "Return flight",
 "w": 230,
 "sort": true,
 "dot": "",
@@ -263,9 +263,9 @@
 "copy": false
 },
 {
-"k": "muted",
-"t": "Not started",
-"cls": "text-grey-600 text-sm"
+"k": "raw",
+"t": "Not started Unlock",
+"html": "<span class=\"inline-flex items-center gap-2 max-w-full\" data-vs-lock=\"\"><span class=\"text-grey-500 shrink-0 inline-flex\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" data-ic=\"lock\" aria-hidden=\"true\"><path d=\"M6 10V8C6 4.69 7 2 12 2C17 2 18 4.69 18 8V10\" stroke-width=\"1.5\"></path><path d=\"M12 18.5C13.38 18.5 14.5 1"
 },
 {
 "k": "fc",
@@ -447,15 +447,15 @@
 "fc": "labels",
 "ty": "multi",
 "lab": "Edit Labels",
-"v": "VIP",
+"v": "Design",
 "tags": [],
 "pcls": "",
 "copy": false
 },
 {
-"k": "pill",
-"t": "Refused",
-"cls": "pill bg-red-100 text-red-600"
+"k": "raw",
+"t": "Refused 22 Dec 2026",
+"html": "<button type=\"button\" class=\"vs-go flex flex-col items-start justify-center gap-0.5 max-w-full text-left\" data-act=\"ceVisaGo\" data-id=\"PX10\" aria-label=\"Visa status: Refused, Result 22 Dec 2026. Open the visa section\"><span class=\"pill !h-5 !py-0 !leading-5 !text-xs !px-2 inline-flex items-center whitespace-nowrap bg-red-100 text-red-700\">Refused</span><span class=\"text-[11px] leading-4 text-grey-"
 },
 {
 "k": "fc",
@@ -638,15 +638,15 @@
 "fc": "labels",
 "ty": "multi",
 "lab": "Edit Labels",
-"v": "Urgent",
+"v": "VIP",
 "tags": [],
 "pcls": "",
 "copy": false
 },
 {
-"k": "muted",
-"t": "Not started",
-"cls": "text-grey-600 text-sm"
+"k": "raw",
+"t": "Not started Unlock",
+"html": "<span class=\"inline-flex items-center gap-2 max-w-full\" data-vs-lock=\"\"><span class=\"text-grey-500 shrink-0 inline-flex\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" data-ic=\"lock\" aria-hidden=\"true\"><path d=\"M6 10V8C6 4.69 7 2 12 2C17 2 18 4.69 18 8V10\" stroke-width=\"1.5\"></path><path d=\"M12 18.5C13.38 18.5 14.5 1"
 },
 {
 "k": "fc",
@@ -672,7 +672,7 @@
 },
 {
 "k": "inv",
-"tip": "Latest 3 Dec 2026 by Global Bridge",
+"tip": "Latest 24 Dec 2026 by Global Bridge",
 "t": "1 note"
 },
 {
@@ -836,9 +836,9 @@
 "copy": false
 },
 {
-"k": "muted",
-"t": "Not started",
-"cls": "text-grey-600 text-sm"
+"k": "raw",
+"t": "Not started Unlock",
+"html": "<span class=\"inline-flex items-center gap-2 max-w-full\" data-vs-lock=\"\"><span class=\"text-grey-500 shrink-0 inline-flex\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" data-ic=\"lock\" aria-hidden=\"true\"><path d=\"M6 10V8C6 4.69 7 2 12 2C17 2 18 4.69 18 8V10\" stroke-width=\"1.5\"></path><path d=\"M12 18.5C13.38 18.5 14.5 1"
 },
 {
 "k": "fc",
@@ -864,7 +864,7 @@
 },
 {
 "k": "inv",
-"tip": "Latest 4 Dec 2026 by Saad Mohamed",
+"tip": "Latest 25 Dec 2026 by Saad Mohamed",
 "t": "2 notes"
 },
 {
@@ -1033,9 +1033,9 @@
 "copy": false
 },
 {
-"k": "muted",
-"t": "Not started",
-"cls": "text-grey-600 text-sm"
+"k": "raw",
+"t": "Not started Unlock",
+"html": "<span class=\"inline-flex items-center gap-2 max-w-full\" data-vs-lock=\"\"><span class=\"text-grey-500 shrink-0 inline-flex\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" data-ic=\"lock\" aria-hidden=\"true\"><path d=\"M6 10V8C6 4.69 7 2 12 2C17 2 18 4.69 18 8V10\" stroke-width=\"1.5\"></path><path d=\"M12 18.5C13.38 18.5 14.5 1"
 },
 {
 "k": "fc",
@@ -1106,7 +1106,7 @@
 "fl": {
 "no": "TK 1040",
 "air": "Orlando International (MCO)",
-"date": "2027-05-29",
+"date": "2027-01-18",
 "time": "18:00"
 }
 },
@@ -1202,7 +1202,7 @@
 "fc": "assigned",
 "ty": "single",
 "lab": "Edit Assigned to",
-"v": "",
+"v": "SG Saeed Gamal",
 "tags": [],
 "pcls": "",
 "copy": false
@@ -1218,9 +1218,9 @@
 "copy": false
 },
 {
-"k": "muted",
-"t": "Not started",
-"cls": "text-grey-600 text-sm"
+"k": "raw",
+"t": "Not started Unlock",
+"html": "<span class=\"inline-flex items-center gap-2 max-w-full\" data-vs-lock=\"\"><span class=\"text-grey-500 shrink-0 inline-flex\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" data-ic=\"lock\" aria-hidden=\"true\"><path d=\"M6 10V8C6 4.69 7 2 12 2C17 2 18 4.69 18 8V10\" stroke-width=\"1.5\"></path><path d=\"M12 18.5C13.38 18.5 14.5 1"
 },
 {
 "k": "fc",
@@ -1246,7 +1246,7 @@
 },
 {
 "k": "inv",
-"tip": "Latest 6 Dec 2026 by Travel Gates",
+"tip": "Latest 27 Dec 2026 by Travel Gates",
 "t": "1 note"
 },
 {
@@ -1409,9 +1409,9 @@
 "copy": false
 },
 {
-"k": "pill",
-"t": "Approved",
-"cls": "pill bg-green-100 text-green-500"
+"k": "raw",
+"t": "No interview yet Unlocked · 22 Dec 2026",
+"html": "<button type=\"button\" class=\"vs-go flex flex-col items-start justify-center gap-0.5 max-w-full text-left\" data-act=\"ceVisaGo\" data-id=\"PX60\" aria-label=\"Visa status: No interview yet, Unlocked 22 Dec 2026. Open the visa section\"><span class=\"pill !h-5 !py-0 !leading-5 !text-xs !px-2 inline-flex items-center whitespace-nowrap bg-grey-100 text-grey-700\">No interview yet</span><span class=\"text-[11px"
 },
 {
 "k": "fc",
@@ -1607,9 +1607,9 @@
 "copy": false
 },
 {
-"k": "muted",
-"t": "Not started",
-"cls": "text-grey-600 text-sm"
+"k": "raw",
+"t": "Not started Unlock",
+"html": "<span class=\"inline-flex items-center gap-2 max-w-full\" data-vs-lock=\"\"><span class=\"text-grey-500 shrink-0 inline-flex\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" data-ic=\"lock\" aria-hidden=\"true\"><path d=\"M6 10V8C6 4.69 7 2 12 2C17 2 18 4.69 18 8V10\" stroke-width=\"1.5\"></path><path d=\"M12 18.5C13.38 18.5 14.5 1"
 },
 {
 "k": "fc",
@@ -1635,7 +1635,7 @@
 },
 {
 "k": "inv",
-"tip": "Latest 8 Dec 2026 by Ehab Mutaweaa",
+"tip": "Latest 29 Dec 2026 by Ehab Mutaweaa",
 "t": "2 notes"
 },
 {
@@ -1798,9 +1798,9 @@
 "copy": false
 },
 {
-"k": "muted",
-"t": "Not started",
-"cls": "text-grey-600 text-sm"
+"k": "raw",
+"t": "Not started Unlock",
+"html": "<span class=\"inline-flex items-center gap-2 max-w-full\" data-vs-lock=\"\"><span class=\"text-grey-500 shrink-0 inline-flex\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" data-ic=\"lock\" aria-hidden=\"true\"><path d=\"M6 10V8C6 4.69 7 2 12 2C17 2 18 4.69 18 8V10\" stroke-width=\"1.5\"></path><path d=\"M12 18.5C13.38 18.5 14.5 1"
 },
 {
 "k": "fc",
@@ -1826,7 +1826,7 @@
 },
 {
 "k": "inv",
-"tip": "Latest 1 Dec 2026 by Elif Campus German",
+"tip": "Latest 22 Dec 2026 by Elif Campus German",
 "t": "1 note"
 },
 {
@@ -1983,9 +1983,9 @@
 "copy": false
 },
 {
-"k": "muted",
-"t": "Not started",
-"cls": "text-grey-600 text-sm"
+"k": "raw",
+"t": "Not started Unlock",
+"html": "<span class=\"inline-flex items-center gap-2 max-w-full\" data-vs-lock=\"\"><span class=\"text-grey-500 shrink-0 inline-flex\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" data-ic=\"lock\" aria-hidden=\"true\"><path d=\"M6 10V8C6 4.69 7 2 12 2C17 2 18 4.69 18 8V10\" stroke-width=\"1.5\"></path><path d=\"M12 18.5C13.38 18.5 14.5 1"
 },
 {
 "k": "fc",
@@ -2174,15 +2174,15 @@
 "fc": "labels",
 "ty": "multi",
 "lab": "Edit Labels",
-"v": "VIP",
+"v": "Returning",
 "tags": [],
 "pcls": "",
 "copy": false
 },
 {
-"k": "muted",
-"t": "Not started",
-"cls": "text-grey-600 text-sm"
+"k": "raw",
+"t": "Not started Unlock",
+"html": "<span class=\"inline-flex items-center gap-2 max-w-full\" data-vs-lock=\"\"><span class=\"text-grey-500 shrink-0 inline-flex\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" data-ic=\"lock\" aria-hidden=\"true\"><path d=\"M6 10V8C6 4.69 7 2 12 2C17 2 18 4.69 18 8V10\" stroke-width=\"1.5\"></path><path d=\"M12 18.5C13.38 18.5 14.5 1"
 },
 {
 "k": "fc",
@@ -2356,7 +2356,7 @@
 "fc": "assigned",
 "ty": "single",
 "lab": "Edit Assigned to",
-"v": "AA Aya Alaa",
+"v": "SG Saeed Gamal",
 "tags": [],
 "pcls": "",
 "copy": false
@@ -2366,15 +2366,15 @@
 "fc": "labels",
 "ty": "multi",
 "lab": "Edit Labels",
-"v": "Urgent",
+"v": "Docs missing",
 "tags": [],
 "pcls": "",
 "copy": false
 },
 {
-"k": "pill",
-"t": "Scheduled",
-"cls": "pill bg-secondary-100 text-secondary-1100"
+"k": "raw",
+"t": "Visa received 21 Nov 2026",
+"html": "<button type=\"button\" class=\"vs-go flex flex-col items-start justify-center gap-0.5 max-w-full text-left\" data-act=\"ceVisaGo\" data-id=\"PX110\" aria-label=\"Visa status: Visa received, Received 21 Nov 2026. Open the visa section\"><span class=\"pill !h-5 !py-0 !leading-5 !text-xs !px-2 inline-flex items-center whitespace-nowrap bg-green-100 text-green-800\">Visa received</span><span class=\"text-[11px] l"
 },
 {
 "k": "fc",
@@ -2400,7 +2400,7 @@
 },
 {
 "k": "inv",
-"tip": "Latest 7 Dec 2026 by CIEE",
+"tip": "Latest 28 Dec 2026 by CIEE",
 "t": "1 note"
 },
 {
@@ -2563,9 +2563,9 @@
 "copy": false
 },
 {
-"k": "muted",
-"t": "Not started",
-"cls": "text-grey-600 text-sm"
+"k": "raw",
+"t": "Not started Unlock",
+"html": "<span class=\"inline-flex items-center gap-2 max-w-full\" data-vs-lock=\"\"><span class=\"text-grey-500 shrink-0 inline-flex\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" data-ic=\"lock\" aria-hidden=\"true\"><path d=\"M6 10V8C6 4.69 7 2 12 2C17 2 18 4.69 18 8V10\" stroke-width=\"1.5\"></path><path d=\"M12 18.5C13.38 18.5 14.5 1"
 },
 {
 "k": "fc",
@@ -2591,7 +2591,7 @@
 },
 {
 "k": "inv",
-"tip": "Latest 8 Dec 2026 by Ehab Mutaweaa",
+"tip": "Latest 29 Dec 2026 by Ehab Mutaweaa",
 "t": "2 notes"
 },
 {
@@ -2747,15 +2747,15 @@
 "fc": "labels",
 "ty": "multi",
 "lab": "Edit Labels",
-"v": "Returning",
+"v": "VIP",
 "tags": [],
 "pcls": "",
 "copy": false
 },
 {
-"k": "muted",
-"t": "Not started",
-"cls": "text-grey-600 text-sm"
+"k": "raw",
+"t": "Not started Unlock",
+"html": "<span class=\"inline-flex items-center gap-2 max-w-full\" data-vs-lock=\"\"><span class=\"text-grey-500 shrink-0 inline-flex\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" data-ic=\"lock\" aria-hidden=\"true\"><path d=\"M6 10V8C6 4.69 7 2 12 2C17 2 18 4.69 18 8V10\" stroke-width=\"1.5\"></path><path d=\"M12 18.5C13.38 18.5 14.5 1"
 },
 {
 "k": "fc",
@@ -2938,15 +2938,15 @@
 "fc": "labels",
 "ty": "multi",
 "lab": "Edit Labels",
-"v": "Docs missing",
+"v": "Urgent",
 "tags": [],
 "pcls": "",
 "copy": false
 },
 {
-"k": "muted",
-"t": "Not started",
-"cls": "text-grey-600 text-sm"
+"k": "raw",
+"t": "Not started Unlock",
+"html": "<span class=\"inline-flex items-center gap-2 max-w-full\" data-vs-lock=\"\"><span class=\"text-grey-500 shrink-0 inline-flex\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" data-ic=\"lock\" aria-hidden=\"true\"><path d=\"M6 10V8C6 4.69 7 2 12 2C17 2 18 4.69 18 8V10\" stroke-width=\"1.5\"></path><path d=\"M12 18.5C13.38 18.5 14.5 1"
 },
 {
 "k": "fc",
@@ -2972,7 +2972,7 @@
 },
 {
 "k": "inv",
-"tip": "Latest 2 Dec 2026 by Global Bridge",
+"tip": "Latest 23 Dec 2026 by Global Bridge",
 "t": "1 note"
 },
 {
@@ -3136,9 +3136,9 @@
 "copy": false
 },
 {
-"k": "muted",
-"t": "Not started",
-"cls": "text-grey-600 text-sm"
+"k": "raw",
+"t": "Not started Unlock",
+"html": "<span class=\"inline-flex items-center gap-2 max-w-full\" data-vs-lock=\"\"><span class=\"text-grey-500 shrink-0 inline-flex\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" data-ic=\"lock\" aria-hidden=\"true\"><path d=\"M6 10V8C6 4.69 7 2 12 2C17 2 18 4.69 18 8V10\" stroke-width=\"1.5\"></path><path d=\"M12 18.5C13.38 18.5 14.5 1"
 },
 {
 "k": "fc",
@@ -3327,15 +3327,15 @@
 "fc": "labels",
 "ty": "multi",
 "lab": "Edit Labels",
-"v": "VIP",
+"v": "Docs missing",
 "tags": [],
 "pcls": "",
 "copy": false
 },
 {
-"k": "muted",
-"t": "Not started",
-"cls": "text-grey-600 text-sm"
+"k": "raw",
+"t": "Visa received 1 Dec 2026",
+"html": "<button type=\"button\" class=\"vs-go flex flex-col items-start justify-center gap-0.5 max-w-full text-left\" data-act=\"ceVisaGo\" data-id=\"PX160\" aria-label=\"Visa status: Visa received, Received 1 Dec 2026. Open the visa section\"><span class=\"pill !h-5 !py-0 !leading-5 !text-xs !px-2 inline-flex items-center whitespace-nowrap bg-green-100 text-green-800\">Visa received</span><span class=\"text-[11px] le"
 },
 {
 "k": "fc",
@@ -3361,7 +3361,7 @@
 },
 {
 "k": "inv",
-"tip": "Latest 4 Dec 2026 by Aya Alaa",
+"tip": "Latest 25 Dec 2026 by Aya Alaa",
 "t": "2 notes"
 },
 {
@@ -3512,15 +3512,15 @@
 "fc": "labels",
 "ty": "multi",
 "lab": "Edit Labels",
-"v": "Urgent",
+"v": "Design",
 "tags": [],
 "pcls": "",
 "copy": false
 },
 {
-"k": "pill",
-"t": "Refused",
-"cls": "pill bg-red-100 text-red-600"
+"k": "raw",
+"t": "Waiting for result 25 Dec 2026",
+"html": "<button type=\"button\" class=\"vs-go flex flex-col items-start justify-center gap-0.5 max-w-full text-left\" data-act=\"ceVisaGo\" data-id=\"PX170\" aria-label=\"Visa status: Waiting for result, Interview 25 Dec 2026. Open the visa section\"><span class=\"pill !h-5 !py-0 !leading-5 !text-xs !px-2 inline-flex items-center whitespace-nowrap bg-yellow-100 text-yellow-800\">Waiting for result</span><span class=\""
 },
 {
 "k": "fc",
@@ -3546,7 +3546,7 @@
 },
 {
 "k": "inv",
-"tip": "Latest 5 Dec 2026 by Travel Gates",
+"tip": "Latest 26 Dec 2026 by Travel Gates",
 "t": "1 note"
 },
 {
@@ -3709,9 +3709,9 @@
 "copy": false
 },
 {
-"k": "muted",
-"t": "Not started",
-"cls": "text-grey-600 text-sm"
+"k": "raw",
+"t": "Not started Unlock",
+"html": "<span class=\"inline-flex items-center gap-2 max-w-full\" data-vs-lock=\"\"><span class=\"text-grey-500 shrink-0 inline-flex\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" data-ic=\"lock\" aria-hidden=\"true\"><path d=\"M6 10V8C6 4.69 7 2 12 2C17 2 18 4.69 18 8V10\" stroke-width=\"1.5\"></path><path d=\"M12 18.5C13.38 18.5 14.5 1"
 },
 {
 "k": "fc",
@@ -3901,15 +3901,15 @@
 "fc": "labels",
 "ty": "multi",
 "lab": "Edit Labels",
-"v": "Returning",
+"v": "Urgent",
 "tags": [],
 "pcls": "",
 "copy": false
 },
 {
-"k": "muted",
-"t": "Not started",
-"cls": "text-grey-600 text-sm"
+"k": "raw",
+"t": "Not started Unlock",
+"html": "<span class=\"inline-flex items-center gap-2 max-w-full\" data-vs-lock=\"\"><span class=\"text-grey-500 shrink-0 inline-flex\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" data-ic=\"lock\" aria-hidden=\"true\"><path d=\"M6 10V8C6 4.69 7 2 12 2C17 2 18 4.69 18 8V10\" stroke-width=\"1.5\"></path><path d=\"M12 18.5C13.38 18.5 14.5 1"
 },
 {
 "k": "fc",
@@ -4092,15 +4092,15 @@
 "fc": "labels",
 "ty": "multi",
 "lab": "Edit Labels",
-"v": "Urgent",
+"v": "Docs missing",
 "tags": [],
 "pcls": "",
 "copy": false
 },
 {
-"k": "muted",
-"t": "Not started",
-"cls": "text-grey-600 text-sm"
+"k": "raw",
+"t": "Not started Unlock",
+"html": "<span class=\"inline-flex items-center gap-2 max-w-full\" data-vs-lock=\"\"><span class=\"text-grey-500 shrink-0 inline-flex\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" data-ic=\"lock\" aria-hidden=\"true\"><path d=\"M6 10V8C6 4.69 7 2 12 2C17 2 18 4.69 18 8V10\" stroke-width=\"1.5\"></path><path d=\"M12 18.5C13.38 18.5 14.5 1"
 },
 {
 "k": "fc",
@@ -4126,7 +4126,7 @@
 },
 {
 "k": "inv",
-"tip": "Latest 5 Dec 2026 by Elif Campus German",
+"tip": "Latest 26 Dec 2026 by Elif Campus German",
 "t": "1 note"
 },
 {
@@ -4283,9 +4283,9 @@
 "copy": false
 },
 {
-"k": "muted",
-"t": "Not started",
-"cls": "text-grey-600 text-sm"
+"k": "raw",
+"t": "Not started Unlock",
+"html": "<span class=\"inline-flex items-center gap-2 max-w-full\" data-vs-lock=\"\"><span class=\"text-grey-500 shrink-0 inline-flex\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" data-ic=\"lock\" aria-hidden=\"true\"><path d=\"M6 10V8C6 4.69 7 2 12 2C17 2 18 4.69 18 8V10\" stroke-width=\"1.5\"></path><path d=\"M12 18.5C13.38 18.5 14.5 1"
 },
 {
 "k": "fc",
@@ -4474,15 +4474,15 @@
 "fc": "labels",
 "ty": "multi",
 "lab": "Edit Labels",
-"v": "Returning",
+"v": "VIP",
 "tags": [],
 "pcls": "",
 "copy": false
 },
 {
-"k": "pill",
-"t": "Approved",
-"cls": "pill bg-green-100 text-green-500"
+"k": "raw",
+"t": "Refused 19 Dec 2026",
+"html": "<button type=\"button\" class=\"vs-go flex flex-col items-start justify-center gap-0.5 max-w-full text-left\" data-act=\"ceVisaGo\" data-id=\"PX220\" aria-label=\"Visa status: Refused, Result 19 Dec 2026. Open the visa section\"><span class=\"pill !h-5 !py-0 !leading-5 !text-xs !px-2 inline-flex items-center whitespace-nowrap bg-red-100 text-red-700\">Refused</span><span class=\"text-[11px] leading-4 text-grey"
 },
 {
 "k": "fc",
@@ -4666,15 +4666,15 @@
 "fc": "labels",
 "ty": "multi",
 "lab": "Edit Labels",
-"v": "Docs missing",
+"v": "Urgent",
 "tags": [],
 "pcls": "",
 "copy": false
 },
 {
-"k": "muted",
-"t": "Not started",
-"cls": "text-grey-600 text-sm"
+"k": "raw",
+"t": "Not started Unlock",
+"html": "<span class=\"inline-flex items-center gap-2 max-w-full\" data-vs-lock=\"\"><span class=\"text-grey-500 shrink-0 inline-flex\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" data-ic=\"lock\" aria-hidden=\"true\"><path d=\"M6 10V8C6 4.69 7 2 12 2C17 2 18 4.69 18 8V10\" stroke-width=\"1.5\"></path><path d=\"M12 18.5C13.38 18.5 14.5 1"
 },
 {
 "k": "fc",
@@ -4700,7 +4700,7 @@
 },
 {
 "k": "inv",
-"tip": "Latest 8 Dec 2026 by Saad Mohamed",
+"tip": "Latest 29 Dec 2026 by Saad Mohamed",
 "t": "2 notes"
 },
 {
@@ -4863,9 +4863,9 @@
 "copy": false
 },
 {
-"k": "muted",
-"t": "Not started",
-"cls": "text-grey-600 text-sm"
+"k": "raw",
+"t": "Not started Unlock",
+"html": "<span class=\"inline-flex items-center gap-2 max-w-full\" data-vs-lock=\"\"><span class=\"text-grey-500 shrink-0 inline-flex\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" data-ic=\"lock\" aria-hidden=\"true\"><path d=\"M6 10V8C6 4.69 7 2 12 2C17 2 18 4.69 18 8V10\" stroke-width=\"1.5\"></path><path d=\"M12 18.5C13.38 18.5 14.5 1"
 },
 {
 "k": "fc",

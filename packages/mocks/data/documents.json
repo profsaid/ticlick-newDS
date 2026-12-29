@@ -73,14 +73,14 @@
 "ico": "tc-health-insurance"
 },
 {
-"label": "Arrival Flight",
-"w": 230,
+"label": "Destination flight",
+"w": 233,
 "sort": true,
 "dot": "",
 "ico": "tc-flight-info"
 },
 {
-"label": "Return Flight",
+"label": "Return flight",
 "w": 230,
 "sort": true,
 "dot": "",
@@ -665,7 +665,7 @@
 "fl": {
 "no": "TK 1040",
 "air": "Orlando International (MCO)",
-"date": "2027-05-29",
+"date": "2027-01-18",
 "time": "18:00"
 }
 },
@@ -733,7 +733,7 @@
 "fc": "assigned",
 "ty": "single",
 "lab": "Edit Assigned to",
-"v": "",
+"v": "SG Saeed Gamal",
 "tags": [],
 "pcls": "",
 "copy": false
@@ -1445,7 +1445,7 @@
 "fc": "assigned",
 "ty": "single",
 "lab": "Edit Assigned to",
-"v": "AA Aya Alaa",
+"v": "SG Saeed Gamal",
 "tags": [],
 "pcls": "",
 "copy": false

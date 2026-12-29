@@ -17,13 +17,6 @@
 "ico": "note-text"
 },
 {
-"label": "Email",
-"w": 170,
-"sort": true,
-"dot": "",
-"ico": "sms"
-},
-{
 "label": "Created",
 "w": 170,
 "sort": true,
@@ -75,13 +68,13 @@
 ],
 "rows": [
 {
-"id": "np_InvoiceCustomerEmailCreatedDueDateProductsAmount-0",
+"id": "np_InvoiceCustomerCreatedDueDateProductsAmountBalan-0",
 "cls": "",
 "cells": [
 {
-"k": "txt",
-"t": "#INV-26-0699",
-"cls": "cell text-primary-1000 font-medium"
+"k": "raw",
+"t": "#INV-26-01041",
+"html": "<div class=\"leading-tight\"><span class=\"cell font-medium text-primary-1000\">#INV-26-01041</span></div>"
 },
 {
 "k": "who",
@@ -92,8 +85,931 @@
 },
 {
 "k": "txt",
-"t": "omar@mail.example",
+"t": "19 Dec 2026",
 "cls": "cell"
+},
+{
+"k": "txt",
+"t": "7 Feb 2027",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "num",
+"t": "150.00"
+},
+{
+"k": "raw",
+"t": "150.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">150.00</span></div>"
+},
+{
+"k": "pill",
+"t": "Unpaid",
+"cls": "pill !h-6 !text-[12px] !px-2.5 bg-grey-100 text-grey-700 whitespace-nowrap",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"Invoice actions #INV-26-01041"
+],
+"act": [
+"toast",
+"ceInvM"
+]
+}
+]
+},
+{
+"id": "np_InvoiceCustomerCreatedDueDateProductsAmountBalan-1",
+"cls": "",
+"cells": [
+{
+"k": "raw",
+"t": "#INV-26-01045",
+"html": "<div class=\"leading-tight\"><span class=\"cell font-medium text-primary-1000\">#INV-26-01045</span></div>"
+},
+{
+"k": "who",
+"name": "Youssef Gaber",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "19 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "7 Feb 2027",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "num",
+"t": "150.00"
+},
+{
+"k": "raw",
+"t": "150.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">150.00</span></div>"
+},
+{
+"k": "pill",
+"t": "Unpaid",
+"cls": "pill !h-6 !text-[12px] !px-2.5 bg-grey-100 text-grey-700 whitespace-nowrap",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"Invoice actions #INV-26-01045"
+],
+"act": [
+"toast",
+"ceInvM"
+]
+}
+]
+},
+{
+"id": "np_InvoiceCustomerCreatedDueDateProductsAmountBalan-2",
+"cls": "",
+"cells": [
+{
+"k": "raw",
+"t": "#INV-26-01049",
+"html": "<div class=\"leading-tight\"><span class=\"cell font-medium text-primary-1000\">#INV-26-01049</span></div>"
+},
+{
+"k": "who",
+"name": "Karim Ashraf",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "19 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "7 Feb 2027",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "num",
+"t": "150.00"
+},
+{
+"k": "raw",
+"t": "150.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">150.00</span></div>"
+},
+{
+"k": "pill",
+"t": "Unpaid",
+"cls": "pill !h-6 !text-[12px] !px-2.5 bg-grey-100 text-grey-700 whitespace-nowrap",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"Invoice actions #INV-26-01049"
+],
+"act": [
+"toast",
+"ceInvM"
+]
+}
+]
+},
+{
+"id": "np_InvoiceCustomerCreatedDueDateProductsAmountBalan-3",
+"cls": "",
+"cells": [
+{
+"k": "raw",
+"t": "#INV-26-01054",
+"html": "<div class=\"leading-tight\"><span class=\"cell font-medium text-primary-1000\">#INV-26-01054</span></div>"
+},
+{
+"k": "who",
+"name": "Hana Mansour",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "19 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "7 Feb 2027",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "num",
+"t": "150.00"
+},
+{
+"k": "raw",
+"t": "150.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">150.00</span></div>"
+},
+{
+"k": "pill",
+"t": "Unpaid",
+"cls": "pill !h-6 !text-[12px] !px-2.5 bg-grey-100 text-grey-700 whitespace-nowrap",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"Invoice actions #INV-26-01054"
+],
+"act": [
+"toast",
+"ceInvM"
+]
+}
+]
+},
+{
+"id": "np_InvoiceCustomerCreatedDueDateProductsAmountBalan-4",
+"cls": "",
+"cells": [
+{
+"k": "raw",
+"t": "#INV-26-01058",
+"html": "<div class=\"leading-tight\"><span class=\"cell font-medium text-primary-1000\">#INV-26-01058</span></div>"
+},
+{
+"k": "who",
+"name": "Salma Helmy",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "19 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "7 Feb 2027",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "num",
+"t": "150.00"
+},
+{
+"k": "raw",
+"t": "150.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">150.00</span></div>"
+},
+{
+"k": "pill",
+"t": "Unpaid",
+"cls": "pill !h-6 !text-[12px] !px-2.5 bg-grey-100 text-grey-700 whitespace-nowrap",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"Invoice actions #INV-26-01058"
+],
+"act": [
+"toast",
+"ceInvM"
+]
+}
+]
+},
+{
+"id": "np_InvoiceCustomerCreatedDueDateProductsAmountBalan-5",
+"cls": "",
+"cells": [
+{
+"k": "raw",
+"t": "#INV-26-0948",
+"html": "<div class=\"leading-tight\"><span class=\"cell font-medium text-primary-1000\">#INV-26-0948</span></div>"
+},
+{
+"k": "who",
+"name": "Yara Lotfy",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "29 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "7 Feb 2027",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "num",
+"t": "250.00"
+},
+{
+"k": "raw",
+"t": "150.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">150.00</span></div>"
+},
+{
+"k": "pill",
+"t": "Partially paid",
+"cls": "pill !h-6 !text-[12px] !px-2.5 bg-yellow-100 text-yellow-800 whitespace-nowrap",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"Invoice actions #INV-26-0948"
+],
+"act": [
+"toast",
+"ceInvM"
+]
+}
+]
+},
+{
+"id": "np_InvoiceCustomerCreatedDueDateProductsAmountBalan-6",
+"cls": "",
+"cells": [
+{
+"k": "raw",
+"t": "#INV-26-0962",
+"html": "<div class=\"leading-tight\"><span class=\"cell font-medium text-primary-1000\">#INV-26-0962</span></div>"
+},
+{
+"k": "who",
+"name": "Yara Shawky",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "29 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "7 Feb 2027",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "num",
+"t": "250.00"
+},
+{
+"k": "raw",
+"t": "150.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">150.00</span></div>"
+},
+{
+"k": "pill",
+"t": "Partially paid",
+"cls": "pill !h-6 !text-[12px] !px-2.5 bg-yellow-100 text-yellow-800 whitespace-nowrap",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"Invoice actions #INV-26-0962"
+],
+"act": [
+"toast",
+"ceInvM"
+]
+}
+]
+},
+{
+"id": "np_InvoiceCustomerCreatedDueDateProductsAmountBalan-7",
+"cls": "",
+"cells": [
+{
+"k": "raw",
+"t": "#INV-26-01033",
+"html": "<div class=\"leading-tight\"><span class=\"cell font-medium text-primary-1000\">#INV-26-01033</span></div>"
+},
+{
+"k": "who",
+"name": "Rana Essam",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "29 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "7 Feb 2027",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "num",
+"t": "250.00"
+},
+{
+"k": "raw",
+"t": "150.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">150.00</span></div>"
+},
+{
+"k": "pill",
+"t": "Partially paid",
+"cls": "pill !h-6 !text-[12px] !px-2.5 bg-yellow-100 text-yellow-800 whitespace-nowrap",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"Invoice actions #INV-26-01033"
+],
+"act": [
+"toast",
+"ceInvM"
+]
+}
+]
+},
+{
+"id": "np_InvoiceCustomerCreatedDueDateProductsAmountBalan-8",
+"cls": "",
+"cells": [
+{
+"k": "raw",
+"t": "#INV-26-01043",
+"html": "<div class=\"leading-tight\"><span class=\"cell font-medium text-primary-1000\">#INV-26-01043</span></div>"
+},
+{
+"k": "who",
+"name": "Lina Mostafa",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "29 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "7 Feb 2027",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "num",
+"t": "250.00"
+},
+{
+"k": "raw",
+"t": "150.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">150.00</span></div>"
+},
+{
+"k": "pill",
+"t": "Partially paid",
+"cls": "pill !h-6 !text-[12px] !px-2.5 bg-yellow-100 text-yellow-800 whitespace-nowrap",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"Invoice actions #INV-26-01043"
+],
+"act": [
+"toast",
+"ceInvM"
+]
+}
+]
+},
+{
+"id": "np_InvoiceCustomerCreatedDueDateProductsAmountBalan-9",
+"cls": "",
+"cells": [
+{
+"k": "raw",
+"t": "#INV-26-01047",
+"html": "<div class=\"leading-tight\"><span class=\"cell font-medium text-primary-1000\">#INV-26-01047</span></div>"
+},
+{
+"k": "who",
+"name": "Mariam Lotfy",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "29 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "7 Feb 2027",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "num",
+"t": "250.00"
+},
+{
+"k": "raw",
+"t": "150.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">150.00</span></div>"
+},
+{
+"k": "pill",
+"t": "Partially paid",
+"cls": "pill !h-6 !text-[12px] !px-2.5 bg-yellow-100 text-yellow-800 whitespace-nowrap",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"Invoice actions #INV-26-01047"
+],
+"act": [
+"toast",
+"ceInvM"
+]
+}
+]
+},
+{
+"id": "np_InvoiceCustomerCreatedDueDateProductsAmountBalan-10",
+"cls": "",
+"cells": [
+{
+"k": "raw",
+"t": "#INV-26-01056",
+"html": "<div class=\"leading-tight\"><span class=\"cell font-medium text-primary-1000\">#INV-26-01056</span></div>"
+},
+{
+"k": "who",
+"name": "Ziad Hamdy",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "29 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "7 Feb 2027",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "num",
+"t": "250.00"
+},
+{
+"k": "raw",
+"t": "150.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">150.00</span></div>"
+},
+{
+"k": "pill",
+"t": "Partially paid",
+"cls": "pill !h-6 !text-[12px] !px-2.5 bg-yellow-100 text-yellow-800 whitespace-nowrap",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"Invoice actions #INV-26-01056"
+],
+"act": [
+"toast",
+"ceInvM"
+]
+}
+]
+},
+{
+"id": "np_InvoiceCustomerCreatedDueDateProductsAmountBalan-11",
+"cls": "",
+"cells": [
+{
+"k": "raw",
+"t": "#INV-26-01065",
+"html": "<div class=\"leading-tight\"><span class=\"cell font-medium text-primary-1000\">#INV-26-01065</span></div>"
+},
+{
+"k": "who",
+"name": "Tamer Ramadan",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "29 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "7 Feb 2027",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "num",
+"t": "250.00"
+},
+{
+"k": "raw",
+"t": "150.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">150.00</span></div>"
+},
+{
+"k": "pill",
+"t": "Partially paid",
+"cls": "pill !h-6 !text-[12px] !px-2.5 bg-yellow-100 text-yellow-800 whitespace-nowrap",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"Invoice actions #INV-26-01065"
+],
+"act": [
+"toast",
+"ceInvM"
+]
+}
+]
+},
+{
+"id": "np_InvoiceCustomerCreatedDueDateProductsAmountBalan-12",
+"cls": "",
+"cells": [
+{
+"k": "raw",
+"t": "#INV-26-01069",
+"html": "<div class=\"leading-tight\"><span class=\"cell font-medium text-primary-1000\">#INV-26-01069</span></div>"
+},
+{
+"k": "who",
+"name": "Mostafa Haddad",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "29 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "7 Feb 2027",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "num",
+"t": "250.00"
+},
+{
+"k": "raw",
+"t": "150.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">150.00</span></div>"
+},
+{
+"k": "pill",
+"t": "Partially paid",
+"cls": "pill !h-6 !text-[12px] !px-2.5 bg-yellow-100 text-yellow-800 whitespace-nowrap",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"Invoice actions #INV-26-01069"
+],
+"act": [
+"toast",
+"ceInvM"
+]
+}
+]
+},
+{
+"id": "np_InvoiceCustomerCreatedDueDateProductsAmountBalan-13",
+"cls": "",
+"cells": [
+{
+"k": "raw",
+"t": "#INV-26-0972",
+"html": "<div class=\"leading-tight\"><span class=\"cell font-medium text-primary-1000\">#INV-26-0972</span></div>"
+},
+{
+"k": "who",
+"name": "Dina Hussein",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "27 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "7 Feb 2027",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "num",
+"t": "250.00"
+},
+{
+"k": "raw",
+"t": "150.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">150.00</span></div>"
+},
+{
+"k": "pill",
+"t": "Partially paid",
+"cls": "pill !h-6 !text-[12px] !px-2.5 bg-yellow-100 text-yellow-800 whitespace-nowrap",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"Invoice actions #INV-26-0972"
+],
+"act": [
+"toast",
+"ceInvM"
+]
+}
+]
+},
+{
+"id": "np_InvoiceCustomerCreatedDueDateProductsAmountBalan-14",
+"cls": "",
+"cells": [
+{
+"k": "raw",
+"t": "#INV-26-0986",
+"html": "<div class=\"leading-tight\"><span class=\"cell font-medium text-primary-1000\">#INV-26-0986</span></div>"
+},
+{
+"k": "who",
+"name": "Dina Essam",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "27 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "7 Feb 2027",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "num",
+"t": "250.00"
+},
+{
+"k": "raw",
+"t": "150.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">150.00</span></div>"
+},
+{
+"k": "pill",
+"t": "Partially paid",
+"cls": "pill !h-6 !text-[12px] !px-2.5 bg-yellow-100 text-yellow-800 whitespace-nowrap",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"Invoice actions #INV-26-0986"
+],
+"act": [
+"toast",
+"ceInvM"
+]
+}
+]
+},
+{
+"id": "np_InvoiceCustomerCreatedDueDateProductsAmountBalan-15",
+"cls": "",
+"cells": [
+{
+"k": "raw",
+"t": "#INV-26-01011",
+"html": "<div class=\"leading-tight\"><span class=\"cell font-medium text-primary-1000\">#INV-26-01011</span></div>"
+},
+{
+"k": "who",
+"name": "Youssef Gaber",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "27 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "7 Feb 2027",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "num",
+"t": "250.00"
+},
+{
+"k": "raw",
+"t": "150.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">150.00</span></div>"
+},
+{
+"k": "pill",
+"t": "Partially paid",
+"cls": "pill !h-6 !text-[12px] !px-2.5 bg-yellow-100 text-yellow-800 whitespace-nowrap",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"Invoice actions #INV-26-01011"
+],
+"act": [
+"toast",
+"ceInvM"
+]
+}
+]
+},
+{
+"id": "np_InvoiceCustomerCreatedDueDateProductsAmountBalan-16",
+"cls": "",
+"cells": [
+{
+"k": "raw",
+"t": "#INV-26-0996",
+"html": "<div class=\"leading-tight\"><span class=\"cell font-medium text-primary-1000\">#INV-26-0996</span></div>"
+},
+{
+"k": "who",
+"name": "Habiba Rizk",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
 },
 {
 "k": "txt",
@@ -102,122 +1018,56 @@
 },
 {
 "k": "txt",
-"t": "25 Dec 2026",
+"t": "7 Feb 2027",
 "cls": "cell"
 },
 {
-"k": "txt",
-"t": "Summer Work & Travel 2027",
-"cls": "cell"
+"k": "dash",
+"t": "—"
 },
 {
 "k": "num",
-"t": "2750.00"
+"t": "250.00"
 },
 {
-"k": "num",
-"t": "1950.00"
+"k": "raw",
+"t": "150.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">150.00</span></div>"
 },
 {
 "k": "pill",
-"t": "Partially Paid",
-"cls": "pill bg-secondary-100 text-secondary-1100"
+"t": "Partially paid",
+"cls": "pill !h-6 !text-[12px] !px-2.5 bg-yellow-100 text-yellow-800 whitespace-nowrap",
+"ico": ""
 },
 {
 "k": "acts",
 "a": [
 "eye",
-"edit"
+"Invoice actions #INV-26-0996"
 ],
 "act": [
 "toast",
-"toast"
+"ceInvM"
 ]
 }
 ]
 },
 {
-"id": "np_InvoiceCustomerEmailCreatedDueDateProductsAmount-1",
+"id": "np_InvoiceCustomerCreatedDueDateProductsAmountBalan-17",
 "cls": "",
 "cells": [
 {
-"k": "txt",
-"t": "#INV-26-0698",
-"cls": "cell text-primary-1000 font-medium"
+"k": "raw",
+"t": "#INV-26-0945",
+"html": "<div class=\"leading-tight\"><span class=\"cell font-medium text-primary-1000\">#INV-26-0945</span></div>"
 },
 {
 "k": "who",
-"name": "Lina Fathy",
+"name": "Tamer Fouad",
 "sub": "",
 "w": "32px",
 "tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
-},
-{
-"k": "txt",
-"t": "lina@mail.example",
-"cls": "cell"
-},
-{
-"k": "txt",
-"t": "24 Nov 2026",
-"cls": "cell"
-},
-{
-"k": "txt",
-"t": "24 Dec 2026",
-"cls": "cell"
-},
-{
-"k": "txt",
-"t": "Camp Counselor 2027",
-"cls": "cell"
-},
-{
-"k": "num",
-"t": "1450.00"
-},
-{
-"k": "num",
-"t": "850.00"
-},
-{
-"k": "pill",
-"t": "Partially Paid",
-"cls": "pill bg-secondary-100 text-secondary-1100"
-},
-{
-"k": "acts",
-"a": [
-"eye",
-"edit"
-],
-"act": [
-"toast",
-"toast"
-]
-}
-]
-},
-{
-"id": "np_InvoiceCustomerEmailCreatedDueDateProductsAmount-2",
-"cls": "",
-"cells": [
-{
-"k": "txt",
-"t": "#INV-26-0697",
-"cls": "cell text-primary-1000 font-medium"
-},
-{
-"k": "who",
-"name": "Youssef Tarek",
-"sub": "",
-"w": "32px",
-"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
-},
-{
-"k": "txt",
-"t": "youssef@mail.example",
-"cls": "cell"
 },
 {
 "k": "txt",
@@ -226,122 +1076,288 @@
 },
 {
 "k": "txt",
-"t": "23 Dec 2026",
+"t": "18 Dec 2026",
 "cls": "cell"
 },
 {
-"k": "txt",
-"t": "Summer Work & Travel 2027",
-"cls": "cell"
+"k": "dash",
+"t": "—"
 },
 {
 "k": "num",
-"t": "2750.00"
+"t": "150.00"
 },
 {
-"k": "num",
-"t": "0.00"
+"k": "raw",
+"t": "0.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">0.00</span></div>"
 },
 {
 "k": "pill",
 "t": "Paid",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill !h-6 !text-[12px] !px-2.5 bg-green-100 text-green-700 whitespace-nowrap",
+"ico": ""
 },
 {
 "k": "acts",
 "a": [
 "eye",
-"edit"
+"Invoice actions #INV-26-0945"
 ],
 "act": [
 "toast",
-"toast"
+"ceInvM"
 ]
 }
 ]
 },
 {
-"id": "np_InvoiceCustomerEmailCreatedDueDateProductsAmount-3",
+"id": "np_InvoiceCustomerCreatedDueDateProductsAmountBalan-18",
 "cls": "",
 "cells": [
 {
-"k": "txt",
-"t": "#INV-26-0696",
-"cls": "cell text-primary-1000 font-medium"
+"k": "raw",
+"t": "#INV-26-01008",
+"html": "<div class=\"leading-tight\"><span class=\"cell font-medium text-primary-1000\">#INV-26-01008</span></div>"
 },
 {
 "k": "who",
-"name": "Mariam Haddad",
+"name": "Lina Mostafa",
 "sub": "",
 "w": "32px",
 "tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
 },
 {
 "k": "txt",
-"t": "mariam@mail.example",
+"t": "23 Nov 2026",
 "cls": "cell"
 },
 {
 "k": "txt",
-"t": "22 Nov 2026",
+"t": "18 Dec 2026",
 "cls": "cell"
 },
 {
-"k": "txt",
-"t": "22 Dec 2026",
-"cls": "cell"
-},
-{
-"k": "txt",
-"t": "Camp Counselor 2027",
-"cls": "cell"
+"k": "dash",
+"t": "—"
 },
 {
 "k": "num",
-"t": "1450.00"
+"t": "150.00"
 },
 {
-"k": "num",
-"t": "850.00"
+"k": "raw",
+"t": "0.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">0.00</span></div>"
 },
 {
 "k": "pill",
-"t": "Partially Paid",
-"cls": "pill bg-secondary-100 text-secondary-1100"
+"t": "Paid",
+"cls": "pill !h-6 !text-[12px] !px-2.5 bg-green-100 text-green-700 whitespace-nowrap",
+"ico": ""
 },
 {
 "k": "acts",
 "a": [
 "eye",
-"edit"
+"Invoice actions #INV-26-01008"
 ],
 "act": [
 "toast",
-"toast"
+"ceInvM"
 ]
 }
 ]
 },
 {
-"id": "np_InvoiceCustomerEmailCreatedDueDateProductsAmount-4",
+"id": "np_InvoiceCustomerCreatedDueDateProductsAmountBalan-19",
 "cls": "",
 "cells": [
 {
-"k": "txt",
-"t": "#INV-26-0695",
-"cls": "cell text-primary-1000 font-medium"
+"k": "raw",
+"t": "#INV-26-01021",
+"html": "<div class=\"leading-tight\"><span class=\"cell font-medium text-primary-1000\">#INV-26-01021</span></div>"
 },
 {
 "k": "who",
-"name": "Karim Said",
+"name": "Hana Mansour",
 "sub": "",
 "w": "32px",
 "tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
 },
 {
 "k": "txt",
-"t": "karim@mail.example",
+"t": "23 Nov 2026",
 "cls": "cell"
+},
+{
+"k": "txt",
+"t": "7 Feb 2027",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "num",
+"t": "250.00"
+},
+{
+"k": "raw",
+"t": "150.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">150.00</span></div>"
+},
+{
+"k": "pill",
+"t": "Partially paid",
+"cls": "pill !h-6 !text-[12px] !px-2.5 bg-yellow-100 text-yellow-800 whitespace-nowrap",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"Invoice actions #INV-26-01021"
+],
+"act": [
+"toast",
+"ceInvM"
+]
+}
+]
+},
+{
+"id": "np_InvoiceCustomerCreatedDueDateProductsAmountBalan-20",
+"cls": "",
+"cells": [
+{
+"k": "raw",
+"t": "#INV-26-01063",
+"html": "<div class=\"leading-tight\"><span class=\"cell font-medium text-primary-1000\">#INV-26-01063</span></div>"
+},
+{
+"k": "who",
+"name": "Rana Essam",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "23 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "18 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "num",
+"t": "150.00"
+},
+{
+"k": "raw",
+"t": "0.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">0.00</span></div>"
+},
+{
+"k": "pill",
+"t": "Paid",
+"cls": "pill !h-6 !text-[12px] !px-2.5 bg-green-100 text-green-700 whitespace-nowrap",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"Invoice actions #INV-26-01063"
+],
+"act": [
+"toast",
+"ceInvM"
+]
+}
+]
+},
+{
+"id": "np_InvoiceCustomerCreatedDueDateProductsAmountBalan-21",
+"cls": "",
+"cells": [
+{
+"k": "raw",
+"t": "#INV-26-01067",
+"html": "<div class=\"leading-tight\"><span class=\"cell font-medium text-primary-1000\">#INV-26-01067</span></div>"
+},
+{
+"k": "who",
+"name": "Farah Naguib",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "23 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "18 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "num",
+"t": "150.00"
+},
+{
+"k": "raw",
+"t": "0.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">0.00</span></div>"
+},
+{
+"k": "pill",
+"t": "Paid",
+"cls": "pill !h-6 !text-[12px] !px-2.5 bg-green-100 text-green-700 whitespace-nowrap",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"Invoice actions #INV-26-01067"
+],
+"act": [
+"toast",
+"ceInvM"
+]
+}
+]
+},
+{
+"id": "np_InvoiceCustomerCreatedDueDateProductsAmountBalan-22",
+"cls": "",
+"cells": [
+{
+"k": "raw",
+"t": "#INV-26-0938",
+"html": "<div class=\"leading-tight\"><span class=\"cell font-medium text-primary-1000\">#INV-26-0938</span></div>"
+},
+{
+"k": "who",
+"name": "Laila Tarek",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
 },
 {
 "k": "txt",
@@ -350,104 +1366,159 @@
 },
 {
 "k": "txt",
-"t": "21 Dec 2026",
+"t": "7 Feb 2027",
 "cls": "cell"
 },
 {
-"k": "txt",
-"t": "Summer Work & Travel 2027",
-"cls": "cell"
+"k": "dash",
+"t": "—"
 },
 {
 "k": "num",
-"t": "2750.00"
+"t": "250.00"
 },
 {
-"k": "num",
-"t": "1950.00"
+"k": "raw",
+"t": "150.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">150.00</span></div>"
 },
 {
 "k": "pill",
-"t": "Partially Paid",
-"cls": "pill bg-secondary-100 text-secondary-1100"
+"t": "Partially paid",
+"cls": "pill !h-6 !text-[12px] !px-2.5 bg-yellow-100 text-yellow-800 whitespace-nowrap",
+"ico": ""
 },
 {
 "k": "acts",
 "a": [
 "eye",
-"edit"
+"Invoice actions #INV-26-0938"
 ],
 "act": [
 "toast",
-"toast"
+"ceInvM"
 ]
 }
 ]
 },
 {
-"id": "np_InvoiceCustomerEmailCreatedDueDateProductsAmount-5",
+"id": "np_InvoiceCustomerCreatedDueDateProductsAmountBalan-23",
 "cls": "",
 "cells": [
 {
-"k": "txt",
-"t": "#INV-26-0694",
-"cls": "cell text-primary-1000 font-medium"
+"k": "raw",
+"t": "#INV-26-0953",
+"html": "<div class=\"leading-tight\"><span class=\"cell font-medium text-primary-1000\">#INV-26-0953</span></div>"
 },
 {
 "k": "who",
-"name": "Salma Ibrahim",
+"name": "Mostafa Fathy",
 "sub": "",
 "w": "32px",
 "tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
 },
 {
 "k": "txt",
-"t": "salma@mail.example",
+"t": "21 Nov 2026",
 "cls": "cell"
 },
 {
 "k": "txt",
-"t": "20 Nov 2026",
+"t": "16 Dec 2026",
 "cls": "cell"
 },
 {
-"k": "txt",
-"t": "20 Dec 2026",
-"cls": "cell"
-},
-{
-"k": "txt",
-"t": "Camp Counselor 2027",
-"cls": "cell"
+"k": "dash",
+"t": "—"
 },
 {
 "k": "num",
-"t": "1450.00"
+"t": "150.00"
 },
 {
-"k": "num",
-"t": "0.00"
+"k": "raw",
+"t": "0.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">0.00</span></div>"
 },
 {
 "k": "pill",
 "t": "Paid",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill !h-6 !text-[12px] !px-2.5 bg-green-100 text-green-700 whitespace-nowrap",
+"ico": ""
 },
 {
 "k": "acts",
 "a": [
 "eye",
-"edit"
+"Invoice actions #INV-26-0953"
 ],
 "act": [
 "toast",
-"toast"
+"ceInvM"
+]
+}
+]
+},
+{
+"id": "np_InvoiceCustomerCreatedDueDateProductsAmountBalan-24",
+"cls": "",
+"cells": [
+{
+"k": "raw",
+"t": "#INV-26-0969",
+"html": "<div class=\"leading-tight\"><span class=\"cell font-medium text-primary-1000\">#INV-26-0969</span></div>"
+},
+{
+"k": "who",
+"name": "Mostafa Samir",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "21 Nov 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "16 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "num",
+"t": "150.00"
+},
+{
+"k": "raw",
+"t": "0.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">0.00</span></div>"
+},
+{
+"k": "pill",
+"t": "Paid",
+"cls": "pill !h-6 !text-[12px] !px-2.5 bg-green-100 text-green-700 whitespace-nowrap",
+"ico": ""
+},
+{
+"k": "acts",
+"a": [
+"eye",
+"Invoice actions #INV-26-0969"
+],
+"act": [
+"toast",
+"ceInvM"
 ]
 }
 ]
 }
 ],
-"pager": "Showing 1-6 of 6 25 per page 1",
+"pager": "Showing 1-25 of 138 25 per page Go to page 1 2 … 6",
 "btns": [
 "Export",
 "Add Invoice"

@@ -154,7 +154,8 @@
 {
 "k": "pill",
 "t": "Available",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
 },
 {
 "k": "txt",
@@ -236,7 +237,8 @@
 {
 "k": "pill",
 "t": "Available",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
 },
 {
 "k": "txt",
@@ -318,7 +320,8 @@
 {
 "k": "pill",
 "t": "Full",
-"cls": "pill bg-grey-100 text-grey-700"
+"cls": "pill bg-grey-100 text-grey-700",
+"ico": ""
 },
 {
 "k": "txt",
@@ -400,7 +403,8 @@
 {
 "k": "pill",
 "t": "Available",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
 },
 {
 "k": "txt",

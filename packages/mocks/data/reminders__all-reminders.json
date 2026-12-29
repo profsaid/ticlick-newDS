@@ -99,7 +99,8 @@
 {
 "k": "pill",
 "t": "Delivered",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
 },
 {
 "k": "acts",
@@ -153,7 +154,8 @@
 {
 "k": "pill",
 "t": "Failed",
-"cls": "pill bg-red-100 text-red-600"
+"cls": "pill bg-red-100 text-red-600",
+"ico": ""
 },
 {
 "k": "acts",
@@ -207,7 +209,8 @@
 {
 "k": "pill",
 "t": "Read",
-"cls": "pill bg-primary-100 text-primary-1000"
+"cls": "pill bg-primary-100 text-primary-1000",
+"ico": ""
 },
 {
 "k": "acts",
@@ -261,7 +264,8 @@
 {
 "k": "pill",
 "t": "Delivered",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
 },
 {
 "k": "acts",
@@ -315,7 +319,8 @@
 {
 "k": "pill",
 "t": "Failed",
-"cls": "pill bg-red-100 text-red-600"
+"cls": "pill bg-red-100 text-red-600",
+"ico": ""
 },
 {
 "k": "acts",
@@ -369,7 +374,8 @@
 {
 "k": "pill",
 "t": "Scheduled",
-"cls": "pill bg-secondary-100 text-secondary-1100"
+"cls": "pill bg-secondary-100 text-secondary-1100",
+"ico": ""
 },
 {
 "k": "acts",

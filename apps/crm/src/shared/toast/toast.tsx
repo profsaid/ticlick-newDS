@@ -12,12 +12,12 @@ export function toast(message: string, undo?: () => void) { cur = { id: ++seq, m
 const close = (id: number) => { if (cur?.id === id) { cur = null; emit(); } };
 
 /** The prototype's `bigToast(…, {danger})` for deletes: "<Name> deleted" with Undo. */
-let big: { id: number; message: string; sub?: string; undoLabel?: string; undo?: () => void; variant: 'success' | 'danger' } | null = null;
+let big: { id: number; message: string; view?: { label: string; onClick: () => void }; sub?: string; undoLabel?: string; undo?: () => void; variant: 'success' | 'danger' } | null = null;
 export function deletedToast(name: string, undo?: () => void) { big = { id: ++seq, message: `${(name || 'Row').replace(/^./, (m) => m.toUpperCase())} deleted`, undo, variant: 'danger' }; emit(); }
 /** The prototype's `undoToast("… removed")`: the same red big toast with a free message ("Installment 2 removed"). */
 export function removedToast(message: string, undo?: () => void, o: { undoLabel?: string } = {}) { big = { id: ++seq, message, undo, undoLabel: o.undoLabel, variant: 'danger' }; emit(); }
 /** The prototype's `bigToast(message, undo)` without `danger`: the same card with the green tick ("… is now the default account"). */
-export function bigToast(message: string, undo?: () => void, o: { sub?: string; undoLabel?: string } = {}) { big = { id: ++seq, message, sub: o.sub, undo, undoLabel: o.undoLabel, variant: 'success' }; emit(); }
+export function bigToast(message: string, undo?: () => void, o: { sub?: string; undoLabel?: string; view?: { label: string; onClick: () => void } } = {}) { big = { id: ++seq, message, view: o.view, sub: o.sub, undo, undoLabel: o.undoLabel, variant: 'success' }; emit(); }
 const closeBig = (id: number) => { if (big?.id === id) { big = null; emit(); } };
 /** The prototype keeps one big toast: a status toast that follows takes its place. */
 export function dismissBigToast() { big = null; emit(); }
@@ -29,7 +29,7 @@ export function ToastHost() {
   return (
     <>
       {t ? <Toast key={t.id} message={t.message} open autoClose onUndo={t.undo ? () => { t.undo?.(); close(t.id); } : undefined} onClose={() => close(t.id)} /> : null}
-      {b ? <BigToast key={b.id} variant={b.variant} message={b.message} sub={b.sub} undoLabel={b.undoLabel} onUndo={b.undo ? () => { b.undo?.(); closeBig(b.id); } : undefined} onClose={() => closeBig(b.id)} /> : null}
+      {b ? <BigToast key={b.id} variant={b.variant} message={b.message} sub={b.sub} view={b.view} undoLabel={b.undoLabel} onUndo={b.undo ? () => { b.undo?.(); closeBig(b.id); } : undefined} onClose={() => closeBig(b.id)} /> : null}
     </>
   );
 }

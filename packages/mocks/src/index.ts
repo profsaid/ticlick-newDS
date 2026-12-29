@@ -346,8 +346,6 @@ export const LAZY = {
   // @ts-ignore -- vite text import
   'sa-subrows__medicine-in-hungary': () => import('../data/sa-subrows__medicine-in-hungary.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
   // @ts-ignore -- vite text import
-  'sa-tracker__all-programs': () => import('../data/sa-tracker__all-programs.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
-  // @ts-ignore -- vite text import
   'sa-tracker__architecture-in-spain': () => import('../data/sa-tracker__architecture-in-spain.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
   // @ts-ignore -- vite text import
   'sa-tracker__business-in-the-uk': () => import('../data/sa-tracker__business-in-the-uk.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape

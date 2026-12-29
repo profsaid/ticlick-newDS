@@ -11,3 +11,7 @@ input[type=range]{accent-color:#5962ED}}
 .clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media print{body *{visibility:hidden}.cv-print,.cv-print *{visibility:visible}.cv-print{position:fixed!important;inset:0!important;transform:none!important;width:100%!important;max-width:none!important;box-shadow:none!important}@page{size:A4;margin:0}}
+
+@media (min-width:1024px){.ring-m::before{display:none}}
+[data-chev] path{stroke-width:2.250}
+@layer base{input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;opacity:0}}

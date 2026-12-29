@@ -48,7 +48,7 @@ function Shell({ title, icon, actions, block, onClose, children }: { title: stri
 /** A full-width primary button; when it moves the record it reads "Confirm and move to › X". */
 const primary = (label: string, onClick: () => boolean | void, disabled?: boolean): ModalAction => ({ label, variant: 'primary', onClick: onClick as () => void, disabled, saves: true });
 const moveH = (to: string, onClick: () => boolean | void, disabled?: boolean): ModalAction => ({ ...primary(`Confirm and move to ${stageName(to)}`, onClick, disabled), content: <><span>Confirm and move to</span><Icon name="v:chevR" size={16} /><span>{stageName(to)}</span></> });
-const exitBtn = (onClick: () => boolean | void, disabled?: boolean, label = 'Confirm and mark as exit'): ModalAction => ({ label, variant: 'danger', onClick: onClick as () => void, disabled, saves: true, content: <><Icon name="v:logout" size={18} /><span>{label}</span></> });
+const exitBtn = (onClick: () => boolean | void, disabled?: boolean, label = 'Confirm and mark as exit'): ModalAction => ({ label, className: disabled ? 'opacity-50 cursor-not-allowed' : undefined, variant: 'danger', onClick: onClick as () => void, disabled, saves: true, content: <><Icon name="v:logout" size={18} /><span>{label}</span></> });
 const cancel: ModalAction = { label: 'Cancel', variant: 'white' };
 
 /** Choice cards with a radio dot (`ua-opt`), two columns, or one with a description on the right. */
@@ -571,7 +571,7 @@ function Exit({ program, r, reason, onClose }: { program: string; r: SaRec; reas
     return true;
   };
   return (
-    <Shell title="Exit application" icon="r" onClose={onClose} actions={[cancel, { label: 'Exit application', variant: 'danger', onClick: run as () => void, disabled: !xr || (ask && !choice), saves: true }]}>
+    <Shell title="Exit application" icon="r" onClose={onClose} actions={[cancel, { label: 'Exit application', variant: 'danger', onClick: run as () => void, disabled: !xr || (ask && !choice), saves: true, className: !xr || (ask && !choice) ? 'opacity-50 cursor-not-allowed' : undefined }]}>
       <Body>
         <UaNote>{`${r.major} · ${r.school}. Exit is allowed at any stage. `}<b>Rejoin</b> brings the record back to <b>{stageName(r.stg)}</b> stage.</UaNote>
         <Label label="Reason *"><UaOptions values={exitReasons(r.stg, ORDER)} value={xr} onPick={setXr} /></Label>

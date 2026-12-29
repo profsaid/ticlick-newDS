@@ -1,2 +1,21 @@
 /* Same as the prototype <body class="bg-app-bg text-grey-800"> (stories keep a white canvas). */
 body { font-family: var(--font-sans); color: var(--c-grey-800); }
+
+/* Student Portal look of the "as students see it" previews (the prototype's `.sp` block: student-portal colours, not CRM tokens). */
+.sp{font-family:Poppins,sans-serif;background:#E5E5E5;border-radius:24px;padding:16px;max-width:375px;margin:0 auto}
+.sp-c{background:#fff;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}.sp-c+.sp-c{margin-top:12px}
+.sp-q{font-size:16px;font-weight:500;color:#000;line-height:1.5}.sp-q i{color:#FF0000;font-style:normal}.sp-n{font-size:12px;color:#666}
+.sp-in{width:100%;min-height:48px;border:1px solid #CCC;border-radius:8px;background:#fff;padding:0 12px;font-size:14px;color:#333;display:flex;align-items:center;gap:8px;text-align:left;outline:0}
+.sp textarea.sp-in{padding:12px;min-height:112px;resize:vertical}.sp-in::placeholder{color:#999}.sp-in:focus,.sp-in[aria-expanded=true]{border-color:#5962ED;box-shadow:none}.sp-in.bad{border-color:#FF0000}.sp-in:disabled{color:#999;background:#F7F7F7}
+.sp-ph{color:#999}.sp-e{font-size:12px;color:#FF0000}.sp-o{display:flex;align-items:center;gap:12px;min-height:48px;width:100%;padding:8px 12px;border:1px solid #CCC;border-radius:8px;font-size:14px;color:#333;text-align:left}
+.sp-o.on{border-color:#5962ED;background:#EEEFFD;color:#000}.sp-m{width:20px;height:20px;border:2px solid #B2B2B2;flex:none;display:grid;place-items:center;color:#fff}.sp-o.on .sp-m{border-color:#5962ED}.sp-m.r{border-radius:999px}.sp-m.c{border-radius:4px}.sp-o.on .sp-m.c{background:#5962ED}.sp-o.on .sp-m.r:after{content:"";width:10px;height:10px;border-radius:999px;background:#5962ED}
+.sp-t{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 4px 0 8px;border-radius:8px;background:#EEEFFD;border:1px solid #DEE0FB;color:#5962ED;font-size:12px}.sp-f{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:8px;background:#F7F7FE;border:1px solid #DEE0FB;font-size:12px;color:#5962ED}
+
+/* Prototype rules injected by later scripts, which gen-tokens.py does not pick up. */
+/* A drawer opened over the side profile: the profile slides out, the drawer comes in; back when it closes. */
+aside.pv-drawer[data-v1]{transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+body:has(.overlay.\!justify-end:not([style*="relative"]):not([style*="hidden"])) aside.pv-drawer[data-v1]{transform:translateX(105%);pointer-events:none}
+body:has(aside.pv-drawer[data-v1]) .overlay:not(.\!justify-end):not([style*="relative"]){z-index:310}
+@media (prefers-reduced-motion:reduce){aside.pv-drawer[data-v1]{transition:none}}
+/* Application status ring: no zoom on hover (it fills from 0 instead). */
+.app-ring svg,.app-ring svg *{animation:none!important;transform-box:view-box}

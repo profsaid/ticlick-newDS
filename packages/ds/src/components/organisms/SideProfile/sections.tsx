@@ -220,6 +220,8 @@ export interface ParticipantCardsHandlers {
   onOpenSchoolApplication?: (id: string) => void;
   /** The application status of the Application card was pressed: open the status menu at `el` (prototype `appSt`). */
   onAppStatus?: (el: HTMLElement) => void;
+  /** Tooltip of that status (`applicationStatusTip`). */
+  appStatusTip?: string;
 }
 
 /** The colour classes (`bg-… text-…`) of a prototype pill class string. */
@@ -278,7 +280,7 @@ export function participantCards(d: ParticipantCardsData, h: ParticipantCardsHan
         <PvRow label="Progress">{d.application.percent}%</PvRow>
         <PvBar percent={d.application.percent} />
         <PvRow label="Sections">{d.application.done} / {d.application.sections} complete</PvRow>
-        <PvRow label="Status"><ApplicationStatusCell status={d.application.status} percent={d.application.percent} onClick={h.onAppStatus ? (ev) => { ev.stopPropagation(); h.onAppStatus?.(ev.currentTarget); } : undefined} /></PvRow>
+        <PvRow label="Status"><ApplicationStatusCell tip={h.appStatusTip} status={d.application.status} percent={d.application.percent} onClick={h.onAppStatus ? (ev) => { ev.stopPropagation(); h.onAppStatus?.(ev.currentTarget); } : undefined} /></PvRow>
         {/* 13 Dec (prototype `appQs` / `pvQs`): the application questions, 5 at a time */}
         <PvQuestions questions={[['Full Name', d.name || '—'], ['Email', d.email || '—'], ['Phone Number', d.phone || '—'], ['Whatsapp Number', d.phone || '—'], ['Date of Birth', '12 Dec 1991'], ['Gender', d.gender || 'Male'], ['English Level', d.english && d.english !== '—' ? d.english : 'Beginner'], ['Nationality', 'Egypt'], ['Country of Residence', 'Egypt'], ['City', 'Cairo']]} />
       </>

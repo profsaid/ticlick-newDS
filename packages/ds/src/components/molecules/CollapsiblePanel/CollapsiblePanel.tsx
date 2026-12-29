@@ -15,7 +15,7 @@ export interface CollapsiblePanelProps {
   defaultOpen?: boolean;
   /** Open / closed changed. */
   onOpenChange?: (open: boolean) => void;
-  /** Body scrolls after 300 px (`max-h-[300px] overflow-y-auto`). */
+  /** A long list panel. The body does not scroll on its own: the whole side column scrolls and the open header stays at the top. */
   scroll?: boolean;
   /** Adds the search button in the header (the prototype passes `search=1` with `scroll`). */
   searchable?: boolean;
@@ -29,7 +29,7 @@ export interface CollapsiblePanelProps {
 }
 
 /** Collapsible side panel (prototype `panel`): primary-100 header with title, optional ⓘ and search, chevron; white body that animates open. */
-export function CollapsiblePanel({ title, children, open, defaultOpen = true, onOpenChange, scroll, searchable, query, onQueryChange, tip, className }: CollapsiblePanelProps) {
+export function CollapsiblePanel({ title, children, open, defaultOpen = true, onOpenChange, searchable, query, onQueryChange, tip, className }: CollapsiblePanelProps) {
   const [inner, setInner] = useState(defaultOpen);
   const isOpen = open ?? inner;
   const closed = !isOpen;
@@ -38,7 +38,7 @@ export function CollapsiblePanel({ title, children, open, defaultOpen = true, on
   const titleBtn = 'text-left text-sm font-medium text-grey-1000';
   return (
     <div className={clsx('mb-4', className)} data-key={`panel-${title}`}>
-      <div className={clsx('h-12 rounded-t-xl bg-primary-100 px-2 flex items-center gap-1 transition-[border-radius]', closed && 'rounded-b-xl')}>
+      <div className={clsx('h-12 rounded-t-xl bg-primary-100 px-2 flex items-center gap-1 transition-[border-radius]', closed ? 'rounded-b-xl' : 'sticky top-0 z-[3] pnl-stick')}>
         {searching ? (
           <div className="flex-1 min-w-0 h-9 rounded-lg bg-white border border-primary-200 flex items-center gap-2 px-2.5">
             <span className="text-grey-600 shrink-0"><Icon name="v:search" size={16} /></span>
@@ -70,7 +70,7 @@ export function CollapsiblePanel({ title, children, open, defaultOpen = true, on
       </div>
       <div className={clsx('pcol-body', !closed && 'open')}>
         <div className="pcol-in">
-          <div className={clsx('bg-white rounded-b-xl p-3 flex flex-col gap-3', scroll && 'max-h-[300px] overflow-y-auto')}>{children}</div>
+          <div className="bg-white rounded-b-xl p-3 flex flex-col gap-3">{children}</div>
         </div>
       </div>
     </div>
@@ -91,7 +91,7 @@ export interface ListPanelProps extends Omit<CollapsiblePanelProps, 'children' |
   hint?: ReactNode;
 }
 
-/** Searchable list panel (prototype `lpanel`): scrolling body, rows filtered by the search text, "No results" when none match. Opening the search also opens the panel; closing the panel clears the search. */
+/** Searchable list panel (prototype `lpanel`): rows filtered by the search text, "No results" when none match. Opening the search also opens the panel; closing the panel clears the search. */
 export function ListPanel({ items, hint, ...panel }: ListPanelProps) {
   const [q, setQ] = useState<string | undefined>(undefined);
   const t = (q ?? '').trim().toLowerCase();

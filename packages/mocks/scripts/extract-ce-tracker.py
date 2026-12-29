@@ -17,7 +17,7 @@ slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1512, "height": 982})
     pg.clock.install(time="2026-12-07T10:00:00+02:00")
-    pg.goto(src.as_uri() + "#tracker"); pg.wait_for_timeout(3500)
+    pg.goto(src.as_uri() + "#knowledge-center"); pg.wait_for_timeout(2500); pg.evaluate("location.hash='#tracker'"); pg.wait_for_timeout(2500)  # as a user gets there: the later prototype layers are applied
     progs = pg.evaluate("()=>EXP")
     for prog in (sys.argv[1:] or progs):
         pg.evaluate("p=>{S.ce.prog=p;PS.ceTrack=2000;PG.ceTrack=1;S.cf.stg=new Set();render()}", prog); pg.wait_for_timeout(900)

@@ -37,8 +37,10 @@ export interface DropdownMenuProps {
   onPick?: (label: string, index: number) => void;
   /** Label of the current value: that row gets the purple tint and a tick. */
   current?: string;
-  /** Always show the search field (when there is at least one option). It also shows by itself when there are more than 5 options (groups do not count) or `field` contains "assign". */
+  /** Always show the search field (when there is at least one option). It also shows by itself when there are more than 5 options (groups do not count) or `field` contains "assign". `false` = never. */
   search?: boolean;
+  /** The typed value can be added: a last row 'Add "x"' shows when no option is exactly that text; picking it calls `onPick(x, -1)`. */
+  create?: boolean;
   /** Text shown when `items` is empty (prototype `o.empty`). Default "No options". */
   empty?: string;
   /** Field name: placeholder becomes "Search <field>…". */
@@ -67,18 +69,23 @@ const labelOf = (x: DropdownItem) => (typeof x === 'string' ? x : (x as Dropdown
 /** What the search matches: the label and the helper line. */
 const textOf = (x: DropdownItem) => (typeof x === 'string' ? x : `${(x as DropdownOption).label} ${(x as DropdownOption).sub ?? ''}`);
 
+/** Search ignores accents and case (prototype `fold`). */
+const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').toLowerCase();
+
 /** Prototype `openMenu()` — `.popover.ddm`: optional search (fixed), scrolling list (T-005), groups, tick, danger and disabled rows. */
-export function DropdownMenu({ items, onPick, current, search, empty, field, fit, right, anchor, open = true, onClose, autoFocus, defaultQuery, className, 'data-v1': dataV1 }: DropdownMenuProps) {
+export function DropdownMenu({ items, onPick, current, search, create, empty, field, fit, right, anchor, open = true, onClose, autoFocus, defaultQuery, className, 'data-v1': dataV1 }: DropdownMenuProps) {
   const ref = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const [q, setQ] = useState(defaultQuery ?? '');
   const [hi, setHi] = useState(0);
   const optCount = items.filter((x) => !isGroup(x)).length;
-  const showSearch = (!!search && items.length > 0) || optCount > 5 || /assign/i.test(String(field ?? ''));
+  /* a table row's 3-dots menu never has a search box */
+  const rowKebab = !!anchor?.closest('tbody') && /more|actions/i.test(anchor.getAttribute('aria-label') ?? '');
+  const showSearch = !rowKebab && search !== false && ((!!search && (items.length > 0 || !!create)) || optCount > 5 || /assign/i.test(String(field ?? '')));
 
   const visible = useMemo(() => {
-    const t = q.toLowerCase();
-    const rows = items.map((it, i) => ({ it, i, hide: !isGroup(it) && !textOf(it).toLowerCase().includes(t) }));
+    const t = fold(q.trim());
+    const rows = items.map((it, i) => ({ it, i, hide: !isGroup(it) && !fold(textOf(it)).includes(t) }));
     return rows.map((r, n) => {
       if (!isGroup(r.it)) return r;
       let v = false;
@@ -90,10 +97,22 @@ export function DropdownMenu({ items, onPick, current, search, empty, field, fit
   const hiIdx = navigable.length ? Math.max(0, Math.min(navigable.length - 1, hi)) : 0;
   const marked = showSearch || hi !== 0 ? navigable[hiIdx]?.i : undefined;
   const none = navigable.length === 0 && visible.every((r) => isGroup(r.it) || r.hide);
+  const typed = q.trim();
+  const showNew = !!create && !!typed && !visible.some((r) => !r.hide && !isGroup(r.it) && fold(labelOf(r.it).trim()) === fold(typed));
+  const addNew = () => { onClose?.(); onPick?.(typed, -1); };
 
   useExpanded(anchor, open);
   useDismiss(ref, anchor, open, onClose);
   useEffect(() => { if (open && showSearch && (autoFocus ?? !!anchor)) input.current?.focus(); }, [open, showSearch, autoFocus, anchor]);
+  /* filtering must not move or resize the menu; the first option that starts with the text is highlighted */
+  useLayoutEffect(() => {
+    const t = fold(q.trim());
+    const list = ref.current?.querySelector<HTMLElement>('.ddm-l');
+    if (!list || !showSearch || !q) return;
+    list.scrollTop = 0;
+    const k = navigable.findIndex((r) => fold(labelOf(r.it)).startsWith(t));
+    if (t && k > 0) { setHi(k); list.querySelector(`[data-i="${navigable[k].i}"]`)?.scrollIntoView({ block: 'nearest' }); }
+  }, [q]); // eslint-disable-line react-hooks/exhaustive-deps
   useLayoutEffect(() => {
     const p = ref.current;
     if (!p || !anchor || !open) return;
@@ -105,7 +124,11 @@ export function DropdownMenu({ items, onPick, current, search, empty, field, fit
     if (top + p.offsetHeight > innerHeight - 8) top = Math.max(8, r.top - p.offsetHeight - 4);
     p.style.left = `${left}px`;
     p.style.top = `${top}px`;
-  }, [anchor, open, fit, right, items, q]);
+    if (showSearch) {
+      p.style.width = `${p.offsetWidth}px`;
+      if (top < r.top) { p.style.top = 'auto'; p.style.bottom = `${innerHeight - r.top + 4}px`; }
+    }
+  }, [anchor, open, fit, right, items]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const pick = (it: DropdownItem, i: number) => {
     if (typeof it !== 'string' && !isGroup(it) && it.disabled) return;
@@ -122,6 +145,7 @@ export function DropdownMenu({ items, onPick, current, search, empty, field, fit
       e.preventDefault();
       const r = navigable[hiIdx];
       if (r) pick(r.it, r.i);
+      else if (showNew) addNew();
     } else if (e.key === 'Escape') onClose?.();
   };
 
@@ -172,6 +196,7 @@ export function DropdownMenu({ items, onPick, current, search, empty, field, fit
         })}
         <div className="ddm-none" hidden={!none}>{items.length ? 'No results' : empty || 'No options'}</div>
       </div>
+      {showNew ? <button type="button" className="ddm-new" data-new onClick={addNew}><Icon name="v:plus" size={16} color="var(--c-primary-1000)" /><span className="truncate">Add <b>"{typed}"</b></span></button> : null}
     </div>
   );
   return anchor ? createPortal(node, document.body) : node;

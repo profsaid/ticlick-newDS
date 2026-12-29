@@ -13,8 +13,8 @@ export type MenuEntry = readonly ['L', string, string, string] | readonly ['G', 
 /** Side menu entries in order (prototype `MENU`): `['L', route, label, icon]` or `['G', groupKey]`. */
 export const MENU: readonly MenuEntry[] = [
   ['L', 'dashboard', 'Dashboard', 'tc-dashboard'], ['L', 'leads', 'Leads', 'tc-leads'], ['G', 'programs'], ['G', 'ce'], ['G', 'sa'], ['G', 'schools'], ['G', 'plc'],
-  ['L', 'reminders', 'Reminders', 'tc-reminder'], ['L', 'tasks', 'Tasks', 'taskSquare'], ['L', 'universities', 'Local Universities', 'tc-graduate'], ['L', 'announcements', 'Announcements', 'tc-broadcast'],
-  ['L', 'system-users', 'System Users', 'personalcard'], ['L', 'accounting', 'Accounting', 'math'], ['L', 'commissions', 'Commissions', 'tc-commission'], ['G', 'setup'], ['L', 'knowledge-center', 'Knowledge Center', 'tc-knowledge-center'], ['L', 'settings', 'Settings', 'setting'],
+  ['L', 'reminders', 'Reminders', 'tc-reminder'], ['L', 'tasks', 'Tasks', 'taskSquare'], ['L', 'accounting', 'Accounting', 'math'], /* Commissions is hidden from the menu (21 Dec) */
+  ['G', 'setup'], ['L', 'knowledge-center', 'Knowledge Center', 'tc-knowledge-center'], ['G', 'other'],
 ];
 
 export interface MenuGroup {
@@ -29,8 +29,9 @@ export const GROUPS: Record<string, MenuGroup> = {
   programs: { label: 'Programs Management', icon: 'tc-course', subs: [['ex', 'Exchange Programs', 'programs'], ['sa', 'Study Abroad Programs', 'sa/programs']] },
   ce: { label: 'Cultural Exchange', icon: 'tc-exchange-program', subs: [['track', 'Tracker', 'tracker'], ['docs', 'Documents', 'documents'], ['place', 'Placements', 'placements'], ['apps', 'Applications', 'applications'], ['all', 'All Participants', 'all-participants', 'switcher']] },
   sa: { label: 'Study Abroad', icon: 'tc-study-abroad-program', subs: [['track', 'Tracker', 'sa/tracker'], ['docs', 'Documents', 'sa/documents'], ['sch', 'Schools applications', 'sa/school-applications'], ['apps', 'Applications', 'sa/applications']] },
-  schools: { label: 'Schools & Programs', icon: 'tc-university', subs: [['finder', 'Program Finder', 'sa/finder'], ['schools', 'Schools', 'sa/schools']] },
+  schools: { label: 'Schools & Majors', icon: 'tc-university', subs: [['finder', 'Program Finder', 'sa/finder'], ['schools', 'Schools', 'sa/schools']] },
   plc: { label: 'Placements', icon: 'tc-placement', subs: [['view', 'View Placements', 'all-placements'], ['hosts', 'Host Companies', 'host-companies']] },
+  other: { label: 'Other', icon: 'more-circle' /* no such icon in the prototype: it draws none */, subs: [['settings', 'Settings', 'settings'], ['users', 'System Users', 'system-users'], ['ann', 'Announcements', 'announcements'], ['unis', 'Local Universities', 'universities']] },
   setup: { label: 'System Setup', icon: 'tc-system-setup', subs: [['core', 'Core Application', 'core/creation'], ['catalog', 'Catalog Setup', 'sa/catalog']] },
 };
 

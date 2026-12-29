@@ -2,6 +2,9 @@ import { clsx } from 'clsx';
 import { Icon } from '@/components/atoms/Icon';
 import { Switch } from '@/components/atoms/Switch';
 import { AddRow } from '@/components/molecules/AddRow';
+import { CardClosed } from '@/components/molecules/CardClosed';
+import { FileChip } from '@/components/molecules/FileChip';
+import { DOC_FORMATS, docFormat, formatInfo } from '@/utils/docFormats';
 import { CollapsiblePanel, ListPanel, usePanelAccordion } from '@/components/molecules/CollapsiblePanel';
 import { LINKED_DOCUMENTS } from '@/components/organisms/ApplicationBuilder/builderData';
 import { FixedTag } from './FixedTag';
@@ -9,8 +12,7 @@ import { FixedTag } from './FixedTag';
 export { FixedTag } from './FixedTag';
 export { LINKED_DOCUMENTS } from '@/components/organisms/ApplicationBuilder/builderData';
 
-/** The 4 file formats of a custom document and their icon (prototype `DOC_FMT`, 20 Dec): `[name, vuesax icon]`. */
-export const DOC_FORMATS: ReadonlyArray<readonly [string, string]> = [['Image', 'gallery'], ['Video', 'video'], ['PDF', 'document-text'], ['Document', 'note-text']];
+export { DOC_FORMATS, docFormat, formatInfo, fileMatchesFormat } from '@/utils/docFormats';
 
 /** The side panels of this step form one single-open group (prototype `PGROUP.docs`); "Custom Documents" is open first. */
 export const DOC_PANELS = ['Custom Documents', 'Fixed Documents'] as const;
@@ -19,7 +21,7 @@ export interface BuilderDocument {
   id: string;
   /** Name students see. */
   name: string;
-  /** Custom document: its file format (`Image`, `Video`, `PDF`, `Document`). Not used by a fixed document. */
+  /** Custom document: its file format (`Image`, `Video`, `Document`, `Any Document`). Not used by a fixed document. */
   type?: string;
   /** Fixed document: one of the ready-made documents of the student profile, each used once. */
   fixed?: boolean;
@@ -54,6 +56,10 @@ export interface DocumentsBuilderProps {
   onTypeClick?: (index: number) => void;
   /** A file chosen with "Upload file" (the app checks the 10 MB limit). */
   onFile?: (index: number, file: File) => void;
+  /** Remove the attached file. */
+  onRemoveFile?: (index: number) => void;
+  /** "Preview": the document request as the student sees it. */
+  onPreview?: (index: number) => void;
   onDelete?: (index: number) => void;
   onDuplicate?: (index: number) => void;
   onRequired?: (index: number, on: boolean) => void;
@@ -68,7 +74,7 @@ const Sep = () => <span className="w-px h-5 bg-primary-200 mx-3" />;
 /** Documents step of the program wizard and of the Core Application (`docsBody`, `stepDocs`, `coreDocs`): document cards (custom with a note and an upload / fixed, selected) with the Custom Documents and Fixed Documents panels. Body only, for the WizardFrame. */
 export function DocumentsBuilder({
   documents, selected = -1, fixedDocuments = LINKED_DOCUMENTS, formats = DOC_FORMATS, panelOpen, onPanelOpen,
-  onSelect, onName, onNote, onToggleNote, onTypeClick, onFile, onDelete, onDuplicate, onRequired, onAddCustom, onAddFixed,
+  onSelect, onName, onNote, onToggleNote, onTypeClick, onFile, onRemoveFile, onPreview, onDelete, onDuplicate, onRequired, onAddCustom, onAddFixed,
 }: DocumentsBuilderProps) {
   const acc = usePanelAccordion('Custom Documents', panelOpen, onPanelOpen);
   const act = (label: string, icon: string, fn?: () => void) => (
@@ -83,17 +89,29 @@ export function DocumentsBuilder({
         {documents.length ? documents.map((d, i) => {
           const on = selected === i;
           const fx = !!d.fixed;
-          const ico = fx ? `v:${fixedDocuments.find((x) => x[0] === d.sysName)?.[1] ?? 'file'}` : `vx:${(formats.find((x) => x[0] === d.type) ?? formats[0])[1]}`;
-          const label = fx ? d.sysName : d.type;
+          const fmt = docFormat(d.type);
+          const ico = fx ? `v:${fixedDocuments.find((x) => x[0] === d.sysName)?.[1] ?? 'file'}` : `vx:${(formats.find((x) => x[0] === fmt) ?? formats[0])[1]}`;
+          const label = fx ? d.sysName : fmt;
+          if (!on) {
+            return (
+              <CardClosed
+                key={d.id} data-key={d.id} data-drag="doc" data-idx={i} data-qk={d.id} spacing="" onOpen={() => onSelect?.(i)}
+                aria={`Edit document ${d.name || d.sysName || 'Untitled document'}`} name={d.name} placeholder="Untitled document" required={d.required}
+                tags={fx ? <FixedTag title="Ready-made document linked to the student profile" /> : null}
+                typeLabel={label} typeIcon={<Icon name={ico} size={18} color="var(--c-primary-1000)" />}
+                subs={[fx && d.name !== d.sysName ? `System name: ${d.sysName}` : '']}
+              />
+            );
+          }
           return (
-            <div key={d.id} data-key={d.id} className={clsx('rounded-xl p-4 border transition', on ? 'border-teal-200' : 'border-transparent bg-white')} style={{ ['--lb' as string]: on ? 'var(--raw-f3fbf9)' : 'var(--c-white)', ...(on ? { background: 'var(--raw-f3fbf9)' } : null) }} draggable data-drag="doc" data-idx={i} data-qk={d.id} onClick={() => onSelect?.(i)}>
+            <div key={d.id} data-key={d.id} className="wcard p-4 transition qsel" draggable data-drag="doc" data-idx={i} data-qk={d.id} onClick={() => onSelect?.(i)}>
               <div className="flex justify-center -mt-1 mb-2 cursor-grab relative"><Icon name="v:drag" size={16} color="var(--c-primary-300)" /></div>
               <div className="flex gap-4">
                 <div className="flex-1 min-w-0">
                   <div className="fl">
                     <label>Document name (shown to students)</label>
                     <div className="fl-box flex items-center gap-2 !px-3">
-                      <input className="flex-1 min-w-0 bg-transparent outline-none text-sm !h-auto" value={d.name} placeholder={fx ? d.sysName : 'e.g. Signed agreement'} aria-label="Document name" onChange={(e) => onName?.(i, e.target.value)} />
+                      <input className="flex-1 min-w-0 bg-transparent outline-none text-sm !h-auto" autoComplete="off" value={d.name} placeholder={fx ? d.sysName : 'e.g. Signed agreement'} aria-label="Document name" onChange={(e) => onName?.(i, e.target.value)} />
                       {fx ? null : (
                         <button
                           type="button"
@@ -110,7 +128,7 @@ export function DocumentsBuilder({
                 </div>
                 <button type="button" className="h-12 w-[220px] rounded-xl border border-primary-200 bg-white text-grey-1000 hover:bg-primary-50 px-4 flex items-center gap-2 text-sm font-medium" aria-haspopup="menu" aria-expanded="false" aria-label={`${fx ? 'Fixed document' : 'File format'}: ${label}`} onClick={(e) => { e.stopPropagation(); onTypeClick?.(i); }}>
                   <Icon name={ico} size={20} color="var(--c-primary-1000)" />
-                  <span className="flex-1 text-left truncate">{label}</span>
+                  <span className="flex-1 min-w-0 text-left flex flex-col"><span className="truncate">{label}</span></span>
                   <Chev />
                 </button>
               </div>
@@ -121,13 +139,8 @@ export function DocumentsBuilder({
                 </div>
               ) : null}
               {on && !fx ? (
-                <div className="flex mt-3">
-                  <label className="dash h-10 px-4 inline-flex items-center gap-2 cursor-pointer !text-grey-600 !font-normal min-w-0" onClick={(e) => e.stopPropagation()}>
-                    <Icon name="v:upload" size={16} color="var(--c-primary-1000)" />
-                    <span className="text-[13px] truncate">{d.file || 'Upload file'}</span>
-                    {d.file ? <Icon name="v:check" size={16} color="var(--c-green-500)" strokeWidth={2} /> : <span className="text-[10px] shrink-0">Max size 10 MB</span>}
-                    <input type="file" className="hidden" aria-label="Upload file" onChange={(e) => { const f = e.target.files?.[0]; if (f) onFile?.(i, f); e.target.value = ''; }} />
-                  </label>
+                <div className="mt-3" onClick={(e) => e.stopPropagation()}>
+                  <FileChip name={d.file} accept={formatInfo(d.type).accept} onFile={(f) => onFile?.(i, f)} onRemove={() => onRemoveFile?.(i)} />
                 </div>
               ) : null}
               {on || fx ? (
@@ -140,6 +153,7 @@ export function DocumentsBuilder({
                   ) : null}
                   {on ? (
                     <div className="flex items-center fade-in">
+                      {act('Preview', 'vx:mobile', () => onPreview?.(i))}<Sep />
                       {act('Delete', 'v:trash', () => onDelete?.(i))}<Sep />
                       {fx ? null : <>{act('Duplicate', 'v:copy', () => onDuplicate?.(i))}<Sep /></>}
                       <span className="inline-flex items-center gap-2 h-8">Required<Switch aria-label="Required" checked={!!d.required} onChange={(v) => onRequired?.(i, v)} /></span>
@@ -159,7 +173,7 @@ export function DocumentsBuilder({
       </div>
       <div className="w-[400px] shrink-0">
         <CollapsiblePanel title="Custom Documents" tip="Documents you name yourself. Pick the file format students upload." {...acc.props('Custom Documents')}>
-          {formats.map(([l, i]) => <AddRow key={l} icon={`vx:${i}`} label={l} onClick={() => onAddCustom?.(l)} />)}
+          {formats.map(([l, i]) => <AddRow key={l} icon={`vx:${i}`} label={<>{l} <span className="text-xs font-normal text-grey-600">· {formatInfo(l).formats}</span></>} onClick={() => onAddCustom?.(l)} />)}
         </CollapsiblePanel>
         <ListPanel
           title="Fixed Documents"

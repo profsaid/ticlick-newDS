@@ -3,8 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { ApplicationBuilder, LINKED_QUESTIONS, RECOMMENDED_SECTIONS, type BuilderQuestion, type BuilderSection } from '@/components/organisms/ApplicationBuilder';
 import { AddSectionModal, TemplateDialog, type TemplateItem } from '@/components/organisms/TemplateDialog';
 import { QTYPES, type QuestionCardProps } from '@/components/molecules/QuestionCard';
+import { QuestionPreview, type PreviewQuestion } from '@/components/organisms/StudentPreview';
+import { useUniversities } from './useUniversities';
 import type { DropdownItem } from '@/components/molecules/DropdownMenu';
-import { deletedToast, toast } from '@crm/shared/toast/toast';
+import { deletedToast, removedToast, toast } from '@crm/shared/toast/toast';
 import {
   appApi, CHOICE, coreStore, curSec, defAns, kidsOf, mkQ, setPane, START_LABEL, storeOf, uid, useCore, usePane, useWiz, withUndo, wizStore,
   type AnySlice, type BuilderSlice, type Ctx,
@@ -14,6 +16,8 @@ import type { WizardUi } from './useWizardUi';
 /** The 13 types with their icon (`QTYPES.map(([label, icon]) => ({label, icon}))`). */
 const TYPE_ITEMS: DropdownItem[] = QTYPES.map(([label, icon]) => ({ label, icon: `v:${icon}` }));
 const TYPE_NAMES = QTYPES.map((x) => x[0]);
+
+const INTL_UNIS = ['University of Oxford', 'University of Cambridge', 'Harvard University', 'Stanford University', 'Massachusetts Institute of Technology (MIT)', 'ETH Zurich', 'Technical University of Munich', 'University of Toronto', 'University of Melbourne', 'National University of Singapore', 'Sorbonne University', 'University of Tokyo'];
 
 /** The prototype's `confirmDel`: the change runs at once; the big toast "<Name> deleted" carries Undo. */
 export function confirmDel(ctx: Ctx, label: string, fn: (s: AnySlice) => void) {
@@ -44,8 +48,13 @@ export function AppBuilderPane({ ctx, ui }: { ctx: Ctx; ui: WizardUi }) {
   const panel = usePane('app');
   const [addSec, setAddSec] = useState<AddSecDraft | null>(null);
   const [tpl, setTpl] = useState<TplDraft | null>(null);
+  const [preview, setPreview] = useState<string | null>(null);
+  const unis = useUniversities();
 
-  const sections: BuilderSection[] = st.sections.map((s) => ({ ...s, stage: ctx === 'wiz' ? stages.find((x) => x.id === s.stage)?.name : undefined }));
+  /* the fixed University question is a Dropdown of the Local Universities */
+  const isUni = (q: BuilderQuestion) => !!q.fixed && q.sysName === 'University';
+  const asUni = (q: BuilderQuestion): BuilderQuestion => (isUni(q) ? { ...q, type: 'Dropdown', answers: unis, universities: unis.length } : q);
+  const sections: BuilderSection[] = st.sections.map((s) => ({ ...s, questions: s.questions.map(asUni), stage: ctx === 'wiz' ? stages.find((x) => x.id === s.stage)?.name : undefined }));
   const cur = st.sections[st.secIdx];
   const qMenu = (onPick: (label: string, i: number) => void, items: DropdownItem[] = TYPE_ITEMS, current?: string) => ui.openMenu(items, onPick, { current, fit: true });
 
@@ -124,6 +133,12 @@ export function AppBuilderPane({ ctx, ui }: { ctx: Ctx; ui: WizardUi }) {
   };
   const questionProps = (q: BuilderQuestion): Partial<QuestionCardProps> => ({
     'data-qk': q.id,
+    'data-key': q.id,
+    onFile: (f: File) => { if (f.size > 10485760) { toast('The file is larger than 10 MB'); return; } appApi.q(ctx, q.id, (x) => { x.file = f.name; }); toast('File attached'); },
+    onRemoveFile: () => { const file = q.file; appApi.q(ctx, q.id, (x) => { x.file = ''; }); removedToast('File removed', () => appApi.q(ctx, q.id, (x) => { x.file = file; })); },
+    /* the preview lists international universities */
+    onPreview: () => setPreview(q.id),
+    onOpenUniversities: () => go('/universities'),
     onTitle: (v) => appApi.q(ctx, q.id, (x) => { x.title = v; }),
     onNote: (v) => appApi.q(ctx, q.id, (x) => { x.note = v; }),
     onToggleNote: () => appApi.q(ctx, q.id, (x) => { x.noteOpen = !x.noteOpen; }),
@@ -186,6 +201,11 @@ export function AppBuilderPane({ ctx, ui }: { ctx: Ctx; ui: WizardUi }) {
         onCloseBanner={() => coreStore.update((c) => { c.bannerOpen = false; })}
         questionProps={questionProps}
       />
+      {preview && cur ? (() => {
+        const all: PreviewQuestion[] = cur.questions.map((q) => (isUni(q) ? { ...q, type: 'Dropdown', answers: INTL_UNIS } : q)) as PreviewQuestion[];
+        const q = all.find((x) => x.id === preview);
+        return q ? <QuestionPreview question={q} all={all} onClose={() => setPreview(null)} /> : null;
+      })() : null}
       {addSec ? (
         <AddSectionModal name={addSec.name} when={addSec.when} stage={addSec.stage} stages={stages} errors={addSec.errors}
           onChange={(v) => setAddSec((d) => (d ? { ...d, ...v } : d))} onCancel={() => setAddSec(null)} onAdd={submitAddSec} />

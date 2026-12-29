@@ -33,10 +33,11 @@ const Overview = ({ onFailed }: { onFailed?: () => void }) => (
       <StatCard label="Total Sent" value="13,098" icon="v:mail" /><StatCard label="Scheduled" value="42" icon="vx:calendar" /><StatCard label="Delivery Rate" value="75%" icon="v:tickCircle" /><StatCard label="Failed" value="1,605" icon="v:closeC" />
     </div>
     <Banner tone="danger" layout="alert" className="mt-4" action={<button type="button" className="ml-auto font-medium underline" onClick={onFailed}>Failed Reminders</button>}>1,605 failed reminders need attention — resend to avoid missed follow-ups.</Banner>
-    <div className="grid grid-cols-3 gap-4 mt-4">
+    <div className="grid grid-cols-4 gap-4 mt-4">
       <Chart title="WhatsApp" total="8,296" r={[['Sent', 123, P5], ['Delivered', 3037, P7], ['Read', 3546, P], ['Failed', 1590, R]]} />
       <Chart title="Email" total="4,802" r={[['Sent', 1276, P5], ['Delivered', 1793, P7], ['Opened', 1443, P], ['Bounced', 275, S], ['Failed', 15, R]]} />
       <Chart title="SMS" total="0" r={[['Sent', 0], ['Delivered', 0], ['Failed', 0]]} />
+      <Chart title="Push Notification" total="0" r={[['Sent', 0], ['Delivered', 0], ['Opened', 0], ['Failed', 0]]} />
     </div>
   </>
 );

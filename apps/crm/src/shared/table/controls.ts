@@ -133,7 +133,7 @@ export function dupPass(set: string[], r: LeadLike): boolean {
 /** Leads: the prototype's `filterFields('leads')` and `grpList('leads')`, by column key. Left out: Show only (the page is "Active only"), Duplicates, Last update, Note created date, Note by, Next follow-up date, Follow-up status (the records carry no such values), and Group by Created date (month) / Screening interview (week) / Next follow-up date. */
 export const LEADS_CONTROLS: RecordControlsSpec = {
   filters: [
-    { label: 'Assignee', col: 'assigned' }, { label: 'Show only', col: 'show', x: { type: 'radio', values: ['Show all', 'Active only', 'Archived only'], def: 'Active only' } },
+    { label: 'Assignee', col: 'assigned' },
     { label: 'Statuses', col: 'status' }, { label: 'Sources', col: 'src' }, { label: 'Programs', col: 'prog' }, { label: 'Referrals', col: 'ref' }, { label: 'Labels', col: 'lbl' },
     { label: 'Screening meeting date', col: 'screen', type: 'dq' }, { label: 'Created date', col: 'created', type: 'dq' }, { label: 'Last update', col: 'upd', type: 'dq' },
     { label: 'Duplicates', col: 'dup', x: { type: 'dup', values: DUP_V, excludes: DUP_X } },
@@ -142,6 +142,7 @@ export const LEADS_CONTROLS: RecordControlsSpec = {
     { label: 'Next follow-up date', col: 'nfu', x: { type: 'dq', none: true, get: ((r: LeadLike) => (r.lnLatest?.fu && !r.lnLatest.fu.done ? r.lnLatest.fu.date : '')) as never } },
     { label: 'Follow-up status', col: 'fus', x: { type: 'multi', values: ['Overdue', 'Due today', 'Upcoming', 'Resolved'], none: true, get: ((r: LeadLike) => fuStatus(r)) as never } },
     { label: 'Birth date', col: 'age', type: 'dq' }, { label: 'English level', col: 'eng' }, { label: 'Ranks', col: 'rank' },
+    { label: 'Show only', col: 'show', x: { type: 'radio', values: ['Show all', 'Active only', 'Archived only'], def: 'Active only' } },
   ],
   groups: [
     { label: 'Assigned to', col: 'assigned' }, { label: 'Statuses', col: 'status' }, { label: 'Programs', col: 'prog' }, { label: 'Sources', col: 'src' }, { label: 'Referrals', col: 'ref' }, { label: 'Ranks', col: 'rank' },

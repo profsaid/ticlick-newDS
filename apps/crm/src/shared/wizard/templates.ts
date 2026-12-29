@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import type { TemplateCardData, TemplatePreviewData } from '@/components/organisms/ProgramTemplates';
+import type { TemplateCardData } from '@/components/organisms/ProgramTemplates';
 import { LINKED_QUESTIONS } from '@/components/organisms/ApplicationBuilder/builderData';
 import type { BuilderQuestion } from '@/components/organisms/ApplicationBuilder';
 import type { BuilderDocument } from '@/components/organisms/DocumentsBuilder';
@@ -83,7 +83,7 @@ const wt = (): TemplateWiz => {
 
 /** [OUT OF SCOPE – suggestion] ready-made Ticlick templates: sample content until the real list is provided. */
 const exT = (): ProgramTemplate[] => [
-  mk('Work and Travel', 'Seasonal jobs in the United States for university students.', (() => {
+  mk('Work and Travel', 'Seasonal jobs in the United States for university students. Covers the job offer, the employer interview, the visa and the flight, with a three-part payment plan.', (() => {
     const D = [fx('Passport'), fx('Enrollment Certificate', 'Proof of student status'), fx('CV'), fx('DS-2019', null, false)];
     const eng = c('What is your English level?', 'Radio', ['Beginner', 'Intermediate', 'Advanced'], true);
     const v = st('Visa', [ru('Visa interview', 'Meeting'), tf('Visa result', ['Approved', 'Refused'])], 'st-visa');
@@ -100,7 +100,7 @@ const exT = (): ProgramTemplate[] => [
       docs: D,
     };
   })()),
-  mk('Internship', 'Placement with a host company in the student’s field of study.', (() => {
+  mk('Internship', 'Placement with a host company in the student’s field of study. Matches the student with a company after a CV review and a company interview, then handles the visa and travel.', (() => {
     const D = [fx('Passport'), fx('CV'), fx('Cover Letter'), fx('University Transcripts'), fx('Recommendation Letter', null, false)];
     return {
       info: info({ ptype: 'Internship', ...plan(1500, [['Deposit', 500, 'enroll'], ['Final payment', 1000, 'days']]) }),
@@ -113,7 +113,7 @@ const exT = (): ProgramTemplate[] => [
       docs: D,
     };
   })()),
-  mk('Camp Counselor', 'Summer camp jobs working with children.', (() => {
+  mk('Camp Counselor', 'Summer camp jobs working with children. Asks for police clearance and a medical certificate, checks if the student can swim, then books the camp interview.', (() => {
     const D = [fx('Passport'), fx('Police Clearance'), fx('Medical Certificate'), cd('Introduction video', 'Video')];
     const sw = c('Can you swim?', 'Radio', ['Yes', 'No'], true);
     return {
@@ -188,14 +188,14 @@ export function templateNameError(name: string, ownId?: string) {
   return all().some((x) => x.mine && x.id !== ownId && x.name.toLowerCase() === v.toLowerCase()) ? 'You already have a template with this name' : '';
 }
 /** Saves a program as your own template; returns it and an Undo. */
-export function addTemplate(name: string, z: TemplateWiz, from: string) {
-  const t = mk(name.trim(), '', z, { mine: 1, from, at: isoToday() });
+export function addTemplate(name: string, about: string, z: TemplateWiz, from: string) {
+  const t = mk(name.trim(), about, z, { mine: 1, from, at: isoToday() });
   all().unshift(t);
   store();
   bump();
   return { t, undo: () => { T = all().filter((x) => x !== t); store(); bump(); } };
 }
-export function renameTemplate(id: string, name: string) { const x = findTemplate(id); if (x) { x.name = name.trim(); store(); bump(); } }
+export function editTemplate(id: string, name: string, about: string) { const x = findTemplate(id); if (x) { x.name = name.trim(); x.about = about; store(); bump(); } }
 /** Deletes one of your templates; returns Undo. */
 export function deleteTemplate(id: string) {
   const L = all();
@@ -230,42 +230,27 @@ export function startProgram(t: ProgramTemplate | null) {
   paneStore.reset({});
 }
 
-/* ---- what the start page, preview and cards show */
-const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
-const money = (n: number) => { const v = Math.round(n * 100) / 100; return `$${v.toLocaleString('en-US', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 })}`; };
-const planTotalOf = (i: Partial<ProgramInfoValue>) => parseFloat(String(i.amount ?? '').replace(/[^0-9.]/g, '')) || 0;
-
-/** A template as the start page's card (`card`). */
+/* ---- what the cards show */
+/** A template as the start page's card (`card`). The tooltip adds type and country, payment and the stage names to the description. */
 export function templateCard(t: ProgramTemplate): TemplateCardData {
   const n = templateCounts(t);
-  const ty = t.wiz.info.ptype;
-  const co = t.wiz.info.country;
+  const i = t.wiz.info;
+  const ty = i.ptype;
+  const co = i.country;
+  const desc = t.about || (t.mine ? (t.from && t.from !== t.name ? `From the program "${t.from}".` : 'Your own template.') : '');
+  const stages = t.wiz.stages.map((x) => x.name).filter(Boolean);
+  const inst = i.plan?.items?.length ?? 0;
+  const pay = i.noPay ? 'No payment' : i.amount ? `Payment: ${i.amount}${inst > 1 ? ` in ${inst} installments` : ''}` : '';
   return {
     id: t.id,
     name: t.name,
     mine: !!t.mine,
     sub: t.mine ? `Saved ${fmtSaved(t.at)}` : [ty, co].filter((x) => x && x !== t.name).join(' · ') || 'Ready-made by Ticlick',
-    desc: t.mine ? (t.from && t.from !== t.name ? `From the program "${t.from}".` : [ty, co].filter(Boolean).join(' · ') || 'Your own template.') : t.about,
+    desc,
+    tip: [desc, [ty, co].filter(Boolean).join(' · '), pay, stages.length ? `Stages: ${stages.slice(0, 6).join(', ')}${stages.length > 6 ? ' …' : ''}` : ''].filter(Boolean).join('\n'),
     stages: n.s,
     questions: n.q,
     documents: n.d,
     keywords: `${t.name} ${t.about || ''} ${ty} ${co}`,
-  };
-}
-
-/** The preview drawer's content (`view`). */
-export function templatePreview(t: ProgramTemplate): TemplatePreviewData {
-  const w = t.wiz;
-  const i = w.info;
-  const n = templateCounts(t);
-  const total = planTotalOf(i);
-  const pay = i.noPay ? 'No payment' : i.mode === 'inst' ? `${money(total)} in ${i.plan?.items.length ?? 0} installments` : total ? `${money(total)}, paid in full` : 'Not set';
-  return {
-    about: t.about,
-    rows: [['Program type', i.ptype || 'Not set'], ['Country', [i.country, i.city].filter(Boolean).join(', ') || 'Not set'], ['Payment', pay]],
-    stages: w.stages.map((s, k) => { const r = s.items.filter((x) => x.kind === 'rule').length; return { name: `${k + 1}. ${s.name}`, sub: r ? plural(r, 'rule') : '' }; }),
-    sections: w.sections.map((s) => ({ name: s.name, sub: plural(s.questions.length, 'question') })),
-    questions: n.q,
-    documents: w.docs.map((d) => ({ name: d.name || 'Untitled document', sub: d.fixed ? 'Fixed document' : d.type || '', required: !!d.required })),
   };
 }

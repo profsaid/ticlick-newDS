@@ -1,7 +1,9 @@
-import { DocumentsBuilder, DOC_FORMATS, LINKED_DOCUMENTS } from '@/components/organisms/DocumentsBuilder';
+import { useState } from 'react';
+import { DocumentsBuilder, DOC_FORMATS, docFormat, fileMatchesFormat, formatInfo, LINKED_DOCUMENTS } from '@/components/organisms/DocumentsBuilder';
+import { DocumentPreview } from '@/components/organisms/StudentPreview';
 import type { DropdownItem } from '@/components/molecules/DropdownMenu';
 import { Icon } from '@/components/atoms/Icon';
-import { toast } from '@crm/shared/toast/toast';
+import { removedToast, toast } from '@crm/shared/toast/toast';
 import { confirmDel, reveal } from './AppBuilderPane';
 import { docsApi, docUsed, setPane, storeOf, useCore, usePane, useWiz, type BuilderSlice, type Ctx } from './wizardStore';
 import type { WizardUi } from './useWizardUi';
@@ -12,13 +14,18 @@ export function DocsBuilderPane({ ctx, ui }: { ctx: Ctx; ui: WizardUi }) {
   const core = useCore();
   const panel = usePane('docs');
   const st: BuilderSlice = ctx === 'wiz' ? wiz : core;
+  const [preview, setPreview] = useState<number | null>(null);
   const focusAt = (id: string) => reveal(`[data-key="${id}"]`);
   /** A custom document opens its 4 formats (with icon); a fixed one the 21 fixed documents — the ones already used are greyed out ("Added"). */
   const onTypeClick = (i: number) => {
     const d = st.docs[i];
     if (!d) return;
     if (!d.fixed) {
-      ui.openMenu(DOC_FORMATS.map(([label, ico]) => ({ label, svg: <Icon name={`vx:${ico}`} size={18} color="var(--c-primary-1000)" /> })) as DropdownItem[], (v) => docsApi.patch(ctx, i, { type: v }), { current: d.type, fit: true });
+      ui.openMenu(DOC_FORMATS.map(([label, ico]) => ({ label, sub: formatInfo(label).formats, svg: <Icon name={`vx:${ico}`} size={18} color="var(--c-primary-1000)" /> })) as DropdownItem[], (v) => {
+        const drop = !!d.file && !fileMatchesFormat(v, d.file);
+        if (drop) toast(`The attached file was removed: it isn’t a ${v.toLowerCase()} format`);
+        docsApi.patch(ctx, i, drop ? { type: v, file: '' } : { type: v });
+      }, { current: docFormat(d.type), fit: true });
       return;
     }
     ui.openMenu(
@@ -28,6 +35,7 @@ export function DocsBuilderPane({ ctx, ui }: { ctx: Ctx; ui: WizardUi }) {
     );
   };
   return (
+    <>
     <DocumentsBuilder
       documents={st.docs}
       selected={st.docSel}
@@ -38,7 +46,15 @@ export function DocsBuilderPane({ ctx, ui }: { ctx: Ctx; ui: WizardUi }) {
       onNote={(i, note) => docsApi.patch(ctx, i, { note })}
       onToggleNote={(i) => { docsApi.toggleNote(ctx, i); const d = storeOf(ctx).get().docs[i]; if (d?.noteOpen) reveal(`[data-key="${d.id}"]`, 'input[placeholder^="Helper"]'); }}
       onTypeClick={onTypeClick}
-      onFile={(i, f) => { if (f.size > 10485760) { toast('The file is larger than 10 MB'); return; } docsApi.patch(ctx, i, { file: f.name }); toast('File attached'); }}
+      onFile={(i, f) => {
+        const d = st.docs[i];
+        if (f.size > 10485760) { toast('The file is larger than 10 MB'); return; }
+        if (!fileMatchesFormat(d.type, f.name)) { toast(`${docFormat(d.type)} accepts ${formatInfo(d.type).formats}`); return; }
+        docsApi.patch(ctx, i, { file: f.name });
+        toast('File attached');
+      }}
+      onRemoveFile={(i) => { const file = st.docs[i].file; docsApi.patch(ctx, i, { file: '' }); removedToast('File removed', () => docsApi.patch(ctx, i, { file })); }}
+      onPreview={setPreview}
       onDelete={(i) => confirmDel(ctx, `"${st.docs[i].name || 'this document'}"`, (w) => { w.docs.splice(i, 1); w.docSel = Math.min(w.docSel, w.docs.length - 1); })}
       onDuplicate={(i) => { focusAt(docsApi.duplicate(ctx, i)); }}
       onRequired={(i, on) => docsApi.patch(ctx, i, { required: on })}
@@ -50,5 +66,7 @@ export function DocsBuilderPane({ ctx, ui }: { ctx: Ctx; ui: WizardUi }) {
         focusAt(id);
       }}
     />
+    {preview !== null && st.docs[preview] ? <DocumentPreview document={st.docs[preview]} onClose={() => setPreview(null)} /> : null}
+    </>
   );
 }

@@ -49,6 +49,10 @@ export interface ModalProps {
   actions?: ModalAction[];
   /** Wide dialog, 520 px instead of 440. */
   wide?: boolean;
+  /** Own width in px (never wider than the window). */
+  width?: number;
+  /** The footer button(s) fill the footer. */
+  block?: boolean;
   /** Shown / hidden. Default `true`. */
   open?: boolean;
   /** Close (x), Esc, press on the backdrop. */
@@ -65,7 +69,7 @@ export interface ModalProps {
 }
 
 /** Prototype `modal({title, body, actions, wide})` — `.overlay > .modal`, centred, 440 px (520 wide), 12 px gap actions. */
-export function Modal({ title, children, actions = [], wide, open = true, onClose, focusIndex, autoFocus, inline, inlineHeight = 420, className }: ModalProps) {
+export function Modal({ title, children, actions = [], wide, width, block, open = true, onClose, focusIndex, autoFocus, inline, inlineHeight = 420, className }: ModalProps) {
   const ref = useRef<HTMLDivElement>(null);
   /* any popup closes the open drawers; Cancel reopens them, a save leaves them closed (popupGate) */
   const savedRef = useRef(false);
@@ -96,15 +100,15 @@ export function Modal({ title, children, actions = [], wide, open = true, onClos
   const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
   return (
     <div className="overlay" style={inline ? inlineOverlay(inlineHeight) : undefined} onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }} onKeyDown={onKey}>
-      <div ref={ref} className={clsx('modal flex flex-col', className)} role="dialog" aria-modal="true" aria-label={title} style={{ maxHeight: 'calc(100vh - 48px)', ...(wide ? { width: 520 } : null) }}>
+      <div ref={ref} className={clsx('modal flex flex-col', className)} role="dialog" aria-modal="true" aria-label={title} style={{ maxHeight: 'calc(100vh - 48px)', ...(wide ? { width: 520 } : null), ...(width ? { width, maxWidth: 'calc(100vw - 32px)' } : null) }}>
         <div className="shrink-0 flex items-start justify-between gap-3 mb-3">
           <h3 className="text-xl font-semibold text-grey-1000">{title}</h3>
           <IconButton icon="p:x" iconSize={16} size="32" radius="lg" aria-label="Close" onClick={close} />
         </div>
         {/* 16 Dec (prototype `mFit`): header and buttons stay, the middle scrolls; a line above the buttons only when it scrolls */}
         <div ref={bodyRef} className="mbody text-sm text-grey-800 min-h-0 flex-1 overflow-y-auto" style={{ margin: '0 -24px', padding: '2px 24px', paddingBottom: scrolls ? 16 : 2 }}>{children}</div>
-        <div className={clsx('mfoot shrink-0 flex justify-end gap-3', scrolls ? 'border-t border-primary-100 pt-4' : 'mt-6')}>
-          {actions.map((a, i) => <ModalButton key={i} action={{ ...a, saves: undefined, onClick: () => { savedRef.current = a.saves ?? !/^(cancel|close)$/i.test(a.label.trim()); a.onClick?.(); } }} />)}
+        <div className={clsx('mfoot shrink-0 flex gap-3', !block && 'justify-end', scrolls ? 'border-t border-primary-100 pt-4' : 'mt-6')}>
+          {actions.map((a, i) => <ModalButton key={i} className={block ? 'w-full justify-center' : undefined} action={{ ...a, saves: undefined, onClick: () => { savedRef.current = a.saves ?? !/^(cancel|close)$/i.test(a.label.trim()); a.onClick?.(); } }} />)}
         </div>
       </div>
     </div>

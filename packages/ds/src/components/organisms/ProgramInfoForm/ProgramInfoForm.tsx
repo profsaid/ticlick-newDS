@@ -4,6 +4,7 @@ import { Icon } from '@/components/atoms/Icon';
 import { Switch } from '@/components/atoms/Switch';
 import { SelectButton } from '@/components/atoms/SelectButton';
 import { Card } from '@/components/molecules/Card';
+import { GeoSelect, type CitySel } from '@/components/molecules/GeoSelect';
 import { FileDropzone, type DropzoneImage } from '@/components/molecules/FileDropzone';
 import { RichTextEditor } from '@/components/molecules/RichTextEditor';
 import { PaymentModeSegment, PaymentPlan, PLAN_HINT, type PaymentMode, type PaymentPlanProps, type PlanItem, type PlanUnit } from '@/components/molecules/PaymentPlan';
@@ -30,8 +31,12 @@ export interface ProgramInfoValue {
   desc: string;
   /** Program type (Exchange only). */
   ptype?: string;
+  /** The chosen countries / cities as text (joined with ", "). */
   country?: string;
   city?: string;
+  /** Countries and `[country, city]` pairs picked in the two multi-selects. */
+  countries?: string[];
+  citySel?: CitySel[];
   /** All year round: dates are disabled. */
   allYear?: boolean;
   start?: string;
@@ -60,8 +65,8 @@ export interface ProgramInfoFormProps {
   errors?: ProgramInfoErrors;
   /** Any field changed; `patch` holds the changed keys. */
   onChange?: (patch: Partial<ProgramInfoValue>) => void;
-  /** A select (Program Type, Country, City) pressed; the app opens its menu. */
-  onSelect?: (field: 'ptype' | 'country' | 'city') => void;
+  /** The Program Type select pressed; the app opens its menu. */
+  onSelect?: (field: 'ptype') => void;
   /** Files chosen or dropped in "Program Media" (Exchange) / "Program Images" (Study Abroad). */
   onFiles?: (files: File[]) => void;
   /** Payment plan callbacks (see PaymentPlan). */
@@ -96,7 +101,7 @@ export function ProgramInfoForm({ module = 'exchange', value: v, errors: e = {},
       <FieldLabel>Program Name</FieldLabel>
       <input className={clsx('inp', e.name && '!border-red-600')} value={v.name} placeholder="Enter program Name" aria-label="Program Name" onChange={(x) => set({ name: x.target.value })} />
       <FieldError>{e.name}</FieldError>
-      <RichTextEditor label="Program Description" max={1000} placeholder={DESC_PH} value={v.desc} onChange={(h) => set({ desc: h })} />
+      <RichTextEditor label="Program Description" max={5000} placeholder={DESC_PH} value={v.desc} onChange={(h) => set({ desc: h })} />
     </>
   );
   const exchange = module === 'exchange';
@@ -117,6 +122,7 @@ export function ProgramInfoForm({ module = 'exchange', value: v, errors: e = {},
   }
   const mode: PaymentMode = v.noPay ? 'none' : v.mode ?? 'full';
   const inc = v.inc ?? { pl: true, visa: true, flight: true };
+  const setGeo = (countries: string[], citySel: CitySel[]) => set({ countries, citySel, country: countries.join(', '), city: citySel.map((x) => x[1]).join(', ') });
   const total = parseFloat(String(v.amount ?? '').replace(/[^0-9.]/g, '')) || 0;
   return (
     <div className="p-6 pb-10">
@@ -132,12 +138,11 @@ export function ProgramInfoForm({ module = 'exchange', value: v, errors: e = {},
         <div className="grid grid-cols-2 gap-4">
           <div>
             <FieldLabel>Country</FieldLabel>
-            <SelectButton value={v.country} placeholder="Select country" error={!!e.country} onClick={() => onSelect?.('country')} />
-            <FieldError>{e.country}</FieldError>
+            <GeoSelect kind="country" countries={v.countries ?? []} citySel={v.citySel ?? []} error={e.country} onChange={setGeo} />
           </div>
           <div>
             <FieldLabel>City (optional)</FieldLabel>
-            <SelectButton value={v.city} placeholder="Select city" disabled={!v.country} onClick={() => onSelect?.('city')} />
+            <GeoSelect kind="city" countries={v.countries ?? []} citySel={v.citySel ?? []} onChange={setGeo} />
           </div>
         </div>
       </Card>

@@ -25,7 +25,7 @@ export const NoRules: Story = { args: { stageIdx: 1, rules: [] } };
 /** Stage with a document and a video attached. */
 export const WithAttachments: Story = { args: { stages: STAGES.map((s, i) => (i === 0 ? { ...s, docName: 'Orientation.pdf', videoName: 'Welcome.mp4' } : s)), rules: [] } };
 /** A reminder card. */
-export const WithReminder: Story = { args: { rules: [{ kind: 'reminder', name: 'Send passport reminder', msg: 'Please upload your passport.' }] } };
+export const WithReminder: Story = { args: { rules: [{ kind: 'reminder', name: 'Send passport reminder', reminder: { name: 'Send passport reminder', ch: 'Email', tpl: 'passport_missing', days: '3' } }] } };
 /** The Stages panel open: opening it closed Content (single-open accordion). */
 export const StagesPanelOpen: Story = { args: { panelOpen: 'Stages' } };
 /** No stages yet: empty state, the Stages panel opens first, Content's buttons are disabled. */

@@ -11,7 +11,7 @@ import { toast } from '@crm/shared/toast/toast';
 import {
   ADR, BK_RULES, COUNTRY, CUR, FIN, ORG_CC, WAL, autoLabel, cName, check, curName, def, ident, ruleKey, type BankKey, type BankRec,
 } from './rules';
-import { byId, dupOf, diff, live, list, log, nm, relabel, setOpen, touch, type Owner } from './store';
+import { byId, dupOf, diff, live, list, log, nm, relabel, setOpen, setTab, touch, type Owner } from './store';
 
 /** What the add / edit drawer keeps while it is open (prototype `F`). */
 interface FState {
@@ -152,6 +152,7 @@ export function BankForm({ owner, rec, wallet, onDone }: BankFormProps) {
         log(owner, `added ${nm(f)}`, diff({ id: '', cc: f.cc }, f).concat(W ? [] : [['Bank country', '', cName(f.cc)]]));
       }
       s.busy = false;
+      setTab(owner, W) /* saving switches to that chip */;
       setOpen(owner, null);
       touch();
       toast(`${nm(f)} ${id ? 'saved' : 'added'}${dup ? ` · same ${ident(f).l} as ${nm(dup)}` : ''}`);

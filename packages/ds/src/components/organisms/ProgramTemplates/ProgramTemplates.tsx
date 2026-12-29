@@ -10,8 +10,10 @@ export interface TemplateCardData {
   mine?: boolean;
   /** Line under the name: "Saved 29 Nov 2026" for your own, "Work and Travel · United States" for Ticlick's. */
   sub: string;
-  /** Two-line description. */
+  /** Two-line description; empty shows "No description". */
   desc: string;
+  /** Tooltip of the description (may have several lines). */
+  tip?: string;
   stages: number;
   questions: number;
   documents: number;
@@ -24,28 +26,26 @@ const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
 export interface TemplateCardProps extends Omit<TemplateCardData, 'keywords'> {
   /** The ⋮ button of your own template (anchor for the Rename / Delete menu). */
   onMore?: (anchor: HTMLButtonElement) => void;
-  onPreview?: () => void;
   onUse?: () => void;
 }
 
-/** A template of the program start page (prototype `card`): icon, name, line, description, counts, Preview and Use template. */
-export function TemplateCard({ id, name, mine, sub, desc, stages, questions, documents, onMore, onPreview, onUse }: TemplateCardProps) {
+/** A template of the program start page (prototype `card`): icon, name, line, description, counts, Use template. */
+export function TemplateCard({ id, name, mine, sub, desc, tip, stages, questions, documents, onMore, onUse }: TemplateCardProps) {
   return (
     <div className="wcard p-4 flex flex-col min-h-[196px] hover:border-primary-300 transition" data-key={id} data-pt={id}>
       <div className="flex items-start gap-3">
         <span className="w-10 h-10 rounded-xl bg-primary-100 inline-flex items-center justify-center shrink-0"><Icon name="vx:layer" size={20} color="var(--c-primary-1000)" /></span>
         <div className="flex-1 min-w-0">
-          <div className="text-base font-semibold text-grey-1000 truncate" title={name}>{name}</div>
+          <div className="text-base font-semibold text-grey-1000 leading-snug line-clamp-2" title={name}>{name}</div>
           <div className="text-xs text-grey-600 mt-0.5 truncate">{sub}</div>
         </div>
         {mine ? (
           <button type="button" className="iconbtn !w-8 !h-8 !border-0" aria-haspopup="menu" aria-expanded="false" aria-label={`More actions for ${name}`} onClick={(e) => onMore?.(e.currentTarget)}><Icon name="v:kebab" size={18} /></button>
         ) : null}
       </div>
-      <div className="text-sm text-grey-700 mt-3 line-clamp-2">{desc}</div>
+      <div className="text-sm text-grey-700 mt-3 line-clamp-2 min-h-[40px]" data-tip={tip || undefined}>{desc || 'No description'}</div>
       <div className="text-xs text-grey-600 mt-2">{plural(stages, 'stage')} · {plural(questions, 'question')} · {plural(documents, 'document')}</div>
       <div className="flex gap-2 mt-auto pt-4">
-        <button type="button" className="btn btn-w h-10 px-4 flex-1 justify-center" onClick={onPreview}>Preview</button>
         <button type="button" className="btn btn-p h-10 px-4 flex-1 justify-center" onClick={onUse}>Use template</button>
       </div>
     </div>
@@ -72,18 +72,17 @@ export interface ProgramTemplatesProps {
   onRetry?: () => void;
   onClearSearch?: () => void;
   onMore?: (t: TemplateCardData, anchor: HTMLButtonElement) => void;
-  onPreview?: (t: TemplateCardData) => void;
   onUse?: (t: TemplateCardData) => void;
 }
 
 /** Body of the start page of a new program (`#create/start`, prototype `pgStart`): Blank program, My templates, Ticlick templates, search, and the loading / error / no templates / no results states. */
-export function ProgramTemplates({ status = 'ready', templates, query = '', onQuery, onBlank, onRetry, onClearSearch, onMore, onPreview, onUse }: ProgramTemplatesProps) {
+export function ProgramTemplates({ status = 'ready', templates, query = '', onQuery, onBlank, onRetry, onClearSearch, onMore, onUse }: ProgramTemplatesProps) {
   const k = query.trim().toLowerCase();
   const hit = templates.filter((t) => !k || `${t.name} ${t.keywords}`.toLowerCase().includes(k));
   const mine = hit.filter((t) => t.mine);
   const tc = hit.filter((t) => !t.mine);
   const card = (t: TemplateCardData) => (
-    <TemplateCard key={t.id} {...t} onMore={(a) => onMore?.(t, a)} onPreview={() => onPreview?.(t)} onUse={() => onUse?.(t)} />
+    <TemplateCard key={t.id} {...t} onMore={(a) => onMore?.(t, a)} onUse={() => onUse?.(t)} />
   );
   let b: ReactNode;
   if (status === 'loading') {
@@ -163,73 +162,23 @@ export function ProgramTemplates({ status = 'ready', templates, query = '', onQu
   );
 }
 
-/* ---------------------------------------------------------------- preview (right drawer) */
-
-export interface TemplatePreviewData {
-  about?: string;
-  /** Label / value rows at the top: Program type, Country, Payment. */
-  rows: Array<[string, string]>;
-  stages: Array<{ name: string; sub: string }>;
-  /** The template's own sections of questions, and how many questions they hold in all. */
-  sections: Array<{ name: string; sub: string }>;
-  questions: number;
-  documents: Array<{ name: string; sub: string; required?: boolean }>;
-}
-
-const Li = ({ name, sub, extra }: { name: string; sub?: string; extra?: ReactNode }) => (
-  <div className="rounded-xl border border-primary-200 px-3 py-2.5 flex items-center gap-2">
-    <span className="flex-1 min-w-0"><span className="block text-grey-1000 truncate">{name}</span>{sub ? <span className="block text-xs text-grey-600">{sub}</span> : null}</span>
-    {extra}
-  </div>
-);
-const H3 = ({ title, n }: { title: string; n: number }) => <div className="text-sm font-semibold text-grey-1000 mt-6 mb-2">{title} <span className="font-normal text-grey-600">({n})</span></div>;
-
-/** Body of the template preview drawer (prototype `view`): about, program rows, stages, application questions, documents. */
-export function TemplatePreview({ about, rows, stages, sections, questions, documents }: TemplatePreviewData) {
-  return (
-    <div className="text-sm">
-      {about ? <p className="text-grey-700 mb-3">{about}</p> : null}
-      {rows.map(([a, v]) => (
-        <div key={a} className="flex gap-3 py-2 border-b border-primary-100 last:border-0"><span className="w-[120px] shrink-0 text-grey-600">{a}</span><span className="flex-1 min-w-0 text-grey-1000">{v}</span></div>
-      ))}
-      <H3 title="Stages" n={stages.length} />
-      <div className="flex flex-col gap-2">{stages.length ? stages.map((s, k) => <Li key={k} name={s.name} sub={s.sub} />) : <span className="text-grey-600">No stages</span>}</div>
-      <H3 title="Application questions" n={questions} />
-      <div className="flex flex-col gap-2">
-        {sections.length ? sections.map((s, k) => <Li key={k} name={s.name} sub={s.sub} />) : <span className="text-grey-600">No questions of its own</span>}
-        <span className="text-xs text-grey-600">Your Core Application questions are added on top.</span>
-      </div>
-      <H3 title="Documents" n={documents.length} />
-      <div className="flex flex-col gap-2">{documents.length ? documents.map((d, k) => <Li key={k} name={d.name} sub={d.sub} extra={d.required ? <span className="text-xs text-grey-600">Required</span> : null} />) : <span className="text-grey-600">No documents</span>}</div>
-    </div>
-  );
-}
-
-/* ---------------------------------------------------------------- save / rename */
+/* ---------------------------------------------------------------- save / edit */
 
 export interface SaveTemplateFormProps {
   /** Template name (controlled). */
   name: string;
-  /** Red line under the field ("Enter a template name", "You already have a template with this name"). */
+  /** Description (optional, 200 characters). */
+  about: string;
+  /** Red line under the name ("Enter a template name", "You already have a template with this name"). */
   error?: string;
-  /** "Save as template" shows what is copied and what is not; "Rename" leaves it out. */
-  summary?: { copied: string[]; notCopied: string[] };
   onName?: (v: string) => void;
-  /** Enter in the field. */
+  onAbout?: (v: string) => void;
+  /** Enter in the name field. */
   onEnter?: () => void;
 }
 
-const Col = ({ icon, color, title, items }: { icon: string; color: string; title: string; items: string[] }) => (
-  <div className="rounded-xl bg-primary-50 px-4 py-3">
-    <div className="text-sm font-medium text-grey-1000 mb-1.5">{title}</div>
-    <ul className="flex flex-col gap-1 text-sm text-grey-700">
-      {items.map((x) => <li key={x} className="flex items-start gap-2"><span className="mt-0.5 shrink-0"><Icon name={icon} size={14} color={color} /></span>{x}</li>)}
-    </ul>
-  </div>
-);
-
-/** Body of the "Save as template" / "Rename template" dialog (prototype `ask`): name field with its error, and the Copied / Not copied lists. */
-export function SaveTemplateForm({ name, error, summary, onName, onEnter }: SaveTemplateFormProps) {
+/** Body of the "Save as template" / "Edit template" dialog (prototype `ask`): name with its error, and a description. */
+export function SaveTemplateForm({ name, about, error, onName, onAbout, onEnter }: SaveTemplateFormProps) {
   return (
     <>
       <label className="block text-sm font-medium text-grey-1000">
@@ -241,18 +190,17 @@ export function SaveTemplateForm({ name, error, summary, onName, onEnter }: Save
           value={name}
           placeholder="e.g. Summer program"
           autoFocus
+          autoComplete="off"
           onFocus={(e) => e.currentTarget.select()}
           onChange={(e) => onName?.(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); onEnter?.(); } }}
         />
       </label>
       <div className="text-xs text-red-600 mt-1.5" role="alert" hidden={!error}>{error}</div>
-      {summary ? (
-        <div className="grid grid-cols-2 gap-3 mt-5">
-          <Col icon="p:check" color="var(--c-green-500)" title="Copied" items={summary.copied} />
-          <Col icon="p:x" color="var(--c-grey-600)" title="Not copied" items={summary.notCopied} />
-        </div>
-      ) : null}
+      <label className="block text-sm font-medium text-grey-1000 mt-4">
+        <span className="flex items-center justify-between">Description <span className="text-xs font-normal text-grey-600">Optional · {200 - about.length} left</span></span>
+        <textarea className="inp mt-1.5 resize-none" rows={3} maxLength={200} placeholder="e.g. Our summer program in the US with 3 installments" value={about} onChange={(e) => onAbout?.(e.target.value)} />
+      </label>
     </>
   );
 }

@@ -109,29 +109,54 @@ export function BankCard({ id, wallet, name, bank, logo, isDefault, open, brief,
   );
 }
 
+export interface BankSectionHeadProps {
+  /** Current chip: e-wallets instead of bank accounts. */
+  wallet: boolean;
+  /** How many are saved of each. */
+  counts: { bank: number; wallet: number };
+  onTab: (wallet: boolean) => void;
+  /** The Add button (its menu offers both kinds); leave out to hide it (view only). */
+  onAdd?: (button: HTMLButtonElement) => void;
+}
+
+/** One section with two chips (Bank accounts · E-Wallets, with their counts) and one Add button. */
+export function BankSectionHead({ wallet, counts, onTab, onAdd }: BankSectionHeadProps) {
+  return (
+    <div className="flex items-center justify-between gap-4 mb-3">
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Bank info">
+        {([['Bank accounts', false], ['E-Wallets', true]] as const).map(([label, w]) => {
+          const on = w === wallet;
+          return (
+            <button key={label} type="button" className={clsx('h-9 px-4 rounded-full text-sm inline-flex items-center gap-2 transition', on ? 'bg-primary-100 text-primary-1000 font-medium' : 'bg-white border border-primary-200 text-grey-700 hover:bg-primary-50')} aria-pressed={on} onClick={() => onTab(w)}>
+              <Icon name={w ? 'vx:wallet-money' : 'vx:bank'} size={16} color={on ? 'var(--c-primary-1000)' : 'var(--c-grey-800)'} />{label}<span className={clsx('tnum', !on && 'text-secondary-1100')}>{w ? counts.wallet : counts.bank}</span>
+            </button>
+          );
+        })}
+      </div>
+      {onAdd ? (
+        <button type="button" className="btn btn-p h-10 px-4 shrink-0" aria-haspopup="menu" aria-expanded="false" onClick={(e) => { e.stopPropagation(); onAdd(e.currentTarget); }}>
+          <Icon name="v:plus" size={18} color="#fff" />Add<Icon name="v:chevD" size={16} color="#fff" />
+        </button>
+      ) : null}
+    </div>
+  );
+}
+
 export interface BankListProps {
-  /** `Bank accounts` / `E-Wallets`. */
-  title: string;
   /** How many are saved (the "n of 10"). */
   count: number;
   max: number;
-  /** Line under the title. */
+  /** Line above the cards. */
   hint: string;
-  /** Add button label and handler; leave out to hide it (view only). */
-  addLabel?: string;
-  onAdd?: () => void;
   /** The cards: split into two columns, card 1 left, 2 right, 3 left … */
   children: ReactNode[];
 }
 
-/** A titled list: head (title, "n of 10", hint, Add button) and the cards in two columns. */
-export function BankList({ title, count, max, hint, addLabel, onAdd, children }: BankListProps) {
+/** The cards of the current chip: "n of 10 · hint" and the cards in two columns. */
+export function BankList({ count, max, hint, children }: BankListProps) {
   return (
     <>
-      <div className="flex items-center justify-between gap-4 mb-4">
-        <div className="min-w-0"><h2 className="text-base font-medium text-grey-1000">{title} <span className="text-sm font-normal text-grey-600 tnum">{count} of {max}</span></h2><p className="text-sm text-grey-600">{hint}</p></div>
-        {addLabel ? <BankAddButton className="shrink-0" onClick={onAdd}>{addLabel}</BankAddButton> : null}
-      </div>
+      <p className="text-sm text-grey-600 mb-4"><span className="tnum">{count} of {max}</span> · {hint}</p>
       <div className="grid grid-cols-2 gap-4 items-start">
         {[0, 1].map((c) => <div key={c} className="flex flex-col gap-4 min-w-0">{children.filter((_, i) => i % 2 === c)}</div>)}
       </div>

@@ -31,8 +31,8 @@ function Panel({ rec, id, ids, onChange, onClose }: { rec: Rec; id: string; ids:
   const [chat, setChat] = useState(false) /* Send message: the chat panel beside the side profile */;
   const asg = useAssign('app', id, h.assigned || null);
   const fu = useFollowUpDone(id, rec.c.notes);
-  const app = useAppStatusMenu(h.program, id, rec.c.application?.status);
-  const cards = useMemo(() => participantCards({ ...rec.c, notes: fu.notes, application: rec.c.application && app.status ? { ...rec.c.application, status: app.status } : rec.c.application }, { onCopy: copy.onCopy, onAppStatus: app.onAppStatus }), [rec, fu.notes, app.status]); // eslint-disable-line react-hooks/exhaustive-deps
+  const app = useAppStatusMenu(h.program, id, rec.c.application?.status, h.name, h.partner);
+  const cards = useMemo(() => participantCards({ ...rec.c, notes: fu.notes, application: rec.c.application && app.status ? { ...rec.c.application, status: app.status } : rec.c.application }, { onCopy: copy.onCopy, onAppStatus: app.onAppStatus, appStatusTip: app.tip }), [rec, fu.notes, app.status, app.tip]); // eslint-disable-line react-hooks/exhaustive-deps
   const i = Math.max(0, ids.indexOf(id));
   return (
     <>

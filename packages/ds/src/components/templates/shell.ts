@@ -8,7 +8,9 @@ export function menuActive(route: string, from: 'tracker' | 'other' = 'other'): 
   if (route.startsWith('partner/')) return ['system-users', null]; /* Partner / Sub-agent profile (17 Dec) */
   if (route === 'all-placements') return ['plc', 'view'];
   if (route === 'host-companies') return ['plc', 'hosts'];
-  if (['dashboard', 'reminders', 'tasks', 'universities', 'announcements', 'system-users', 'accounting', 'commissions', 'settings', 'knowledge-center'].includes(route)) return [route, null];
+  const other = ({ settings: 'settings', 'system-users': 'users', announcements: 'ann', universities: 'unis' } as Record<string, string>)[route];
+  if (other) return ['other', other];
+  if (['dashboard', 'reminders', 'tasks', 'accounting', 'commissions', 'knowledge-center'].includes(route)) return [route, null];
   if (b === 'leads' || b === 'lead' || b === 'leads/follow-ups') return ['leads', null];
   if (b === 'programs' || b.startsWith('create')) return ['programs', sa ? 'sa' : 'ex'];
   if (b === 'profile' && from === 'tracker') return [sa ? 'sa' : 'ce', 'track'];

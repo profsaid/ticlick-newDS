@@ -3,7 +3,7 @@ import { DocumentsBuilder } from './DocumentsBuilder';
 
 const DOCS = [
   { id: 'd0', name: 'Passport', sysName: 'Passport', fixed: true, required: false },
-  { id: 'd1', name: 'Signed agreement', type: 'PDF', required: false },
+  { id: 'd1', name: 'Signed agreement', type: 'Document', required: false },
   { id: 'd2', name: 'Introduction video', type: 'Video', required: false },
 ];
 
@@ -13,7 +13,7 @@ const meta = {
   parameters: { layout: 'padded' },
   decorators: [(S) => <div className="bg-app-bg" style={{ width: 1248 }}><S /></div>],
   args: { documents: DOCS, selected: 1 },
-  argTypes: { onSelect: { action: 'select' }, onTypeClick: { action: 'type' }, onToggleNote: { action: 'note' }, onFile: { action: 'file' }, onDelete: { action: 'delete' }, onDuplicate: { action: 'duplicate' }, onRequired: { action: 'required' }, onAddCustom: { action: 'add custom' }, onAddFixed: { action: 'add fixed' }, onPanelOpen: { action: 'panel' } },
+  argTypes: { onSelect: { action: 'select' }, onTypeClick: { action: 'type' }, onToggleNote: { action: 'note' }, onFile: { action: 'file' }, onRemoveFile: { action: 'remove file' }, onPreview: { action: 'preview' }, onDelete: { action: 'delete' }, onDuplicate: { action: 'duplicate' }, onRequired: { action: 'required' }, onAddCustom: { action: 'add custom' }, onAddFixed: { action: 'add fixed' }, onPanelOpen: { action: 'panel' } },
 } satisfies Meta<typeof DocumentsBuilder>;
 export default meta;
 type Story = StoryObj<typeof meta>;

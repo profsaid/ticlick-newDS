@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import {
-  BankCard, BankCountry, BankList, BankMessage, BankSkeleton, BankActivityLog, BankField, BankInput, BankSelect, BankFold, BankPortalRow, BankNote, BankCountryNote,
+  BankCard, BankCountry, BankList, BankSectionHead, BankMessage, BankSkeleton, BankActivityLog, BankField, BankInput, BankSelect, BankFold, BankPortalRow, BankNote, BankCountryNote,
   BankLabelRow, BankLogoField, BankWarning, BankError, BankHelp, BankAddButton,
 } from './BankInfo';
 
@@ -32,8 +32,8 @@ export const Card: Story = { render: () => <div className="max-w-[560px]">{accou
 export const CardOpen: Story = { render: () => <div className="max-w-[560px]">{account(true)}</div> };
 /** An e-wallet card (tile and title centred, two cells). */
 export const WalletCard: Story = { render: () => <div className="max-w-[560px]">{wallet()}</div> };
-/** The list: head with "n of 10", hint and the Add button, cards in two columns. */
-export const List: Story = { render: () => <BankList title="Bank accounts" count={2} max={10} hint="Invoices, payment requests and exports use the default account." addLabel="Add bank account">{[account(), wallet()]}</BankList> };
+/** Chips and the Add button, then "n of 10", the hint and the cards in two columns. */
+export const List: Story = { render: () => <><BankSectionHead wallet={false} counts={{ bank: 2, wallet: 1 }} onTab={() => {}} onAdd={() => {}} /><BankList count={2} max={10} hint="Invoices, payment requests and exports use the default account.">{[account(), wallet()]}</BankList></> };
 /** Empty state of a section. */
 export const Empty: Story = { render: () => <BankMessage icon="vx:bank" title="No bank accounts yet" action={<BankAddButton className="mt-2">Add bank account</BankAddButton>}>Add the account you want to be paid into. The first one becomes the default.</BankMessage> };
 /** Error state. */

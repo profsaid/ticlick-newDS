@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { Icon } from '@/components/atoms/Icon';
+import { Spinner } from '@/components/atoms/Spinner';
 
 /* ---------------------------------------------------------------- stepper */
 
@@ -128,17 +129,21 @@ export interface WizardNextProps {
   last?: boolean;
   /** Primary button disabled (title: "Set up the core application first"). */
   disabled?: boolean;
+  /** Own tooltip of the disabled button. */
+  disabledTitle?: string;
+  /** Spinner and this text while the action runs; both buttons are locked. */
+  busy?: string;
   onSaveLater?: () => void;
   onNext?: () => void;
 }
 
 /** "Save for later" + primary button group at the right of the wizard footer (`fRight`). */
-export function WizardNext({ nextLabel = 'Next', last = false, disabled = false, onSaveLater, onNext }: WizardNextProps) {
+export function WizardNext({ nextLabel = 'Next', last = false, disabled = false, disabledTitle, busy, onSaveLater, onNext }: WizardNextProps) {
   return (
     <div className="flex items-center gap-3">
-      <button type="button" className="btn btn-o h-12 px-5" onClick={onSaveLater}>Save for later</button>
-      <button type="button" className="btn btn-p h-12 px-6" disabled={disabled} title={disabled ? 'Set up the core application first' : undefined} onClick={onNext}>
-        {nextLabel}
+      <button type="button" className="btn btn-o h-12 px-5" disabled={!!busy} onClick={onSaveLater}>Save for later</button>
+      <button type="button" className="btn btn-p h-12 px-6" disabled={disabled || !!busy} title={disabled ? disabledTitle ?? 'Set up the core application first' : undefined} onClick={onNext}>
+        {busy ? <><Spinner />{busy}</> : nextLabel}
         {!last && <Icon name="v:chevR" size={18} />}
       </button>
     </div>

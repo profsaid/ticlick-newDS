@@ -2,11 +2,12 @@ import { useSyncExternalStore } from 'react';
 import type { BuilderQuestion, BuilderSection } from '@/components/organisms/ApplicationBuilder';
 import type { BuilderDocument } from '@/components/organisms/DocumentsBuilder';
 import { checkMedia } from '@/components/molecules/FileDropzone';
-import type { RuleReminder, RuleType } from '@/components/molecules/RuleCard';
+import type { RuleType } from '@/components/molecules/RuleCard';
+import type { Reminder } from '@/utils/reminders';
+import { COUNTRY_LIST } from '@/utils/geo';
 import type { ProgramInfoErrors, ProgramInfoValue } from '@/components/organisms/ProgramInfoForm';
 import type { PlanItem, PlanUnit } from '@/components/molecules/PaymentPlan';
 import { DOCS, EMPTY_INFO, RULES, SECTIONS, STAGES } from '@crm/shared/wizard-samples';
-import { COUNTRY_LIST } from './countries';
 import { WT_APP } from './wt-app';
 
 export { COUNTRY_LIST };
@@ -20,11 +21,6 @@ export const START_LABEL = 'From application start';
 export const WIZ_STEPS = ['create/info', 'create/stages', 'create/application', 'create/documents'] as const;
 export const CORE_STEPS = ['core/creation', 'core/application', 'core/documents'] as const;
 export const PROGRAM_TYPES = ['Work and Travel', 'Camp Counselor', 'Internship'];
-/** Sample cities (`COUNTRIES`); a country that is not here shows "No cities available". */
-export const COUNTRIES: Record<string, string[]> = {
-  Egypt: ['Cairo', 'Alexandria', 'Giza'], Germany: ['Berlin', 'Munich', 'Hamburg'], Spain: ['Madrid', 'Barcelona', 'Valencia'],
-  Turkey: ['Istanbul', 'Ankara', 'Izmir'], 'United States': ['New York', 'Chicago', 'Los Angeles'], 'United Kingdom': ['London', 'Manchester', 'Edinburgh'], France: ['Paris', 'Lyon', 'Marseille'],
-};
 /** Types whose answers are a list the admin writes (`CHOICE`, 20 Dec: Yes / No and Countries Multi-select are gone). */
 export const CHOICE = ['Checklist', 'Radio', 'Dropdown'];
 export const defAns = (t: string) => (CHOICE.includes(t) ? ['', ''] : []);
@@ -44,10 +40,17 @@ export interface RuleItem {
   pick?: number;
   /** Required. */
   req?: boolean;
-  vis?: 'Public' | 'Internal';
+  /** `Public`: all admins see the rule; `Private`: only you. */
+  vis?: 'Public' | 'Private';
+  /** Short description under the rule name. */
+  desc?: string;
+  /** Flight info: `Destination` (default) or `Return`. */
+  flt?: string;
   note?: string;
   noteOpen?: boolean;
-  rems?: RuleReminder[];
+  rems?: Reminder[];
+  /** A stage reminder (`kind: 'reminder'`). */
+  rem?: Reminder;
   /** Program question: id of the linked question and the required answer. */
   qid?: string;
   ans?: string;
@@ -81,12 +84,21 @@ export interface WizState extends BuilderSlice {
   ruleSel?: string | null;
   /** Name of the template the program was started from ("Template: …" pill). */
   tplName?: string;
+  /** Editing a row of the programs table. */
+  editId?: string;
+  /** Already published (the review page lists the changes). */
+  live?: boolean;
+  /** Snapshot taken at the last publish. */
+  base?: WizSnapshot;
 }
+export type WizSnapshot = Pick<WizState, 'info' | 'stages' | 'sections' | 'docs'>;
 export interface CoreState extends BuilderSlice {
   created: boolean;
   bannerOpen: boolean;
   doneC: number[];
   draw: number;
+  /** Snapshot taken at the last publish. */
+  base?: Pick<WizState, 'sections' | 'docs'>;
 }
 
 const initWiz = (coreHint = true): WizState => {
@@ -131,14 +143,36 @@ const isWT = (n?: string) => /work\s*&\s*travel/i.test(String(n ?? ''));
 export const wtSections = (): StoreSection[] => WT_APP.map((sec) => ({
   id: uid(), name: sec.name, badge: '', questions: sec.qs.map((q) => mkQ({ title: q.t, type: q.type, required: !!q.req, answers: q.opts.length ? q.opts.slice() : [], kind: 'question' })),
 }));
-/** The prototype's `wizFromRow(row)` (Edit on a programs row): the sample program, named like the row; "Work & Travel" programs open with the live application. */
-export function wizFromRow(row?: { name: string } | null) {
+/** What was published from the wizard, by row id (prototype `S.progWiz`). */
+export const savedPrograms = new Map<string, WizSnapshot>();
+export const wizSnapshot = (w: WizState): WizSnapshot => structuredClone({ info: w.info, stages: w.stages, sections: w.sections, docs: w.docs });
+
+export interface ProgramTableRow { id?: string | number; name: string; status?: string; start?: string; deadline?: string }
+const COUNTRY_BY_NAME: Array<[string, RegExp]> = [['Turkey', /turkey/i], ['United Kingdom', /\bUK\b|london|oxford/i], ['Spain', /spain/i], ['United Arab Emirates', /dubai/i], ['Canada', /canada/i], ['Australia', /australia/i], ['Germany', /german|berlin/i], ['Japan', /japan/i], ['France', /france/i]];
+const isoDay = (t?: string) => { const x = new Date(`${String(t ?? '').replace('Sept', 'Sep')} 12:00`); return Number.isNaN(x.getTime()) ? '' : x.toISOString().slice(0, 10); };
+/** The prototype's `wizFromRow(row)` (Edit on a programs row): what was published, else sample values named like the row; "Work & Travel" programs open with the live application. */
+export function wizFromRow(row?: ProgramTableRow | null) {
   const w = initWiz(wizStore.get().coreHint);
-  if (row) {
-    w.editName = row.name;
-    w.info.name = row.name;
+  if (!row) return w;
+  const saved = savedPrograms.get(String(row.id));
+  if (saved) Object.assign(w, structuredClone(saved), { err: {}, doneR: [] });
+  else {
+    const i = w.info;
     if (isWT(row.name)) { w.sections = wtSections(); w.secIdx = 0; }
+    i.ptype = /intern/i.test(row.name) ? 'Internship' : /camp/i.test(row.name) ? 'Camp Counselor' : 'Work and Travel';
+    i.countries = [(COUNTRY_BY_NAME.find(([, x]) => x.test(row.name)) ?? ['United States'])[0]];
+    i.country = i.countries[0];
+    i.start = isoDay(row.start);
+    i.end = isoDay(row.deadline);
+    if (!i.start || !i.end || i.end <= i.start) { i.allYear = true; i.start = ''; i.end = ''; }
+    i.desc = i.desc || 'Sample description.';
+    i.amount = '2000'; /* sample values: the table rows hold no program details */
   }
+  w.editName = row.name;
+  w.info.name = row.name;
+  w.editId = String(row.id ?? '');
+  w.live = row.status !== 'Draft';
+  w.base = wizSnapshot(w);
   return w;
 }
 
@@ -203,6 +237,7 @@ export function patchInfo(patch: Partial<ProgramInfoValue>) {
   wizStore.update((w) => {
     Object.assign(w.info, patch);
     for (const k of Object.keys(patch)) delete (w.err as Record<string, unknown>)[k];
+    if ('countries' in patch && !patch.countries?.length) w.err.country = (wizStore.get().err as ProgramInfoErrors).country;
     if ('allYear' in patch) { delete w.err.start; delete w.err.end; }
     if ('noPay' in patch) delete w.err.amount;
     if ('mode' in patch || ('noPay' in patch && !patch.noPay)) {
@@ -216,12 +251,8 @@ export function patchInfo(patch: Partial<ProgramInfoValue>) {
     }
   });
 }
-export function setInfoSelect(field: 'ptype' | 'country' | 'city', v: string) {
-  wizStore.update((w) => {
-    w.info[field] = v;
-    if (field === 'country') w.info.city = '';
-    delete w.err[field as 'ptype' | 'country'];
-  });
+export function setProgramType(v: string) {
+  wizStore.update((w) => { w.info.ptype = v; delete w.err.ptype; });
 }
 /** Program Media (`addMedia`): images (.jpg .png .svg .zip) and videos (.mp4 .mov, max 50 MB); the files that fail are listed in `mediaErr`. */
 export function addImages(files: File[]) {
@@ -277,18 +308,25 @@ export const plan = {
   },
 };
 
+/** What is missing in step 1 (`infoErrs`). */
+export function infoErrors(f: ProgramInfoValue): ProgramInfoErrors {
+  const e: ProgramInfoErrors = {};
+  if (!f.name.trim()) e.name = 'Enter the program name';
+  if (!f.ptype) e.ptype = 'Select a program type';
+  if (!f.country) e.country = 'Select at least one country';
+  if (!f.allYear) { if (!f.start) e.start = 'Select a start date'; if (!f.end) e.end = 'Select an end date'; }
+  if (!f.noPay && !String(f.amount ?? '').trim()) e.amount = 'Enter the amount';
+  planValidate(f, e);
+  return e;
+}
+
 /** Step 1 → 2 check (`wnext`, step 0). Returns the toast text, or `null` when the step is valid. */
 export function validateInfo(): string | null {
   let msg: string | null = null;
   wizStore.update((w) => {
     const e: ProgramInfoErrors = {};
     const f = w.info;
-    if (!f.name.trim()) e.name = 'Enter the program name';
-    if (!f.ptype) e.ptype = 'Select a program type';
-    if (!f.country) e.country = 'Select a country';
-    if (!f.allYear) { if (!f.start) e.start = 'Select a start date'; if (!f.end) e.end = 'Select an end date'; }
-    if (!f.noPay && !String(f.amount ?? '').trim()) e.amount = 'Enter the amount';
-    planValidate(f, e);
+    Object.assign(e, infoErrors(f));
     w.err = e;
     if (Object.keys(e).length) msg = e.planSum && Object.keys(e).length === 1 ? 'Installments must add up to the program amount' : 'Please complete the required fields';
   });
@@ -314,17 +352,19 @@ export const stagesApi = {
   name: (v: string) => wizStore.update((w) => { const s = w.stages[w.stageIdx]; if (s) s.name = v.trim() || 'Untitled stage'; }),
   desc: (html: string) => wizStore.update((w) => { const s = w.stages[w.stageIdx]; if (s) s.desc = html; }),
   file: (kind: 'docName' | 'videoName', name: string) => wizStore.update((w) => { const s = w.stages[w.stageIdx]; if (s) s[kind] = name; }),
-  /** Adds a rule / reminder at the top of the current stage and opens the rule; returns its id, or `null` when there is no stage. */
-  addItem: (kind: 'rule' | 'reminder'): string | null => {
+  /** Adds a rule at the top of the current stage and opens it; returns its id, or `null` when there is no stage. */
+  addRule: (): string | null => {
     if (!wizStore.get().stages.length) return null;
     const id = uid();
-    wizStore.update((w) => {
-      const st = w.stages[w.stageIdx];
-      st.items.unshift(kind === 'rule' ? newRule(id) : { id, kind, name: '', msg: '' });
-      if (kind === 'rule') w.ruleSel = id;
-    });
+    wizStore.update((w) => { w.stages[w.stageIdx].items.unshift(newRule(id)); w.ruleSel = id; });
     return id;
   },
+  /** Saves a stage reminder: a new one goes to the top of the stage. */
+  saveStageReminder: (i: number, rem: Reminder) => wizStore.update((w) => {
+    const L = w.stages[w.stageIdx].items;
+    if (i < 0) L.unshift({ id: uid(), kind: 'reminder', name: '', rem });
+    else L[i].rem = rem;
+  }),
   item: (i: number, fn: (it: RuleItem) => void) => wizStore.update((w) => { const it = w.stages[w.stageIdx]?.items[i]; if (it) fn(it); }),
   /** Opens a rule for editing (`selRule`). */
   selectRule: (id: string | null) => wizStore.update((w) => { w.ruleSel = id; }),

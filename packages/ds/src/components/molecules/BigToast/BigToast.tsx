@@ -15,6 +15,8 @@ export interface BigToastProps extends Omit<HTMLAttributes<HTMLDivElement>, 'chi
   variant?: BigToastVariant;
   /** Replaces the tile icon with another registry icon (prototype `o.icon`), e.g. `v:tickCircle`. Ignored for `archive`. */
   icon?: string;
+  /** A second button before Undo ("View in <stage>"); the toast gets wider (`has-v`). */
+  view?: { label: string; onClick: () => void };
   /** Action button label. Default "Undo". */
   undoLabel?: string;
   /** Shows the action button when given (big toasts always have Undo in the product). */
@@ -34,7 +36,7 @@ const INLINE: CSSProperties = { position: 'relative', left: 'auto', top: 0 };
 
 /** Big toast (`.tst-b`): white card, bottom-left, for big actions (archive, trash, bulk, move stage…). Prototype `bigToast()` / `undoToast()`. */
 export function BigToast({
-  message, sub, variant = 'success', icon, undoLabel = 'Undo', onUndo, onClose, ms = 6000, open = true, inline, className, style, ...rest
+  message, sub, variant = 'success', icon, undoLabel = 'Undo', view, onUndo, onClose, ms = 6000, open = true, inline, className, style, ...rest
 }: BigToastProps) {
   const danger = variant === 'danger';
   const [out, setOut] = useState(false);
@@ -63,7 +65,7 @@ export function BigToast({
   const tileIcon = icon ?? (danger ? 'v:trash' : 'v:tickCircle');
   return (
     <div
-      className={clsx('tst-b', out && 'out', hold && 'hold', className)}
+      className={clsx('tst-b', view && 'has-v', out && 'out', hold && 'hold', className)}
       role="status"
       aria-live="polite"
       style={inline ? { ...INLINE, ...style } : style}
@@ -84,6 +86,7 @@ export function BigToast({
         <div className="tst-m">{message}</div>
         {sub ? <div className="tst-sub">{sub}</div> : null}
       </div>
+      {view ? <button type="button" className="tst-u tst-v" onClick={() => { close(); view.onClick(); }}>{view.label}</button> : null}
       {onUndo ? <button type="button" className="tst-u" onClick={() => { onUndo(); close(); }}>{undoLabel}</button> : null}
       <button type="button" className="tst-x" aria-label="Dismiss" onClick={close}><Icon name="p:x" size={14} /></button>
       <span className="tst-bar" style={{ animationDuration: `${ms}ms` }} />

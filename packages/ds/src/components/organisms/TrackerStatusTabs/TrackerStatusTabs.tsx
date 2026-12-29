@@ -8,7 +8,7 @@ import type { HTMLAttributes, KeyboardEvent } from 'react';
 export type TrackerView = 'Active' | 'Completed' | 'Exited';
 
 /** A stage tab: its name and the number of Active participants in it. */
-export interface TrackerStage { stage: string; count?: number }
+export interface TrackerStage { stage: string; count?: number; /** Icon of the tab (Study Abroad only; Cultural Exchange stage tabs have none). */ icon?: string; /** Label shown when it differs from the stage key. */ label?: string }
 
 export interface TrackerStatusTabsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
   /** Stage tabs in order (prototype `EX_STG`: Profile · Ticket · Interview · Visa · Travel), each with its count of Active participants. */
@@ -42,7 +42,7 @@ const TABS: Array<{ view: Exclude<TrackerView, 'Active'>; tone: 'is-g' | 'is-r';
  * when it is chosen, Pending (orange) | Confirmed sub-tabs sit right after it, like Follow-ups Unresolved | Resolved.
  */
 export function TrackerStatusTabs({ stages, stage, view = 'Active', counts = {}, pending = 0, pendingOn = false, onStageChange, onViewChange, onPendingChange, className, ...rest }: TrackerStatusTabsProps) {
-  const tabs: TabItem[] = stages.map((s) => ({ label: s.stage, count: s.count }));
+  const tabs: TabItem[] = stages.map((s) => ({ label: s.label ?? s.stage, value: s.stage, count: s.count, icon: s.icon }));
   const key = (v: boolean) => (e: KeyboardEvent<HTMLSpanElement>) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPendingChange?.(v); } };
   return (
     <Tabs tabs={tabs} value={view === 'Active' ? stage : undefined} onChange={onStageChange} autoIcons={false} className={clsx(className)} {...rest}>

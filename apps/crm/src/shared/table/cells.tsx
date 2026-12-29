@@ -201,15 +201,15 @@ function FxContactCell({ f, id, value }: { f: 'email' | 'phone' | 'wa'; id: stri
   );
 }
 /** A document cell of a table (prototype `docInfo`): the details pop-up with Approve / Reject / Remind / View / Upload; the status is kept for the session. */
-function LiveDocCell({ id, name, doc, status, why }: { id: string; name: string; doc: string; status: DocumentStatus; why?: string }) {
+export function LiveDocCell({ id, name, doc, status, why, onSet }: { id: string; name: string; doc: string; status: DocumentStatus; why?: string; /** The record the cell belongs to keeps the status itself. */ onSet?: (nv: { s: DocumentStatus; why?: string }, msg: string) => void }) {
   const scope = `doc:${location.hash.split('?')[0]}`;
   const e = useRecEdits(scope)[id]?.[doc] as { s: DocumentStatus; why?: string } | undefined;
-  const cur = e ?? { s: status, why };
+  const cur = (onSet ? undefined : e) ?? { s: status, why };
   const [at, setAt] = useState<{ left: number; top: number } | null>(null);
   const [viewer, setViewer] = useState<false | 'view' | 'reject'>(false);
   const [up, setUp] = useState(false);
   const first = name.split(' ')[0];
-  const set = (nv: { s: DocumentStatus; why?: string }, msg: string) => { const undo = editRec(scope, id, doc, nv); toast(msg, undo); };
+  const set = (nv: { s: DocumentStatus; why?: string }, msg: string) => { if (onSet) { onSet(nv, msg); return; } const undo = editRec(scope, id, doc, nv); toast(msg, undo); };
   return (
     <>
       <DocumentCell document={doc} status={cur.s} reason={cur.s === 'Rejected' ? cur.why : undefined} approvedAt={cur.s === 'Approved' ? cur.why : undefined} open={!!at}
@@ -592,6 +592,7 @@ export function renderCell(c: CellDesc, row?: { id: string | number; cells: Cell
     case 'next': return <span className="inline-flex items-center gap-1"><Button size="40" className="!text-sm whitespace-nowrap">{c.t}</Button><IconButton icon="v:kebab" iconSize={18} aria-label="More actions for this application" size="36" radius="lg" /></span>;
     case 'appt': { const st: AppointmentState = /yellow|C27803/i.test(c.color) ? 'pending' : /green|0E9F6E/i.test(c.color) ? 'confirmed' : /red|E02424/i.test(c.color) ? 'declined' : 'none'; return <AppointmentCell date={c.t} state={(({ 'Pending Schedule': 'pending', 'Confirmed Schedule': 'confirmed', 'Declined Schedule': 'declined', 'No Show': 'none' }) as Record<string, AppointmentState>)[c.tip] ?? st} />; }
     case 'satog': return <SaTogCell c={c} />;
+    case 'node': return c.node as ReactNode;
     case 'linv': return <div className="leading-tight"><span className={clsx('cell font-medium', c.sub ? 'line-through text-grey-500' : 'text-primary-1000')}>{c.t}</span>{c.sub ? <div className="text-[11px] text-grey-600 mt-0.5">{c.sub}</div> : null}</div>;
     case 'lamt': return <span className={clsx('tnum', c.vo && 'line-through text-grey-500')}>{c.t}</span>;
     case 'lbal': return <div className="leading-tight"><span className="tnum">{c.t}</span>{(c.lines as string[]).map((t, i) => <div key={t} className={clsx('text-[11px] text-grey-600', i ? 'mt-0.5' : /^Kept/.test(t) ? 'mt-1' : 'mt-0.5')}>{t}</div>)}</div>;

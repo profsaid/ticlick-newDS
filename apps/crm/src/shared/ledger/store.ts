@@ -54,6 +54,9 @@ export function useLedger(enabled = true): { ready: boolean; version: number } {
   return { ready: !!seeds, version: v };
 }
 
+/** A Study Abroad application the seeds don't list (the Tracker's records): registered so its ledger can be built. */
+export function addSaRecord(s: SaSeed) { if (!sa.has(s.id) && !ce.has(s.id)) sa.set(s.id, s); }
+
 const recordOf = (id: string): LedgerRecord | undefined => {
   const c = ce.get(id);
   if (c) {

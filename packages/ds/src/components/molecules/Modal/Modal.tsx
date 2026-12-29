@@ -10,6 +10,8 @@ import { Spinner } from '@/components/atoms/Spinner';
 /** A footer button. `danger` = the primary button turned red (`btn-p !bg-red-600 hover:!bg-red-800`). Default `white` (the prototype's default `btn-w`). */
 export interface ModalAction {
   label: string;
+  /** Drawn instead of the label (a label with an icon inside: "Confirm and move to › Visa"). */
+  content?: ReactNode;
   variant?: ButtonVariant | 'danger';
   onClick?: () => void;
   disabled?: boolean;
@@ -32,7 +34,7 @@ export function ModalButton({ action, className, size = '48' }: { action: ModalA
       onClick={action.onClick}
       disabled={action.disabled || !!action.busy}
     >
-      {action.busy ? <><Spinner />{action.busy}</> : action.label}
+      {action.busy ? <><Spinner />{action.busy}</> : action.content ?? action.label}
     </Button>
   );
 }

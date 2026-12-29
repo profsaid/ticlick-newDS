@@ -539,7 +539,7 @@
 {
 "k": "two",
 "a": "30 Dec 2026",
-"b": "Application deadline · in 1d",
+"b": "Application deadline · in 0d",
 "cls": "cell text-secondary-1100 font-medium",
 "cb": "sub2"
 },
@@ -611,7 +611,7 @@
 {
 "k": "two",
 "a": "31 Dec 2026",
-"b": "Application deadline · in 2d",
+"b": "Application deadline · in 1d",
 "cls": "cell text-secondary-1100 font-medium",
 "cb": "sub2"
 },
@@ -683,7 +683,7 @@
 {
 "k": "two",
 "a": "1 Jan 2027",
-"b": "Application deadline · in 3d",
+"b": "Application deadline · in 2d",
 "cls": "cell text-secondary-1100 font-medium",
 "cb": "sub2"
 },
@@ -1619,7 +1619,7 @@
 {
 "k": "two",
 "a": "30 Dec 2026",
-"b": "Application deadline · in 1d",
+"b": "Application deadline · in 0d",
 "cls": "cell text-secondary-1100 font-medium",
 "cb": "sub2"
 },
@@ -1691,7 +1691,7 @@
 {
 "k": "two",
 "a": "31 Dec 2026",
-"b": "Application deadline · in 2d",
+"b": "Application deadline · in 1d",
 "cls": "cell text-secondary-1100 font-medium",
 "cb": "sub2"
 },
@@ -1763,7 +1763,7 @@
 {
 "k": "two",
 "a": "1 Jan 2027",
-"b": "Application deadline · in 3d",
+"b": "Application deadline · in 2d",
 "cls": "cell text-secondary-1100 font-medium",
 "cb": "sub2"
 },

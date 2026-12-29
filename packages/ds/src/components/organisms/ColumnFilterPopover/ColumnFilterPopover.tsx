@@ -23,7 +23,12 @@ export const dateFilterLabel = (t: string): string => {
 
 export interface ColumnFilterPopoverProps {
   /** `choice` = checkbox list of the values in the column (`colFiltPop`) · `date` = date presets, modes and "No date" (`colDatePop`) · `notes` = the same plus Number of notes (`colDatePop` with `nc`). */
-  variant?: 'choice' | 'date' | 'notes' | 'statusDate';
+  variant?: 'choice' | 'date' | 'notes' | 'statusDate' | 'statusHost';
+  /** `statusHost`: the host companies under the statuses, with their row counts, the chosen ones and Clear Selection (both lists). */
+  hosts?: ColumnFilterOption[];
+  hostsSelected?: string[];
+  onHostsSelectedChange?: (values: string[]) => void;
+  onClear?: () => void;
   /** `statusDate`: the heading over the status list ("Visa status"). Its rows come from `options`, the chosen ones from `selected`. */
   listLabel?: string;
   /** Column title (aria-label "Filter <title>", search placeholder). */
@@ -61,12 +66,44 @@ const CK = 'w-4 h-4 rounded border-grey-300 text-primary-1000 focus:ring-primary
 /** Column header filter popover (frozen v1.0.0): a checkbox list with counts, search above 5 values, a None row and Select all / Clear Selection — or date presets (Today … Last 30 days, Exact / Before / After date, No date) — or both for notes columns, with Number of notes. */
 export function ColumnFilterPopover({
   variant = 'choice', title, options = [], noneCount = 0, selected = [], onSelectedChange, date: dateProp, onDateChange, noDateCount = 0,
-  noteCounts = [], noteSelected, onNoteSelectedChange, anchor, onClose, defaultQuery = '', listLabel,
+  noteCounts = [], noteSelected, onNoteSelectedChange, anchor, onClose, defaultQuery = '', listLabel, hosts = [], hostsSelected = [], onHostsSelectedChange, onClear,
 }: ColumnFilterPopoverProps) {
   const [q, setQ] = useState(defaultQuery);
   const [dateState, setDateState] = useState(dateProp ?? '');
   const [mode, setMode] = useState<string | null>(null);
   const [own, setOwn] = useState<string[]>(selected);
+  const [hq, setHq] = useState('');
+
+  if (variant === 'statusHost') {
+    /* prototype `colFiltPop` of the Placement status column (29 Dec): the statuses, then the host companies with a search */
+    const ck = (v: string, n: number, on: boolean, change: (on: boolean) => void) => (
+      <label key={v} className="opt cursor-pointer">
+        <input type="checkbox" className="ck" checked={on} onChange={(e) => change(e.target.checked)} />
+        <span className="flex-1 text-left truncate">{v}</span><span className="text-[11px] text-grey-500">{n}</span>
+      </label>
+    );
+    const toggled = (list: string[], v: string, on: boolean) => (on ? [...list, v] : list.filter((x) => x !== v));
+    const shown = hosts.filter((h) => !hq || h.value.toLowerCase().includes(hq.trim().toLowerCase()));
+    return (
+      <Popover data-v1="" width={290} className="p-2" aria-label="Filter Placement status" anchor={anchor} onClose={onClose}>
+        <div className="flex flex-col">
+          <div className="text-xs font-medium text-grey-600 mb-1 px-2.5 pt-1">Placement status</div>
+          {options.map((o) => ck(o.value, o.count, selected.includes(o.value), (on) => onSelectedChange?.(toggled(selected, o.value, on))))}
+          <div className="border-t border-primary-100 mt-1 pt-2">
+            <div className="text-xs font-medium text-grey-600 mb-1 px-2.5">Host company</div>
+            <div className="px-2.5 pb-1"><input className="w-full h-9 rounded-lg border border-primary-200 bg-[#FAF9FC] px-2.5 text-[13px]" placeholder="Search companies…" aria-label="Search host companies" value={hq} onChange={(e) => setHq(e.target.value)} /></div>
+            <div className="max-h-[200px] overflow-y-auto">
+              {shown.length ? shown.map((o) => ck(o.value, o.count, hostsSelected.includes(o.value), (on) => onHostsSelectedChange?.(toggled(hostsSelected, o.value, on)))) : <div className="px-2.5 py-2 text-xs text-grey-500">No companies match</div>}
+            </div>
+          </div>
+          <div className="border-t border-primary-100 mt-1 pt-2 px-2.5 pb-1 flex items-center justify-between gap-2">
+            <button type="button" className="text-xs font-medium text-red-600 hover:underline disabled:text-grey-400 disabled:no-underline shrink-0" disabled={!selected.length && !hostsSelected.length} onClick={onClear}>Clear Selection</button>
+            <span className="text-[11px] text-grey-500 truncate">{[...selected, ...hostsSelected].join(', ')}</span>
+          </div>
+        </div>
+      </Popover>
+    );
+  }
 
   if (variant === 'notes') {
     return (

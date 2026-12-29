@@ -53,7 +53,7 @@ export function TemplateDialog({ name, items, onName, onToggle, onTitle, onTypeC
           </div>
           <label className="block text-xs text-grey-600 mt-3 mb-1">Section name</label>
           <input className="inp !h-11 !bg-white text-base font-semibold" value={name} aria-label="Section name" onChange={(e) => onName?.(e.target.value)} />
-          <div className="text-xs text-grey-600 mt-2">Untick what you don't need, rename questions or add your own. The template itself won't change.</div>
+          <div className="text-xs text-grey-600 mt-2">Tick the questions you need, rename them or add your own. The template itself won't change.</div>
         </div>
         <div className="flex-1 min-h-0 overflow-y-auto px-6 py-4 flex flex-col gap-3" data-tpl-body>
           {items.map((i) => (

@@ -33,7 +33,7 @@ function desc(td){
   if(q('.app-cell')){const b=q('.app-cell');return {k:'app',a:b.getAttribute('aria-label')}}
   if(q('.doc-ico')){const b=q('.doc-ico');return {k:'doc',a:b.getAttribute('aria-label'),tip:b.dataset.tip||''}}
   if(q('.inv-add')){const s=q('[data-tip]');return {k:'inv',tip:s?s.dataset.tip:'',t:T(td.innerText)}}
-  if(q('.pl-cell')){const b=q('.pl-pill')||q('.pl-cell > *');return {k:'pl',t:T(b.innerText),tip:b.dataset.tip||'',cls:b.className}}
+  if(q('.pl-cell')){const b=q('.pl-pill')||q('.pl-cell > *');const tr=td.closest('tr');const r=tr&&findRow(tr.dataset.id)?.row;const v=r&&plView(r);return {k:'pl',t:T(b.innerText),tip:b.dataset.tip||'',cls:b.className,pv:v?{state:v.state,assigned:v.assigned||[],rej:v.rej||[],items:(v.items||[]).map(plFull)}:null}}
   if(q('.fit')){return {k:'fit',items:[...td.querySelectorAll('.fit-i')].map(e=>e.dataset.t||T(e.innerText))}}
     if(q('[data-act=cellNote]')){const tp=q('[data-tip]');return {k:'notes',t,tip:tp?tp.dataset.tip:''}}
   if(f.matches('div.flex.items-center.gap-1,div.flex.items-center.gap-2')&&f.querySelector('button[aria-label]')&&!f.querySelector('.cell,.rounded-full'))

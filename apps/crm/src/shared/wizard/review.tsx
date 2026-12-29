@@ -8,8 +8,7 @@ import { resourceKey, useResource } from '@crm/data';
 import type { ProgramInfoValue } from '@/components/organisms/ProgramInfoForm';
 import {
   CHOICE, coreStore, isSA, modR, infoErrors, planTotal, ruleIssues, savedPrograms, wizSnapshot, wizStore,
-  type Ctx, type CoreState, type StoreSection, type WizState,
-} from './wizardStore';
+  type Ctx, type CoreState, type StoreSection, type WizState, liveAns } from './wizardStore';
 
 const plain = (s?: string) => String(s ?? '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').trim();
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
@@ -65,8 +64,8 @@ export function reviewIssues(ctx: Ctx, w: WizState | CoreState, go: (path: strin
     s.questions.forEach((q) => {
       if (q.kind === 'core') return;
       if (!(q.title || '').trim()) add('err', 'Application', 'A question has no name', at(q.id), s.name);
-      if (CHOICE.includes(q.type ?? '') && !(q.fixed && q.sysName === 'University')) {
-        const n = (q.answers ?? []).filter((a) => a.trim()).length;
+      if (CHOICE.includes(q.type ?? '') && !(q.fixed && q.sysName === 'University / Institution')) {
+        const n = liveAns(q).length;
         const t = lim(q.title || 'Untitled question');
         if (!n) add('err', 'Application', `"${t}" has no answers to choose from`, at(q.id), s.name);
         else if (n === 1) add('warn', 'Application', `"${t}" has only one answer`, at(q.id), s.name);

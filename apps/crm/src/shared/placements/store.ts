@@ -25,7 +25,8 @@ const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(
 const fmtDate = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
 const HOSTS = ['Cedar Point', 'Six Flags', 'Hyatt Resort', 'Camp Pinewood'];
 const SPON = ['CIEE', 'InterExchange', 'Camp America'];
-const HOSTX: Record<string, { loc?: string; over?: string }> = {};
+const HOSTX: PlacementEnv['HOSTX'] = {};
+const SPX: PlacementEnv['SPX'] = {};
 const PL_LIST = PLACEMENTS as unknown as PlacementEnv['PL_LIST'];
 const PROG_FALLBACK = ['Travel in Turkey', 'WT USA', 'English in UK', 'Internship', 'Camp Counselor', 'Summer Work & Travel', 'Au Pair USA', 'Teach Abroad', 'Volunteer in Spain', 'Hospitality in Dubai',
   'Engineering in Germany', 'Business in the UK', 'Medicine in Hungary', 'Design in Italy', 'Computer Science in the Netherlands', 'Fashion in France', 'Law in Ireland', 'Architecture in Spain'];
@@ -69,7 +70,7 @@ const loadPdf = () => pdfLib || (pdfLib = import('pdfjs-dist').then((m: any) => 
 }).catch(() => { pdfLib = null; throw Error('lib'); }));
 
 const env: PlacementEnv = {
-  HOSTS, SPON, HOSTX, PL_LIST,
+  HOSTS, SPON, HOSTX, SPX, PL_LIST,
   programs: () => { const p = host?.programs() ?? []; return p.length ? p : PROG_FALLBACK; },
   owners: () => [...OWNERS],
   countries: COUNTRY_LIST,
@@ -117,7 +118,7 @@ function plCells(f: Fix, r: { v: PlacementValues; st?: string; apps?: string }):
   const st = r.st || 'Available';
   const pill = f.rows.map((x) => x.cells[9]).find((c) => c?.t === st);
   return [
-    { k: 'txt', t: v.pos, cls: 'cell text-grey-900' }, txtC(v.host), txtC(v.spon || '—'), txtC(v.hcountry || 'United States'), txtC(v.eng || '—'), txtC(v.gen || 'Any'),
+    { k: 'txt', t: v.pos, cls: 'cell text-grey-900' }, txtC(v.host), txtC(v.spon || '—'), txtC(placements.coOf(v)?.cctry || v.hcountry || 'United States'), txtC(v.eng || '—'), txtC(v.gen || 'Any'),
     txtC(placements.housed(v) && v.dep ? `$${v.dep}` : '—'), txtC(v.start ? `${mo(v.start)}–${mo(v.end2 || v.end)}` : '—'), txtC(placements.wageTx(v) || '—'),
     pill ? copy(pill) : { k: 'pill', t: st, cls: 'pill bg-grey-100 text-grey-700', ico: '' }, txtC(placements.rentTx(v) || '—'),
     { k: 'txt', t: v.open || '—', cls: '' }, { k: 'txt', t: r.apps || '0', cls: '' }, copy(base.cells[base.cells.length - 1]),
@@ -127,24 +128,24 @@ function plCells(f: Fix, r: { v: PlacementValues; st?: string; apps?: string }):
 /** Prototype `plNew`: a new host company or sponsor is added with its placement. Returns the undo. */
 async function plNew(v: PlacementValues) {
   const un: (() => void)[] = [];
-  if (v.host && !HOSTS.includes(v.host)) {
+  if (placements.hostNew(v)) {
     const name = v.host as string;
-    HOSTS.push(name); HOSTX[name] = { loc: v.loc || '', over: v.over || '' };
-    const t = await table('host-companies');
+    const row = await table('host-companies');
     const id = uidT();
-    const base = t?.data.rows[0];
-    if (t && base) {
-      const row = copy(base); row.id = id;
-      row.cells = [{ ...copy(base.cells[0]), name, sub: '' }, txtC(v.links?.[0]?.u || '—'), txtC('—'), txtC('—'), txtC('—'), { k: 'dash', t: '—' }, txtC('—'), txtC('—'), txtC('—'), copy(base.cells[base.cells.length - 1])];
-      setRows(t.key, (rows) => [row, ...rows]);
+    const base = row?.data.rows[0];
+    const cell = (x?: string): FixCell => (x ? txtC(x) : { k: 'dash', t: '—' });
+    if (row && base) {
+      const cells = [{ ...copy(base.cells[0]), name, sub: '' }, ...['cweb', 'hcn', 'hct', 'hcem', 'hcph', 'cad1', 'cad2', 'ccity', 'cstate', 'cctry', 'czip', 'over'].map((k) => cell(v[k])), copy(base.cells[base.cells.length - 1])];
+      setRows(row.key, (rows) => [{ ...copy(base), id, cells }, ...rows]);
     }
-    un.push(() => { const i = HOSTS.indexOf(name); if (i > -1) HOSTS.splice(i, 1); delete HOSTX[name]; if (t) setRows(t.key, (rows) => rows.filter((r) => r.id !== id)); });
-  } else if (HOSTX[v.host] && (v.loc || v.over)) {
-    const p = { ...HOSTX[v.host] };
-    HOSTX[v.host] = { loc: v.loc || p.loc, over: v.over || p.over };
-    un.push(() => { HOSTX[v.host] = p; });
+    HOSTS.push(name); HOSTX[name] = Object.fromEntries(placements.COK.map((k) => [k, v[k] || '']));
+    un.push(() => { const i = HOSTS.indexOf(name); if (i > -1) HOSTS.splice(i, 1); delete HOSTX[name]; if (row) setRows(row.key, (rows) => rows.filter((r) => r.id !== id)); });
   }
-  if (v.spon && !SPON.includes(v.spon)) { SPON.push(v.spon); un.push(() => { SPON.splice(SPON.indexOf(v.spon), 1); }); }
+  if (placements.sponNew(v)) {
+    const name = v.spon as string;
+    SPON.push(name); SPX[name] = v.slogo || null;
+    un.push(() => { SPON.splice(SPON.indexOf(name), 1); delete SPX[name]; });
+  }
   return () => un.forEach((f) => f());
 }
 

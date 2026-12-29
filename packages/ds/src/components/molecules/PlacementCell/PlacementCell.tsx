@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import type { ButtonHTMLAttributes } from 'react';
 import { clsx } from 'clsx';
 import { Icon } from '@/components/atoms/Icon';
@@ -54,7 +53,7 @@ const facts = (x: Placement): [string, string][] =>
     ['Dates', x.start && x.end ? `${x.start} – ${x.end}` : ''],
   ] as [string, string][]).filter((r) => r[1]);
 
-/** The placement card (prototype `plCardHtml`): position, host company and its facts. Hover card on "Approved". */
+/** The placement card (prototype `plCardHtml`): position, host company and its facts. */
 export function PlacementCard({ placement }: { placement: Placement }) {
   return (
     <div data-v1="" style={{ display: 'contents' }}>
@@ -72,14 +71,18 @@ export function PlacementCard({ placement }: { placement: Placement }) {
 export interface PlacementCellProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   /** Placement state of the participant. */
   state: PlacementState;
-  /** Number of placements chosen (Waiting approval tooltip: "3 placements chosen — review and approve one"). */
+  /** Selecting: placements offered · Rejected: placements rejected · Waiting approval: placements chosen. */
   count?: number;
-  /** Approved: the placement shown in the hover card. */
+  /** Approved: the placement; its host company is the text of the cell. */
   approved?: Placement;
+  /** Approved: participant name, for the accessible name of the cell. */
+  name?: string;
   /** Waiting approval: the review popover is open (`aria-expanded`). The popover is `PlacementReviewPopover`. */
   open?: boolean;
-  /** Show the hover card of the approved placement (stories; normally on hover and focus). */
-  showCard?: boolean;
+  /** Unassigned / Selecting / Rejected pressed: open the Assign placements drawer. */
+  onPick?: () => void;
+  /** Approved pressed: open the placement in the side profile. */
+  onOpenProfile?: () => void;
 }
 
 const Chevron = () => (
@@ -87,53 +90,30 @@ const Chevron = () => (
 );
 
 /**
- * Placement column cell (prototype `plCell`): one status pill for every state.
- * Waiting approval opens the review popover; Approved shows the placement card on hover; Unassigned and Rejected keep the chevron but do nothing for now.
+ * Placement status cell (prototype `plCell`, 29 Dec): Unassigned / Selecting · n / Rejected · n are pills that open the Assign placements drawer,
+ * Waiting approval opens the review popover, Approved shows the host company and opens the placement in the side profile.
  */
-export function PlacementCell({ state, count = 3, approved, open = false, showCard = false, className, type = 'button', ...rest }: PlacementCellProps) {
-  const [hover, setHover] = useState(false);
+export function PlacementCell({ state, count = 3, approved, name = '', open = false, onPick, onOpenProfile, className, type = 'button', onClick, ...rest }: PlacementCellProps) {
   const cls = PLACEMENT_CLASS[state];
-  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
+  const pill = (text: string, tip: string, press?: () => void, extra?: ButtonHTMLAttributes<HTMLButtonElement>) => (
+    <Tooltip content={tip}>
+      <button type={type} className={clsx('pill !h-7 gap-1', cls, 'pl-pill', className)} aria-haspopup="dialog" {...extra} {...rest} onClick={(e) => { onClick?.(e); if (press) { e.stopPropagation(); press(); } }}>{text}<Chevron /></button>
+    </Tooltip>
+  );
   let top;
-  if (state === 'Unassigned' || state === 'Rejected') {
-    const tip = state === 'Unassigned' ? 'No placements assigned yet' : 'All 3 placements were rejected';
+  if (state === 'Unassigned') top = pill('Unassigned', 'Assign placements', onPick);
+  else if (state === 'Selecting') top = pill(`Selecting · ${count}`, `${count} placement${count === 1 ? '' : 's'} offered — the participant is choosing · click to change`, onPick);
+  else if (state === 'Rejected') top = pill(`Rejected · ${count}`, 'Assign new placements', onPick);
+  else if (state === 'Approved') {
+    const host = approved?.host ?? '';
     top = (
-      <Tooltip content={tip}>
-        <button type={type} className={clsx('pill !h-7 gap-1', cls, 'pl-pill', className)} aria-disabled="true" {...rest}>{state}<Chevron /></button>
+      <Tooltip content="Open the placement in the profile">
+        <button type="button" className="inline-flex items-center gap-1.5 max-w-full min-w-0 rounded-md text-sm font-medium text-green-700 hover:underline focus-visible:ring-2 focus-visible:ring-primary-300" aria-label={`Approved · ${host} — open the placement in ${name}'s profile`} onClick={(e) => { e.stopPropagation(); onOpenProfile?.(); }}>
+          <Icon name="v:tickCircle" size={16} color="#057A55" /><span className="truncate">{host || 'Approved'}</span>
+        </button>
       </Tooltip>
     );
-  } else if (state === 'Selecting') {
-    top = (
-      <Tooltip content="The participant is choosing their 3 preferred placements">
-        <span className={clsx('pill !h-7', cls)} tabIndex={0}>Selecting</span>
-      </Tooltip>
-    );
-  } else if (state === 'Approved') {
-    const shown = approved && (hover || showCard);
-    top = (
-      <>
-        <span
-          ref={setAnchor}
-          className={clsx('pill !h-7', cls, 'cursor-default')}
-          tabIndex={0}
-          aria-label="Approved placement — show details"
-          onMouseEnter={() => setHover(true)}
-          onMouseLeave={() => setHover(false)}
-          onFocus={() => setHover(true)}
-          onBlur={() => setHover(false)}
-        >Approved</span>
-        {approved && shown && anchor ? (
-          <Popover data-v1="" anchor={anchor} width={280} className="pl-hover p-3" role="tooltip"><PlacementCard placement={approved} /></Popover>
-        ) : null}
-      </>
-    );
-  } else {
-    top = (
-      <Tooltip content={`${count} placements chosen — review and approve one`}>
-        <button type={type} className={clsx('pill !h-7 gap-1', cls, 'pl-pill', className)} aria-haspopup="dialog" aria-expanded={open} {...rest}>Waiting approval<Chevron /></button>
-      </Tooltip>
-    );
-  }
+  } else top = pill('Waiting approval', `${count} placements chosen — review and approve one`, undefined, { 'aria-expanded': open });
   return <div data-v1="" className="pl-cell">{top}</div>;
 }
 

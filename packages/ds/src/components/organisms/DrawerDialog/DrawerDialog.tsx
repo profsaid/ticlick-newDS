@@ -42,13 +42,15 @@ export interface DrawerDialogProps {
   inline?: boolean;
   /** Height of the inline stage in px. Default 560. */
   inlineHeight?: number;
+  /** Extra classes on the main drawer (e.g. `mdrawer-xl`, the wide Assign placements drawer). */
+  className?: string;
 }
 
 const FROZEN: CSSProperties = { animationDelay: '-110ms', animationPlayState: 'paused' };
 const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /** Prototype `modal({title, body, actions, drawer: true, sub})` (6 Dec): full-height 440 px right drawer with fixed header and footer and a scrolling body (`.modal.mdrawer`), optional sub-drawer to its left (`.msub`), slide motion `drawer-in / drawer-out`, `sub-in / sub-swap / sub-out`, `ovl-out`; no motion under reduced motion. */
-export function DrawerDialog({ title, children, actions = [], sub, open = true, onClose, onClosed, motion = 'auto', closing: forceClosing, autoFocus, inline, inlineHeight = 560 }: DrawerDialogProps) {
+export function DrawerDialog({ title, children, actions = [], sub, open = true, onClose, onClosed, motion = 'auto', closing: forceClosing, autoFocus, inline, inlineHeight = 560, className }: DrawerDialogProps) {
   const root = useRef<HTMLDivElement>(null);
   const subRef = useRef<HTMLElement>(null);
   const [mounted, setMounted] = useState(open);
@@ -125,7 +127,7 @@ export function DrawerDialog({ title, children, actions = [], sub, open = true, 
     >
       {sub ? renderSub(sub, clsx(subCls, out && 'sub-out'), forceClosing ? FROZEN : undefined, subRef) : null}
       {!sub && ghost ? renderSub(ghost.sub, 'sub-out', inline ? undefined : { position: 'fixed', left: ghost.rect.left, top: ghost.rect.top, width: ghost.rect.width, height: ghost.rect.height, margin: 0, pointerEvents: 'none' }) : null}
-      <aside className={clsx('modal mdrawer', !still && !out && 'drawer-in', out && 'drawer-out')} style={forceClosing ? FROZEN : undefined} role="dialog" aria-modal="true" aria-label={title}>
+      <aside className={clsx('modal mdrawer', className, !still && !out && 'drawer-in', out && 'drawer-out')} style={forceClosing ? FROZEN : undefined} role="dialog" aria-modal="true" aria-label={title}>
         <div className="h-16 shrink-0 px-5 flex items-center justify-between border-b border-primary-200 bg-primary-50">
           <h3 className="text-lg font-semibold text-grey-1000">{title}</h3>
           <IconButton icon="p:x" iconSize={18} size="36" aria-label="Close" onClick={onClose} />

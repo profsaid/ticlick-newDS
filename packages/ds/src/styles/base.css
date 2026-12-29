@@ -44,3 +44,8 @@ body.rv-open .overlay{z-index:91}
 /* Table pages: the stat cells of one `statCards` card are separate 12px cards (prototype `.tbl-page>.card.grid`). */
 .tbl-page>.np-top>.card.grid{gap:12px;border:0 !important;border-radius:0 !important;box-shadow:none !important}
 .tbl-page>.np-top>.card.grid>div{padding:14px 20px;border:1px solid var(--c-primary-200) !important;border-radius:12px}
+
+/* 29 Dec (note 48): the › that opens a Cultural Exchange application review, on row hover */
+.ce-rv{opacity:0;transition:opacity .15s}
+tr:hover .ce-rv,.ce-rv:focus-visible,.pv-drawer .ce-rv{opacity:1}
+@media (hover:none){.ce-rv{opacity:1}}

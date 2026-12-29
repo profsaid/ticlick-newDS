@@ -9,6 +9,10 @@ import { Icon } from '@/components/atoms/Icon';
 import { EditableField, type FieldType } from '@/components/molecules/EditableField';
 import { InvoiceCell, type InvoiceState } from '@/components/molecules/InvoiceCell';
 import { PlacementCell, PLACEMENTS, type PlacementState } from '@/components/molecules/PlacementCell';
+import { PlacementStatusCell } from '@crm/shared/placements/PlacementStatusCell';
+import { PL_STATES, hostsOf, type PlView } from '@crm/shared/placements/status';
+import { Tooltip } from '@/components/atoms/Tooltip';
+import { openCeReview } from '@crm/shared/review/ceStore';
 import { ApplicationStatusCell, APPLICATION_STATUS_ITEMS, APPLICATION_STATUSES, applicationStatusLabel, applicationStatusOfLabel, applicationStatusTip, type ApplicationStatus } from '@/components/molecules/ApplicationStatusCell';
 import { DropdownMenu } from '@/components/molecules/DropdownMenu';
 import { ProgramDatesCell, type DatesState } from '@/components/molecules/ProgramDatesCell';
@@ -43,7 +47,6 @@ import { DocumentViewer } from '@/components/organisms/DocumentViewer';
 import { UploadDialog } from '@/components/organisms/UploadDialog';
 import { SaDocViewer, saPendingAge, SA_DOC_TODAY, type SaDocBase } from '@crm/shared/profile/SaDocViewer';
 import { FlightDrawer } from '@/components/organisms/FlightDrawer';
-import { AssignPlacementsDialog } from '@/components/organisms/AssignPlacementsDialog';
 import { CreateInvoiceDrawer } from '@/components/organisms/CreateInvoiceDrawer';
 import { AddPaymentDrawer } from '@/components/organisms/AddPaymentDrawer';
 import { PhoneEditor } from '@/components/molecules/PhoneEditor';
@@ -124,7 +127,10 @@ function AppStCell({ id, status, percent, name, partner }: { id: string; status:
   const [msg, setMsg] = useState<{ text: string; undo: () => void } | null>(null);
   return (
     <>
-      <ApplicationStatusCell tip={applicationStatusTip(cur, { id, partner: edit?.partner ?? partner, at: edit?.appAt })} status={cur} percent={percent} open={!!anchor} onClick={(ev) => { ev.stopPropagation(); setAnchor(anchor ? null : ev.currentTarget); }} />
+      <div className="flex items-center gap-1 min-w-0 w-full">
+        <ApplicationStatusCell tip={applicationStatusTip(cur, { id, partner: edit?.partner ?? partner, at: edit?.appAt })} status={cur} percent={percent} open={!!anchor} onClick={(ev) => { ev.stopPropagation(); setAnchor(anchor ? null : ev.currentTarget); }} />
+        <Tooltip content="Open the application"><button type="button" className="ce-rv iconbtn !w-8 !h-8 !rounded-lg shrink-0 ml-auto" aria-label={`Open ${name}'s application`} onClick={(ev) => { ev.stopPropagation(); openCeReview(program, id); }}><Icon name="v:chevR" size={16} color="#5B31AA" /></button></Tooltip>
+      </div>
       {anchor ? (
         <DropdownMenu anchor={anchor} open items={APPLICATION_STATUS_ITEMS} className="app-st" search={false} current={applicationStatusLabel(cur)} field="application status" onClose={() => setAnchor(null)}
           onPick={(label) => { setAnchor(null); const v = applicationStatusOfLabel(label); if (v === cur) return; const prev = editPax(program, id, { appStatus: v, appAt: 'Just now' }); setMsg({ text: `${name}: application ${v.toLowerCase()}`, undo: () => restorePax(program, id, prev) }); }} />
@@ -345,20 +351,11 @@ function DatesLive({ id, name, start, end, state, why }: { id: string; name: str
     </span>
   );
 }
-/** Placement cell (prototype `plAssign1` → `plAssignDlg`): Unassigned / Rejected open Assign placements; the cell moves to "Searching or selecting". */
-function PlacementLive({ state, id, name }: { state: PlacementState; id: string; name: string }) {
-  const scope = `pl:${location.hash.split('?')[0]}`;
-  const e = useRecEdits(scope)[id];
-  const cur = (e?.state as PlacementState | undefined) ?? state;
-  const [open, setOpen] = useState(false);
-  const can = cur === 'Unassigned' || cur === 'Rejected';
-  return (
-    <span onClick={(ev) => ev.stopPropagation()} onClickCapture={(ev) => { if (can && (ev.target as HTMLElement).closest('button,[role=button],.pl-cell,span')) { ev.stopPropagation(); setOpen(true); } }}>
-      <PlacementCell state={cur} approved={PLACEMENTS[0]} count={cur === 'Selecting' ? (e?.count as number | undefined) ?? 0 : 0} />
-      {open ? <AssignPlacementsDialog open participant={name} placements={PLACEMENTS.map((p, i) => ({ id: p.id ?? String(i), pos: p.pos, host: p.host, city: p.city ?? '' }))} onClose={() => setOpen(false)}
-        onAssign={(ids) => { setOpen(false); const undo = editRec(scope, id, 'state', 'Selecting'); editRec(scope, id, 'count', ids.length); toast(`${ids.length} placement${ids.length > 1 ? 's' : ''} assigned to 1 participant`, undo); }} /> : null}
-    </span>
-  );
+/** Placement status cell (prototype `plCell`, 29 Dec): see `shared/placements/PlacementStatusCell`. Approved opens the side profile on its Placements card. */
+function PlacementLive({ pv, id, name }: { pv: PlView; id: string; name: string }) {
+  const { program } = useProgram('ce');
+  const ops = useContext(RowOpsContext);
+  return <PlacementStatusCell program={program} id={id} name={name} base={pv} onOpenProfile={() => ops.placement?.(id)} />;
 }
 /** Labels cell of a Cultural Exchange table: the multi-select editor of the prototype's `fcEdit` (search, tick several), saved in the shared edits store with an Undo toast. */
 const LABEL_OPTS = ['Design', 'VIP', 'Urgent', 'Scholarship', 'Returning', 'Docs missing'];
@@ -465,7 +462,7 @@ function fieldCell(c: CellDesc, rowId?: string | number, name = ''): ReactNode {
 }
 
 /** What a page does for its rows' action buttons (Preview opens the side panel, View the full profile). */
-export const RowOpsContext = createContext<{ /** Where the row trash removes from, when it is not this page (prototype fault on `#sa/documents`: the row leaves Applications and stays here). */ delScope?: string; preview?: (id: string) => void; view?: (id: string) => void; /** Opens the side profile on its Visa Info card. */ visa?: (id: string) => void; /** Opens the side profile on its Payments card. */ payments?: (id: string) => void }>({});
+export const RowOpsContext = createContext<{ /** Where the row trash removes from, when it is not this page (prototype fault on `#sa/documents`: the row leaves Applications and stays here). */ delScope?: string; preview?: (id: string) => void; view?: (id: string) => void; /** Opens the side profile on its Visa Info card. */ visa?: (id: string) => void; /** Opens the side profile on its Payments card. */ payments?: (id: string) => void; /** Same for the Placements card. */ placement?: (id: string) => void }>({});
 /** Rows deleted on this page (prototype `rowDel`: at once, big toast with Undo). */
 export const removedScope = () => `rm:${location.hash.split('?')[0]}`;
 function RowActs({ c, id, name, row }: { c: CellDesc; id?: string; name: string; row?: { id: string | number; cells: CellDesc[] } }) {
@@ -595,7 +592,7 @@ export function renderCell(c: CellDesc, row?: { id: string | number; cells: Cell
       const base = st === 'Create invoice' ? { invoice: '' as InvoiceState, total: 0, paid: 0 } : pm ? { invoice: 'Partially Paid' as InvoiceState, total: n2(pm[2]), paid: n2(pm[1]) } : { invoice: (st === 'Paid' ? 'Paid' : 'Unpaid') as InvoiceState, total: amt, paid: st === 'Paid' ? amt : 0 };
       return row?.id != null ? <InvoiceLive {...base} id={String(row.id)} name={rowName(row)} email={String(row.cells.find((x) => x.fc === 'email')?.v ?? '')} /> : <InvoiceCell {...base} name="" />;
     }
-    case 'pl': return row?.id != null ? <PlacementLive state={c.t as PlacementState} id={String(row.id)} name={rowName(row)} /> : <PlacementCell state={c.t as PlacementState} approved={PLACEMENTS[0]} count={0} />;
+    case 'pl': return row?.id != null ? <PlacementLive pv={(c.pv as PlView | undefined) ?? { state: c.t as PlacementState }} id={String(row.id)} name={rowName(row)} /> : <PlacementCell state={c.t as PlacementState} count={0} />;
     case 'fit': return <FitList items={c.items} />;
     case 'notes': { const n = parseInt(c.t, 10) || 0; const m = /Latest (.+) by (.+)$/.exec(c.tip ?? ''); const latest = m ? { on: m[1], by: m[2] } : undefined; return row?.id != null ? <LiveNotesCell scope={`fx:${location.hash.split('?')[0]}`} id={String(row.id)} name={rowName(row)} count={n} latest={latest} /> : <NotesCell count={n} latest={latest} />; }
     case 'acts': return actions(c, row, row ? rowName(row) : '');
@@ -666,6 +663,7 @@ export function cellText(x: CellDesc | undefined): string {
     case 'fc': { const v = x.v === '—' ? '' : String(x.v ?? ''); return x.fc === 'assigned' || x.fc === 'partner' ? v.replace(/^[A-Z]{1,2}\s/, '') : v; }
     case 'pax': case 'who': return String(x.name ?? '');
     case 'fit': return (x.items as string[] | undefined ?? []).join(', ');
+    case 'pl': return String((x.pv as PlView | undefined)?.state ?? x.t ?? '');
     default: return String(x.t ?? x.name ?? x.a ?? x.v ?? x.names ?? '');
   }
 }
@@ -695,7 +693,7 @@ export function fixtureColumns(f: TableFixture): DataTableColumn<FixtureTableRow
       icon: colIcon(c),
       width: c.w,
       sortable: c.sort,
-      filter: i === 0 ? false : protoFilter(f, i) ?? (f.rows[0]?.cells[i]?.k === 'visa' ? { kind: 'statusDate', label: 'Visa status', options: VISA_STATUSES, status: (r: FixtureTableRow) => cellText(r.cells[i]), date: (r: FixtureTableRow) => String(r.cells[i]?.date ?? '') } : f.rows[0]?.cells[i]?.k === 'fc' && f.rows[0]?.cells[i]?.fc === 'age' ? { kind: 'date', date: (r: FixtureTableRow) => { const a = parseInt(String(r.cells[i]?.v ?? ''), 10); return a ? `${new Date().getFullYear() - a}-06-15` : ''; } /* prototype: Age filters by the date of birth (`dv: dob`) */ } : f.rows[0]?.cells[i]?.k === 'app' ? { kind: 'choice', options: APPLICATION_STATUSES } : isDate ? { kind: 'date', date: (r: FixtureTableRow) => isoOfText(cellText(r.cells[i])) }
+      filter: i === 0 ? false : protoFilter(f, i) ?? (f.rows[0]?.cells[i]?.k === 'pl' ? { kind: 'statusHost', statuses: PL_STATES, hosts: () => PLACEMENTS.map((p) => p.host), status: (r: FixtureTableRow) => cellText(r.cells[i]), rowHosts: (r: FixtureTableRow) => hostsOf(r.cells[i]?.pv as PlView | undefined) } : f.rows[0]?.cells[i]?.k === 'visa' ? { kind: 'statusDate', label: 'Visa status', options: VISA_STATUSES, status: (r: FixtureTableRow) => cellText(r.cells[i]), date: (r: FixtureTableRow) => String(r.cells[i]?.date ?? '') } : f.rows[0]?.cells[i]?.k === 'fc' && f.rows[0]?.cells[i]?.fc === 'age' ? { kind: 'date', date: (r: FixtureTableRow) => { const a = parseInt(String(r.cells[i]?.v ?? ''), 10); return a ? `${new Date().getFullYear() - a}-06-15` : ''; } /* prototype: Age filters by the date of birth (`dv: dob`) */ } : f.rows[0]?.cells[i]?.k === 'app' ? { kind: 'choice', options: APPLICATION_STATUSES } : isDate ? { kind: 'date', date: (r: FixtureTableRow) => isoOfText(cellText(r.cells[i])) }
         : isNotes ? { kind: 'notes', dates: () => [], count: (r: FixtureTableRow) => parseInt(String(r.cells[i]?.t ?? '0'), 10) || 0 } : undefined),
       render: (r: FixtureTableRow) => renderCell(r.cells[i], r),
       text: (r: FixtureTableRow) => cellText(r.cells[i]),

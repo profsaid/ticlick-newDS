@@ -12,7 +12,7 @@ import type { FollowUpNoteState } from '@/components/molecules/FollowUpChip';
 import { NoteComposer } from '@/components/molecules/NoteComposer';
 import { NoteRoleBadge } from '@/components/molecules/NoteRoleBadge';
 import { PlacementCell } from '@/components/molecules/PlacementCell';
-import type { PlacementState } from '@/components/molecules/PlacementCell';
+import type { Placement, PlacementState } from '@/components/molecules/PlacementCell';
 import { ProgramDatesCell } from '@/components/molecules/ProgramDatesCell';
 import type { DatesState } from '@/components/molecules/ProgramDatesCell';
 import { ScreeningInterviewCard } from '@/components/molecules/ScreeningInterviewCard';
@@ -204,6 +204,8 @@ export interface ParticipantCardsData {
   documents: { approved: number; pending: number; rejected: number; notUploaded: number; missing: string[]; other?: { count: number; names: string } };
   resume?: { updated: string; filled: number; total: number; sections: string };
   placement?: { position: string; company: string; location: string; state: PlacementState; count?: number; start?: string; end?: string; datesState?: DatesState; applied: number; interested: number; assigned: number };
+  /** The participant's placement model (prototype `plView`): an `Approved` one draws the placement's own facts on the card. */
+  pv?: { state: PlacementState; assigned?: string[]; rej?: string[]; items?: Placement[] };
   appointments?: { upcoming: number; past: number; next?: { day: string; month: string; title: string; when: string; status: string } };
   payments: { invoice: string; status: 'Paid' | 'Partially Paid' | 'Unpaid'; paid: number; total: number };
   visa?: { status: ReactNode; interview?: string };
@@ -216,6 +218,8 @@ export interface ParticipantCardsHandlers {
   onOpenField?: (field: string, cell: HTMLDivElement) => void;
   onAddPlacement?: () => void;
   onAddAppointment?: () => void;
+  /** The Placement status of the Placements card, wired by the host (drawer, review popover). */
+  placementCell?: ReactNode;
   onCreateResume?: () => void;
   onUnlockVisa?: () => void;
   onAddFlight?: () => void;
@@ -242,6 +246,7 @@ export function participantCards(d: ParticipantCardsData, h: ParticipantCardsHan
   const payTone = P.status === 'Paid' ? 'text-green-700' : P.status === 'Partially Paid' ? 'text-secondary-1100' : 'text-red-600';
   const pl = d.placement;
   const ap = d.appointments;
+  const won = d.pv?.state === 'Approved' ? d.pv.items?.[0] : undefined;
   const res = d.resume;
   const tot = ap ? ap.upcoming + ap.past : 0;
   return [
@@ -323,12 +328,17 @@ export function participantCards(d: ParticipantCardsData, h: ParticipantCardsHan
         <div className="text-xs text-grey-500 truncate">{res.sections}</div>
       </>
     ) : <><PvEmpty>No resume yet</PvEmpty><PvAddButton onClick={h.onCreateResume}>Create resume</PvAddButton></> },
-    { name: 'Placements', count: pl ? pl.applied + pl.interested + pl.assigned : d.placementCounts ? d.placementCounts.applied + d.placementCounts.interested + d.placementCounts.assigned : 0, body: pl ? (
+    { name: 'Placements', count: pl ? pl.applied + pl.interested + pl.assigned : d.placementCounts ? d.placementCounts.applied + d.placementCounts.interested + d.placementCounts.assigned : 0, body: won ? (
+      <>
+        <PvRow label="Status"><PvPill className="bg-green-100 text-green-700">Approved</PvPill></PvRow>
+        {([['Position', won.pos], ['Company', won.host], ['Location', [won.city, won.state, won.country].filter(Boolean).join(', ')], ['Wage', won.wage], ['Rent', won.rent], ['Dates', won.start && won.end ? `${won.start} – ${won.end}` : '']] as const).map(([l, v]) => <PvRow key={l} label={l}>{v || '—'}</PvRow>)}
+      </>
+    ) : pl ? (
       <>
         <PvRow label="Position">{pl.position}</PvRow>
         <PvRow label="Company">{pl.company}</PvRow>
         <PvRow label="Location">{pl.location}</PvRow>
-        <PvRow label="Status"><PlacementCell state={pl.state} count={pl.count} /></PvRow>
+        <PvRow label="Status">{h.placementCell ?? <PlacementCell state={pl.state} count={pl.count} />}</PvRow>
         <PvRow label="Program dates"><ProgramDatesCell start={pl.start} end={pl.end} state={pl.datesState} /></PvRow>
         <PvMini items={[['Assigned', pl.assigned], ['Applied', pl.applied], ['Interested', pl.interested]]} />
       </>

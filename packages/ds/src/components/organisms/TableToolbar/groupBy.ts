@@ -3,7 +3,7 @@
  * Tracker: Stage, Visa status, Assigned to, Placement, Partner, Sponsor. Placements: Placement status, Sponsor, Assigned to, Visa status.
  */
 export const GROUP_BY_OPTIONS = {
-  ceTrack: ['Stage', 'Visa status', 'Assigned to', 'Placement', 'Partner', 'Sponsor'],
+  ceTrack: ['Stage', 'Visa status', 'Assigned to', 'Placement status', 'Partner', 'Sponsor'],
   cePlace: ['Placement status', 'Sponsor', 'Assigned to', 'Visa status'],
 } as const;
 

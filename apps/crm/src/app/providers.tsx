@@ -9,6 +9,8 @@ import { TiaProvider } from '@crm/features/tia/TiaProvider';
 import { PaxStatusHost } from '@crm/shared/status/paxStatus';
 import { LedgerHost } from '@crm/shared/ledger/LedgerHost';
 import { VisaHost } from '@crm/shared/visa/VisaHost';
+import { AssignHost } from '@crm/shared/placements/AssignHost';
+import { CeReviewHost } from '@crm/shared/review/CeReviewHost';
 import { ToastHost } from '@crm/shared/toast/toast';
 import { WithdrawalSlots } from '@crm/shared/status/WithdrawalSlots';
 
@@ -41,7 +43,7 @@ export function AppProviders({ children, api, queryClient, session, flags }: App
     <QueryClientProvider client={qc}>
       <ApiContext.Provider value={theApi}>
         <SessionContext.Provider value={theSession}>
-          <FlagsContext.Provider value={theFlags}><PopupPreviewContext.Provider value={PopupPreview}>{children}</PopupPreviewContext.Provider><PaxStatusHost /><LedgerHost /><VisaHost /><ToastHost /></FlagsContext.Provider>
+          <FlagsContext.Provider value={theFlags}><PopupPreviewContext.Provider value={PopupPreview}>{children}</PopupPreviewContext.Provider><PaxStatusHost /><LedgerHost /><VisaHost /><AssignHost /><CeReviewHost /><ToastHost /></FlagsContext.Provider>
         </SessionContext.Provider>
       </ApiContext.Provider>
     </QueryClientProvider>

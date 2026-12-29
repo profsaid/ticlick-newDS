@@ -13,9 +13,8 @@ export const RULES = [
 const mkQ = (id: string, o: Partial<BuilderQuestion> = {}): BuilderQuestion => ({ id, title: 'First installment', type: 'Multi Country', answers: [], ...o });
 export const SECTIONS: BuilderSection[] = [
   { id: 's0', name: 'Personal Information', badge: 'Core', questions: [mkQ('q0', { kind: 'core', type: 'Date', answers: [] }), mkQ('q1', { kind: 'core', type: 'Date', answers: [], hidden: true }), mkQ('q2')] },
-  { id: 's1', name: 'Education Information', badge: 'Core', questions: [] },
-  { id: 's2', name: 'Passport Information', badge: 'Core', questions: [] },
-  { id: 's3', name: 'Language', badge: 'Core', questions: [] },
+  { id: 's1', name: 'Passport & ID', badge: 'Core', questions: [] },
+  { id: 's2', name: 'Education', badge: 'Core', questions: [] },
   { id: 's4', name: 'New Section', questions: [mkQ('q3'), mkQ('q4')] },
   { id: 's5', name: 'Visa', stage: 'Visa Stage', questions: [mkQ('q5', { title: 'Do you have a valid visa?', type: 'Radio', answers: ['Yes', 'No'] })] },
 ];

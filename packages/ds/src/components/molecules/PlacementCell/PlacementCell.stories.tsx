@@ -10,24 +10,23 @@ const meta = {
     count: { control: 'number' },
     approved: { control: 'object' },
     open: { control: 'boolean' },
-    showCard: { control: 'boolean' },
   },
   decorators: [(S, c) => (c.parameters.bare ? <S /> : <div style={{ width: 200 }}><S /></div>)],
 } satisfies Meta<typeof PlacementCell>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** No placements assigned yet. Keeps the chevron, does nothing for now. */
+/** No placements assigned yet: opens the Assign placements drawer. */
 export const Unassigned: Story = {};
-/** The participant is choosing their 3 preferred placements. */
+/** Placements offered, the participant is choosing: opens the drawer to change them. */
 export const Selecting: Story = { args: { state: 'Selecting' } };
 /** Three placements chosen; the pill opens the review popover. */
 export const WaitingApproval: Story = { args: { state: 'Waiting approval' } };
 /** Review popover open. */
 export const WaitingApprovalOpen: Story = { args: { state: 'Waiting approval', open: true } };
-/** Approved: a green tag; hovering it shows the placement card. */
+/** Approved: the host company; opens the placement in the side profile. */
 export const Approved: Story = { args: { state: 'Approved', approved: PLACEMENTS[0] } };
-/** Rejected: all 3 were rejected. Keeps the chevron, does nothing for now. */
+/** Rejected: opens the drawer to assign new placements. */
 export const Rejected: Story = { args: { state: 'Rejected' } };
 
 type Popover = StoryObj<typeof PlacementReviewPopover>;
@@ -46,7 +45,7 @@ export const ReviewPopoverDecided: Popover = {
   parameters: { bare: true },
   render: () => <PlacementReviewPopover name="Hana Adel" state="Approved" items={PLACEMENTS.slice(0, 3).map((p, i) => ({ ...p, st: i === 0 ? ('Approved' as const) : ('Rejected' as const) }))} />,
 };
-/** The placement card shown on hover of "Approved". */
+/** The placement card. */
 export const PlacementCardStory: StoryObj<typeof PlacementCard> = {
   name: 'Placement card',
   parameters: { bare: true },

@@ -77,6 +77,8 @@ export interface DataTableProps<R extends TableRow = TableRow> {
   className?: string;
   /** Class on every row (prototype `rowCls`, e.g. `clickable`). */
   rowClassName?: string;
+  /** A row that can't be chosen (its checkbox is disabled, greyed, with a tooltip) — the Assign placements drawer. */
+  rowState?: (row: R) => { disabled?: boolean; tip?: string; className?: string } | undefined;
   /** Sort state. Omit for local state. */
   sort?: TableSort;
   onSortChange?: (sort: TableSort) => void;
@@ -155,7 +157,7 @@ const cwMin = <R extends TableRow>(c: DataTableColumn<R>) => {
  * empty states; loading rows; the pager and the bulk bar. Every piece of state is controlled when its prop is given and local otherwise.
  */
 export function DataTable<R extends TableRow = TableRow>({
-  columns, rows, variant = 'full', toolbar, className, rowClassName,
+  columns, rows, variant = 'full', toolbar, className, rowClassName, rowState,
   sort: sortProp, onSortChange, filters: filtersProp, onFiltersChange, selection: selProp, onSelectionChange,
   groupBy: groupProp, onGroupByChange, collapsedGroups: colProp, onCollapsedGroupsChange, page: pageProp, onPageChange, pageSize: sizeProp, onPageSizeChange,
   openRowId: openProp, onOpenRowChange, columnWidths: wProp, onColumnWidthsChange, onRowClick, onViewRows, renderSubRows, loading = false, query = '', onClearSearch,
@@ -195,6 +197,7 @@ export function DataTable<R extends TableRow = TableRow>({
       const c = colOf(kind ? fk.slice(1) : fk);
       if (!c) return true;
       const f = c.filter;
+      if (f && f.kind === 'statusHost') return kind === '#' ? (f.rowHosts as (x: R) => string[])(r).some((h) => set.includes(h)) : set.includes((f.status as (x: R) => string)(r));
       if (f && f.kind === 'statusDate') {
         if (kind === '@') { const d = (f.date as (x: R) => string)(r); return set[0] === 'none' ? !d : dateFilterMatches(set[0], d, T); }
         return set.includes((f.status as (x: R) => string)(r));
@@ -322,6 +325,17 @@ export function DataTable<R extends TableRow = TableRow>({
         />
       );
     }
+    if (f && f.kind === 'statusHost') {
+      const sc = new Map<string, number>(f.statuses.map((v) => [v, 0])), hc = new Map<string, number>(f.hosts().map((v) => [v, 0]));
+      rows.forEach((r) => { const s = (f.status as (x: R) => string)(r); sc.set(s, (sc.get(s) ?? 0) + 1); (f.rowHosts as (x: R) => string[])(r).forEach((h) => hc.set(h, (hc.get(h) ?? 0) + 1)); });
+      return (
+        <ColumnFilterPopover
+          variant="statusHost" title={title} anchor={pop.anchor} onClose={close} options={[...sc].map(([value, count]) => ({ value, count }))} selected={filters[popCol.key] ?? []} onSelectedChange={(v) => setFilter(popCol.key, v)}
+          hosts={[...hc].map(([value, count]) => ({ value, count }))} hostsSelected={filters[`#${popCol.key}`] ?? []} onHostsSelectedChange={(v) => setFilter(`#${popCol.key}`, v)}
+          onClear={() => { const n = { ...filters }; delete n[popCol.key]; delete n[`#${popCol.key}`]; setFilters(n); setPage(1); close(); }}
+        />
+      );
+    }
     if (f && f.kind === 'notes') {
       const dates = f.dates as (x: R) => string[];
       const count = f.count as (x: R) => number;
@@ -353,7 +367,7 @@ export function DataTable<R extends TableRow = TableRow>({
     ...Object.entries(filters).filter(([k, v]) => v.length && !k.startsWith('x:') /* `x:` = Filter panel fields with no column: the host sends their tags in `extraChips` */).map(([k, v]) => {
       const c = colOf(k.replace(/^[@#]/, ''));
       const l = c ? columnTitle(c) : k.replace(/^[@#]/, '');
-      return { id: k, label: k[0] === '#' ? `${l} · notes` : l, values: v.map((x) => (x === '__none' ? (k[0] === '@' ? 'No date' : 'None') : k[0] === '@' ? dateFilterLabel(x) : x)) };
+      return { id: k, label: k[0] === '#' ? (c?.filter && c.filter.kind === 'statusHost' ? 'Host company' : `${l} · notes`) : l, values: v.map((x) => (x === '__none' ? (k[0] === '@' ? 'No date' : 'None') : k[0] === '@' ? dateFilterLabel(x) : x)) };
     }),
     ...extraChips,
   ];
@@ -382,11 +396,13 @@ export function DataTable<R extends TableRow = TableRow>({
 
   const rowNode = (r: R, n: number): ReactNode => {
     const on = sel.has(r.id);
+    const rs = rowState?.(r);
     return (
       <Fragment key={`${r.id}-${n}`}>
         <tr
           data-id={r.id}
-          className={clsx(on && 'sel', r.dup && 'dup', r.archived && 'arch', openId === r.id && 'pv-on', rowClassName)}
+          className={clsx(on && 'sel', r.dup && 'dup', r.archived && 'arch', openId === r.id && 'pv-on', rowClassName, rs?.className)}
+          {...(rs?.tip ? { 'data-tip': rs.tip } : {})}
           onClick={(e) => {
             if ((e.target as HTMLElement).closest('button,a,input,label,[role=button]')) return;
             setOpenId(r.id);
@@ -395,7 +411,7 @@ export function DataTable<R extends TableRow = TableRow>({
         >
           <td style={{ padding: '0 0 0 20px' }}>
             <span className="rnum">{n}</span>
-            <Checkbox checked={on} onChange={(e) => setSelection(e.target.checked ? [...selection, r.id] : selection.filter((x) => x !== r.id))} onClick={(e) => e.stopPropagation()} aria-label="Select row" />
+            <Checkbox checked={on} disabled={rs?.disabled} onChange={(e) => setSelection(e.target.checked ? [...selection, r.id] : selection.filter((x) => x !== r.id))} onClick={(e) => e.stopPropagation()} aria-label="Select row" />
           </td>
           {cols.map((c, j) => {
             const copy = c.copy?.(r);
@@ -474,7 +490,7 @@ export function DataTable<R extends TableRow = TableRow>({
           <thead>
             <tr>
               <th style={{ padding: '0 0 0 20px' }}>
-                <Checkbox checked={all} indeterminate={some && !all} onChange={(e) => setSelection(e.target.checked ? [...new Set([...selection, ...sorted.map((r) => r.id)])] : selection.filter((id) => !sorted.some((r) => r.id === id)))} aria-label="Select all" />
+                <Checkbox checked={all} indeterminate={some && !all} onChange={(e) => setSelection(e.target.checked ? [...new Set([...selection, ...sorted.filter((r) => !rowState?.(r)?.disabled).map((r) => r.id)])] : selection.filter((id) => !sorted.some((r) => r.id === id)))} aria-label="Select all" />
               </th>
               {cols.map((c, j) => {
                 const ico = c.icon && c.key !== 'act' ? <span className="hico shrink-0" data-i={c.icon}><Icon name={c.icon} size={16} /></span> : null;

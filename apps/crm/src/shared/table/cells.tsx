@@ -33,6 +33,10 @@ import { editRec, useRecEdits } from './fc';
 import { deletedToast, toast } from '@crm/shared/toast/toast';
 import { LiveNotesCell } from './notes';
 import { CeVisaCell } from '@crm/shared/visa/CeVisaCell';
+import { LedgerPill } from '@/utils/ledgerPill';
+import { InvoiceLedgerCell } from '@crm/shared/ledger/InvoiceLedgerCell';
+import { openInvoiceMenu, openPaymentMenu, openRefund } from '@crm/shared/ledger/LedgerHost';
+import { canRefund, ceOn, createInvoice, refundPill, useLedger } from '@crm/shared/ledger/store';
 import { VISA_STATUSES, type VisaRecord } from '@/utils/visa';
 import { DocumentInfoPopover } from '@/components/molecules/DocumentInfoPopover';
 import { DocumentViewer } from '@/components/organisms/DocumentViewer';
@@ -254,7 +258,28 @@ function FlightLive({ kind, flight, id, name }: { kind: FlightKind; flight?: Fli
 /** Invoice cell (prototype `invCell` + `payAdd` / `invNew`): "+" opens Add payment when a balance is left, or Create Invoice when there is no invoice yet. */
 const isoDay = (d: number) => { const x = new Date(); x.setDate(x.getDate() + d); return x.toISOString().slice(0, 10); };
 const usd$ = (n: number) => `$${n.toLocaleString('en-US')}`;
-function InvoiceLive({ invoice, total, paid, id, name, email }: { invoice: InvoiceState; total: number; paid: number; id: string; name: string; email: string }) {
+function InvoiceLive(props: { invoice: InvoiceState; total: number; paid: number; id: string; name: string; email: string }) {
+  const { id, name, email } = props;
+  const ce = isCe();
+  const { ready } = useLedger(ce);
+  const ops = useContext(RowOpsContext);
+  /* a Cultural Exchange record with an invoice reads the ledger (one source with the side profile and Accounting) */
+  if (ce && ready && ceOn(id)) return <InvoiceLedgerCell id={id} name={name} onOpen={() => ops.payments?.(id)} />;
+  if (ce && ready && !props.invoice) return <InvoiceNew id={id} name={name} email={email} />;
+  return <InvoiceOwn {...props} />;
+}
+/** "Create Invoice" for a Cultural Exchange record with none yet: the new invoice goes into the ledger. */
+function InvoiceNew({ id, name, email }: { id: string; name: string; email: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <span onClick={(ev) => ev.stopPropagation()}>
+      <InvoiceCell invoice="" name={name} onAdd={() => setOpen(true)} />
+      {open ? <CreateInvoiceDrawer open customer={{ name, email }} today={isoDay(0)} due={isoDay(30)} onClose={() => setOpen(false)}
+        onConfirm={(v) => { setOpen(false); const undo = createInvoice(id, v.total); toast(`Invoice created for ${name} · ${usd$(v.total)}${v.email ? ' · emailed' : ''}`, undo); }} /> : null}
+    </span>
+  );
+}
+function InvoiceOwn({ invoice, total, paid, id, name, email }: { invoice: InvoiceState; total: number; paid: number; id: string; name: string; email: string }) {
   const scope = `inv:${location.hash.split('?')[0]}`;
   const e = useRecEdits(scope)[id] as { invoice?: InvoiceState; total?: number; paid?: number } | undefined;
   const cur = { invoice: e?.invoice ?? invoice, total: e?.total ?? total, paid: e?.paid ?? paid };
@@ -420,10 +445,10 @@ function fieldCell(c: CellDesc, rowId?: string | number, name = ''): ReactNode {
 }
 
 /** What a page does for its rows' action buttons (Preview opens the side panel, View the full profile). */
-export const RowOpsContext = createContext<{ preview?: (id: string) => void; view?: (id: string) => void; /** Opens the side profile on its Visa Info card. */ visa?: (id: string) => void }>({});
+export const RowOpsContext = createContext<{ preview?: (id: string) => void; view?: (id: string) => void; /** Opens the side profile on its Visa Info card. */ visa?: (id: string) => void; /** Opens the side profile on its Payments card. */ payments?: (id: string) => void }>({});
 /** Rows deleted on this page (prototype `rowDel`: at once, big toast with Undo). */
 export const removedScope = () => `rm:${location.hash.split('?')[0]}`;
-function RowActs({ c, id, name }: { c: CellDesc; id?: string; name: string }) {
+function RowActs({ c, id, name, row }: { c: CellDesc; id?: string; name: string; row?: { id: string | number; cells: CellDesc[] } }) {
   const ops = useContext(RowOpsContext);
   const [up, setUp] = useState(false);
   const a: string[] = c.a;
@@ -439,7 +464,7 @@ function RowActs({ c, id, name }: { c: CellDesc; id?: string; name: string }) {
   );
   const wrap = (n: ReactNode) => <span onClick={(e) => e.stopPropagation()}>{n}{extra}</span>;
   if (key === '|Delete|View' || key === 'null|Delete|View') return <ActionsCell variant="delete-view" review onReview={() => window.dispatchEvent(new CustomEvent('sa-review', { detail: { id: String(id) } }))} />;
-  if (key === 'Preview|More actions') return wrap(<ParticipantActionsCell onPreview={preview} />);
+  if (key === 'Preview|More actions') return wrap(row?.cells.some(isPstCell) ? <PaxRowActs row={row} onPreview={preview} /> : <ParticipantActionsCell onPreview={preview} />);
   if (key === 'Upload a document|Preview|More actions') return wrap(<ParticipantActionsCell upload onPreview={preview} onUpload={() => setUp(true)} />);
   if (key === 'Preview|Delete') return wrap(<ActionsCell variant="preview" onView={preview} onDelete={del} />);
   if (key === 'Upload a document|Preview|Delete') return wrap(<ActionsCell variant="preview" upload onView={preview} onUpload={() => setUp(true)} onDelete={del} />);
@@ -455,8 +480,8 @@ function RowActs({ c, id, name }: { c: CellDesc; id?: string; name: string }) {
     </div>
   );
 }
-function actions(c: CellDesc, rowId?: string | number, name = ''): ReactNode {
-  return <RowActs c={c} id={rowId != null ? String(rowId) : undefined} name={name} />;
+function actions(c: CellDesc, row?: { id: string | number; cells: CellDesc[] }, name = ''): ReactNode {
+  return <RowActs c={c} id={row ? String(row.id) : undefined} name={name} row={row} />;
 }
 
 /** A participant's status in this program from the prototype's text: `Exited · Withdrawn · Archived`, `Completed`, `Active` … (v1.1.0). */
@@ -470,8 +495,8 @@ function statusOf(text = ''): { status: ProgramStatus; exit?: ExitRecord; archiv
   return { status: parts[0] === 'Completed' ? 'Completed' : 'Active', archived, wreq: /ithdrawal/.test(text) };
 }
 
-/** The Participant status cell of a table row: the status the data says, or the one saved in this session; its menu starts the status change (`pstMenu` → `pstDo`). */
-function PaxStatusCell({ base, program, row }: { base: ReturnType<typeof statusOf>; program: string; row?: { id: string | number; cells: CellDesc[] } }) {
+/** A table row's status: what the data says, or what was saved in this session. */
+function usePaxRow(base: ReturnType<typeof statusOf>, program: string, row?: { id: string | number; cells: CellDesc[] }) {
   const id = row ? String(row.id) : undefined;
   const saved = usePaxRecord(program, id);
   const name = String(row?.cells[0]?.name ?? '');
@@ -480,9 +505,29 @@ function PaxStatusCell({ base, program, row }: { base: ReturnType<typeof statusO
   const needs = !saved && !!id && !!program && (base.status !== 'Active' || base.wreq);
   const prof = useResource(`ce-profiles__${slugOf(program)}` as ResourceKey, { enabled: needs });
   const h = needs ? (prof.data as unknown as { rows: Record<string, { h: { exit: ExitRecord | null; arch: boolean; wreq: WithdrawalRequest | null; done?: { at: string; by: string } | null } }> } | undefined)?.rows[id as string]?.h : undefined;
-  const cur = saved ?? { id, name, program, stage, status: base.status, exit: h?.exit ?? base.exit, done: h?.done ?? null, archived: h ? h.arch : base.archived, withdrawalRequest: h?.wreq ?? null };
-  return <ParticipantStatusCell status={cur.status} exit={cur.exit} done={cur.done} archived={cur.archived} withdrawalRequest={cur.withdrawalRequest} program={program}
+  return saved ?? { id, name, program, stage, status: base.status, exit: h?.exit ?? base.exit, done: h?.done ?? null, archived: h ? h.arch : base.archived, withdrawalRequest: h?.wreq ?? null };
+}
+const isPstCell = (x: CellDesc) => x.k === 'raw' && /\bpst-tag\b/.test(x.html ?? '');
+const pstProgram = (x: CellDesc) => /Status in ([^"]+?)(?: · [^"]*)?"/.exec(x.html)?.[1] ?? '';
+
+/** The Participant status cell of a table row; its menu starts the status change (`pstMenu` → `pstDo`). An exited student's refund state sits next to the tag. */
+function PaxStatusCell({ base, program, row }: { base: ReturnType<typeof statusOf>; program: string; row?: { id: string | number; cells: CellDesc[] } }) {
+  const cur = usePaxRow(base, program, row);
+  const exited = cur.status === 'Exited';
+  const { ready } = useLedger(exited && isCe());
+  const pill = exited && ready && isCe() && row ? refundPill(String(row.id)) : '';
+  const tag = <ParticipantStatusCell status={cur.status} exit={cur.exit} done={cur.done} archived={cur.archived} withdrawalRequest={cur.withdrawalRequest} program={program}
     onSelect={row ? (id) => requestStatus(cur, id) : undefined} />;
+  return pill ? <span className="inline-flex items-center gap-1.5 max-w-full">{tag} <LedgerPill status={pill} /></span> : tag;
+}
+/** Preview + ⋮ of a Tracker row: the menu of the row's status; an exited student also offers Refund. */
+function PaxRowActs({ row, onPreview }: { row: { id: string | number; cells: CellDesc[] }; onPreview: () => void }) {
+  const c = row.cells.find(isPstCell)!;
+  const cur = usePaxRow(statusOf(c.t), pstProgram(c), row);
+  const exited = cur.status === 'Exited';
+  const { ready } = useLedger(exited && isCe());
+  return <ParticipantActionsCell status={cur.status} program={cur.program} exit={cur.exit} done={cur.done} archived={cur.archived} withdrawalRequest={cur.withdrawalRequest}
+    refund={exited && ready && isCe() && canRefund(String(row.id))} onPreview={onPreview} onSelect={(a) => { if (a === 'refund') openRefund(String(row.id)); else requestStatus(cur, a); }} />;
 }
 
 /** A participant's name cell; the name follows a rename of the lead it came from (13 Dec, prototype `setName` renames `l.pax`). */
@@ -533,20 +578,38 @@ export function renderCell(c: CellDesc, row?: { id: string | number; cells: Cell
     case 'pl': return row?.id != null ? <PlacementLive state={c.t as PlacementState} id={String(row.id)} name={rowName(row)} /> : <PlacementCell state={c.t as PlacementState} approved={PLACEMENTS[0]} count={0} />;
     case 'fit': return <FitList items={c.items} />;
     case 'notes': { const n = parseInt(c.t, 10) || 0; const m = /Latest (.+) by (.+)$/.exec(c.tip ?? ''); const latest = m ? { on: m[1], by: m[2] } : undefined; return row?.id != null ? <LiveNotesCell scope={`fx:${location.hash.split('?')[0]}`} id={String(row.id)} name={rowName(row)} count={n} latest={latest} /> : <NotesCell count={n} latest={latest} />; }
-    case 'acts': return actions(c, row?.id, row ? rowName(row) : '');
+    case 'acts': return actions(c, row, row ? rowName(row) : '');
     case 'visa': return <LiveVisaCell id={String(row?.id)} name={row ? rowName(row) : ''} record={c.record as VisaRecord} />;
     case 'raw':
       if (/\bcell-edit\b/.test(c.html ?? '')) return <button type="button" className="cell-edit text-grey-500" aria-label="Assign"><Icon name="v:add" size={16} /></button>;
       if (/data-act="dateAct"/.test(c.html ?? '')) return row?.id != null ? <DatesLive id={String(row.id)} name={rowName(row)} state="Waiting" /> : <ProgramDatesCell />;
       if (/^<span class="flex items-center gap-2 min-w-0"><svg/.test(c.html ?? '')) { const code = /viewBox="0 0 30 30"/.test(c.html) ? 'UK' : /viewBox="0 0 4 4"/.test(c.html) ? 'ES' : ''; if (code) return <CountryCell code={code} />; }
       if (!/\bpst-tag\b/.test(c.html ?? '')) return <span className="cell">{c.t}</span>;
-      return <PaxStatusCell base={statusOf(c.t)} program={/Status in ([^"]+?)(?: · [^"]*)?"/.exec(c.html)?.[1] ?? ''} row={row} />;
+      return <PaxStatusCell base={statusOf(c.t)} program={pstProgram(c)} row={row} />;
     case 'flags': return <CountryCell codes={(c.names as string[]).map((n) => COUNTRY[n]).filter(Boolean)} />;
     case 'cc': return <CountryCell code={COUNTRY[c.t]} />;
     case 'school': return <SchoolCell school={c.name} city={String(c.city)} />;
     case 'next': return <span className="inline-flex items-center gap-1"><Button size="40" className="!text-sm whitespace-nowrap">{c.t}</Button><IconButton icon="v:kebab" iconSize={18} aria-label="More actions for this application" size="36" radius="lg" /></span>;
     case 'appt': { const st: AppointmentState = /yellow|C27803/i.test(c.color) ? 'pending' : /green|0E9F6E/i.test(c.color) ? 'confirmed' : /red|E02424/i.test(c.color) ? 'declined' : 'none'; return <AppointmentCell date={c.t} state={(({ 'Pending Schedule': 'pending', 'Confirmed Schedule': 'confirmed', 'Declined Schedule': 'declined', 'No Show': 'none' }) as Record<string, AppointmentState>)[c.tip] ?? st} />; }
     case 'satog': return <SaTogCell c={c} />;
+    case 'linv': return <div className="leading-tight"><span className={clsx('cell font-medium', c.sub ? 'line-through text-grey-500' : 'text-primary-1000')}>{c.t}</span>{c.sub ? <div className="text-[11px] text-grey-600 mt-0.5">{c.sub}</div> : null}</div>;
+    case 'lamt': return <span className={clsx('tnum', c.vo && 'line-through text-grey-500')}>{c.t}</span>;
+    case 'lbal': return <div className="leading-tight"><span className="tnum">{c.t}</span>{(c.lines as string[]).map((t, i) => <div key={t} className={clsx('text-[11px] text-grey-600', i ? 'mt-0.5' : /^Kept/.test(t) ? 'mt-1' : 'mt-0.5')}>{t}</div>)}</div>;
+    case 'lpill': return <LedgerPill status={c.t} />;
+    case 'lpamt': return <div className="leading-tight"><span className="tnum">{c.t}</span>{c.back ? <div className="text-[11px] text-grey-600 tnum">{c.back}</div> : null}</div>;
+    case 'lpst': return <div className="leading-tight"><LedgerPill status={c.t} />{c.kept ? <div className="text-[11px] text-grey-600 mt-1">{c.kept}</div> : null}</div>;
+    case 'linvacts': return (
+      <div className="flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
+        <IconButton variant="ghost" icon="v:eye" iconSize={18} aria-label="eye" className="!p-1.5 !rounded-lg hover:!bg-primary-100 text-grey-700" />
+        <button type="button" className="iconbtn !w-8 !h-8 !rounded-lg shrink-0" aria-label={`Invoice actions ${c.no}`} aria-haspopup="menu" onClick={(e) => openInvoiceMenu(c.id, c.no, e.currentTarget)}><Icon name="v:kebab" size={16} /></button>
+      </div>
+    );
+    case 'lpacts': return (
+      <div className="flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
+        <button type="button" className="p-1 rounded hover:bg-primary-100" data-msg="Payment details — not part of this flow" aria-label="View"><Icon name="v:eye" size={20} color="var(--c-grey-800)" /></button>
+        <button type="button" className="iconbtn !w-8 !h-8 !rounded-lg !border-0 hover:!bg-primary-100" aria-label={`More actions for ${c.no}`} aria-haspopup="menu" onClick={(e) => openPaymentMenu(c.id, c.no, e.currentTarget)}><Icon name="v:kebab" size={18} /></button>
+      </div>
+    );
     default: return <span className="cell">{c.t}</span>;
   }
 }

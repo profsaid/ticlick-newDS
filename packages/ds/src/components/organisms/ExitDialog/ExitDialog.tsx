@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { KeyboardEvent } from 'react';
+import type { KeyboardEvent, ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { Icon } from '@/components/atoms/Icon';
 import { Modal } from '@/components/molecules/Modal';
@@ -49,6 +49,10 @@ export interface ExitDialogProps {
   /** Cancel, close (x), Esc and backdrop. */
   onCancel?: () => void;
   open?: boolean;
+  /** Extra block at the end of the body (the refund question). */
+  extra?: ReactNode;
+  /** "Mark as exit" is dimmed and can't be pressed (a required question in `extra` is not answered). */
+  locked?: boolean;
   /** Play the soft low tick on open and the falling tones on confirm (prototype does). Default `true`. */
   sound?: boolean;
   /** Draw the icon's final frame, no stroke animation (stories / compares). */
@@ -87,7 +91,7 @@ function reAuto(v: string, auto: string, nw: string, other: boolean): string {
  * Arrow keys move between reasons (and select) and between sub-reasons; picking a reason moves focus to its sub-reasons (Other: to the Reason box).
  */
 export function ExitDialog({
-  name, program, value, defaultValue, onChange, request, error, onConfirm, onCancel, open = true, sound = true, still, autoFocus, inline, inlineHeight,
+  name, program, value, defaultValue, onChange, request, error, onConfirm, onCancel, open = true, sound = true, still, autoFocus, inline, inlineHeight, extra, locked,
 }: ExitDialogProps) {
   const [own, setOwn] = useState<ExitDialogValue>(() => {
     const v = { ...EMPTY_EXIT_VALUE, ...defaultValue };
@@ -209,7 +213,7 @@ export function ExitDialog({
       inlineHeight={inlineHeight}
       autoFocus={false}
       onClose={onCancel}
-      actions={[{ label: 'Cancel', onClick: onCancel, disabled: busy, saves: true /* prototype: this Cancel runs code (`S.exD=null`), so it counts as a save and the side profile stays closed */ }, { label: 'Mark as exit', variant: 'danger', onClick: confirm, disabled: busy }]}
+      actions={[{ label: 'Cancel', onClick: onCancel, disabled: busy, saves: true /* prototype: this Cancel runs code (`S.exD=null`), so it counts as a save and the side profile stays closed */ }, { label: 'Mark as exit', variant: 'danger', onClick: confirm, disabled: busy || locked, className: locked ? '!bg-red-600 !text-white !opacity-50 pointer-events-none !cursor-not-allowed' : undefined }]}
     >
       <div className={clsx('pst-mi is-r', done && 'done')} aria-hidden="true"><StatusAnimIcon kind="r" size={28} still={still} /></div>
       <p className="text-grey-700">{name} · {program}. Only this program changes.</p>
@@ -254,6 +258,7 @@ export function ExitDialog({
           onChange={(e) => { set({ ...d, note: e.target.value }); if (e.target.value.trim() && err) setErr(null); }} />
       </label>
       {errOf('note')}
+      {extra}
     </Modal>
   );
 }

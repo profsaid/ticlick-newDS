@@ -16,6 +16,8 @@ export interface ParticipantActionsCellProps {
   withdrawalRequest?: WithdrawalRequest | null;
   /** The Documents page adds an Upload button. */
   upload?: boolean;
+  /** Exited: the menu offers "Refund". */
+  refund?: boolean;
   onPreview?: () => void;
   onUpload?: () => void;
   /** A menu row (Mark as complete, Mark as exit, Move back to active, Archive, Unarchive, Delete) or Accept / Reject was picked. */
@@ -25,7 +27,7 @@ export interface ParticipantActionsCellProps {
 }
 
 /** Actions column of the three Participants tables (Tracker, Placements, Documents; prototype `actPax`, v1.1.0): Preview and the ⋮ button (`pstRow`) that opens the row's status menu — the table variant, right-aligned under the button: Active → Mark as complete / Mark as exit · Completed → Move back to active, Archive · Exited → also Delete · Archived → Unarchive (and Delete when Exited). */
-export function ParticipantActionsCell({ status = 'Active', program, exit, done, archived, withdrawalRequest, upload, onPreview, onUpload, onSelect, defaultOpen = false }: ParticipantActionsCellProps) {
+export function ParticipantActionsCell({ status = 'Active', program, exit, done, archived, withdrawalRequest, upload, refund, onPreview, onUpload, onSelect, defaultOpen = false }: ParticipantActionsCellProps) {
   const wrap = useRef<HTMLDivElement>(null);
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const [open, setOpen] = useState(defaultOpen);
@@ -36,7 +38,7 @@ export function ParticipantActionsCell({ status = 'Active', program, exit, done,
         <ActionsCell variant="preview" upload={upload} onView={onPreview} onUpload={onUpload} moreOpen={open}
           onMore={(a) => { setAnchor(a); setOpen(!open); }} />
       </div>
-      <ParticipantStatusMenu open={open && !!anchor} anchor={anchor} table right status={status} program={program} exit={exit} done={done} archived={archived} withdrawalRequest={withdrawalRequest}
+      <ParticipantStatusMenu open={open && !!anchor} anchor={anchor} table right refund={refund} status={status} program={program} exit={exit} done={done} archived={archived} withdrawalRequest={withdrawalRequest}
         onClose={() => setOpen(false)} onSelect={onSelect} />
     </>
   );

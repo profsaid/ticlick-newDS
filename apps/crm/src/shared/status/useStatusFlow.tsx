@@ -1,6 +1,9 @@
 import { useState, type ReactNode } from 'react';
 import { StatusConfirmDialog } from '@/components/organisms/StatusConfirmDialog';
-import { ExitDialog, type ExitDialogResult } from '@/components/organisms/ExitDialog';
+import type { ExitDialogResult } from '@/components/organisms/ExitDialog';
+import type { ExitRefundChoice } from '@/components/molecules/ExitRefund';
+import { ExitRefundDialog } from '@crm/shared/ledger/ExitRefundDialog';
+import { afterExit } from '@crm/shared/ledger/store';
 import { RejectWithdrawalDialog } from '@/components/organisms/RejectWithdrawalDialog';
 import { StatusToast } from '@/components/molecules/StatusToast';
 import { BigToast } from '@/components/molecules/BigToast';
@@ -54,9 +57,12 @@ export function useStatusFlowCore(onCommit: (next: ProgramRecord) => void) {
     else if (id === 'unarch') save(rec, { ...rec, archived: false }, 'unarch', 'Unarchived', `${rec.name} is back in the ${rec.status} tab`);
   };
 
-  const onExit = (rec: ProgramRecord, r: ExitDialogResult) => {
+  const complete = (rec: ProgramRecord) => save(rec, { ...rec, status: 'Completed', done: { at: today(), by: ADMIN }, withdrawalRequest: null }, 'complete', 'Marked as complete', `${rec.name} · ${rec.program}`);
+
+  const onExit = (rec: ProgramRecord, r: ExitDialogResult, choice: ExitRefundChoice | null) => {
     const exit: ExitRecord = { reason: r.reason, sub: r.sub, other: r.other, note: r.note, at: today(), by: ADMIN };
     save(rec, { ...rec, status: 'Exited', exit, withdrawalRequest: null }, 'exit', 'Marked as exit', `${rec.name} · ${exitText(exit)}`);
+    if (rec.id && choice) afterExit(rec.id, choice);
   };
 
   const undo = () => { if (toast) onCommit(toast.undo); setToast(null); };
@@ -72,13 +78,13 @@ export function useStatusFlowCore(onCommit: (next: ProgramRecord) => void) {
           status={rec.status === 'Active' ? undefined : rec.status} exit={rec.exit} archived={rec.archived}
           onCancel={() => setOpen(null)}
           onConfirm={() => {
-            if (open.kind === 'complete') save(rec, { ...rec, status: 'Completed', done: { at: today(), by: ADMIN }, withdrawalRequest: null }, 'complete', 'Marked as complete', `${rec.name} · ${rec.program}`);
+            if (open.kind === 'complete') complete(rec);
             else if (open.kind === 'back') save(rec, { ...rec, status: 'Active', exit: null, done: null, archived: false }, 'back', 'Moved back to active', `${rec.name} · ${rec.program}`);
             else save(rec, { ...rec, deleted: true }, 'del', 'Record deleted', `${rec.name} · ${rec.program}`);
           }} />
       ) : null}
       {open?.kind === 'exit' && rec ? (
-        <ExitDialog open name={rec.name} program={rec.program} request={open.request} onCancel={() => setOpen(null)} onConfirm={(r) => onExit(rec, r)}
+        <ExitRefundDialog ledgerId={rec.id} open name={rec.name} program={rec.program} request={open.request} onCancel={() => setOpen(null)} onConfirm={(r, choice) => onExit(rec, r, choice)}
           defaultValue={open.request ? { reason: 'withdrawn', sub: 'Student asked to withdraw', note: rec.withdrawalRequest ? `Request from the Student Portal: “${rec.withdrawalRequest.why}”` : '' } : undefined} />
       ) : null}
       {toast ? (toast.kind === 'plain'
@@ -87,7 +93,7 @@ export function useStatusFlowCore(onCommit: (next: ProgramRecord) => void) {
     </>
   );
 
-  return { select, ui };
+  return { select, complete, ui };
 }
 
 /** One record's status changes held in local state (the participant profile page). */

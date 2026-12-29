@@ -58,6 +58,7 @@ export const reducedMotion = (): boolean => typeof matchMedia === 'function' && 
 
 /* ---- icons: the `vx` outline icons added in v1.1.0 (not in the shared registry yet; paths = prototype `VX[...]`) ---- */
 const PST_VX = {
+  'arrow-right': ['M14.43 5.93L20.5 12L14.43 18.07', 'M3.5 12H20.33'],
   logout: ['M8.90 7.55C9.21 3.95 11.06 2.48 15.11 2.48H15.24C19.71 2.48 21.5 4.27 21.5 8.74V15.27C21.5 19.74 19.71 21.53 15.24 21.53H15.11C11.09 21.53 9.24 20.08 8.91 16.54', 'M15 12H3.62', 'M5.85 8.65L2.5 12L5.85 15.35'],
   'rotate-left': ['M9.11 5.08C9.98 4.82 10.94 4.65 12 4.65C16.79 4.65 20.67 8.53 20.67 13.32C20.67 18.11 16.79 21.99 12 21.99C7.21 21.99 3.33 18.11 3.33 13.32C3.33 11.54 3.87 9.88 4.79 8.5', 'M7.87 5.32L10.76 2', 'M7.87 5.32L11.24 7.78'],
   'tick-circle': ['M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z', 'M7.75 12L10.58 14.83L16.25 9.17'],
@@ -77,11 +78,11 @@ export function PstIcon({ name, size = 16, color = 'currentColor' }: { name: Pst
   );
 }
 
-/** Animated icon kinds (prototype `PST_ICP` keys): g complete · r exit · p back to active · n archive · no unarchive · d delete. */
-export type StatusIconKind = 'g' | 'r' | 'p' | 'n' | 'no' | 'd';
-const KIND_ICON: Record<StatusIconKind, PstVxName> = { g: 'tick-circle', r: 'logout', p: 'rotate-left', n: 'archive-box', no: 'archive-out', d: 'trash-x' };
+/** Animated icon kinds (prototype `PST_ICP` keys): g complete · r exit · p back to active · n archive · no unarchive · d delete · m move. */
+export type StatusIconKind = 'g' | 'r' | 'p' | 'n' | 'no' | 'd' | 'm';
+const KIND_ICON: Record<StatusIconKind, PstVxName> = { g: 'tick-circle', r: 'logout', p: 'rotate-left', n: 'archive-box', no: 'archive-out', d: 'trash-x', m: 'arrow-right' };
 const KIND_COLOR: Record<StatusIconKind, string> = {
-  g: 'var(--c-green-500)', r: 'var(--c-red-600)', p: 'var(--c-primary-1000)', n: 'var(--c-grey-800)', no: 'var(--c-grey-800)', d: 'var(--c-red-600)',
+  g: 'var(--c-green-500)', r: 'var(--c-red-600)', p: 'var(--c-primary-1000)', n: 'var(--c-grey-800)', no: 'var(--c-grey-800)', d: 'var(--c-red-600)', m: 'var(--c-primary-1000)',
 };
 
 /** Prototype `pstSvg(k, size)`: the status icon whose strokes draw in one after the other (`--d` delay 80 ms + 110 ms per stroke). `still` draws the final frame (no animation) for stories and compares. */

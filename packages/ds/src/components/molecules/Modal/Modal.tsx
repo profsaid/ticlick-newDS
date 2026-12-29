@@ -13,6 +13,8 @@ export interface ModalAction {
   variant?: ButtonVariant | 'danger';
   onClick?: () => void;
   disabled?: boolean;
+  /** Extra classes on the button. */
+  className?: string;
   /** Shows a spinner and this text instead of the label while the action is saving (`Saving…`); the button is locked. */
   busy?: string;
   /** Counts as a save for `popupGate` (the side profile / drawers it hid stay closed). Default: every button but Cancel / Close. */
@@ -26,7 +28,7 @@ export function ModalButton({ action, className, size = '48' }: { action: ModalA
     <Button
       variant={danger ? 'primary' : action.variant ?? 'white'}
       size={size}
-      className={clsx(danger && '!bg-red-600 hover:!bg-red-800', className)}
+      className={clsx(danger && '!bg-red-600 hover:!bg-red-800', className, action.className)}
       onClick={action.onClick}
       disabled={action.disabled || !!action.busy}
     >

@@ -23,6 +23,7 @@ import { useResource, type ResourceKey } from '@crm/data';
 import { ParticipantPeek } from '@crm/shared/profile/ParticipantPeek';
 import { useProgram } from '@crm/shared/program/useProgram';
 import { useVisaRecords } from '@crm/shared/visa/store';
+import { builtLedger, useLedger } from '@crm/shared/ledger/store';
 import { withVisa } from '@crm/shared/visa/CeVisaCell';
 import { usePaxChanges, trackerView, inPending, takeTrackerPending } from '@crm/shared/status/paxStatus';
 import type { ProgramRecord } from '@crm/shared/status/useStatusFlow';
@@ -98,6 +99,18 @@ function withEdits(views: Record<string, TableFixture>, edits: Record<string, { 
     }) }];
   }));
 }
+/** A change in a record's invoices shows in its "Last update" (prototype `r.upd=0; r.updWhat=…`). */
+function withLedger(fx: TableFixture): TableFixture {
+  const at = fx.cols.findIndex((c) => c.label === 'Last update');
+  if (at < 0) return fx;
+  return { ...fx, rows: fx.rows.map((r) => {
+    const what = builtLedger(r.id)?.updWhat;
+    if (!what) return r;
+    const cells = r.cells.slice();
+    cells[at] = { k: 'two', a: 'Today', b: what, cls: 'cell text-grey-900', cb: 'sub2' } as never;
+    return { ...r, cells };
+  }) };
+}
 const txt = (c: Cell | undefined) => String(c?.name ?? c?.t ?? c?.v ?? '').toLowerCase();
 
 /** The prototype's search on the Tracker (`paxRows`): name, code, email and phone. */
@@ -134,7 +147,8 @@ const Page = ({ view: asked }: { view: TrackerView }) => {
   const changes = usePaxChanges(program);
   const edited = usePaxEdits(program);
   const visas = useVisaRecords(program);
-  const data = useMemo(() => (raw ? { ...raw, views: Object.fromEntries(Object.entries(withEdits(withChanges(raw.views, changes), edited)).map(([v, fx]) => [v, withVisa(fx, visas)])) as Record<string, TableFixture> } : undefined), [raw, changes, edited, visas]);
+  const { version: ledgerVersion } = useLedger(false);
+  const data = useMemo(() => (raw ? { ...raw, views: Object.fromEntries(Object.entries(withEdits(withChanges(raw.views, changes), edited)).map(([v, fx]) => [v, withLedger(withVisa(fx, visas))])) as Record<string, TableFixture> } : undefined), [raw, changes, edited, visas, ledgerVersion]);
   const key = view === 'Active' ? stage : view === 'Exited' && pend ? 'Pending' : status;
   const [archSel, setArchSel] = useState<string[]>([]);
   /** Archived filter (13 Dec, prototype `pstArchOk`): nothing picked = archived records stay out; picked values are applied by the table's row filter. */
@@ -204,7 +218,8 @@ const Page = ({ view: asked }: { view: TrackerView }) => {
     if (missing.length) setAsk({ code, name: c.name, from, to, missing }); else doMove(code, c.name, to);
   };
   const [visaAsk, setVisaAsk] = useState(0) /* a Visa status cell opens the side profile on its Visa Info card */;
-  const rowOps = useMemo(() => ({ preview: (id: string) => { setVisaAsk(0); setOpen(id); }, visa: (id: string) => { setVisaAsk((n) => n + 1); setOpen(id); } }), []);
+  const [payAsk, setPayAsk] = useState(0) /* an Invoice cell opens it on its Payments card */;
+  const rowOps = useMemo(() => ({ preview: (id: string) => { setVisaAsk(0); setPayAsk(0); setOpen(id); }, visa: (id: string) => { setPayAsk(0); setVisaAsk((n) => n + 1); setOpen(id); }, payments: (id: string) => { setVisaAsk(0); setPayAsk((n) => n + 1); setOpen(id); } }), []);
   const go = (v: TrackerView, s = stage, st = status) => { setOpen(null); ctl.reset(); setView(v); setStage(s); setStatus(st); setPend(v === 'Exited'); setPage(1); };
   useEffect(() => {
     const f = () => { if (takeTrackerPending()) { setLayout('table'); setQueryRaw(''); go('Exited', 'Profile', 'Exited'); } };
@@ -223,11 +238,11 @@ const Page = ({ view: asked }: { view: TrackerView }) => {
             onColumnAction={onColumn} onMoveCard={onMoveCard} onResizeColumn={(st, w) => setWidth((m) => { const n = { ...m }; if (w) n[st] = w; else delete n[st]; return n; })} onAssignCard={(_st, code, anchor) => { const c = (board.data as unknown as KanbanFile | undefined)?.cards.find((x) => x.code === code); if (c) setPick({ id: c.id, name: c.name, anchor }); }} onOpenCard={(_st, code) => { const c = (board.data as unknown as KanbanFile | undefined)?.cards.find((x) => x.code === code); if (c) setOpen(c.id); }} onExpand={(st) => setHidden((h) => h.filter((x) => x !== st))}
             onShowMore={(st) => setShown((m) => ({ ...m, [st]: (m[st] ?? PAGE) + PAGE }))} />
           : file.isError ? <LoadError what="this table" table onRetry={() => void file.refetch()} />
-          : fixture ? <RowOpsContext.Provider value={rowOps}><FixturePageTable settingsKey="page:tracker" key={key} bulkTable="ceTrack" onRowClick={(r: { id: string }) => setOpen(r.id)} onViewRows={(rs: { id: string }[]) => setViewIds(rs.map((r) => String(r.id)))} fixture={fixture} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} /></RowOpsContext.Provider>
+          : fixture ? <RowOpsContext.Provider value={rowOps}><FixturePageTable settingsKey="page:tracker" key={key} bulkTable="ceTrack" onRowClick={(r: { id: string }) => { setVisaAsk(0); setPayAsk(0); setOpen(r.id); }} onViewRows={(rs: { id: string }[]) => setViewIds(rs.map((r) => String(r.id)))} fixture={fixture} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} /></RowOpsContext.Provider>
           : <DataTable variant="page" loading columns={LOADING_COLUMNS} rows={[]} />}
       </PaxCard>
       {ctl.overlays}
-      {open ? <ParticipantPeek program={program} id={open} ids={layout === 'kanban' ? (board.data as unknown as KanbanFile | undefined)?.cards.map((c) => c.id) ?? [] : viewIds ?? fixture?.rows.map((r) => String(r.id)) ?? []} onChange={(i) => { setVisaAsk(0); setOpen(i); }} onClose={() => { setVisaAsk(0); setOpen(null); }} focusVisa={visaAsk} /> : null}
+      {open ? <ParticipantPeek program={program} id={open} ids={layout === 'kanban' ? (board.data as unknown as KanbanFile | undefined)?.cards.map((c) => c.id) ?? [] : viewIds ?? fixture?.rows.map((r) => String(r.id)) ?? []} onChange={(i) => { setVisaAsk(0); setPayAsk(0); setOpen(i); }} onClose={() => { setVisaAsk(0); setPayAsk(0); setOpen(null); }} focusVisa={visaAsk} focusPayments={payAsk} /> : null}
       {pick ? <PickerPopover anchor={pick.anchor} search="Search employees…" onClose={() => setPick(null)}
         items={EMPLOYEES.map((o) => ({ value: o, content: <><Avatar name={o} size={22} /><span className="flex-1 truncate">{o}</span>{cur(pick.id) === o ? <Icon name="v:tickCircle" size={16} color="var(--c-primary-1000)" /> : null}</> }))}
         footer={cur(pick.id) ? { label: 'Clear Selection', value: '' } : undefined}

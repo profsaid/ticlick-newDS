@@ -72,7 +72,7 @@ export const SA_CONTROLS: Record<'documents' | 'applications' | 'tracker' | 'sch
   },
   documents: {
     filters: [{ label: 'Assignee', col: 'Assigned to' }, { label: 'Application status', col: 'Application status' }, ...SA_DOCS.map((d) => ({ label: d, col: d }))],
-    groups: [{ label: 'Application status', col: 'Application status' }, ...SA_DOCS.map((d) => ({ label: d, col: d }))],
+    groups: [{ label: 'Status', col: 'Application status' }, ...SA_DOCS.map((d) => ({ label: d, col: d }))],
   },
 };
 

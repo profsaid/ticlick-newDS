@@ -41,6 +41,7 @@ import { VISA_STATUSES, type VisaRecord } from '@/utils/visa';
 import { DocumentInfoPopover } from '@/components/molecules/DocumentInfoPopover';
 import { DocumentViewer } from '@/components/organisms/DocumentViewer';
 import { UploadDialog } from '@/components/organisms/UploadDialog';
+import { SaDocViewer, saPendingAge, SA_DOC_TODAY, type SaDocBase } from '@crm/shared/profile/SaDocViewer';
 import { FlightDrawer } from '@/components/organisms/FlightDrawer';
 import { AssignPlacementsDialog } from '@/components/organisms/AssignPlacementsDialog';
 import { CreateInvoiceDrawer } from '@/components/organisms/CreateInvoiceDrawer';
@@ -200,8 +201,21 @@ function FxContactCell({ f, id, value }: { f: 'email' | 'phone' | 'wa'; id: stri
     </>
   );
 }
+/** Study Abroad Documents: the date the table file does not carry, and the review dialog over all the student's documents. */
+function saDocProps(id: string, doc: string, status: DocumentStatus, cells: CellDesc[]) {
+  if (!id.startsWith('SA') || !location.hash.startsWith('#sa/documents')) return {};
+  const docs: SaDocBase[] = cells.flatMap((c) => {
+    if (c.k !== 'doc') return [];
+    const m = /^(.+?): (.+?)\. Show/.exec(String(c.a));
+    const [, extra] = String(c.tip).split(' · ');
+    return m ? [{ name: m[1], status: m[2], at: m[2] === 'Approved' ? extra : undefined }] : [];
+  });
+  const at = status === 'Pending' ? `${24 - saPendingAge(id, doc)} Nov 2026` : status === 'Rejected' ? '22 Nov 2026' : undefined;
+  return { at, renderViewer: (reject: boolean, close: () => void) => <SaDocViewer id={id} doc={doc} docs={docs} reject={reject} onClose={close} /> };
+}
+
 /** A document cell of a table (prototype `docInfo`): the details pop-up with Approve / Reject / Remind / View / Upload; the status is kept for the session. */
-export function LiveDocCell({ id, name, doc, status, why, onSet, className, tip, at: onDate }: { at?: string; className?: string; tip?: string; id: string; name: string; doc: string; status: DocumentStatus; why?: string; /** The record the cell belongs to keeps the status itself. */ onSet?: (nv: { s: DocumentStatus; why?: string }, msg: string) => void }) {
+export function LiveDocCell({ id, name, doc, status, why, onSet, className, tip, at: onDate, renderViewer }: { /** A page's own review dialog, instead of the one-document default. */ renderViewer?: (reject: boolean, close: () => void) => ReactNode; at?: string; className?: string; tip?: string; id: string; name: string; doc: string; status: DocumentStatus; why?: string; /** The record the cell belongs to keeps the status itself. */ onSet?: (nv: { s: DocumentStatus; why?: string }, msg: string) => void }) {
   const scope = `doc:${location.hash.split('?')[0]}`;
   const e = useRecEdits(scope)[id]?.[doc] as { s: DocumentStatus; why?: string } | undefined;
   const cur = (onSet ? undefined : e) ?? { s: status, why };
@@ -217,7 +231,7 @@ export function LiveDocCell({ id, name, doc, status, why, onSet, className, tip,
       {at ? (
         <>
           <div className="fixed inset-0 z-[359]" onClick={() => setAt(null)} />
-          <DocumentInfoPopover doc={doc} status={cur.s} first={first} at={onDate} why={cur.why} style={{ position: 'fixed', left: at.left, top: at.top, zIndex: 360 }}
+          <DocumentInfoPopover doc={doc} status={cur.s} first={first} at={e && !onSet ? SA_DOC_TODAY : cur.s === 'Approved' ? cur.why ?? onDate : onDate} why={cur.why} style={{ position: 'fixed', left: at.left, top: at.top, zIndex: 360 }}
             onAction={(a) => {
               setAt(null);
               if (a === 'ok') set({ s: 'Approved' }, `${doc} approved for ${first}`);
@@ -228,7 +242,7 @@ export function LiveDocCell({ id, name, doc, status, why, onSet, className, tip,
             onPrivacy={(v) => toast(v === 'Visible' ? `${doc} is now visible to ${first}` : `${doc} is now internal — ${first} can’t see it`)} />
         </>
       ) : null}
-      {viewer ? (
+      {viewer && renderViewer ? renderViewer(viewer === 'reject', () => setViewer(false)) : viewer ? (
         <DocumentViewer participant={{ id, name, code: '', program: '', stage: '' }} documents={[{ name: doc, status: cur.s, why: cur.why }]} current={doc} reject={viewer === 'reject'}
           onClose={() => setViewer(false)}
           onApprove={() => { setViewer(false); set({ s: 'Approved' }, `${doc} approved`); }}
@@ -566,7 +580,7 @@ export function renderCell(c: CellDesc, row?: { id: string | number; cells: Cell
     case 'fc': return fieldCell(c, row?.id, row ? rowName(row) : '');
     case 'flight': return row?.id != null ? <FlightLive kind={c.w} flight={c.fl ?? undefined} id={String(row.id)} name={rowName(row)} /> : <FlightCell kind={c.w} flight={c.fl ?? undefined} rowId={c.id} />;
     case 'app': { const m = /(\d+)% answered, status (.+?) —/.exec(c.a) ?? []; if (row?.id != null && isCe() && m[2]) return <AppStCell id={String(row.id)} status={m[2] as ApplicationStatus} percent={Number(m[1])} name={rowName(row)} partner={String(row.cells.find((x: CellDesc) => x.fc === 'partner')?.v ?? '').replace(/^[A-Z]{1,2}\s/, '')} />; return <ApplicationStatusCell status={(m[2] ?? 'Not started') as ApplicationStatus} percent={Number(m[1] ?? 0)} />; }
-    case 'doc': { const m = /^(.+?): (.+?)\. Show/.exec(c.a) ?? []; const [, why] = String(c.tip).split(' · '); const st = (m[2] ?? 'Not uploaded') as DocumentStatus; return row?.id != null ? <LiveDocCell id={String(row.id)} name={rowName(row)} doc={m[1] ?? ''} status={st} why={why} /> : <DocumentCell document={m[1] ?? ''} status={st} reason={st === 'Rejected' ? why : undefined} approvedAt={st === 'Approved' ? why : undefined} />; }
+    case 'doc': { const m = /^(.+?): (.+?)\. Show/.exec(c.a) ?? []; const [, why] = String(c.tip).split(' · '); const st = (m[2] ?? 'Not uploaded') as DocumentStatus; return row?.id != null ? <LiveDocCell id={String(row.id)} name={rowName(row)} doc={m[1] ?? ''} status={st} why={why} {...saDocProps(String(row.id), m[1] ?? '', st, row.cells)} /> : <DocumentCell document={m[1] ?? ''} status={st} reason={st === 'Rejected' ? why : undefined} approvedAt={st === 'Approved' ? why : undefined} />; }
     case 'inv': {
       if (/notes?$/.test(String(c.t)) || /^Latest /.test(String(c.tip))) return renderCell({ ...c, k: 'notes' }, row); /* some fixtures mark the Notes column `inv` */
       const [st, rest = ''] = String(c.tip).split(' · ');

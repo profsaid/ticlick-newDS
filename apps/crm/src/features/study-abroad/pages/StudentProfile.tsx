@@ -1,4 +1,5 @@
 // Page `StudentProfile` — one component per state; ../routes.ts says which one each route renders.
+import { SaDocViewer, useSaDocs } from '@crm/shared/profile/SaDocViewer';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { clsx } from 'clsx';
@@ -199,6 +200,7 @@ function Loaded({ program, file, people, id, rec, studentId, person }: { program
   const [rejecting, setRejecting] = useState(false);
   const [apTab, setApTab] = useState<'Upcoming' | 'Past'>('Upcoming');
   const [docTab, setDocTab] = useState<'Required' | 'Other'>('Required');
+  const [viewDoc, setViewDoc] = useState<string | null>(null);
   const [notesTab, setNotesTab] = useState<'Notes' | 'Tasks'>('Notes');
   const [stageMenu, setStageMenu] = useState<HTMLElement | null>(null);
   const [kebab, setKebab] = useState<HTMLElement | null>(null);
@@ -238,7 +240,9 @@ function Loaded({ program, file, people, id, rec, studentId, person }: { program
   };
 
   const pending = agency.status === 'Pending';
-  const need = person.docs.filter((x) => ['Pending', 'Not uploaded', 'Rejected'].includes(x.s));
+  const docBase = person.docs.map((x) => ({ name: x.name, status: x.s, at: x.at, ver: x.ver }));
+  const docs = useSaDocs(studentId, docBase).map((x) => ({ name: x.name, s: x.rem && x.status === 'Not uploaded' ? 'Notified' : x.status, at: x.at, ver: x.ver }));
+  const need = docs.filter((x) => ['Pending', 'Not uploaded', 'Rejected'].includes(x.s));
   const banner = agency.status === 'Approved' ? (
     <Banner tone="success" layout="card" title={`Approved by ${agency.reviewBy || 'Saeed Gamal'} · ${agency.reviewAt || '19 Nov 2026'}`} className="mb-4"
       action={L.some((u) => u.sub) ? <Tooltip content="A school application was already submitted, so approval can't be revoked"><span className="text-xs text-grey-600">Can&apos;t revoke</span></Tooltip>
@@ -256,9 +260,9 @@ function Loaded({ program, file, people, id, rec, studentId, person }: { program
   const aside = (
     <>
       <section className="card !rounded-xl overflow-hidden" aria-label="Documents">
-        <div className="h-14 px-4 flex items-center justify-between border-b border-primary-100"><span className="text-base font-medium text-grey-1000">Documents</span><span className="text-xs text-grey-600">{person.docs.filter((x) => x.s === 'Approved').length} of {person.docs.length} approved</span></div>
-        {person.docs.map((x) => (
-          <button key={x.name} type="button" className="w-full flex items-center gap-3 px-4 py-3 border-b border-primary-100 last:border-0 text-left hover:bg-primary-50">
+        <div className="h-14 px-4 flex items-center justify-between border-b border-primary-100"><span className="text-base font-medium text-grey-1000">Documents</span><span className="text-xs text-grey-600">{docs.filter((x) => x.s === 'Approved').length} of {docs.length} approved</span></div>
+        {docs.map((x) => (
+          <button key={x.name} type="button" onClick={() => setViewDoc(x.name)} className="w-full flex items-center gap-3 px-4 py-3 border-b border-primary-100 last:border-0 text-left hover:bg-primary-50">
             <span className="w-9 h-9 rounded-lg bg-primary-50 text-primary-1000 inline-flex items-center justify-center shrink-0"><Icon name="vx:document-text" size={18} color="#5B31AA" /></span>
             <span className="flex-1 min-w-0"><span className="block text-sm font-medium text-grey-1000">{x.name}</span><span className="block text-xs text-grey-600">{x.at ? `Uploaded ${x.at}` : 'Not uploaded yet'}{x.ver ? ' · new version' : ''}</span></span>
             <span className={clsx('doc-pill', DOC_PILL[x.s] ?? 'bg-grey-100 text-grey-700')}>{x.s}</span>
@@ -324,8 +328,8 @@ function Loaded({ program, file, people, id, rec, studentId, person }: { program
     : tab === 'Appointments' ? <AppointmentsTab items={apTab === 'Upcoming' ? APPTS : []} total={6} upcomingCount={6} pastCount={4} tab={apTab} onTabChange={setApTab} onAdd={() => toast('Add appointment — not part of this flow')} onDateRange={() => toast('Date range — not part of this flow')} />
     : tab === 'Documents' ? (
       /* a Tracker record has no documents of its own: the student's application does */
-      <DocumentsTab first={first} tab={docTab} onTabChange={setDocTab} noDocuments={!!rec} requiredCount={person.docs.length} otherCount={0}
-        items={docTab === 'Required' && !rec ? person.docs.map((x) => ({ id: x.name, kind: 'required' as const, name: x.name, status: x.s, at: x.at })) : []} />
+      <DocumentsTab first={first} tab={docTab} onTabChange={setDocTab} noDocuments={!!rec} requiredCount={docs.length} otherCount={0}
+        items={docTab === 'Required' && !rec ? docs.map((x) => ({ id: x.name, kind: 'required' as const, name: x.name, status: x.s, at: x.at })) : []} />
     )
     : tab === 'Tasks' ? <NotesTasksTab tab={notesTab} onTabChange={setNotesTab} notes={NOTES} tasks={TASKS.map((t) => ({ ...t, onToggle: () => toast('Task updated (prototype)') }))} onAdd={() => toast(`Add ${notesTab === 'Notes' ? 'note' : 'task'} — not part of this flow`)} />
     : <ActivityLogsTab periods={PP_LOG_PERIODS} onSelectDate={() => toast('Date picker — not part of this flow')} />;
@@ -352,6 +356,7 @@ function Loaded({ program, file, people, id, rec, studentId, person }: { program
       />
       {stageMenu ? <DropdownMenu anchor={stageMenu} open search={false} current={SA_STG[stage]} items={SA_STG.map((label) => ({ label }))} onClose={() => setStageMenu(null)} onPick={(v) => { setStageMenu(null); setStage(SA_STG.indexOf(v)); }} /> : null}
       {kebab ? <DropdownMenu anchor={kebab} open right search={false} items={[{ label: 'Edit participant', icon: 'v:edit' }, { label: 'Add label', icon: 'v:note' }]} onClose={() => setKebab(null)} onPick={(v) => { setKebab(null); toast(`${v} — not part of this flow`); }} /> : null}
+      {viewDoc ? <SaDocViewer id={studentId} doc={viewDoc} docs={docBase} onClose={() => setViewDoc(null)} /> : null}
       {rejecting ? <RejectDialog open name={person.name} applications={L.length} onReject={(x) => reject(x.reason, x.note, x.notify)} onClose={() => setRejecting(false)} /> : null}
       {layer}
       {review ? <ReviewApplication program={program} file={file} people={people.people} id={review.id} comments={review.comments} acts={acts} onDialog={() => undefined} onClose={() => setReview(null)} /> : null}

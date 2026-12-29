@@ -7,7 +7,7 @@ const noop = () => {};
 const env: PlacementEnv = {
   HOSTS: ['Cedar Point', 'Six Flags'],
   SPON: ['CIEE', 'InterExchange'],
-  HOSTX: {},
+  HOSTX: {}, SPX: {},
   PL_LIST: [],
   programs: () => ['Summer Work & Travel', 'Internship'],
   owners: () => ['Sara Ali'],

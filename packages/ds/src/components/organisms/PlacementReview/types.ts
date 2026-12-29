@@ -10,7 +10,9 @@ export interface PlacementEnv {
   /* lists the form reads and adds to (same arrays all the time) */
   HOSTS: string[];
   SPON: string[];
-  HOSTX: Record<string, { loc?: string; over?: string }>;
+  HOSTX: Record<string, Record<string, any>>; // eslint-disable-line @typescript-eslint/no-explicit-any
+  /** Logos of sponsors added with a placement. */
+  SPX: Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
   PL_LIST: PlacementListItem[];
   programs: () => string[];
   owners: () => string[];
@@ -78,6 +80,12 @@ export interface PlacementEngine {
   plEdit: (record: any) => void;
   plView: (records: any[], at: number, o?: { edit?: (record: any, at: number) => void; tab?: number }) => void;
   plRec: (v: PlacementValues, id: string) => PlacementListItem;
+  /** The company details of a placement: the saved ones for a known host, the placement's own for a new one. */
+  coOf: (v: PlacementValues) => Record<string, any> | undefined; // eslint-disable-line @typescript-eslint/no-explicit-any
+  hostNew: (v: PlacementValues) => boolean;
+  sponNew: (v: PlacementValues) => boolean;
+  /** Keys of the company details. */
+  COK: string[];
   /** Forgets the draft of an unfinished form. */
   reset: () => void;
   close: () => void;

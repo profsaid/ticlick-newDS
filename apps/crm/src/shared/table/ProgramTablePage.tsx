@@ -14,6 +14,8 @@ import { LOADING_COLUMNS } from './useTableFixture';
 import { SubRowsContext, SaSubTable, type SubRowsFile } from './SaSubRows';
 import { LoadError } from '@crm/shared/states/LoadError';
 import { useProgram } from '@crm/shared/program/useProgram';
+import { useVisaRecords } from '@crm/shared/visa/store';
+import { withVisa } from '@crm/shared/visa/CeVisaCell';
 import { useResource, type ResourceKey } from '@crm/data';
 import type { TableFixture } from './cells';
 import { ParticipantPeek } from '@crm/shared/profile/ParticipantPeek';
@@ -97,7 +99,11 @@ export function ProgramTablePage({ route, resource, countKey, controls, list, st
   const [statsTouched, setStatsTouched] = useState(false) /* Documents opens with its stat cards showing (`S.collapsed` is unset); the toggle then closes them */;
   const setQuery = (q: string) => { setQueryRaw(q); setPage(1); } /* a new search starts on page 1, as the prototype does */;
   const file = useResource(`${resource}__${programSlug(program)}` as ResourceKey);
-  const data = file.data as unknown as TableFixture | undefined;
+  const raw = file.data as unknown as TableFixture | undefined;
+  const hasVisa = !!raw?.cols.some((c) => (c as { label?: string }).label === 'Visa status') && scope === 'ce';
+  const visas = useVisaRecords(program, hasVisa);
+  const data = useMemo(() => (raw && hasVisa ? (withVisa(raw, visas) as TableFixture) : raw), [raw, hasVisa, visas]);
+  const [visaAsk, setVisaAsk] = useState(0);
   const [openSubs, setOpenSubs] = useState<Set<string>>(() => new Set());
   const toggleSub = (id: string) => setOpenSubs((o) => { const n = new Set(o); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   const subFile = useResource(`sa-subrows__${programSlug(program)}` as ResourceKey, { enabled: !!saStatus }).data as unknown as SubRowsFile | undefined;
@@ -147,7 +153,7 @@ export function ProgramTablePage({ route, resource, countKey, controls, list, st
     const n = countStatuses(data, statusLabel);
     return <StatCardGroup items={statCards.map(([label, v]) => ({ label, value: String(n[v] ?? 0), unit: 'APPLICATIONS' }))} />;
   }, [data, statCards, statusLabel, docStats, saStatus, dec]); // eslint-disable-line react-hooks/exhaustive-deps
-  const rowOps = useMemo(() => ({ preview: (id: string) => setOpen(id) }), []);
+  const rowOps = useMemo(() => ({ preview: (id: string) => { setVisaAsk(0); setOpen(id); }, visa: (id: string) => { setVisaAsk((n) => n + 1); setOpen(id); } }), []);
   return (
     <ListPage route={route} stats={stats} statsOpen={docStats ? statsOpen || !statsTouched : statsOpen} onToggleStats={() => { if (docStats && !statsTouched) { setStatsTouched(true); setStatsOpen(false); } else setStatsOpen((o) => !o); }} dashboardToggle={list} chips={<ProgramSwitcher programs={programs} value={program} counts={counts} defaultProgram={defaultProgram} onDefaultChange={setDefault} onApplied={setToast}
       onChange={(p) => { setOpen(null); setProgram(p); setPage(1); setQueryRaw(''); ctl.reset(); }} />}>
@@ -164,7 +170,7 @@ export function ProgramTablePage({ route, resource, countKey, controls, list, st
       {saPeek && open ? <SaPeek source="apps" id={open} ids={viewIds ?? fixture?.rows.map((r) => String(r.id)) ?? []} onChange={setOpen} onClose={() => setOpen(null)} onReview={reviewing ? (id, u) => { setOpen(null); setReq({ id, school: u }); } : undefined} /> : null}
       {reviewing ? <SaReviewLayer listIds={viewIds ?? fixture?.rows.map((r) => String(r.id)) ?? []} request={req} onClose={() => setReq(null)} /> : null}
       {appPeek && open ? <AppPeek program={program} id={open} ids={viewIds ?? fixture?.rows.map((r) => String(r.id)) ?? []} onChange={setOpen} onClose={() => setOpen(null)} /> : null}
-      {peek && open ? <ParticipantPeek program={program} id={open} ids={viewIds ?? fixture?.rows.map((r) => String(r.id)) ?? []} onChange={setOpen} onClose={() => setOpen(null)} /> : null}
+      {peek && open ? <ParticipantPeek program={program} id={open} ids={viewIds ?? fixture?.rows.map((r) => String(r.id)) ?? []} onChange={(i) => { setVisaAsk(0); setOpen(i); }} onClose={() => { setVisaAsk(0); setOpen(null); }} focusVisa={visaAsk} /> : null}
       {toast ? <Toast message={toast} open autoClose onClose={() => setToast(null)} /> : null}
     </ListPage>
   );

@@ -17,7 +17,8 @@ JS = r"""p=>{const N=['Main Info','Application','Stages','Documents','Resume','P
   return {id:r.id,name:r.name,code:r.code,email:r.email,phone:r.phone,assigned:r.assigned||'',partner:r.partner||'',program:r.program,stage:r.stage,pstat:pstOf(r),exit:r.exit||null,arch:!!r.arch,wreq:r.wreq||null,done:r.done||null,
    dob:r.dob||'',start:r.start||'',end:r.end||'',eng:r.eng||'',gender:r.gender||'',dst:(typeof dateSt==='function'?dateSt(r):''),
    notes:r.notes.map(n=>({t:n.t,by:n.by,at:n.at,role:n.role||undefined,sys:n.sys||undefined,fu:n.fu?{date:n.fu.date,channel:n.fu.ch,state:fuStat(n.fu)}:undefined})),
-   next:nx?{date:nx.fu.date,channel:nx.fu.ch,state:fuStat(nx.fu)}:null, c}})}"""
+   next:nx?{date:nx.fu.date,channel:nx.fu.ch,state:fuStat(nx.fu)}:null,
+   visa:{open:!!r.visaOpen,on:r.visaOn||'',vints:r.vints||[],notes:r.vnotes||[]}, c}})}"""
 
 def ps(card, label, nxt=None):
     """value after a label in the card text (labels are concatenated without spaces)"""
@@ -66,13 +67,13 @@ def build(r):
     return out
 
 with sync_playwright() as p:
-    b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1512, "height": 982})
+    b = p.chromium.launch(executable_path="/opt/pw-browsers/chromium-1243/chrome-linux64/chrome"); pg = b.new_page(viewport={"width": 1512, "height": 982})
     pg.clock.install(time="2026-12-07T10:00:00+02:00")
     pg.goto(src.as_uri() + "#knowledge-center"); pg.wait_for_timeout(2500); pg.evaluate("location.hash='#tracker'"); pg.wait_for_timeout(2500)  # as a user gets there: the later prototype layers are applied
     for prog in pg.evaluate("()=>EXP"):
         rows = pg.evaluate(JS, prog); res = {}
         for r in rows:
-            res[r["id"]] = {"h": {k: r[k] for k in ("name", "code", "email", "phone", "assigned", "partner", "program", "stage", "pstat", "exit", "arch", "wreq", "done", "eng", "gender", "start", "end")}, "c": build(r)}
+            res[r["id"]] = {"h": {k: r[k] for k in ("name", "code", "email", "phone", "assigned", "partner", "program", "stage", "pstat", "exit", "arch", "wreq", "done", "eng", "gender", "start", "end")}, "visa": r["visa"], "c": build(r)}
         f = repo / f"packages/mocks/data/ce-profiles__{slug(prog)}.json"
         f.write_text(json.dumps({"program": prog, "rows": res}, separators=(",", ":"), ensure_ascii=False))
         bad = [i for i, v in res.items() if v["c"]["payments"].get("raw")]

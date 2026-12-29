@@ -23,7 +23,9 @@ export const dateFilterLabel = (t: string): string => {
 
 export interface ColumnFilterPopoverProps {
   /** `choice` = checkbox list of the values in the column (`colFiltPop`) · `date` = date presets, modes and "No date" (`colDatePop`) · `notes` = the same plus Number of notes (`colDatePop` with `nc`). */
-  variant?: 'choice' | 'date' | 'notes';
+  variant?: 'choice' | 'date' | 'notes' | 'statusDate';
+  /** `statusDate`: the heading over the status list ("Visa status"). Its rows come from `options`, the chosen ones from `selected`. */
+  listLabel?: string;
   /** Column title (aria-label "Filter <title>", search placeholder). */
   title: string;
   /** `choice`: the values with their row counts, in the order shown (most rows first). */
@@ -59,7 +61,7 @@ const CK = 'w-4 h-4 rounded border-grey-300 text-primary-1000 focus:ring-primary
 /** Column header filter popover (frozen v1.0.0): a checkbox list with counts, search above 5 values, a None row and Select all / Clear Selection — or date presets (Today … Last 30 days, Exact / Before / After date, No date) — or both for notes columns, with Number of notes. */
 export function ColumnFilterPopover({
   variant = 'choice', title, options = [], noneCount = 0, selected = [], onSelectedChange, date: dateProp, onDateChange, noDateCount = 0,
-  noteCounts = [], noteSelected, onNoteSelectedChange, anchor, onClose, defaultQuery = '',
+  noteCounts = [], noteSelected, onNoteSelectedChange, anchor, onClose, defaultQuery = '', listLabel,
 }: ColumnFilterPopoverProps) {
   const [q, setQ] = useState(defaultQuery);
   const [dateState, setDateState] = useState(dateProp ?? '');
@@ -73,6 +75,54 @@ export function ColumnFilterPopover({
         onSelectedChange={onNoteSelectedChange} onDateChange={onDateChange}
         onClear={() => { onDateChange?.(''); onNoteSelectedChange?.([]); }} anchor={anchor} onClose={onClose}
       />
+    );
+  }
+
+  if (variant === 'statusDate') {
+    const cur = dateProp ?? '';
+    const Tk = <Icon name="v:tickCircle" size={16} color="var(--c-primary-1000)" />;
+    /* prototype `colFiltPop` of the Visa status column: a date choice applies and closes, the status ticks apply as they change */
+    const apply = (v: string) => { onDateChange?.(v); onClose?.(); };
+    const summary = [cur ? dateFilterLabel(cur) : '', selected.join(', ')].filter(Boolean).join(' · ');
+    return (
+      <Popover data-v1="" width={290} className="p-2" aria-label={`Filter ${title}`} anchor={anchor} onClose={onClose}>
+        <div className="flex flex-col">
+          {DATE_PRESETS.map(([t, l]) => (
+            <button key={t} type="button" className={clsx('opt', cur === t && 'on')} onClick={() => apply(t)}><span className="flex-1 text-left">{l}</span>{cur === t ? Tk : null}</button>
+          ))}
+          {DATE_MODES.map(([m, l]) => {
+            const on = cur.startsWith(`${m}:`);
+            const op = on || mode === m;
+            return (
+              <div key={m}>
+                <button type="button" className={clsx('opt', on && 'on')} aria-expanded={op} onClick={() => setMode(mode === m ? null : m)}>
+                  <span className="flex-1 text-left">{l}{on ? <> · <span className="text-grey-600">{fcFmtDate(cur.split(':')[1])}</span></> : null}</span>
+                  <Icon name="vx:calendar" size={16} />
+                </button>
+                {op ? <div className="px-2.5 pb-2"><input type="date" className="w-full h-9 rounded-lg border border-primary-200 bg-[var(--c-app-input)] px-2.5 text-[13px]" aria-label={l} defaultValue={on ? cur.split(':')[1] : ''} onChange={(e) => e.target.value && apply(`${m}:${e.target.value}`)} /></div> : null}
+              </div>
+            );
+          })}
+          <div className="border-t border-primary-100 mt-1 pt-1">
+            <button type="button" className={clsx('opt', cur === 'none' && 'on')} onClick={() => apply('none')}><span className="flex-1 text-left">No date</span><span className="text-[11px] text-grey-500">{noDateCount}</span>{cur === 'none' ? Tk : null}</button>
+          </div>
+          <div className="border-t border-primary-100 mt-1 pt-2">
+            <div className="text-xs font-medium text-grey-600 mb-1 px-2.5">{listLabel}</div>
+            <div className="max-h-[220px] overflow-y-auto">
+              {options.map((o) => (
+                <label key={o.value} className="opt cursor-pointer">
+                  <input type="checkbox" className="ck" checked={selected.includes(o.value)} onChange={(e) => onSelectedChange?.(e.target.checked ? [...selected, o.value] : selected.filter((x) => x !== o.value))} />
+                  <span className="flex-1 text-left">{o.value}</span><span className="text-[11px] text-grey-500">{o.count}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+          <div className="border-t border-primary-100 mt-1 pt-2 px-2.5 pb-1 flex items-center justify-between gap-2">
+            <button type="button" className="text-xs font-medium text-red-600 hover:underline disabled:text-grey-400 disabled:no-underline shrink-0" disabled={!cur && !selected.length} onClick={() => { onSelectedChange?.([]); apply(''); }}>Clear Selection</button>
+            <span className="text-[11px] text-grey-500 truncate">{summary}</span>
+          </div>
+        </div>
+      </Popover>
     );
   }
 

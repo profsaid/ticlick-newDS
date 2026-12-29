@@ -19,3 +19,9 @@ body:has(aside.pv-drawer[data-v1]) .overlay:not(.\!justify-end):not([style*="rel
 @media (prefers-reduced-motion:reduce){aside.pv-drawer[data-v1]{transition:none}}
 /* Application status ring: no zoom on hover (it fills from 0 instead). */
 .app-ring svg,.app-ring svg *{animation:none!important;transform-box:view-box}
+
+/* Visa status cell (prototype `ceVisaCell`, styles added by a later script) */
+.vs-go{cursor:pointer;background:none;border:0;padding:0}.vs-go:hover .pill{filter:brightness(.96);box-shadow:0 0 0 1px #C4B5FD}.vs-go:hover>span:not(.pill){color:#5B31AA;text-decoration:underline}.vs-go:focus-visible{outline:2px solid #5B31AA;outline-offset:2px}
+.vs-unl{opacity:0;transition:opacity .15s}tr:hover .vs-unl,.vs-unl:focus-visible,[data-vs-lock]:focus-within .vs-unl{opacity:1}@media (hover:none){.vs-unl{opacity:1}}
+/* the soft secondary button of "Unlock Visa Stage?" */
+.vs-unlock .mfoot>button:nth-child(2){background:var(--c-primary-100)!important;color:var(--c-primary-1000)!important;border-color:var(--c-primary-100)!important}.vs-unlock .mfoot>button:nth-child(2):hover{background:var(--c-primary-200)!important}

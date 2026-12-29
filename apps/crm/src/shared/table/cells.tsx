@@ -32,6 +32,8 @@ import { FieldEditor, type FieldEditorProps } from '@/components/molecules/Field
 import { editRec, useRecEdits } from './fc';
 import { deletedToast, toast } from '@crm/shared/toast/toast';
 import { LiveNotesCell } from './notes';
+import { CeVisaCell } from '@crm/shared/visa/CeVisaCell';
+import { VISA_STATUSES, type VisaRecord } from '@/utils/visa';
 import { DocumentInfoPopover } from '@/components/molecules/DocumentInfoPopover';
 import { DocumentViewer } from '@/components/organisms/DocumentViewer';
 import { UploadDialog } from '@/components/organisms/UploadDialog';
@@ -43,6 +45,12 @@ import { PhoneEditor } from '@/components/molecules/PhoneEditor';
 import { useResource, type ResourceKey } from '@crm/data';
 import { FitList } from '@/components/organisms/DataTable/FitList';
 import type { DataTableColumn, TableRow } from '@/components/organisms/DataTable';
+/** Visa status of a Cultural Exchange row: the live record of `shared/visa`. */
+function LiveVisaCell({ id, name, record }: { id: string; name: string; record: VisaRecord }) {
+  const { program } = useProgram('ce');
+  const ops = useContext(RowOpsContext);
+  return <CeVisaCell program={program} id={id} name={name} record={record} onOpen={() => ops.visa?.(id)} />;
+}
 /** Admin name in logs (prototype `ADMIN_NAME`). */
 const ADMIN = 'Saeed Gamal';
 
@@ -412,7 +420,7 @@ function fieldCell(c: CellDesc, rowId?: string | number, name = ''): ReactNode {
 }
 
 /** What a page does for its rows' action buttons (Preview opens the side panel, View the full profile). */
-export const RowOpsContext = createContext<{ preview?: (id: string) => void; view?: (id: string) => void }>({});
+export const RowOpsContext = createContext<{ preview?: (id: string) => void; view?: (id: string) => void; /** Opens the side profile on its Visa Info card. */ visa?: (id: string) => void }>({});
 /** Rows deleted on this page (prototype `rowDel`: at once, big toast with Undo). */
 export const removedScope = () => `rm:${location.hash.split('?')[0]}`;
 function RowActs({ c, id, name }: { c: CellDesc; id?: string; name: string }) {
@@ -526,6 +534,7 @@ export function renderCell(c: CellDesc, row?: { id: string | number; cells: Cell
     case 'fit': return <FitList items={c.items} />;
     case 'notes': { const n = parseInt(c.t, 10) || 0; const m = /Latest (.+) by (.+)$/.exec(c.tip ?? ''); const latest = m ? { on: m[1], by: m[2] } : undefined; return row?.id != null ? <LiveNotesCell scope={`fx:${location.hash.split('?')[0]}`} id={String(row.id)} name={rowName(row)} count={n} latest={latest} /> : <NotesCell count={n} latest={latest} />; }
     case 'acts': return actions(c, row?.id, row ? rowName(row) : '');
+    case 'visa': return <LiveVisaCell id={String(row?.id)} name={row ? rowName(row) : ''} record={c.record as VisaRecord} />;
     case 'raw':
       if (/\bcell-edit\b/.test(c.html ?? '')) return <button type="button" className="cell-edit text-grey-500" aria-label="Assign"><Icon name="v:add" size={16} /></button>;
       if (/data-act="dateAct"/.test(c.html ?? '')) return row?.id != null ? <DatesLive id={String(row.id)} name={rowName(row)} state="Waiting" /> : <ProgramDatesCell />;
@@ -602,7 +611,7 @@ export function fixtureColumns(f: TableFixture): DataTableColumn<FixtureTableRow
       icon: colIcon(c),
       width: c.w,
       sortable: c.sort,
-      filter: i === 0 ? false : protoFilter(f, i) ?? (f.rows[0]?.cells[i]?.k === 'fc' && f.rows[0]?.cells[i]?.fc === 'age' ? { kind: 'date', date: (r: FixtureTableRow) => { const a = parseInt(String(r.cells[i]?.v ?? ''), 10); return a ? `${new Date().getFullYear() - a}-06-15` : ''; } /* prototype: Age filters by the date of birth (`dv: dob`) */ } : f.rows[0]?.cells[i]?.k === 'app' ? { kind: 'choice', options: APPLICATION_STATUSES } : isDate ? { kind: 'date', date: (r: FixtureTableRow) => isoOfText(cellText(r.cells[i])) }
+      filter: i === 0 ? false : protoFilter(f, i) ?? (f.rows[0]?.cells[i]?.k === 'visa' ? { kind: 'statusDate', label: 'Visa status', options: VISA_STATUSES, status: (r: FixtureTableRow) => cellText(r.cells[i]), date: (r: FixtureTableRow) => String(r.cells[i]?.date ?? '') } : f.rows[0]?.cells[i]?.k === 'fc' && f.rows[0]?.cells[i]?.fc === 'age' ? { kind: 'date', date: (r: FixtureTableRow) => { const a = parseInt(String(r.cells[i]?.v ?? ''), 10); return a ? `${new Date().getFullYear() - a}-06-15` : ''; } /* prototype: Age filters by the date of birth (`dv: dob`) */ } : f.rows[0]?.cells[i]?.k === 'app' ? { kind: 'choice', options: APPLICATION_STATUSES } : isDate ? { kind: 'date', date: (r: FixtureTableRow) => isoOfText(cellText(r.cells[i])) }
         : isNotes ? { kind: 'notes', dates: () => [], count: (r: FixtureTableRow) => parseInt(String(r.cells[i]?.t ?? '0'), 10) || 0 } : undefined),
       render: (r: FixtureTableRow) => renderCell(r.cells[i], r),
       text: (r: FixtureTableRow) => cellText(r.cells[i]),

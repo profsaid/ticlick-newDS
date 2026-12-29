@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import type { BuilderQuestion, BuilderSection } from '@/components/organisms/ApplicationBuilder';
+import { LINKED_QUESTIONS } from '@/components/organisms/ApplicationBuilder/builderData';
 import type { BuilderDocument } from '@/components/organisms/DocumentsBuilder';
 import { checkMedia } from '@/components/molecules/FileDropzone';
 import type { RuleType } from '@/components/molecules/RuleCard';
@@ -469,7 +470,7 @@ export function ruleQs(): RuleQuestion[] {
 export const ruleQ = (it: RuleItem): BuilderQuestion | null => (it.qid ? ruleQs().find((x) => x.q.id === it.qid)?.q ?? null : null);
 export const ruleDs = (): BuilderDocument[] => wizStore.get().docs.filter((d) => (d.name || d.sysName || '').trim());
 export const ruleD = (it: RuleItem): BuilderDocument | null => (it.did ? ruleDs().find((d) => d.id === it.did) ?? null : null);
-export const ruleUnlinked = (it: RuleItem) => it.kind === 'rule' && (it.type === 'Program question' ? !ruleQ(it) || !String(it.ans || '').trim() : it.type === 'Document type' ? !ruleD(it) : false);
+export const ruleUnlinked = (it: RuleItem) => it.kind === 'rule' && (it.type === 'Program question' ? !ruleQ(it) || !String(it.ans || '').trim() || (hasOpts(ruleQ(it)) && !liveAns(ruleQ(it)!).includes(it.ans!)) : it.type === 'Document type' ? !ruleD(it) : false);
 /** Rules that stop publishing: no name, or required and not linked. */
 export function ruleIssues() {
   return wizStore.get().stages.flatMap((s, si) => s.items.filter((x) => x.kind === 'rule').flatMap((it) => (!it.name.trim()
@@ -478,6 +479,34 @@ export function ruleIssues() {
 }
 
 /* ------------------------------------------------------------------ steps 3: application (wiz + core) */
+
+/* ---- fixed questions (29 Dec): 33 of them; where Ticlick sets the options they can be renamed (English / Arabic) and switched on or off */
+const fxDef = (n: string) => LINKED_QUESTIONS.find((x) => x[0] === n);
+/** A fixed question with options. */
+export const hasOpts = (q?: BuilderQuestion | null) => !!(q && q.fixed && q.sys);
+/** The options students see. */
+export const liveAns = (q: BuilderQuestion) => (q.answers ?? []).filter((a, j) => a.trim() && !q.off?.[j]);
+const fxOpts = (q: BuilderQuestion, L: NonNullable<ReturnType<typeof fxDef>>) => {
+  q.answers = L[3]!.slice();
+  q.sys = L[3]!.slice();
+  q.ar = L[3]!.map(() => '');
+  q.off = L[3]!.map((v) => (L[4] ?? []).includes(v));
+  return q;
+};
+export const mkFx = (n: string, o: Partial<BuilderQuestion> = {}): BuilderQuestion => {
+  const L = fxDef(n)!;
+  const q = mkQ({ fixed: true, sysName: n, title: n, type: L[2], answers: [], ...o });
+  return L[3] ? fxOpts(q, L) : q;
+};
+/** Questions saved before 29 Dec (own templates): renamed fixed questions follow, options are filled in, questions that left the panel become custom ones. */
+export const normFx = (q: BuilderQuestion) => {
+  if (!q.fixed) return;
+  if (q.sysName === 'University') { if (q.title === q.sysName) q.title = 'University / Institution'; q.sysName = 'University / Institution'; }
+  const L = fxDef(q.sysName ?? '');
+  if (!L) { q.fixed = false; delete q.sysName; return; }
+  q.type = L[2];
+  if (L[3] && !q.sys) fxOpts(q, L);
+};
 
 export const mkQ = (o: Partial<BuilderQuestion> = {}): BuilderQuestion => ({ id: uid(), kind: 'question', title: '', type: 'Short Answer', answers: [], required: false, note: '', noteOpen: false, hidden: false, ...o });
 const kidsOf = (s: StoreSection, id: string) => s.questions.filter((x) => x.parent === id);

@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode } from 'react';
+import { useRef, type HTMLAttributes, type ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { Icon } from '@/components/atoms/Icon';
 import { Switch } from '@/components/atoms/Switch';
@@ -33,6 +33,17 @@ export interface QuestionCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 
   child?: boolean;
   /** Answers of a choice type. */
   answers?: string[];
+  /** A fixed question whose options Ticlick sets (29 Dec): their system names; `answers` = the English labels, `ar` the Arabic ones, `off` the hidden ones. No add, delete or reorder. */
+  sys?: string[];
+  ar?: string[];
+  off?: boolean[];
+  onArLabel?: (j: number, v: string) => void;
+  /** Option switch pressed. */
+  onToggleOption?: (j: number) => void;
+  /** An English option label lost focus; `was` = its value when it got focus. */
+  onOptionBlur?: (j: number, v: string, was: string) => void;
+  /** "Current Year of Study": who sees it (`enrolled` = the first two Enrollment Status options, when that question is in the application). */
+  studentsOnly?: { enrolled?: readonly [string, string] };
   /** Number of follow-ups under this question (collapsed badge). */
   followUps?: number;
   /** Follow-ups per answer (the number on each answer's "+ Follow-up" button). */
@@ -79,8 +90,46 @@ const FootBtn = ({ icon, label, onClick }: { icon: string; label: string; onClic
   <button type="button" className="inline-flex items-center gap-2 h-8 px-1 rounded hover:text-primary-1000 transition" onClick={onClick}><Icon name={icon} size={18} />{label}</button>
 );
 
+type OptionListProps = Pick<QuestionCardProps, 'child' | 'onAnswer' | 'onArLabel' | 'onToggleOption' | 'onOptionBlur' | 'onFollowUp'> & { sys: string[]; answers: string[]; ar: string[]; off: boolean[]; followUpCounts: number[]; parentName?: string };
+
+/** The options of a fixed question (prototype `optList`): on / off + English and Arabic label. */
+function OptionList({ sys, answers, ar, off, child, parentName, followUpCounts, onAnswer, onArLabel, onToggleOption, onOptionBlur, onFollowUp }: OptionListProps) {
+  const liveN = answers.filter((a, j) => a.trim() && !off[j]).length;
+  const was = useRef('');
+  return (
+    <div className="mt-4" data-opts>
+      <div className="flex items-baseline gap-2 mb-1"><span className="text-sm font-medium text-grey-1000">Options</span><span className="text-xs text-grey-600" data-opt-n>{liveN} of {answers.length} on</span></div>
+      <div className="text-xs text-grey-600 mb-3">Rename an option or switch it off. Switching it off only hides it: answers students already gave stay.</div>
+      <div className="flex items-center gap-3 mb-1.5 text-xs text-grey-600 max-md:hidden" aria-hidden="true"><span className="w-[34px] shrink-0" /><span className="flex-1 min-w-0">English label</span><span className="flex-1 min-w-0">Arabic label</span>{child ? null : <span className="w-[118px] shrink-0" />}</div>
+      <div className="flex flex-col gap-3">
+        {answers.map((a, j) => {
+          const isOff = !!off[j], last = !isOff && liveN === 1, n = followUpCounts[j] ?? 0, s = sys[j];
+          return (
+            <div key={j} data-opt={j}>
+              <div className="flex items-center gap-3 max-md:flex-wrap">
+                <button type="button" className="toggle" role="switch" aria-checked={!isOff} aria-label={`Show ${s}`} {...(last ? { 'aria-disabled': true, 'data-tip': 'Keep at least one option on' } : {})} onClick={() => onToggleOption?.(j)} />
+                <input className={clsx('inp !bg-white flex-1 min-w-0 !h-12 max-md:!flex-none max-md:!w-[calc(100%-46px)]', isOff && '!text-grey-500')} value={a} maxLength={60} placeholder={s} aria-label={`English label for ${s}`}
+                  onFocus={(e) => { was.current = e.target.value; }} onChange={(e) => onAnswer?.(j, e.target.value)} onBlur={(e) => onOptionBlur?.(j, e.target.value, was.current)} />
+                <input className={clsx('inp !bg-white flex-1 min-w-0 !h-12 max-md:!flex-none max-md:!w-[calc(100%-46px)] max-md:ml-[46px]', isOff && '!text-grey-500')} dir="auto" lang="ar" value={ar[j] ?? ''} maxLength={60} placeholder="Add Arabic label" aria-label={`Arabic label for ${s}`} onChange={(e) => onArLabel?.(j, e.target.value)} />
+                {child ? null : (
+                  <button type="button" className={clsx('h-10 w-[118px] max-md:ml-[46px] justify-center rounded-lg border border-dashed border-primary-300 text-primary-1000 text-xs font-medium inline-flex items-center gap-1 hover:bg-primary-50 shrink-0', isOff && 'opacity-40 pointer-events-none')} disabled={isOff} aria-haspopup="menu" aria-expanded="false" onClick={() => onFollowUp?.(j)}>
+                    <Icon name="v:plus" size={14} strokeWidth={2} />Follow-up{n ? <>{' '}<span className="ml-0.5 px-1.5 rounded-full bg-primary-100">{n}</span></> : null}
+                  </button>
+                )}
+              </div>
+              <div className="text-xs text-grey-500 mt-1 ml-[46px]" data-opt-sys hidden={a === s || !a.trim()}>System name: {s}</div>
+              {parentName === 'Other Nationality' && j === 0 ? <div className="text-xs text-grey-600 mt-1 ml-[46px] flex items-center gap-1.5" data-on-yes><Icon name="v:globe" size={14} color="#5B31AA" />Opens the country list for the student to choose from.</div> : null}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 /** Question card of the application builder (prototype `qCard`): collapsed summary or open editor, for all 13 answer types, fixed (locked type) and core questions. */
 export function QuestionCard({
+  sys, ar, off, onArLabel, onToggleOption, onOptionBlur, studentsOnly,
   file, universities, onFile, onRemoveFile, onPreview, onOpenUniversities,
   title, type: typeProp, kind = 'question', selected, required, fixed, sysName, hidden, child, answers = [], followUps = 0, followUpCounts = [], noteOpen, note,
   onSelect, onTitle, onNote, onToggleNote, onTypeClick, onAnswer, onAddAnswer, onDeleteAnswer, onFollowUp, onDelete, onDuplicate, onToggleHide, onRequired, className, ...rest
@@ -89,7 +138,10 @@ export function QuestionCard({
   const ti = QTYPES.find((t) => t[0] === type)?.[1] ?? 'question';
   const tIcon = `v:${ti}`;
   const isUni = universities !== undefined;
+  const options = !!(fixed && sys);
   const choice = (CHOICE_TYPES as readonly string[]).includes(type) && !isUni;
+  const live = answers.filter((a, j) => a.trim() && !off?.[j]);
+  const summary = live.slice(0, 4).join(' · ') + (live.length > 4 ? ` · +${live.length - 4}` : '');
   const root = child ? { 'data-child': '1' } : { draggable: true, 'data-drag': 'q' };
   const drag = <div className="flex justify-center -mt-1 mb-2 cursor-grab"><Icon name="v:drag" size={16} color="var(--c-primary-300)" /></div>;
   const sysLbl: ReactNode = fixed ? <div className="text-xs text-grey-500 mt-1 truncate" data-syslbl hidden={title === sysName}>System name: {sysName}</div> : null;
@@ -137,7 +189,7 @@ export function QuestionCard({
             {!child && followUps ? <span className="inline-flex items-center gap-1 h-6 px-2.5 rounded-full bg-secondary-100 text-secondary-1100 text-xs font-medium shrink-0" data-fu-badge>{followUps} follow-up{followUps > 1 ? 's' : ''}</span> : null}
           </>
         )}
-        subs={[fixed && title !== sysName ? `System name: ${sysName}` : '', choice && answers.length ? answers.filter(Boolean).slice(0, 4).join(' · ') || 'No answers yet' : '']}
+        subs={[fixed && title !== sysName ? `System name: ${sysName}` : '', choice && answers.length ? summary || 'No answers yet' : '']}
       />
     );
   }
@@ -166,6 +218,12 @@ export function QuestionCard({
         </button>
       </div>
       {noteOpen ? <div className="fl mt-3"><label>Note</label><input placeholder="Helper text shown to the student" {...bind(note, onNote)} /></div> : null}
+      {studentsOnly ? (
+        <div className="mt-4 rounded-xl bg-primary-50 px-4 py-3 flex items-center gap-3 text-sm text-grey-800" data-cy-note>
+          <Icon name="v:info" size={20} color="#5B31AA" />
+          <span className="flex-1 min-w-0">{studentsOnly.enrolled ? <>Shown only when Enrollment Status is <b className="font-medium">{studentsOnly.enrolled[0]}</b> or <b className="font-medium">{studentsOnly.enrolled[1]}</b>.</> : 'Shown only for students. Add the fixed question Enrollment Status, or everyone will see it.'}</span>
+        </div>
+      ) : null}
       <FileChip className="mt-3" name={file} onFile={onFile} onRemove={onRemoveFile} />
       {isUni ? (
         <div className="mt-4 rounded-xl bg-primary-50 px-4 py-3 flex items-center gap-3 text-sm" data-uni-note>
@@ -174,7 +232,10 @@ export function QuestionCard({
           <button type="button" className="text-sm font-medium text-primary-1000 hover:underline shrink-0" onClick={onOpenUniversities}>Open Local Universities</button>
         </div>
       ) : null}
-      {choice ? (
+      {options ? (
+        <OptionList sys={sys!} answers={answers} ar={ar ?? []} off={off ?? []} child={child} parentName={sysName} followUpCounts={followUpCounts}
+          onAnswer={onAnswer} onArLabel={onArLabel} onToggleOption={onToggleOption} onOptionBlur={onOptionBlur} onFollowUp={onFollowUp} />
+      ) : choice ? (
         <>
           <div className="text-sm font-medium text-grey-1000 mt-4 mb-3">Answers :</div>
           <div className="flex flex-col gap-3">

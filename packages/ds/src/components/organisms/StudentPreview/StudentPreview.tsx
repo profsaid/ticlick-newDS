@@ -19,6 +19,11 @@ export interface PreviewQuestion {
   file?: string;
   parent?: string;
   when?: number;
+  /** A fixed question (29 Dec): its system name, option system names and switched-off options. */
+  fixed?: boolean;
+  sysName?: string;
+  sys?: string[];
+  off?: boolean[];
 }
 export interface PreviewDocument { name?: string; sysName?: string; note?: string; required?: boolean; file?: string; fixed?: boolean; type?: string }
 export interface PreviewRule {
@@ -62,7 +67,9 @@ function Field({ q, s }: { q: PreviewQuestion; s: Answers }) {
   const id = q.id, t = q.type ?? 'Short Answer', v = a[id];
   const str = typeof v === 'string' ? v : '';
   const answers = q.answers ?? [];
-  const O = answers.map((x, j) => x.trim() || `Answer ${j + 1}`);
+  const O = answers.map((x, j) => x.trim() || q.sys?.[j] || `Answer ${j + 1}`);
+  /* switched-off options are hidden */
+  const V = O.map((l, j) => [l, j] as const).filter(([, j]) => !q.off?.[j]);
   const err = a[`e${id}`] ? invalid(t, str) : '';
   const er = err ? <div className="sp-e" role="alert">{err}</div> : null;
   const sel = (label: string, value: string | undefined, ph: string, onClick: (b: HTMLElement) => void, flag?: boolean, disabled?: boolean) => (
@@ -78,19 +85,26 @@ function Field({ q, s }: { q: PreviewQuestion; s: Answers }) {
     const m = t === 'Checklist';
     const list = Array.isArray(v) ? (v as number[]) : [];
     const on = (j: number) => (m ? list.includes(j) : v === j);
+    /* Other Nationality › Yes opens the country list; each ticked social account gets a field for the link or username */
+    const more = !q.fixed ? null : q.sysName === 'Other Nationality' && v === 0
+      ? sel('Country', (a[`${id}c`] as string) || '', 'Select a country', (b) => open({ anchor: b, items: countryItems(), current: a[`${id}c`] as string, fit: true, search: true, pick: (x) => set(`${id}c`, x) }), true)
+      : q.sysName === 'Social Media Accounts' ? [...list].sort((x, y) => x - y).map((j) => text(`${id}_s${j}`, `${O[j]} link or username`, (a[`${id}_s${j}`] as string) || '', { on: (x) => set(`${id}_s${j}`, x) })) : null;
     return (
+      <>
       <div className="flex flex-col gap-2" role={m ? 'group' : 'radiogroup'}>
-        {O.length ? O.map((l, j) => (
+        {V.length ? V.map(([l, j]) => (
           <button key={j} type="button" className={clsx('sp-o', on(j) && 'on')} role={m ? 'checkbox' : 'radio'} aria-checked={on(j)} onClick={() => set(id, m ? (list.includes(j) ? list.filter((x) => x !== j) : [...list, j]) : j)}>
             <span className={clsx('sp-m', m ? 'c' : 'r')}>{m && on(j) ? <Icon name="v:check" size={12} color="#fff" strokeWidth={3} /> : null}</span>{l}
           </button>
         )) : <span className="sp-n">No answers added yet</span>}
       </div>
+      {more}
+      </>
     );
   }
   if (t === 'Dropdown') {
     const cur = typeof v === 'number' ? O[v] : undefined;
-    return sel('Answer', cur, 'Select an answer', (b) => open({ anchor: b, items: O, current: cur, fit: true, empty: 'No answers added yet', pick: (_l, n) => set(id, n) }));
+    return sel('Answer', cur, 'Select an answer', (b) => open({ anchor: b, items: V.map(([l]) => l), current: cur, fit: true, empty: 'No answers added yet', pick: (_l, n) => set(id, V[n][1]) }));
   }
   if (t === 'Date') return <input type="date" className="sp-in" value={str} aria-label="Date" onChange={(e) => set(id, e.target.value)} />;
   if (t === 'Country') return sel('Country', str, 'Select a country', (b) => open({ anchor: b, items: countryItems(), current: str, fit: true, search: true, pick: (x) => set(id, x) }), true);
@@ -158,6 +172,7 @@ function Question({ q, all, s }: { q: PreviewQuestion; all: PreviewQuestion[]; s
         <Field q={q} s={s} />
       </div>
       {all.filter((k) => k.parent === q.id && on(k.when ?? 0)).sort((x, y) => (x.when ?? 0) - (y.when ?? 0)).map((k) => <Question key={k.id} q={k} all={all} s={s} />)}
+      {q.fixed && q.sysName === 'Enrollment Status' && (v === 0 || v === 1) ? all.filter((k) => k.fixed && k.sysName === 'Current Year of Study' && !k.parent).map((k) => <Question key={k.id} q={k} all={all} s={s} />) : null}
     </>
   );
 }

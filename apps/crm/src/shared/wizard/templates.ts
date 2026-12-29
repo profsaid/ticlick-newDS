@@ -1,12 +1,11 @@
 import { useSyncExternalStore } from 'react';
 import type { TemplateCardData } from '@/components/organisms/ProgramTemplates';
-import { LINKED_QUESTIONS } from '@/components/organisms/ApplicationBuilder/builderData';
 import type { BuilderQuestion } from '@/components/organisms/ApplicationBuilder';
 import type { BuilderDocument } from '@/components/organisms/DocumentsBuilder';
 import type { ProgramInfoValue } from '@/components/organisms/ProgramInfoForm';
 import type { RuleType } from '@/components/molecules/RuleCard';
 import {
-  defAns, isSA, mkQ, paneStore, resetWizard, uid, wizStore, wtSections,
+  isSA, mkFx, mkQ, normFx, paneStore, resetWizard, uid, wizStore, wtSections,
   type RuleItem, type SchoolsPick, type StoreSection, type WizState, type WizStage,
 } from './wizardStore';
 import { saStages } from './saStages';
@@ -45,10 +44,7 @@ const KEY = 'ticlick.ptpl';
 const cl = <T,>(x: T): T => structuredClone(x);
 
 /* ---- content builders for the ready-made templates */
-const q = (n: string): BuilderQuestion => {
-  const L = LINKED_QUESTIONS.find((x) => x[0] === n)!;
-  return mkQ({ fixed: true, sysName: n, title: n, type: L[2], answers: defAns(L[2]) });
-};
+const q = (n: string): BuilderQuestion => mkFx(n);
 const c = (title: string, type: string, answers: string[] = [], required = false) => mkQ({ title, type, answers, required });
 const sec = (name: string, qs: BuilderQuestion[], stage: string | null = null): StoreSection => ({ id: uid(), name, badge: '', stage, questions: qs });
 const fx = (sys: string, name?: string | null, required = true): BuilderDocument => ({ id: uid(), fixed: true, sysName: sys, name: name || sys, required });
@@ -140,7 +136,7 @@ const saT = (): ProgramTemplate[] => {
       base([sec('Study preferences', [c('Which field do you want to study?', 'Short Answer', [], true), c('Preferred countries', 'Multi Country'), c('Preferred intake', 'Dropdown', ['Fall', 'Spring'], true)])],
         [fx('Passport'), cd('High school certificate', 'PDF'), fx('English Test Certificate'), fx('Personal Photo')])),
     mk('Master’s degree', 'Postgraduate study for bachelor’s graduates. Collects the student’s university, field of study and GPA, with transcripts, CV and recommendation letter as required documents.',
-      base([sec('Academic background', [q('University'), q('Field of Study'), q('GPA')]), sec('Study preferences', [c('Which field do you want to study?', 'Short Answer', [], true), c('Preferred countries', 'Multi Country')])],
+      base([sec('Academic background', [q('University / Institution'), q('Field of Study'), q('GPA')]), sec('Study preferences', [c('Which field do you want to study?', 'Short Answer', [], true), c('Preferred countries', 'Multi Country')])],
         [fx('Passport'), fx('University Transcripts'), fx('CV'), fx('Recommendation Letter'), fx('English Test Certificate')])),
     mk('Foundation year', 'A preparation year before a bachelor’s degree, for students who need an extra year of language or academic preparation before university.',
       base([sec('Study preferences', [c('Which degree do you plan to study after?', 'Short Answer', [], true), c('Preferred countries', 'Multi Country')])],
@@ -247,6 +243,7 @@ export function startProgram(t: ProgramTemplate | null) {
   const cur = wizStore.get();
   const core = cur.sections.filter((s) => s.badge === 'Core');
   const b: TemplateWiz = t ? cl(t.wiz) : { info: {}, stages: [], sections: [], docs: [] };
+  b.sections.forEach((s) => s.questions.forEach(normFx));
   const sa = isSA();
   wizStore.update((w) => {
     Object.assign(w.info, b.info);

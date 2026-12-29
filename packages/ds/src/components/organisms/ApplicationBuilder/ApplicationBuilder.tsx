@@ -32,7 +32,7 @@ export interface BuilderSection {
 export const START_LABEL = 'From application start';
 
 const PANEL_TIPS = {
-  'Fixed Questions': "Ready-made questions linked to the student profile. Students answer them once. You can rename them, but not change their type.",
+  'Fixed Questions': "Ready-made questions linked to the student profile. Students answer them once. You can rename them and their options and switch options off, but not change their type or add options.",
   'Custom Questions': "Questions you write yourself. Pick any answer type. They're saved with this application only.",
   'Recommended Sections': 'Ready-made sections from Ticlick. Preview, adjust and add them in one click.',
 };
@@ -50,8 +50,8 @@ export interface ApplicationBuilderProps {
   selectedQuestion?: string;
   /** Names of the recommended sections already added ("Added" pill). */
   addedTemplates?: string[];
-  /** Fixed questions list `[name, icon, type]`. Default: the prototype's `LINKED`. */
-  fixedQuestions?: ReadonlyArray<readonly [string, string, string]>;
+  /** Fixed questions list `[name, icon, type, …]`. Default: the prototype's `LINKED`. */
+  fixedQuestions?: ReadonlyArray<readonly [string, string, string, ...unknown[]]>;
   /** Show the "Set up your Core Application first" hint (program context, no core application yet). */
   showCoreHint?: boolean;
   /** Show the "One application, reused across all programs" banner (core context). */
@@ -143,7 +143,7 @@ export function ApplicationBuilder({
             {groups.map((g) => (
               <div key={g} className="pl-4 border-l-2 border-primary-200 pb-1">
                 <div className="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-secondary-100 text-secondary-1100 text-xs font-medium mb-2" data-when>
-                  <Icon name="v:chevR" size={12} />Shown when: {q.answers?.[g] || `Answer ${g + 1}`}
+                  <Icon name="v:chevR" size={12} />Shown when: {q.answers?.[g] || `Answer ${g + 1}`}{q.off?.[g] ? ' · hidden, option is off' : ''}
                 </div>
                 {kids.filter((k) => (k.when ?? 0) === g).map((k) => card(k, []))}
               </div>

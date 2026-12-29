@@ -8,7 +8,7 @@ import { useUniversities } from './useUniversities';
 import type { DropdownItem } from '@/components/molecules/DropdownMenu';
 import { deletedToast, removedToast, toast } from '@crm/shared/toast/toast';
 import {
-  appApi, CHOICE, coreStore, curSec, defAns, kidsOf, mkQ, setPane, START_LABEL, storeOf, uid, useCore, usePane, useWiz, withUndo, wizStore,
+  appApi, CHOICE, coreStore, curSec, defAns, hasOpts, isSA, kidsOf, liveAns, mkFx, mkQ, setPane, START_LABEL, storeOf, uid, useCore, usePane, useWiz, withUndo, wizStore,
   type AnySlice, type BuilderSlice, type Ctx,
 } from './wizardStore';
 import type { WizardUi } from './useWizardUi';
@@ -52,7 +52,7 @@ export function AppBuilderPane({ ctx, ui }: { ctx: Ctx; ui: WizardUi }) {
   const unis = useUniversities();
 
   /* the fixed University question is a Dropdown of the Local Universities */
-  const isUni = (q: BuilderQuestion) => !!q.fixed && q.sysName === 'University';
+  const isUni = (q: BuilderQuestion) => !!q.fixed && q.sysName === 'University / Institution';
   const asUni = (q: BuilderQuestion): BuilderQuestion => (isUni(q) ? { ...q, type: 'Dropdown', answers: unis, universities: unis.length } : q);
   const sections: BuilderSection[] = st.sections.map((s) => ({ ...s, questions: s.questions.map(asUni), stage: ctx === 'wiz' ? stages.find((x) => x.id === s.stage)?.name : undefined }));
   const cur = st.sections[st.secIdx];
@@ -88,8 +88,8 @@ export function AppBuilderPane({ ctx, ui }: { ctx: Ctx; ui: WizardUi }) {
     toast('Question added');
     reveal(`[data-qk="${nq.id}"]`);
   };
-  const addFixed = (name: string, type: string) => {
-    const nq = mkQ({ fixed: true, sysName: name, title: name, type, answers: CHOICE.includes(type) ? ['', ''] : [] });
+  const addFixed = (name: string) => {
+    const nq = mkFx(name);
     if (!appApi.addQuestion(ctx, nq)) { toast('Add a section first'); return; }
     toast(`${name} added`);
     reveal(`[data-qk="${nq.id}"]`);
@@ -124,9 +124,23 @@ export function AppBuilderPane({ ctx, ui }: { ctx: Ctx; ui: WizardUi }) {
     const place = (nq: BuilderQuestion) => { appApi.addFollowUp(ctx, q.id, j, nq); toast('Follow-up added'); reveal(`[data-qk="${nq.id}"]`); };
     ui.openMenu(['Custom question', 'Fixed question'], (_v, i) => setTimeout(() => {
       if (i === 0) ui.openMenu(TYPE_NAMES, (tv) => place(mkQ({ title: '', type: tv, answers: defAns(tv) })));
-      else ui.openMenu(LINKED_QUESTIONS.map((x) => x[0]), (_l, li) => { const L = LINKED_QUESTIONS[li]; place(mkQ({ fixed: true, sysName: L[0], title: L[0], type: L[2], answers: defAns(L[2]) })); });
+      else ui.openMenu(LINKED_QUESTIONS.map((x) => x[0]), (_l, li) => place(mkFx(LINKED_QUESTIONS[li][0])), { search: true });
     }, 0));
   };
+  /* option labels: empty goes back to the system name, no two options share a name, stage rules that use the option follow the new name */
+  const commitOption = (q: BuilderQuestion, j: number, value: string, was: string) => {
+    let v = value.trim() || q.sys![j];
+    if (q.answers!.some((a, k) => k !== j && a.trim().toLowerCase() === v.toLowerCase())) { toast(`Another option is already called "${v}"`); v = was; }
+    if (v !== value) appApi.q(ctx, q.id, (x) => { x.answers![j] = v; });
+    if (was !== v) wizStore.update((w) => { w.stages.forEach((s) => s.items.forEach((it) => { if (it.qid === q.id && it.ans === was) it.ans = v; })); });
+  };
+  const toggleOption = (q: BuilderQuestion, j: number) => {
+    if (!q.off?.[j] && liveAns(q).length === 1) { toast('Keep at least one option on'); return; }
+    const n = kidsOf(cur, q.id).filter((k) => k.when === j).length;
+    appApi.q(ctx, q.id, (x) => { x.off![j] = !x.off![j]; });
+    if (!q.off?.[j]) toast(`"${q.answers![j]}" is hidden from students${n ? `, with its follow-up${n > 1 ? 's' : ''}` : ''}`);
+  };
+  const enrolment = () => [...core.sections, ...wiz.sections].flatMap((s) => s.questions).find((x) => x.fixed && x.sysName === 'Enrollment Status');
   const deleteQuestion = (q: BuilderQuestion) => {
     const kids = kidsOf(cur, q.id);
     confirmDel(ctx, kids.length ? `this question and its ${kids.length} follow-up${kids.length > 1 ? 's' : ''}` : 'this question', (w) => { const s = curSec(w); s.questions = s.questions.filter((x) => x.id !== q.id && x.parent !== q.id); });
@@ -139,6 +153,12 @@ export function AppBuilderPane({ ctx, ui }: { ctx: Ctx; ui: WizardUi }) {
     /* the preview lists international universities */
     onPreview: () => setPreview(q.id),
     onOpenUniversities: () => go('/universities'),
+    ...(q.fixed && q.sysName === 'Current Year of Study' ? { studentsOnly: (() => { const e = enrolment(); return { enrolled: e ? [e.answers![0], e.answers![1]] as const : undefined }; })() } : {}),
+    ...(hasOpts(q) ? {
+      onArLabel: (j: number, v: string) => appApi.q(ctx, q.id, (x) => { x.ar![j] = v; }),
+      onToggleOption: (j: number) => toggleOption(q, j),
+      onOptionBlur: (j: number, v: string, was: string) => commitOption(q, j, v, was),
+    } : {}),
     onTitle: (v) => appApi.q(ctx, q.id, (x) => { x.title = v; }),
     onNote: (v) => appApi.q(ctx, q.id, (x) => { x.note = v; }),
     onToggleNote: () => appApi.q(ctx, q.id, (x) => { x.noteOpen = !x.noteOpen; }),
@@ -158,7 +178,8 @@ export function AppBuilderPane({ ctx, ui }: { ctx: Ctx; ui: WizardUi }) {
     const T = RECOMMENDED_SECTIONS.find((t) => t[0] === name);
     if (!T) return;
     const used = new Set(st.sections.flatMap((s) => s.questions.filter((q) => q.fixed).map((q) => q.sysName)));
-    setTpl({ src: name, name, items: T[1].map((n) => { const L = LINKED_QUESTIONS.find((x) => x[0] === n); return { key: uid(), fixed: true, sys: n, title: n, type: L ? L[2] : 'Short Answer', on: !used.has(n), already: used.has(n) }; }) });
+    const off = [...(T[2] ?? []), ...(isSA() ? T[3] ?? [] : [])];
+    setTpl({ src: name, name, items: T[1].map((n) => { const L = LINKED_QUESTIONS.find((x) => x[0] === n); return { key: uid(), fixed: true, sys: n, title: n, type: L ? L[2] : 'Short Answer', on: !used.has(n) && !off.includes(n), already: used.has(n) }; }) });
   };
   const patchTpl = (fn: (t: TplDraft) => TplDraft) => setTpl((t) => (t ? fn(t) : t));
   const addTemplate = () => {
@@ -167,7 +188,7 @@ export function AppBuilderPane({ ctx, ui }: { ctx: Ctx; ui: WizardUi }) {
     const base = (tpl.name || tpl.src).trim() || tpl.src;
     let nm = base, k = 2;
     while (names.has(nm)) nm = `${base} (${k++})`;
-    const qs = tpl.items.filter((i) => i.on && !i.already).map((i) => (i.fixed ? mkQ({ fixed: true, sysName: i.sys, title: i.title || i.sys, type: i.type, answers: defAns(i.type) }) : mkQ({ title: i.title, type: i.type, answers: defAns(i.type) })));
+    const qs = tpl.items.filter((i) => i.on && !i.already).map((i) => (i.fixed ? mkFx(i.sys!, { title: i.title || i.sys }) : mkQ({ title: i.title, type: i.type, answers: defAns(i.type) })));
     appApi.add(ctx, nm, null, qs, tpl.src);
     setTpl(null);
     toast(`"${nm}" added with ${qs.length} question${qs.length === 1 ? '' : 's'}`);

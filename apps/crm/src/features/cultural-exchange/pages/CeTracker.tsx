@@ -65,7 +65,7 @@ function withChanges(views: Record<string, TableFixture>, changes: Record<string
   };
   const seen = new Set<string>();
   for (const [v, fx] of Object.entries(views)) {
-    if (v === 'Pending') continue;
+    if (v === 'Pending' || v === 'All') continue;
     for (const r of fx.rows as Row[]) {
       const c = changes[r.id];
       const to = c ? trackerView(c) : v;
@@ -78,6 +78,8 @@ function withChanges(views: Record<string, TableFixture>, changes: Record<string
     if (!c) rows.Pending.push(r);
   }
   const n = (id: string) => Number(id.replace(/\D/g, ''));
+  /* All lists a record wherever it moved: only a delete drops it and an archive marks it */
+  if (rows.All) rows.All = (views.All.rows as Row[]).filter((r) => !changes[r.id]?.deleted).map((r) => { const c = changes[r.id]; return c ? { ...r, arch: c.archived && c.status !== 'Active' ? 1 : undefined } : r; });
   return Object.fromEntries(Object.entries(views).map(([v, fx]) => [v, { ...fx, rows: moved.has(v) ? [...rows[v]].sort((a, b) => n(a.id) - n(b.id)) : rows[v] }]));
 }
 /** Assigned to / Partner edited this session (Kanban Assign, table pickers): the cell shows the new name; cleared shows the empty cell. */
@@ -111,7 +113,7 @@ const Page = ({ view: asked }: { view: TrackerView }) => {
   const [toast, setToast] = useState<string | null>(null);
   const [undo, setUndo] = useState<(() => void) | null>(null);
   const [view, setView] = useState<TrackerView>(first);
-  const [stage, setStage] = useState('Profile');
+  const [stage, setStage] = useState('Profile') /* 'All' = every stage + Completed + Exited (24 Dec) */;
   const [open, setOpen] = useState<string | null>(null);
   const [viewIds, setViewIds] = useState<string[] | null>(null) /* the rows as the table lists them (filters, sort): Previous / Next follow it */;
   const [layout, setLayout] = useState<'table' | 'kanban'>('table');
@@ -213,7 +215,7 @@ const Page = ({ view: asked }: { view: TrackerView }) => {
     <ListPage route="tracker" chips={<ProgramSwitcher programs={programs} value={program} counts={counts} defaultProgram={defaultProgram} onDefaultChange={setDefault} onApplied={(m) => { setUndo(null); setToast(m); }}
       onChange={(p) => { setOpen(null); setProgram(p); setPage(1); setQueryRaw(''); ctl.reset(); }} />}>
       <PaxCard>
-        {layout === 'kanban' ? null : <TrackerStatusTabs stages={STAGES.map((s) => ({ stage: s, count: count(s) }))} stage={stage} view={view}
+        {layout === 'kanban' ? null : <TrackerStatusTabs stages={['All', ...STAGES].map((s) => ({ stage: s, count: count(s) }))} stage={stage} view={view}
           counts={{ Completed: count('Completed'), Exited: count('Exited') }} pending={data?.views.Pending?.rows.length ?? 0} pendingOn={pend}
           onStageChange={(s) => go('Active', s)} onViewChange={(v) => go(v, 'Profile', v)} onPendingChange={(v) => { setOpen(null); setPend(v); setPage(1); }} />}
         <TableToolbar variant="participants" layout={layout} onLayoutChange={setLayout} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} {...ctl.toolbar} onSettings={() => openColumnSettings('page:tracker')} extra={<button type="button" className="btn btn-p h-10 px-4" aria-label="Add" onClick={() => showToast('Add Participants — not part of this flow')}><Icon name="v:plus" size={18} />Add</button>} />

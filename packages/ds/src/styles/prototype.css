@@ -951,4 +951,4 @@ input[type=number].tnum::-webkit-inner-spin-button,input[type=number].tnum::-web
   #layer .plpk .np-tcard>div:last-child:not(.pgr):not(.tbl-wrap){display:none} /* no bulk bar inside the drawer */
   #layer .plpk [data-act=toast]{display:none!important} /* no Add / row actions inside the drawer */
   #layer .plpk td .pk-cell{display:inline-block;max-width:calc(100% - 118px);vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  body:has(#layer .mdrawer) .pl-fab-hide,body:has(#layer .mdrawer) var(--raw-ffaabb)-chat{display:none!important}
+  body:has(#layer .mdrawer) .pl-fab-hide,body:has(#layer .mdrawer) #fab-chat{display:none!important}

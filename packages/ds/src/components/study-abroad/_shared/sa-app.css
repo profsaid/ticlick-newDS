@@ -70,7 +70,7 @@
 .sa-root .dt th .so{color:var(--c-grey-400)}
 .sa-root .dt th.asc .so path:first-child,.sa-root .dt th.desc .so path:last-child{opacity:.25}
 .sa-root .dt th.asc .so,.sa-root .dt th.desc .so{color:var(--c-primary-1000)}
-.sa-root .dt td{height:56px;padding:0 12px;font:500 14px/1.4 var(--fP);color:var(--c-grey-800);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sa-root .dt td{background:transparent;border:0;height:56px;padding:0 12px;font:500 14px/1.4 var(--fP);color:var(--c-grey-800);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sa-root .dt tbody tr:nth-child(even){background:var(--c-app-input)}
 .sa-root .dt tbody tr{cursor:pointer;transition:background .12s}
 .sa-root .dt tbody tr:hover{background:var(--c-primary-50)}
@@ -91,7 +91,7 @@
 .sa-root .bulk .dd{border-left:1px solid var(--c-primary-200);padding:0 6px}
 .sa-root .bulk .vis-dd{box-shadow:none;border:0;color:var(--c-primary-1000)}
 .sa-root .pager{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid var(--c-primary-200);font:400 14px/1.5 var(--fP);color:var(--c-grey-600);flex-wrap:wrap}
-.sa-root .psel{height:32px;border:1px solid var(--c-primary-200);border-radius:8px;background:var(--c-white);padding:0 6px;color:var(--c-grey-800)}
+.sa-root .psel{appearance:auto;height:32px;border:1px solid var(--c-primary-200);border-radius:8px;background:var(--c-white);padding:0 6px;color:var(--c-grey-800)}
 .sa-root .pg{display:flex;align-items:center;gap:4px}
 .sa-root .pgel{padding:0 4px}
 .sa-root .pg button{min-width:36px;height:36px;border-radius:8px;border:1px solid var(--c-primary-200);font:500 14px/1 var(--fP);color:var(--c-grey-800);display:grid;place-items:center;padding:0 8px;background:var(--c-white)}
@@ -154,3 +154,15 @@
 .sa-root .btn.btn-orange:hover{background:var(--c-secondary-100);border-color:var(--c-secondary-300)}
 /* the CRM's own `.tbl` rule pins the last column; the Study Abroad table scrolls as a whole */
 .sa-root .tbl th:last-child,.sa-root .tbl td:last-child{position:static;z-index:auto;box-shadow:none}
+/* the CRM's own `.tbl td` rules do not reach the study-abroad table (the prototype draws it inside its own frame) */
+.sa-root.tbl .dt tbody tr td{background:transparent}
+/* `size="40"` (the prototype's `.btn.md`) */
+.sa-root .btn.h-10{height:40px;padding:8px 16px}
+/* the CRM has its own `.toast` (fixed): these sit in the stack */
+.sa-root .toasts .toast{position:static;transform:none}
+/* agency-only note (`.alert`), and the small button (`.btn.sm`, "Open in Maps") */
+.sa-root .alert{display:flex;align-items:flex-start;gap:8px;padding:8px 12px;border-radius:12px;background:#faf3e5;color:#ce8900;font:400 14px/1.5 var(--fP)}
+.sa-root .alert svg{margin-top:-1px}
+.sa-root .btn.sm{height:36px;padding:6px 12px;font-size:13px;border-radius:8px}
+/* the CRM pins the first column of `.tbl` tables; this one scrolls like any column */
+.sa-root.tbl .dt tr>th,.sa-root.tbl .dt tr>td{position:static;box-shadow:none}

@@ -4,14 +4,12 @@ import { Button } from '@/components/atoms/Button';
 import { Banner } from '@/components/molecules/Banner';
 import { EmptyState } from '@/components/molecules/EmptyState';
 import { AgencyCard } from '@/components/study-abroad/AgencyCard';
-import { AgreementDrawer, SaModal, SaTextArea, agreementDoc } from '@/components/study-abroad/AgreementDrawer';
+import { AgreementDrawer, agreementDoc } from '@/components/study-abroad/AgreementDrawer';
 import { CompareTray } from '@/components/study-abroad/CompareTray';
 import { FreshnessTag } from '@/components/study-abroad/FreshnessTag';
 import { KeyFact } from '@/components/study-abroad/KeyFact';
 import { MapCard } from '@/components/study-abroad/MapCard';
 import { ProgramCard } from '@/components/study-abroad/ProgramCard';
-import { REPORT_FIELDS } from '@/components/study-abroad/ReportDialog';
-import { SaSelect } from '@/components/study-abroad/SaSelect';
 import { SchoolAgreement } from '@/components/study-abroad/SchoolAgreement';
 import { SchoolHero } from '@/components/study-abroad/SchoolHero';
 import { StatBars } from '@/components/study-abroad/StatBars';
@@ -20,31 +18,10 @@ import { COUNTRIES, PROGRAM, SCHOOL, TODAY, fmtDate, money, nf, plural, programs
 import { effectiveStudent } from '../finder/logic';
 import { act, addSchools, useSaApp } from '../finder/store';
 import { VIS_LABEL } from '../finder/catalog';
+import { Report } from './ProgramPage';
 import './SchoolPage.css';
 
 const TABS = [['overview', 'Overview', 'buildings'], ['programs', 'Programs', 'teacher'], ['agreement', 'Agreement', 'lock']] as const;
-
-/** "Report incorrect info" (`ReportModal`). */
-function Report({ subject, onClose }: { subject: string; onClose: () => void }) {
-  const [f, setF] = useState('');
-  const [t, setT] = useState('');
-  const [err, setErr] = useState<{ f?: string; t?: string }>({});
-  const submit = () => {
-    const e: { f?: string; t?: string } = {};
-    if (!f) e.f = 'Choose what is incorrect.';
-    if (t.trim().length < 10) e.t = 'Tell us a bit more (at least 10 characters).';
-    setErr(e);
-    if (e.f || e.t) return;
-    act.toast('Thanks — the Ticlick data team will review this within 2 working days.');
-    onClose();
-  };
-  return (
-    <SaModal title="Report incorrect info" subtitle={subject} width={520} onClose={onClose} footer={<><Button variant="white" className="btn-s1" onClick={onClose}>Cancel</Button><Button onClick={submit}>Send report</Button></>}>
-      <SaSelect label="What is incorrect?" required value={f} options={REPORT_FIELDS} error={err.f} onChange={(v: string) => setF(v)} />
-      <SaTextArea label="Details" value={t} onChange={setT} max={600} placeholder="e.g. The 2027 tuition on the school website is € 6,500 per semester, not € 6,000." error={err.t} />
-    </SaModal>
-  );
-}
 
 /** A school of the catalog: Overview, Programs and the agency-only Agreement (`ScreenSchool`). */
 export function SchoolPage({ id }: { id: string }) {
@@ -55,7 +32,7 @@ export function SchoolPage({ id }: { id: string }) {
   const [lvl, setLvl] = useState('All');
   const file = useRef<HTMLInputElement>(null);
   const sch = SCHOOL[id];
-  if (!sch) return <div className="sa-root page"><EmptyState title="School not found" actions={<Button onClick={act.closeSchool}>Back to Schools</Button>} /></div>;
+  if (!sch) return <div className="sa-root page"><EmptyState title="School not found" actions={<Button onClick={() => act.go('schools')}>Back to Schools</Button>} /></div>;
   const tab = s.schoolTab;
   const campus = sch.campuses.includes(s.campus) ? s.campus : 'All';
   const progs = programsOf(sch.id);
@@ -67,7 +44,7 @@ export function SchoolPage({ id }: { id: string }) {
   const lead = effectiveStudent(s.finder);
   const range = (r: number[]) => (r[1] ? money(r[0], cur) + (r[1] > r[0] ? ' – ' + nf.format(r[1]) : '') + ' / year' : 'No tuition');
   const crumbs = [[inCat ? 'System Setup' : 'Schools'], [inCat ? 'Catalog Setup' : 'Program Finder']];
-  const back = () => { act.closeSchool(); if (!inCat) location.hash = 'sa/finder'; };
+  const back = () => act.go(inCat ? 'schools' : 'finder');
   const pills = (
     <div className="pills" role="group" aria-label="Campus">
       <span className="spill plain">Campus:</span>
@@ -99,7 +76,7 @@ export function SchoolPage({ id }: { id: string }) {
         {tray && first && (
           <CompareTray kind={tray.kind} count={tray.ids.length} first={{ name: first.name, school: SCHOOL[first.schoolId] }} leadName={lead?.name}
             onRemoveFirst={() => (tray.key === 'added' ? act.add(first.id) : act.compare(first.id))} onClear={() => act.clearTray(tray.key)}
-            onCompare={() => { location.hash = 'compare'; }} onBuild={() => { location.hash = 'builder'; }} />
+            onCompare={() => { if (tray.key === 'added') act.compareAdded(); act.go('compare'); }} onBuild={() => act.startDraft()} />
         )}
       </Fragment>
     );

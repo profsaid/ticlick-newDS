@@ -5,6 +5,8 @@ import '../_shared/sa-base.css';
 export interface AddSchoolMenuProps {
   /** Button label (the Programs page uses "Add Program"). */
   label?: string;
+  /** Button height (Catalog Setup's toolbar uses 40). */
+  size?: '40' | '48';
   /** Whether the menu under the button is open. */
   open?: boolean;
   /** Called with the chosen way: `database`, `upload` or `web`. */
@@ -21,10 +23,10 @@ const ITEMS = [
 const WAYS = ['database', 'upload', 'web'] as const;
 
 /** "Add School" button with its three ways of adding schools: Ticlick database, Excel upload, website import (`AddMenu`). */
-export function AddSchoolMenu({ label = 'Add School', open, onPick, onToggle }: AddSchoolMenuProps) {
+export function AddSchoolMenu({ label = 'Add School', size, open, onPick, onToggle }: AddSchoolMenuProps) {
   return (
     <div className="sa-root col g8" style={{ alignItems: 'flex-end' }}>
-      <Button iconLeft="v:add" iconRight="v:chevD" aria-expanded={!!open} aria-haspopup="menu" onClick={onToggle}>{label}</Button>
+      <Button size={size} iconLeft="v:add" iconRight="v:chevD" aria-expanded={!!open} aria-haspopup="menu" onClick={onToggle}>{label}</Button>
       {open && <DropdownMenu items={ITEMS} right onPick={(_, i) => onPick?.(WAYS[i])} />}
     </div>
   );

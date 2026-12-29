@@ -26,6 +26,7 @@ import { AppPeek } from '@crm/shared/profile/AppPeek';
 import { SaPeek } from '@crm/shared/profile/SaPeek';
 import { SaReviewLayer, useSaDecisions } from '@crm/shared/profile/saReview';
 import { usePaxChanges } from '@crm/shared/status/paxStatus';
+import { useBulkActions } from './useBulkActions';
 import { useTableControls, type ControlsSpec } from './useTableControls';
 
 type Cell = Record<string, unknown>;
@@ -169,7 +170,8 @@ export function ProgramTablePage({ route, resource, countKey, controls, list, st
     const n = countStatuses(data, statusLabel);
     return <StatCardGroup items={statCards.map(([label, v]) => ({ label, value: String(n[v] ?? 0), unit: 'APPLICATIONS' }))} />;
   }, [data, statCards, statusLabel, docStats, saStatus, dec, removedRows, docEdits]); // eslint-disable-line react-hooks/exhaustive-deps
-  const rowOps = useMemo(() => ({ preview: (id: string) => { setVisaAsk(0); setOpen(id); }, visa: (id: string) => { setVisaAsk((n) => n + 1); setOpen(id); }, ...(saPeek ? { view: (id: string) => { window.location.hash = `#sa/profile/${encodeURIComponent(id)}`; } } : {}) }), [saPeek]);
+  const rowOps = useMemo(() => ({ ...(route === 'sa/documents' ? { delScope: 'rm:#sa/applications' } : {}), preview: (id: string) => { setVisaAsk(0); setOpen(id); }, visa: (id: string) => { setVisaAsk((n) => n + 1); setOpen(id); }, ...(saPeek ? { view: (id: string) => { window.location.hash = `#sa/profile/${encodeURIComponent(id)}`; } } : {}) }), [saPeek]);
+  const bulk = useBulkActions({ name: 'saDocs', fixture: route === 'sa/documents' ? fixture ?? undefined : undefined, removed: removedRows, view: viewIds, onUpload: (ids, clear) => setUpload({ ids, clear }) });
   /* the one chosen student and its required documents, as the upload dialog lists them */
   const upRow = upload?.ids.length === 1 ? data?.rows.find((r) => String(r.id) === upload.ids[0]) : undefined;
   const up0 = upRow?.cells[0] as Cell | undefined;
@@ -193,10 +195,11 @@ export function ProgramTablePage({ route, resource, countKey, controls, list, st
         {legend ? <div className="flex items-center gap-4 text-xs text-grey-600 px-6 pt-1 pb-3"><span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-secondary-1000"></span>Required by the program</span></div> : null}
         {saStatus && tab !== 'All' ? <div className="px-6 pb-2 -mt-1 text-sm text-grey-600">{tab === 'Pending review' ? 'Students waiting for the agency to review their application · oldest first' : <>Showing students with a school application in <b className="font-medium text-grey-900">{tab}</b> · only those applications are listed</>}</div> : null}
         {file.isError ? <LoadError what="this table" table onRetry={() => void file.refetch()} />
-          : fixture ? <SubRowsContext.Provider value={{ open: openSubs, toggle: toggleSub }}><RowOpsContext.Provider value={rowOps}><FixturePageTable settingsKey={`page:${route}`} key={program} bulkTable={BULK_TABLE[route]} onBulkAction={route === 'sa/documents' ? (a: string, ids: (string | number)[], clear: () => void) => { if (a === 'upload') setUpload({ ids: ids.map(String), clear }); } : undefined} onRowClick={peek || appPeek || saPeek ? (r: { id: string }) => setOpen(r.id) : undefined} onViewRows={peek || appPeek || saPeek ? (rs: { id: string }[]) => setViewIds(rs.map((r) => String(r.id))) : undefined} fixture={fixture} renderSubRows={saStatus && subFile ? (row: { id: string }, span: number) => (openSubs.has(row.id) ? <SaSubTable studentId={row.id} file={subFile} span={span} /> : null) : undefined} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} /></RowOpsContext.Provider></SubRowsContext.Provider>
+          : fixture ? <SubRowsContext.Provider value={{ open: openSubs, toggle: toggleSub }}><RowOpsContext.Provider value={rowOps}><FixturePageTable settingsKey={`page:${route}`} key={program} bulkTable={BULK_TABLE[route]} onBulkAction={route === 'sa/documents' ? bulk.onBulkAction : undefined} onRowClick={peek || appPeek || saPeek ? (r: { id: string }) => setOpen(r.id) : undefined} onViewRows={peek || appPeek || saPeek || route === 'sa/documents' ? (rs: { id: string }[]) => setViewIds(rs.map((r) => String(r.id))) : undefined} fixture={fixture} renderSubRows={saStatus && subFile ? (row: { id: string }, span: number) => (openSubs.has(row.id) ? <SaSubTable studentId={row.id} file={subFile} span={span} /> : null) : undefined} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} /></RowOpsContext.Provider></SubRowsContext.Provider>
           : <DataTable variant="page" loading columns={LOADING_COLUMNS} rows={[]} />}
       </PaxCard>
       {ctl.overlays}
+      {bulk.overlay}
       {upload ? <UploadDialog participant={upload.ids.length === 1 ? upName : undefined} count={upload.ids.length > 1 ? upload.ids.length : undefined} documents={upDocs} onClose={() => setUpload(null)} onUpload={uploaded} /> : null}
       {saPeek && open ? <SaPeek source="apps" id={open} ids={viewIds ?? fixture?.rows.map((r) => String(r.id)) ?? []} onChange={setOpen} onClose={() => setOpen(null)} onReview={reviewing ? (id, u) => { setOpen(null); setReq({ id, school: u }); } : undefined} /> : null}
       {reviewing ? <SaReviewLayer listIds={viewIds ?? fixture?.rows.map((r) => String(r.id)) ?? []} request={req} onClose={() => setReq(null)} /> : null}

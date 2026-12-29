@@ -16,12 +16,12 @@ export function MapCard({ school, campus }: MapCardProps) {
   return (
     <div className="sa-root mapcard">
       <svg viewBox="0 0 600 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="600" height="200" fill="var(--c-app-bg)" />
-        <path d="M0 140 C120 120 180 170 300 150 S480 110 600 130 L600 200 L0 200Z" fill="var(--c-blue-100)" />
+        <rect width="600" height="200" fill="#eef1ee" />
+        <path d="M0 140 C120 120 180 170 300 150 S480 110 600 130 L600 200 L0 200Z" fill="#cfe3f5" />
         <g stroke="var(--c-white)" strokeWidth="10" fill="none"><path d="M-10 60 L620 90" /><path d="M180 -10 L240 210" /><path d="M420 -10 L380 210" /></g>
         <g stroke="var(--c-white)" strokeWidth="4" fill="none" opacity=".9"><path d="M0 30 L600 20" /><path d="M80 0 L60 200" /><path d="M520 0 L560 200" /><path d="M300 0 L320 120" /></g>
-        <rect x="250" y="40" width="70" height="40" rx="4" fill="var(--c-green-100)" />
-        <rect x="440" y="100" width="60" height="30" rx="4" fill="var(--c-green-100)" />
+        <rect x="250" y="40" width="70" height="40" rx="4" fill="#dfe8d8" />
+        <rect x="440" y="100" width="60" height="30" rx="4" fill="#dfe8d8" />
       </svg>
       <span className="pin">
         <svg width="27" height="40" viewBox="0 0 27 40" fill="none" aria-hidden="true">
@@ -35,7 +35,7 @@ export function MapCard({ school, campus }: MapCardProps) {
           <b>{campus && campus !== 'All' ? campus + ' campus' : school.city}</b>
           <span className="mut">{school.city}, {COUNTRIES[school.country].name}</span>
         </span>
-        <a className="btn btn-w h-10 px-4 !text-sm" href={'https://www.google.com/maps/search/?api=1&query=' + q} target="_blank" rel="noopener noreferrer">Open in Maps</a>
+        <a className="btn btn-s1 sm" href={'https://www.google.com/maps/search/?api=1&query=' + q} target="_blank" rel="noopener noreferrer">Open in Maps</a>
       </div>
     </div>
   );

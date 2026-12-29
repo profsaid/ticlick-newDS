@@ -698,47 +698,104 @@
 "participants":[
 {
 "id":"saeed",
-"applying":"tum-msc-mechanical-engineering"
+"applying":"tum-msc-mechanical-engineering",
+"program":"Study Abroad"
 },
 {
 "id":"layla",
-"applying":"imp-msc-computer-science"
+"applying":"imp-msc-computer-science",
+"program":"Study Abroad"
 },
 {
 "id":"mariam",
-"applying":"man-mba"
+"applying":"man-mba",
+"program":"Study Abroad"
 },
 {
 "id":"youssef",
-"applying":"deb-beng-civil-engineering"
+"applying":"deb-beng-civil-engineering",
+"program":"Study Abroad"
 },
 {
 "id":"hana",
-"applying":"tcd-ma-international-relations"
+"applying":"tcd-ma-international-relations",
+"program":"Study Abroad"
 },
 {
 "id":"karim",
-"applying":"cov-foundation-year-in-engineering"
+"applying":"cov-foundation-year-in-engineering",
+"program":"Study Abroad"
 },
 {
 "id":"salma",
-"applying":"polimi-ba-architecture"
+"applying":"polimi-ba-architecture",
+"program":"Study Abroad"
 },
 {
 "id":"ahmedf",
-"applying":"rwth-msc-electrical-engineering"
+"applying":"rwth-msc-electrical-engineering",
+"program":"Study Abroad"
 },
 {
 "id":"farida",
-"applying":"imp-msc-finance"
+"applying":"imp-msc-finance",
+"program":"Study Abroad"
 },
 {
 "id":"mostafa",
-"applying":"tue-msc-data-science"
+"applying":"tue-msc-data-science",
+"program":"Study Abroad"
 },
 {
 "id":"nour",
-"applying":null
+"applying":null,
+"program":"Work and Travel"
+}
+],
+"proposals":[
+{
+"id":"pr1",
+"title":"Engineering master's in Germany",
+"intro":"Hi here are three engineering master's programs in Germany that fit your grades and budget. I marked TUM as my recommendation because it's tuition-free and starts in April. Tap “I'm interested” on any program, or ask me a question below.",
+"studentId":"saeed",
+"items":[
+"tum-msc-mechanical-engineering",
+"rwth-msc-mechanical-engineering",
+"kit-msc-electrical-engineering",
+"tub-msc-computer-science"
+],
+"rec":"rwth-msc-mechanical-engineering",
+"notes":{
+"tum-msc-mechanical-engineering":"Tuition-free and starts in April, so you won't lose a semester. Your IELTS 6.0 is enough.",
+"kit-msc-electrical-engineering":"Great lab facilities, and Karlsruhe is cheaper to live in than Munich."
+},
+"sections":[
+"Fees and total cost",
+"Entry & English requirements",
+"Show Recognition"
+],
+"currency":"Institution currency",
+"expires":30,
+"sentAt":"2026-10-17T11:20",
+"by":"Ahmed Mashaikh",
+"link":"https://proposal.levntura.com/p/8KQ2D",
+"views":5,
+"programViews":{
+"tum-msc-mechanical-engineering":5,
+"rwth-msc-mechanical-engineering":2,
+"kit-msc-electrical-engineering":5
+},
+"answers":{
+"tum-msc-mechanical-engineering":"yes",
+"rwth-msc-mechanical-engineering":"yes",
+"kit-msc-electrical-engineering":"no"
+},
+"applied":{
+"tum-msc-mechanical-engineering":true
+},
+"questions":{
+"tum-msc-mechanical-engineering":2
+}
 }
 ]
 }

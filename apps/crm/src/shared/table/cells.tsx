@@ -84,6 +84,12 @@ const FC_CLS: Record<string, Record<string, string>> = {
 /** Short-text fields that copy on click (`copy:1`); the extractor recorded them as phone cells because the cell class is `fc-phone`. */
 const COPY_SHORT = new Set(['website', 'alink']);
 
+/** Assigned to as the bulk bar's "Assign" left it (`useBulkActions`). */
+function BulkAssigned({ id, value }: { id: string; value: string }) {
+  const e = useRecEdits(`as:${location.hash.split('?')[0]}`)[id];
+  return <AssigneeCell value={(e ? String(e.assigned ?? '') : value) || null} />;
+}
+
 const PARTNERS = ['Elif Campus German', 'Travel Gates', 'Global Bridge', 'CIEE'];
 /** Assigned to / Partner cell of a Cultural Exchange table: click opens the picker (prototype `cellPick`), the change is kept in the shared edits store with an Undo toast. */
 function PickCell({ kind, value, id }: { kind: 'assigned' | 'partner'; value: string; id: string }) {
@@ -432,7 +438,7 @@ function fieldCell(c: CellDesc, rowId?: string | number, name = ''): ReactNode {
     case 'email': return rowId != null ? (isCe() ? <ContactCell f="email" id={String(rowId)} value={v} /> : <FxContactCell f="email" id={String(rowId)} value={v} />) : <EmailCell value={v} />;
     case 'phone': return rowId != null ? (isCe() ? <ContactCell f="phone" id={String(rowId)} value={v} /> : <FxContactCell f="phone" id={String(rowId)} value={v} />) : <PhoneCell value={v || null} />;
     case 'wa': return rowId != null ? (isCe() ? <ContactCell f="wa" id={String(rowId)} value={v} /> : <FxContactCell f="wa" id={String(rowId)} value={v} />) : <PhoneCell value={v || null} label="Whatsapp Number" />;
-    case 'assigned': return rowId != null && isCe() ? <PickCell kind="assigned" id={String(rowId)} value={v.replace(/^[A-Z]{1,2}\s/, '')} /> : <AssigneeCell value={v.replace(/^[A-Z]{1,2}\s/, '') || null} />;
+    case 'assigned': return rowId != null && isCe() ? <PickCell kind="assigned" id={String(rowId)} value={v.replace(/^[A-Z]{1,2}\s/, '')} /> : rowId != null ? <BulkAssigned id={String(rowId)} value={v.replace(/^[A-Z]{1,2}\s/, '')} /> : <AssigneeCell value={v.replace(/^[A-Z]{1,2}\s/, '') || null} />;
     case 'partner': return rowId != null && isCe() ? <PickCell kind="partner" id={String(rowId)} value={v.replace(/^[A-Z]{1,2}\s/, '')} /> : <PartnerCell value={v.replace(/^[A-Z]{1,2}\s/, '') || null} />;
     case 'stage': return rowId != null ? <FxEdit fc="stage" id={String(rowId)} value={v} msg={(x) => `${name} moved to ${x} stage`}>{(x) => <StageCell stage={x} variant="editable" />}</FxEdit> : <StageCell stage={v} variant="editable" />;
     case 'labels': return rowId != null && isCe() ? <LabelsEditCell id={String(rowId)} value={v ? v.split(/\s*,\s*/) : []} /> : <LabelsCell value={v ? v.split(/\s*,\s*/) : []} />;
@@ -459,7 +465,7 @@ function fieldCell(c: CellDesc, rowId?: string | number, name = ''): ReactNode {
 }
 
 /** What a page does for its rows' action buttons (Preview opens the side panel, View the full profile). */
-export const RowOpsContext = createContext<{ preview?: (id: string) => void; view?: (id: string) => void; /** Opens the side profile on its Visa Info card. */ visa?: (id: string) => void; /** Opens the side profile on its Payments card. */ payments?: (id: string) => void }>({});
+export const RowOpsContext = createContext<{ /** Where the row trash removes from, when it is not this page (prototype fault on `#sa/documents`: the row leaves Applications and stays here). */ delScope?: string; preview?: (id: string) => void; view?: (id: string) => void; /** Opens the side profile on its Visa Info card. */ visa?: (id: string) => void; /** Opens the side profile on its Payments card. */ payments?: (id: string) => void }>({});
 /** Rows deleted on this page (prototype `rowDel`: at once, big toast with Undo). */
 export const removedScope = () => `rm:${location.hash.split('?')[0]}`;
 function RowActs({ c, id, name, row }: { c: CellDesc; id?: string; name: string; row?: { id: string | number; cells: CellDesc[] } }) {
@@ -470,7 +476,7 @@ function RowActs({ c, id, name, row }: { c: CellDesc; id?: string; name: string;
   const first = name.split(' ')[0];
   const preview = () => { if (id) ops.preview?.(id); };
   const view = () => { if (id) { if (ops.view) ops.view(id); else window.location.hash = `#profile/${encodeURIComponent(id)}`; } };
-  const del = () => { if (id) deletedToast(name, editRec(removedScope(), id, 'gone', true)); };
+  const del = () => { if (id) deletedToast(name, editRec(ops.delScope ?? removedScope(), id, 'gone', true)); };
   const extra = (
     <>
       {up ? <UploadDialog participant={name} onClose={() => setUp(false)} onUpload={(r) => { setUp(false); toast(`${r.document} uploaded for ${first}`); }} /> : null}

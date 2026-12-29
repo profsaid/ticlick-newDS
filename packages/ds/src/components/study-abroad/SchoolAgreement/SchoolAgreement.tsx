@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { Avatar } from '@/components/atoms/Avatar';
-import { Banner } from '@/components/molecules/Banner';
 import { Button } from '@/components/atoms/Button';
 import { EmptyState } from '@/components/molecules/EmptyState';
 import { IconButton } from '@/components/atoms/IconButton';
@@ -57,7 +56,7 @@ export function SchoolAgreement({ agreement: a, school: sch, onEdit, onDeleteDoc
   return (
     <div className="sa-root twocol">
       <div className="col g16">
-        <Banner tone="hint">Agency-only. Never shown to students, parents, proposals, PDFs or the website. Contract expiry creates a reminder.</Banner>
+        <div className="alert" role="note"><SaIcon name="outline/lock" size={24} /><div className="f1">Agency-only. Never shown to students, parents, proposals, PDFs or the website. Contract expiry creates a reminder.</div></div>
         <section className="card2 col g8">
           <div className="row jsb"><h3 className="h18">Contract</h3><IconButton variant="ghost" icon="v:edit" aria-label="Edit agreement" onClick={onEdit} /></div>
           {row('Type', a.type)}<hr className="divider" />

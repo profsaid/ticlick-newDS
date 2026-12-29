@@ -1,17 +1,17 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
+import { SaModal } from '../AgreementDrawer/SaModal';
 import { Button } from '@/components/atoms/Button';
-import { Checkbox } from '@/components/atoms/Checkbox';
-import { TextInput } from '@/components/atoms/TextInput';
-import { Drawer } from '@/components/molecules/Drawer';
-import { FileDropzone } from '@/components/molecules/FileDropzone';
-import { Tabs } from '@/components/molecules/Tabs';
 import { FreshnessTag } from '../FreshnessTag';
 import { SaFlag } from '../_shared/SaFlag';
 import { SaIcon } from '../_shared/SaIcon';
 import { SaLogo } from '../_shared/SaLogo';
 import { COUNTRIES, fmtDate, plural, type School } from '../_shared/saData';
 import '../_shared/sa-base.css';
+import '../_shared/sa-screens.css';
 import './AddSchoolMenu.css';
+
+/** The partners list template the dialog shows and copies. */
+export const TEMPLATE_CSV = 'School name,Website,Country,Commission %,Agreement end\nTechnical University of Munich,tum.de,Germany,15,2028-01-31\nUniversity of Leeds,leeds.ac.uk,United Kingdom,12,2027-08-31';
 
 export interface UploadRow {
   /** Name typed in the sheet. */
@@ -38,6 +38,10 @@ export interface AddSchoolsDrawerProps {
   rows?: UploadRow[];
   error?: string;
   busy?: boolean;
+  /** A file was chosen or dropped. */
+  onFile?: (file: File) => void;
+  /** "Copy as CSV" of the template dialog. */
+  onCopyTemplate?: () => void;
   /** Called when a row's checkbox changes and by "Select all / Unselect all". */
   onPickRow?: (index: number) => void;
   onToggleAll?: () => void;
@@ -60,28 +64,38 @@ export interface AddSchoolsDrawerProps {
 
 /** Drawer "Add Schools": upload an Excel list or import a school from its website (`AddSchoolsDrawer`). */
 export function AddSchoolsDrawer({
-  tab, onTab, open = true, onClose, fileName, rows, error, busy, onPickRow, onToggleAll, url = '', urlError, found, foundPrograms = 0, alreadyAdded, onUrl, onSubmit, inline,
+  tab, onTab, open = true, onClose, fileName, rows, error, busy, onPickRow, onToggleAll, onFile, onCopyTemplate, url = '', urlError, found, foundPrograms = 0, alreadyAdded, onUrl, onSubmit, inline,
 }: AddSchoolsDrawerProps) {
   const web = tab === 'web';
   const picked = (rows ?? []).filter((r) => r.picked).length;
+  const [tpl, setTpl] = useState(false);
+  const [over, setOver] = useState(false);
   const footer = (
-    <div className="flex gap-3">
+    <>
       {web ? (found
-        ? <Button disabled={alreadyAdded} onClick={onSubmit}>{alreadyAdded ? 'Already in catalog' : 'Add to catalog'}</Button>
-        : <Button disabled={!url.trim()} onClick={onSubmit}>Get Details</Button>)
-        : <Button disabled={!picked} onClick={onSubmit}>Import{picked ? ' ' + picked : ''}</Button>}
-      <Button variant="white" onClick={onClose}>Cancel</Button>
-    </div>
+        ? <Button className="btn-primary" disabled={alreadyAdded} onClick={onSubmit}>{alreadyAdded ? 'Already in catalog' : 'Add to catalog'}</Button>
+        : <Button className="btn-primary" disabled={!url.trim()} onClick={onSubmit}>Get Details</Button>)
+        : <Button className="btn-primary" disabled={!picked} onClick={onSubmit}>Import{picked ? ' ' + picked : ''}</Button>}
+      <Button variant="white" className="btn-s1" onClick={onClose}>Cancel</Button>
+    </>
   );
+  if (!open) return null;
+  const [head, ...sample] = TEMPLATE_CSV.split('\n');
   return (
-    <Drawer title="Add Schools" open={open} onClose={onClose} inline={inline} width={600} footer={footer} bodyClassName="px-0 py-0">
-      <Tabs tabs={[{ label: 'Upload File', value: 'upload' }, { label: 'Import From Website', value: 'web' }]} value={tab} onChange={(v) => onTab?.(v as 'upload' | 'web')} />
-      <div className="sa-root p-5">
+    <div className="sa-screens">
+      <SaModal title="Add Schools" drawer onClose={tpl ? () => setTpl(false) : onClose ?? (() => undefined)} width={600} inline={inline} footer={footer}>
+        <div className="ptabs flush" role="tablist">
+          {([['upload', 'Upload File'], ['web', 'Import From Website']] as const).map(([v, label]) => (
+            <button type="button" key={v} role="tab" aria-selected={tab === v} className={tab === v ? 'ptab on' : 'ptab'} onClick={() => onTab?.(v)}>{label}</button>
+          ))}
+        </div>
         {web ? (
           <div className="col g16">
-            <div className="col g4">
-              <label className="lbl14" htmlFor="sa-url">School website link</label>
-              <TextInput id="sa-url" value={url} readOnly={!onUrl} onChange={onUrl ? (e) => onUrl(e.target.value) : undefined} onKeyDown={onUrl ? (e) => { if (e.key === 'Enter') onSubmit?.(); } : undefined} placeholder="e.g. https://www.tum.de" error={!!urlError} />
+            <div className="fld">
+              <label htmlFor="sa-url">School website link</label>
+              <div className={urlError ? 'inp err' : 'inp'}><SaIcon name="linear/link" size={20} color="var(--c-grey-600)" />
+                <input id="sa-url" type="text" autoFocus={!inline} value={url} readOnly={!onUrl} onChange={(e) => onUrl?.(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') onSubmit?.(); }} placeholder="e.g. https://www.tum.de" aria-invalid={urlError ? true : undefined} />
+              </div>
               {urlError ? <span className="ferr" role="alert">{urlError}</span> : <span className="fhelp">Paste a school’s website and we’ll match it to the Ticlick database so you can review the details.</span>}
             </div>
             {found && (
@@ -99,12 +113,17 @@ export function AddSchoolsDrawer({
           <div className="col g8">
             <div className="row jsb">
               <span className="lbl14">Partners Excel file</span>
-              <button type="button" className="link row g4">Download Template First<SaIcon name="twotone/document-download" size={16} color="var(--c-primary-1000)" /></button>
+              <button type="button" className="link row g4" onClick={() => setTpl(true)}>Download Template First<SaIcon name="twotone/document-download" size={16} color="var(--c-primary-1000)" /></button>
             </div>
-            <FileDropzone variant="document" file={fileName ? { name: fileName, size: 2048 } : null} />
-            <span className="mut t12">Only support XLSX, XLS or CSV · up to 10 MB</span>
+            <label className={over ? 'drop over' : 'drop'} onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={(e) => { e.preventDefault(); setOver(false); const f = e.dataTransfer.files[0]; if (f) onFile?.(f); }}>
+              <SaIcon name="cloud-up" size={40} color="var(--c-grey-800)" />
+              {fileName
+                ? <><span className="t"><b>{fileName}</b> selected</span><span className="s">Click or drop to choose a different file</span></>
+                : <><span className="t"><b>Click to upload</b> or drag and drop</span><span className="s">Only support XLSX, XLS or CSV · up to 10 MB</span></>}
+              <input type="file" accept=".xlsx,.xls,.xlsm,.csv" className="sr" onChange={(e) => { const f = e.target.files?.[0]; if (f) onFile?.(f); e.target.value = ''; }} />
+            </label>
             {busy && <div className="row g8 mut">Reading file…</div>}
-            {error && <div className="ferr" role="alert">{error}</div>}
+            {error && <div className="alert alert-error" role="alert"><SaIcon name="outline/danger" size={24} /><div className="f1">{error}</div></div>}
             {rows && (
               <div className="col g8">
                 <div className="row jsb">
@@ -113,8 +132,9 @@ export function AddSchoolsDrawer({
                 </div>
                 {rows.map((r, i) => r.school ? (
                   <div key={i} className="mrow">
-                    <label className="row g8">
-                      <Checkbox checked={!!r.picked} disabled={r.inCatalog} onChange={() => onPickRow?.(i)} />
+                    <label className={r.inCatalog ? 'cb dis' : 'cb'}>
+                      <input type="checkbox" className="sr" checked={!!r.picked} disabled={r.inCatalog} onChange={() => onPickRow?.(i)} />
+                      <span className={r.picked ? 'ck on' : 'ck'}><SaIcon name={r.picked ? 'checkbox-on' : 'checkbox'} size={16} /></span>
                       <span className="row g8"><SaLogo school={r.school} size={24} /><span className="col"><span>{r.school.name}</span><span className="ohint">{r.inCatalog ? 'Already in your catalog' : 'Matched “' + r.name + '”'}</span></span></span>
                     </label>
                   </div>
@@ -125,7 +145,16 @@ export function AddSchoolsDrawer({
             )}
           </div>
         )}
-      </div>
-    </Drawer>
+      </SaModal>
+      {tpl && (
+        <SaModal title="Partners list template" subtitle="Use these columns. Only “School name” is required." width={560} onClose={() => setTpl(false)} inline={inline}
+          footer={<><Button variant="white" className="btn-s1" onClick={() => setTpl(false)}>Close</Button><Button onClick={onCopyTemplate}><SaIcon name="linear/copy" size={20} color="var(--c-white)" />Copy as CSV</Button></>}>
+          <div className="mtable tscroll"><table>
+            <thead><tr>{head.split(',').map((h) => <th key={h}>{h}</th>)}</tr></thead>
+            <tbody>{sample.map((r, i) => <tr key={i}>{r.split(',').map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody>
+          </table></div>
+        </SaModal>
+      )}
+    </div>
   );
 }

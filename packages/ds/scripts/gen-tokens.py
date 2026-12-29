@@ -80,7 +80,7 @@ def rgba_sub(m):
     return f"rgb(var(--raw-{key}-rgb) / {a})"
 
 css2 = re.sub(r"rgba?\(([^()]*)\)", rgba_sub, css)
-css2 = re.sub(r"#[0-9A-Fa-f]{6}\b|#[0-9A-Fa-f]{3}\b(?![0-9A-Fa-f])", lambda m: var_for(m.group(0)), css2)
+css2 = re.sub(r"#[0-9A-Fa-f]{6}(?![\w-])|#[0-9A-Fa-f]{3}(?![\w-])", lambda m: var_for(m.group(0)), css2)  # not an id selector such as #fab-chat
 
 # Hex colours inside the prototype's JS strings (label swatches, flags, ring track …), main CRM script only
 # (the embedded Study Abroad app is excluded), data: URIs excluded.

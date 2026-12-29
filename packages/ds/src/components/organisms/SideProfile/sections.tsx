@@ -187,6 +187,10 @@ export interface ParticipantCardsData {
   /** Full name (the first application question, 13 Dec). */
   name?: string;
   email: string; phone: string; gender?: string; english?: string;
+  /** `app`: the number of the Application answers when it is not the Main Info one (a school or major panel has a sample number on Main Info only). */
+  appPhone?: string;
+  /** Placement counts of a record that is not placed yet. */
+  placementCounts?: { assigned: number; applied: number; interested: number };
   /** Screening interview date `YYYY-MM-DD` and time `h:mm AM`. */
   screening?: { date: string; time?: string };
   /** Date of birth `YYYY-MM-DD` (shown as age; as a date in the application drawer). */
@@ -282,7 +286,7 @@ export function participantCards(d: ParticipantCardsData, h: ParticipantCardsHan
         <PvRow label="Sections">{d.application.done} / {d.application.sections} complete</PvRow>
         <PvRow label="Status"><ApplicationStatusCell tip={h.appStatusTip} status={d.application.status} percent={d.application.percent} onClick={h.onAppStatus ? (ev) => { ev.stopPropagation(); h.onAppStatus?.(ev.currentTarget); } : undefined} /></PvRow>
         {/* 13 Dec (prototype `appQs` / `pvQs`): the application questions, 5 at a time */}
-        <PvQuestions questions={[['Full Name', d.name || '—'], ['Email', d.email || '—'], ['Phone Number', d.phone || '—'], ['Whatsapp Number', d.phone || '—'], ['Date of Birth', '12 Dec 1991'], ['Gender', d.gender || 'Male'], ['English Level', d.english && d.english !== '—' ? d.english : 'Beginner'], ['Nationality', 'Egypt'], ['Country of Residence', 'Egypt'], ['City', 'Cairo']]} />
+        <PvQuestions questions={[['Full Name', d.name || '—'], ['Email', d.email || '—'], ['Phone Number', (d.appPhone ?? d.phone) || '—'], ['Whatsapp Number', (d.appPhone ?? d.phone) || '—'], ['Date of Birth', '12 Dec 1991'], ['Gender', d.gender || 'Male'], ['English Level', d.english && d.english !== '—' ? d.english : 'Beginner'], ['Nationality', 'Egypt'], ['Country of Residence', 'Egypt'], ['City', 'Cairo']]} />
       </>
     ) : null },
     { name: 'Stages', body: d.variant === 'app' && d.stages.stageBars ? (
@@ -319,7 +323,7 @@ export function participantCards(d: ParticipantCardsData, h: ParticipantCardsHan
         <div className="text-xs text-grey-500 truncate">{res.sections}</div>
       </>
     ) : <><PvEmpty>No resume yet</PvEmpty><PvAddButton onClick={h.onCreateResume}>Create resume</PvAddButton></> },
-    { name: 'Placements', count: pl ? pl.applied + pl.interested + pl.assigned : 0, body: pl ? (
+    { name: 'Placements', count: pl ? pl.applied + pl.interested + pl.assigned : d.placementCounts ? d.placementCounts.applied + d.placementCounts.interested + d.placementCounts.assigned : 0, body: pl ? (
       <>
         <PvRow label="Position">{pl.position}</PvRow>
         <PvRow label="Company">{pl.company}</PvRow>
@@ -328,7 +332,7 @@ export function participantCards(d: ParticipantCardsData, h: ParticipantCardsHan
         <PvRow label="Program dates"><ProgramDatesCell start={pl.start} end={pl.end} state={pl.datesState} /></PvRow>
         <PvMini items={[['Assigned', pl.assigned], ['Applied', pl.applied], ['Interested', pl.interested]]} />
       </>
-    ) : <><PvEmpty>Not placed yet</PvEmpty><PvAddButton onClick={h.onAddPlacement}>Assign placement</PvAddButton></> },
+    ) : <><PvEmpty>Not placed yet</PvEmpty><PvAddButton onClick={h.onAddPlacement}>Assign placement</PvAddButton>{d.placementCounts ? <PvMini items={[['Assigned', d.placementCounts.assigned], ['Applied', d.placementCounts.applied], ['Interested', d.placementCounts.interested]]} /> : null}</> },
     { name: 'Appointments', count: tot, body: ap && tot ? (
       <>
         {ap.next ? (

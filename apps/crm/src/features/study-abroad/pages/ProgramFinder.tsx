@@ -91,7 +91,7 @@ function Finder() {
   if (!pool.length) {
     results = (
       <SaEmptyState title="Your catalog is empty" text="Program Finder searches only the schools in your agency catalog. Add schools to start finding programs.">
-        <Button iconLeft="v:add" onClick={() => { location.hash = 'sa/catalog'; }}>Set up your catalog</Button>
+        <Button iconLeft="v:add" onClick={act.setupStart}>Set up your catalog</Button>
         <Button variant="text" onClick={() => { act.loadSample(); act.toast('Sample catalog loaded.'); }}>Load sample catalog</Button>
       </SaEmptyState>
     );
@@ -114,7 +114,7 @@ function Finder() {
               inCatalog={!!s.catalog[sc.id]} aggregator={ag && ag.type === 'Aggregator' ? ag.aggregator || undefined : undefined}
               matchedBy={matchedBy(f.q, p, sc)}
               onSave={() => act.save(p.id)} onCompare={() => act.compare(p.id)} onAdd={() => act.add(p.id)}
-              onOpenSchool={() => { act.openSchool(sc.id); location.hash = 'sa/catalog'; }}
+              onOpenSchool={() => act.go('school-' + sc.id)}
             />
           );
         })}
@@ -154,7 +154,7 @@ function Finder() {
         <CompareTray
           kind={tray.kind} count={tray.ids.length} first={{ name: first.name, school: SCHOOL[first.schoolId] }} leadName={lead?.name}
           onRemoveFirst={() => (tray.key === 'added' ? act.add(first.id) : act.compare(first.id))} onClear={() => act.clearTray(tray.key)}
-          onCompare={() => { location.hash = 'compare'; }} onBuild={() => { location.hash = 'builder'; }}
+          onCompare={() => { if (tray.key === 'added') act.compareAdded(); act.go('compare'); }} onBuild={() => act.startDraft()}
         />
       )}
       {s.tiaOpen && (

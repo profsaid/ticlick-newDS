@@ -40,7 +40,7 @@ export interface ResultData {
 export type ConfirmNote = { text: string } | { total: true };
 
 /** Kinds of confirm card: the five fixed ones and `gen` (the six "Add …" flows). */
-export type ConfirmKind = 'lead' | 'note' | 'fu' | 'assign' | 'export' | 'gen';
+export type ConfirmKind = 'lead' | 'note' | 'fu' | 'assign' | 'export' | 'gen' | 'bulk';
 
 /** The blocks of one Tia answer. State of a card lives here, so a card keeps its place when the column closes and opens. */
 export type Block =
@@ -55,10 +55,16 @@ export type Block =
   | { id: string; t: 'based'; parts: BasedPart[]; scope: boolean }
   | { id: string; t: 'tools'; at: number; feedback: 'up' | 'down' | null }
   | { id: string; t: 'form'; kind: 'lead' | FlowKind; fields: TiaField[]; title: string }
-  | { id: string; t: 'confirm'; kind: ConfirmKind; flow?: FlowKind; title: string; name: string; icon: string; fields: TiaField[]; note?: ConfirmNote; saving: boolean }
+  | { id: string; t: 'confirm'; kind: ConfirmKind; flow?: FlowKind; title: string; name: string; icon: string; fields: TiaField[]; note?: ConfirmNote; saving: boolean; bulk?: string; rev?: number }
+  /** v1.11 `bulkHelp`: choose the files or download the template. */
+  | { id: string; t: 'pick'; kind: string }
+  /** Rows of a bulk import that were not saved, with Retry. */
+  | { id: string; t: 'lost'; bulk: string; count: string; one: boolean; names: string[] }
+  /** Rows left out of a bulk import: finish them in the review or download them. */
+  | { id: string; t: 'left'; bulk: string; count: string; many: boolean; pdf: boolean }
   | { id: string; t: 'result'; r: ResultData };
 
-export interface UserMsg { id: string; role: 'user'; text: string; file?: { name: string; size: string } }
+export interface UserMsg { id: string; role: 'user'; text: string; files?: { name: string; size: string; sheet: boolean }[] }
 export interface TiaMsg { id: string; role: 'tia'; phase: 'working' | 'done' | 'error' | 'stopped'; status: string; steps: string[]; errorText?: string; blocks: Block[] }
 export type Msg = UserMsg | TiaMsg;
 

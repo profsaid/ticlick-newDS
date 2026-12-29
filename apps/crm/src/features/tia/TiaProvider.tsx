@@ -3,6 +3,7 @@ import { addLeadAppt } from '@crm/shared/profile/leadAppts';
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { flushSync } from 'react-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import {
   AskTiaPanel, TiaAskSheet, TiaComposer, TiaContextChip, TiaEmptyState, TiaFileCard, TiaGlow, TiaHeader, TiaHeyTip, TiaHistoryView, TiaKnowledgeBase, TiaKnowledgeBaseDetail, TiaNewKnowledgeBase,
@@ -20,12 +21,13 @@ import {
   OWNERS, activeLeads, byStatus, dayAdd, daysLate, fmtDate, newSince, nextFollowUp, overdueList, ownerOf, parsePhone, phoneOf, plainOf, richTokens, today, EMAIL_RE, emailError,
   isoFromText, type FollowRow, type LeadRow, type Rich,
 } from './data';
+import { bindPlacements, createPlacement, openAfterSave, placements } from '@crm/shared/placements/store';
 import { CK, FL, checkFlow, flowCard, flowFields, money, type FlowCtx, type FlowKind, type FlowValues } from './flows';
-import { invoiceRow, participantRow, placementRow, programSlug, reminderRow, taskRow, type Fix, type NewRow } from './records';
+import { invoiceRow, participantRow, programSlug, reminderRow, taskRow, type Fix, type NewRow } from './records';
 import { sfx } from './sfx';
 import { TiaMessageView, type MessageActions } from './TiaMessages';
 import type { Action, Block, BasedPart, ConfirmKind, ConfirmNote, ListRowData, Msg, Phase, ResultData, TiaMsg, View } from './types';
-import { XT, dlTable } from './xlsx';
+import { XT, dlFile, dlTable, xlsxBlob } from './xlsx';
 
 /* ------------------------------------------------------------------ small helpers */
 function useRS<T>(init: T) {
@@ -41,9 +43,8 @@ const ENG: Record<Phase, 'thinking' | 'typing' | 'doing'> = { thinking: 'thinkin
 const CHATS = [{ t: 'Give me a summary for today.', d: 'Today' }, { t: 'Which leads are Qualified?', d: 'Today' }, { t: 'Help me add a new lead.', d: '25 Nov' }];
 const SHEET_VIEWS: View[] = ['history', 'settings', 'kb', 'kbd', 'kbnew'];
 const AR = /[؀-ۿ]/;
-const PDF_MAX = 20 * 1048576;
-const fsz = (n: number) => (n < 1048576 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${(n / 1048576).toFixed(1)} MB`);
 const slugOf = programSlug;
+interface QFile { id: number; f: File; p: number; st: 'up' | 'ok' | 'bad' | 'fail'; err?: string; nofail?: boolean }
 /** The team a task can go to: the people the Tasks table already shows (prototype `NPS`); the lead owners until it is loaded. */
 const staffOf = (tasks: unknown) => { const f = tasks as Fix | undefined; const i = f?.cols.findIndex((c) => c.label === 'Created by') ?? -1; const n = i < 0 ? [] : [...new Set((f?.rows ?? []).map((r) => String(r.cells[i]?.name ?? '')).filter(Boolean))].slice(0, 4); return n.length ? n : OWNERS; };
 /* the prototype's sample hosts and products, used until the tables are loaded */
@@ -119,8 +120,9 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
   const finder = route === 'sa/finder';
   const onLeads = route === 'leads';
   const selection = onLeads ? table.selection.map(String) : [];
-  const D = useRef({ leads, fu, progs, route, selection, me: userName, finder, hosts, products, tasks: taskQ.data, noteCount, sub });
-  D.current = { leads, fu, progs, route, selection, me: userName, finder, hosts, products, tasks: taskQ.data, noteCount, sub };
+  const exPrograms = ((progQ.data ?? []) as unknown as { name: string }[]).map((p) => p.name);
+  const D = useRef({ exPrograms, leads, fu, progs, route, selection, me: userName, finder, hosts, products, tasks: taskQ.data, noteCount, sub });
+  D.current = { exPrograms, leads, fu, progs, route, selection, me: userName, finder, hosts, products, tasks: taskQ.data, noteCount, sub };
 
   const person = useMemo<Person | null>(() => {
     const m = /^lead(?:\/(.+))?$/.exec(route);
@@ -162,11 +164,17 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
   const [kbEd, setKbEd] = useState(-1);
   const [sheetQ, setSheetQ] = useState<{ questions: { q: string; opts: string[] }[]; onDone: (a: string[]) => void; onCancel: () => void } | null>(null);
   const sheetR = useRef(sheetQ); sheetR.current = sheetQ;
-  const [pf, setPfS] = useState<{ name: string; size: number; st: 'up' | 'ok' | 'bad' | 'fail'; p: number; err?: string; nofail?: boolean } | null>(null);
-  const pfR = useRef(pf);
-  const setPf = (n: typeof pf) => { pfR.current = n; setPfS(n); };
-  const pfT = useRef(0);
+  /* v1.11: several files at once */
+  const [fq, setFqS] = useState<QFile[]>([]);
+  const fqR = useRef<QFile[]>([]);
+  const setFq = (n: QFile[]) => { fqR.current = n; setFqS(n); };
+  const fqN = useRef(0);
+  const wantKind = useRef('');
+  const lastSend = useRef<{ files: File[]; text: string } | null>(null);
   const fileIn = useRef<HTMLInputElement>(null);
+  const fileT = useRef<Record<number, number>>({});
+  const pax = useRef<{ name: string; email: string; phone: string }[]>([]);
+  const lostRows = useRef<Record<string, unknown[]>>({});
   const [tip, setTip] = useState<number | null>(null);
   const tipPend = useRef(false);
   const composer = useRef<TiaComposerHandle>(null);
@@ -180,7 +188,7 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
   const sel = selection.length;
   const chips = sel ? ['Summarize these leads', 'Assign them'] : person ? ['Summarize this lead', 'Draft a follow-up', 'Add a note', 'Set a follow-up date'] : sub ? ['Summarize this application', 'Show program answers'] : ['Summary for today', 'Add Lead', 'Add Participant', 'Add Appointment', 'Add Task', 'Add Reminder', 'Add Placement', 'Add Invoice'];
   const hints = useMemo(() => ['Ask TIA anything…', ...chips.map((x) => `${x}…`)], [chips.join('|')]); // eslint-disable-line react-hooks/exhaustive-deps
-  const commands = useMemo(() => [...new Set([...chips, 'Summary for today', 'Show qualified leads', 'Overdue follow-ups', 'Add Lead'])], [chips.join('|')]); // eslint-disable-line react-hooks/exhaustive-deps
+  const commands = useMemo(() => [...new Set([...chips, 'Summary for today', 'Show qualified leads', 'Overdue follow-ups', 'Add Lead', 'Import placements', 'Import leads', 'Import participants'])], [chips.join('|')]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /* ---------------- messages */
   const mapMsg = (mid: string, fn: (m: TiaMsg) => TiaMsg) => setMsgs((ms) => ms.map((m) => (m.id === mid && m.role === 'tia' ? fn(m) : m)));
@@ -244,7 +252,7 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
     setBusy(null);
   };
   const toChat = () => { if (viewR.current !== 'chat') { releaseTiaEngine(); setView('chat'); setMsgs(() => []); } };
-  const addUser = (text: string, file?: { name: string; size: string }) => { toChat(); setMsgs((ms) => [...ms, { id: uid('u'), role: 'user', text, file }]); };
+  const addUser = (text: string, files?: { name: string; size: string; sheet: boolean }[]) => { toChat(); setMsgs((ms) => [...ms, { id: uid('u'), role: 'user', text, files }]); };
   const respond = (steps: string[], fn: (mid: string) => void, phase: Phase = 'searching') => {
     setBusy('thinking');
     const mid = uid('m');
@@ -581,7 +589,32 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
       }, 'asking');
     },
     /** "Add …": the question sheet first (when the flow has questions), then the form, the confirm card and the result card. */
+    /** "Add Placement" (v1.14): the 3-step form in the drawer, over the chat. */
+    plForm() {
+      const b = placements.plBatch({});
+      respond(FL.placement.steps, (m) => stream(m, ["Here's the placement form. It has three steps: placement, position and housing."], () => {
+        placements.checkAll(b);
+        const id = placements.register(b);
+        bulkWait(m, id, 'Add placement', 'building');
+        window.setTimeout(() => { if (openR.current && !document.querySelector('#tiaM')) placements.open(b); }, 350);
+      }), 'asking');
+    },
+    bulkHelp(kind: string) {
+      wantKind.current = kind || '';
+      const d = placements.BD[kind];
+      respond(['Reading your message'], (m) => stream(m, [d ? `Attach the files and I'll read them. ${kind === 'placement' ? 'A PDF can hold one placement or several. An Excel or CSV sheet has a placement per row.' : `Use one Excel or CSV sheet with a ${d.one} per row.`} You review every row before anything is added.` : 'I can add many records from files. What are you adding?'], () => {
+        if (d) addBlock(m, { id: uid('b'), t: 'pick', kind });
+        finish(m, null, d ? null : ['Import placements', 'Import leads', 'Import participants']);
+      }), 'asking');
+    },
+    bulkAgain(k: string) {
+      const last = lastSend.current;
+      if (!last) { R.bulkHelp(k); return; }
+      if (k) wantKind.current = k;
+      bulkRead(last.files, last.text);
+    },
     flow(kind: FlowKind) {
+      if (kind === 'placement') { R.plForm(); return; }
       const d = FL[kind];
       respond(d.steps, (m) => stream(m, [d.intro], () => {
         const c = flowCtx();
@@ -613,6 +646,12 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
     if (navigator.onLine === false || /offline|network|time ?out|timed out|connection/.test(t)) return R.offline(text);
     if (/tool (fail|error)|step (fail|error)|stopped at/.test(t)) return R.stepFail();
     if (/error|fail/.test(t)) return R.error();
+    {
+      const k = /placement/.test(t) ? 'placement' : /participant/.test(t) ? 'participant' : /\blead/.test(t) ? 'lead' : '';
+      if (/files again/.test(t)) return R.bulkAgain('');
+      if (/from (these|the|those) files?/.test(t)) return R.bulkAgain(k);
+      if (/\b(import|bulk|upload)\b|\b(multiple|many|several)\b.*\b(leads|participants|placements)\b|\bfrom (a |an )?(files?|sheets?|excel|csv|pdfs?)\b/.test(t) && (k || /import|bulk/.test(t))) return R.bulkHelp(k);
+    }
     const sb = D.current.sub;
     if (/answers?\b/.test(t) && /program|application|submission|show|their/.test(t)) return sb ? R.answers() : R.noSub();
     if (sb && /application|submission|this/.test(t) && /summar|this|overview/.test(t)) return R.subSummary();
@@ -708,7 +747,8 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
   const failCard = (mid: string, bid: string, r: ResultData) => { result(mid, r, bid); };
   const confirm = (mid: string, b: Extract<Block, { t: 'confirm' }>, v: TiaValues): TiaErrors | void => {
     const bid = b.id, p = personR.current;
-    if (b.kind === 'lead') {
+    if (b.kind === 'bulk') { confirmBulk(mid, b); }
+    else if (b.kind === 'lead') {
       const name = (v.n ?? '').trim(), email = (v.e ?? '').trim();
       const er: TiaErrors = {};
       if (!name) er.n = 'Enter the full name';
@@ -781,7 +821,6 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
         let made: NewRow | null = null, undoFn: (() => void) | undefined, go1: string | undefined, flash: string | undefined, openA: Action | undefined;
         if (kind === 'task') { const r = await addRow('tasks', (f) => taskRow(f, vv, D.current.me)); if (r) { made = r.made; undoFn = r.undo; flash = r.made.row.id; } }
         else if (kind === 'reminder') { const r = await addRow('reminders__all-reminders', (f) => reminderRow(f, vv)); if (r) { made = r.made; undoFn = r.undo; } }
-        else if (kind === 'placement') { const r = await addRow('all-placements', (f) => placementRow(f, vv)); if (r) { made = r.made; undoFn = r.undo; } }
         else if (kind === 'invoice') { invN.current += 1; const t = FL.invoice.total!(vv, c); const r = await addRow('accounting__invoices', (f) => invoiceRow(f, vv, t, 700 + invN.current - 1)); if (r) { made = r.made; undoFn = r.undo; } }
         else if (kind === 'participant') {
           const r = await addRow(`ce-all-participants__${slugOf(vv.prog)}`, (f) => participantRow(f, vv, f.rows.length));
@@ -959,37 +998,251 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
   }
   const draftR = useRef(draft); draftR.current = draft;
 
-  /* ---------------- Attach PDF */
-  const fUp = () => {
-    const f = pfR.current; if (!f || f.st !== 'up') return;
-    const p = Math.min(100, f.p + 17);
-    if (!f.nofail && /fail|error/i.test(f.name) && p >= 51) { setPf({ ...f, p, st: 'fail', err: 'Upload failed — check your connection and try again' }); return; }
-    if (p >= 100) { setPf({ ...f, p, st: 'ok' }); return; }
-    setPf({ ...f, p });
-    pfT.current = window.setTimeout(fUp, 260);
+  /* ---------------- attached files (prototype v1.11 `FQ`): each one uploads, then they are read together */
+  const patchFile = (id: number, patch: Partial<QFile>) => setFq(fqR.current.map((x) => (x.id === id ? { ...x, ...patch } : x)));
+  const fUp = (id: number) => {
+    const x = fqR.current.find((y) => y.id === id); if (!x || x.st !== 'up') return;
+    const p = Math.min(100, x.p + 17);
+    if (!x.nofail && /fail|error/i.test(x.f.name) && p >= 51) { patchFile(id, { p, st: 'fail', err: 'Upload failed — check your connection and try again' }); return; }
+    if (p >= 100) { patchFile(id, { p, st: 'ok' }); return; }
+    patchFile(id, { p });
+    fileT.current[id] = window.setTimeout(() => fUp(id), 200);
   };
-  const onAttach = () => { if (pfR.current?.st === 'up') { toast('Wait for the upload to finish'); return; } fileIn.current?.click(); };
-  const onFile = (f?: File) => {
-    if (!f) return;
-    window.clearTimeout(pfT.current);
-    if (!(/\.pdf$/i.test(f.name) || f.type === 'application/pdf')) { setPf({ name: f.name, size: f.size, st: 'bad', p: 0, err: 'Only PDF files can be attached' }); return; }
-    if (f.size > PDF_MAX) { setPf({ name: f.name, size: f.size, st: 'bad', p: 0, err: `Too large (${fsz(f.size)}) — the limit is 20 MB` }); return; }
-    setPf({ name: f.name, size: f.size, st: 'up', p: 0 });
-    pfT.current = window.setTimeout(fUp, 220);
+  const addFiles = (list: File[]) => {
+    let over = 0;
+    const add: QFile[] = [];
+    list.forEach((f) => {
+      const all = [...fqR.current, ...add];
+      if (all.length >= placements.FILE_MAX) { over += 1; return; }
+      if (all.some((x) => x.f.name === f.name && x.f.size === f.size)) return;
+      fqN.current += 1;
+      const x: QFile = { id: fqN.current, f, p: 0, st: 'up' };
+      if (!placements.isPdf(f) && !placements.isSheet(f)) { x.st = 'bad'; x.err = /\.xls$/i.test(f.name) ? 'Old Excel format — save it as .xlsx and attach it again' : 'Only PDF, Excel (.xlsx) or CSV files'; }
+      else if (f.size > placements.PDF_MAX) { x.st = 'bad'; x.err = `Too large (${placements.fsz(f.size)}) — the limit is 20 MB`; }
+      else if (!f.size) { x.st = 'bad'; x.err = 'This file is empty'; }
+      add.push(x);
+    });
+    setFq([...fqR.current, ...add]);
+    add.filter((x) => x.st === 'up').forEach((x) => { fileT.current[x.id] = window.setTimeout(() => fUp(x.id), 180); });
+    if (over) toast(`You can attach up to ${placements.FILE_MAX} files at a time`);
+    window.requestAnimationFrame(() => document.querySelector('#tiaFileBox .tx-fql')?.scrollTo(0, 1e5));
   };
-  const dropFile = () => { window.clearTimeout(pfT.current); setPf(null); if (fileIn.current) fileIn.current.value = ''; };
+  const pickFiles = () => fileIn.current?.click();
+  const dropFile = (id: number) => { window.clearTimeout(fileT.current[id]); setFq(fqR.current.filter((x) => x.id !== id)); };
+  const clearFiles = () => { fqR.current.forEach((x) => window.clearTimeout(fileT.current[x.id])); setFq([]); };
   const sendFile = (v: string) => {
-    const f = pfR.current; if (!f) return;
-    dropFile();
+    const files = fqR.current.filter((x) => x.st === 'ok').map((x) => x.f);
+    clearFiles();
     if (!openR.current) openTia();
-    addUser(v, { name: f.name, size: fsz(f.size) });
-    respond(['Reading the PDF'], (m) => stream(m, ['Got ', { b: f.name }, ` (${fsz(f.size)}). Tell me what you'd like me to do with it.`], () => finish(m, null, ['Summary for today'])), 'asking');
+    addUser(v, files.map((f) => ({ name: f.name, size: placements.fsz(f.size), sheet: placements.isSheet(f) })));
+    bulkRead(files, v);
   };
+
+  /* ---------------- reading the files and saving (prototype `bulkRead … bkDone`) */
+  const until = <T,>(p: Promise<T>, ok: (r: T) => void, no: () => void) => {
+    let st = 0, r: T;
+    p.then((x) => { r = x; st = 1; }, () => { st = 2; });
+    const t = () => { if (st === 1) ok(r); else if (st === 2) no(); else later(t, 120); };
+    t();
+  };
+  const failMsg = (mid: string, title: string, sub: string, name: string, meta: string) => {
+    setErrPulse(true); later(() => setErrPulse(false), 3000);
+    result(mid, { tone: 'err', kind: 'file', title, sub, name, meta, icon: 'file', retry: 'Read the files again' });
+    setBusy(null);
+  };
+  /* the lists the duplicate check reads */
+  const loadParticipants = async () => {
+    const out: { name: string; email: string; phone: string }[] = [];
+    for (const p of D.current.exPrograms) {
+      const res = `ce-all-participants__${slugOf(p)}` as ResourceKey;
+      try {
+        const f = (qc.getQueryData(resourceKey(res)) ?? await qc.fetchQuery({ queryKey: resourceKey(res), queryFn: () => api.get(res) })) as Fix;
+        const col = (l: string) => f.cols.findIndex((c) => c.label === l);
+        const [n, e, ph] = [col('Participant'), col('Email'), col('Phone Number')];
+        f.rows.forEach((r) => out.push({ name: String(r.cells[n]?.a ?? ''), email: String(r.cells[e]?.v ?? ''), phone: String(r.cells[ph]?.v ?? '') }));
+      } catch { /* a program without a table has no participants */ }
+    }
+    pax.current = out;
+  };
+  const bulkRead = (files: File[], text: string) => {
+    lastSend.current = { files, text };
+    const n = files.length;
+    const job = Promise.all([placements.readFiles(files, text), loadParticipants()]).then((x) => x[0]);
+    job.catch(() => undefined);
+    const isSheet = placements.isSheet, BD = placements.BD;
+    respond([n > 1 ? `Reading ${n} files` : 'Reading the file', files.every(isSheet) ? 'Matching the columns' : 'Finding the details', 'Checking for duplicates'], (m) => until(job, (o: any) => { // eslint-disable-line @typescript-eslint/no-explicit-any
+      if (!o.sheets.length && !o.pdfs.length) { stream(m, [`I couldn't read ${n > 1 ? 'these files' : 'this file'}.`], () => failMsg(m, `Couldn't read the ${n > 1 ? 'files' : 'file'}`, 'Nothing was added.', o.bad[0], 'The file may be damaged. Save it again and retry.')); return; }
+      const kinds: string[] = [...new Set<string>([...(o.pdfs.length ? ['placement'] : []), ...o.sheets.map((s: unknown) => placements.kindOf(s, text) as string)])];
+      if (kinds.includes('person') && (kinds.includes('lead') || kinds.includes('participant'))) kinds.splice(kinds.indexOf('person'), 1);
+      if (kinds.filter(Boolean).length > 1) { stream(m, [`These files hold different records (${kinds.filter(Boolean).map((k) => BD[k]?.many || 'people').join(' and ')}). Send one kind at a time, so you can review each list on its own.`], () => finish(m, null, ['Import from files'])); return; }
+      if (o.pdfs.length && !o.sheets.length && !/placement/i.test(text) && wantKind.current !== 'placement' && !o.pdfs.some((p: { n: number }) => p.n > 1)) {
+        stream(m, ['Got ', ...(n > 1 ? [{ b: `${n} files` }] : [{ b: files[0].name }, ` (${placements.fsz(files[0].size)})`]), `, but I don't see placement details in ${n > 1 ? 'them' : 'it'}. Tell me what you'd like me to do.`], () => finish(m, null, ['Add placements from these files', 'Summary for today'])); return;
+      }
+      if (o.pdfs.length && o.sheets.length) { stream(m, [`PDFs and sheets have different reviews. Send the PDFs and the ${o.sheets.length > 1 ? 'sheets' : 'sheet'} separately.`], () => finish(m, null, ['Import placements'])); return; }
+      const kind = kinds.find((k) => k && k !== 'person');
+      if (!kind) {
+        setBusy(null);
+        stream(m, ['I read ', { b: placements.srcLab({ files }) }, '. One question before I show you the list.'], () => {
+          setBusy(null); engS(ENG.asking); finish(m, null, null);
+          setSheetQ({
+            questions: [{ q: 'What should I add from this sheet?', opts: ['Leads', 'Participants', 'Placements'] }],
+            onDone: (a) => { const k = /partic/i.test(a[0]) ? 'participant' : /place/i.test(a[0]) ? 'placement' : 'lead'; respond(['Matching the columns', 'Checking for duplicates'], (m2) => bulkBuild(m2, o, k)); },
+            onCancel: () => respond(['Reading your message'], (m2) => stream(m2, ['No problem — nothing was added.'], () => finish(m2, null, ['Read the files again'])), 'asking'),
+          });
+        });
+        return;
+      }
+      bulkBuild(m, o, kind);
+    }, () => stream(m, ["I couldn't open the PDF reader."], () => failMsg(m, "Couldn't read the files", 'Nothing was added.', placements.srcLab({ files }), 'Check your connection and try again.'))));
+  };
+  const bulkBuild = (m: string, o: any, kind: string) => { // eslint-disable-line @typescript-eslint/no-explicit-any
+    wantKind.current = '';
+    const b = o.sheets.length ? placements.sheetBatch(o.sheets, kind) : placements.pdfBatch(o.pdfs);
+    b.bad = o.bad;
+    const d = placements.BD[kind];
+    if (!b.rows.length) {
+      stream(m, [{ b: placements.srcLab(b) }, ' has no rows under its header.'], () => { addBlock(m, { id: uid('b'), t: 'nil', title: 'No rows found', text: `Add one ${d.one} per row, then attach the file again.`, icon: d.ic }); finish(m, null, ['Import from files']); });
+      return;
+    }
+    const pf = d.fields().find((f: { k: string }) => f.k === 'prog'), miss = b.rows.filter((r: any) => !r.v.prog && !r.note.prog).length; // eslint-disable-line @typescript-eslint/no-explicit-any
+    if (pf.req && miss && (b.sheet || !b.pdf)) {
+      stream(m, ['I found ', { b: placements.plu(d, b.rows.length) }, `, but ${miss === b.rows.length ? (miss > 1 ? 'none of them names' : "it doesn't name") : `${miss} ${miss > 1 ? "don't" : "doesn't"} name`} a program.`], () => {
+        setBusy(null); finish(m, null, null);
+        setSheetQ({
+          questions: [{ q: miss > 1 ? `Which program are these ${miss} ${d.many} for?` : `Which program is this ${d.one} for?`, opts: pf.opts().slice(0, 4) }],
+          onDone: (a) => { b.rows.forEach((r: any) => { if (!r.v.prog && !r.note.prog) placements.putV(kind, r, 'prog', a[0]); }); respond(['Preparing the review'], (m2) => bulkCard(m2, b)); }, // eslint-disable-line @typescript-eslint/no-explicit-any
+          onCancel: () => respond(['Preparing the review'], (m2) => bulkCard(m2, b)),
+        });
+      });
+      return;
+    }
+    bulkCard(m, b);
+  };
+  const bulkWait = (mid: string, id: string, title: string, icon: string) => {
+    const p = title.split(' — ');
+    addBlock(mid, { id: uid('b'), t: 'confirm', kind: 'bulk', bulk: id, title: p[0], name: p.slice(1).join(' — '), icon, fields: [], saving: false, rev: 0 });
+    window.setTimeout(() => setTiaLookAt(document.querySelector<HTMLElement>('.tia .tx-conf .tx-glow'), true), 60);
+    setBusy(null); engS('waiting');
+  };
+  const bulkCard = (m: string, b: any) => { // eslint-disable-line @typescript-eslint/no-explicit-any
+    placements.checkAll(b);
+    const id = placements.register(b), d = placements.BD[b.kind], c = placements.cnt(b), x: string[] = [];
+    if (c.fix) x.push(`${c.fix} ${c.fix > 1 ? 'need' : 'needs'} fixing`); if (c.chk) x.push(`${c.chk} ${c.chk > 1 ? 'have' : 'has'} values to check`); if (c.dup) x.push(`${c.dup} ${c.dup > 1 ? 'look' : 'looks'} like ${c.dup > 1 ? 'duplicates' : 'a duplicate'}`);
+    const fields = Object.keys(b.rows[0].err).length;
+    const text: Rich = b.pdf && !b.sheet && c.all > 1
+      ? ['I found ', { b: placements.plu(d, c.all) }, ' in ', ...(b.files.length > 1 ? [`${b.files.length} files`] : [{ b: b.files[0].name as string }]), '. Go through them one by one and fill what is missing. Nothing is added until you submit.']
+      : ['I found ', { b: placements.plu(d, c.all) }, `. ${x.length ? (c.all === 1 ? (c.fix ? `${fields > 1 ? `${fields} fields need` : 'One field needs'} you before I can add it.` : c.chk ? 'A few values are worth a look first.' : 'It looks like a duplicate.') : `${c.ready ? `${c.ready} ${c.ready === 1 ? 'is' : 'are'} ready, ` : ''}${x.length > 1 ? `${x.slice(0, -1).join(', ')} and ${x[x.length - 1]}` : x[0]}.`) : c.all > 1 ? 'All of them are ready.' : 'It is ready.'} Nothing is added until you confirm.`];
+    stream(m, text, () => bulkWait(m, id, `Add ${d.many} — ${placements.srcLab(b)}`, d.ic));
+  };
+  /** The confirm card of a batch, wherever it is in the chat. */
+  const bulkBlock = (id: string) => {
+    for (const m of msgsR.current) if (m.role === 'tia') { const b = m.blocks.find((x) => x.t === 'confirm' && x.bulk === id); if (b) return { mid: m.id, b: b as Extract<Block, { t: 'confirm' }> }; }
+    return null;
+  };
+  const redrawBulk = (id: string) => { const x = bulkBlock(id); if (x) patchBlock(x.mid, x.b.id, { rev: (x.b.rev ?? 0) + 1 } as Partial<Block>); };
+  const addLead = (v: Record<string, string>) => {
+    const i = D.current.leads.length;
+    const l = {
+      id: `LT${Date.now().toString(36)}${i}`, name: v.n, code: `#${9847253 + 37 * i}`, email: v.e, assigned: '', status: '', rank: '', dup: false, archived: false, prog: v.prog ? [v.prog] : [], labels: [], progs: [], src: '', created: today(), upd: '0', ln: 0, mn: 0, ref: '', si: null, lnLatest: null,
+      f: { eng: '', uni: '', age: '', phone: parsePhone(v.p ?? '') ?? ['', ''], wa: null, screen: '', gender: '', partner: '' },
+    } as unknown as LeadRow;
+    D.current.leads = [l, ...D.current.leads];
+    writeLeads((r) => [l, ...r]);
+    return () => writeLeads((r) => r.filter((x) => x.id !== l.id));
+  };
+  /** Prototype `bkSave`: one record per row, newest first, then the list opens with the new rows flashing. */
+  const bkSave = async (b: any, rows: any[]) => { // eslint-disable-line @typescript-eslint/no-explicit-any
+    const u: (() => void)[] = [];
+    for (const r of [...rows].reverse()) {
+      if (b.kind === 'lead') u.push(addLead(r.v));
+      else if (b.kind === 'participant') { const x = await addRow(`ce-all-participants__${slugOf(r.v.prog)}`, (f) => participantRow(f, { ...r.v }, f.rows.length)); if (x) { u.push(x.undo); setCeProgram(r.v.prog); } }
+      else u.push(await createPlacement(r.v));
+      r.saved = true;
+    }
+    if (b.kind === 'lead') { setStatusFilter(null); setLeadsTable({ selection: [] }); }
+    openAfterSave(placements.BD[b.kind].go, rows.length);
+    window.setTimeout(() => touch(tableCard() ?? pageCard()), 700);
+    return () => { u.reverse().forEach((f) => f()); rows.forEach((r) => { r.saved = false; }); };
+  };
+  const confirmBulk = (mid: string, blk: Extract<Block, { t: 'confirm' }>) => {
+    const b = placements.BK[blk.bulk!]; if (!b) return;
+    placements.checkAll(b);
+    const all = b.rows.filter((r: { inc: boolean }) => r.inc);
+    /* the card is drawn before the review opens, as in the prototype */
+    if (!all.length || (b.pdf && b.rows.length > 1 && !b.sub)) { flushSync(() => redrawBulk(b.id)); placements.open(b); return; }
+    b.sub = false;
+    /* a file name with "partial" shows the state where the last row is not saved */
+    const lost = all.length > 1 && b.files.some((f: File) => /partial/i.test(f.name)) && !b.retried ? all.slice(-1) : [];
+    b.retried = true;
+    doing(mid, blk.id, () => bkDone(mid, blk.id, b, all.filter((r: unknown) => !lost.includes(r)), lost));
+  };
+  const bkDone = async (mid: string, bid: string, b: any, rows: any[], lost: any[]) => { // eslint-disable-line @typescript-eslint/no-explicit-any
+    const d = placements.BD[b.kind], undoFn = await bkSave(b, rows), n = rows.length;
+    let sub = `All set — ${({ placement: 'open for applications.', lead: 'they are in your list.', participant: 'the invitations are on their way.' } as Record<string, string>)[b.kind]}`;
+    if (b.kind === 'lead' && n === 1) sub = 'All set — it is in your list.';
+    const left = b.rows.filter((r: any) => !r.saved && !lost.includes(r)); // eslint-disable-line @typescript-eslint/no-explicit-any
+    const base: ResultData = { tone: 'ok', kind: 'bulk', title: `${placements.plu(d, n)} added`, sub, name: n === 1 ? d.name(rows[0].v) : d.ttl, meta: b.manual ? d.meta(rows[0].v) : `From ${placements.srcLab(b)}`, icon: d.ic };
+    undos.current.set(bid, { fn: undoFn, base });
+    result(mid, { ...base, chips: (b.manual ? [rows[0].v.prog] : n > 1 ? [...rows.slice(0, 3).map((r) => d.name(r.v)), n > 3 ? `+${n - 3} more` : ''] : [d.meta(rows[0].v)]).filter(Boolean), open: { k: 'go', path: d.go }, undoable: true, burst: true }, bid);
+    if (lost.length) addBlock(mid, { id: uid('b'), t: 'lost', bulk: b.id, count: placements.plu(d, lost.length), one: lost.length === 1, names: lost.map((r) => d.name(r.v)) });
+    if (left.length) addBlock(mid, { id: uid('b'), t: 'left', bulk: b.id, count: placements.plu(d, left.length), many: left.length > 1, pdf: !!b.pdf });
+    lostRows.current[b.id] = lost;
+    mapMsg(mid, (m) => ({ ...m, blocks: m.blocks.filter((x) => x.t !== 'tools') }));
+    finish(mid, null, null);
+  };
+  const retryLost = (mid: string, bid: string) => {
+    const blk = (msgsR.current.find((m) => m.id === mid) as TiaMsg | undefined)?.blocks.find((x) => x.id === bid);
+    if (!blk || blk.t !== 'lost') return;
+    const b = placements.BK[blk.bulk];
+    setBusy('doing'); later(() => { setBusy(null); void bkDone(mid, bid, b, lostRows.current[blk.bulk] ?? [], []); }, 900);
+  };
+  const finishLeft = (mid: string, bid: string) => {
+    const blk = (msgsR.current.find((m) => m.id === mid) as TiaMsg | undefined)?.blocks.find((x) => x.id === bid);
+    if (!blk || blk.t !== 'left') return;
+    const b = placements.BK[blk.bulk];
+    const G = b.groups.map((g: any) => { const n = { ...g, rows: g.rows.filter((r: any) => !r.saved) }; n.rows.forEach((r: any) => { r.g = n; }); return n; }).filter((g: any) => g.rows.length); // eslint-disable-line @typescript-eslint/no-explicit-any
+    const rows = G.flatMap((g: any) => g.rows); // eslint-disable-line @typescript-eslint/no-explicit-any
+    if (!rows.length || busyR.current) return;
+    replaceBlock(mid, bid, null);
+    if (rows.length === 1) rows[0].out = false;
+    respond(['Preparing the review'], (m) => bulkCard(m, { ...b, groups: G, rows, files: G.map((g: any) => g.f), bad: [], id: '', at: null, sub: false, retried: true })); // eslint-disable-line @typescript-eslint/no-explicit-any
+  };
+  const template = (kind: string) => {
+    const d = placements.BD[kind];
+    dlFile(`${d.ttl}_template.xlsx`, xlsxBlob({ cols: d.fields().map((f: { l: string }) => f.l.replace(' (optional)', '')), rows: [], flt: [] }, d.ttl));
+    hintR.current('Template downloaded');
+  };
+  const downloadLeft = (bulk: string) => {
+    const b = placements.BK[bulk], d = placements.BD[b.kind], fs = d.fields();
+    dlFile(`${d.ttl}_left_out.xlsx`, xlsxBlob({
+      cols: [...fs.map((f: { l: string }) => f.l.replace(' (optional)', '')), 'Reason'],
+      rows: b.rows.filter((r: { saved?: boolean }) => !r.saved).map((r: any) => [...fs.map((f: { k: string }) => placements.vTxt(r.v[f.k])), Object.entries(r.err).map(([k, x]) => `${(fs.find((f: { k: string }) => f.k === k) || placements.PLF.find((f: { k: string }) => f.k === k)).l}: ${x}`).join('; ') || r.dup || (r.pdf && !r.out ? 'Not reviewed' : 'Left out by you')]), // eslint-disable-line @typescript-eslint/no-explicit-any
+      flt: [],
+    }, d.ttl));
+    hintR.current('Downloaded');
+  };
+  /* what the placement engine reads from the chat */
+  bindPlacements({
+    qc, api, go: (p) => go(p),
+    programs: () => D.current.progs,
+    leads: () => D.current.leads.map((l) => ({ name: l.name, email: l.email, phone: phoneOf(l) })),
+    participants: () => pax.current,
+    participantFields: () => [
+      { k: 'fn', l: 'First name', t: 'text', req: 1 }, { k: 'ln', l: 'Last name', t: 'text', req: 1 }, { k: 'e', l: 'Email', t: 'email', req: 1 },
+      { k: 'p', l: 'Phone Number', t: 'text', ph: '+20 10 0000 0000' }, { k: 'prog', l: 'Program', t: 'dd', req: 1, opts: () => D.current.exPrograms },
+    ],
+    wantKind: () => wantKind.current,
+    hint: (m) => hintR.current(m),
+    chatOpen: () => openR.current,
+    changed: (b) => redrawBulk(b.id),
+    sfx: (k) => sfx(k),
+    confirm: (b) => { const x = bulkBlock(b.id); if (x && !x.b.saving) confirmBulk(x.mid, x.b); },
+  });
 
   /* the composer's send: typed "Hey Tia, <command>" behaves like the voice command */
   const onSend = (v: string) => {
-    if (pfR.current?.st === 'up') { toast('Wait for the upload to finish'); return; }
-    if (pfR.current?.st === 'ok') { sendFile(v); return; }
+    if (fqR.current.some((x) => x.st === 'up')) { toast('Wait for the upload to finish'); return; }
+    if (fqR.current.some((x) => x.st === 'ok')) { sendFile(v); return; }
     const w = /^(?:hey|hi|ok|okay)[\s,.!:;-]*tia\b[\s,.!:;-]*/i.exec(v);
     if (w) {
       const cmd = v.slice(w[0].length).trim();
@@ -1074,7 +1327,7 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
   }, [sel, open, wPref, route]);
 
   /* ---------------- actions for messages */
-  const A: MessageActions = { act, run, submitForm, validateForm, confirm, cancel, undo, download, feedback, sound: sfx, total: (v) => FL.invoice.total!(trimmed(v), flowCtx()) };
+  const A: MessageActions = { act, run, submitForm, validateForm, confirm, cancel, undo, download, feedback, sound: sfx, total: (v) => FL.invoice.total!(trimmed(v), flowCtx()), pickFiles, template, retryLost, finishLeft, downloadLeft };
   const onWidthChange = (w: number, persist: boolean) => { setWPref(w); if (persist) { try { if (w === TIA_DEFAULT_WIDTH) localStorage.removeItem('tiaW'); else localStorage.setItem('tiaW', String(w)); } catch { /* storage blocked */ } } };
   const ui = useMemo<TiaUi>(() => ({ hint: (t) => hintR.current(t), sound: sfx, lookAt: setTiaLookAt }), []);
 
@@ -1115,8 +1368,16 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
                   if (kbEd >= 0) { setKbs((a) => a.map((x, i) => (i === kbEd ? { ...x, name, desc, active } : x))); setKbEd(-1); setView('kbd'); hintR.current('Knowledge base updated'); return; }
                   setKbs((a) => [newKb(name, desc, active), ...a]); setKbCur(0); setView('kbd'); sfx('done'); hintR.current('Knowledge base created');
                 }} />;
-  const fileCard = pf ? <TiaFileCard name={pf.name} state={pf.st} progress={pf.p} message={pf.st === 'up' ? `Uploading… ${pf.p}%` : pf.st === 'ok' ? fsz(pf.size) : pf.err ?? ''} onRemove={dropFile}
-    onRetry={() => { setPf({ ...pf, st: 'up', p: 0, nofail: true }); pfT.current = window.setTimeout(fUp, 220); }} /> : undefined;
+  /* prototype `fileDraw`: "N files · Remove all" above the list */
+  const fileCard = fq.length ? (
+    <>
+      {fq.length > 1 ? <div className="tx-fqh"><span>{fq.length} files</span><button type="button" data-fclr="" onClick={clearFiles}>Remove all</button></div> : null}
+      <div className="tx-fql">
+        {fq.map((x) => <TiaFileCard key={x.id} name={x.f.name} state={x.st} progress={x.p} icon={placements.isSheet(x.f) ? 'task' : 'file'} message={x.st === 'up' ? `Uploading… ${x.p}%` : x.st === 'ok' ? placements.fsz(x.f.size) : x.err ?? ''}
+          onRemove={() => dropFile(x.id)} onRetry={() => { patchFile(x.id, { st: 'up', p: 0, nofail: true }); fileT.current[x.id] = window.setTimeout(() => fUp(x.id), 200); }} />)}
+      </div>
+    </>
+  ) : undefined;
   const column = (
     <TiaUiContext.Provider value={ui}>
       <AskTiaPanel
@@ -1125,13 +1386,13 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
         glow={<TiaGlow ref={glowEl} on={glowS.on} fast={glowS.fast} work={!!busy} />}
         overlayContent={<>
           {tip !== null ? <TiaHeyTip arrowRight={tip} onDismiss={dismissTip} /> : null}
-          <input ref={fileIn} id="tiaFile" type="file" accept="application/pdf,.pdf" hidden onChange={(e) => onFile(e.target.files?.[0])} />
+          <input ref={fileIn} id="tiaFile" type="file" multiple accept=".pdf,application/pdf,.xlsx,.csv,text/csv" hidden onChange={(e) => { addFiles([...(e.target.files ?? [])]); e.target.value = ''; composer.current?.focus(); }} />
         </>}
         header={<TiaHeader view={headerView} title={headerTitle} onHistory={() => setView('history')} onBack={back} onNewChat={newChat} onClose={closeTia} />}
         footer={isSheet ? null : <TiaComposer
           ref={composer} value={draft} onChange={setDraft} onSend={onSend} onStop={() => { stop(); }} busy={!!busy} recording={recording} hints={hints} commands={commands}
-          onMic={() => (drec.current ? dictEnd() : void dictStart())} onAttach={onAttach} onFocusBox={setTiaLookAt} onSound={sfx}
-          file={fileCard} fileReady={pf?.st === 'ok'}
+          onMic={() => (drec.current ? dictEnd() : void dictStart())} onAttach={pickFiles} onFocusBox={setTiaLookAt} onSound={sfx}
+          file={fileCard} fileReady={!fq.some((x) => x.st === 'up') && fq.some((x) => x.st === 'ok')}
           sheet={sheetQ ? <TiaAskSheet questions={sheetQ.questions} onAnswer={(a) => { setMsgs((ms) => [...ms, { id: uid('u'), role: 'user', text: a }]); }}
             onDone={(ans) => { const q = sheetQ; setSheetQ(null); q.onDone(ans); }} onCancel={() => { const q = sheetQ; setSheetQ(null); q.onCancel(); }} /> : undefined}
           context={ctxText ? <TiaContextChip onDrop={dropCtx}>{ctxText}</TiaContextChip> : undefined} />}

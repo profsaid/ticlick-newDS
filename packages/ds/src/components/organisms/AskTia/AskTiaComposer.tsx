@@ -50,7 +50,7 @@ export interface TiaComposerProps {
 const CMD_IC: Record<string, string> = { Summary: '☀', Show: '≡', Overdue: '⏱', Add: '+', Summarize: '✦', Draft: '✎', Set: '◷', Assign: '⇄' };
 /** v1.9: an icon per command. */
 const CMD_VI: Record<string, string> = {
-  'Add Lead': 'user', 'Add Participant': 'user', 'Add Appointment': 'cal', 'Add Task': 'task', 'Add Reminder': 'bell', 'Add Placement': 'building', 'Add Invoice': 'receipt',
+  'Add Lead': 'user', 'Add Participant': 'user', 'Add Appointment': 'cal', 'Add Task': 'task', 'Add Reminder': 'bell', 'Add Placement': 'building', 'Add Invoice': 'receipt', 'Import placements': 'upload', 'Import leads': 'upload', 'Import participants': 'upload',
   'Show qualified leads': 'user', 'Overdue follow-ups': 'clock', 'Download a table': 'download',
 };
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -153,9 +153,9 @@ export const TiaComposer = forwardRef<TiaComposerHandle, TiaComposerProps>(funct
         </div>
       ) : null}
       <form id="tiaFrm" className={clsx('tx-inp', has && 'has', busy && 'busy', recording && 'rec', shake && 'shake', sent && 'sent')} onSubmit={(e) => { e.preventDefault(); submit(); }}>
-        <button type="button" className="tx-ib tx-clip" aria-label="Attach PDF" data-tip="Attach PDF" onClick={onAttach}>{I.clip}</button>
+        <button type="button" className="tx-ib tx-clip" aria-label="Attach files" data-tip="Attach PDF, Excel or CSV files" onClick={onAttach}>{I.clip}</button>
         <div className="tx-tw">
-          <textarea
+          <textarea data-noph
             ref={ta} id="tiaQ" dir="auto" rows={1} aria-label="Message Tia" autoComplete="off" value={value} aria-activedescendant={menu && items.length ? `tiaCmd${on}` : undefined}
             onChange={(e) => { onChange(e.target.value); setCmdOpen(e.target.value.startsWith('/')); }}
             onFocus={(e) => onFocusBox?.(e.currentTarget)} onBlur={() => window.setTimeout(() => setCmdOpen(false), 120)} onKeyDown={onKey}

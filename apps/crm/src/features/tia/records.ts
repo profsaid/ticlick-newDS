@@ -2,7 +2,7 @@ import { fmtDate, today } from './data';
 import { pName, type FlowValues } from './flows';
 
 /**
- * Rows Ask Tia adds to the table resources (tasks, reminders, invoices, placements, participants).
+ * Rows Ask Tia adds to the table resources (tasks, reminders, invoices, participants).
  * Every table is a "fixture" (`{ cols, rows: [{ id, cls, cells }] }`): the new row is a copy of the first row with the cells filled in by column name.
  */
 export interface FixCell { k: string; [key: string]: any } // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -67,27 +67,6 @@ export function invoiceRow(f: Fix, v: FlowValues, total: number, n: number): New
   const si = idx(f, 'Status');
   setCell(row, si, { t: 'Unpaid', cls: pillCls(f, si, 'Unpaid') ?? row.cells[si]?.cls });
   return { row, code };
-}
-
-export function placementRow(f: Fix, v: FlowValues): NewRow | null {
-  const base = f.rows[0]; if (!base) return null;
-  const row = copy(base); row.id = `TIA${stamp()}`;
-  const mo = (d: string) => new Date(`${d}T00:00`).toLocaleString('en', { month: 'short' });
-  setCell(row, idx(f, 'Position'), { t: v.pos });
-  setCell(row, idx(f, 'Company'), { t: v.host });
-  setCell(row, idx(f, 'Sponsor'), { t: '—' });
-  setCell(row, idx(f, 'Country'), { t: 'United States' });
-  setCell(row, idx(f, 'English Lvl'), { t: v.eng || '—' });
-  setCell(row, idx(f, 'Gender Preference'), { t: v.gen || 'Any' });
-  setCell(row, idx(f, 'Deposit'), { t: '—' });
-  setCell(row, idx(f, 'Availability'), { t: `${mo(v.start)}–${mo(v.end)}` });
-  setCell(row, idx(f, 'Wage'), { t: '—' });
-  const si = idx(f, 'Status');
-  setCell(row, si, { t: 'Available', cls: pillCls(f, si, 'Available') ?? row.cells[si]?.cls });
-  setCell(row, idx(f, 'Rent'), { t: '—' });
-  setCell(row, idx(f, 'Slots'), { t: '—' });
-  setCell(row, idx(f, 'Applications'), { t: '0' });
-  return { row, code: '' };
 }
 
 /** A participant of one program: name and contact filled in, everything else left empty. */

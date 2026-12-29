@@ -1,11 +1,10 @@
 import { useSyncExternalStore } from 'react';
 import { PROGRAM, SCHOOL, TODAY } from '@/components/study-abroad/_shared/saData';
+import type { Agreement } from '@/components/study-abroad/SchoolAgreement';
 import { emptyFinder, emptyProfile, profileFromStudent, type FinderState } from './logic';
 
 /** One school in the agency catalog. */
 export interface CatalogEntry { source: 'Linked' | 'Uploaded' | 'Imported'; visibility: string; addedAt: string }
-/** The commission agreement of a school (only the fields the pages show). */
-export interface Agreement { type: string; status: string; start: string; end: string; rate: string; aggregator?: string; comm?: string; yrs?: string[] }
 export interface ToastMsg { id: number; msg: string; kind: 'ok' | 'info' }
 
 /** State the Finder and Catalog pages share, as in the embedded app (it lives in the tab and resets on reload). */
@@ -22,7 +21,14 @@ export interface SaState {
   tiaBusy: boolean;
   tiaPhase: string;
   toasts: ToastMsg[];
+  /** The school page open inside Catalog Setup (the embedded app's inner view; the CRM address stays `#sa/catalog`). */
+  view: string | null;
+  schoolTab: string;
+  campus: string;
+  aggregators: string[];
 }
+
+export type { Agreement };
 
 export interface SaSeed { catalog: SaState['catalog']; agreements: SaState['agreements']; participants: SaState['participants'] }
 
@@ -33,6 +39,7 @@ const listeners = new Set<() => void>();
 const initial = (seed: SaSeed): SaState => ({
   catalog: structuredClone(seed.catalog), agreements: structuredClone(seed.agreements), participants: structuredClone(seed.participants),
   finder: emptyFinder(), saved: [], compare: [], added: [], tiaOpen: false, tiaBusy: false, tiaPhase: '', toasts: [],
+  view: null, schoolTab: 'overview', campus: 'All', aggregators: ['Levntura', 'EduLink Partners', 'Global Campus Network'],
 });
 
 /** Gives the store its sample data the first time a page opens (later calls keep the state the user has built up). */
@@ -62,6 +69,19 @@ const toggleIn = (arr: string[], v: string) => { const i = arr.indexOf(v); if (i
 let toastId = 1;
 
 export const act = {
+  /** Open a school's page: a different school starts on Overview, all campuses; `tab` picks a tab. */
+  openSchool(id: string, tab?: string) {
+    update((s) => {
+      if (tab) s.schoolTab = tab;
+      else if (s.view !== id) s.schoolTab = 'overview';
+      if (s.view !== id) s.campus = 'All';
+      s.view = id;
+    });
+  },
+  closeSchool() { if (getSaApp()?.view) update((s) => { s.view = null; }); },
+  ui(patch: Partial<Pick<SaState, 'schoolTab' | 'campus'>>) { update((s) => { Object.assign(s, patch); }); },
+  saveAgreement(id: string, data: Agreement) { update((s) => { s.agreements = { ...s.agreements, [id]: { ...data, updated: TODAY.toISOString().slice(0, 10) } }; }); },
+  addAggregator(n: string) { if (!getSaApp().aggregators.includes(n)) { update((s) => { s.aggregators = [...s.aggregators, n]; }); act.toast(n + ' added to your aggregators.'); } },
   toast(msg: string, kind: 'ok' | 'info' = 'ok') {
     const id = toastId++;
     update((s) => { s.toasts = [...s.toasts, { id, msg, kind }]; });

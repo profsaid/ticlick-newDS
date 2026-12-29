@@ -114,7 +114,7 @@ function Finder() {
               inCatalog={!!s.catalog[sc.id]} aggregator={ag && ag.type === 'Aggregator' ? ag.aggregator || undefined : undefined}
               matchedBy={matchedBy(f.q, p, sc)}
               onSave={() => act.save(p.id)} onCompare={() => act.compare(p.id)} onAdd={() => act.add(p.id)}
-              onOpenSchool={() => { location.hash = 'school-' + sc.id; }}
+              onOpenSchool={() => { act.openSchool(sc.id); location.hash = 'sa/catalog'; }}
             />
           );
         })}

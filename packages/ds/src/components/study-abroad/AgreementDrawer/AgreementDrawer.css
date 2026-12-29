@@ -1,0 +1,67 @@
+/* The form, field, date picker and overlay rules of the embedded Study Abroad app (`sa-src`), with design tokens. Scoped to its dialogs. */
+.sa-root.ovl .cap1st::first-letter { text-transform:uppercase; }
+.sa-root.ovl .pcount { min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--c-primary-100);color:var(--c-primary-1000);font:600 11px/20px var(--fP);text-align:center; }
+.sa-root.ovl .fld { display:flex;flex-direction:column;gap:8px;min-width:0; }
+.sa-root.ovl .fld label, .sa-root.ovl .lbl14 { font:500 14px/1.5 var(--fP);color:var(--c-grey-800); }
+.sa-root.ovl .inp { height:48px;display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--c-app-input);border:1px solid var(--c-primary-200);border-radius:8px;color:var(--c-grey-800);transition:border-color .15s,box-shadow .15s;min-width:0;width:100%; }
+.sa-root.ovl .inp input { border:0;background:transparent;outline:0;flex:1;min-width:0;font:400 14px/1.25 var(--fP);color:var(--c-grey-800);height:100%; }
+.sa-root.ovl .inp input::placeholder, .sa-root.ovl textarea::placeholder { color:var(--c-grey-600); }
+.sa-root.ovl .inp:focus-within, .sa-root.ovl .dd>.inp:focus-visible { border-color:var(--c-primary-1000);box-shadow:0 0 0 3px rgba(91,49,170,.12);outline:0; }
+.sa-root.ovl .inp.err, .sa-root.ovl .has-err .inp { border-color:var(--c-red-600);background:var(--c-white); }
+.sa-root.ovl .inp.dis { opacity:.6; }
+.sa-root.ovl textarea.ta { width:100%;height:120px;resize:vertical;padding:16px;background:var(--c-app-input);border:1px solid var(--c-primary-200);border-radius:10px;font:400 14px/1.5 var(--fP);color:var(--c-grey-800);outline:0; }
+.sa-root.ovl textarea.ta:focus { border-color:var(--c-primary-1000);box-shadow:0 0 0 3px rgba(91,49,170,.12); }
+.sa-root.ovl .cnt { font:400 12px/1.5 var(--fP);color:var(--c-grey-600);margin-left:auto; }
+.sa-root.ovl .dd>.inp { cursor:pointer;justify-content:space-between; }
+.sa-root.ovl .dd>.inp .v { font:400 14px/1.25 var(--fP);color:var(--c-grey-600); }
+.sa-root.ovl .dd>.inp .v.set { color:var(--c-grey-800); }
+.sa-root.ovl .drop { border:2px dashed var(--c-primary-200);border-radius:8px;background:var(--c-app-input);min-height:144px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;cursor:pointer;color:var(--c-grey-800);transition:border-color .15s,background .15s;padding:16px; }
+.sa-root.ovl .drop:hover, .sa-root.ovl .drop.over, .sa-root.ovl .drop:focus-within { border-color:var(--c-primary-1000);background:var(--c-primary-50); }
+.sa-root.ovl .drop .t { font:400 14px/1.5 var(--fP); }
+.sa-root.ovl .drop .t b { font-weight:600; }
+.sa-root.ovl .drop .s { font:400 12px/1.5 var(--fP);color:var(--c-grey-600); }
+.sa-root.ovl .dp { width:280px;padding-bottom:0; }
+.sa-root.ovl .dph { padding:10px 12px;border-bottom:1px solid var(--c-primary-200); }
+.sa-root.ovl .dph button { display:grid;place-items:center;border-radius:6px;min-width:28px;height:28px; }
+.sa-root.ovl .dph button:hover { background:var(--c-primary-50); }
+.sa-root.ovl .dpt { font:600 14px var(--fP);color:var(--c-grey-1000);padding:0 8px; }
+.sa-root.ovl .dpg { display:grid;padding:10px; }
+.sa-root.ovl .dpg.m { grid-template-columns:repeat(3,1fr);gap:4px; }
+.sa-root.ovl .dpg.d { grid-template-columns:repeat(7,1fr);gap:2px;padding-top:0; }
+.sa-root.ovl .dpw { display:grid;grid-template-columns:repeat(7,1fr);padding:8px 10px 4px;font:500 11px var(--fP);color:var(--c-grey-600);text-align:center; }
+.sa-root.ovl .dpc { height:34px;border-radius:8px;font:500 13px var(--fP);color:var(--c-grey-1000); }
+.sa-root.ovl .dpc:hover { background:var(--c-primary-50); }
+.sa-root.ovl .dpc.on { background:var(--c-primary-100);color:var(--c-primary-1000); }
+.sa-root.ovl .pills { display:flex;align-items:center;gap:8px;flex-wrap:wrap; }
+.sa-root.ovl .pill { height:40px;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:9999px;border:1px solid var(--c-primary-200);font:500 14px/20px var(--fP);color:var(--c-grey-600);transition:background .15s,color .15s;white-space:nowrap;background:var(--c-white); }
+.sa-root.ovl .pill:hover { background:var(--c-primary-50); }
+.sa-root.ovl .pill.on { background:var(--c-primary-100);color:var(--c-primary-1000); }
+.sa-root.ovl .pill.plain { border:0;padding:0 4px 0 0;font-weight:400;color:var(--c-grey-800);background:none; }
+.sa-root.ovl .card { background:var(--c-white);border:1px solid var(--c-primary-100);border-radius:12px;padding:24px; }
+.sa-root.ovl .h20 { font:500 20px/1.5 var(--fP);color:var(--c-grey-800); }
+.sa-root.ovl .sub14 { font:500 14px/1.35 var(--fP);color:var(--c-grey-600); }
+.sa-root.ovl .h18 { font:500 18px/1.5 var(--fP);color:var(--c-grey-1000); }
+.sa-root.ovl { position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.62);backdrop-filter:blur(11px);-webkit-backdrop-filter:blur(11px);display:flex;align-items:center;justify-content:center;padding:20px;animation:fade .15s; }
+.sa-root.ovl.drw { justify-content:flex-end;align-items:stretch;padding:0; }
+.sa-root.ovl .modal { max-width:100%;max-height:100%;background:var(--c-white);border-radius:12px;box-shadow:0 4px 75px rgba(0,0,0,.09);display:flex;flex-direction:column;overflow:hidden;animation:pop .18s; }
+.sa-root.ovl.drw .modal { height:100%;border-radius:0;animation:slideIn .22s ease-out; }
+.sa-root.ovl .mh { display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 16px;background:var(--c-app-input);flex:none; }
+.sa-root.ovl .mh h3 { font:500 18px/1.5 var(--fP);color:var(--c-grey-900); }
+.sa-root.ovl .mh p { font:500 14px/1.5 var(--fP);color:var(--c-grey-800); }
+.sa-root.ovl .mh .x { color:var(--c-grey-900);border-radius:8px;display:grid;place-items:center;width:32px;height:32px; }
+.sa-root.ovl .mh .x:hover { background:var(--c-primary-100); }
+.sa-root.ovl .mb { padding:16px;display:flex;flex-direction:column;gap:16px;overflow-y:auto;flex:1; }
+.sa-root.ovl .mf { display:flex;gap:16px;padding:16px;box-shadow:0 -2px 8px rgba(0,0,0,.08);flex:none; }
+.sa-root.ovl .mf .btn { flex:1; }
+.sa-root.ovl .grid3f { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px; }
+.sa-root.ovl .grid2f { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px; }
+.sa-root.ovl .docrow { display:flex;align-items:center;justify-content:space-between;min-height:72px;padding:8px 16px;background:var(--c-app-input);border:1px solid var(--c-primary-200);border-radius:8px; }
+.sa-root.ovl .drwform .card { padding:16px; }
+.sa-root.ovl .yearbox { background: var(--c-primary-50); border-radius: 12px; padding: 16px; }
+.sa-root.ovl .ydel { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; }
+.sa-root.ovl .ydel:hover { background: var(--c-primary-100); }
+.sa-root.ovl .mf .btn { flex: 1; justify-content: center; }
+.sa-root.ovl .modal { position: static; inset: auto; transform: none; }
+.sa-root.ovl .modal { padding: 0; }
+.sa-root.ovl .inp input { border: 0; padding: 0; box-shadow: none; background: transparent; }
+.sa-root.ovl .inp.err, .sa-root.ovl .has-err .inp { background: color-mix(in srgb, var(--c-red-600) 2%, var(--c-white)); }

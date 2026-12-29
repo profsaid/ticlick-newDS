@@ -17,6 +17,7 @@ import { act, addSchools, useSaApp } from '../finder/store';
 import { VIS_LABEL, catalogRows, matchSchool, type CatalogRow } from '../finder/catalog';
 
 const go = (hash: string) => { location.hash = hash; };
+const openSchool = (id: string, tab?: string) => act.openSchool(id, tab);
 
 /** The "more" button of a row and its menu: open agreement, change visibility, remove. */
 function RowMenu({ row, onRemove }: { row: CatalogRow; onRemove: () => void }) {
@@ -25,7 +26,7 @@ function RowMenu({ row, onRemove }: { row: CatalogRow; onRemove: () => void }) {
   const others = VISIBILITY.filter((v) => v !== row.vis);
   const items = ['Open agreement', ...others.map((v) => 'Visible in ' + VIS_LABEL[v]), { label: 'Remove from catalog', icon: 'v:trash', danger: true }];
   const pick = (label: string) => {
-    if (label === 'Open agreement') go('school-' + row.id);
+    if (label === 'Open agreement') openSchool(row.id, 'agreement');
     else if (label === 'Remove from catalog') onRemove();
     else { const v = others.find((x) => 'Visible in ' + VIS_LABEL[x] === label); if (v) { act.setVisibility([row.id], v); act.toast(row.school.short + ' is now visible in ' + VIS_LABEL[v] + '.'); } }
   };
@@ -76,7 +77,7 @@ function Catalog() {
       key: '_a', label: 'Actions', width: 96, sortable: false,
       render: (r) => (
         <span className="acts" onClick={(e) => e.stopPropagation()}>
-          <button type="button" aria-label="View school" data-tip="View" onClick={() => go('school-' + r.id)}><SaIcon name="twotone/eye" size={20} /></button>
+          <button type="button" aria-label="View school" data-tip="View" onClick={() => openSchool(r.id)}><SaIcon name="twotone/eye" size={20} /></button>
           <RowMenu row={r} onRemove={() => setConfirm([r.id])} />
         </span>
       ),
@@ -108,7 +109,7 @@ function Catalog() {
   return (
     <div className="page tblpage">
       <SaDataTable<CatalogRow>
-        columns={cols} rows={rows} minWidth={1620} onRowClick={(r) => go('school-' + r.id)} toolbarRight={tools} empty={empty} filters={filters} initialSort={{ key: 'name', dir: 'asc' }}
+        columns={cols} rows={rows} minWidth={1620} onRowClick={(r) => openSchool(r.id)} toolbarRight={tools} empty={empty} filters={filters} initialSort={{ key: 'name', dir: 'asc' }}
         bulk={(sel, clear) => (
           <>
             <SaSelect

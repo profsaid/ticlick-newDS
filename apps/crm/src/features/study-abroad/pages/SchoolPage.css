@@ -1,0 +1,44 @@
+/* Layout, tabs and pills of the school page of the embedded app, with design tokens. */
+.sa-school .g800 { color:var(--c-grey-800); }
+.sa-school .p0 { padding:0!important; }
+.sa-school .px24 { padding:0 24px; }
+.sa-school .band { padding:16px 24px;background:var(--c-white); }
+.sa-school .mutbtn { color:var(--c-grey-600);font-size:14px; }
+.sa-school .mutbtn:hover { color:var(--c-primary-1000); }
+.sa-school .page { padding:0 24px 24px; }
+.sa-school .page.soft { background:var(--c-app-bg);min-height:100%; }
+.sa-school .tbar { min-height:80px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 0; }
+.sa-school .crumb { display:flex;align-items:center;gap:2px;font:600 18px/1.5 var(--fP);color:var(--c-grey-600);flex-wrap:wrap;min-width:0; }
+.sa-school .crumb a { color:var(--c-grey-600);border-radius:6px; }
+.sa-school .crumb a:hover { color:var(--c-primary-1000); }
+.sa-school .crumb b { color:var(--c-grey-1000);font-weight:600; }
+.sa-school .pcount { min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--c-primary-100);color:var(--c-primary-1000);font:600 11px/20px var(--fP);text-align:center; }
+.sa-school .ptabs { height:64px;display:flex;align-items:center;padding:0 24px;background:var(--c-white);border-bottom:1px solid var(--c-primary-200);overflow-x:auto;flex:none;scrollbar-width:thin; }
+.sa-school .ptabs.flush { padding:0;margin:-16px -16px 0; }
+.sa-school .ptabs.stick { position:sticky;top:0;z-index:15; }
+.sa-school .ptab { height:64px;display:flex;align-items:center;gap:8px;padding:0 12px;font:500 14px/20px var(--fP);color:var(--c-grey-600);border-bottom:2px solid transparent;white-space:nowrap;text-transform:capitalize;transition:color .15s; }
+.sa-school .ptab:hover { color:var(--c-grey-800); }
+.sa-school .ptab.on { color:var(--c-primary-1000);border-bottom-color:var(--c-primary-1000); }
+.sa-school .pills { display:flex;align-items:center;gap:8px;flex-wrap:wrap; }
+.sa-school .spill { height:40px;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:9999px;border:1px solid var(--c-primary-200);font:500 14px/20px var(--fP);color:var(--c-grey-600);transition:background .15s,color .15s;white-space:nowrap;background:var(--c-white); }
+.sa-school .spill:hover { background:var(--c-primary-50); }
+.sa-school .spill.on { background:var(--c-primary-100);color:var(--c-primary-1000); }
+.sa-school .spill.plain { border:0;padding:0 4px 0 0;font-weight:400;color:var(--c-grey-800);background:none; }
+.sa-school .sgrp { display:flex;align-items:center;height:40px;border:1px solid var(--c-primary-200);border-radius:12px;width:374px;max-width:100%; }
+.sa-school .sgrp .si { flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:0 12px 0 16px;height:100%;background:var(--c-app-input);border-radius:12px 0 0 12px; }
+.sa-school .sgrp .si:only-child { border-radius:12px; }
+.sa-school .sgrp:focus-within { border-color:var(--c-primary-1000); }
+.sa-school .sgrp .si input { border:0;background:transparent;outline:0;flex:1;min-width:0;color:var(--c-grey-800);height:100%; }
+.sa-school .sgrp .si input::placeholder { color:var(--c-grey-600); }
+.sa-school .sgrp .fb { display:flex;align-items:center;gap:8px;padding:0 12px;height:38px;background:var(--c-primary-50);border-left:1px solid var(--c-primary-200);font:500 14px/20px var(--fP);color:var(--c-grey-800);border-radius:0 12px 12px 0; }
+.sa-school .sgrp .fb:hover, .sa-school .sgrp .fb.on { background:var(--c-primary-100); }
+.sa-school .h20 { font:500 20px/1.5 var(--fP);color:var(--c-grey-800); }
+.sa-school .sub14 { font:500 14px/1.35 var(--fP);color:var(--c-grey-600); }
+.sa-school .h18 { font:500 18px/1.5 var(--fP);color:var(--c-grey-1000); }
+.sa-school .h18i { font:500 18px/1.4 var(--fI);color:var(--c-grey-1000); }
+.sa-school .fbar { display:flex;align-items:center;justify-content:space-between;gap:8px;font:400 14px/20px var(--fP);color:var(--c-grey-600);flex-wrap:wrap; }
+.sa-school .twocol { display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;align-items:start; }
+.sa-school .about p { font:400 16px/1.5 var(--fI);color:var(--c-grey-800); }
+.sa-school .facts { display:flex;flex-direction:column;gap:12px; }
+.sa-school .page.soft.p0 { min-height: 100%; }
+.sa-school .crumb a, .sa-school .crumb b { padding: 0; }

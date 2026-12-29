@@ -4,10 +4,59 @@
 "cols": [
 {
 "label": "Student",
-"w": 220,
+"w": 200,
 "sort": true,
 "dot": "",
 "ico": "tc-student"
+},
+{
+"label": "Program",
+"w": 300,
+"sort": true,
+"dot": "",
+"ico": "tc-program-catalog"
+},
+{
+"label": "Intake",
+"w": 150,
+"sort": true,
+"dot": "",
+"ico": "tc-intake"
+},
+{
+"label": "Application deadline",
+"w": 248,
+"sort": true,
+"dot": "",
+"ico": "tc-deadline"
+},
+{
+"label": "Tuition a year",
+"w": 203,
+"sort": true,
+"dot": "",
+"ico": "tc-tuition-fee"
+},
+{
+"label": "Application fee",
+"w": 192,
+"sort": false,
+"dot": "",
+"ico": "tc-tuition-fee"
+},
+{
+"label": "Channel",
+"w": 150,
+"sort": true,
+"dot": "",
+"ico": "message-text"
+},
+{
+"label": "Added",
+"w": 134,
+"sort": true,
+"dot": "",
+"ico": "calendar-tick"
 },
 {
 "label": "Assigned to",
@@ -17,50 +66,15 @@
 "ico": "user-tick"
 },
 {
-"label": "Schools",
-"w": 220,
-"sort": true,
-"dot": "",
-"ico": "tc-schools-catalog"
-},
-{
-"label": "Countries",
-"w": 160,
-"sort": false,
-"dot": "",
-"ico": "global"
-},
-{
-"label": "English Level",
-"w": 195,
-"sort": true,
-"dot": "",
-"ico": "tc-english-level"
-},
-{
-"label": "Screening Interviews",
+"label": "Status",
 "w": 230,
-"sort": false,
-"dot": "",
-"ico": "tc-embassy-interview"
-},
-{
-"label": "Appointments",
-"w": 188,
 "sort": true,
 "dot": "",
-"ico": "tc-appointment"
+"ico": "note-text"
 },
 {
-"label": "Labels",
-"w": 160,
-"sort": false,
-"dot": "",
-"ico": "tag"
-},
-{
-"label": "Actions",
-"w": 130,
+"label": "Next action",
+"w": 178,
 "sort": false,
 "dot": "",
 "ico": ""
@@ -68,525 +82,126 @@
 ],
 "rows": [
 {
-"id": "ST0",
-"cls": "",
-"cells": [
-{
-"k": "two",
-"a": "Omar Khaled",
-"b": "#APP-2610125",
-"cls": "cell text-grey-900",
-"cb": "sub2"
-},
-{
-"k": "fc",
-"fc": "assigned",
-"ty": "single",
-"lab": "Edit Assigned to",
-"v": "MS Mohamed Saeed",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "pill",
-"t": "1",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
-"ico": "building"
-},
-{
-"k": "flags",
-"names": [
-"Germany"
-],
-"more": ""
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Beginner",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "screen",
-"ty": "date",
-"lab": "Edit Screening Interviews",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "appt",
-"t": "16 June 2026",
-"color": "rgb(194, 120, 3)",
-"tip": "Pending Schedule"
-},
-{
-"k": "fc",
-"fc": "labels",
-"ty": "multi",
-"lab": "Edit Labels",
-"v": "Docs missing",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "acts",
-"a": [
-"Edit",
-"Delete",
-"View"
-],
-"act": [
-"rowEdit",
-"rowDel",
-"openPart"
-]
-}
-]
-},
-{
-"id": "ST3",
-"cls": "",
-"cells": [
-{
-"k": "two",
-"a": "Mariam Lotfy",
-"b": "#APP-2610116",
-"cls": "cell text-grey-900",
-"cb": "sub2"
-},
-{
-"k": "fc",
-"fc": "assigned",
-"ty": "single",
-"lab": "Edit Assigned to",
-"v": "SM Saad Mohamed",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "pill",
-"t": "3",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
-"ico": "building"
-},
-{
-"k": "flags",
-"names": [
-"Italy"
-],
-"more": ""
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "screen",
-"ty": "date",
-"lab": "Edit Screening Interviews",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "appt",
-"t": "16 June 2026",
-"color": "rgb(150, 140, 170)",
-"tip": "No Show"
-},
-{
-"k": "fc",
-"fc": "labels",
-"ty": "multi",
-"lab": "Edit Labels",
-"v": "Urgent",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "acts",
-"a": [
-"Edit",
-"Delete",
-"View"
-],
-"act": [
-"rowEdit",
-"rowDel",
-"openPart"
-]
-}
-]
-},
-{
-"id": "ST6",
-"cls": "",
-"cells": [
-{
-"k": "two",
-"a": "Hana Mansour",
-"b": "#APP-2610107",
-"cls": "cell text-grey-900",
-"cb": "sub2"
-},
-{
-"k": "fc",
-"fc": "assigned",
-"ty": "single",
-"lab": "Edit Assigned to",
-"v": "EM Ehab Mutaweaa",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "pill",
-"t": "3",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
-"ico": "building"
-},
-{
-"k": "flags",
-"names": [
-"Ireland"
-],
-"more": ""
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Advanced",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "screen",
-"ty": "date",
-"lab": "Edit Screening Interviews",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "appt",
-"t": "16 June 2026",
-"color": "rgb(224, 36, 36)",
-"tip": "Declined Schedule"
-},
-{
-"k": "fc",
-"fc": "labels",
-"ty": "multi",
-"lab": "Edit Labels",
-"v": "Docs missing",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "acts",
-"a": [
-"Edit",
-"Delete",
-"View"
-],
-"act": [
-"rowEdit",
-"rowDel",
-"openPart"
-]
-}
-]
-},
-{
-"id": "ST8",
-"cls": "",
-"cells": [
-{
-"k": "two",
-"a": "Salma Helmy",
-"b": "#APP-2610101",
-"cls": "cell text-grey-900",
-"cb": "sub2"
-},
-{
-"k": "fc",
-"fc": "assigned",
-"ty": "single",
-"lab": "Edit Assigned to",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "pill",
-"t": "2",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
-"ico": "building"
-},
-{
-"k": "flags",
-"names": [
-"Germany"
-],
-"more": ""
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Beginner",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "screen",
-"ty": "date",
-"lab": "Edit Screening Interviews",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "appt",
-"t": "16 June 2026",
-"color": "rgb(194, 120, 3)",
-"tip": "Pending Schedule"
-},
-{
-"k": "fc",
-"fc": "labels",
-"ty": "multi",
-"lab": "Edit Labels",
-"v": "VIP",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "acts",
-"a": [
-"Edit",
-"Delete",
-"View"
-],
-"act": [
-"rowEdit",
-"rowDel",
-"openPart"
-]
-}
-]
-},
-{
-"id": "ST11",
-"cls": "",
-"cells": [
-{
-"k": "two",
-"a": "Tamer Ramadan",
-"b": "#APP-2610092",
-"cls": "cell text-grey-900",
-"cb": "sub2"
-},
-{
-"k": "fc",
-"fc": "assigned",
-"ty": "single",
-"lab": "Edit Assigned to",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "pill",
-"t": "1",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
-"ico": "building"
-},
-{
-"k": "flags",
-"names": [
-"Italy"
-],
-"more": ""
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "screen",
-"ty": "date",
-"lab": "Edit Screening Interviews",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "appt",
-"t": "16 June 2026",
-"color": "rgb(14, 159, 110)",
-"tip": "Confirmed Schedule"
-},
-{
-"k": "fc",
-"fc": "labels",
-"ty": "multi",
-"lab": "Edit Labels",
-"v": "VIP",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "acts",
-"a": [
-"Edit",
-"Delete",
-"View"
-],
-"act": [
-"rowEdit",
-"rowDel",
-"openPart"
-]
-}
-]
-},
-{
-"id": "ST14",
-"cls": "",
-"cells": [
-{
-"k": "two",
-"a": "Jana Hussein",
-"b": "#APP-2610083",
-"cls": "cell text-grey-900",
-"cb": "sub2"
-},
-{
-"k": "fc",
-"fc": "assigned",
-"ty": "single",
-"lab": "Edit Assigned to",
-"v": "MS Mohamed Saeed",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "pill",
-"t": "1",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
-"ico": "building"
-},
-{
-"k": "flags",
-"names": [
-"Ireland"
-],
-"more": ""
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Advanced",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "screen",
-"ty": "date",
-"lab": "Edit Screening Interviews",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "appt",
-"t": "16 June 2026",
-"color": "rgb(194, 120, 3)",
-"tip": "Pending Schedule"
-},
-{
-"k": "fc",
-"fc": "labels",
-"ty": "multi",
-"lab": "Edit Labels",
-"v": "Returning",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "acts",
-"a": [
-"Edit",
-"Delete",
-"View"
-],
-"act": [
-"rowEdit",
-"rowDel",
-"openPart"
-]
-}
-]
-},
-{
-"id": "ST16",
+"id": "SS160",
 "cls": "",
 "cells": [
 {
 "k": "two",
 "a": "Malak Sabry",
-"b": "#APP-2610077",
+"b": "Priority 1 of 3",
 "cls": "cell text-grey-900",
 "cb": "sub2"
+},
+{
+"k": "two",
+"a": "MSc Mechanical Engineering",
+"b": "University of Bonn · Germany · Master",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Feb 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "23 Jan 2027",
+"b": "Application deadline",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "txt",
+"t": "€33,990",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "No fee",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Direct",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "—",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "raw",
+"t": "Waiting review",
+"html": "<button type=\"button\" class=\"text-left rounded-md -mx-1 px-1 hover:bg-primary-50\" data-act=\"saSsGo\" data-id=\"SS160\"><div class=\"flex flex-col items-start justify-center gap-0.5 min-w-0\"><span class=\"inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap\" style=\"color:#FF5A1F\"><span class=\"w-2 h-2 rounded-full shrink-0\" style=\"background:#FF5A1F\" aria-hidden=\"true\"></span>Waiting re"
+},
+{
+"k": "raw",
+"t": "Review",
+"html": "<span class=\"flex items-center gap-1.5\" style=\"width:138px\"><button class=\"btn !bg-primary-100 !text-primary-1000 !border-primary-100 hover:!bg-primary-200 !h-9 px-3 text-sm flex-1 min-w-0 justify-center\" data-act=\"saStep\" data-id=\"SS160\"><span class=\"truncate\">Review</span></button><button class=\"iconbtn !w-9 !h-9 !rounded-lg shrink-0\" data-act=\"uaMenu\" data-id=\"SS160\" aria-label=\"More actions\" a"
+}
+]
+},
+{
+"id": "SS161",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Malak Sabry",
+"b": "Priority 2 of 3",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "BSc Computer Science",
+"b": "Humboldt University of Berlin · Germany · Bachelor",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Oct 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "24 Jan 2027",
+"b": "Application deadline",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "txt",
+"t": "€12,723",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "€110",
+"html": "<div class=\"leading-tight\"><span class=\"cell\">€110</span></div>"
+},
+{
+"k": "txt",
+"t": "ApplyBoard",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "—",
+"cls": "cell"
 },
 {
 "k": "fc",
@@ -599,164 +214,66 @@
 "copy": false
 },
 {
-"k": "pill",
-"t": "3",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
-"ico": "building"
+"k": "raw",
+"t": "Waiting review",
+"html": "<button type=\"button\" class=\"text-left rounded-md -mx-1 px-1 hover:bg-primary-50\" data-act=\"saSsGo\" data-id=\"SS161\"><div class=\"flex flex-col items-start justify-center gap-0.5 min-w-0\"><span class=\"inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap\" style=\"color:#FF5A1F\"><span class=\"w-2 h-2 rounded-full shrink-0\" style=\"background:#FF5A1F\" aria-hidden=\"true\"></span>Waiting re"
 },
 {
-"k": "flags",
-"names": [
-"Germany"
-],
-"more": ""
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Beginner",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "screen",
-"ty": "date",
-"lab": "Edit Screening Interviews",
-"v": "11 Dec 2026 · 10:00 AM",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "appt",
-"t": "16 June 2026",
-"color": "rgb(224, 36, 36)",
-"tip": "Declined Schedule"
-},
-{
-"k": "fc",
-"fc": "labels",
-"ty": "multi",
-"lab": "Edit Labels",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "acts",
-"a": [
-"Edit",
-"Delete",
-"View"
-],
-"act": [
-"rowEdit",
-"rowDel",
-"openPart"
-]
+"k": "raw",
+"t": "Review",
+"html": "<span class=\"flex items-center gap-1.5\" style=\"width:138px\"><button class=\"btn !bg-primary-100 !text-primary-1000 !border-primary-100 hover:!bg-primary-200 !h-9 px-3 text-sm flex-1 min-w-0 justify-center\" data-act=\"saStep\" data-id=\"SS161\"><span class=\"truncate\">Review</span></button><button class=\"iconbtn !w-9 !h-9 !rounded-lg shrink-0\" data-act=\"uaMenu\" data-id=\"SS161\" aria-label=\"More actions\" a"
 }
 ]
 },
 {
-"id": "ST19",
+"id": "SS162",
 "cls": "",
 "cells": [
 {
 "k": "two",
-"a": "Seif Ibrahim",
-"b": "#APP-2610068",
+"a": "Malak Sabry",
+"b": "Priority 3 of 3",
 "cls": "cell text-grey-900",
 "cb": "sub2"
 },
-{
-"k": "fc",
-"fc": "assigned",
-"ty": "single",
-"lab": "Edit Assigned to",
-"v": "AA Aya Alaa",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "pill",
-"t": "2",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
-"ico": "building"
-},
-{
-"k": "flags",
-"names": [
-"Italy"
-],
-"more": ""
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "screen",
-"ty": "date",
-"lab": "Edit Screening Interviews",
-"v": "14 Dec 2026 · 3:30 PM",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "appt",
-"t": "16 June 2026",
-"color": "rgb(14, 159, 110)",
-"tip": "Confirmed Schedule"
-},
-{
-"k": "fc",
-"fc": "labels",
-"ty": "multi",
-"lab": "Edit Labels",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "acts",
-"a": [
-"Edit",
-"Delete",
-"View"
-],
-"act": [
-"rowEdit",
-"rowDel",
-"openPart"
-]
-}
-]
-},
-{
-"id": "ST24",
-"cls": "",
-"cells": [
 {
 "k": "two",
-"a": "Habiba Fouad",
-"b": "#APP-2610053",
+"a": "MBA",
+"b": "Freie Universität Berlin · Germany · Master",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Sep 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "25 Jan 2027",
+"b": "Application deadline",
 "cls": "cell text-grey-900",
 "cb": "sub2"
+},
+{
+"k": "txt",
+"t": "€13,456",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "€50",
+"html": "<div class=\"leading-tight\"><span class=\"cell\">€50</span></div>"
+},
+{
+"k": "txt",
+"t": "Edvoy",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "—",
+"cls": "cell"
 },
 {
 "k": "fc",
@@ -769,504 +286,66 @@
 "copy": false
 },
 {
-"k": "pill",
-"t": "1",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
-"ico": "building"
+"k": "raw",
+"t": "Waiting review",
+"html": "<button type=\"button\" class=\"text-left rounded-md -mx-1 px-1 hover:bg-primary-50\" data-act=\"saSsGo\" data-id=\"SS162\"><div class=\"flex flex-col items-start justify-center gap-0.5 min-w-0\"><span class=\"inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap\" style=\"color:#FF5A1F\"><span class=\"w-2 h-2 rounded-full shrink-0\" style=\"background:#FF5A1F\" aria-hidden=\"true\"></span>Waiting re"
 },
 {
-"k": "flags",
-"names": [
-"Germany"
-],
-"more": ""
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Beginner",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "screen",
-"ty": "date",
-"lab": "Edit Screening Interviews",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "appt",
-"t": "16 June 2026",
-"color": "rgb(194, 120, 3)",
-"tip": "Pending Schedule"
-},
-{
-"k": "fc",
-"fc": "labels",
-"ty": "multi",
-"lab": "Edit Labels",
-"v": "Docs missing",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "acts",
-"a": [
-"Edit",
-"Delete",
-"View"
-],
-"act": [
-"rowEdit",
-"rowDel",
-"openPart"
-]
+"k": "raw",
+"t": "Review",
+"html": "<span class=\"flex items-center gap-1.5\" style=\"width:138px\"><button class=\"btn !bg-primary-100 !text-primary-1000 !border-primary-100 hover:!bg-primary-200 !h-9 px-3 text-sm flex-1 min-w-0 justify-center\" data-act=\"saStep\" data-id=\"SS162\"><span class=\"truncate\">Review</span></button><button class=\"iconbtn !w-9 !h-9 !rounded-lg shrink-0\" data-act=\"uaMenu\" data-id=\"SS162\" aria-label=\"More actions\" a"
 }
 ]
 },
 {
-"id": "ST27",
+"id": "SS400",
 "cls": "",
 "cells": [
 {
 "k": "two",
-"a": "Fady Fares",
-"b": "#APP-2610044",
+"a": "Rana Said",
+"b": "Priority 1 of 3",
 "cls": "cell text-grey-900",
 "cb": "sub2"
 },
-{
-"k": "fc",
-"fc": "assigned",
-"ty": "single",
-"lab": "Edit Assigned to",
-"v": "EM Ehab Mutaweaa",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "pill",
-"t": "3",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
-"ico": "building"
-},
-{
-"k": "flags",
-"names": [
-"Italy"
-],
-"more": ""
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "screen",
-"ty": "date",
-"lab": "Edit Screening Interviews",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "appt",
-"t": "16 June 2026",
-"color": "rgb(150, 140, 170)",
-"tip": "No Show"
-},
-{
-"k": "fc",
-"fc": "labels",
-"ty": "multi",
-"lab": "Edit Labels",
-"v": "Urgent",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "acts",
-"a": [
-"Edit",
-"Delete",
-"View"
-],
-"act": [
-"rowEdit",
-"rowDel",
-"openPart"
-]
-}
-]
-},
-{
-"id": "ST29",
-"cls": "",
-"cells": [
 {
 "k": "two",
-"a": "Ahmed Shawky",
-"b": "#APP-2610038",
+"a": "MSc Mechanical Engineering",
+"b": "Technical University of Munich · Germany · Master",
 "cls": "cell text-grey-900",
-"cb": "sub2"
+"cb": "sub2 truncate"
 },
 {
-"k": "fc",
-"fc": "assigned",
-"ty": "single",
-"lab": "Edit Assigned to",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
+"k": "txt",
+"t": "Feb 2027",
+"cls": "cell"
 },
-{
-"k": "pill",
-"t": "2",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
-"ico": "building"
-},
-{
-"k": "flags",
-"names": [
-"France"
-],
-"more": ""
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Intermediate",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "screen",
-"ty": "date",
-"lab": "Edit Screening Interviews",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "appt",
-"t": "16 June 2026",
-"color": "rgb(14, 159, 110)",
-"tip": "Confirmed Schedule"
-},
-{
-"k": "fc",
-"fc": "labels",
-"ty": "multi",
-"lab": "Edit Labels",
-"v": "Returning",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "acts",
-"a": [
-"Edit",
-"Delete",
-"View"
-],
-"act": [
-"rowEdit",
-"rowDel",
-"openPart"
-]
-}
-]
-},
-{
-"id": "ST32",
-"cls": "",
-"cells": [
 {
 "k": "two",
-"a": "Youssef Zaki",
-"b": "#APP-2610029",
+"a": "11 Jan 2027",
+"b": "Application deadline",
 "cls": "cell text-grey-900",
 "cb": "sub2"
 },
 {
-"k": "fc",
-"fc": "assigned",
-"ty": "single",
-"lab": "Edit Assigned to",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
+"k": "txt",
+"t": "€25,174",
+"cls": "cell"
 },
 {
-"k": "pill",
-"t": "2",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
-"ico": "building"
+"k": "txt",
+"t": "No fee",
+"cls": "cell"
 },
 {
-"k": "flags",
-"names": [
-"Germany"
-],
-"more": ""
+"k": "txt",
+"t": "Direct",
+"cls": "cell"
 },
 {
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Beginner",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "screen",
-"ty": "date",
-"lab": "Edit Screening Interviews",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "appt",
-"t": "16 June 2026",
-"color": "rgb(224, 36, 36)",
-"tip": "Declined Schedule"
-},
-{
-"k": "fc",
-"fc": "labels",
-"ty": "multi",
-"lab": "Edit Labels",
-"v": "Returning",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "acts",
-"a": [
-"Edit",
-"Delete",
-"View"
-],
-"act": [
-"rowEdit",
-"rowDel",
-"openPart"
-]
-}
-]
-},
-{
-"id": "ST34",
-"cls": "",
-"cells": [
-{
-"k": "two",
-"a": "Karim Wagdy",
-"b": "#APP-2610023",
-"cls": "cell text-grey-900",
-"cb": "sub2"
-},
-{
-"k": "fc",
-"fc": "assigned",
-"ty": "single",
-"lab": "Edit Assigned to",
-"v": "EM Ehab Mutaweaa",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "pill",
-"t": "3",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
-"ico": "building"
-},
-{
-"k": "flags",
-"names": [
-"Hungary"
-],
-"more": ""
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Advanced",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "screen",
-"ty": "date",
-"lab": "Edit Screening Interviews",
-"v": "11 Dec 2026 · 1:00 PM",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "appt",
-"t": "16 June 2026",
-"color": "rgb(194, 120, 3)",
-"tip": "Pending Schedule"
-},
-{
-"k": "fc",
-"fc": "labels",
-"ty": "multi",
-"lab": "Edit Labels",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "acts",
-"a": [
-"Edit",
-"Delete",
-"View"
-],
-"act": [
-"rowEdit",
-"rowDel",
-"openPart"
-]
-}
-]
-},
-{
-"id": "ST37",
-"cls": "",
-"cells": [
-{
-"k": "two",
-"a": "Ziad Yassin",
-"b": "#APP-2610014",
-"cls": "cell text-grey-900",
-"cb": "sub2"
-},
-{
-"k": "fc",
-"fc": "assigned",
-"ty": "single",
-"lab": "Edit Assigned to",
-"v": "Ahmad Al-Mashaikh",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "pill",
-"t": "3",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
-"ico": "building"
-},
-{
-"k": "flags",
-"names": [
-"France"
-],
-"more": ""
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Intermediate",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "screen",
-"ty": "date",
-"lab": "Edit Screening Interviews",
-"v": "14 Dec 2026 · 11:30 AM",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "appt",
-"t": "16 June 2026",
-"color": "rgb(150, 140, 170)",
-"tip": "No Show"
-},
-{
-"k": "fc",
-"fc": "labels",
-"ty": "multi",
-"lab": "Edit Labels",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "acts",
-"a": [
-"Edit",
-"Delete",
-"View"
-],
-"act": [
-"rowEdit",
-"rowDel",
-"openPart"
-]
-}
-]
-},
-{
-"id": "ST42",
-"cls": "",
-"cells": [
-{
-"k": "two",
-"a": "Farah Rizk",
-"b": "#APP-2609999",
-"cls": "cell text-grey-900",
-"cb": "sub2"
+"k": "txt",
+"t": "—",
+"cls": "cell"
 },
 {
 "k": "fc",
@@ -1279,164 +358,66 @@
 "copy": false
 },
 {
-"k": "pill",
-"t": "1",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
-"ico": "building"
+"k": "raw",
+"t": "Waiting review",
+"html": "<button type=\"button\" class=\"text-left rounded-md -mx-1 px-1 hover:bg-primary-50\" data-act=\"saSsGo\" data-id=\"SS400\"><div class=\"flex flex-col items-start justify-center gap-0.5 min-w-0\"><span class=\"inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap\" style=\"color:#FF5A1F\"><span class=\"w-2 h-2 rounded-full shrink-0\" style=\"background:#FF5A1F\" aria-hidden=\"true\"></span>Waiting re"
 },
 {
-"k": "flags",
-"names": [
-"Hungary"
-],
-"more": ""
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Advanced",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "screen",
-"ty": "date",
-"lab": "Edit Screening Interviews",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "appt",
-"t": "16 June 2026",
-"color": "rgb(224, 36, 36)",
-"tip": "Declined Schedule"
-},
-{
-"k": "fc",
-"fc": "labels",
-"ty": "multi",
-"lab": "Edit Labels",
-"v": "Docs missing",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "acts",
-"a": [
-"Edit",
-"Delete",
-"View"
-],
-"act": [
-"rowEdit",
-"rowDel",
-"openPart"
-]
+"k": "raw",
+"t": "Review",
+"html": "<span class=\"flex items-center gap-1.5\" style=\"width:138px\"><button class=\"btn !bg-primary-100 !text-primary-1000 !border-primary-100 hover:!bg-primary-200 !h-9 px-3 text-sm flex-1 min-w-0 justify-center\" data-act=\"saStep\" data-id=\"SS400\"><span class=\"truncate\">Review</span></button><button class=\"iconbtn !w-9 !h-9 !rounded-lg shrink-0\" data-act=\"uaMenu\" data-id=\"SS400\" aria-label=\"More actions\" a"
 }
 ]
 },
 {
-"id": "ST45",
+"id": "SS401",
 "cls": "",
 "cells": [
 {
 "k": "two",
-"a": "Ali Saleh",
-"b": "#APP-2609990",
+"a": "Rana Said",
+"b": "Priority 2 of 3",
 "cls": "cell text-grey-900",
 "cb": "sub2"
 },
-{
-"k": "fc",
-"fc": "assigned",
-"ty": "single",
-"lab": "Edit Assigned to",
-"v": "SM Saad Mohamed",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "pill",
-"t": "1",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
-"ico": "building"
-},
-{
-"k": "flags",
-"names": [
-"France"
-],
-"more": ""
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Intermediate",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "screen",
-"ty": "date",
-"lab": "Edit Screening Interviews",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "appt",
-"t": "16 June 2026",
-"color": "rgb(14, 159, 110)",
-"tip": "Confirmed Schedule"
-},
-{
-"k": "fc",
-"fc": "labels",
-"ty": "multi",
-"lab": "Edit Labels",
-"v": "Urgent",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "acts",
-"a": [
-"Edit",
-"Delete",
-"View"
-],
-"act": [
-"rowEdit",
-"rowDel",
-"openPart"
-]
-}
-]
-},
-{
-"id": "ST50",
-"cls": "",
-"cells": [
 {
 "k": "two",
-"a": "Yara Lotfy",
-"b": "#APP-2609975",
+"a": "BSc Computer Science",
+"b": "University of Hamburg · Germany · Bachelor",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Oct 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "12 Jan 2027",
+"b": "Application deadline",
 "cls": "cell text-grey-900",
 "cb": "sub2"
+},
+{
+"k": "txt",
+"t": "€25,907",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "€110",
+"html": "<div class=\"leading-tight\"><span class=\"cell\">€110</span></div>"
+},
+{
+"k": "txt",
+"t": "ApplyBoard",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "—",
+"cls": "cell"
 },
 {
 "k": "fc",
@@ -1449,249 +430,66 @@
 "copy": false
 },
 {
-"k": "pill",
-"t": "2",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
-"ico": "building"
+"k": "raw",
+"t": "Waiting review",
+"html": "<button type=\"button\" class=\"text-left rounded-md -mx-1 px-1 hover:bg-primary-50\" data-act=\"saSsGo\" data-id=\"SS401\"><div class=\"flex flex-col items-start justify-center gap-0.5 min-w-0\"><span class=\"inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap\" style=\"color:#FF5A1F\"><span class=\"w-2 h-2 rounded-full shrink-0\" style=\"background:#FF5A1F\" aria-hidden=\"true\"></span>Waiting re"
 },
 {
-"k": "flags",
-"names": [
-"Hungary"
-],
-"more": ""
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Advanced",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "screen",
-"ty": "date",
-"lab": "Edit Screening Interviews",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "appt",
-"t": "16 June 2026",
-"color": "rgb(194, 120, 3)",
-"tip": "Pending Schedule"
-},
-{
-"k": "fc",
-"fc": "labels",
-"ty": "multi",
-"lab": "Edit Labels",
-"v": "Returning",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "acts",
-"a": [
-"Edit",
-"Delete",
-"View"
-],
-"act": [
-"rowEdit",
-"rowDel",
-"openPart"
-]
+"k": "raw",
+"t": "Review",
+"html": "<span class=\"flex items-center gap-1.5\" style=\"width:138px\"><button class=\"btn !bg-primary-100 !text-primary-1000 !border-primary-100 hover:!bg-primary-200 !h-9 px-3 text-sm flex-1 min-w-0 justify-center\" data-act=\"saStep\" data-id=\"SS401\"><span class=\"truncate\">Review</span></button><button class=\"iconbtn !w-9 !h-9 !rounded-lg shrink-0\" data-act=\"uaMenu\" data-id=\"SS401\" aria-label=\"More actions\" a"
 }
 ]
 },
 {
-"id": "ST53",
+"id": "SS402",
 "cls": "",
 "cells": [
 {
 "k": "two",
-"a": "Amr Mansour",
-"b": "#APP-2609966",
+"a": "Rana Said",
+"b": "Priority 3 of 3",
 "cls": "cell text-grey-900",
 "cb": "sub2"
 },
-{
-"k": "fc",
-"fc": "assigned",
-"ty": "single",
-"lab": "Edit Assigned to",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "pill",
-"t": "2",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
-"ico": "building"
-},
-{
-"k": "flags",
-"names": [
-"France"
-],
-"more": ""
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Intermediate",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "screen",
-"ty": "date",
-"lab": "Edit Screening Interviews",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "appt",
-"t": "16 June 2026",
-"color": "rgb(150, 140, 170)",
-"tip": "No Show"
-},
-{
-"k": "fc",
-"fc": "labels",
-"ty": "multi",
-"lab": "Edit Labels",
-"v": "VIP",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "acts",
-"a": [
-"Edit",
-"Delete",
-"View"
-],
-"act": [
-"rowEdit",
-"rowDel",
-"openPart"
-]
-}
-]
-},
-{
-"id": "ST55",
-"cls": "",
-"cells": [
 {
 "k": "two",
-"a": "Mazen Helmy",
-"b": "#APP-2609960",
+"a": "MBA",
+"b": "University of Mannheim · Germany · Master",
 "cls": "cell text-grey-900",
-"cb": "sub2"
+"cb": "sub2 truncate"
 },
 {
-"k": "fc",
-"fc": "assigned",
-"ty": "single",
-"lab": "Edit Assigned to",
-"v": "EM Ehab Mutaweaa",
-"tags": [],
-"pcls": "",
-"copy": false
+"k": "txt",
+"t": "Sep 2027",
+"cls": "cell"
 },
-{
-"k": "pill",
-"t": "1",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
-"ico": "building"
-},
-{
-"k": "flags",
-"names": [
-"Spain"
-],
-"more": ""
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "screen",
-"ty": "date",
-"lab": "Edit Screening Interviews",
-"v": "14 Dec 2026 · 3:30 PM",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "appt",
-"t": "16 June 2026",
-"color": "rgb(14, 159, 110)",
-"tip": "Confirmed Schedule"
-},
-{
-"k": "fc",
-"fc": "labels",
-"ty": "multi",
-"lab": "Edit Labels",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "acts",
-"a": [
-"Edit",
-"Delete",
-"View"
-],
-"act": [
-"rowEdit",
-"rowDel",
-"openPart"
-]
-}
-]
-},
-{
-"id": "ST58",
-"cls": "",
-"cells": [
 {
 "k": "two",
-"a": "Noha Ramadan",
-"b": "#APP-2609951",
+"a": "13 Jan 2027",
+"b": "Application deadline",
 "cls": "cell text-grey-900",
 "cb": "sub2"
+},
+{
+"k": "txt",
+"t": "€26,640",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "€50",
+"html": "<div class=\"leading-tight\"><span class=\"cell\">€50</span></div>"
+},
+{
+"k": "txt",
+"t": "Edvoy",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "—",
+"cls": "cell"
 },
 {
 "k": "fc",
@@ -1704,79 +502,138 @@
 "copy": false
 },
 {
-"k": "pill",
-"t": "3",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
-"ico": "building"
+"k": "raw",
+"t": "Waiting review",
+"html": "<button type=\"button\" class=\"text-left rounded-md -mx-1 px-1 hover:bg-primary-50\" data-act=\"saSsGo\" data-id=\"SS402\"><div class=\"flex flex-col items-start justify-center gap-0.5 min-w-0\"><span class=\"inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap\" style=\"color:#FF5A1F\"><span class=\"w-2 h-2 rounded-full shrink-0\" style=\"background:#FF5A1F\" aria-hidden=\"true\"></span>Waiting re"
 },
 {
-"k": "flags",
-"names": [
-"Hungary"
-],
-"more": ""
+"k": "raw",
+"t": "Review",
+"html": "<span class=\"flex items-center gap-1.5\" style=\"width:138px\"><button class=\"btn !bg-primary-100 !text-primary-1000 !border-primary-100 hover:!bg-primary-200 !h-9 px-3 text-sm flex-1 min-w-0 justify-center\" data-act=\"saStep\" data-id=\"SS402\"><span class=\"truncate\">Review</span></button><button class=\"iconbtn !w-9 !h-9 !rounded-lg shrink-0\" data-act=\"uaMenu\" data-id=\"SS402\" aria-label=\"More actions\" a"
+}
+]
+},
+{
+"id": "SS640",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Karim Khaled",
+"b": "Priority 1 of 3",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "MSc Mechanical Engineering",
+"b": "University of Cologne · Germany · Master",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Feb 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "30 Dec 2026",
+"b": "Application deadline · in 1d",
+"cls": "cell text-secondary-1100 font-medium",
+"cb": "sub2"
+},
+{
+"k": "txt",
+"t": "€16,358",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "No fee",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Direct",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "—",
+"cls": "cell"
 },
 {
 "k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Advanced",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "screen",
-"ty": "date",
-"lab": "Edit Screening Interviews",
-"v": "5 Dec 2026 · 1:00 PM",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "appt",
-"t": "16 June 2026",
-"color": "rgb(194, 120, 3)",
-"tip": "Pending Schedule"
-},
-{
-"k": "fc",
-"fc": "labels",
-"ty": "multi",
-"lab": "Edit Labels",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
 "v": "",
 "tags": [],
 "pcls": "",
 "copy": false
 },
 {
-"k": "acts",
-"a": [
-"Edit",
-"Delete",
-"View"
-],
-"act": [
-"rowEdit",
-"rowDel",
-"openPart"
-]
+"k": "raw",
+"t": "Waiting review",
+"html": "<button type=\"button\" class=\"text-left rounded-md -mx-1 px-1 hover:bg-primary-50\" data-act=\"saSsGo\" data-id=\"SS640\"><div class=\"flex flex-col items-start justify-center gap-0.5 min-w-0\"><span class=\"inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap\" style=\"color:#FF5A1F\"><span class=\"w-2 h-2 rounded-full shrink-0\" style=\"background:#FF5A1F\" aria-hidden=\"true\"></span>Waiting re"
+},
+{
+"k": "raw",
+"t": "Review",
+"html": "<span class=\"flex items-center gap-1.5\" style=\"width:138px\"><button class=\"btn !bg-primary-100 !text-primary-1000 !border-primary-100 hover:!bg-primary-200 !h-9 px-3 text-sm flex-1 min-w-0 justify-center\" data-act=\"saStep\" data-id=\"SS640\"><span class=\"truncate\">Review</span></button><button class=\"iconbtn !w-9 !h-9 !rounded-lg shrink-0\" data-act=\"uaMenu\" data-id=\"SS640\" aria-label=\"More actions\" a"
 }
 ]
 },
 {
-"id": "ST63",
+"id": "SS641",
 "cls": "",
 "cells": [
 {
 "k": "two",
-"a": "Mariam Shawky",
-"b": "#APP-2609936",
+"a": "Karim Khaled",
+"b": "Priority 2 of 3",
 "cls": "cell text-grey-900",
 "cb": "sub2"
+},
+{
+"k": "two",
+"a": "BSc Computer Science",
+"b": "University of Freiburg · Germany · Bachelor",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Oct 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "31 Dec 2026",
+"b": "Application deadline · in 2d",
+"cls": "cell text-secondary-1100 font-medium",
+"cb": "sub2"
+},
+{
+"k": "txt",
+"t": "€17,091",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "€110",
+"html": "<div class=\"leading-tight\"><span class=\"cell\">€110</span></div>"
+},
+{
+"k": "txt",
+"t": "ApplyBoard",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "—",
+"cls": "cell"
 },
 {
 "k": "fc",
@@ -1789,79 +646,138 @@
 "copy": false
 },
 {
-"k": "pill",
-"t": "2",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
-"ico": "building"
+"k": "raw",
+"t": "Waiting review",
+"html": "<button type=\"button\" class=\"text-left rounded-md -mx-1 px-1 hover:bg-primary-50\" data-act=\"saSsGo\" data-id=\"SS641\"><div class=\"flex flex-col items-start justify-center gap-0.5 min-w-0\"><span class=\"inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap\" style=\"color:#FF5A1F\"><span class=\"w-2 h-2 rounded-full shrink-0\" style=\"background:#FF5A1F\" aria-hidden=\"true\"></span>Waiting re"
 },
 {
-"k": "flags",
-"names": [
-"Spain"
-],
-"more": ""
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "screen",
-"ty": "date",
-"lab": "Edit Screening Interviews",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "appt",
-"t": "16 June 2026",
-"color": "rgb(150, 140, 170)",
-"tip": "No Show"
-},
-{
-"k": "fc",
-"fc": "labels",
-"ty": "multi",
-"lab": "Edit Labels",
-"v": "Urgent",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "acts",
-"a": [
-"Edit",
-"Delete",
-"View"
-],
-"act": [
-"rowEdit",
-"rowDel",
-"openPart"
-]
+"k": "raw",
+"t": "Review",
+"html": "<span class=\"flex items-center gap-1.5\" style=\"width:138px\"><button class=\"btn !bg-primary-100 !text-primary-1000 !border-primary-100 hover:!bg-primary-200 !h-9 px-3 text-sm flex-1 min-w-0 justify-center\" data-act=\"saStep\" data-id=\"SS641\"><span class=\"truncate\">Review</span></button><button class=\"iconbtn !w-9 !h-9 !rounded-lg shrink-0\" data-act=\"uaMenu\" data-id=\"SS641\" aria-label=\"More actions\" a"
 }
 ]
 },
 {
-"id": "ST66",
+"id": "SS642",
 "cls": "",
 "cells": [
 {
 "k": "two",
-"a": "Hana Gaber",
-"b": "#APP-2609927",
+"a": "Karim Khaled",
+"b": "Priority 3 of 3",
 "cls": "cell text-grey-900",
 "cb": "sub2"
+},
+{
+"k": "two",
+"a": "MBA",
+"b": "Technische Universität Berlin · Germany · Master",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Sep 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "1 Jan 2027",
+"b": "Application deadline · in 3d",
+"cls": "cell text-secondary-1100 font-medium",
+"cb": "sub2"
+},
+{
+"k": "txt",
+"t": "€17,824",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "€50",
+"html": "<div class=\"leading-tight\"><span class=\"cell\">€50</span></div>"
+},
+{
+"k": "txt",
+"t": "Edvoy",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "—",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "raw",
+"t": "Waiting review",
+"html": "<button type=\"button\" class=\"text-left rounded-md -mx-1 px-1 hover:bg-primary-50\" data-act=\"saSsGo\" data-id=\"SS642\"><div class=\"flex flex-col items-start justify-center gap-0.5 min-w-0\"><span class=\"inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap\" style=\"color:#FF5A1F\"><span class=\"w-2 h-2 rounded-full shrink-0\" style=\"background:#FF5A1F\" aria-hidden=\"true\"></span>Waiting re"
+},
+{
+"k": "raw",
+"t": "Review",
+"html": "<span class=\"flex items-center gap-1.5\" style=\"width:138px\"><button class=\"btn !bg-primary-100 !text-primary-1000 !border-primary-100 hover:!bg-primary-200 !h-9 px-3 text-sm flex-1 min-w-0 justify-center\" data-act=\"saStep\" data-id=\"SS642\"><span class=\"truncate\">Review</span></button><button class=\"iconbtn !w-9 !h-9 !rounded-lg shrink-0\" data-act=\"uaMenu\" data-id=\"SS642\" aria-label=\"More actions\" a"
+}
+]
+},
+{
+"id": "SS880",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Noha Fouad",
+"b": "Priority 1 of 3",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "MSc Mechanical Engineering",
+"b": "University of Göttingen · Germany · Master",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Feb 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "16 Feb 2027",
+"b": "Application deadline",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "txt",
+"t": "€29,542",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "No fee",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Direct",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "—",
+"cls": "cell"
 },
 {
 "k": "fc",
@@ -1874,164 +790,66 @@
 "copy": false
 },
 {
-"k": "pill",
-"t": "1",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
-"ico": "building"
+"k": "raw",
+"t": "Waiting review",
+"html": "<button type=\"button\" class=\"text-left rounded-md -mx-1 px-1 hover:bg-primary-50\" data-act=\"saSsGo\" data-id=\"SS880\"><div class=\"flex flex-col items-start justify-center gap-0.5 min-w-0\"><span class=\"inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap\" style=\"color:#FF5A1F\"><span class=\"w-2 h-2 rounded-full shrink-0\" style=\"background:#FF5A1F\" aria-hidden=\"true\"></span>Waiting re"
 },
 {
-"k": "flags",
-"names": [
-"Hungary"
-],
-"more": ""
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Advanced",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "screen",
-"ty": "date",
-"lab": "Edit Screening Interviews",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "appt",
-"t": "16 June 2026",
-"color": "rgb(224, 36, 36)",
-"tip": "Declined Schedule"
-},
-{
-"k": "fc",
-"fc": "labels",
-"ty": "multi",
-"lab": "Edit Labels",
-"v": "Docs missing",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "acts",
-"a": [
-"Edit",
-"Delete",
-"View"
-],
-"act": [
-"rowEdit",
-"rowDel",
-"openPart"
-]
+"k": "raw",
+"t": "Review",
+"html": "<span class=\"flex items-center gap-1.5\" style=\"width:138px\"><button class=\"btn !bg-primary-100 !text-primary-1000 !border-primary-100 hover:!bg-primary-200 !h-9 px-3 text-sm flex-1 min-w-0 justify-center\" data-act=\"saStep\" data-id=\"SS880\"><span class=\"truncate\">Review</span></button><button class=\"iconbtn !w-9 !h-9 !rounded-lg shrink-0\" data-act=\"uaMenu\" data-id=\"SS880\" aria-label=\"More actions\" a"
 }
 ]
 },
 {
-"id": "ST68",
+"id": "SS881",
 "cls": "",
 "cells": [
 {
 "k": "two",
-"a": "Salma Ashraf",
-"b": "#APP-2609921",
+"a": "Noha Fouad",
+"b": "Priority 2 of 3",
 "cls": "cell text-grey-900",
 "cb": "sub2"
 },
-{
-"k": "fc",
-"fc": "assigned",
-"ty": "single",
-"lab": "Edit Assigned to",
-"v": "AA Aya Alaa",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "pill",
-"t": "3",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
-"ico": "building"
-},
-{
-"k": "flags",
-"names": [
-"Netherlands"
-],
-"more": ""
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Beginner",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "screen",
-"ty": "date",
-"lab": "Edit Screening Interviews",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "appt",
-"t": "16 June 2026",
-"color": "rgb(194, 120, 3)",
-"tip": "Pending Schedule"
-},
-{
-"k": "fc",
-"fc": "labels",
-"ty": "multi",
-"lab": "Edit Labels",
-"v": "VIP",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "acts",
-"a": [
-"Edit",
-"Delete",
-"View"
-],
-"act": [
-"rowEdit",
-"rowDel",
-"openPart"
-]
-}
-]
-},
-{
-"id": "ST71",
-"cls": "",
-"cells": [
 {
 "k": "two",
-"a": "Tamer Hamdy",
-"b": "#APP-2609912",
+"a": "BSc Computer Science",
+"b": "Karlsruhe Institute of Technology · Germany · Bachelor",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Oct 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "17 Feb 2027",
+"b": "Application deadline",
 "cls": "cell text-grey-900",
 "cb": "sub2"
+},
+{
+"k": "txt",
+"t": "€30,275",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "€110",
+"html": "<div class=\"leading-tight\"><span class=\"cell\">€110</span></div>"
+},
+{
+"k": "txt",
+"t": "ApplyBoard",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "—",
+"cls": "cell"
 },
 {
 "k": "fc",
@@ -2044,79 +862,210 @@
 "copy": false
 },
 {
-"k": "pill",
-"t": "3",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
-"ico": "building"
+"k": "raw",
+"t": "Waiting review",
+"html": "<button type=\"button\" class=\"text-left rounded-md -mx-1 px-1 hover:bg-primary-50\" data-act=\"saSsGo\" data-id=\"SS881\"><div class=\"flex flex-col items-start justify-center gap-0.5 min-w-0\"><span class=\"inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap\" style=\"color:#FF5A1F\"><span class=\"w-2 h-2 rounded-full shrink-0\" style=\"background:#FF5A1F\" aria-hidden=\"true\"></span>Waiting re"
 },
 {
-"k": "flags",
-"names": [
-"Spain"
-],
-"more": ""
-},
-{
-"k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "screen",
-"ty": "date",
-"lab": "Edit Screening Interviews",
-"v": "",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "appt",
-"t": "16 June 2026",
-"color": "rgb(14, 159, 110)",
-"tip": "Confirmed Schedule"
-},
-{
-"k": "fc",
-"fc": "labels",
-"ty": "multi",
-"lab": "Edit Labels",
-"v": "VIP",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "acts",
-"a": [
-"Edit",
-"Delete",
-"View"
-],
-"act": [
-"rowEdit",
-"rowDel",
-"openPart"
-]
+"k": "raw",
+"t": "Review",
+"html": "<span class=\"flex items-center gap-1.5\" style=\"width:138px\"><button class=\"btn !bg-primary-100 !text-primary-1000 !border-primary-100 hover:!bg-primary-200 !h-9 px-3 text-sm flex-1 min-w-0 justify-center\" data-act=\"saStep\" data-id=\"SS881\"><span class=\"truncate\">Review</span></button><button class=\"iconbtn !w-9 !h-9 !rounded-lg shrink-0\" data-act=\"uaMenu\" data-id=\"SS881\" aria-label=\"More actions\" a"
 }
 ]
 },
 {
-"id": "ST73",
+"id": "SS882",
 "cls": "",
 "cells": [
 {
 "k": "two",
-"a": "Mostafa Fathy",
-"b": "#APP-2609906",
+"a": "Noha Fouad",
+"b": "Priority 3 of 3",
 "cls": "cell text-grey-900",
 "cb": "sub2"
+},
+{
+"k": "two",
+"a": "MBA",
+"b": "University of Stuttgart · Germany · Master",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Sep 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "18 Feb 2027",
+"b": "Application deadline",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "txt",
+"t": "€31,008",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "€50",
+"html": "<div class=\"leading-tight\"><span class=\"cell\">€50</span></div>"
+},
+{
+"k": "txt",
+"t": "Edvoy",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "—",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "raw",
+"t": "Waiting review",
+"html": "<button type=\"button\" class=\"text-left rounded-md -mx-1 px-1 hover:bg-primary-50\" data-act=\"saSsGo\" data-id=\"SS882\"><div class=\"flex flex-col items-start justify-center gap-0.5 min-w-0\"><span class=\"inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap\" style=\"color:#FF5A1F\"><span class=\"w-2 h-2 rounded-full shrink-0\" style=\"background:#FF5A1F\" aria-hidden=\"true\"></span>Waiting re"
+},
+{
+"k": "raw",
+"t": "Review",
+"html": "<span class=\"flex items-center gap-1.5\" style=\"width:138px\"><button class=\"btn !bg-primary-100 !text-primary-1000 !border-primary-100 hover:!bg-primary-200 !h-9 px-3 text-sm flex-1 min-w-0 justify-center\" data-act=\"saStep\" data-id=\"SS882\"><span class=\"truncate\">Review</span></button><button class=\"iconbtn !w-9 !h-9 !rounded-lg shrink-0\" data-act=\"uaMenu\" data-id=\"SS882\" aria-label=\"More actions\" a"
+}
+]
+},
+{
+"id": "SS1120",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Dina Mostafa",
+"b": "Priority 1 of 3",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "MSc Mechanical Engineering",
+"b": "LMU Munich · Germany · Master",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Feb 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "4 Feb 2027",
+"b": "Application deadline",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "txt",
+"t": "€20,726",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "No fee",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Direct",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "—",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "Ahmad Al-Mashaikh",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "raw",
+"t": "Waiting review",
+"html": "<button type=\"button\" class=\"text-left rounded-md -mx-1 px-1 hover:bg-primary-50\" data-act=\"saSsGo\" data-id=\"SS1120\"><div class=\"flex flex-col items-start justify-center gap-0.5 min-w-0\"><span class=\"inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap\" style=\"color:#FF5A1F\"><span class=\"w-2 h-2 rounded-full shrink-0\" style=\"background:#FF5A1F\" aria-hidden=\"true\"></span>Waiting r"
+},
+{
+"k": "raw",
+"t": "Review",
+"html": "<span class=\"flex items-center gap-1.5\" style=\"width:138px\"><button class=\"btn !bg-primary-100 !text-primary-1000 !border-primary-100 hover:!bg-primary-200 !h-9 px-3 text-sm flex-1 min-w-0 justify-center\" data-act=\"saStep\" data-id=\"SS1120\"><span class=\"truncate\">Review</span></button><button class=\"iconbtn !w-9 !h-9 !rounded-lg shrink-0\" data-act=\"uaMenu\" data-id=\"SS1120\" aria-label=\"More actions\""
+}
+]
+},
+{
+"id": "SS1121",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Dina Mostafa",
+"b": "Priority 2 of 3",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "BSc Computer Science",
+"b": "TU Dresden · Germany · Bachelor",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Oct 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "5 Feb 2027",
+"b": "Application deadline",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "txt",
+"t": "€21,459",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "€110",
+"html": "<div class=\"leading-tight\"><span class=\"cell\">€110</span></div>"
+},
+{
+"k": "txt",
+"t": "ApplyBoard",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "—",
+"cls": "cell"
 },
 {
 "k": "fc",
@@ -2129,95 +1078,867 @@
 "copy": false
 },
 {
-"k": "pill",
-"t": "1",
-"cls": "pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000 hover:bg-primary-200",
-"ico": "building"
+"k": "raw",
+"t": "Waiting review",
+"html": "<button type=\"button\" class=\"text-left rounded-md -mx-1 px-1 hover:bg-primary-50\" data-act=\"saSsGo\" data-id=\"SS1121\"><div class=\"flex flex-col items-start justify-center gap-0.5 min-w-0\"><span class=\"inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap\" style=\"color:#FF5A1F\"><span class=\"w-2 h-2 rounded-full shrink-0\" style=\"background:#FF5A1F\" aria-hidden=\"true\"></span>Waiting r"
 },
 {
-"k": "flags",
-"names": [
-"United Kingdom"
-],
-"more": ""
+"k": "raw",
+"t": "Review",
+"html": "<span class=\"flex items-center gap-1.5\" style=\"width:138px\"><button class=\"btn !bg-primary-100 !text-primary-1000 !border-primary-100 hover:!bg-primary-200 !h-9 px-3 text-sm flex-1 min-w-0 justify-center\" data-act=\"saStep\" data-id=\"SS1121\"><span class=\"truncate\">Review</span></button><button class=\"iconbtn !w-9 !h-9 !rounded-lg shrink-0\" data-act=\"uaMenu\" data-id=\"SS1121\" aria-label=\"More actions\""
+}
+]
+},
+{
+"id": "SS1122",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Dina Mostafa",
+"b": "Priority 3 of 3",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "MBA",
+"b": "Munich University of Applied Sciences · Germany · Master",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Sep 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "6 Feb 2027",
+"b": "Application deadline",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "txt",
+"t": "€22,192",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "€50",
+"html": "<div class=\"leading-tight\"><span class=\"cell\">€50</span></div>"
+},
+{
+"k": "txt",
+"t": "Edvoy",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "—",
+"cls": "cell"
 },
 {
 "k": "fc",
-"fc": "eng",
-"ty": "dd",
-"lab": "Edit English Level",
-"v": "Intermediate",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "fc",
-"fc": "screen",
-"ty": "date",
-"lab": "Edit Screening Interviews",
-"v": "14 Dec 2026 · 11:30 AM",
-"tags": [],
-"pcls": "",
-"copy": false
-},
-{
-"k": "appt",
-"t": "16 June 2026",
-"color": "rgb(150, 140, 170)",
-"tip": "No Show"
-},
-{
-"k": "fc",
-"fc": "labels",
-"ty": "multi",
-"lab": "Edit Labels",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
 "v": "",
 "tags": [],
 "pcls": "",
 "copy": false
 },
 {
-"k": "acts",
-"a": [
-"Edit",
-"Delete",
-"View"
-],
-"act": [
-"rowEdit",
-"rowDel",
-"openPart"
+"k": "raw",
+"t": "Waiting review",
+"html": "<button type=\"button\" class=\"text-left rounded-md -mx-1 px-1 hover:bg-primary-50\" data-act=\"saSsGo\" data-id=\"SS1122\"><div class=\"flex flex-col items-start justify-center gap-0.5 min-w-0\"><span class=\"inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap\" style=\"color:#FF5A1F\"><span class=\"w-2 h-2 rounded-full shrink-0\" style=\"background:#FF5A1F\" aria-hidden=\"true\"></span>Waiting r"
+},
+{
+"k": "raw",
+"t": "Review",
+"html": "<span class=\"flex items-center gap-1.5\" style=\"width:138px\"><button class=\"btn !bg-primary-100 !text-primary-1000 !border-primary-100 hover:!bg-primary-200 !h-9 px-3 text-sm flex-1 min-w-0 justify-center\" data-act=\"saStep\" data-id=\"SS1122\"><span class=\"truncate\">Review</span></button><button class=\"iconbtn !w-9 !h-9 !rounded-lg shrink-0\" data-act=\"uaMenu\" data-id=\"SS1122\" aria-label=\"More actions\""
+}
 ]
+},
+{
+"id": "SS1360",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Malak Helmy",
+"b": "Priority 1 of 3",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "MSc Mechanical Engineering",
+"b": "University of Bonn · Germany · Master",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Feb 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "23 Jan 2027",
+"b": "Application deadline",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "txt",
+"t": "€33,910",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "No fee",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Direct",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "—",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "raw",
+"t": "Waiting review",
+"html": "<button type=\"button\" class=\"text-left rounded-md -mx-1 px-1 hover:bg-primary-50\" data-act=\"saSsGo\" data-id=\"SS1360\"><div class=\"flex flex-col items-start justify-center gap-0.5 min-w-0\"><span class=\"inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap\" style=\"color:#FF5A1F\"><span class=\"w-2 h-2 rounded-full shrink-0\" style=\"background:#FF5A1F\" aria-hidden=\"true\"></span>Waiting r"
+},
+{
+"k": "raw",
+"t": "Review",
+"html": "<span class=\"flex items-center gap-1.5\" style=\"width:138px\"><button class=\"btn !bg-primary-100 !text-primary-1000 !border-primary-100 hover:!bg-primary-200 !h-9 px-3 text-sm flex-1 min-w-0 justify-center\" data-act=\"saStep\" data-id=\"SS1360\"><span class=\"truncate\">Review</span></button><button class=\"iconbtn !w-9 !h-9 !rounded-lg shrink-0\" data-act=\"uaMenu\" data-id=\"SS1360\" aria-label=\"More actions\""
+}
+]
+},
+{
+"id": "SS1361",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Malak Helmy",
+"b": "Priority 2 of 3",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "BSc Computer Science",
+"b": "Humboldt University of Berlin · Germany · Bachelor",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Oct 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "24 Jan 2027",
+"b": "Application deadline",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "txt",
+"t": "€12,643",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "€110",
+"html": "<div class=\"leading-tight\"><span class=\"cell\">€110</span></div>"
+},
+{
+"k": "txt",
+"t": "ApplyBoard",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "—",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "Ahmad Al-Mashaikh",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "raw",
+"t": "Waiting review",
+"html": "<button type=\"button\" class=\"text-left rounded-md -mx-1 px-1 hover:bg-primary-50\" data-act=\"saSsGo\" data-id=\"SS1361\"><div class=\"flex flex-col items-start justify-center gap-0.5 min-w-0\"><span class=\"inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap\" style=\"color:#FF5A1F\"><span class=\"w-2 h-2 rounded-full shrink-0\" style=\"background:#FF5A1F\" aria-hidden=\"true\"></span>Waiting r"
+},
+{
+"k": "raw",
+"t": "Review",
+"html": "<span class=\"flex items-center gap-1.5\" style=\"width:138px\"><button class=\"btn !bg-primary-100 !text-primary-1000 !border-primary-100 hover:!bg-primary-200 !h-9 px-3 text-sm flex-1 min-w-0 justify-center\" data-act=\"saStep\" data-id=\"SS1361\"><span class=\"truncate\">Review</span></button><button class=\"iconbtn !w-9 !h-9 !rounded-lg shrink-0\" data-act=\"uaMenu\" data-id=\"SS1361\" aria-label=\"More actions\""
+}
+]
+},
+{
+"id": "SS1362",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Malak Helmy",
+"b": "Priority 3 of 3",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "MBA",
+"b": "Freie Universität Berlin · Germany · Master",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Sep 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "25 Jan 2027",
+"b": "Application deadline",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "txt",
+"t": "€13,376",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "€50",
+"html": "<div class=\"leading-tight\"><span class=\"cell\">€50</span></div>"
+},
+{
+"k": "txt",
+"t": "Edvoy",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "—",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "SM Saad Mohamed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "raw",
+"t": "Waiting review",
+"html": "<button type=\"button\" class=\"text-left rounded-md -mx-1 px-1 hover:bg-primary-50\" data-act=\"saSsGo\" data-id=\"SS1362\"><div class=\"flex flex-col items-start justify-center gap-0.5 min-w-0\"><span class=\"inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap\" style=\"color:#FF5A1F\"><span class=\"w-2 h-2 rounded-full shrink-0\" style=\"background:#FF5A1F\" aria-hidden=\"true\"></span>Waiting r"
+},
+{
+"k": "raw",
+"t": "Review",
+"html": "<span class=\"flex items-center gap-1.5\" style=\"width:138px\"><button class=\"btn !bg-primary-100 !text-primary-1000 !border-primary-100 hover:!bg-primary-200 !h-9 px-3 text-sm flex-1 min-w-0 justify-center\" data-act=\"saStep\" data-id=\"SS1362\"><span class=\"truncate\">Review</span></button><button class=\"iconbtn !w-9 !h-9 !rounded-lg shrink-0\" data-act=\"uaMenu\" data-id=\"SS1362\" aria-label=\"More actions\""
+}
+]
+},
+{
+"id": "SS1600",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Rana Zaki",
+"b": "Priority 1 of 3",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "MSc Mechanical Engineering",
+"b": "Technical University of Munich · Germany · Master",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Feb 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "11 Jan 2027",
+"b": "Application deadline",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "txt",
+"t": "€25,094",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "No fee",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Direct",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "—",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "raw",
+"t": "Waiting review",
+"html": "<button type=\"button\" class=\"text-left rounded-md -mx-1 px-1 hover:bg-primary-50\" data-act=\"saSsGo\" data-id=\"SS1600\"><div class=\"flex flex-col items-start justify-center gap-0.5 min-w-0\"><span class=\"inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap\" style=\"color:#FF5A1F\"><span class=\"w-2 h-2 rounded-full shrink-0\" style=\"background:#FF5A1F\" aria-hidden=\"true\"></span>Waiting r"
+},
+{
+"k": "raw",
+"t": "Review",
+"html": "<span class=\"flex items-center gap-1.5\" style=\"width:138px\"><button class=\"btn !bg-primary-100 !text-primary-1000 !border-primary-100 hover:!bg-primary-200 !h-9 px-3 text-sm flex-1 min-w-0 justify-center\" data-act=\"saStep\" data-id=\"SS1600\"><span class=\"truncate\">Review</span></button><button class=\"iconbtn !w-9 !h-9 !rounded-lg shrink-0\" data-act=\"uaMenu\" data-id=\"SS1600\" aria-label=\"More actions\""
+}
+]
+},
+{
+"id": "SS1601",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Rana Zaki",
+"b": "Priority 2 of 3",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "BSc Computer Science",
+"b": "University of Hamburg · Germany · Bachelor",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Oct 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "12 Jan 2027",
+"b": "Application deadline",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "txt",
+"t": "€25,827",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "€110",
+"html": "<div class=\"leading-tight\"><span class=\"cell\">€110</span></div>"
+},
+{
+"k": "txt",
+"t": "ApplyBoard",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "—",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "raw",
+"t": "Waiting review",
+"html": "<button type=\"button\" class=\"text-left rounded-md -mx-1 px-1 hover:bg-primary-50\" data-act=\"saSsGo\" data-id=\"SS1601\"><div class=\"flex flex-col items-start justify-center gap-0.5 min-w-0\"><span class=\"inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap\" style=\"color:#FF5A1F\"><span class=\"w-2 h-2 rounded-full shrink-0\" style=\"background:#FF5A1F\" aria-hidden=\"true\"></span>Waiting r"
+},
+{
+"k": "raw",
+"t": "Review",
+"html": "<span class=\"flex items-center gap-1.5\" style=\"width:138px\"><button class=\"btn !bg-primary-100 !text-primary-1000 !border-primary-100 hover:!bg-primary-200 !h-9 px-3 text-sm flex-1 min-w-0 justify-center\" data-act=\"saStep\" data-id=\"SS1601\"><span class=\"truncate\">Review</span></button><button class=\"iconbtn !w-9 !h-9 !rounded-lg shrink-0\" data-act=\"uaMenu\" data-id=\"SS1601\" aria-label=\"More actions\""
+}
+]
+},
+{
+"id": "SS1602",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Rana Zaki",
+"b": "Priority 3 of 3",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "MBA",
+"b": "University of Mannheim · Germany · Master",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Sep 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "13 Jan 2027",
+"b": "Application deadline",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "txt",
+"t": "€26,560",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "€50",
+"html": "<div class=\"leading-tight\"><span class=\"cell\">€50</span></div>"
+},
+{
+"k": "txt",
+"t": "Edvoy",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "—",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "Ahmad Al-Mashaikh",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "raw",
+"t": "Waiting review",
+"html": "<button type=\"button\" class=\"text-left rounded-md -mx-1 px-1 hover:bg-primary-50\" data-act=\"saSsGo\" data-id=\"SS1602\"><div class=\"flex flex-col items-start justify-center gap-0.5 min-w-0\"><span class=\"inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap\" style=\"color:#FF5A1F\"><span class=\"w-2 h-2 rounded-full shrink-0\" style=\"background:#FF5A1F\" aria-hidden=\"true\"></span>Waiting r"
+},
+{
+"k": "raw",
+"t": "Review",
+"html": "<span class=\"flex items-center gap-1.5\" style=\"width:138px\"><button class=\"btn !bg-primary-100 !text-primary-1000 !border-primary-100 hover:!bg-primary-200 !h-9 px-3 text-sm flex-1 min-w-0 justify-center\" data-act=\"saStep\" data-id=\"SS1602\"><span class=\"truncate\">Review</span></button><button class=\"iconbtn !w-9 !h-9 !rounded-lg shrink-0\" data-act=\"uaMenu\" data-id=\"SS1602\" aria-label=\"More actions\""
+}
+]
+},
+{
+"id": "SS1840",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Karim Nabil",
+"b": "Priority 1 of 3",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "MSc Mechanical Engineering",
+"b": "University of Cologne · Germany · Master",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Feb 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "30 Dec 2026",
+"b": "Application deadline · in 1d",
+"cls": "cell text-secondary-1100 font-medium",
+"cb": "sub2"
+},
+{
+"k": "txt",
+"t": "€16,278",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "No fee",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Direct",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "—",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "raw",
+"t": "Waiting review",
+"html": "<button type=\"button\" class=\"text-left rounded-md -mx-1 px-1 hover:bg-primary-50\" data-act=\"saSsGo\" data-id=\"SS1840\"><div class=\"flex flex-col items-start justify-center gap-0.5 min-w-0\"><span class=\"inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap\" style=\"color:#FF5A1F\"><span class=\"w-2 h-2 rounded-full shrink-0\" style=\"background:#FF5A1F\" aria-hidden=\"true\"></span>Waiting r"
+},
+{
+"k": "raw",
+"t": "Review",
+"html": "<span class=\"flex items-center gap-1.5\" style=\"width:138px\"><button class=\"btn !bg-primary-100 !text-primary-1000 !border-primary-100 hover:!bg-primary-200 !h-9 px-3 text-sm flex-1 min-w-0 justify-center\" data-act=\"saStep\" data-id=\"SS1840\"><span class=\"truncate\">Review</span></button><button class=\"iconbtn !w-9 !h-9 !rounded-lg shrink-0\" data-act=\"uaMenu\" data-id=\"SS1840\" aria-label=\"More actions\""
+}
+]
+},
+{
+"id": "SS1841",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Karim Nabil",
+"b": "Priority 2 of 3",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "BSc Computer Science",
+"b": "University of Freiburg · Germany · Bachelor",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Oct 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "31 Dec 2026",
+"b": "Application deadline · in 2d",
+"cls": "cell text-secondary-1100 font-medium",
+"cb": "sub2"
+},
+{
+"k": "txt",
+"t": "€17,011",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "€110",
+"html": "<div class=\"leading-tight\"><span class=\"cell\">€110</span></div>"
+},
+{
+"k": "txt",
+"t": "ApplyBoard",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "—",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "MS Mohamed Saeed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "raw",
+"t": "Waiting review",
+"html": "<button type=\"button\" class=\"text-left rounded-md -mx-1 px-1 hover:bg-primary-50\" data-act=\"saSsGo\" data-id=\"SS1841\"><div class=\"flex flex-col items-start justify-center gap-0.5 min-w-0\"><span class=\"inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap\" style=\"color:#FF5A1F\"><span class=\"w-2 h-2 rounded-full shrink-0\" style=\"background:#FF5A1F\" aria-hidden=\"true\"></span>Waiting r"
+},
+{
+"k": "raw",
+"t": "Review",
+"html": "<span class=\"flex items-center gap-1.5\" style=\"width:138px\"><button class=\"btn !bg-primary-100 !text-primary-1000 !border-primary-100 hover:!bg-primary-200 !h-9 px-3 text-sm flex-1 min-w-0 justify-center\" data-act=\"saStep\" data-id=\"SS1841\"><span class=\"truncate\">Review</span></button><button class=\"iconbtn !w-9 !h-9 !rounded-lg shrink-0\" data-act=\"uaMenu\" data-id=\"SS1841\" aria-label=\"More actions\""
+}
+]
+},
+{
+"id": "SS1842",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Karim Nabil",
+"b": "Priority 3 of 3",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "MBA",
+"b": "Technische Universität Berlin · Germany · Master",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Sep 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "1 Jan 2027",
+"b": "Application deadline · in 3d",
+"cls": "cell text-secondary-1100 font-medium",
+"cb": "sub2"
+},
+{
+"k": "txt",
+"t": "€17,744",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "€50",
+"html": "<div class=\"leading-tight\"><span class=\"cell\">€50</span></div>"
+},
+{
+"k": "txt",
+"t": "Edvoy",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "—",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "raw",
+"t": "Waiting review",
+"html": "<button type=\"button\" class=\"text-left rounded-md -mx-1 px-1 hover:bg-primary-50\" data-act=\"saSsGo\" data-id=\"SS1842\"><div class=\"flex flex-col items-start justify-center gap-0.5 min-w-0\"><span class=\"inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap\" style=\"color:#FF5A1F\"><span class=\"w-2 h-2 rounded-full shrink-0\" style=\"background:#FF5A1F\" aria-hidden=\"true\"></span>Waiting r"
+},
+{
+"k": "raw",
+"t": "Review",
+"html": "<span class=\"flex items-center gap-1.5\" style=\"width:138px\"><button class=\"btn !bg-primary-100 !text-primary-1000 !border-primary-100 hover:!bg-primary-200 !h-9 px-3 text-sm flex-1 min-w-0 justify-center\" data-act=\"saStep\" data-id=\"SS1842\"><span class=\"truncate\">Review</span></button><button class=\"iconbtn !w-9 !h-9 !rounded-lg shrink-0\" data-act=\"uaMenu\" data-id=\"SS1842\" aria-label=\"More actions\""
+}
+]
+},
+{
+"id": "SS2080",
+"cls": "",
+"cells": [
+{
+"k": "two",
+"a": "Noha Sabry",
+"b": "Priority 1 of 3",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "two",
+"a": "MSc Mechanical Engineering",
+"b": "University of Göttingen · Germany · Master",
+"cls": "cell text-grey-900",
+"cb": "sub2 truncate"
+},
+{
+"k": "txt",
+"t": "Feb 2027",
+"cls": "cell"
+},
+{
+"k": "two",
+"a": "16 Feb 2027",
+"b": "Application deadline",
+"cls": "cell text-grey-900",
+"cb": "sub2"
+},
+{
+"k": "txt",
+"t": "€29,462",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "No fee",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Direct",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "—",
+"cls": "cell"
+},
+{
+"k": "fc",
+"fc": "assigned",
+"ty": "single",
+"lab": "Edit Assigned to",
+"v": "SM Saad Mohamed",
+"tags": [],
+"pcls": "",
+"copy": false
+},
+{
+"k": "raw",
+"t": "Waiting review",
+"html": "<button type=\"button\" class=\"text-left rounded-md -mx-1 px-1 hover:bg-primary-50\" data-act=\"saSsGo\" data-id=\"SS2080\"><div class=\"flex flex-col items-start justify-center gap-0.5 min-w-0\"><span class=\"inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap\" style=\"color:#FF5A1F\"><span class=\"w-2 h-2 rounded-full shrink-0\" style=\"background:#FF5A1F\" aria-hidden=\"true\"></span>Waiting r"
+},
+{
+"k": "raw",
+"t": "Review",
+"html": "<span class=\"flex items-center gap-1.5\" style=\"width:138px\"><button class=\"btn !bg-primary-100 !text-primary-1000 !border-primary-100 hover:!bg-primary-200 !h-9 px-3 text-sm flex-1 min-w-0 justify-center\" data-act=\"saStep\" data-id=\"SS2080\"><span class=\"truncate\">Review</span></button><button class=\"iconbtn !w-9 !h-9 !rounded-lg shrink-0\" data-act=\"uaMenu\" data-id=\"SS2080\" aria-label=\"More actions\""
 }
 ]
 }
 ],
-"pager": "Showing 1-25 of 827 25 per page Go to page 1 2 … 34",
+"pager": "Showing 1-25 of 150 25 per page Go to page 1 2 … 6",
 "btns": [],
 "tabs": [
 {
-"t": "Profile 827",
+"t": "All 300",
+"on": false
+},
+{
+"t": "Shortlist 150",
 "on": true
 },
 {
-"t": "Shortlist 547",
+"t": "Preparing 18",
 "on": false
 },
 {
-"t": "Applied 395",
+"t": "Uni Application 11",
 "on": false
 },
 {
-"t": "Offer 306",
+"t": "Initial Offer 21",
 "on": false
 },
 {
-"t": "Visa 227",
+"t": "Student Decision 31",
 "on": false
 },
 {
-"t": "Travel 186",
+"t": "Final Offer 7",
+"on": false
+},
+{
+"t": "Visa 5",
+"on": false
+},
+{
+"t": "Flight 6",
+"on": false
+},
+{
+"t": "Accommodation 0",
+"on": false
+},
+{
+"t": "Join 0",
+"on": false
+},
+{
+"t": "Commission 5",
+"on": false
+},
+{
+"t": "Completed 3",
+"on": false
+},
+{
+"t": "Exited 43 3",
 "on": false
 }
 ]

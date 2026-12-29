@@ -31,13 +31,6 @@
 "ico": "note-text"
 },
 {
-"label": "Note",
-"w": 170,
-"sort": true,
-"dot": "",
-"ico": "note-text"
-},
-{
 "label": "Products",
 "w": 170,
 "sort": true,
@@ -45,14 +38,21 @@
 "ico": "note-text"
 },
 {
-"label": "Amount ($)",
-"w": 172,
+"label": "Amount",
+"w": 170,
 "sort": true,
 "dot": "",
 "ico": "note-text"
 },
 {
 "label": "Method",
+"w": 170,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Status",
 "w": 170,
 "sort": true,
 "dot": "",
@@ -68,17 +68,17 @@
 ],
 "rows": [
 {
-"id": "np_PaymentInvoiceCustomerCreatedNoteProductsAmountM-0",
+"id": "np_PaymentInvoiceCustomerCreatedProductsAmountMetho-0",
 "cls": "",
 "cells": [
 {
 "k": "txt",
-"t": "#PY-26-1131",
+"t": "#PY-26-1385",
 "cls": "cell text-primary-1000 font-medium"
 },
 {
 "k": "txt",
-"t": "INV-26-0699",
+"t": "INV-26-0881",
 "cls": "cell"
 },
 {
@@ -90,321 +90,1445 @@
 },
 {
 "k": "txt",
-"t": "25 Nov 2026",
+"t": "24 Dec 2026",
 "cls": "cell"
 },
 {
 "k": "txt",
-"t": "Bank transfer, first installment",
+"t": "Travel in Turkey",
 "cls": "cell"
+},
+{
+"k": "raw",
+"t": "$778.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">$778.00</span></div>"
 },
 {
 "k": "txt",
-"t": "Summer Work & Travel 2027",
+"t": "Cash",
 "cls": "cell"
 },
 {
-"k": "num",
-"t": "700.00"
-},
-{
-"k": "txt",
-"t": "Bank Transfer",
-"cls": "cell"
+"k": "raw",
+"t": "—",
+"html": "<div class=\"leading-tight\"><span class=\"text-grey-500\">—</span></div>"
 },
 {
 "k": "acts",
 "a": [
-"eye"
+"View",
+"More actions for #PY-26-1385"
 ],
 "act": [
-"toast"
+"toast",
+"refPayMenu"
 ]
 }
 ]
 },
 {
-"id": "np_PaymentInvoiceCustomerCreatedNoteProductsAmountM-1",
+"id": "np_PaymentInvoiceCustomerCreatedProductsAmountMetho-1",
 "cls": "",
 "cells": [
 {
 "k": "txt",
-"t": "#PY-26-1130",
+"t": "#PY-26-1500",
 "cls": "cell text-primary-1000 font-medium"
 },
 {
 "k": "txt",
-"t": "INV-26-0698",
+"t": "INV-26-0944",
 "cls": "cell"
 },
 {
 "k": "who",
-"name": "Lina Fathy",
+"name": "Tamer Fouad",
 "sub": "",
 "w": "32px",
 "tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
 },
 {
 "k": "txt",
-"t": "24 Nov 2026",
+"t": "23 Dec 2026",
 "cls": "cell"
 },
 {
 "k": "txt",
-"t": "Bank transfer, first installment",
+"t": "WT USA",
 "cls": "cell"
+},
+{
+"k": "raw",
+"t": "$778.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">$778.00</span></div>"
 },
 {
 "k": "txt",
-"t": "Camp Counselor 2027",
+"t": "Bank transfer",
 "cls": "cell"
 },
 {
-"k": "num",
-"t": "800.00"
-},
-{
-"k": "txt",
-"t": "Bank Transfer",
-"cls": "cell"
+"k": "raw",
+"t": "—",
+"html": "<div class=\"leading-tight\"><span class=\"text-grey-500\">—</span></div>"
 },
 {
 "k": "acts",
 "a": [
-"eye"
+"View",
+"More actions for #PY-26-1500"
 ],
 "act": [
-"toast"
+"toast",
+"refPayMenu"
 ]
 }
 ]
 },
 {
-"id": "np_PaymentInvoiceCustomerCreatedNoteProductsAmountM-2",
+"id": "np_PaymentInvoiceCustomerCreatedProductsAmountMetho-2",
 "cls": "",
 "cells": [
 {
 "k": "txt",
-"t": "#PY-26-1129",
+"t": "#PY-26-1580",
 "cls": "cell text-primary-1000 font-medium"
 },
 {
 "k": "txt",
-"t": "INV-26-0697",
+"t": "INV-26-0990",
 "cls": "cell"
 },
 {
 "k": "who",
-"name": "Youssef Tarek",
+"name": "Lina Gaber",
 "sub": "",
 "w": "32px",
 "tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
 },
 {
 "k": "txt",
-"t": "23 Nov 2026",
+"t": "23 Dec 2026",
 "cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "raw",
+"t": "$100.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">$100.00</span></div>"
 },
 {
 "k": "txt",
-"t": "Bank transfer, first installment",
+"t": "Bank transfer",
 "cls": "cell"
 },
 {
-"k": "txt",
-"t": "Summer Work & Travel 2027",
-"cls": "cell"
-},
-{
-"k": "num",
-"t": "600.00"
-},
-{
-"k": "txt",
-"t": "Bank Transfer",
-"cls": "cell"
+"k": "raw",
+"t": "—",
+"html": "<div class=\"leading-tight\"><span class=\"text-grey-500\">—</span></div>"
 },
 {
 "k": "acts",
 "a": [
-"eye"
+"View",
+"More actions for #PY-26-1580"
 ],
 "act": [
-"toast"
+"toast",
+"refPayMenu"
 ]
 }
 ]
 },
 {
-"id": "np_PaymentInvoiceCustomerCreatedNoteProductsAmountM-3",
+"id": "np_PaymentInvoiceCustomerCreatedProductsAmountMetho-3",
 "cls": "",
 "cells": [
 {
 "k": "txt",
-"t": "#PY-26-1128",
+"t": "#PY-26-1603",
 "cls": "cell text-primary-1000 font-medium"
 },
 {
 "k": "txt",
-"t": "INV-26-0696",
+"t": "INV-26-01005",
 "cls": "cell"
 },
 {
 "k": "who",
-"name": "Mariam Haddad",
+"name": "Lina Saleh",
 "sub": "",
 "w": "32px",
 "tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
 },
 {
 "k": "txt",
-"t": "22 Nov 2026",
+"t": "23 Dec 2026",
 "cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "raw",
+"t": "$100.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">$100.00</span></div>"
 },
 {
 "k": "txt",
-"t": "Bank transfer, first installment",
+"t": "Bank transfer",
 "cls": "cell"
 },
 {
-"k": "txt",
-"t": "Camp Counselor 2027",
-"cls": "cell"
-},
-{
-"k": "num",
-"t": "800.00"
-},
-{
-"k": "txt",
-"t": "Bank Transfer",
-"cls": "cell"
+"k": "raw",
+"t": "—",
+"html": "<div class=\"leading-tight\"><span class=\"text-grey-500\">—</span></div>"
 },
 {
 "k": "acts",
 "a": [
-"eye"
+"View",
+"More actions for #PY-26-1603"
 ],
 "act": [
-"toast"
+"toast",
+"refPayMenu"
 ]
 }
 ]
 },
 {
-"id": "np_PaymentInvoiceCustomerCreatedNoteProductsAmountM-4",
+"id": "np_PaymentInvoiceCustomerCreatedProductsAmountMetho-4",
 "cls": "",
 "cells": [
 {
 "k": "txt",
-"t": "#PY-26-1127",
+"t": "#PY-26-1655",
 "cls": "cell text-primary-1000 font-medium"
 },
 {
 "k": "txt",
-"t": "INV-26-0695",
+"t": "INV-26-01037",
 "cls": "cell"
 },
 {
 "k": "who",
-"name": "Karim Said",
+"name": "Tamer Ramadan",
 "sub": "",
 "w": "32px",
 "tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
 },
 {
 "k": "txt",
-"t": "21 Nov 2026",
+"t": "23 Dec 2026",
 "cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "raw",
+"t": "$100.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">$100.00</span></div>"
 },
 {
 "k": "txt",
-"t": "Bank transfer, first installment",
+"t": "Cash",
 "cls": "cell"
 },
 {
-"k": "txt",
-"t": "Summer Work & Travel 2027",
-"cls": "cell"
-},
-{
-"k": "num",
-"t": "600.00"
-},
-{
-"k": "txt",
-"t": "Bank Transfer",
-"cls": "cell"
+"k": "raw",
+"t": "—",
+"html": "<div class=\"leading-tight\"><span class=\"text-grey-500\">—</span></div>"
 },
 {
 "k": "acts",
 "a": [
-"eye"
+"View",
+"More actions for #PY-26-1655"
 ],
 "act": [
-"toast"
+"toast",
+"refPayMenu"
 ]
 }
 ]
 },
 {
-"id": "np_PaymentInvoiceCustomerCreatedNoteProductsAmountM-5",
+"id": "np_PaymentInvoiceCustomerCreatedProductsAmountMetho-5",
 "cls": "",
 "cells": [
 {
 "k": "txt",
-"t": "#PY-26-1126",
+"t": "#PY-26-1676",
 "cls": "cell text-primary-1000 font-medium"
 },
 {
 "k": "txt",
-"t": "INV-26-0694",
+"t": "INV-26-01052",
 "cls": "cell"
 },
 {
 "k": "who",
-"name": "Salma Ibrahim",
+"name": "Nour Samir",
 "sub": "",
 "w": "32px",
 "tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
 },
 {
 "k": "txt",
-"t": "20 Nov 2026",
+"t": "23 Dec 2026",
 "cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "raw",
+"t": "$100.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">$100.00</span></div>"
 },
 {
 "k": "txt",
-"t": "Bank transfer, first installment",
+"t": "E-wallet transfer",
 "cls": "cell"
 },
 {
-"k": "txt",
-"t": "Camp Counselor 2027",
-"cls": "cell"
-},
-{
-"k": "num",
-"t": "800.00"
-},
-{
-"k": "txt",
-"t": "Bank Transfer",
-"cls": "cell"
+"k": "raw",
+"t": "—",
+"html": "<div class=\"leading-tight\"><span class=\"text-grey-500\">—</span></div>"
 },
 {
 "k": "acts",
 "a": [
-"eye"
+"View",
+"More actions for #PY-26-1676"
 ],
 "act": [
-"toast"
+"toast",
+"refPayMenu"
+]
+}
+]
+},
+{
+"id": "np_PaymentInvoiceCustomerCreatedProductsAmountMetho-6",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "#PY-26-1688",
+"cls": "cell text-primary-1000 font-medium"
+},
+{
+"k": "txt",
+"t": "INV-26-01061",
+"cls": "cell"
+},
+{
+"k": "who",
+"name": "Adam Fathy",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "23 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "raw",
+"t": "$100.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">$100.00</span></div>"
+},
+{
+"k": "txt",
+"t": "Bank transfer",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "—",
+"html": "<div class=\"leading-tight\"><span class=\"text-grey-500\">—</span></div>"
+},
+{
+"k": "acts",
+"a": [
+"View",
+"More actions for #PY-26-1688"
+],
+"act": [
+"toast",
+"refPayMenu"
+]
+}
+]
+},
+{
+"id": "np_PaymentInvoiceCustomerCreatedProductsAmountMetho-7",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "#PY-26-1545",
+"cls": "cell text-primary-1000 font-medium"
+},
+{
+"k": "txt",
+"t": "INV-26-0971",
+"cls": "cell"
+},
+{
+"k": "who",
+"name": "Dina Hussein",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "22 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "English in UK",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "$778.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">$778.00</span></div>"
+},
+{
+"k": "txt",
+"t": "E-wallet transfer",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "—",
+"html": "<div class=\"leading-tight\"><span class=\"text-grey-500\">—</span></div>"
+},
+{
+"k": "acts",
+"a": [
+"View",
+"More actions for #PY-26-1545"
+],
+"act": [
+"toast",
+"refPayMenu"
+]
+}
+]
+},
+{
+"id": "np_PaymentInvoiceCustomerCreatedProductsAmountMetho-8",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "#PY-26-1571",
+"cls": "cell text-primary-1000 font-medium"
+},
+{
+"k": "txt",
+"t": "INV-26-0985",
+"cls": "cell"
+},
+{
+"k": "who",
+"name": "Dina Essam",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "22 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "English in UK",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "$778.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">$778.00</span></div>"
+},
+{
+"k": "txt",
+"t": "E-wallet transfer",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "—",
+"html": "<div class=\"leading-tight\"><span class=\"text-grey-500\">—</span></div>"
+},
+{
+"k": "acts",
+"a": [
+"View",
+"More actions for #PY-26-1571"
+],
+"act": [
+"toast",
+"refPayMenu"
+]
+}
+]
+},
+{
+"id": "np_PaymentInvoiceCustomerCreatedProductsAmountMetho-9",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "#PY-26-1619",
+"cls": "cell text-primary-1000 font-medium"
+},
+{
+"k": "txt",
+"t": "INV-26-01015",
+"cls": "cell"
+},
+{
+"k": "who",
+"name": "Mariam Lotfy",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "21 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "raw",
+"t": "$100.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">$100.00</span></div>"
+},
+{
+"k": "txt",
+"t": "E-wallet transfer",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "—",
+"html": "<div class=\"leading-tight\"><span class=\"text-grey-500\">—</span></div>"
+},
+{
+"k": "acts",
+"a": [
+"View",
+"More actions for #PY-26-1619"
+],
+"act": [
+"toast",
+"refPayMenu"
+]
+}
+]
+},
+{
+"id": "np_PaymentInvoiceCustomerCreatedProductsAmountMetho-10",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "#PY-26-1525",
+"cls": "cell text-primary-1000 font-medium"
+},
+{
+"k": "txt",
+"t": "INV-26-0959",
+"cls": "cell"
+},
+{
+"k": "who",
+"name": "Hana Zaki",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "18 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Au Pair USA",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "$778.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">$778.00</span></div>"
+},
+{
+"k": "txt",
+"t": "Cash",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "—",
+"html": "<div class=\"leading-tight\"><span class=\"text-grey-500\">—</span></div>"
+},
+{
+"k": "acts",
+"a": [
+"View",
+"More actions for #PY-26-1525"
+],
+"act": [
+"toast",
+"refPayMenu"
+]
+}
+]
+},
+{
+"id": "np_PaymentInvoiceCustomerCreatedProductsAmountMetho-11",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "#PY-26-1552",
+"cls": "cell text-primary-1000 font-medium"
+},
+{
+"k": "txt",
+"t": "INV-26-0974",
+"cls": "cell"
+},
+{
+"k": "who",
+"name": "Hana Ramadan",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "18 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Au Pair USA",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "$778.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">$778.00</span></div>"
+},
+{
+"k": "txt",
+"t": "Cash",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "—",
+"html": "<div class=\"leading-tight\"><span class=\"text-grey-500\">—</span></div>"
+},
+{
+"k": "acts",
+"a": [
+"View",
+"More actions for #PY-26-1552"
+],
+"act": [
+"toast",
+"refPayMenu"
+]
+}
+]
+},
+{
+"id": "np_PaymentInvoiceCustomerCreatedProductsAmountMetho-12",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "#PY-26-1628",
+"cls": "cell text-primary-1000 font-medium"
+},
+{
+"k": "txt",
+"t": "INV-26-01020",
+"cls": "cell"
+},
+{
+"k": "who",
+"name": "Hana Mansour",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "18 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Au Pair USA",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "$778.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">$778.00</span></div>"
+},
+{
+"k": "txt",
+"t": "Cash",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "—",
+"html": "<div class=\"leading-tight\"><span class=\"text-grey-500\">—</span></div>"
+},
+{
+"k": "acts",
+"a": [
+"View",
+"More actions for #PY-26-1628"
+],
+"act": [
+"toast",
+"refPayMenu"
+]
+}
+]
+},
+{
+"id": "np_PaymentInvoiceCustomerCreatedProductsAmountMetho-13",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "#PY-26-1494",
+"cls": "cell text-primary-1000 font-medium"
+},
+{
+"k": "txt",
+"t": "INV-26-0942",
+"cls": "cell"
+},
+{
+"k": "who",
+"name": "Fady Fares",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "17 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "raw",
+"t": "$100.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">$100.00</span></div>"
+},
+{
+"k": "txt",
+"t": "E-wallet transfer",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "—",
+"html": "<div class=\"leading-tight\"><span class=\"text-grey-500\">—</span></div>"
+},
+{
+"k": "acts",
+"a": [
+"View",
+"More actions for #PY-26-1494"
+],
+"act": [
+"toast",
+"refPayMenu"
+]
+}
+]
+},
+{
+"id": "np_PaymentInvoiceCustomerCreatedProductsAmountMetho-14",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "#PY-26-1519",
+"cls": "cell text-primary-1000 font-medium"
+},
+{
+"k": "txt",
+"t": "INV-26-0957",
+"cls": "cell"
+},
+{
+"k": "who",
+"name": "Fady Said",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "17 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "raw",
+"t": "$100.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">$100.00</span></div>"
+},
+{
+"k": "txt",
+"t": "E-wallet transfer",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "—",
+"html": "<div class=\"leading-tight\"><span class=\"text-grey-500\">—</span></div>"
+},
+{
+"k": "acts",
+"a": [
+"View",
+"More actions for #PY-26-1519"
+],
+"act": [
+"toast",
+"refPayMenu"
+]
+}
+]
+},
+{
+"id": "np_PaymentInvoiceCustomerCreatedProductsAmountMetho-15",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "#PY-26-1594",
+"cls": "cell text-primary-1000 font-medium"
+},
+{
+"k": "txt",
+"t": "INV-26-01000",
+"cls": "cell"
+},
+{
+"k": "who",
+"name": "Hassan Mostafa",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "17 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Teach Abroad",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "$778.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">$778.00</span></div>"
+},
+{
+"k": "txt",
+"t": "Bank transfer",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "—",
+"html": "<div class=\"leading-tight\"><span class=\"text-grey-500\">—</span></div>"
+},
+{
+"k": "acts",
+"a": [
+"View",
+"More actions for #PY-26-1594"
+],
+"act": [
+"toast",
+"refPayMenu"
+]
+}
+]
+},
+{
+"id": "np_PaymentInvoiceCustomerCreatedProductsAmountMetho-16",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "#PY-26-1637",
+"cls": "cell text-primary-1000 font-medium"
+},
+{
+"k": "txt",
+"t": "INV-26-01025",
+"cls": "cell"
+},
+{
+"k": "who",
+"name": "Ziad Hamdy",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "17 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "raw",
+"t": "$100.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">$100.00</span></div>"
+},
+{
+"k": "txt",
+"t": "Bank transfer",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "—",
+"html": "<div class=\"leading-tight\"><span class=\"text-grey-500\">—</span></div>"
+},
+{
+"k": "acts",
+"a": [
+"View",
+"More actions for #PY-26-1637"
+],
+"act": [
+"toast",
+"refPayMenu"
+]
+}
+]
+},
+{
+"id": "np_PaymentInvoiceCustomerCreatedProductsAmountMetho-17",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "#PY-26-1536",
+"cls": "cell text-primary-1000 font-medium"
+},
+{
+"k": "txt",
+"t": "INV-26-0966",
+"cls": "cell"
+},
+{
+"k": "who",
+"name": "Ahmed Helmy",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "15 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "raw",
+"t": "$100.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">$100.00</span></div>"
+},
+{
+"k": "txt",
+"t": "Cash",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "—",
+"html": "<div class=\"leading-tight\"><span class=\"text-grey-500\">—</span></div>"
+},
+{
+"k": "acts",
+"a": [
+"View",
+"More actions for #PY-26-1536"
+],
+"act": [
+"toast",
+"refPayMenu"
+]
+}
+]
+},
+{
+"id": "np_PaymentInvoiceCustomerCreatedProductsAmountMetho-18",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "#PY-26-1563",
+"cls": "cell text-primary-1000 font-medium"
+},
+{
+"k": "txt",
+"t": "INV-26-0981",
+"cls": "cell"
+},
+{
+"k": "who",
+"name": "Ahmed Ashraf",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "15 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "raw",
+"t": "$100.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">$100.00</span></div>"
+},
+{
+"k": "txt",
+"t": "Cash",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "—",
+"html": "<div class=\"leading-tight\"><span class=\"text-grey-500\">—</span></div>"
+},
+{
+"k": "acts",
+"a": [
+"View",
+"More actions for #PY-26-1563"
+],
+"act": [
+"toast",
+"refPayMenu"
+]
+}
+]
+},
+{
+"id": "np_PaymentInvoiceCustomerCreatedProductsAmountMetho-19",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "#PY-26-1643",
+"cls": "cell text-primary-1000 font-medium"
+},
+{
+"k": "txt",
+"t": "INV-26-01029",
+"cls": "cell"
+},
+{
+"k": "who",
+"name": "Adam Fathy",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "15 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Hospitality in Dubai",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "$778.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">$778.00</span></div>"
+},
+{
+"k": "txt",
+"t": "Cash",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "—",
+"html": "<div class=\"leading-tight\"><span class=\"text-grey-500\">—</span></div>"
+},
+{
+"k": "acts",
+"a": [
+"View",
+"More actions for #PY-26-1643"
+],
+"act": [
+"toast",
+"refPayMenu"
+]
+}
+]
+},
+{
+"id": "np_PaymentInvoiceCustomerCreatedProductsAmountMetho-20",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "#PY-26-1384",
+"cls": "cell text-primary-1000 font-medium"
+},
+{
+"k": "txt",
+"t": "INV-26-0881",
+"cls": "cell"
+},
+{
+"k": "who",
+"name": "Omar Khaled",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "9 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "txt",
+"t": "Travel in Turkey",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "$700.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">$700.00</span></div>"
+},
+{
+"k": "txt",
+"t": "Bank transfer",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "—",
+"html": "<div class=\"leading-tight\"><span class=\"text-grey-500\">—</span></div>"
+},
+{
+"k": "acts",
+"a": [
+"View",
+"More actions for #PY-26-1384"
+],
+"act": [
+"toast",
+"refPayMenu"
+]
+}
+]
+},
+{
+"id": "np_PaymentInvoiceCustomerCreatedProductsAmountMetho-21",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "#PY-26-1662",
+"cls": "cell text-primary-1000 font-medium"
+},
+{
+"k": "txt",
+"t": "INV-26-01040",
+"cls": "cell"
+},
+{
+"k": "who",
+"name": "Omar Khaled",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "9 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "raw",
+"t": "$100.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">$100.00</span></div>"
+},
+{
+"k": "txt",
+"t": "E-wallet transfer",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "—",
+"html": "<div class=\"leading-tight\"><span class=\"text-grey-500\">—</span></div>"
+},
+{
+"k": "acts",
+"a": [
+"View",
+"More actions for #PY-26-1662"
+],
+"act": [
+"toast",
+"refPayMenu"
+]
+}
+]
+},
+{
+"id": "np_PaymentInvoiceCustomerCreatedProductsAmountMetho-22",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "#PY-26-1667",
+"cls": "cell text-primary-1000 font-medium"
+},
+{
+"k": "txt",
+"t": "INV-26-01044",
+"cls": "cell"
+},
+{
+"k": "who",
+"name": "Youssef Gaber",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "9 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "raw",
+"t": "$100.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">$100.00</span></div>"
+},
+{
+"k": "txt",
+"t": "Cash",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "—",
+"html": "<div class=\"leading-tight\"><span class=\"text-grey-500\">—</span></div>"
+},
+{
+"k": "acts",
+"a": [
+"View",
+"More actions for #PY-26-1667"
+],
+"act": [
+"toast",
+"refPayMenu"
+]
+}
+]
+},
+{
+"id": "np_PaymentInvoiceCustomerCreatedProductsAmountMetho-23",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "#PY-26-1672",
+"cls": "cell text-primary-1000 font-medium"
+},
+{
+"k": "txt",
+"t": "INV-26-01048",
+"cls": "cell"
+},
+{
+"k": "who",
+"name": "Karim Ashraf",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "9 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "raw",
+"t": "$100.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">$100.00</span></div>"
+},
+{
+"k": "txt",
+"t": "Bank transfer",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "—",
+"html": "<div class=\"leading-tight\"><span class=\"text-grey-500\">—</span></div>"
+},
+{
+"k": "acts",
+"a": [
+"View",
+"More actions for #PY-26-1672"
+],
+"act": [
+"toast",
+"refPayMenu"
+]
+}
+]
+},
+{
+"id": "np_PaymentInvoiceCustomerCreatedProductsAmountMetho-24",
+"cls": "",
+"cells": [
+{
+"k": "txt",
+"t": "#PY-26-1679",
+"cls": "cell text-primary-1000 font-medium"
+},
+{
+"k": "txt",
+"t": "INV-26-01053",
+"cls": "cell"
+},
+{
+"k": "who",
+"name": "Hana Mansour",
+"sub": "",
+"w": "32px",
+"tone": "w-8 h-8 rounded-full bg-primary-100 text-primary-1000 text-xs font-semibold inline-flex items-center justify-center shrink-0"
+},
+{
+"k": "txt",
+"t": "9 Dec 2026",
+"cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "raw",
+"t": "$100.00",
+"html": "<div class=\"leading-tight\"><span class=\"tnum\">$100.00</span></div>"
+},
+{
+"k": "txt",
+"t": "E-wallet transfer",
+"cls": "cell"
+},
+{
+"k": "raw",
+"t": "—",
+"html": "<div class=\"leading-tight\"><span class=\"text-grey-500\">—</span></div>"
+},
+{
+"k": "acts",
+"a": [
+"View",
+"More actions for #PY-26-1679"
+],
+"act": [
+"toast",
+"refPayMenu"
 ]
 }
 ]
 }
 ],
-"pager": "Showing 1-6 of 6 25 per page 1",
+"pager": "Showing 1-25 of 227 25 per page Go to page 1 2 … 10",
 "btns": [
 "Export",
 "Add Payment"

@@ -108,14 +108,14 @@
 "ico": "message-text"
 },
 {
-"label": "Arrival Flight",
-"w": 230,
+"label": "Destination flight",
+"w": 233,
 "sort": true,
 "dot": "",
 "ico": "tc-flight-info"
 },
 {
-"label": "Return Flight",
+"label": "Return flight",
 "w": 230,
 "sort": true,
 "dot": "",
@@ -175,7 +175,8 @@
 {
 "k": "pill",
 "t": "Profile",
-"cls": "pill bg-primary-100 text-primary-1000"
+"cls": "pill bg-primary-100 text-primary-1000",
+"ico": ""
 },
 {
 "k": "txt",
@@ -218,16 +219,16 @@
 },
 {
 "k": "app",
-"a": "Application 9% answered, status In progress — change"
+"a": "Application 9% answered, status Waiting screening — change"
 },
 {
 "k": "inv",
-"tip": "Unpaid · $1,000 due",
-"t": "$1,000"
+"tip": "Partially paid · $200 of $1,200 · $1,000 remaining",
+"t": "$200 / $1,200"
 },
 {
-"k": "dash",
-"t": "—"
+"k": "num",
+"t": "$200"
 },
 {
 "k": "fc",
@@ -319,7 +320,8 @@
 {
 "k": "pill",
 "t": "Visa",
-"cls": "pill bg-primary-100 text-primary-1000"
+"cls": "pill bg-primary-100 text-primary-1000",
+"ico": ""
 },
 {
 "k": "txt",
@@ -355,23 +357,23 @@
 "fc": "labels",
 "ty": "multi",
 "lab": "Edit Labels",
-"v": "VIP",
+"v": "Docs missing",
 "tags": [],
 "pcls": "",
 "copy": false
 },
 {
 "k": "app",
-"a": "Application 73% answered, status Under Review — change"
+"a": "Application 73% answered, status In progress — change"
 },
 {
 "k": "inv",
-"tip": "Partially paid · $1,000 of $2,000 · $1,000 remaining",
-"t": "$1,000 / $2,000"
+"tip": "Partially paid · $1,300 of $2,450 · $1,150 remaining",
+"t": "$1,300 / $2,450"
 },
 {
 "k": "num",
-"t": "$1,000"
+"t": "$1,300"
 },
 {
 "k": "fc",
@@ -458,7 +460,8 @@
 {
 "k": "pill",
 "t": "Interview",
-"cls": "pill bg-primary-100 text-primary-1000"
+"cls": "pill bg-primary-100 text-primary-1000",
+"ico": ""
 },
 {
 "k": "txt",
@@ -494,23 +497,23 @@
 "fc": "labels",
 "ty": "multi",
 "lab": "Edit Labels",
-"v": "Urgent",
+"v": "Design",
 "tags": [],
 "pcls": "",
 "copy": false
 },
 {
 "k": "app",
-"a": "Application 36% answered, status Return — change"
+"a": "Application 36% answered, status Under review — change"
 },
 {
 "k": "inv",
-"tip": "Partially paid · $700 of $1,000 · $300 remaining",
-"t": "$700 / $1,000"
+"tip": "Partially paid · $900 of $1,200 · $300 remaining",
+"t": "$900 / $1,200"
 },
 {
 "k": "num",
-"t": "$700"
+"t": "$900"
 },
 {
 "k": "fc",
@@ -597,7 +600,8 @@
 {
 "k": "pill",
 "t": "Ticket",
-"cls": "pill bg-primary-100 text-primary-1000"
+"cls": "pill bg-primary-100 text-primary-1000",
+"ico": ""
 },
 {
 "k": "txt",
@@ -640,16 +644,16 @@
 },
 {
 "k": "app",
-"a": "Application 100% answered, status Submit to partner — change"
+"a": "Application 100% answered, status Returned — change"
 },
 {
 "k": "inv",
-"tip": "Unpaid · $2,000 due",
-"t": "$2,000"
+"tip": "Partially paid · $300 of $2,450 · $2,150 remaining",
+"t": "$300 / $2,450"
 },
 {
-"k": "dash",
-"t": "—"
+"k": "num",
+"t": "$300"
 },
 {
 "k": "fc",
@@ -741,7 +745,8 @@
 {
 "k": "pill",
 "t": "Profile",
-"cls": "pill bg-primary-100 text-primary-1000"
+"cls": "pill bg-primary-100 text-primary-1000",
+"ico": ""
 },
 {
 "k": "txt",
@@ -777,23 +782,23 @@
 "fc": "labels",
 "ty": "multi",
 "lab": "Edit Labels",
-"v": "Returning",
+"v": "Urgent",
 "tags": [],
 "pcls": "",
 "copy": false
 },
 {
 "k": "app",
-"a": "Application 64% answered, status Approve — change"
+"a": "Application 64% answered, status Approved — change"
 },
 {
 "k": "inv",
-"tip": "Partially paid · $500 of $1,000 · $500 remaining",
-"t": "$500 / $1,000"
+"tip": "Partially paid · $700 of $1,200 · $500 remaining",
+"t": "$700 / $1,200"
 },
 {
 "k": "num",
-"t": "$500"
+"t": "$700"
 },
 {
 "k": "fc",
@@ -880,7 +885,8 @@
 {
 "k": "pill",
 "t": "Profile",
-"cls": "pill bg-primary-100 text-primary-1000"
+"cls": "pill bg-primary-100 text-primary-1000",
+"ico": ""
 },
 {
 "k": "txt",
@@ -916,23 +922,23 @@
 "fc": "labels",
 "ty": "multi",
 "lab": "Edit Labels",
-"v": "Docs missing",
+"v": "Returning",
 "tags": [],
 "pcls": "",
 "copy": false
 },
 {
 "k": "app",
-"a": "Application 27% answered, status In progress — change"
+"a": "Application 27% answered, status Waiting screening — change"
 },
 {
 "k": "inv",
-"tip": "Partially paid · $1,400 of $2,000 · $600 remaining",
-"t": "$1,400 / $2,000"
+"tip": "Partially paid · $1,700 of $2,450 · $750 remaining",
+"t": "$1,700 / $2,450"
 },
 {
 "k": "num",
-"t": "$1,400"
+"t": "$1,700"
 },
 {
 "k": "fc",
@@ -1019,7 +1025,8 @@
 {
 "k": "pill",
 "t": "Travel",
-"cls": "pill bg-primary-100 text-primary-1000"
+"cls": "pill bg-primary-100 text-primary-1000",
+"ico": ""
 },
 {
 "k": "txt",
@@ -1062,16 +1069,16 @@
 },
 {
 "k": "app",
-"a": "Application 91% answered, status Under Review — change"
+"a": "Application 91% answered, status In progress — change"
 },
 {
 "k": "inv",
-"tip": "Unpaid · $1,000 due",
-"t": "$1,000"
+"tip": "Partially paid · $200 of $1,200 · $1,000 remaining",
+"t": "$200 / $1,200"
 },
 {
-"k": "dash",
-"t": "—"
+"k": "num",
+"t": "$200"
 },
 {
 "k": "fc",
@@ -1163,7 +1170,8 @@
 {
 "k": "pill",
 "t": "Interview",
-"cls": "pill bg-primary-100 text-primary-1000"
+"cls": "pill bg-primary-100 text-primary-1000",
+"ico": ""
 },
 {
 "k": "txt",
@@ -1199,23 +1207,23 @@
 "fc": "labels",
 "ty": "multi",
 "lab": "Edit Labels",
-"v": "VIP",
+"v": "Design",
 "tags": [],
 "pcls": "",
 "copy": false
 },
 {
 "k": "app",
-"a": "Application 55% answered, status Return — change"
+"a": "Application 55% answered, status Under review — change"
 },
 {
 "k": "inv",
-"tip": "Partially paid · $1,000 of $2,000 · $1,000 remaining",
-"t": "$1,000 / $2,000"
+"tip": "Partially paid · $1,300 of $2,450 · $1,150 remaining",
+"t": "$1,300 / $2,450"
 },
 {
 "k": "num",
-"t": "$1,000"
+"t": "$1,300"
 },
 {
 "k": "fc",
@@ -1302,7 +1310,8 @@
 {
 "k": "pill",
 "t": "Ticket",
-"cls": "pill bg-primary-100 text-primary-1000"
+"cls": "pill bg-primary-100 text-primary-1000",
+"ico": ""
 },
 {
 "k": "txt",
@@ -1338,23 +1347,23 @@
 "fc": "labels",
 "ty": "multi",
 "lab": "Edit Labels",
-"v": "Urgent",
+"v": "VIP",
 "tags": [],
 "pcls": "",
 "copy": false
 },
 {
 "k": "app",
-"a": "Application 18% answered, status Pending approval — change"
+"a": "Application 18% answered, status Approved by partner — change"
 },
 {
 "k": "inv",
-"tip": "Partially paid · $700 of $1,000 · $300 remaining",
-"t": "$700 / $1,000"
+"tip": "Partially paid · $900 of $1,200 · $300 remaining",
+"t": "$900 / $1,200"
 },
 {
 "k": "num",
-"t": "$700"
+"t": "$900"
 },
 {
 "k": "fc",
@@ -1441,7 +1450,8 @@
 {
 "k": "pill",
 "t": "Profile",
-"cls": "pill bg-primary-100 text-primary-1000"
+"cls": "pill bg-primary-100 text-primary-1000",
+"ico": ""
 },
 {
 "k": "txt",
@@ -1484,16 +1494,16 @@
 },
 {
 "k": "app",
-"a": "Application 82% answered, status Approve — change"
+"a": "Application 82% answered, status Approved — change"
 },
 {
 "k": "inv",
-"tip": "Unpaid · $2,000 due",
-"t": "$2,000"
+"tip": "Partially paid · $300 of $2,450 · $2,150 remaining",
+"t": "$300 / $2,450"
 },
 {
-"k": "dash",
-"t": "—"
+"k": "num",
+"t": "$300"
 },
 {
 "k": "fc",
@@ -1585,7 +1595,8 @@
 {
 "k": "pill",
 "t": "Profile",
-"cls": "pill bg-primary-100 text-primary-1000"
+"cls": "pill bg-primary-100 text-primary-1000",
+"ico": ""
 },
 {
 "k": "txt",
@@ -1621,23 +1632,23 @@
 "fc": "labels",
 "ty": "multi",
 "lab": "Edit Labels",
-"v": "VIP",
+"v": "Urgent",
 "tags": [],
 "pcls": "",
 "copy": false
 },
 {
 "k": "app",
-"a": "Application 45% answered, status In progress — change"
+"a": "Application 45% answered, status Waiting screening — change"
 },
 {
 "k": "inv",
-"tip": "Partially paid · $500 of $1,000 · $500 remaining",
-"t": "$500 / $1,000"
+"tip": "Partially paid · $700 of $1,200 · $500 remaining",
+"t": "$700 / $1,200"
 },
 {
 "k": "num",
-"t": "$500"
+"t": "$700"
 },
 {
 "k": "fc",
@@ -1724,7 +1735,8 @@
 {
 "k": "pill",
 "t": "Travel",
-"cls": "pill bg-primary-100 text-primary-1000"
+"cls": "pill bg-primary-100 text-primary-1000",
+"ico": ""
 },
 {
 "k": "txt",
@@ -1760,23 +1772,23 @@
 "fc": "labels",
 "ty": "multi",
 "lab": "Edit Labels",
-"v": "Urgent",
+"v": "Returning",
 "tags": [],
 "pcls": "",
 "copy": false
 },
 {
 "k": "app",
-"a": "Application 9% answered, status Pending approval — change"
+"a": "Application 9% answered, status Approved by partner — change"
 },
 {
 "k": "inv",
-"tip": "Partially paid · $1,400 of $2,000 · $600 remaining",
-"t": "$1,400 / $2,000"
+"tip": "Partially paid · $1,700 of $2,450 · $750 remaining",
+"t": "$1,700 / $2,450"
 },
 {
 "k": "num",
-"t": "$1,400"
+"t": "$1,700"
 },
 {
 "k": "fc",
@@ -1863,7 +1875,8 @@
 {
 "k": "pill",
 "t": "Visa",
-"cls": "pill bg-primary-100 text-primary-1000"
+"cls": "pill bg-primary-100 text-primary-1000",
+"ico": ""
 },
 {
 "k": "txt",
@@ -1906,16 +1919,16 @@
 },
 {
 "k": "app",
-"a": "Application 73% answered, status Submit to partner — change"
+"a": "Application 73% answered, status Returned — change"
 },
 {
 "k": "inv",
-"tip": "Unpaid · $1,000 due",
-"t": "$1,000"
+"tip": "Partially paid · $200 of $1,200 · $1,000 remaining",
+"t": "$200 / $1,200"
 },
 {
-"k": "dash",
-"t": "—"
+"k": "num",
+"t": "$200"
 },
 {
 "k": "fc",
@@ -2007,7 +2020,8 @@
 {
 "k": "pill",
 "t": "Ticket",
-"cls": "pill bg-primary-100 text-primary-1000"
+"cls": "pill bg-primary-100 text-primary-1000",
+"ico": ""
 },
 {
 "k": "txt",
@@ -2043,23 +2057,23 @@
 "fc": "labels",
 "ty": "multi",
 "lab": "Edit Labels",
-"v": "Returning",
+"v": "Design",
 "tags": [],
 "pcls": "",
 "copy": false
 },
 {
 "k": "app",
-"a": "Application 36% answered, status Pending approval — change"
+"a": "Application 36% answered, status Approved by partner — change"
 },
 {
 "k": "inv",
-"tip": "Partially paid · $1,000 of $2,000 · $1,000 remaining",
-"t": "$1,000 / $2,000"
+"tip": "Partially paid · $1,300 of $2,450 · $1,150 remaining",
+"t": "$1,300 / $2,450"
 },
 {
 "k": "num",
-"t": "$1,000"
+"t": "$1,300"
 },
 {
 "k": "fc",
@@ -2146,7 +2160,8 @@
 {
 "k": "pill",
 "t": "Ticket",
-"cls": "pill bg-primary-100 text-primary-1000"
+"cls": "pill bg-primary-100 text-primary-1000",
+"ico": ""
 },
 {
 "k": "txt",
@@ -2182,23 +2197,23 @@
 "fc": "labels",
 "ty": "multi",
 "lab": "Edit Labels",
-"v": "Docs missing",
+"v": "VIP",
 "tags": [],
 "pcls": "",
 "copy": false
 },
 {
 "k": "app",
-"a": "Application 100% answered, status Approve — change"
+"a": "Application 100% answered, status Approved — change"
 },
 {
 "k": "inv",
-"tip": "Partially paid · $700 of $1,000 · $300 remaining",
-"t": "$700 / $1,000"
+"tip": "Partially paid · $900 of $1,200 · $300 remaining",
+"t": "$900 / $1,200"
 },
 {
 "k": "num",
-"t": "$700"
+"t": "$900"
 },
 {
 "k": "fc",
@@ -2285,7 +2300,8 @@
 {
 "k": "pill",
 "t": "Profile",
-"cls": "pill bg-primary-100 text-primary-1000"
+"cls": "pill bg-primary-100 text-primary-1000",
+"ico": ""
 },
 {
 "k": "txt",
@@ -2328,16 +2344,16 @@
 },
 {
 "k": "app",
-"a": "Application 64% answered, status In progress — change"
+"a": "Application 64% answered, status Waiting screening — change"
 },
 {
 "k": "inv",
-"tip": "Unpaid · $2,000 due",
-"t": "$2,000"
+"tip": "Partially paid · $300 of $2,450 · $2,150 remaining",
+"t": "$300 / $2,450"
 },
 {
-"k": "dash",
-"t": "—"
+"k": "num",
+"t": "$300"
 },
 {
 "k": "fc",
@@ -2429,7 +2445,8 @@
 {
 "k": "pill",
 "t": "Travel",
-"cls": "pill bg-primary-100 text-primary-1000"
+"cls": "pill bg-primary-100 text-primary-1000",
+"ico": ""
 },
 {
 "k": "txt",
@@ -2465,23 +2482,23 @@
 "fc": "labels",
 "ty": "multi",
 "lab": "Edit Labels",
-"v": "VIP",
+"v": "Returning",
 "tags": [],
 "pcls": "",
 "copy": false
 },
 {
 "k": "app",
-"a": "Application 27% answered, status Return — change"
+"a": "Application 27% answered, status Under review — change"
 },
 {
 "k": "inv",
-"tip": "Partially paid · $500 of $1,000 · $500 remaining",
-"t": "$500 / $1,000"
+"tip": "Partially paid · $700 of $1,200 · $500 remaining",
+"t": "$700 / $1,200"
 },
 {
 "k": "num",
-"t": "$500"
+"t": "$700"
 },
 {
 "k": "fc",
@@ -2568,7 +2585,8 @@
 {
 "k": "pill",
 "t": "Visa",
-"cls": "pill bg-primary-100 text-primary-1000"
+"cls": "pill bg-primary-100 text-primary-1000",
+"ico": ""
 },
 {
 "k": "txt",
@@ -2604,23 +2622,23 @@
 "fc": "labels",
 "ty": "multi",
 "lab": "Edit Labels",
-"v": "Urgent",
+"v": "Docs missing",
 "tags": [],
 "pcls": "",
 "copy": false
 },
 {
 "k": "app",
-"a": "Application 91% answered, status Submit to partner — change"
+"a": "Application 91% answered, status Returned — change"
 },
 {
 "k": "inv",
-"tip": "Partially paid · $1,400 of $2,000 · $600 remaining",
-"t": "$1,400 / $2,000"
+"tip": "Partially paid · $1,700 of $2,450 · $750 remaining",
+"t": "$1,700 / $2,450"
 },
 {
 "k": "num",
-"t": "$1,400"
+"t": "$1,700"
 },
 {
 "k": "fc",
@@ -2707,7 +2725,8 @@
 {
 "k": "pill",
 "t": "Interview",
-"cls": "pill bg-primary-100 text-primary-1000"
+"cls": "pill bg-primary-100 text-primary-1000",
+"ico": ""
 },
 {
 "k": "txt",
@@ -2750,16 +2769,16 @@
 },
 {
 "k": "app",
-"a": "Application 55% answered, status Pending approval — change"
+"a": "Application 55% answered, status Approved by partner — change"
 },
 {
 "k": "inv",
-"tip": "Unpaid · $1,000 due",
-"t": "$1,000"
+"tip": "Partially paid · $200 of $1,200 · $1,000 remaining",
+"t": "$200 / $1,200"
 },
 {
-"k": "dash",
-"t": "—"
+"k": "num",
+"t": "$200"
 },
 {
 "k": "fc",
@@ -2851,7 +2870,8 @@
 {
 "k": "pill",
 "t": "Ticket",
-"cls": "pill bg-primary-100 text-primary-1000"
+"cls": "pill bg-primary-100 text-primary-1000",
+"ico": ""
 },
 {
 "k": "txt",
@@ -2887,23 +2907,23 @@
 "fc": "labels",
 "ty": "multi",
 "lab": "Edit Labels",
-"v": "Returning",
+"v": "VIP",
 "tags": [],
 "pcls": "",
 "copy": false
 },
 {
 "k": "app",
-"a": "Application 18% answered, status Approve — change"
+"a": "Application 18% answered, status Approved — change"
 },
 {
 "k": "inv",
-"tip": "Partially paid · $1,000 of $2,000 · $1,000 remaining",
-"t": "$1,000 / $2,000"
+"tip": "Partially paid · $1,300 of $2,450 · $1,150 remaining",
+"t": "$1,300 / $2,450"
 },
 {
 "k": "num",
-"t": "$1,000"
+"t": "$1,300"
 },
 {
 "k": "fc",
@@ -2990,7 +3010,8 @@
 {
 "k": "pill",
 "t": "Profile",
-"cls": "pill bg-primary-100 text-primary-1000"
+"cls": "pill bg-primary-100 text-primary-1000",
+"ico": ""
 },
 {
 "k": "txt",
@@ -3026,23 +3047,23 @@
 "fc": "labels",
 "ty": "multi",
 "lab": "Edit Labels",
-"v": "Urgent",
+"v": "Returning",
 "tags": [],
 "pcls": "",
 "copy": false
 },
 {
 "k": "app",
-"a": "Application 82% answered, status Under Review — change"
+"a": "Application 82% answered, status In progress — change"
 },
 {
 "k": "inv",
-"tip": "Partially paid · $700 of $1,000 · $300 remaining",
-"t": "$700 / $1,000"
+"tip": "Partially paid · $900 of $1,200 · $300 remaining",
+"t": "$900 / $1,200"
 },
 {
 "k": "num",
-"t": "$700"
+"t": "$900"
 },
 {
 "k": "fc",
@@ -3129,7 +3150,8 @@
 {
 "k": "pill",
 "t": "Profile",
-"cls": "pill bg-primary-100 text-primary-1000"
+"cls": "pill bg-primary-100 text-primary-1000",
+"ico": ""
 },
 {
 "k": "txt",
@@ -3172,16 +3194,16 @@
 },
 {
 "k": "app",
-"a": "Application 45% answered, status Return — change"
+"a": "Application 45% answered, status Under review — change"
 },
 {
 "k": "inv",
-"tip": "Unpaid · $2,000 due",
-"t": "$2,000"
+"tip": "Partially paid · $300 of $2,450 · $2,150 remaining",
+"t": "$300 / $2,450"
 },
 {
-"k": "dash",
-"t": "—"
+"k": "num",
+"t": "$300"
 },
 {
 "k": "fc",
@@ -3273,7 +3295,8 @@
 {
 "k": "pill",
 "t": "Visa",
-"cls": "pill bg-primary-100 text-primary-1000"
+"cls": "pill bg-primary-100 text-primary-1000",
+"ico": ""
 },
 {
 "k": "txt",
@@ -3309,23 +3332,23 @@
 "fc": "labels",
 "ty": "multi",
 "lab": "Edit Labels",
-"v": "Returning",
+"v": "Design",
 "tags": [],
 "pcls": "",
 "copy": false
 },
 {
 "k": "app",
-"a": "Application 9% answered, status Submit to partner — change"
+"a": "Application 9% answered, status Returned — change"
 },
 {
 "k": "inv",
-"tip": "Partially paid · $500 of $1,000 · $500 remaining",
-"t": "$500 / $1,000"
+"tip": "Partially paid · $700 of $1,200 · $500 remaining",
+"t": "$700 / $1,200"
 },
 {
 "k": "num",
-"t": "$500"
+"t": "$700"
 },
 {
 "k": "fc",
@@ -3412,7 +3435,8 @@
 {
 "k": "pill",
 "t": "Interview",
-"cls": "pill bg-primary-100 text-primary-1000"
+"cls": "pill bg-primary-100 text-primary-1000",
+"ico": ""
 },
 {
 "k": "txt",
@@ -3448,23 +3472,23 @@
 "fc": "labels",
 "ty": "multi",
 "lab": "Edit Labels",
-"v": "Docs missing",
+"v": "VIP",
 "tags": [],
 "pcls": "",
 "copy": false
 },
 {
 "k": "app",
-"a": "Application 73% answered, status Pending approval — change"
+"a": "Application 73% answered, status Approved by partner — change"
 },
 {
 "k": "inv",
-"tip": "Partially paid · $1,400 of $2,000 · $600 remaining",
-"t": "$1,400 / $2,000"
+"tip": "Partially paid · $1,700 of $2,450 · $750 remaining",
+"t": "$1,700 / $2,450"
 },
 {
 "k": "num",
-"t": "$1,400"
+"t": "$1,700"
 },
 {
 "k": "fc",
@@ -3551,7 +3575,8 @@
 {
 "k": "pill",
 "t": "Ticket",
-"cls": "pill bg-primary-100 text-primary-1000"
+"cls": "pill bg-primary-100 text-primary-1000",
+"ico": ""
 },
 {
 "k": "txt",
@@ -3594,16 +3619,16 @@
 },
 {
 "k": "app",
-"a": "Application 36% answered, status In progress — change"
+"a": "Application 36% answered, status Waiting screening — change"
 },
 {
 "k": "inv",
-"tip": "Unpaid · $1,000 due",
-"t": "$1,000"
+"tip": "Partially paid · $200 of $1,200 · $1,000 remaining",
+"t": "$200 / $1,200"
 },
 {
-"k": "dash",
-"t": "—"
+"k": "num",
+"t": "$200"
 },
 {
 "k": "fc",

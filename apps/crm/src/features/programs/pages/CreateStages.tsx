@@ -1,19 +1,22 @@
 // Page `CreateStages` — one component per state; ../routes.ts says which one each route renders.
-import { useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import { StagesBuilder } from '@/components/organisms/StagesBuilder';
 import type { BuilderQuestion } from '@/components/organisms/ApplicationBuilder';
 import { Icon } from '@/components/atoms/Icon';
 import type { DropdownItem } from '@/components/molecules/DropdownMenu';
 import { QTYPES } from '@/components/molecules/QuestionCard';
-import { RULE_TYPES, ruleType, type RuleCardProps, type RuleType } from '@/components/molecules/RuleCard';
+import { RULE_PAYMENT, RULE_TYPES, ruleType, type RuleCardProps, type RuleType } from '@/components/molecules/RuleCard';
 import { DescriptionPopover } from '@/components/molecules/DescriptionPopover';
 import { ReminderDialog } from '@/components/organisms/ReminderDialog';
 import { StagePreview, type PreviewRule } from '@/components/organisms/StudentPreview';
 import type { Reminder } from '@/utils/reminders';
 import { confirmDel, reveal } from '@crm/shared/wizard/AppBuilderPane';
 import { ExchangeWizardPage } from '@crm/shared/wizard/WizardShells';
-import { removeStageFrom, ruleD, ruleDs, ruleQ, ruleQs, ruleUnlinked, setPane, START_LABEL, stagesApi, usePane, useWiz, type RuleItem } from '@crm/shared/wizard/wizardStore';
+import { isSA, seedSaStages, toggleStageHidden, removeStageFrom, ruleD, ruleDs, ruleQ, ruleQs, ruleUnlinked, setPane, START_LABEL, stagesApi, usePane, useWiz, type RuleItem } from '@crm/shared/wizard/wizardStore';
 import type { WizardUi } from '@crm/shared/wizard/useWizardUi';
+import { RuleCard } from '@/components/molecules/RuleCard';
+import { ActionMessageDialog, ActionPreviewDialog, ActionRuleCard, TrackerPopupPreview } from '@/components/organisms/StageActions';
+import { actionDef, actionOutcomes, actionVars, SA_HIDABLE, saStageIcon, saStageKey } from '@crm/shared/wizard/saStages';
 import { removedToast, toast } from '@crm/shared/toast/toast';
 
 const pickFile = (accept: string, onName: (n: string) => void) => {
@@ -33,6 +36,12 @@ function StagesStep({ ui }: { ui: WizardUi }) {
   const [rem, setRem] = useState<{ k: number; j: number | null } | null>(null);
   const [describe, setDescribe] = useState<{ k: number; anchor: HTMLElement } | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
+  /* stage action: the message dialog (j = -1: a new reminder) or the preview of its messages */
+  const [msg, setMsg] = useState<{ k: number; j: number } | { k: number; preview: true } | null>(null);
+  /* the eye of a stage action: the Tracker popup */
+  const [popup, setPopup] = useState<{ stage: string; outcome: string } | null>(null);
+  const sa = isSA();
+  useLayoutEffect(() => { if (sa) seedSaStages(); }, [sa, w.saFixed]);
   const st = w.stages[w.stageIdx];
   const reveal1 = (id: string, input?: string) => reveal(`[data-key="${id}"]`, input);
   const rule = (it: RuleItem, k: number): RuleCardProps => {
@@ -57,7 +66,7 @@ function StagesStep({ ui }: { ui: WizardUi }) {
       onPreview: () => setPreview(it.id),
       onFlight: (v) => stagesApi.item(k, (x) => { x.flt = v; (x.rems ?? []).forEach((m) => { m.ref = `${v} flight`; }); }),
       onTypeClick: () => ui.openMenu(
-        RULE_TYPES.map(([label, ico]) => ({ label, svg: ICO(ico) })),
+        (sa ? [...RULE_TYPES, RULE_PAYMENT] : RULE_TYPES).map(([label, ico]) => ({ label, svg: ICO(ico) })),
         (v) => { const undo = stagesApi.setType(k, v as RuleType); if (undo) removedToast(`Rule type changed to ${v}`, undo); },
         { current: it.type, fit: true },
       ),
@@ -99,6 +108,33 @@ function StagesStep({ ui }: { ui: WizardUi }) {
       onDelete: () => { const { undo } = stagesApi.delItem(k); removedToast('Rule deleted', undo); },
     };
   };
+  const actCard = (it: RuleItem, k: number) => (
+    <ActionRuleCard
+      key={it.id} data-key={it.id} name={it.name} outcome={it.outcome!} when={actionDef(it)?.[2]} desc={it.desc} messages={it.msgs ?? []} selected={w.ruleSel === it.id}
+      onSelect={() => stagesApi.selectRule(it.id)}
+      onName={(v) => stagesApi.item(k, (x) => { x.name = v; })}
+      onDescribe={(anchor) => setDescribe({ k, anchor })}
+      onActionClick={() => {
+        const used = st.items.filter((x) => x.act && x !== it && x.rn === it.rn).map((x) => x.outcome);
+        const L = actionOutcomes(it);
+        ui.openMenu(L.map((o) => ({ label: o, sub: used.includes(o) ? 'Added' : '', disabled: used.includes(o) })), (v) => { if (v !== it.outcome) stagesApi.item(k, (x) => { x.outcome = v; }); }, { current: it.outcome, fit: true });
+      }}
+      onPreviewPopup={() => setPopup({ stage: it.stk!, outcome: it.outcome! })}
+      onPreviewMessages={() => setMsg({ k, preview: true })}
+      onAddReminder={() => { stagesApi.selectRule(it.id); setMsg({ k, j: -1 }); }}
+      onEditMessage={(j) => { stagesApi.selectRule(it.id); setMsg({ k, j }); }}
+      onToggleMessage={(j) => { const m = it.msgs![j]; const on = !m.on; stagesApi.item(k, (x) => { x.msgs![j].on = on ? 1 : 0; }); toast(`${m.ch} ${on ? 'on' : 'off'} for ${it.outcome}`); }}
+      onDeleteMessage={(j) => { const m = it.msgs![j]; stagesApi.item(k, (x) => { x.msgs!.splice(j, 1); }); removedToast('Reminder deleted', () => stagesApi.item(k, (x) => { x.msgs!.splice(j, 0, m); })); }}
+    />
+  );
+  const fixed = sa ? {
+    cards: (st?.items ?? []).map((it, k) => { if (it.act) return actCard(it, k); const p = rule(it, k); return <RuleCard key={it.id} {...p} />; }),
+    note: `The stages are fixed. You can hide ${SA_HIDABLE.join(', ').replace(/, ([^,]*)$/, ' or $1')} for this program, only now while creating it. The admin moves the student to the next stage manually.`,
+    icon: (s: { name: string }) => saStageIcon(s.name),
+    hideName: (s: { name: string }) => (SA_HIDABLE.includes(saStageKey(s.name)) ? saStageKey(s.name) : null),
+    onToggleHidden: (i: number) => { const s = w.stages[i]; toggleStageHidden(i); toast(`${saStageKey(s.name)} ${s.hidden ? 'shown' : 'hidden'} in this program`); },
+  } : undefined;
+  const msgItem = msg && st ? st.items[msg.k] : undefined;
   const addRule = () => { const id = stagesApi.addRule(); if (!id) { toast('Add a stage first'); return; } reveal1(id); };
   const addReminder = () => { if (!st) { toast('Add a stage first'); return; } setRem({ k: -1, j: null }); };
   const onDeleteStage = (i: number) => {
@@ -118,7 +154,8 @@ function StagesStep({ ui }: { ui: WizardUi }) {
     <StagesBuilder
       stages={w.stages}
       stageIdx={w.stageIdx}
-      rules={(st?.items ?? []).map(rule)}
+      rules={sa ? [] : (st?.items ?? []).map(rule)}
+      fixed={fixed}
       panelOpen={panel}
       onPanelOpen={(t) => setPane('stages', t)}
       onStageNav={stagesApi.nav}
@@ -131,6 +168,20 @@ function StagesStep({ ui }: { ui: WizardUi }) {
       onDesc={stagesApi.desc}
       onPickFile={(kind) => pickFile(kind === 'docName' ? '.pdf,.docx,.xlsx,.csv' : '.mp4,.mov', (n) => { stagesApi.file(kind, n); toast('File attached'); })}
     />
+    {popup ? <TrackerPopupPreview stage={popup.stage} outcome={popup.outcome} onClose={() => setPopup(null)} onSave={() => toast('This is a preview. Nothing is saved.')} /> : null}
+    {msg && msgItem && 'preview' in msg ? <ActionPreviewDialog rule={{ name: msgItem.name, outcome: msgItem.outcome! }} messages={msgItem.msgs ?? []} onClose={() => setMsg(null)} /> : null}
+    {msg && msgItem && 'j' in msg ? (
+      <ActionMessageDialog
+        rule={{ name: msgItem.name, outcome: msgItem.outcome! }} variables={actionVars(msgItem)} value={msg.j >= 0 ? msgItem.msgs![msg.j] : undefined}
+        onClose={() => setMsg(null)} onFileTooLarge={() => toast('The file is larger than 10 MB')}
+        onSave={(n) => {
+          const old = msg.j >= 0 ? msgItem.msgs![msg.j] : undefined;
+          stagesApi.item(msg.k, (x) => { x.msgs ??= []; if (msg.j < 0) x.msgs.push(n); else x.msgs[msg.j] = n; });
+          setMsg(null);
+          toast(old ? (n.pend && !old.pend ? 'Saved · waiting for WhatsApp approval' : 'Message saved') : 'Reminder added');
+        }}
+      />
+    ) : null}
     {rem && st ? <StageReminder rem={rem} onClose={() => setRem(null)} /> : null}
     {describe && st?.items[describe.k] ? (
       <DescriptionPopover
@@ -147,8 +198,8 @@ function StagesStep({ ui }: { ui: WizardUi }) {
     {preview && st ? (
       <StagePreview
         name={st.name} desc={st.desc} onClose={() => setPreview(null)}
-        current={st.items.filter((x) => x.kind !== 'reminder').findIndex((x) => x.id === preview)}
-        rules={st.items.filter((x) => x.kind !== 'reminder').map((x): PreviewRule => ({
+        current={st.items.filter((x) => x.kind !== 'reminder' && !x.act).findIndex((x) => x.id === preview)}
+        rules={st.items.filter((x) => x.kind !== 'reminder' && !x.act).map((x): PreviewRule => ({
           name: x.name, desc: x.desc || x.note, type: x.type, required: x.req, opts: x.opts, flight: x.flt, amount: x.amount, question: ruleQ(x), document: ruleD(x),
         }))}
       />

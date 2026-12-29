@@ -5,6 +5,8 @@
 import accounting__invoices from '../data/accounting__invoices.json';
 import accounting__payments from '../data/accounting__payments.json';
 import accounting__products from '../data/accounting__products.json';
+import accounting__sa_invoices from '../data/accounting__sa-invoices.json';
+import accounting__sa_payments from '../data/accounting__sa-payments.json';
 import all_participants from '../data/all-participants.json';
 import all_placements from '../data/all-placements.json';
 import announcements from '../data/announcements.json';
@@ -35,6 +37,7 @@ import sample__ce_tracker from '../data/sample__ce-tracker.json';
 import sample__followups from '../data/sample__followups.json';
 import sample__leads from '../data/sample__leads.json';
 import sample__programs from '../data/sample__programs.json';
+import sample__sa_programs from '../data/sample__sa-programs.json';
 import system_users__partners from '../data/system-users__partners.json';
 import system_users__roles from '../data/system-users__roles.json';
 import system_users__staff from '../data/system-users__staff.json';
@@ -50,6 +53,8 @@ export const RESOURCES = {
   'accounting__invoices': accounting__invoices,
   'accounting__payments': accounting__payments,
   'accounting__products': accounting__products,
+  'accounting__sa-invoices': accounting__sa_invoices,
+  'accounting__sa-payments': accounting__sa_payments,
   'all-participants': all_participants,
   'all-placements': all_placements,
   'announcements': announcements,
@@ -80,6 +85,7 @@ export const RESOURCES = {
   'sample__followups': sample__followups,
   'sample__leads': sample__leads,
   'sample__programs': sample__programs,
+  'sample__sa-programs': sample__sa_programs,
   'system-users__partners': system_users__partners,
   'system-users__roles': system_users__roles,
   'system-users__staff': system_users__staff,

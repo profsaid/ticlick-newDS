@@ -1,5 +1,6 @@
 // Catalog Setup helpers, ported 1:1 from the embedded Study Abroad app (`participantsFor`, `agreementDeadline`, `matchSchool`, the table rows).
 import { COUNTRIES, PROGRAM, SCHOOL, SCHOOLS, convert, d, daysFrom, fmtDate, money, nf, programsOf, type School } from '@/components/study-abroad/_shared/saData';
+import { commissionText } from '@/components/study-abroad/_shared/commission';
 import type { Agreement, SaState } from './store';
 
 /** "CRM", "CRM, App", "CRM, App, Web": the short names of the three visibility levels. */
@@ -35,7 +36,7 @@ export function catalogRows(s: SaState): CatalogRow[] {
     const sc = SCHOOL[id], a = s.agreements[id], cur = COUNTRIES[sc.country].currency, pg = sc.tuition.pg;
     return {
       id, school: sc, name: sc.name, country: COUNTRIES[sc.country].name, city: sc.city, programs: programsOf(id).length, vis: s.catalog[id].visibility, src: s.catalog[id].source,
-      comm: a && a.rate ? a.rate + '%' : '—', ag: agreementDeadline(a), part: participantsFor(id, s),
+      comm: commissionText(a, cur), ag: agreementDeadline(a), part: participantsFor(id, s),
       fee: pg[1] ? money(pg[0], cur) + (pg[1] > pg[0] ? '–' + nf.format(pg[1]) : '') : 'No tuition', feeSort: convert(pg[0], cur, 'EGP'), upd: sc.verified,
     };
   });

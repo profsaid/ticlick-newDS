@@ -19,6 +19,12 @@ export interface CardClosedProps extends Omit<HTMLAttributes<HTMLDivElement>, 'o
   /** Type pill on the right. */
   typeLabel?: string;
   typeIcon?: ReactNode;
+  /** Tooltip of the type pill (the full text of a shortened label). */
+  typeTip?: string;
+  /** After the type pill. */
+  extra?: ReactNode;
+  /** Full-width line under the header. */
+  below?: ReactNode;
   /** Bottom margin class. Default `mb-3`. */
   spacing?: string;
   /** Opens the card (click, Enter, Space). From the keyboard the focus goes to its name field. */
@@ -26,7 +32,7 @@ export interface CardClosedProps extends Omit<HTMLAttributes<HTMLDivElement>, 'o
 }
 
 /** A closed rule / question / document card (prototype `cardClosed`): reading only — name, * when required, tags, the type on the right. */
-export function CardClosed({ aria, name, placeholder, required, tags, subs = [], typeLabel, typeIcon, spacing = 'mb-3', draggable = true, onOpen, className, ...rest }: CardClosedProps) {
+export function CardClosed({ aria, name, placeholder, required, tags, subs = [], typeLabel, typeIcon, typeTip, extra, below, spacing = 'mb-3', draggable = true, onOpen, className, ...rest }: CardClosedProps) {
   return (
     <div
       role="button"
@@ -58,11 +64,13 @@ export function CardClosed({ aria, name, placeholder, required, tags, subs = [],
           {subs.filter(Boolean).map((t, i) => <div key={i} className="text-xs text-grey-600 truncate mt-0.5">{t}</div>)}
         </div>
         {typeLabel ? (
-          <span className="inline-flex items-center gap-2 h-9 px-3 rounded-xl bg-primary-50 text-sm text-grey-800 shrink-0">
+          <span className="inline-flex items-center gap-2 h-9 px-3 rounded-xl bg-primary-50 text-sm text-grey-800 shrink-0" data-tip={typeTip}>
             <span className="text-primary-1000 inline-flex">{typeIcon}</span>{typeLabel}
           </span>
         ) : null}
+        {extra}
       </div>
+      {below}
     </div>
   );
 }

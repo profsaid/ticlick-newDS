@@ -77,7 +77,7 @@ export interface ProgramPlacement {
 export type ProgramInfoErrors = Partial<Record<'name' | 'ptype' | 'country' | 'start' | 'end' | 'amount', string>> & { plan?: PaymentPlanProps['errors']; planSum?: boolean };
 
 export interface ProgramInfoFormProps {
-  /** Exchange program (all cards) or Study Abroad program (name, description, images only). */
+  /** Exchange program (all cards) or Study Abroad program (name, description, media and payments only). */
   module?: 'exchange' | 'studyAbroad';
   value: ProgramInfoValue;
   errors?: ProgramInfoErrors;
@@ -196,8 +196,36 @@ export function ProgramInfoForm({ module = 'exchange', value: v, errors: e = {},
       <RichTextEditor label="Program Description" max={5000} placeholder={DESC_PH} value={v.desc} onChange={(h) => set({ desc: h })} />
     </>
   );
-  const exchange = module === 'exchange';
-  const images = <FileDropzone media={exchange} error={exchange ? v.mediaErr : undefined} images={v.images ?? []} onFiles={onFiles} onRemoveImage={(i) => set({ images: (v.images ?? []).filter((_, k) => k !== i), ...(exchange ? { mediaErr: '' } : null) })} />;
+  const images = <FileDropzone media error={v.mediaErr} images={v.images ?? []} onFiles={onFiles} onRemoveImage={(i) => set({ images: (v.images ?? []).filter((_, k) => k !== i), mediaErr: '' })} />;
+  const mode: PaymentMode = v.noPay ? 'none' : v.mode ?? 'full';
+  const total = parseFloat(String(v.amount ?? '').replace(/[^0-9.]/g, '')) || 0;
+  const payments = (cls: string) => (
+      <div className={cls}>
+        <div className="flex items-center justify-between gap-3 mb-1 flex-wrap">
+          <div>
+            <div className="text-sm text-grey-600">Payments</div>
+            <div className="text-xs text-grey-600 mt-0.5">{PLAN_HINT[mode]}</div>
+          </div>
+          <PaymentModeSegment mode={mode} onMode={(m) => set(m === 'none' ? { noPay: true } : { noPay: false, mode: m })} />
+        </div>
+        <div className="mt-4">
+          <FieldLabel>Amount</FieldLabel>
+          <input
+            className={clsx('inp', e.amount && !v.noPay && '!border-red-600', v.noPay && 'opacity-50 cursor-not-allowed')}
+            value={v.noPay ? '' : v.amount ?? ''}
+            placeholder={v.noPay ? 'No payment for this program' : 'e.g. 2000$'}
+            disabled={v.noPay}
+            aria-disabled={v.noPay ? true : undefined}
+            aria-label="Amount"
+            onChange={(x) => set({ amount: x.target.value })}
+          />
+          {v.noPay ? null : <FieldError>{e.amount}</FieldError>}
+        </div>
+        {mode === 'inst' && v.plan && (
+          <PaymentPlan total={total} unit={v.plan.unit as PlanUnit} items={v.plan.items as PlanItem[]} errors={e.plan} sumError={e.planSum} maxDate={v.allYear ? undefined : v.end} {...planHandlers} />
+        )}
+      </div>
+  );
   if (module === 'studyAbroad') {
     return (
       <div className="p-6 pb-10">
@@ -205,17 +233,16 @@ export function ProgramInfoForm({ module = 'exchange', value: v, errors: e = {},
           <div className="text-sm text-grey-600 mb-3">Program Info</div>
           {nameField}
           <div className="mt-4">
-            <FieldLabel>Program Images</FieldLabel>
+            <FieldLabel>Program Media</FieldLabel>
             {images}
           </div>
         </div>
+        {payments('wcard p-6 mt-3')}
       </div>
     );
   }
-  const mode: PaymentMode = v.noPay ? 'none' : v.mode ?? 'full';
   const inc = v.inc ?? { pl: true, visa: true, flight: true };
   const setGeo = (countries: string[], citySel: CitySel[]) => set({ countries, citySel, country: countries.join(', '), city: citySel.map((x) => x[1]).join(', ') });
-  const total = parseFloat(String(v.amount ?? '').replace(/[^0-9.]/g, '')) || 0;
   return (
     <div className="p-6 pb-10">
       <Card variant="field" title="Program Info">
@@ -248,31 +275,7 @@ export function ProgramInfoForm({ module = 'exchange', value: v, errors: e = {},
           <DateField label="End Date" value={v.end} error={e.end} disabled={v.allYear} onChange={(x) => set({ end: x })} />
         </div>
       </div>
-      <div className="wcard p-6 mb-3">
-        <div className="flex items-center justify-between gap-3 mb-1 flex-wrap">
-          <div>
-            <div className="text-sm text-grey-600">Payments</div>
-            <div className="text-xs text-grey-600 mt-0.5">{PLAN_HINT[mode]}</div>
-          </div>
-          <PaymentModeSegment mode={mode} onMode={(m) => set(m === 'none' ? { noPay: true } : { noPay: false, mode: m })} />
-        </div>
-        <div className="mt-4">
-          <FieldLabel>Amount</FieldLabel>
-          <input
-            className={clsx('inp', e.amount && !v.noPay && '!border-red-600', v.noPay && 'opacity-50 cursor-not-allowed')}
-            value={v.noPay ? '' : v.amount ?? ''}
-            placeholder={v.noPay ? 'No payment for this program' : 'e.g. 2000$'}
-            disabled={v.noPay}
-            aria-disabled={v.noPay ? true : undefined}
-            aria-label="Amount"
-            onChange={(x) => set({ amount: x.target.value })}
-          />
-          {v.noPay ? null : <FieldError>{e.amount}</FieldError>}
-        </div>
-        {mode === 'inst' && v.plan && (
-          <PaymentPlan total={total} unit={v.plan.unit as PlanUnit} items={v.plan.items as PlanItem[]} errors={e.plan} sumError={e.planSum} maxDate={v.allYear ? undefined : v.end} {...planHandlers} />
-        )}
-      </div>
+      {payments('wcard p-6 mb-3')}
       <div className="wcard p-6 mb-3">
         <div className="text-sm text-grey-600 mb-3">Program Media</div>
         {images}

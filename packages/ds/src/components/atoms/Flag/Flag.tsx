@@ -38,6 +38,18 @@ const SVG_FLAGS: Record<string, [string, ReactNode]> = {
   HU: ['0 0 3 3', <>
     <rect width="3" height="1" fill={R('ce2939')} /><rect y="1" width="3" height="1" fill={W} /><rect y="2" width="3" height="1" fill={R('477050')} />
   </>],
+  MY: ['0 0 14 14', <>
+    <rect y="0" width="14" height="1" fill={R('cc0001')} /><rect y="1" width="14" height="1" fill={W} /><rect y="2" width="14" height="1" fill={R('cc0001')} /><rect y="3" width="14" height="1" fill={W} /><rect y="4" width="14" height="1" fill={R('cc0001')} /><rect y="5" width="14" height="1" fill={W} /><rect y="6" width="14" height="1" fill={R('cc0001')} /><rect y="7" width="14" height="1" fill={W} /><rect y="8" width="14" height="1" fill={R('cc0001')} /><rect y="9" width="14" height="1" fill={W} /><rect y="10" width="14" height="1" fill={R('cc0001')} /><rect y="11" width="14" height="1" fill={W} /><rect y="12" width="14" height="1" fill={R('cc0001')} /><rect y="13" width="14" height="1" fill={W} /><rect width="7" height="8" fill={R('010066')} /><circle cx="3.3" cy="4" r="2.2" fill={R('ffcc00')} /><circle cx="3.9" cy="4" r="1.8" fill={R('010066')} /><circle cx="5.4" cy="4" r=".7" fill={R('ffcc00')} />
+  </>],
+  TR: ['0 0 30 30', <>
+    <rect width="30" height="30" fill={R('e30a17')} /><circle cx="12" cy="15" r="7" fill={W} /><circle cx="13.8" cy="15" r="5.6" fill={R('e30a17')} /><path d="M19.5 15l4.2-1.4-2.6 3.6v-4.4l2.6 3.6z" fill={W} />
+  </>],
+  AE: ['0 0 12 12', <>
+    <rect width="12" height="12" fill={R('00732f')} /><rect y="4" width="12" height="4" fill={W} /><rect y="8" width="12" height="4" fill={R('000000')} /><rect width="4" height="12" fill={R('ff0000')} />
+  </>],
+  US: ['0 0 13 13', <>
+    <rect y="0" width="13" height="1" fill={R('b22234')} /><rect y="1" width="13" height="1" fill={W} /><rect y="2" width="13" height="1" fill={R('b22234')} /><rect y="3" width="13" height="1" fill={W} /><rect y="4" width="13" height="1" fill={R('b22234')} /><rect y="5" width="13" height="1" fill={W} /><rect y="6" width="13" height="1" fill={R('b22234')} /><rect y="7" width="13" height="1" fill={W} /><rect y="8" width="13" height="1" fill={R('b22234')} /><rect y="9" width="13" height="1" fill={W} /><rect y="10" width="13" height="1" fill={R('b22234')} /><rect y="11" width="13" height="1" fill={W} /><rect y="12" width="13" height="1" fill={R('b22234')} /><rect width="6" height="7" fill={R('3c3b6e')} />
+  </>],
 };
 
 /** Country codes that have a vector flag. */

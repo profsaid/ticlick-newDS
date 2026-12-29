@@ -4,6 +4,8 @@ import type { BuilderDocument } from '@/components/organisms/DocumentsBuilder';
 import { checkMedia } from '@/components/molecules/FileDropzone';
 import type { RuleType } from '@/components/molecules/RuleCard';
 import type { Reminder } from '@/utils/reminders';
+import type { ActionMessage } from '@/components/organisms/StageActions';
+import { needsActFill, saActFill, saStages } from './saStages';
 import { COUNTRY_LIST } from '@/utils/geo';
 import type { ProgramInfoErrors, ProgramInfoValue } from '@/components/organisms/ProgramInfoForm';
 import type { PlanItem, PlanUnit } from '@/components/molecules/PaymentPlan';
@@ -56,8 +58,19 @@ export interface RuleItem {
   ans?: string;
   /** Document type: id of the linked document. */
   did?: string;
+  /** Study Abroad stage action: its stage key, rule name, outcome and messages (`kind: 'rule'`, no `type`). */
+  act?: boolean;
+  stk?: string;
+  rn?: string;
+  outcome?: string;
+  msgs?: ActionMessage[];
 }
-export interface WizStage { id: string; name: string; desc: string; docName: string; videoName: string; items: RuleItem[] }
+export interface WizStage {
+  id: string; name: string; desc: string; docName: string; videoName: string; items: RuleItem[];
+  /** Study Abroad: one of the fixed stages, and whether it is hidden in this program. */
+  fixedSt?: boolean;
+  hidden?: boolean;
+}
 /** A section of the store: `stage` is a stage id (DS sections carry the stage name). */
 export interface StoreSection extends Omit<BuilderSection, 'stage'> { stage?: string | null }
 
@@ -90,8 +103,13 @@ export interface WizState extends BuilderSlice {
   live?: boolean;
   /** Snapshot taken at the last publish. */
   base?: WizSnapshot;
+  /** Study Abroad: the fixed stages are in place (`saFixed`). */
+  saFixed?: boolean;
+  /** Study Abroad: the Schools step (`S.wiz.sch`). */
+  sch?: SchoolsPick;
 }
-export type WizSnapshot = Pick<WizState, 'info' | 'stages' | 'sections' | 'docs'>;
+export interface SchoolsPick { cc: string; pick: string[]; q: string }
+export type WizSnapshot = Pick<WizState, 'info' | 'stages' | 'sections' | 'docs' | 'sch' | 'saFixed'>;
 export interface CoreState extends BuilderSlice {
   created: boolean;
   bannerOpen: boolean;
@@ -131,6 +149,24 @@ export const coreStore = createStore<CoreState>(initCore);
 export const useWiz = () => useSyncExternalStore(wizStore.subscribe, wizStore.get);
 export const useCore = () => useSyncExternalStore(coreStore.subscribe, coreStore.get);
 
+/* ------------------------------------------------------------------ module (prototype `MODST` / `swapMod`) */
+
+export type Mod = 'ex' | 'sa';
+let mod: Mod = 'ex';
+let parked: { wiz: WizState; core: CoreState } = { wiz: initWiz(), core: initCore() };
+/** Exchange and Study Abroad each keep their own wizard and Core Application: the router swaps them when the module of the route changes. */
+export function swapMod(m: Mod) {
+  if (m === mod) return;
+  const cur = { wiz: wizStore.get(), core: coreStore.get() };
+  mod = m;
+  wizStore.set(parked.wiz);
+  coreStore.set(parked.core);
+  parked = cur;
+}
+export const isSA = () => mod === 'sa';
+/** A path of the current module: `/create/info` → `/sa/create/info` inside Study Abroad (prototype `modR`). */
+export const modR = (path: string) => (isSA() && !path.startsWith('/sa/') ? `/sa${path}` : path);
+
 /** The prototype's `resetWiz()`: back to the sample defaults (the Core hint keeps its dismissed state). */
 export function resetWizard(opts: { editName?: string } = {}) {
   const w = initWiz(wizStore.get().coreHint);
@@ -145,7 +181,7 @@ export const wtSections = (): StoreSection[] => WT_APP.map((sec) => ({
 }));
 /** What was published from the wizard, by row id (prototype `S.progWiz`). */
 export const savedPrograms = new Map<string, WizSnapshot>();
-export const wizSnapshot = (w: WizState): WizSnapshot => structuredClone({ info: w.info, stages: w.stages, sections: w.sections, docs: w.docs });
+export const wizSnapshot = (w: WizState): WizSnapshot => structuredClone({ info: w.info, stages: w.stages, sections: w.sections, docs: w.docs, sch: w.sch, saFixed: w.saFixed });
 
 export interface ProgramTableRow { id?: string | number; name: string; status?: string; start?: string; deadline?: string }
 const COUNTRY_BY_NAME: Array<[string, RegExp]> = [['Turkey', /turkey/i], ['United Kingdom', /\bUK\b|london|oxford/i], ['Spain', /spain/i], ['United Arab Emirates', /dubai/i], ['Canada', /canada/i], ['Australia', /australia/i], ['Germany', /german|berlin/i], ['Japan', /japan/i], ['France', /france/i]];
@@ -159,12 +195,14 @@ export function wizFromRow(row?: ProgramTableRow | null) {
   else {
     const i = w.info;
     if (isWT(row.name)) { w.sections = wtSections(); w.secIdx = 0; }
+    if (!isSA()) {
     i.ptype = /intern/i.test(row.name) ? 'Internship' : /camp/i.test(row.name) ? 'Camp Counselor' : 'Work and Travel';
     i.countries = [(COUNTRY_BY_NAME.find(([, x]) => x.test(row.name)) ?? ['United States'])[0]];
     i.country = i.countries[0];
     i.start = isoDay(row.start);
     i.end = isoDay(row.deadline);
     if (!i.start || !i.end || i.end <= i.start) { i.allYear = true; i.start = ''; i.end = ''; }
+    }
     i.desc = i.desc || 'Sample description.';
     i.amount = '2000'; /* sample values: the table rows hold no program details */
   }
@@ -312,6 +350,11 @@ export const plan = {
 export function infoErrors(f: ProgramInfoValue): ProgramInfoErrors {
   const e: ProgramInfoErrors = {};
   if (!f.name.trim()) e.name = 'Enter the program name';
+  if (isSA()) {
+    if (!f.noPay && !String(f.amount ?? '').trim()) e.amount = 'Enter the amount';
+    planValidate(f, e);
+    return e;
+  }
   if (!f.ptype) e.ptype = 'Select a program type';
   if (!f.country) e.country = 'Select at least one country';
   if (!f.allYear) { if (!f.start) e.start = 'Select a start date'; if (!f.end) e.end = 'Select an end date'; }
@@ -392,8 +435,20 @@ export const stagesApi = {
   },
 };
 
-/** A new rule (`newRule`): True/False Yes / No, required, public. Payment is Study Abroad only. */
-export const newRule = (id = uid()): RuleItem => ({ id, kind: 'rule', name: '', type: 'True/False', cond: '=', amount: '', opts: ['Yes', 'No'], pick: 0, req: true, vis: 'Public', note: '', rems: [] });
+/** A new rule (`newRule`): True/False Yes / No, required, public; in Study Abroad it starts as Payment. */
+export const newRule = (id = uid()): RuleItem => ({ id, kind: 'rule', name: '', type: isSA() ? 'Payment' : 'True/False', cond: '=', amount: '', opts: isSA() ? [] : ['Yes', 'No'], pick: 0, req: true, vis: 'Public', note: '', rems: [] });
+
+/** `wizSeed`: a Study Abroad program gets the fixed stages the first time its Stages step opens. */
+export function seedSaStages() {
+  const cur = wizStore.get();
+  if (cur.saFixed) { if (needsActFill(cur.stages)) wizStore.update((w) => saActFill(w.stages)); return; }
+  wizStore.update((w) => { w.saFixed = true; w.stages = saStages(uid); w.stageIdx = 0; w.ruleSel = 'act-Shortlist-0'; });
+}
+/** Show / hide a fixed stage. */
+export const toggleStageHidden = (i: number) => wizStore.update((w) => { const s = w.stages[i]; if (s) s.hidden = !s.hidden; });
+/** Schools step. */
+export const schoolsOfWiz = (w: WizState): SchoolsPick => w.sch ?? { cc: 'DE', pick: ['tum', 'rwth'], q: '' };
+export const patchSchools = (fn: (s: SchoolsPick) => void) => wizStore.update((w) => { const s = { ...schoolsOfWiz(w), pick: [...schoolsOfWiz(w).pick] }; fn(s); w.sch = s; });
 
 /* rules and what they link to (`ruleQs`, `ruleQ`, `ruleDs`, `ruleD`, `ruleUnlinked`, `ruleIssues`) */
 export interface RuleQuestion { g: string; q: BuilderQuestion }

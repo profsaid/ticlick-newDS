@@ -9,9 +9,9 @@ import { SUBS } from '@crm/shared/wizard-samples';
 import { ReviewSummary, reviewChanges, reviewIssues, usePublishing, usePublishProgram, useReviewNav } from './review';
 import { useSaveTemplate } from './TemplateDialogs';
 import { useWizardUi } from './useWizardUi';
-import { coreStore, resetWizard, useCore, useWiz, wizFromRow, wizStore, type Ctx } from './wizardStore';
+import { coreTitle, wizSteps, wizTitle } from './WizardShells';
+import { coreStore, modR, resetWizard, useCore, useWiz, wizFromRow, wizStore, type Ctx } from './wizardStore';
 
-const WIZ_STEPS = ['Program Info', 'Stages', 'Application', 'Documents'];
 const CORE_STEPS = ['Program Creation', 'Application', 'Documents'];
 const CORE_SUBS = ['Learn how it works', SUBS[2], SUBS[3]];
 const chime = () => setTimeout(() => playSfx('success'), 380);
@@ -22,7 +22,8 @@ export function ReviewPage({ ctx }: { ctx: Ctx }) {
   const w = useWiz();
   const c = useCore();
   const s = core ? c : w;
-  const go = useNavigate();
+  const nav = useNavigate();
+  const go = (path: string) => nav(modR(path));
   const ui = useWizardUi();
   const save = useSaveTemplate();
   const publishProgram = usePublishProgram();
@@ -32,7 +33,8 @@ export function ReviewPage({ ctx }: { ctx: Ctx }) {
   const errs = issues.filter((x) => x.level === 'err');
   const changes = live ? reviewChanges(ctx, s) : [];
   const nothing = live && !changes.length;
-  const steps = core ? CORE_STEPS : WIZ_STEPS;
+  const wiz = wizSteps();
+  const steps = core ? CORE_STEPS : wiz.names;
   const bad = new Set(errs.map((x) => x.step));
 
   const done = () => {
@@ -66,9 +68,9 @@ export function ReviewPage({ ctx }: { ctx: Ctx }) {
   return (
     <>
       <WizardPage
-        route={`${base}/review`}
+        route={modR(`/${base}/review`).slice(1)}
         wizard={{
-          title: core ? 'Exchange Core Application' : w.editName ? `Edit "${w.editName}"` : 'New Exchange Program',
+          title: core ? coreTitle() : wizTitle(w.editName),
           onBack: () => go('/programs'),
           titleExtra: !core && w.tplName ? <span className="pill !h-7 bg-primary-100 text-primary-1000 max-w-[280px]" data-pt-pill><span className="truncate">Template: {w.tplName}</span></span> : undefined,
           headerAction: core ? undefined : (
@@ -76,7 +78,7 @@ export function ReviewPage({ ctx }: { ctx: Ctx }) {
               <Icon name="vx:layer" size={18} color="#5B31AA" />Save as template
             </button>
           ),
-          steps: <WizardStepper steps={steps} current={-1} done={steps.map((_, k) => k).filter((k) => !bad.has(steps[k]))} subtitles={core ? CORE_SUBS : SUBS} onStep={(i) => go(`/${base}/${core ? ['creation', 'application', 'documents'][i] : ['info', 'stages', 'application', 'documents'][i]}`)} />,
+          steps: <WizardStepper steps={steps} current={-1} done={steps.map((_, k) => k).filter((k) => !bad.has(steps[k]))} subtitles={core ? CORE_SUBS : wiz.subs} onStep={(i) => go(`/${core ? ['core/creation', 'core/application', 'core/documents'][i] : wiz.routes[i]}`)} />,
           footer: (
             <>
               <WizardPrevious onClick={() => go(`/${base}/documents`)} />

@@ -28,7 +28,7 @@ export interface MenuGroup {
 export const GROUPS: Record<string, MenuGroup> = {
   programs: { label: 'Programs Management', icon: 'tc-course', subs: [['ex', 'Exchange Programs', 'programs'], ['sa', 'Study Abroad Programs', 'sa/programs']] },
   ce: { label: 'Cultural Exchange', icon: 'tc-exchange-program', subs: [['track', 'Tracker', 'tracker'], ['docs', 'Documents', 'documents'], ['place', 'Placements', 'placements'], ['apps', 'Applications', 'applications'], ['all', 'All Participants', 'all-participants', 'switcher']] },
-  sa: { label: 'Study Abroad', icon: 'tc-study-abroad-program', subs: [['track', 'Tracker', 'sa/tracker'], ['docs', 'Documents', 'sa/documents'], ['sch', 'Schools applications', 'sa/school-applications'], ['apps', 'Applications', 'sa/applications']] },
+  sa: { label: 'Study Abroad', icon: 'tc-study-abroad-program', subs: [['track', 'Tracker', 'sa/tracker'], ['docs', 'Documents', 'sa/documents']] },
   schools: { label: 'Schools & Majors', icon: 'tc-university', subs: [['finder', 'Program Finder', 'sa/finder'], ['schools', 'Schools', 'sa/schools']] },
   plc: { label: 'Placements', icon: 'tc-placement', subs: [['view', 'View Placements', 'all-placements'], ['hosts', 'Host Companies', 'host-companies']] },
   other: { label: 'Other', icon: 'more-circle' /* no such icon in the prototype: it draws none */, subs: [['settings', 'Settings', 'settings'], ['users', 'System Users', 'system-users'], ['ann', 'Announcements', 'announcements'], ['unis', 'Local Universities', 'universities']] },

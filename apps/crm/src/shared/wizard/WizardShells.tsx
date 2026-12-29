@@ -8,18 +8,31 @@ import { Icon } from '@/components/atoms/Icon';
 import { useSaveTemplate } from './TemplateDialogs';
 import { SUBS } from '@crm/shared/wizard-samples';
 import { useWizardUi, type WizardUi } from './useWizardUi';
-import { clearCoreDraw, clearDraw, CORE_STEPS, coreStore, markCoreDone, markStepDone, resetWizard, useCore, useWiz, validateInfo, WIZ_STEPS, wizStore } from './wizardStore';
+import { clearCoreDraw, clearDraw, CORE_STEPS, isSA, modR, coreStore, markCoreDone, markStepDone, resetWizard, useCore, useWiz, validateInfo, WIZ_STEPS, wizStore } from './wizardStore';
 
 const WIZ_NAMES = ['Program Info', 'Stages', 'Application', 'Documents'];
+/* Study Abroad has a Schools step after Program Info (prototype `SUBS_SA`: no subtitle of its own) */
+const SA_NAMES = ['Program Info', 'Schools', 'Stages', 'Application', 'Documents'];
+const SA_SUBS = [SUBS[0], null, SUBS[1], SUBS[2], SUBS[3]];
+/** Steps of the program wizard of the current module: names, subtitles and routes (without the `sa/` prefix). */
+export const wizSteps = () => (isSA()
+  ? { names: SA_NAMES, subs: SA_SUBS, routes: ['create/info', 'create/schools', 'create/stages', 'create/application', 'create/documents'] }
+  : { names: WIZ_NAMES, subs: SUBS, routes: [...WIZ_STEPS] as string[] });
+export const wizTitle = (editName?: string) => (editName ? `Edit "${editName}"` : isSA() ? 'New Study Abroad Program' : 'New Exchange Program');
+export const coreTitle = () => (isSA() ? 'Study Abroad Core Application' : 'Exchange Core Application');
 const CORE_NAMES = ['Program Creation', 'Application', 'Documents'];
 const CORE_SUBS = ['Learn how it works', SUBS[2], SUBS[3]];
 const chime = () => setTimeout(() => playSfx('success'), 380);
 
-/** The four steps of the new Exchange program wizard: title, stepper, footer (Cancel / Previous, Save for later, Next / Publish) and the prototype's `wizBack`, `wizCancel`, `wstep`, `wprev`, `wnext`, `saveLater`, `wpublish`. */
-export function ExchangeWizardPage({ step, children }: { step: 0 | 1 | 2 | 3; children: (ui: WizardUi) => ReactNode }) {
+/** The steps of the new program wizard (Exchange: 4, Study Abroad: 5): title, stepper, footer (Cancel / Previous, Save for later, Next / Publish) and the prototype's `wizBack`, `wizCancel`, `wstep`, `wprev`, `wnext`, `saveLater`, `wpublish`. */
+export function ExchangeWizardPage({ step, children }: { step: 0 | 1 | 2 | 3 | 'schools'; children: (ui: WizardUi) => ReactNode }) {
   const ui = useWizardUi();
   const w = useWiz();
-  const go = useNavigate();
+  const nav = useNavigate();
+  const go = (path: string) => nav(modR(path));
+  const { names, subs, routes } = wizSteps();
+  const route = step === 'schools' ? 'create/schools' : WIZ_STEPS[step];
+  const at = routes.indexOf(route);
   const save = useSaveTemplate();
   useEffect(() => {
     if (!w.draw) return undefined;
@@ -27,7 +40,7 @@ export function ExchangeWizardPage({ step, children }: { step: 0 | 1 | 2 | 3; ch
     return () => clearTimeout(t);
   }, [w.draw]);
 
-  const last = step === 3;
+  const last = at === routes.length - 1;
   const cancel = () => ui.openModal('Discard this program?', 'Your changes will be lost.', [
     { label: 'Keep editing' },
     { label: 'Discard', variant: 'primary', fn: () => { resetWizard(); go('/programs'); } },
@@ -38,17 +51,17 @@ export function ExchangeWizardPage({ step, children }: { step: 0 | 1 | 2 | 3; ch
       if (msg) { toast(msg); return; }
     }
     if (last) { go('/create/review'); return; }
-    if (!wizStore.get().doneR.includes(WIZ_STEPS[step])) chime();
-    markStepDone(WIZ_STEPS[step]);
-    go(`/${WIZ_STEPS[step + 1]}`);
+    if (!wizStore.get().doneR.includes(route)) chime();
+    markStepDone(route);
+    go(`/${routes[at + 1]}`);
   };
-  const done = w.doneR.map((r) => WIZ_STEPS.indexOf(r as (typeof WIZ_STEPS)[number])).filter((i) => i >= 0);
+  const done = w.doneR.map((r) => routes.indexOf(r)).filter((i) => i >= 0);
   return (
     <>
       <WizardPage
-        route={WIZ_STEPS[step]}
+        route={modR(`/${route}`).slice(1)}
         wizard={{
-          title: w.editName ? `Edit "${w.editName}"` : 'New Exchange Program',
+          title: wizTitle(w.editName),
           onBack: () => go('/programs'),
           titleExtra: w.tplName ? <span className="pill !h-7 bg-primary-100 text-primary-1000 max-w-[280px]" data-pt-pill><span className="truncate">Template: {w.tplName}</span></span> : undefined,
           headerAction: (
@@ -56,10 +69,10 @@ export function ExchangeWizardPage({ step, children }: { step: 0 | 1 | 2 | 3; ch
               <Icon name="vx:layer" size={18} color="#5B31AA" />Save as template
             </button>
           ),
-          steps: <WizardStepper steps={WIZ_NAMES} current={step} done={done} subtitles={SUBS} drawIndex={w.draw ? WIZ_STEPS.indexOf(w.draw as (typeof WIZ_STEPS)[number]) : -1} onStep={(i) => go(`/${WIZ_STEPS[i]}`)} />,
+          steps: <WizardStepper steps={names} current={at} done={done} subtitles={subs} drawIndex={w.draw ? routes.indexOf(w.draw) : -1} onStep={(i) => go(`/${routes[i]}`)} />,
           footer: (
             <>
-              {step === 0 ? <WizardPrevious label="Cancel" onClick={cancel} /> : <WizardPrevious onClick={() => go(`/${WIZ_STEPS[step - 1]}`)} />}
+              {at === 0 ? <WizardPrevious label="Cancel" onClick={cancel} /> : <WizardPrevious onClick={() => go(`/${routes[at - 1]}`)} />}
               <WizardNext nextLabel={last ? 'Review and publish' : 'Next'} onSaveLater={() => toast('Saved as draft')} onNext={next} />
             </>
           ),
@@ -77,7 +90,8 @@ export function ExchangeWizardPage({ step, children }: { step: 0 | 1 | 2 | 3; ch
 export function CoreWizardPage({ step, children }: { step: 1 | 2; children: (ui: WizardUi) => ReactNode }) {
   const ui = useWizardUi();
   const c = useCore();
-  const go = useNavigate();
+  const nav = useNavigate();
+  const go = (path: string) => nav(modR(path));
   useEffect(() => {
     if (c.draw < 0) return undefined;
     const t = setTimeout(clearCoreDraw, 1500);
@@ -96,9 +110,9 @@ export function CoreWizardPage({ step, children }: { step: 1 | 2; children: (ui:
   return (
     <>
       <WizardPage
-        route={CORE_STEPS[step]}
+        route={modR(`/${CORE_STEPS[step]}`).slice(1)}
         wizard={{
-          title: 'Exchange Core Application',
+          title: coreTitle(),
           onBack: () => go('/programs'),
           steps: <WizardStepper steps={CORE_NAMES} current={step} done={[0, ...c.doneC]} subtitles={CORE_SUBS} drawIndex={c.draw} onStep={(i) => go(`/${CORE_STEPS[i]}`)} />,
           footer: (

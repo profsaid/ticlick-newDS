@@ -22,6 +22,8 @@ import type { TableFixture } from '@crm/shared/table/cells';
 import { useResource, type ResourceKey } from '@crm/data';
 import { ParticipantPeek } from '@crm/shared/profile/ParticipantPeek';
 import { useProgram } from '@crm/shared/program/useProgram';
+import { useVisaRecords } from '@crm/shared/visa/store';
+import { withVisa } from '@crm/shared/visa/CeVisaCell';
 import { usePaxChanges, trackerView, inPending, takeTrackerPending } from '@crm/shared/status/paxStatus';
 import type { ProgramRecord } from '@crm/shared/status/useStatusFlow';
 import { useTableControls } from '@crm/shared/table/useTableControls';
@@ -32,7 +34,7 @@ import { CONTROLS } from '@crm/shared/table/controls';
 /** The prototype's `EX_STG`: the stage tabs of a Cultural Exchange program. */
 const STAGES = ['Profile', 'Ticket', 'Interview', 'Visa', 'Travel'];
 /** The prototype's `STEPS`: the steps of each stage, in order. */
-const STEPS: Record<string, string[]> = { Profile: ['Application form', 'Passport copy', 'Photo'], Ticket: ['Flight booked', 'Ticket uploaded'], Interview: ['Interview booked', 'Interview passed'], Visa: ['DS-160 submitted', 'Visa appointment', 'Visa result'], Travel: ['Pre-departure briefing', 'Arrival confirmed'] };
+const STEPS: Record<string, string[]> = { Profile: ['Application form', 'Passport copy', 'Photo'], Ticket: ['Flight booked', 'Ticket uploaded'], Interview: ['Interview booked', 'Interview passed'], Visa: ['Visa received'] /* 24 Dec: the visa records replace DS-160 / appointment / result */, Travel: ['Pre-departure briefing', 'Arrival confirmed'] };
 const PAGE = 25;
 /** `ce-kanban__<program>` (`extract-ce-kanban.py`): the Active participants a `kbCard` reads. */
 interface KanbanFile { program: string; cards: Array<{ id: string; name: string; code: string; email: string; stage: string; done: number; steps: number[]; partner: string; assigned: string; reached: string; wr: number; act: number }> }
@@ -63,7 +65,7 @@ function withChanges(views: Record<string, TableFixture>, changes: Record<string
   };
   const seen = new Set<string>();
   for (const [v, fx] of Object.entries(views)) {
-    if (v === 'Pending') continue;
+    if (v === 'Pending' || v === 'All') continue;
     for (const r of fx.rows as Row[]) {
       const c = changes[r.id];
       const to = c ? trackerView(c) : v;
@@ -76,6 +78,8 @@ function withChanges(views: Record<string, TableFixture>, changes: Record<string
     if (!c) rows.Pending.push(r);
   }
   const n = (id: string) => Number(id.replace(/\D/g, ''));
+  /* All lists a record wherever it moved: only a delete drops it and an archive marks it */
+  if (rows.All) rows.All = (views.All.rows as Row[]).filter((r) => !changes[r.id]?.deleted).map((r) => { const c = changes[r.id]; return c ? { ...r, arch: c.archived && c.status !== 'Active' ? 1 : undefined } : r; });
   return Object.fromEntries(Object.entries(views).map(([v, fx]) => [v, { ...fx, rows: moved.has(v) ? [...rows[v]].sort((a, b) => n(a.id) - n(b.id)) : rows[v] }]));
 }
 /** Assigned to / Partner edited this session (Kanban Assign, table pickers): the cell shows the new name; cleared shows the empty cell. */
@@ -109,7 +113,7 @@ const Page = ({ view: asked }: { view: TrackerView }) => {
   const [toast, setToast] = useState<string | null>(null);
   const [undo, setUndo] = useState<(() => void) | null>(null);
   const [view, setView] = useState<TrackerView>(first);
-  const [stage, setStage] = useState('Profile');
+  const [stage, setStage] = useState('Profile') /* 'All' = every stage + Completed + Exited (24 Dec) */;
   const [open, setOpen] = useState<string | null>(null);
   const [viewIds, setViewIds] = useState<string[] | null>(null) /* the rows as the table lists them (filters, sort): Previous / Next follow it */;
   const [layout, setLayout] = useState<'table' | 'kanban'>('table');
@@ -129,7 +133,8 @@ const Page = ({ view: asked }: { view: TrackerView }) => {
   const raw = file.data as unknown as TrackerFile | undefined;
   const changes = usePaxChanges(program);
   const edited = usePaxEdits(program);
-  const data = useMemo(() => (raw ? { ...raw, views: withEdits(withChanges(raw.views, changes), edited) } : undefined), [raw, changes, edited]);
+  const visas = useVisaRecords(program);
+  const data = useMemo(() => (raw ? { ...raw, views: Object.fromEntries(Object.entries(withEdits(withChanges(raw.views, changes), edited)).map(([v, fx]) => [v, withVisa(fx, visas)])) as Record<string, TableFixture> } : undefined), [raw, changes, edited, visas]);
   const key = view === 'Active' ? stage : view === 'Exited' && pend ? 'Pending' : status;
   const [archSel, setArchSel] = useState<string[]>([]);
   /** Archived filter (13 Dec, prototype `pstArchOk`): nothing picked = archived records stay out; picked values are applied by the table's row filter. */
@@ -160,6 +165,7 @@ const Page = ({ view: asked }: { view: TrackerView }) => {
     return act.every(([fk, set]) => {
       const kind = fk[0] === '@' || fk[0] === '#' ? fk[0] : '';
       const cell = hit.row.cells[Number((kind ? fk.slice(1) : fk).slice(1))];
+      if (cell?.k === 'visa') return kind === '@' ? (set[0] === 'none' ? !cell.date : dateFilterMatches(set[0], String(cell.date), new Date().toISOString().slice(0, 10))) : set.includes(String(cell.t));
       if (kind === '@') return set[0] === 'none' ? !isoOfText(cellText(cell)) : dateFilterMatches(set[0], isoOfText(cellText(cell)), new Date().toISOString().slice(0, 10));
       if (kind === '#') { const n = parseInt(String(cell?.t ?? '0'), 10) || 0; return set.includes(n === 0 ? 'No notes' : n === 1 ? '1 note' : `${n} notes`); }
       const t = cellText(cell);
@@ -197,7 +203,8 @@ const Page = ({ view: asked }: { view: TrackerView }) => {
     const missing = ti > fi ? STAGES.slice(fi, ti).flatMap((s, i) => STEPS[s].slice(c.steps[fi + i]).map((x): [string, string] => [s, x])) : [];
     if (missing.length) setAsk({ code, name: c.name, from, to, missing }); else doMove(code, c.name, to);
   };
-  const rowOps = useMemo(() => ({ preview: (id: string) => setOpen(id) }), []);
+  const [visaAsk, setVisaAsk] = useState(0) /* a Visa status cell opens the side profile on its Visa Info card */;
+  const rowOps = useMemo(() => ({ preview: (id: string) => { setVisaAsk(0); setOpen(id); }, visa: (id: string) => { setVisaAsk((n) => n + 1); setOpen(id); } }), []);
   const go = (v: TrackerView, s = stage, st = status) => { setOpen(null); ctl.reset(); setView(v); setStage(s); setStatus(st); setPend(v === 'Exited'); setPage(1); };
   useEffect(() => {
     const f = () => { if (takeTrackerPending()) { setLayout('table'); setQueryRaw(''); go('Exited', 'Profile', 'Exited'); } };
@@ -208,7 +215,7 @@ const Page = ({ view: asked }: { view: TrackerView }) => {
     <ListPage route="tracker" chips={<ProgramSwitcher programs={programs} value={program} counts={counts} defaultProgram={defaultProgram} onDefaultChange={setDefault} onApplied={(m) => { setUndo(null); setToast(m); }}
       onChange={(p) => { setOpen(null); setProgram(p); setPage(1); setQueryRaw(''); ctl.reset(); }} />}>
       <PaxCard>
-        {layout === 'kanban' ? null : <TrackerStatusTabs stages={STAGES.map((s) => ({ stage: s, count: count(s) }))} stage={stage} view={view}
+        {layout === 'kanban' ? null : <TrackerStatusTabs stages={['All', ...STAGES].map((s) => ({ stage: s, count: count(s) }))} stage={stage} view={view}
           counts={{ Completed: count('Completed'), Exited: count('Exited') }} pending={data?.views.Pending?.rows.length ?? 0} pendingOn={pend}
           onStageChange={(s) => go('Active', s)} onViewChange={(v) => go(v, 'Profile', v)} onPendingChange={(v) => { setOpen(null); setPend(v); setPage(1); }} />}
         <TableToolbar variant="participants" layout={layout} onLayoutChange={setLayout} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} {...ctl.toolbar} onSettings={() => openColumnSettings('page:tracker')} extra={<button type="button" className="btn btn-p h-10 px-4" aria-label="Add" onClick={() => showToast('Add Participants — not part of this flow')}><Icon name="v:plus" size={18} />Add</button>} />
@@ -220,7 +227,7 @@ const Page = ({ view: asked }: { view: TrackerView }) => {
           : <DataTable variant="page" loading columns={LOADING_COLUMNS} rows={[]} />}
       </PaxCard>
       {ctl.overlays}
-      {open ? <ParticipantPeek program={program} id={open} ids={layout === 'kanban' ? (board.data as unknown as KanbanFile | undefined)?.cards.map((c) => c.id) ?? [] : viewIds ?? fixture?.rows.map((r) => String(r.id)) ?? []} onChange={setOpen} onClose={() => setOpen(null)} /> : null}
+      {open ? <ParticipantPeek program={program} id={open} ids={layout === 'kanban' ? (board.data as unknown as KanbanFile | undefined)?.cards.map((c) => c.id) ?? [] : viewIds ?? fixture?.rows.map((r) => String(r.id)) ?? []} onChange={(i) => { setVisaAsk(0); setOpen(i); }} onClose={() => { setVisaAsk(0); setOpen(null); }} focusVisa={visaAsk} /> : null}
       {pick ? <PickerPopover anchor={pick.anchor} search="Search employees…" onClose={() => setPick(null)}
         items={EMPLOYEES.map((o) => ({ value: o, content: <><Avatar name={o} size={22} /><span className="flex-1 truncate">{o}</span>{cur(pick.id) === o ? <Icon name="v:tickCircle" size={16} color="var(--c-primary-1000)" /> : null}</> }))}
         footer={cur(pick.id) ? { label: 'Clear Selection', value: '' } : undefined}

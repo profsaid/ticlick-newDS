@@ -190,6 +190,10 @@ export function DataTable<R extends TableRow = TableRow>({
       const c = colOf(kind ? fk.slice(1) : fk);
       if (!c) return true;
       const f = c.filter;
+      if (f && f.kind === 'statusDate') {
+        if (kind === '@') { const d = (f.date as (x: R) => string)(r); return set[0] === 'none' ? !d : dateFilterMatches(set[0], d, T); }
+        return set.includes((f.status as (x: R) => string)(r));
+      }
       if (kind === '@') {
         const get = f && f.kind !== 'choice' ? (f.kind === 'date' ? (f.date as (x: R) => string)(r) : ((f.dates as (x: R) => string[])(r)[0] ?? '')) : '';
         const dates = f && f.kind === 'notes' ? (f.dates as (x: R) => string[])(r) : [get];
@@ -301,6 +305,17 @@ export function DataTable<R extends TableRow = TableRow>({
     if (f && f.kind === 'date') {
       const none = rows.filter((r) => !(f.date as (x: R) => string)(r)).length;
       return <ColumnFilterPopover variant="date" title={title} anchor={pop.anchor} onClose={close} date={filters[`@${popCol.key}`]?.[0] ?? ''} onDateChange={(v) => setFilter(`@${popCol.key}`, v ? [v] : [])} noDateCount={none} />;
+    }
+    if (f && f.kind === 'statusDate') {
+      const cnt = new Map<string, number>(f.options.map((v) => [v, 0]));
+      rows.forEach((r) => { const v = (f.status as (x: R) => string)(r); cnt.set(v, (cnt.get(v) ?? 0) + 1); });
+      return (
+        <ColumnFilterPopover
+          variant="statusDate" title={title} listLabel={f.label} anchor={pop.anchor} onClose={close} options={[...cnt].map(([value, count]) => ({ value, count }))}
+          noDateCount={rows.filter((r) => !(f.date as (x: R) => string)(r)).length} date={filters[`@${popCol.key}`]?.[0] ?? ''} onDateChange={(v) => setFilter(`@${popCol.key}`, v ? [v] : [])}
+          selected={filters[popCol.key] ?? []} onSelectedChange={(v) => setFilter(popCol.key, v)}
+        />
+      );
     }
     if (f && f.kind === 'notes') {
       const dates = f.dates as (x: R) => string[];

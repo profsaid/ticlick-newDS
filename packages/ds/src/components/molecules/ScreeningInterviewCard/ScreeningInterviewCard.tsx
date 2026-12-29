@@ -87,6 +87,8 @@ export function ScreeningInterviewCard({ date, interview, notes = [], onSchedule
           {si.type === 'Online' && si.link ? <Row label="Meeting link"><a className="text-primary-1000 hover:underline" href={si.link} target="_blank" rel="noopener noreferrer">Open</a></Row> : null}
           {si.type === 'Onsite' && (si.city || si.country) ? <Row label="Place">{[si.city, si.country].filter(Boolean).join(', ')}</Row> : null}
           {si.type === 'Onsite' && si.loc ? <Row label="Location"><a className="text-primary-1000 hover:underline" href={si.loc} target="_blank" rel="noopener noreferrer">Open map</a></Row> : null}
+          {si.type === 'Online' && !si.link ? <Row label="Meeting link"><span className="text-grey-500">Link not added yet</span></Row> : null}
+          {si.type === 'Onsite' && !si.city && !si.country ? <Row label="Place"><span className="text-grey-500">Location not added yet</span></Row> : null}
           {si.who ? <Row label="Interviewer">{si.who}</Row> : null}
         </>
       ) : null}

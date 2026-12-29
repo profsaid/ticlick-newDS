@@ -1,3 +1,4 @@
+import { VISA_STATUSES } from '@/utils/visa';
 import type { ControlsSpec, FilterSpec } from './useTableControls';
 import { cellText, isoOfText } from './cells';
 
@@ -8,7 +9,7 @@ const relIso = (t: string) => { const d = new Date(); const n = /^Today/.test(t)
 const latestOf = (c: unknown) => /Latest (.+) by (.+)$/.exec(String((c as { tip?: string } | undefined)?.tip ?? ''));
 const NOTE_PEOPLE = ['Mohamed Saeed', 'Ahmad Al-Mashaikh', 'Saad Mohamed', 'Aya Alaa', 'Ehab Mutaweaa'];
 const EX_STG = ['Profile', 'Ticket', 'Interview', 'Visa', 'Travel'];
-const VISA_ST = ['Not started', 'Scheduled', 'Approved', 'Refused'];
+const VISA_ST = [...VISA_STATUSES];
 const PAY_ST = ['Paid', 'Partially Paid', 'Unpaid', 'Overdue'];
 const PLACE_ST = ['Unassigned', 'Selecting', 'Waiting approval', 'Approved', 'Rejected'];
 const DOCS_F = ['Passport missing', 'Photo missing', 'CV missing', 'Bank Statement missing', 'Medical Certificate missing', 'Any Pending', 'Any Rejected', 'All Approved', 'Any not uploaded'];

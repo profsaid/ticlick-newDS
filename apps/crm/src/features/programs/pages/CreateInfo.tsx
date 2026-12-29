@@ -1,6 +1,7 @@
 // Page `CreateInfo` — one component per state; ../routes.ts says which one each route renders.
 import { ProgramInfoForm, type ProgramInfoValue } from '@/components/organisms/ProgramInfoForm';
 import { PLAN_DUE, type PlanDue } from '@/components/molecules/PaymentPlan';
+import { PLACEMENTS } from '@/components/molecules/PlacementCell';
 import { removedToast, toast } from '@crm/shared/toast/toast';
 import { ExchangeWizardPage } from '@crm/shared/wizard/WizardShells';
 import { addImages, PROGRAM_TYPES, patchInfo, plan, setProgramType, useWiz } from '@crm/shared/wizard/wizardStore';
@@ -15,6 +16,7 @@ function InfoStep({ ui }: { ui: WizardUi }) {
   return (
     <ProgramInfoForm
       module="exchange"
+      placements={PLACEMENTS}
       value={value}
       errors={w.err}
       onChange={patchInfo}

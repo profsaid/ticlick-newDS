@@ -11,11 +11,11 @@ repo = pathlib.Path(__file__).resolve().parents[3]
 spec = importlib.util.spec_from_file_location("extract", repo / "packages/mocks/scripts/extract.py")
 ex = importlib.util.module_from_spec(spec); spec.loader.exec_module(ex)
 src = repo / "packages/ds/scripts/ref/proto-offline.html"
-VIEWS = ["Profile", "Ticket", "Interview", "Visa", "Travel", "Completed", "Exited", "Pending"]
+VIEWS = ["Profile", "Ticket", "Interview", "Visa", "Travel", "Completed", "Exited", "Pending", "All"]
 slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 with sync_playwright() as p:
-    b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1512, "height": 982})
+    b = p.chromium.launch(executable_path="/opt/pw-browsers/chromium-1243/chrome-linux64/chrome"); pg = b.new_page(viewport={"width": 1512, "height": 982})
     pg.clock.install(time="2026-12-07T10:00:00+02:00")
     pg.goto(src.as_uri() + "#knowledge-center"); pg.wait_for_timeout(2500); pg.evaluate("location.hash='#tracker'"); pg.wait_for_timeout(2500)  # as a user gets there: the later prototype layers are applied
     progs = pg.evaluate("()=>EXP")
@@ -23,7 +23,7 @@ with sync_playwright() as p:
         pg.evaluate("p=>{S.ce.prog=p;PS.ceTrack=2000;PG.ceTrack=1;S.cf.stg=new Set();render()}", prog); pg.wait_for_timeout(900)
         out = {"program": prog, "views": {}}
         for v in VIEWS:
-            if v in ("Completed", "Exited", "Pending"):  # a status tab keeps the step columns of the stage chosen last: start from Profile, as a person opening the page does
+            if v in ("Completed", "Exited", "Pending", "All"):  # a status tab keeps the step columns of the stage chosen last: start from Profile, as a person opening the page does
                 pg.evaluate("()=>{S.xf&&S.xf.ceTrack&&delete S.xf.ceTrack.arch;const b=[...document.querySelectorAll('#page .tabrow button')].find(x=>x.innerText.trim().startsWith('Profile'));b&&b.click()}"); pg.wait_for_timeout(500)
             t = "Exited" if v == "Pending" else v
             pg.evaluate("t=>{const b=[...document.querySelectorAll('#page .tabrow button')].find(x=>x.innerText.trim().startsWith(t));b&&b.click()}", t); pg.wait_for_timeout(700)

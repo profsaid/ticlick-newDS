@@ -94,10 +94,10 @@ export interface ScheduleAppointmentDrawerProps {
 const TZ = ['Africa/Cairo (GMT+2)', 'Asia/Riyadh (GMT+3)', 'Asia/Dubai (GMT+4)', 'Europe/London (GMT+0)', 'Europe/Berlin (GMT+1)', 'America/New_York (GMT-5)'];
 
 
-function Field({ label, req, error, children }: { label: string; req?: boolean; error?: string; children: ReactNode }) {
+function Field({ label, req, opt, error, children }: { label: string; req?: boolean; /** Grey "(optional)" after the label. */ opt?: boolean; error?: string; children: ReactNode }) {
   return (
     <label className="flex flex-col gap-1.5 text-sm font-medium text-grey-900">
-      <span>{label}{req ? <> <span className="text-red-600" aria-hidden="true">*</span></> : null}</span>
+      <span>{label}{req ? <> <span className="text-red-600" aria-hidden="true">*</span></> : null}{opt ? <> <span className="text-grey-500 font-normal">(optional)</span></> : null}</span>
       {children}
       {error ? <span className="text-xs font-normal text-red-600" role="alert">{error}</span> : null}
     </label>
@@ -126,12 +126,7 @@ export function ScheduleAppointmentDrawer({ onToast,
     if (!st.title.trim()) e.title = 'Enter a title.';
     if (!st.date) e.date = 'Pick a date.';
     if (!st.time) e.time = 'Pick a time.';
-    if (st.type === 'Online' && !st.link.trim()) e.link = 'Add the meeting link.';
-    if (st.type === 'Onsite') {
-      if (!st.country) e.country = 'Choose a country.';
-      if (!st.city) e.city = 'Choose a city.';
-      if (!st.loc.trim()) e.loc = 'Add the location link.';
-    }
+    /* 23 Dec: the meeting link and the onsite place are optional */
     setErr(e);
     if (Object.keys(e).length) return;
     onSubmit?.({ ...st, link: st.type === 'Online' ? st.link.trim() : '', country: st.type === 'Onsite' ? st.country : '', city: st.type === 'Onsite' ? st.city : '', loc: st.type === 'Onsite' ? st.loc.trim() : '', who: st.type === 'Online' ? st.who : null });
@@ -155,7 +150,7 @@ export function ScheduleAppointmentDrawer({ onToast,
       aria-expanded={menu?.k === k}
       onClick={(e) => {
         const list = k === 'tz' ? timezones : k === 'country' ? Object.keys(countries) : countries[st.country] ?? [];
-        if (!list.length) { setErr((x) => ({ ...x, city: 'Choose a country first.' })); return; }
+        if (!list.length) return;
         setMenu({ k, el: e.currentTarget });
       }}
     >
@@ -250,7 +245,7 @@ export function ScheduleAppointmentDrawer({ onToast,
           {st.type === 'Online' ? (
             <>
               {/* 16 Dec: the platform is a drop-down at the end of the Meeting link field */}
-              <Field label="Meeting link" req error={err.link}>
+              <Field label="Meeting link" opt error={err.link}>
                 <div className={clsx('flex items-stretch h-11 rounded-xl border bg-app-input overflow-hidden focus-within:border-primary-1000 focus-within:ring-1 focus-within:ring-primary-1000', err.link ? 'border-red-600' : 'border-primary-200')}>
                   <input type="url" className="flex-1 min-w-0 border-0 bg-transparent px-3 text-sm font-normal focus:ring-0 focus:outline-none" value={st.link} placeholder={st.platform === 'Zoom' ? 'https://zoom.us/j/…' : 'https://meet.google.com/…'} aria-label="Meeting link" onChange={(e) => { set('link', e.target.value); clr('link'); }} />
                   <button type="button" className="shrink-0 px-3 inline-flex items-center gap-1.5 text-sm font-medium text-grey-1000 bg-white border-l border-primary-200 hover:bg-primary-50" aria-haspopup="listbox" aria-expanded={menu?.k === 'platform'} aria-label="Meeting platform" onClick={(e) => setMenu({ k: 'platform', el: e.currentTarget })}>
@@ -273,10 +268,10 @@ export function ScheduleAppointmentDrawer({ onToast,
           ) : (
             <>
               <div className="grid grid-cols-2 gap-3">
-                <Field label="Country" req error={err.country}>{ddb('country', 'Choose country')}</Field>
-                <Field label="City" req error={err.city}>{ddb('city', st.country ? 'Choose city' : 'Choose a country first')}</Field>
+                <Field label="Country" opt error={err.country}>{ddb('country', 'Choose country')}</Field>
+                <Field label="City" opt error={err.city}>{ddb('city', st.country ? 'Choose city' : 'Choose a country first')}</Field>
               </div>
-              <Field label="Location link" req error={err.loc}><TextInput size="44" value={st.loc} error={!!err.loc} placeholder="https://maps.google.com/…" aria-label="loc" onChange={(e) => { set('loc', e.target.value); clr('loc'); }} /></Field>
+              <Field label="Location link" opt error={err.loc}><TextInput size="44" value={st.loc} error={!!err.loc} placeholder="https://maps.google.com/…" aria-label="loc" onChange={(e) => { set('loc', e.target.value); clr('loc'); }} /></Field>
             </>
           )}
         </div>

@@ -17,6 +17,10 @@ import { profileHash } from './profileTab';
 import { usePaxRecord, requestStatus, slugOf } from '@crm/shared/status/paxStatus';
 import type { ProgramRecord } from '@crm/shared/status/useStatusFlow';
 import { useResource, type ResourceKey } from '@crm/data';
+import { VisaSection } from '@/components/organisms/VisaDialogs';
+import type { VisaRecord } from '@/utils/visa';
+import { EMPTY_VISA, useVisaRecords } from '@crm/shared/visa/store';
+import { visaCommand } from '@crm/shared/visa/VisaHost';
 import { Toast } from '@/components/molecules/Toast';
 import { editPax, restorePax, usePaxEdits, DD_FIELDS } from '@crm/shared/status/paxEdits';
 import { ScheduleAppointmentDrawer } from '@/components/organisms/ScheduleAppointmentDrawer';
@@ -43,16 +47,17 @@ const fmtD = (v: string) => { if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return v; cons
 export interface LeadLink { programs: string[]; onLead: () => void; onProgram: (program: string) => void }
 
 /** The participant side panel (`pvHtml`, kind `pax`) of a Cultural Exchange record: header, the twelve cards, the status menu (Complete / Exit / Move back / Archive, with Undo), Previous / Next over `ids`, Close. */
-export function ParticipantPeek({ program, id, ids, onChange, onClose, as, lead }: { program: string; id: string; ids: string[]; onChange: (id: string) => void; onClose: () => void; /** A lead enrolled in this program with no participant record yet: shown on a copy of a record (prototype `leadPaxEnsure`). */ as?: { name: string; email: string; phone: string; stage: string }; lead?: LeadLink }) {
+export function ParticipantPeek({ program, id, ids, onChange, onClose, as, lead, focusVisa }: {
+  /** Scroll to the Visa Info card and ring it (opened from a Visa status cell). */ focusVisa?: number; program: string; id: string; ids: string[]; onChange: (id: string) => void; onClose: () => void; /** A lead enrolled in this program with no participant record yet: shown on a copy of a record (prototype `leadPaxEnsure`). */ as?: { name: string; email: string; phone: string; stage: string }; lead?: LeadLink }) {
   const file = useResource(`ce-profiles__${slugOf(program)}` as ResourceKey);
   const base = (file.data as unknown as ProfilesFile | undefined)?.rows[id];
   const rec = base && as ? ({ ...base, h: { ...base.h, ...as, program } as Rec['h'], c: Object.fromEntries(Object.entries(base.c).map(([k, v]) => [k, k === 'name' ? as.name : k === 'email' ? as.email : k === 'phone' ? as.phone : v])) as Rec['c'] }) : base;
   if (!rec) return null;
   /* keyed by id: the panel of each record starts from its saved status while it walks Previous / Next */
-  return <Panel key={id} rec={rec} id={id} ids={ids} onChange={onChange} onClose={onClose} link={lead} />;
+  return <Panel key={id} rec={rec} id={id} ids={ids} onChange={onChange} onClose={onClose} link={lead} focusVisa={focusVisa} />;
 }
 
-function Panel({ rec, id, ids, onChange, onClose, link }: { rec: Rec; id: string; ids: string[]; onChange: (id: string) => void; onClose: () => void; link?: LeadLink }) {
+function Panel({ rec, id, ids, onChange, onClose, link, focusVisa }: { rec: Rec; id: string; ids: string[]; onChange: (id: string) => void; onClose: () => void; link?: LeadLink; focusVisa?: number }) {
   const h = rec.h;
   const copy = useCopyToast();
   const [chat, setChat] = useState(false) /* Send message: the chat panel beside the side profile */;
@@ -68,6 +73,22 @@ function Panel({ rec, id, ids, onChange, onClose, link }: { rec: Rec; id: string
   const lpEarlyId = Object.entries((lpEarly.data as unknown as LeadProfiles | undefined)?.rows ?? {}).find(([k, v]) => k.startsWith('L') && v.h.email === h.email)?.[0];
   const leadNameEarly = useLeadName(lpEarlyId) /* the lead was renamed in this session: its participant record follows (prototype `setName`) */;
   const cards = useMemo(() => participantCards({ ...rec.c, name: leadNameEarly ?? h.name, screening: ed?.screen !== undefined ? { ...(rec.c.screening ?? {}), date: fmtD(String(ed.screen)) } as typeof rec.c.screening : rec.c.screening, application: rec.c.application && app.status ? { ...rec.c.application, status: app.status } : rec.c.application, dob: (ed?.dob ?? (rec.c as { dob?: string }).dob) as string, notes: fu.notes, gender: ed?.gender ?? rec.c.gender, english: ed?.english ?? rec.c.english }, { onCopy: copy.onCopy, onAppStatus: app.onAppStatus, appStatusTip: app.tip, onOpenField: (f, el) => { if (f === 'gender' || f === 'eng') setDd({ f, el }); else if (f === 'age') setAgeEl(el); else if (f === 'screen') setScrEl(el); } }), [rec, ed, fu.notes, app.status, leadNameEarly]); // eslint-disable-line react-hooks/exhaustive-deps
+  const visa = useVisaRecords(rec.h.program)?.[id] ?? (rec as { visa?: VisaRecord }).visa ?? EMPTY_VISA;
+  const withVisaCard = cards.map((c) => (c.name === 'Visa Info' ? { ...c, body: <VisaSection record={visa} onUnlock={() => visaCommand(rec.h.program, id, 'unlock')} onAction={() => visaCommand(rec.h.program, id, 'next')}
+    onEdit={(v) => visaCommand(rec.h.program, id, { edit: v })} onDelete={(v) => visaCommand(rec.h.program, id, { delete: v })} onAddNote={() => visaCommand(rec.h.program, id, 'note')} /> } : c));
+  useEffect(() => {
+    if (!focusVisa) return undefined;
+    let n = 0, t = 0;
+    const go = () => {
+      const c = document.querySelector<HTMLElement>('[data-card="Visa Info"]');
+      if (!c) { if (n++ < 20) t = window.setTimeout(go, 60); return; }
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      c.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+      c.animate?.([{ boxShadow: '0 0 0 3px #FECD99' }, { boxShadow: '0 0 0 3px #FECD99', offset: 0.7 }, { boxShadow: '0 0 0 0 rgba(254,205,153,0)' }], { duration: 1400, easing: 'ease-out' });
+    };
+    t = window.setTimeout(go, 120);
+    return () => clearTimeout(t);
+  }, [focusVisa]);
   const [menu, setMenu] = useState<HTMLElement | null>(null);
   const base: ProgramRecord = { id, name: h.name, program: h.program, stage: h.stage, status: h.pstat as ProgramStatus, exit: h.exit, done: h.done ?? null, archived: h.arch, withdrawalRequest: h.wreq };
   const r = usePaxRecord(h.program, id) ?? base /* saved in this session: the table rows, tabs and counters read the same record */;
@@ -102,7 +123,7 @@ function Panel({ rec, id, ids, onChange, onClose, link }: { rec: Rec; id: string
     <>
       <SideProfile kind="participant" name={leadName ?? h.name} code={h.code} email={h.email} phone={h.phone} assigned={asg.assigned} onAssignedChange={asg.onChange} partner={h.partner}
         status={r.status} exit={r.exit} archived={r.archived} withdrawalRequested={!!r.withdrawalRequest} statusMenuOpen={!!menu} onOpenStatusMenu={setMenu}
-        participant={{ program: prog, stage: h.stage }} leadOf={leadOf} programs={tags} leadTag={leadTag} currentProgramId={link ? h.program : prog} onProgramSelect={link ? link.onProgram : setProg} onOpenLeadField={(field, el) => setLeadMenu({ field, el })} position={i + 1} total={ids.length} cards={cards}
+        participant={{ program: prog, stage: h.stage }} leadOf={leadOf} programs={tags} leadTag={leadTag} currentProgramId={link ? h.program : prog} onProgramSelect={link ? link.onProgram : setProg} onOpenLeadField={(field, el) => setLeadMenu({ field, el })} position={i + 1} total={ids.length} cards={withVisaCard}
         onNav={(d) => { const n = ids[i + d]; if (n) onChange(n); }} onClose={onClose}
         onOpenFull={() => { window.location.hash = `#profile/${id}`; }} onOpenCard={(card) => { window.location.hash = profileHash(id, card); }} onSendMessage={() => setChat((c) => !c)} chatOpen={chat} onCopy={copy.onCopy}
         banner={r.withdrawalRequest && r.status === 'Active' ? <WithdrawalBanner side at={r.withdrawalRequest.at} why={r.withdrawalRequest.why} onAccept={() => requestStatus(r, 'wAccept')} onReject={() => requestStatus(r, 'wReject')} /> : undefined} />

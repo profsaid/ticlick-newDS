@@ -96,11 +96,14 @@ export function Modal({ title, children, actions = [], wide, width, block, open 
     if (b?.length) b[focusIndex ?? b.length - 1].focus();
   }, [open, autoFocus, inline, focusIndex]);
   if (!open) return null;
+  /* 20 Dec: checkboxes in destructive popups (red main button: exit / reject / withdraw / decline) are red (`.modal.mdestr .ck`) */
+  const main = actions.find((a) => a.variant === 'primary' || a.variant === 'danger') ?? actions[actions.length - 1];
+  const destructive = main?.variant === 'danger' && /exit|reject|withdraw|declin/i.test(main.label);
   const close = () => { savedRef.current = false; onClose?.(); };
   const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
   return (
     <div className="overlay" style={inline ? inlineOverlay(inlineHeight) : undefined} onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }} onKeyDown={onKey}>
-      <div ref={ref} className={clsx('modal flex flex-col', className)} role="dialog" aria-modal="true" aria-label={title} style={{ maxHeight: 'calc(100vh - 48px)', ...(wide ? { width: 520 } : null), ...(width ? { width, maxWidth: 'calc(100vw - 32px)' } : null) }}>
+      <div ref={ref} className={clsx('modal flex flex-col', destructive && 'mdestr', className)} role="dialog" aria-modal="true" aria-label={title} style={{ maxHeight: 'calc(100vh - 48px)', ...(wide ? { width: 520 } : null), ...(width ? { width, maxWidth: 'calc(100vw - 32px)' } : null) }}>
         <div className="shrink-0 flex items-start justify-between gap-3 mb-3">
           <h3 className="text-xl font-semibold text-grey-1000">{title}</h3>
           <IconButton icon="p:x" iconSize={16} size="32" radius="lg" aria-label="Close" onClick={close} />

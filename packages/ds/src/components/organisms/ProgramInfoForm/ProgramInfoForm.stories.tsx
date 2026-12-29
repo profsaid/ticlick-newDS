@@ -50,3 +50,11 @@ export const Interactive: Story = {
     return <ProgramInfoForm {...a} value={v} onChange={(p) => setV({ ...v, ...p })} />;
   },
 };
+const PLC = [
+  { id: 'PLC1', pos: 'Food & Beverage Associate', host: 'Cedar Point', city: 'Sandusky', state: 'Ohio', start: '01 Jun 2027', end: '30 Sep 2027' },
+  { id: 'PLC2', pos: 'Lifeguard', host: 'Six Flags', city: 'Jackson', state: 'New Jersey', start: '05 Jun 2027', end: '25 Sep 2027', usedIn: ['Summer Work & Travel', 'Internship'] },
+];
+/** "Placements for this program" with one picked. */
+export const WithPlacements: Story = { args: { value: { ...EMPTY, plc: ['PLC1'] }, placements: PLC } };
+/** The "Choose placements" dialog. */
+export const ChoosingPlacements: Story = { args: { value: EMPTY, placements: PLC, choosing: true } };

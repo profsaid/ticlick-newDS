@@ -6,6 +6,7 @@ import { sessionFromUrl, type Session } from './session';
 import { can, type Permission } from './permissions';
 import { TiaProvider } from '@crm/features/tia/TiaProvider';
 import { PaxStatusHost } from '@crm/shared/status/paxStatus';
+import { VisaHost } from '@crm/shared/visa/VisaHost';
 import { ToastHost } from '@crm/shared/toast/toast';
 import { WithdrawalSlots } from '@crm/shared/status/WithdrawalSlots';
 
@@ -35,7 +36,7 @@ export function AppProviders({ children, api, queryClient, session, flags }: App
     <QueryClientProvider client={qc}>
       <ApiContext.Provider value={theApi}>
         <SessionContext.Provider value={theSession}>
-          <FlagsContext.Provider value={theFlags}>{children}<PaxStatusHost /><ToastHost /></FlagsContext.Provider>
+          <FlagsContext.Provider value={theFlags}>{children}<PaxStatusHost /><VisaHost /><ToastHost /></FlagsContext.Provider>
         </SessionContext.Provider>
       </ApiContext.Provider>
     </QueryClientProvider>

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import {
   AskTiaMessage, TiaBased, TiaChips, TiaConfirmCard, TiaDraftCard, TiaFormCard, TiaListCard, TiaListDate, TiaListOpen, TiaNil, TiaPill, TiaRecordCard, TiaResultCard,
-  TiaStatGrid, TiaText, TiaTools, TiaUnsure, TiaUserBubble, TiaUserFile,
+  TiaStatGrid, TiaText, TiaTools, TiaUnsure, TiaUserBubble, TiaUserFile, TiaUserFiles,
 } from './AskTiaMessages';
 
 const meta = { title: 'Organisms/AskTia/Messages', component: AskTiaMessage, parameters: { layout: 'centered' }, decorators: [(S) => <div className="tia" style={{ width: 364, display: 'flex', flexDirection: 'column', gap: 14, animation: 'none' }}><S /></div>] } satisfies Meta<typeof AskTiaMessage>;
@@ -15,6 +15,7 @@ const rows = [
 export const User: Story = { render: () => <TiaUserBubble fly={false}>Summary for today</TiaUserBubble> };
 /** A message with a PDF attached. */
 export const UserWithFile: Story = { render: () => <TiaUserFile fly={false} name="passport-scan.pdf" size="420 KB">Please read this</TiaUserFile> };
+export const UserWithFiles: Story = { render: () => <TiaUserFiles fly={false} files={[{ name: 'six-flags.pdf', size: '120 KB' }, { name: 'leads.xlsx', size: '18 KB', sheet: true }]}>Add these</TiaUserFiles> };
 export const Working: Story = { render: () => <AskTiaMessage phase="working" status="Looking through your follow-ups…" /> };
 export const StoppedMessage: Story = { render: () => <AskTiaMessage phase="stopped"><TiaText>Stopped.</TiaText></AskTiaMessage> };
 export const Answer: Story = {

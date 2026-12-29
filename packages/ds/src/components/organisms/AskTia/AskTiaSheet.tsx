@@ -87,15 +87,17 @@ export interface TiaFileCardProps {
   message: string;
   onRemove?: () => void;
   onRetry?: () => void;
+  /** Icon of a good file: `file` (PDF) or `task` (sheet). */
+  icon?: string;
 }
 /** The attached PDF above the box (Attach PDF states: uploading, ready, refused, failed). */
-export function TiaFileCard({ name, state, progress = 0, message, onRemove, onRetry }: TiaFileCardProps) {
+export function TiaFileCard({ name, state, progress = 0, message, icon = 'file', onRemove, onRetry }: TiaFileCardProps) {
   return (
     <div className={clsx('tx-file', state)} role="status">
-      <span className="tx-fic"><TiaVi name={state === 'bad' || state === 'fail' ? 'warn' : 'file'} size={18} /></span>
+      <span className="tx-fic"><TiaVi name={state === 'bad' || state === 'fail' ? 'warn' : icon} size={18} /></span>
       <span className="tx-fm"><b>{name}</b><span>{message}</span>{state === 'up' ? <span className="tx-fbar"><i style={{ width: `${progress}%` }} /></span> : null}</span>
       {state === 'fail' ? <button type="button" className="tx-fr" onClick={onRetry}>Retry</button> : null}
-      <button type="button" className="tx-fx" aria-label="Remove file" onClick={onRemove}><TiaVi name="x" size={12} /></button>
+      <button type="button" className="tx-fx" aria-label={`Remove ${name}`} onClick={onRemove}><TiaVi name="x" size={12} /></button>
     </div>
   );
 }

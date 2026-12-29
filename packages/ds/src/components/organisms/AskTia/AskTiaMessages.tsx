@@ -20,6 +20,19 @@ export function TiaUserFile({ name, size, children, fly = true }: { name: string
   );
 }
 
+/** A sent message with several files (prototype `filesBubble`): the first four, then "+N more files". */
+export function TiaUserFiles({ files, children, fly = true }: { files: { name: string; size: string; sheet?: boolean }[]; children?: ReactNode; fly?: boolean }) {
+  return (
+    <div className={clsx('tx-mu', fly && 'fly')} dir="auto">
+      <span className="tx-mfs">
+        {files.slice(0, 4).map((x, i) => <span key={i} className="tx-mfc"><TiaVi name={x.sheet ? 'task' : 'file'} size={14} /><b>{x.name}</b><small>{x.size}</small></span>)}
+        {files.length > 4 ? <small>+{files.length - 4} more files</small> : null}
+      </span>
+      {children ? <div>{children}</div> : null}
+    </div>
+  );
+}
+
 /** Tia's face: a ring that spins while she works (`live`) and pulses while she speaks. The 3D head lives inside while it is the newest message. */
 export function AskTiaRing({ live, speaking, head3d = false, children }: { live?: boolean; speaking?: boolean; head3d?: boolean; children?: ReactNode }) {
   return <span className={clsx('tx-ring', live && 'live', speaking && 'speak')}>{children ?? <TiaAvatar3D mode="head" active={head3d} />}</span>;
@@ -383,9 +396,13 @@ export interface TiaConfirmCardProps {
   expires?: string;
   /** Hover the Confirm button (Tia's eyes). */
   onHoverConfirm?: (el: HTMLElement) => void;
+  /** More content after the fields (the list of a bulk import). */
+  children?: ReactNode;
+  /** Label of the confirm button. Default "Confirm". */
+  okLabel?: string;
 }
 /** Tia asks before she changes anything: header (icon, title, record name, "Awaiting your OK"), 2-column fields (changed ones are highlighted), Confirm and Cancel with the expiry. */
-export function TiaConfirmCard({ title, name, icon = 'task', fields, note, onConfirm, onCancel, saving, expires = 'Expires in 23 hours', onHoverConfirm }: TiaConfirmCardProps) {
+export function TiaConfirmCard({ title, name, icon = 'task', fields, note, onConfirm, onCancel, saving, expires = 'Expires in 23 hours', onHoverConfirm, children, okLabel = 'Confirm' }: TiaConfirmCardProps) {
   const [values, set] = useValues(fields);
   const [errors, setErrors] = useState<TiaErrors>({});
   const h = halves(fields, values);
@@ -399,10 +416,11 @@ export function TiaConfirmCard({ title, name, icon = 'task', fields, note, onCon
       <div className="cf-g">
         {fields.map((f, i) => <FieldRow key={f.key} f={f} v={values[f.key]} original={f.value} error={errors[f.key]} half={h[i]} onChange={(v) => set(f.key, v)} />)}
         {note ? <div className="tx-note">{typeof note === 'function' ? note(values) : note}</div> : null}
+        {children}
       </div>
       <div className="cf-f">
         <div className="cf-b">
-          <button type="button" className="btn btn-p h-10 px-4 tx-glow" data-ok="" disabled={saving} onClick={() => { const er = onConfirm(values); setErrors(er ?? {}); }} onMouseEnter={(e) => onHoverConfirm?.(e.currentTarget)}>{saving ? 'Saving…' : 'Confirm'}</button>
+          <button type="button" className="btn btn-p h-10 px-4 tx-glow" data-ok="" disabled={saving} onClick={() => { const er = onConfirm(values); setErrors(er ?? {}); }} onMouseEnter={(e) => onHoverConfirm?.(e.currentTarget)}>{saving ? 'Saving…' : okLabel}</button>
           <button type="button" className="btn btn-w h-10 px-4" data-no="" disabled={saving} onClick={onCancel}>Cancel</button>
         </div>
         <span className="tx-exp">{I.clock} {expires}</span>

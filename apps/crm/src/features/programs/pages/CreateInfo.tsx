@@ -16,7 +16,8 @@ function InfoStep({ ui }: { ui: WizardUi }) {
   return (
     <ProgramInfoForm
       module="exchange"
-      placements={PLACEMENTS}
+      /* The tag: the program an imported or added placement already belongs to, other than this one. */
+      placements={PLACEMENTS.map((p, k) => ({ ...p, id: p.id ?? String(k), usedIn: [(p as { prog?: string }).prog].filter((n): n is string => !!n && n !== i.name) }))}
       value={value}
       errors={w.err}
       onChange={patchInfo}

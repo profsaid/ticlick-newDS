@@ -1,8 +1,10 @@
-import type { ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import {
   AskTiaMessage, TiaBased, TiaChips, TiaConfirmCard, TiaDraftCard, TiaFormCard, TiaListCard, TiaListDate, TiaListOpen, TiaNil, TiaPill, TiaRecordCard, TiaResultCard,
-  TiaStatGrid, TiaText, TiaTools, TiaUnsure, TiaUserBubble, TiaUserFile, setTiaLookAt, type TiaErrors, type TiaValues,
+  TiaStatGrid, TiaText, TiaTools, TiaUnsure, TiaUserBubble, TiaUserFiles, setTiaLookAt, type TiaErrors, type TiaValues,
 } from '@/components/organisms/AskTia';
+import { TiaVi } from '@/components/organisms/AskTia/icons';
+import { placements } from '@crm/shared/placements/store';
 import { plainOf, sliceRich, richTokens, type Rich } from './data';
 import { money } from './flows';
 import type { Action, Block, Msg } from './types';
@@ -23,6 +25,28 @@ export interface MessageActions {
   feedback: (mid: string, bid: string, v: 'up' | 'down' | null) => void;
   sound: (kind: 'tick') => void;
   total: (v: TiaValues) => number;
+  /** v1.11 bulk import. */
+  pickFiles: () => void;
+  template: (kind: string) => void;
+  retryLost: (mid: string, bid: string) => void;
+  finishLeft: (mid: string, bid: string) => void;
+  downloadLeft: (bulk: string) => void;
+}
+
+/** The confirm card of a bulk import: the list and its button label are the prototype's own (`bkDraw`). */
+function BulkCard({ b, m, A }: { b: Extract<Block, { t: 'confirm' }>; m: string; A: MessageActions }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [label, setLabel] = useState('Confirm');
+  useLayoutEffect(() => {
+    const batch = placements.BK[b.bulk!];
+    if (batch && ref.current) setLabel(placements.drawInto(ref.current, batch));
+  }, [b.bulk, b.rev]);
+  return (
+    <TiaConfirmCard title={b.title} name={b.name} icon={b.icon} fields={b.fields} saving={b.saving} okLabel={label} onHoverConfirm={setTiaLookAt}
+      onConfirm={(v) => A.confirm(m, b, v)} onCancel={() => A.cancel(m, b)}>
+      <div ref={ref} className="bk-in" data-bk={b.bulk} />
+    </TiaConfirmCard>
+  );
 }
 
 function BlockView({ b, m, A, textOf }: { b: Block; m: string; A: MessageActions; textOf: string }): ReactNode {
@@ -42,7 +66,29 @@ function BlockView({ b, m, A, textOf }: { b: Block; m: string; A: MessageActions
     case 'based': return <TiaBased scope={b.scope} parts={b.parts.map((p) => (typeof p === 'string' ? p : { label: p.label, onClick: () => A.act(p.act) }))} />;
     case 'tools': return <TiaTools text={textOf} at={b.at} feedback={b.feedback} onFeedback={(v) => A.feedback(m, b.id, v)} onSound={A.sound} />;
     case 'form': return <TiaFormCard title={b.title} fields={b.fields} validate={(v) => A.validateForm(b, v)} onSubmit={(v) => A.submitForm(m, b.id, v)} />;
-    case 'confirm': return (
+    case 'pick': return (
+      <div className="bk-pick">
+        <button type="button" className="btn btn-p h-10 px-4" data-pick="" onClick={A.pickFiles}><TiaVi name="upload" size={16} />Choose files</button>
+        <button type="button" className="btn btn-w h-10 px-4" data-tpl={b.kind} onClick={() => A.template(b.kind)}>Download template</button>
+      </div>
+    );
+    case 'lost': return (
+      <div className="tx-win t-err" data-k="bulk">
+        <div className="tx-win-h"><span className="tx-win-ok"><TiaVi name="warn" size={16} /></span><div><b>{b.count} not saved</b><span className="s">The rest were added. Try {b.one ? 'this one' : 'these'} again.</span></div></div>
+        <div className="tx-win-c">{b.names.map((n, i) => <span key={i}>{n}</span>)}</div>
+        <div className="tx-win-a"><button type="button" className="o" data-bkretry={b.bulk} onClick={(e) => { e.currentTarget.disabled = true; e.currentTarget.textContent = 'Saving…'; A.retryLost(m, b.id); }}>Retry {b.count}</button></div>
+      </div>
+    );
+    case 'left': return (
+      <div className="bk-left">
+        <span>{b.count} left out</span>
+        <span className="bk-la">
+          {b.pdf ? <button type="button" className="tx-lnk" data-bkrest={b.bulk} onClick={() => A.finishLeft(m, b.id)}>Finish {b.many ? 'them' : 'it'}</button> : null}
+          <button type="button" className="tx-lnk" data-bkdl={b.bulk} onClick={() => A.downloadLeft(b.bulk)}>Download as Excel</button>
+        </span>
+      </div>
+    );
+    case 'confirm': if (b.kind === 'bulk') return <BulkCard b={b} m={m} A={A} />; return (
       <TiaConfirmCard title={b.title} name={b.name} icon={b.icon} fields={b.fields} saving={b.saving} onHoverConfirm={setTiaLookAt}
         note={b.note ? ('text' in b.note ? b.note.text : (v: TiaValues) => <>Total: <b>{money(A.total(v))}</b></>) : undefined}
         onConfirm={(v) => A.confirm(m, b, v)} onCancel={() => A.cancel(m, b)} />
@@ -61,7 +107,7 @@ function BlockView({ b, m, A, textOf }: { b: Block; m: string; A: MessageActions
 
 /** One chat message → the design-system blocks. */
 export function TiaMessageView({ msg, A, head3d, speaking }: { msg: Msg; A: MessageActions; head3d: boolean; speaking: boolean }) {
-  if (msg.role === 'user') return msg.file ? <TiaUserFile name={msg.file.name} size={msg.file.size}>{msg.text}</TiaUserFile> : <TiaUserBubble>{msg.text}</TiaUserBubble>;
+  if (msg.role === 'user') return msg.files ? <TiaUserFiles files={msg.files}>{msg.text}</TiaUserFiles> : <TiaUserBubble>{msg.text}</TiaUserBubble>;
   const textOf = msg.blocks.filter((b): b is Extract<Block, { t: 'text' }> => b.t === 'text').map((b) => plainOf(b.rich)).join('\n');
   return (
     <div data-mid={msg.id} style={{ display: 'contents' }}>

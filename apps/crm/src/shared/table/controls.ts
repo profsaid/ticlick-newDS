@@ -40,10 +40,27 @@ export const SA_CONTROLS: Record<'documents' | 'applications' | 'tracker' | 'sch
     ],
     groups: [{ label: 'Status', col: 'Status' }, { label: 'Program', col: 'Program' }, { label: 'Offer', col: 'Offer' }],
   },
-  /** Study Abroad Tracker (`filterFields('saTrack')` / `grpList('saTrack')`). Left out: Partner (no column). */
+  /** Study Abroad Tracker (`filterFields('saSch')` / `grpList('saSch')` on `sa/tracker`): each field shows on the tabs whose table has its column, in the prototype's order.
+   * Left out: the School and Country groups (no column). Archived is the last field, on Exited only; the Tracker page keeps it off the other tabs. */
   tracker: {
-    filters: [{ label: 'Assignee', col: 'Assigned to' }, { label: 'English Level', col: 'English Level' }, { label: 'Labels', col: 'Labels' }, { label: 'Screening Interviews', col: 'Screening Interviews', type: 'dq' }, { label: 'Appointments', col: 'Appointments', type: 'dq' }],
-    groups: [{ label: 'Assigned to', col: 'Assigned to' }, { label: 'Program', col: 'Program' }, { label: 'English Level', col: 'English Level' }],
+    filters: [
+      { label: 'Assignee', col: 'Assigned to', force: true }, { label: 'Stages', col: 'Stage', force: true }, { label: 'Application status', col: 'Application status', force: true }, { label: 'Status', col: 'Status', force: true }, { label: 'Left at stage', col: 'Left at stage', force: true },
+      { label: 'Passports', col: 'Passport', force: true }, { label: 'Photos', col: 'Photo', force: true }, { label: 'CVs', col: 'CV', force: true }, { label: 'Bank Statement', col: 'Bank Statement', force: true }, { label: 'Medical Certificate', col: 'Medical Certificate', force: true },
+      { label: 'Application deadline', col: 'Application deadline', type: 'dq', force: true }, { label: 'Programs', col: 'Program', force: true }, { label: 'Exit reason', col: 'Exit reason', force: true }, { label: 'Offers', col: 'Offer', force: true },
+      { label: 'School answer so far', col: 'School answer so far', force: true }, { label: 'Days waiting', col: 'Days waiting', force: true }, { label: 'Channels', col: 'Channel', force: true }, { label: 'University informed', col: 'University informed', force: true },
+      { label: 'Closed by', col: 'Closed by', force: true }, { label: 'Refunds', col: 'Refund', force: true }, { label: 'Requests', col: 'Request', force: true }, { label: 'Visa status', col: 'Visa status', force: true }, { label: 'Intake', col: 'Intake', force: true },
+      { label: 'Program starts', col: 'Program starts', type: 'dq', force: true }, { label: 'Destination flight', col: 'Destination flight', type: 'dq', force: true }, { label: 'Return flight', col: 'Return flight', type: 'dq', force: true },
+      { label: 'Joined date', col: 'Joined date', type: 'dq', force: true }, { label: 'Rate', col: 'Rate', force: true }, { label: 'Submitted', col: 'Submitted', type: 'dq', force: true }, { label: 'School reference', col: 'School reference', force: true },
+      { label: 'Offer date', col: 'Offer date', type: 'dq', force: true }, { label: 'Accept by', col: 'Accept by', type: 'dq', force: true }, { label: 'Deposit due', col: 'Deposit due', type: 'dq', force: true }, { label: 'Exited on', col: 'Exited on', type: 'dq', force: true },
+      { label: 'Last update', col: 'Last update', x: { type: 'dq', ifColumn: true, get: (_r, cell) => relIso(cellText(cell('Last update'))) } },
+      { label: 'Archived', col: 'Archived', x: { type: 'multi', values: ['Archived', 'Not archived'], get: (r) => ((r as { arch?: number }).arch ? 'Archived' : 'Not archived') } },
+    ],
+    groups: [
+      { label: 'Status', col: 'Status' }, { label: 'Program', col: 'Program' }, { label: 'Stage', col: 'Stage' }, { label: 'Initial Offer', col: 'Offer' }, { label: 'Application status', col: 'Application status' },
+      { label: 'Passport', col: 'Passport' }, { label: 'Photo', col: 'Photo' }, { label: 'CV', col: 'CV' }, { label: 'Bank Statement', col: 'Bank Statement' }, { label: 'Medical Certificate', col: 'Medical Certificate' },
+      { label: 'Next deadline', col: 'Application deadline' }, { label: 'Channel', col: 'Channel' }, { label: 'School answer so far', col: 'School answer so far' }, { label: 'Days waiting', col: 'Days waiting' },
+      { label: 'University informed', col: 'University informed' }, { label: 'Visa status', col: 'Visa status' }, { label: 'Request', col: 'Request' },
+    ],
   },
   /** Study Abroad Applications (`filterFields('saApps')` / `grpList('saApps')`). Left out: School applications and Partner (the table has no cell with those values), Note created date and Note by. */
   applications: {
@@ -187,3 +204,25 @@ export const LIST_CONTROLS: Record<string, ControlsSpec> = {
   announcements: { filters: [{ label: 'Status', col: 'Status' }, { label: 'Types', col: 'Type' }, D('Created'), D('Share at'), D('Expire at')], groups: [{ label: 'Statuses', col: 'Status' }, { label: 'Type', col: 'Type' }] },
   universities: { filters: [{ label: 'Status', col: 'Status' }, { label: 'Account Manager', col: 'Account Manager' }, { label: 'Cities', col: 'City' }, { label: 'Countries', col: 'Country' }], groups: [{ label: 'Statuses', col: 'Status' }, { label: 'Account Manager', col: 'Account Manager' }, { label: 'City', col: 'City' }, { label: 'Country', col: 'Country' }] },
 };
+
+/** The Filter fields and Group by rows each Study Abroad Tracker tab offers (the prototype derives them from that tab's columns); `Exited pending` is the requests view. */
+const TRACKER_TABS: Record<string, [filters: string, groups: string]> = {
+  All: ['Assignee|Stages|Programs|Offers|Intake|Last update', 'Program|Stage|Initial Offer'],
+  Shortlist: ['Assignee|Programs|Channels|Intake', 'Status|Program|Channel'],
+  Preparing: ['Assignee|Application status|Status|Passports|Photos|CVs|Bank Statement|Medical Certificate|Application deadline|Channels|Intake|Last update', 'Status|Program|Application status|Passport|Photo|CV|Bank Statement|Medical Certificate|Next deadline|Channel'],
+  'Uni Application': ['Assignee|Application deadline|Intake|Last update', 'Status|Program|Next deadline'],
+  Offer: ['Assignee|Status|Programs|School answer so far|Days waiting|Intake|Submitted|School reference', 'Status|Program|School answer so far|Days waiting'],
+  Deposit: ['Assignee|Status|Programs|Offers|University informed|Intake|Offer date|Accept by|Deposit due', 'Status|Program|Initial Offer|University informed'],
+  'Final Offer': ['Assignee|University informed|Intake|Program starts|Last update', 'Status|Program|University informed'],
+  Visa: ['Assignee|Visa status|Intake|Program starts|Last update', 'Status|Program|Visa status'],
+  Flight: ['Assignee|Intake|Program starts|Destination flight|Return flight|Last update', 'Status|Program'],
+  Commission: ['Assignee|Programs|Intake|Joined date|Last update', 'Status|Program'],
+  Completed: ['Assignee|Intake|Joined date|Rate', 'Status|Program'],
+  'Exited pending': ['Assignee|Programs|Requests', 'Program|Request'],
+  Exited: ['Assignee|Left at stage|Programs|Exit reason|University informed|Closed by|Refunds|Intake|Exited on|Archived', 'Status|Program'],
+};
+export function trackerControls(tab: string): ControlsSpec {
+  const [f, g] = TRACKER_TABS[tab] ?? TRACKER_TABS.All!;
+  const fields = f.split('|'), groups = g.split('|');
+  return { filters: SA_CONTROLS.tracker.filters.filter((x) => fields.includes(x.label)), groups: SA_CONTROLS.tracker.groups.filter((x) => groups.includes(x.label)) };
+}

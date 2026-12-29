@@ -1,0 +1,74 @@
+/** The students behind the Tracker's records (`sa-people__<program>`, extract-sa-tracker.py): application answers, documents, the agency review and the lead cards. */
+import { useSyncExternalStore } from 'react';
+import { useResource, type ResourceKey } from '@crm/data';
+import { programSlug } from '@crm/shared/table/ProgramTablePage';
+import type { LeadCardsData } from '@/components/organisms/SideProfile/sections';
+import type { SaRec } from './model';
+
+export interface Person {
+  name: string; email: string; phone: string; status: string; reviewBy?: string; reviewAt?: string; submitted?: string; rejWhy?: string; rejNote?: string;
+  docs: Array<{ name: string; s: string; at?: string; ver?: number }>;
+  answers: Record<'main' | 'edu' | 'eng' | 'prog', [string, string?][]>;
+  lead: { id: string; status?: string; rank?: string };
+  card: LeadCardsData;
+  /** The student's own row (header and info cards of the full profile). */
+  row: { code: string; assigned: string; partner: string; visa: string; start: string; end: string; stage: string; labels?: string[] };
+}
+export interface PeopleFile { program: string; people: Record<string, Person>; records: Record<string, { labels?: string[]; stage?: string }> }
+
+export function usePeople(program: string) {
+  return useResource(`sa-people__${programSlug(program)}` as ResourceKey).data as unknown as PeopleFile | undefined;
+}
+
+/* ---------- the application's answers and review comments (kept for the session) */
+export const SECTIONS = [['Personal info', 'main'], ['Education', 'edu'], ['English test', 'eng'], ['Program questions', 'prog']] as const;
+export interface Comment { id: string; key: string; text: string; notify: boolean; by: string; at: string; resolved: boolean }
+
+const EDITS = new Map<string, Record<string, string>>();
+const COMMENTS = new Map<string, Comment[]>();
+const subs = new Set<() => void>();
+let version = 0;
+export const bump = () => { version += 1; subs.forEach((f) => f()); };
+export const useReviewVersion = () => useSyncExternalStore((f) => { subs.add(f); return () => { subs.delete(f); }; }, () => version);
+
+export const editsOf = (studentId: string) => EDITS.get(studentId) ?? {};
+export function setEdits(studentId: string, v: Record<string, string>) { EDITS.set(studentId, v); bump(); }
+
+const blank = (v?: string) => v == null || v === '' || v === '—';
+const num = (r: SaRec) => +String(r.id).replace(/\D/g, '') || 0;
+
+/** The four sections of the application with what is answered (`data(r)`): an application still in progress has a third of its answers empty. */
+export function answersOf(r: SaRec, p: Person, draft: Record<string, string> = {}) {
+  const e = { ...editsOf(r.studentId ?? ''), ...draft }, n = num(r);
+  return SECTIONS.map(([title, k], si) => ({ title, k, qs: p.answers[k].map(([q, v], qi) => {
+    const key = `${k}:${qi}`;
+    const val = key in e ? e[key] : r.ss === 'In progress' && (si * 5 + qi + n) % 3 === 0 ? '' : v ?? '';
+    return { key, q, val };
+  }) }));
+}
+export type Answers = ReturnType<typeof answersOf>;
+export function answerStat(D: Answers) {
+  const all = D.flatMap((s) => s.qs), ok = all.filter((q) => !blank(q.val)).length;
+  return { ok, all: all.length, pct: all.length ? Math.round((ok * 100) / all.length) : 0 };
+}
+export const answered = (s: Answers[number]) => s.qs.filter((q) => !blank(q.val)).length;
+
+export function commentsOf(r: SaRec): Comment[] {
+  let c = COMMENTS.get(r.id);
+  if (!c) {
+    const ago = (d: number) => { const x = new Date(); x.setDate(x.getDate() - d); return x.toISOString().slice(0, 10); };
+    c = [];
+    if (r.ss === 'Fixing') c.push({ id: `c${r.id}`, key: 'main', text: r.fixNote || 'Please check this answer', notify: true, by: 'Saeed Gamal', at: ago(2), resolved: false });
+    else if (r.ss === 'Pending review' && num(r) % 3 === 0) c.push({ id: `c${r.id}`, key: 'edu', text: 'GPA updated after the transcript — thanks.', notify: true, by: 'Saeed Gamal', at: ago(6), resolved: true });
+    COMMENTS.set(r.id, c);
+  }
+  return c;
+}
+export function setComments(r: SaRec, c: Comment[]) { COMMENTS.set(r.id, c); bump(); }
+export const openComments = (r: SaRec, key?: string) => commentsOf(r).filter((c) => !c.resolved && (!key || c.key === key));
+
+/* ---------- the agency's decision on the application (kept for the session) */
+export type Decision = Pick<Person, 'status' | 'reviewBy' | 'reviewAt' | 'rejWhy' | 'rejNote'>;
+const DECIDED = new Map<string, Decision>();
+export const decide = (studentId: string, d: Decision | undefined) => { if (d) DECIDED.set(studentId, d); else DECIDED.delete(studentId); bump(); };
+export const decisionOf = (studentId: string) => DECIDED.get(studentId);

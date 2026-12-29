@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { Icon } from '@/components/atoms/Icon';
 
 /** Which table the bar belongs to: it changes the buttons (prototype `bulkBar(key)`). */
@@ -16,6 +16,8 @@ export interface BulkActionBarProps {
   allArchived?: boolean;
   /** Draw in the flow instead of fixed at the bottom of the window (docs). */
   inline?: boolean;
+  /** More buttons of one table, drawn before Delete. */
+  extra?: ReactNode;
   /** The x in the count pill (Clear Selection). */
   onClear?: () => void;
   /** A button was pressed. */
@@ -28,7 +30,7 @@ const ARCH = (
 );
 
 /** The floating bar shown while table rows are chosen (frozen v1.0.0, prototype `bulkBar`): "n selected" pill with a clear x, then Assign, Label, Stage / Status, Send reminder, Export, Archive, Delete and More. */
-export function BulkActionBar({ count, table, allArchived, inline, onClear, onAction, className }: BulkActionBarProps) {
+export function BulkActionBar({ count, table, allArchived, extra, inline, onClear, onAction, className }: BulkActionBarProps) {
   if (!count) return null;
   const act = (a: BulkAction) => () => onAction?.(a);
   const menu = { 'aria-haspopup': 'menu' as const, 'aria-expanded': false };
@@ -51,6 +53,7 @@ export function BulkActionBar({ count, table, allArchived, inline, onClear, onAc
       <button type="button" className="bb" onClick={act('reminder')}><Icon name="v:bell" size={16} />Send reminder</button>
       <button type="button" className="bb" onClick={act('export')}><Icon name="v:export" size={16} />Export</button>
       {table === 'leads' ? <button type="button" className="bb" onClick={act('archive')}><span className="inline-flex">{ARCH}</span>{allArchived ? 'Unarchive' : 'Archive'}</button> : null}
+      {extra}
       <button type="button" className="bb !text-red-600 hover:!bg-red-100" onClick={act('delete')}><Icon name="v:trash" size={16} color="var(--c-red-600)" />Delete</button>
       {table === 'ceTrack' || table === 'cePlace' ? (
         <button type="button" className="bb" {...menu} aria-label="More" data-tip="More" onClick={act('more')}><Icon name="v:kebab" size={16} /></button>

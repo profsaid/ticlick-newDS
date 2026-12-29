@@ -1,5 +1,5 @@
 // Page `CreateStages` — one component per state; ../routes.ts says which one each route renders.
-import { useLayoutEffect, useState } from 'react';
+import { useLayoutEffect, useState, useContext } from 'react';
 import { StagesBuilder } from '@/components/organisms/StagesBuilder';
 import type { BuilderQuestion } from '@/components/organisms/ApplicationBuilder';
 import { Icon } from '@/components/atoms/Icon';
@@ -15,7 +15,8 @@ import { ExchangeWizardPage } from '@crm/shared/wizard/WizardShells';
 import { isSA, seedSaStages, toggleStageHidden, removeStageFrom, ruleD, ruleDs, ruleQ, ruleQs, ruleUnlinked, setPane, START_LABEL, stagesApi, usePane, useWiz, type RuleItem } from '@crm/shared/wizard/wizardStore';
 import type { WizardUi } from '@crm/shared/wizard/useWizardUi';
 import { RuleCard } from '@/components/molecules/RuleCard';
-import { ActionMessageDialog, ActionPreviewDialog, ActionRuleCard, TrackerPopupPreview } from '@/components/organisms/StageActions';
+import { ActionMessageDialog, ActionPreviewDialog, ActionRuleCard } from '@/components/organisms/StageActions';
+import { PopupPreviewContext } from '@crm/shared/wizard/popupPreview';
 import { actionDef, actionOutcomes, actionVars, SA_HIDABLE, saStageIcon, saStageKey } from '@crm/shared/wizard/saStages';
 import { removedToast, toast } from '@crm/shared/toast/toast';
 
@@ -39,6 +40,7 @@ function StagesStep({ ui }: { ui: WizardUi }) {
   /* stage action: the message dialog (j = -1: a new reminder) or the preview of its messages */
   const [msg, setMsg] = useState<{ k: number; j: number } | { k: number; preview: true } | null>(null);
   /* the eye of a stage action: the Tracker popup */
+  const PopupPreview = useContext(PopupPreviewContext);
   const [popup, setPopup] = useState<{ stage: string; outcome: string } | null>(null);
   const sa = isSA();
   useLayoutEffect(() => { if (sa) seedSaStages(); }, [sa, w.saFixed]);
@@ -168,7 +170,7 @@ function StagesStep({ ui }: { ui: WizardUi }) {
       onDesc={stagesApi.desc}
       onPickFile={(kind) => pickFile(kind === 'docName' ? '.pdf,.docx,.xlsx,.csv' : '.mp4,.mov', (n) => { stagesApi.file(kind, n); toast('File attached'); })}
     />
-    {popup ? <TrackerPopupPreview stage={popup.stage} outcome={popup.outcome} onClose={() => setPopup(null)} onSave={() => toast('This is a preview. Nothing is saved.')} /> : null}
+    {popup && PopupPreview ? <PopupPreview key={`${popup.stage}|${popup.outcome}`} stage={popup.stage} outcome={popup.outcome} hidden={w.stages.filter((s) => s.hidden).map((s) => saStageKey(s.name))} onClose={() => setPopup(null)} /> : null}
     {msg && msgItem && 'preview' in msg ? <ActionPreviewDialog rule={{ name: msgItem.name, outcome: msgItem.outcome! }} messages={msgItem.msgs ?? []} onClose={() => setMsg(null)} /> : null}
     {msg && msgItem && 'j' in msg ? (
       <ActionMessageDialog

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, createContext, useContext } from 'react';
 import { popupOpened } from './popupGate';
 import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
 import { clsx } from 'clsx';
@@ -73,8 +73,12 @@ export interface ModalProps {
 }
 
 /** Prototype `modal({title, body, actions, wide})` — `.overlay > .modal`, centred, 440 px (520 wide), 12 px gap actions. */
+/** A popup shown only to preview it: the note is drawn on top, and every button but Cancel / Back / Close calls `onAct` in place of its own action. */
+export const ModalPreviewContext = createContext<{ note: ReactNode; onAct: (label: string) => void; noteFirst?: boolean } | null>(null);
+
 export function Modal({ title, children, actions = [], wide, width, block, open = true, onClose, focusIndex, autoFocus, inline, inlineHeight = 420, className }: ModalProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const preview = useContext(ModalPreviewContext);
   /* any popup closes the open drawers; Cancel reopens them, a save leaves them closed (popupGate) */
   const savedRef = useRef(false);
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -113,9 +117,9 @@ export function Modal({ title, children, actions = [], wide, width, block, open 
           <IconButton icon="p:x" iconSize={16} size="32" radius="lg" aria-label="Close" onClick={close} />
         </div>
         {/* 16 Dec (prototype `mFit`): header and buttons stay, the middle scrolls; a line above the buttons only when it scrolls */}
-        <div ref={bodyRef} className="mbody text-sm text-grey-800 min-h-0 flex-1 overflow-y-auto" style={{ margin: '0 -24px', padding: '2px 24px', paddingBottom: scrolls ? 16 : 2 }}>{children}</div>
+        <div ref={bodyRef} className="mbody text-sm text-grey-800 min-h-0 flex-1 overflow-y-auto" style={{ margin: '0 -24px', padding: '2px 24px', paddingBottom: scrolls ? 16 : 2 }}>{preview?.note ? <div className="mb-4">{preview.note}</div> : null}{children}</div>
         <div className={clsx('mfoot shrink-0 flex gap-3', !block && 'justify-end', scrolls ? 'border-t border-primary-100 pt-4' : 'mt-6')}>
-          {actions.map((a, i) => <ModalButton key={i} className={block ? 'w-full justify-center' : undefined} action={{ ...a, saves: undefined, onClick: () => { savedRef.current = a.saves ?? !/^(cancel|close)$/i.test(a.label.trim()); a.onClick?.(); } }} />)}
+          {actions.map((a, i) => <ModalButton key={i} className={block ? 'w-full justify-center' : undefined} action={{ ...a, saves: undefined, onClick: () => { if (preview && !/^(cancel|back|close)$/i.test(a.label.trim())) { preview.onAct(a.label); return; } savedRef.current = a.saves ?? !/^(cancel|close)$/i.test(a.label.trim()); a.onClick?.(); } }} />)}
         </div>
       </div>
     </div>

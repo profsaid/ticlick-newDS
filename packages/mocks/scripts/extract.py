@@ -9,7 +9,7 @@ root = repo / "packages/ds"  # the offline prototype copy lives in packages/ds/s
 import os
 out = pathlib.Path(os.environ.get("OUT") or repo / "packages/mocks/data")
 ROUTES = ("reminders:All|reminders all-placements host-companies tasks universities announcements system-users:Staff system-users:Partners system-users:Roles "
-          "tracker:Completed tracker:Exited tracker:Archived dashboard:Employee accounting:Invoices accounting:Payments accounting:Products commissions applications all-participants placements tracker documents sa/programs programs sa/applications sa/school-applications sa/documents sa/tracker sa/schools sa/majors").split()
+          "tracker:Completed tracker:Exited tracker:Archived dashboard:Employee accounting:Invoices accounting:Payments accounting:Products sa/accounting:Invoices sa/accounting:Payments commissions applications all-participants placements tracker documents sa/programs programs sa/applications sa/school-applications sa/documents sa/tracker sa/schools sa/majors").split()
 JS = r"""
 (opts)=>{
 const T=s=>(s||'').replace(/\s+/g,' ').trim();
@@ -74,6 +74,8 @@ if __name__ == "__main__":
             d = pg.evaluate(JS, [route, tab])
             name = route.replace("/", "_") + (("__" + tab.replace(" ", "-").replace("&", "and").lower()) if tab else "")
             if d is None: print("NO TABLE", spec); continue
+            if route == "sa/accounting":  # sample rows of `#sa/accounting`, filed beside the accounting ones
+                name, d["route"] = "accounting__sa-" + tab.lower(), "accounting"
             (out / f"{name}.json").write_text(json.dumps(d, ensure_ascii=False, indent=0))
             kinds = {}
             for r in d["rows"]:

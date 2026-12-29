@@ -39,7 +39,7 @@ export function ParticipantStatusTag({
     >
       <i aria-hidden="true" />
       <span>{rq ? 'Withdrawal requested' : status}</span>
-      {status === 'Exited' && exit ? <span className="pst-r">· {exitReasonOf(exit.reason).label}</span> : null}
+      {status === 'Exited' && exit ? <span className="pst-r">· {exit.label ?? exitReasonOf(exit.reason).label}</span> : null}
       {archived ? <span className="pst-ar" title="Archived"><PstIcon name="archive-box" size={13} /></span> : null}
       <Icon name="v:chevD" size={14} />
     </button>

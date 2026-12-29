@@ -10,6 +10,8 @@ export interface ProgramTagItem {
   id: string;
   /** Program name. */
   label: string;
+  /** Tooltip in place of the label (the Study Abroad university tags: priority, major, school). */
+  tip?: string;
 }
 
 export interface ProgramTagsProps {
@@ -57,7 +59,7 @@ export function ProgramTags({ tabs, currentId, max = 4, onSelect, defaultMoreOpe
             <span className="truncate">{t.label}</span>
           </button>
         );
-        return t.label.length > 20 ? <Tooltip key={t.id} content={t.label}>{tag}</Tooltip> : tag;
+        return t.tip || t.label.length > 20 ? <Tooltip key={t.id} content={t.tip ?? t.label}>{tag}</Tooltip> : tag;
       })}
       {rest.length ? (
         <>

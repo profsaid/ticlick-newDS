@@ -1,3 +1,5 @@
+import { Flag } from '@/components/atoms/Flag';
+import { SCHOOL_COUNTRIES } from '@/components/organisms/SchoolsStep/schoolsFixture';
 import programsFixture from '@ticlick/mocks/data/sample__programs.json';
 import { Icon } from '@/components/atoms/Icon';
 import leadsFixture from '@ticlick/mocks/data/sample__leads.json';
@@ -72,6 +74,25 @@ export const PROGRAM_COLUMNS: DataTableColumn<ProgramRow>[] = [
   { key: 'responses', label: 'Responses', sortable: true, icon: 'vx:message-question', render: (r) => countPill(r.responses, 'bg-secondary-100 text-secondary-1100') },
   { key: 'partners', label: 'Partners', sortable: true, icon: 'tc:partner', render: (r) => countPill(r.partners, 'bg-primary-100 text-primary-1000') },
   { key: 'act', label: 'Actions', width: 140, render: () => <ActionsCell variant="program" /> },
+];
+
+/** A row of the Study Abroad programs table. */
+export interface SaProgramRow extends TableRow { name: string; code: string; status: string; schools: number; ccs: string[]; stages: number; responses: number }
+const flagStack = (ccs: string[]) => (!ccs?.length ? dash : (
+  <span className="flex items-center">
+    {ccs.slice(0, 3).map((c, i) => <span key={c} className={`rounded-full ring-2 ring-white ${i ? '-ml-1.5' : ''}`} title={SCHOOL_COUNTRIES[c] ?? c}><Flag kind="svg" code={c} size={22} /></span>)}
+    {ccs.length > 3 ? <span className="pill !h-6 !px-2 bg-primary-100 text-grey-700 ml-1">+{ccs.length - 3}</span> : null}
+  </span>
+));
+/** Study Abroad programs columns (`pgProgsSa`): Schools and Countries instead of the dates and partners. */
+export const SA_PROGRAM_COLUMNS: DataTableColumn<SaProgramRow>[] = [
+  { key: 'name', label: 'Program', width: 250, sortable: true, filter: false, icon: 'tc:program-catalog', render: (r) => <NameCell variant="plain" name={r.name} code={r.code} />, text: (r) => r.name },
+  { key: 'status', label: 'Status', sortable: true, icon: 'vx:status', render: (r) => <StatusCell value={r.status} /> },
+  { key: 'schools', label: 'Schools', sortable: true, icon: 'tc:schools-catalog', render: (r) => <span className="pill !h-8 !px-3 !text-sm bg-primary-100 text-primary-1000">{r.schools} <Icon name="v:building" size={16} /></span> },
+  { key: 'ccs', label: 'Countries', icon: 'vx:global', render: (r) => flagStack(r.ccs), text: (r) => r.ccs.join(', ') },
+  { key: 'stages', label: 'Num of Stages', sortable: true, icon: 'tc:stages', render: (r) => <>{r.stages}</> },
+  { key: 'responses', label: 'Responses', sortable: true, icon: 'vx:message-question', render: (r) => countPill(r.responses, 'bg-secondary-100 text-secondary-1100') },
+  { key: 'act', label: 'Actions', width: 176, render: () => <ActionsCell variant="program" /> },
 ];
 
 /** The first 25 Follow-ups (Unresolved tab) of the prototype's `leads/follow-ups` table (`fixtures/followups.json`). */

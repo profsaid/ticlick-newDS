@@ -26,10 +26,21 @@ export interface SchoolsStepProps {
   onClear?: () => void;
   /** Filter button pressed (its options are not designed in Figma). */
   onFilter?: () => void;
+  /** Commission of a school, shown as a chip on the picked rows. Omit for no chips. */
+  commission?: (id: string) => SchoolCommission;
+}
+
+/** The commission of a picked school, read from its agreement in Catalog Setup (read only here). */
+export interface SchoolCommission {
+  text: string;
+  /** "No commission": grey instead of dark. */
+  none?: boolean;
+  /** The school has no agreement yet. */
+  noAgreement?: boolean;
 }
 
 /** Schools step of the Study Abroad program wizard (`stepSchools`): countries column with school and selected counts, search, select-all bar and school rows. Body only, for the WizardFrame. */
-export function SchoolsStep({ countries, schools, country, picked, query = '', onCountry, onQuery, onPick, onPickAll, onClear, onFilter }: SchoolsStepProps) {
+export function SchoolsStep({ countries, schools, country, picked, query = '', onCountry, onQuery, onPick, onPickAll, onClear, onFilter, commission }: SchoolsStepProps) {
   const of = (c: string) => schools.filter((s) => s[2] === c);
   const list = of(country);
   const q = query.trim().toLowerCase();
@@ -78,6 +89,7 @@ export function SchoolsStep({ countries, schools, country, picked, query = '', o
         <div className="flex flex-col gap-3 mt-3">
           {vis.length ? vis.map((s) => {
             const on = picked.includes(s[0]);
+            const com = on ? commission?.(s[0]) : undefined;
             return (
               <label key={s[0]} data-key={`sch-${s[0]}`} className={clsx('flex items-center gap-3 rounded-xl border px-4 h-[60px] cursor-pointer transition', on ? 'border-primary-300 bg-primary-50/50' : 'border-primary-200 bg-white hover:bg-primary-50/40')}>
                 <Checkbox checked={on} aria-label={`Select ${s[1]}`} onChange={(e) => onPick?.(s[0], e.target.checked)} />
@@ -88,6 +100,11 @@ export function SchoolsStep({ countries, schools, country, picked, query = '', o
                     <span className="inline-flex items-center gap-1"><Icon name="v:pin" size={13} />{s[3]}</span> • {s[4]} Programs{s[5] ? <> • <span className="text-green-700">✓ Recognized in Egypt</span></> : null}
                   </span>
                 </span>
+                {com ? (
+                  <span className={clsx('ml-auto shrink-0 h-9 px-3 rounded-lg bg-primary-50 text-sm inline-flex items-center gap-1.5', com.none ? 'text-grey-600' : 'text-grey-900')} data-tip={com.noAgreement ? 'Add the agreement in Catalog Setup' : 'From the school’s agreement in Catalog Setup · read only'} aria-label={`Commission for this school: ${com.text}`}>
+                    <Icon name="tc:commission" size={16} color={com.none ? 'var(--c-grey-600)' : 'var(--c-primary-1000)'} />{com.text}
+                  </span>
+                ) : null}
               </label>
             );
           }) : <div className="py-14 text-center text-sm text-grey-600">No schools match your search.</div>}

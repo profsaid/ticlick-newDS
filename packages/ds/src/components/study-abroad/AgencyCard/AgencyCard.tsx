@@ -1,6 +1,7 @@
 import { Button } from '@/components/atoms/Button';
 import { SaIcon } from '../_shared/SaIcon';
 import { COUNTRIES, type School } from '../_shared/saData';
+import { commissionText } from '../_shared/commission';
 import '../_shared/sa-base.css';
 import './AgencyCard.css';
 
@@ -12,6 +13,8 @@ export interface AgencyAgreement {
   /** `Percentage`, `Fixed Amount` or `None`. */
   comm: string;
   rate: string;
+  /** Commission of each year; `rate` is Year 1. */
+  yrs?: string[];
   calc?: string;
 }
 
@@ -31,8 +34,7 @@ export function AgencyCard({ agreement: a, school, visibility, onAddAgreement }:
   const rows = a ? [
     ['Agreement Type', a.type + (a.aggregator ? ' · ' + a.aggregator : '')],
     ['Status', a.status],
-    ['Rate', a.comm === 'None' ? 'No commission' : a.rate + (a.comm === 'Percentage' ? '%' : ' ' + COUNTRIES[school.country].currency + ' / student')],
-    ['Calculated on', a.calc || '—'],
+    ['Commission', commissionText(a, COUNTRIES[school.country].currency)],
     ['Visibility', visibility ?? 'Not in catalog'],
   ] : [];
   return (

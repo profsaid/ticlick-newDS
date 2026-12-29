@@ -5,6 +5,8 @@ import { WizardPage } from '@/components/templates/WizardPage';
 import { ProgramTemplates } from '@/components/organisms/ProgramTemplates';
 import { removedToast, toast } from '@crm/shared/toast/toast';
 import { useWizardUi } from '@crm/shared/wizard/useWizardUi';
+import { wizTitle } from '@crm/shared/wizard/WizardShells';
+import { modR } from '@crm/shared/wizard/wizardStore';
 import { TemplateNameDialog } from '@crm/shared/wizard/TemplateDialogs';
 import {
   deleteTemplate, editTemplate, findTemplate, retryTemplates, setTemplateQuery, settleTemplates, startProgram, templateCard, useTemplates,
@@ -13,7 +15,8 @@ import {
 
 /** `#create/start` — Blank program, My templates, Ticlick templates. ⋮ on your own: Edit, Delete (Undo). */
 export const Default = () => {
-  const go = useNavigate();
+  const nav = useNavigate();
+  const go = (path: string) => nav(modR(path));
   const ui = useWizardUi();
   const { status, list, query } = useTemplates();
   const [edit, setEdit] = useState<ProgramTemplate | null>(null);
@@ -21,7 +24,7 @@ export const Default = () => {
   const begin = (t: ProgramTemplate | null) => { startProgram(t); go('/create/info'); if (t) toast(`"${t.name}" applied. You can change everything.`); };
   return (
     <>
-      <WizardPage route="create/start" wizard={{ title: 'New Exchange Program', onBack: () => go('/programs'), footer: null }}>
+      <WizardPage route="create/start" wizard={{ title: wizTitle(), onBack: () => go('/programs'), footer: null }}>
         <div {...ui.wrapProps}>
           <ProgramTemplates
             status={status} templates={list.map(templateCard)} query={query}

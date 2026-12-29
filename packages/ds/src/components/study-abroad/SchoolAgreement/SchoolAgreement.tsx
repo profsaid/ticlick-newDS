@@ -8,6 +8,7 @@ import { IconButton } from '@/components/atoms/IconButton';
 import { Tag, type TagTone } from '@/components/atoms/Tag';
 import { SaIcon } from '../_shared/SaIcon';
 import contactImg from '../_shared/assets/contact.webp';
+import { commissionText } from '../_shared/commission';
 import { addDays, COUNTRIES, daysFrom, fmtDate, TODAY, type School } from '../_shared/saData';
 import '../_shared/sa-base.css';
 import './SchoolAgreement.css';
@@ -15,7 +16,7 @@ import './SchoolAgreement.css';
 export interface AgreementDoc { name: string; size: string; date: string }
 /** One agreement as the app stores it. */
 export interface Agreement {
-  type: string; aggregator: string; status: string; start: string; end: string; rem: string; comm: string; rate: string; calc: string; term: string;
+  type: string; aggregator: string; status: string; start: string; end: string; rem: string; comm: string; rate: string; yrs?: string[]; calc: string; term: string;
   docs: AgreementDoc[]; contact: { name: string; pos: string; email: string; phone: string }; terms: string; notes: string; updated: string | null;
 }
 
@@ -67,8 +68,7 @@ export function SchoolAgreement({ agreement: a, school: sch, onEdit, onDeleteDoc
         </section>
         <section className="card2 col g8">
           <h3 className="h18">Commission & terms</h3>
-          {row('Rate', a.comm === 'None' ? 'No commission' : a.rate + (a.comm === 'Percentage' ? '%' : ' ' + COUNTRIES[sch.country].currency))}<hr className="divider" />
-          {row('Calculated on', a.calc || '—')}<hr className="divider" />
+          {row('Commission', commissionText(a, COUNTRIES[sch.country].currency))}<hr className="divider" />
           {row('Payment Term', a.term || '—')}
         </section>
         <section className="card2 col g8">

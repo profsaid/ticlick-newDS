@@ -41,10 +41,11 @@ export interface PageFrameProps {
 }
 
 /** The CRM shell for one route: SideMenu + StatusBar + `<main id="page">`. Every page template sits inside it. */
-export function PageFrame({ route, menuCollapsed, title, icon, toolbar, from, noStatusBar, saLocked, children }: PageFrameProps) {
+export function PageFrame({ route: pageRoute, menuCollapsed, title, icon, toolbar, from, noStatusBar, saLocked, children }: PageFrameProps) {
+  const slots = useShellSlots();
+  const route = slots.moduleRoute?.(pageRoute) ?? pageRoute;
   const s = { ...routeShell(route, { collapsed: menuCollapsed, from, title }) };
   if (icon) s.page = { ...s.page, icon };
-  const slots = useShellSlots();
   /* open withdrawal requests: the app's live list (accepted / rejected ones leave it), else the sample data */
   const wdAll = slots.withdrawals ?? NOTIFICATION_WITHDRAWALS;
   const [acc, setAcc] = useState<{ left: number; bottom: number } | null>(null);

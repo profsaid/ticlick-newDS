@@ -6,9 +6,10 @@ import type { BuilderDocument } from '@/components/organisms/DocumentsBuilder';
 import type { ProgramInfoValue } from '@/components/organisms/ProgramInfoForm';
 import type { RuleType } from '@/components/molecules/RuleCard';
 import {
-  defAns, mkQ, paneStore, resetWizard, uid, wizStore, wtSections,
-  type RuleItem, type StoreSection, type WizState, type WizStage,
+  defAns, isSA, mkQ, paneStore, resetWizard, uid, wizStore, wtSections,
+  type RuleItem, type SchoolsPick, type StoreSection, type WizState, type WizStage,
 } from './wizardStore';
+import { saStages } from './saStages';
 
 /**
  * Program templates (prototype `d1e9b53` + `8711a62`, 20 Dec): start a new program from a template or blank, save a program as a template.
@@ -23,6 +24,9 @@ export interface TemplateWiz {
   stages: WizStage[];
   sections: StoreSection[];
   docs: BuilderDocument[];
+  /** Study Abroad: schools and whether the fixed stages (with their hidden ones) are in the template. */
+  sch?: SchoolsPick;
+  saFixed?: boolean;
 }
 export interface ProgramTemplate {
   id: string;
@@ -128,17 +132,37 @@ const exT = (): ProgramTemplate[] => [
   })()),
 ];
 
-/** What the browser keeps: own templates of both modules (the Study Abroad ones are kept as they are). */
-let savedSa: ProgramTemplate[] = [];
-function load(): ProgramTemplate[] {
-  let saved: { ex?: ProgramTemplate[]; sa?: ProgramTemplate[] } | null = null;
+/** [OUT OF SCOPE – suggestion] ready-made Study Abroad templates of the prototype (`saT`). */
+const saT = (): ProgramTemplate[] => {
+  const base = (sections: StoreSection[], docs: BuilderDocument[]): TemplateWiz => ({ info: info({}), saFixed: true, stages: saStages(uid), sections, docs });
+  return [
+    mk('Bachelor’s degree', 'First degree abroad, after high school. Students pick their field and preferred countries, then apply to up to three universities by priority. Ready for the full journey from Shortlist to Commission.',
+      base([sec('Study preferences', [c('Which field do you want to study?', 'Short Answer', [], true), c('Preferred countries', 'Multi Country'), c('Preferred intake', 'Dropdown', ['Fall', 'Spring'], true)])],
+        [fx('Passport'), cd('High school certificate', 'PDF'), fx('English Test Certificate'), fx('Personal Photo')])),
+    mk('Master’s degree', 'Postgraduate study for bachelor’s graduates. Collects the student’s university, field of study and GPA, with transcripts, CV and recommendation letter as required documents.',
+      base([sec('Academic background', [q('University'), q('Field of Study'), q('GPA')]), sec('Study preferences', [c('Which field do you want to study?', 'Short Answer', [], true), c('Preferred countries', 'Multi Country')])],
+        [fx('Passport'), fx('University Transcripts'), fx('CV'), fx('Recommendation Letter'), fx('English Test Certificate')])),
+    mk('Foundation year', 'A preparation year before a bachelor’s degree, for students who need an extra year of language or academic preparation before university.',
+      base([sec('Study preferences', [c('Which degree do you plan to study after?', 'Short Answer', [], true), c('Preferred countries', 'Multi Country')])],
+        [fx('Passport'), cd('High school certificate', 'PDF'), fx('Personal Photo')])),
+  ];
+};
+
+/** What the browser keeps: own templates of both modules. */
+type Store = { ex: ProgramTemplate[]; sa: ProgramTemplate[] };
+function load(): Store {
+  let saved: Partial<Store> | null = null;
   try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { /* storage blocked or broken */ }
-  savedSa = saved?.sa ?? [];
-  return [...(saved?.ex ?? [mk('Summer Work & Travel', '', wt(), { mine: 1, from: 'Summer Work & Travel', at: '2026-11-29' })]), ...exT()];
+  return {
+    ex: [...(saved?.ex ?? [mk('Summer Work & Travel', '', wt(), { mine: 1, from: 'Summer Work & Travel', at: '2026-11-29' })]), ...exT()],
+    sa: [...(saved?.sa ?? []), ...saT()],
+  };
 }
-let T: ProgramTemplate[] | null = null;
-const all = () => (T ??= load());
-const store = () => { try { localStorage.setItem(KEY, JSON.stringify({ ex: all().filter((x) => x.mine), sa: savedSa })); } catch { /* storage blocked */ } };
+let T: Store | null = null;
+const mod = () => (isSA() ? 'sa' : 'ex');
+const stored = () => (T ??= load());
+const all = () => stored()[mod()];
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify({ ex: stored().ex.filter((x) => x.mine), sa: stored().sa.filter((x) => x.mine) })); } catch { /* storage blocked */ } };
 
 /* ---- what the start page shows: loading, then the list (`?tpl=` reviews the other states) */
 const ui = { v: 0, loaded: false, retry: false, query: '' };
@@ -165,7 +189,7 @@ export const retryTemplates = () => { ui.retry = true; ui.loaded = false; bump()
 export const refreshTemplates = () => bump();
 
 export const findTemplate = (id: string) => all().find((x) => x.id === id);
-export const templateCounts = (t: ProgramTemplate) => ({ s: t.wiz.stages.length, q: t.wiz.sections.reduce((a, s) => a + s.questions.length, 0), d: t.wiz.docs.length });
+export const templateCounts = (t: ProgramTemplate) => ({ s: t.wiz.stages.filter((x) => !x.hidden).length, q: t.wiz.sections.reduce((a, s) => a + s.questions.length, 0), d: t.wiz.docs.length });
 
 /* ---- snapshot of a wizard → template content */
 export function snapshotWizard(w: WizState): TemplateWiz {
@@ -176,10 +200,16 @@ export function snapshotWizard(w: WizState): TemplateWiz {
     o.plan = i.plan;
     o.plan.items.forEach((x) => { x.date = ''; });
   }
-  return { info: o, stages: cl(w.stages), sections: cl(w.sections.filter((s) => s.badge !== 'Core')), docs: cl(w.docs) };
+  const r: TemplateWiz = { info: o, stages: cl(w.stages), sections: cl(w.sections.filter((s) => s.badge !== 'Core')), docs: cl(w.docs) };
+  if (isSA()) {
+    r.saFixed = w.saFixed;
+    if (!w.saFixed) { r.stages = saStages(uid); r.info.plan?.items.forEach((x) => { x.stage = ''; }); }
+    r.sch = { ...(w.sch ?? { cc: 'DE', pick: [] }), q: '' };
+  }
+  return r;
 }
 /** Nothing to save: a template needs a stage, a question or a document. */
-export const isEmptySnapshot = (z: TemplateWiz) => !z.sections.length && !z.docs.length && !z.stages.length;
+export const isEmptySnapshot = (z: TemplateWiz) => !z.sections.length && !z.docs.length && (isSA() ? !z.sch?.pick.length && !z.stages.some((s) => s.items.length) : !z.stages.length);
 
 /** The name check of the save / rename dialog: `''` when fine. */
 export function templateNameError(name: string, ownId?: string) {
@@ -190,10 +220,11 @@ export function templateNameError(name: string, ownId?: string) {
 /** Saves a program as your own template; returns it and an Undo. */
 export function addTemplate(name: string, about: string, z: TemplateWiz, from: string) {
   const t = mk(name.trim(), about, z, { mine: 1, from, at: isoToday() });
-  all().unshift(t);
+  const m = mod();
+  stored()[m].unshift(t);
   store();
   bump();
-  return { t, undo: () => { T = all().filter((x) => x !== t); store(); bump(); } };
+  return { t, undo: () => { stored()[m] = stored()[m].filter((x) => x !== t); store(); bump(); } };
 }
 export function editTemplate(id: string, name: string, about: string) { const x = findTemplate(id); if (x) { x.name = name.trim(); x.about = about; store(); bump(); } }
 /** Deletes one of your templates; returns Undo. */
@@ -216,6 +247,7 @@ export function startProgram(t: ProgramTemplate | null) {
   const cur = wizStore.get();
   const core = cur.sections.filter((s) => s.badge === 'Core');
   const b: TemplateWiz = t ? cl(t.wiz) : { info: {}, stages: [], sections: [], docs: [] };
+  const sa = isSA();
   wizStore.update((w) => {
     Object.assign(w.info, b.info);
     w.sections = [...core, ...b.sections];
@@ -225,7 +257,9 @@ export function startProgram(t: ProgramTemplate | null) {
     w.stageIdx = 0;
     w.ruleSel = null;
     w.tplName = t ? t.name : '';
-    w.stages = b.stages;
+    /* Study Abroad: a blank program keeps the sample stages until its Stages step puts the fixed ones */
+    if (!sa || t) w.stages = b.stages;
+    if (sa) { w.saFixed = !!t; w.sch = b.sch ?? { cc: 'DE', pick: [], q: '' }; }
   });
   paneStore.reset({});
 }
@@ -238,7 +272,7 @@ export function templateCard(t: ProgramTemplate): TemplateCardData {
   const ty = i.ptype;
   const co = i.country;
   const desc = t.about || (t.mine ? (t.from && t.from !== t.name ? `From the program "${t.from}".` : 'Your own template.') : '');
-  const stages = t.wiz.stages.map((x) => x.name).filter(Boolean);
+  const stages = t.wiz.stages.filter((x) => !x.hidden).map((x) => x.name).filter(Boolean);
   const inst = i.plan?.items?.length ?? 0;
   const pay = i.noPay ? 'No payment' : i.amount ? `Payment: ${i.amount}${inst > 1 ? ` in ${inst} installments` : ''}` : '';
   return {

@@ -8,6 +8,8 @@ import type { NotificationWithdrawal } from '@/components/organisms/Notification
  * The design system never imports the app: the app provides the values.
  */
 export interface ShellSlots {
+  /** The route the shell should show for the page's own route: a page shared by both modules is `sa/<route>` inside Study Abroad. */
+  moduleRoute?: (route: string) => string;
   /** A full-height column placed after the page column, beside the status bar (Ask Tia). */
   aside?: ReactNode;
   /** The status bar's Ask Tia button was pressed. */

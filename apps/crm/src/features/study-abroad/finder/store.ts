@@ -5,7 +5,7 @@ import { emptyFinder, emptyProfile, profileFromStudent, type FinderState } from 
 /** One school in the agency catalog. */
 export interface CatalogEntry { source: 'Linked' | 'Uploaded' | 'Imported'; visibility: string; addedAt: string }
 /** The commission agreement of a school (only the fields the pages show). */
-export interface Agreement { type: string; status: string; start: string; end: string; rate: string; aggregator?: string }
+export interface Agreement { type: string; status: string; start: string; end: string; rate: string; aggregator?: string; comm?: string; yrs?: string[] }
 export interface ToastMsg { id: number; msg: string; kind: 'ok' | 'info' }
 
 /** State the Finder and Catalog pages share, as in the embedded app (it lives in the tab and resets on reload). */

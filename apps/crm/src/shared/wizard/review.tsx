@@ -7,7 +7,7 @@ import { CountryFlag } from '@/utils/geo';
 import { resourceKey, useResource } from '@crm/data';
 import type { ProgramInfoValue } from '@/components/organisms/ProgramInfoForm';
 import {
-  CHOICE, coreStore, infoErrors, planTotal, ruleIssues, savedPrograms, wizSnapshot, wizStore,
+  CHOICE, coreStore, isSA, modR, infoErrors, planTotal, ruleIssues, savedPrograms, wizSnapshot, wizStore,
   type Ctx, type CoreState, type StoreSection, type WizState,
 } from './wizardStore';
 
@@ -19,6 +19,9 @@ const money = (n: number) => { const v = Math.round(n * 100) / 100; return `$${v
 const items = (i: ProgramInfoValue) => i.plan?.items ?? [];
 const inst = (i: ProgramInfoValue) => (i.mode === 'inst' ? items(i).map((x) => [x.name, x.val, x.due, x.days, x.date, x.stage]) : []);
 const pay = (i: ProgramInfoValue) => (i.noPay ? 'No payment' : !planTotal(i) ? 'Not set' : i.mode === 'inst' ? `${money(planTotal(i))} in ${plural(items(i).length, 'installment')}` : `${money(planTotal(i))}, paid in full`);
+
+import { SCHOOLS } from '@/components/organisms/SchoolsStep/schoolsFixture';
+import { SA_STAGE_KEYS, saActSeed, saStageKey } from './saStages';
 
 const reveal = (sel: string, input?: string) => setTimeout(() => {
   const el = document.querySelector<HTMLElement>(sel);
@@ -32,21 +35,23 @@ export function reviewIssues(ctx: Ctx, w: WizState | CoreState, go: (path: strin
   const core = ctx === 'core';
   const add = (level: 'err' | 'warn', step: string, text: string, onGo: () => void, sub = '') => L.push({ level, step, text, sub, onGo });
   const to = (r: string) => () => go(`/${core ? 'core' : 'create'}/${r}`);
+  const sa = isSA();
   if (!core) {
     const x = w as WizState;
     const e = infoErrors(x.info);
     const names: Record<string, string> = { name: 'Program name is missing', ptype: 'Program type is missing', country: 'Country is missing', start: 'Start date is missing', end: 'End date is missing', amount: 'Payment amount is missing', plan: 'Some installments have missing or wrong details', planSum: "Installments don't add up to the program amount" };
     const info = () => { wizStore.update((s) => { s.err = infoErrors(s.info); }); go('/create/info'); reveal('[data-err], .\\!border-red-600'); };
     Object.keys(e).forEach((k) => add('err', 'Program Info', names[k] || 'A required field is missing', info));
-    if (!x.info.allYear && x.info.start && x.info.end && x.info.end < x.info.start) add('err', 'Program Info', 'End date is before the start date', info);
+    if (!sa && !x.info.allYear && x.info.start && x.info.end && x.info.end < x.info.start) add('err', 'Program Info', 'End date is before the start date', info);
     if (!plain(x.info.desc)) add('warn', 'Program Info', 'No program description', info);
     if (!(x.info.images ?? []).length) add('warn', 'Program Info', 'No images or videos', info);
-    if (!x.stages.length) add('err', 'Stages', 'Add at least one stage', to('stages'));
+    if (sa && !(x.sch?.pick ?? []).length) add('warn', 'Schools', 'No schools selected', to('schools'));
+    if (!sa && !x.stages.length) add('err', 'Stages', 'Add at least one stage', to('stages'));
     ruleIssues().forEach((r) => add('err', 'Stages', `Rule "${lim(r.it.name || 'Untitled rule')}" ${r.t}`, () => {
       wizStore.update((s) => { s.stageIdx = r.si; s.ruleSel = r.it.id; });
       go('/create/stages');
       reveal(`[data-key="${r.it.id}"]`);
-    }, r.s.name));
+    }, sa ? saStageKey(r.s.name) : r.s.name));
   }
   if (core && !w.sections.length) add('err', 'Application', 'Add at least one section', to('application'));
   w.sections.forEach((s, si) => {
@@ -111,7 +116,16 @@ export function reviewChanges(ctx: Ctx, w: WizState | CoreState): Array<[string,
     if ((f.images ?? []).length !== (o.images ?? []).length) add('Program Info', 'Media changed');
     const inc = (v: ProgramInfoValue) => JSON.stringify(v.inc || { pl: true, visa: true, flight: true });
     if (inc(f) !== inc(o)) add('Program Info', 'Included parts changed');
-    cmp('Stages', 'Stage', b.stages!, x.stages, (s) => s.name, (s) => JSON.stringify([plain(s.desc), s.docName, s.videoName, false, s.items.map(({ noteOpen: _open, ...r }) => r)]));
+    const sa = isSA();
+    if (sa && x.sch) {
+      const p = (b.sch as { pick?: string[] } | undefined)?.pick ?? ['tum', 'rwth'];
+      const n = x.sch.pick.filter((s) => !p.includes(s)).length, r = p.filter((s) => !x.sch!.pick.includes(s)).length;
+      if (n) add('Schools', `${plural(n, 'school')} added`);
+      if (r) add('Schools', `${plural(r, 'school')} removed`);
+    }
+    /* a program published before its fixed stages were set compares against the ready ones */
+    const bs = sa && !b.saFixed ? (x.saFixed ? x.stages.map((s) => ({ ...s, items: saActSeed(saStageKey(s.name)), hidden: false, desc: '', docName: '', videoName: '' })) : x.stages) : b.stages!;
+    cmp('Stages', 'Stage', bs, x.stages, (s) => (sa ? saStageKey(s.name) : s.name), (s) => JSON.stringify([plain(s.desc), s.docName, s.videoName, !!s.hidden, s.items.map(({ noteOpen: _open, ...r }) => r)]));
   }
   const A = b.sections!, B = w.sections;
   const qs = (l: StoreSection[]) => l.flatMap((s) => s.questions);
@@ -128,20 +142,37 @@ export function ReviewSummary({ ctx, w, onEdit }: { ctx: Ctx; w: WizState | Core
   const i = x.info;
   const secs = w.sections.filter((s) => core || s.badge !== 'Core');
   const nq = secs.reduce((a, s) => a + s.questions.length, 0);
+  const sa = isSA();
+  const picked = sa ? x.sch?.pick ?? [] : [];
+  const visible = core ? [] : x.stages.filter((s) => !s.hidden);
+  const ruleCount = (n: number) => (n ? plural(n, 'rule') : 'No rules');
+  /* until the Stages step was opened, a Study Abroad program has the ready stages */
+  const rows: Array<[string, string]> = core ? [] : sa && !x.saFixed
+    ? SA_STAGE_KEYS.map((k, i) => [`${i + 1}. ${k}`, ruleCount(saActSeed(k).length)])
+    : visible.map((s, i) => [`${i + 1}. ${sa ? saStageKey(s.name) : s.name}`, ruleCount(s.items.filter((r) => r.kind === 'rule').length)]);
   return (
     <>
       {core ? null : (
         <>
           <ReviewCard title="Program Info" onEdit={() => onEdit('info')}>
             <ReviewRow label="Name">{i.name || 'Not set'}</ReviewRow>
-            <ReviewRow label="Type">{i.ptype || 'Not set'}</ReviewRow>
-            <ReviewRow label="Location">{i.country ? <span className="inline-flex items-center gap-2"><CountryFlag name={i.country} />{[i.city, i.country].filter(Boolean).join(', ')}</span> : 'Not set'}</ReviewRow>
-            <ReviewRow label="Dates">{i.allYear ? 'All year round' : i.start && i.end ? `${fmtDate(i.start)} to ${fmtDate(i.end)}` : 'Not set'}</ReviewRow>
+            {sa ? null : (
+              <>
+                <ReviewRow label="Type">{i.ptype || 'Not set'}</ReviewRow>
+                <ReviewRow label="Location">{i.country ? <span className="inline-flex items-center gap-2"><CountryFlag name={i.country} />{[i.city, i.country].filter(Boolean).join(', ')}</span> : 'Not set'}</ReviewRow>
+                <ReviewRow label="Dates">{i.allYear ? 'All year round' : i.start && i.end ? `${fmtDate(i.start)} to ${fmtDate(i.end)}` : 'Not set'}</ReviewRow>
+              </>
+            )}
             <ReviewRow label="Payment">{pay(i)}</ReviewRow>
             <ReviewRow label="Media">{(i.images ?? []).length ? plural(i.images!.length, 'file') : 'None'}</ReviewRow>
           </ReviewCard>
-          <ReviewCard title="Stages" count={String(x.stages.length)} onEdit={() => onEdit('stages')}>
-            {x.stages.length ? <ReviewList items={x.stages.map((s, k) => { const n = s.items.filter((r) => r.kind === 'rule').length; return [`${k + 1}. ${s.name}`, n ? plural(n, 'rule') : 'No rules']; })} /> : <ReviewNone>No stages yet</ReviewNone>}
+          {sa ? (
+            <ReviewCard title="Schools" onEdit={() => onEdit('schools')}>
+              <ReviewNone>{picked.length ? `${picked.map((id) => SCHOOLS.find((y) => y[0] === id)?.[1]).filter(Boolean).slice(0, 4).join(', ')}${picked.length > 4 ? ` and ${picked.length - 4} more` : ''}` : 'No schools selected'}</ReviewNone>
+            </ReviewCard>
+          ) : null}
+          <ReviewCard title="Stages" count={String(rows.length)} onEdit={() => onEdit('stages')}>
+            {rows.length ? <ReviewList items={rows} /> : <ReviewNone>No stages yet</ReviewNone>}
           </ReviewCard>
         </>
       )}
@@ -180,21 +211,32 @@ export function usePublishing(done: () => void) {
 }
 
 interface Row { id: string; code: string; name: string; status: string; start?: string; deadline?: string; stages: number; responses: number; partners?: number }
+type SaRow = Omit<Row, 'start' | 'deadline' | 'partners'> & { schools: number; ccs: string[] };
 
 /** Publishing a program adds or updates its row of the programs table (prototype `pubDone`). Returns the row. */
 export function usePublishProgram() {
   const qc = useQueryClient();
   const ex = useResource('sample__programs').data as unknown as Row[] | undefined;
-  const sa = useResource('sa_programs');
+  const saRows = useResource('sample__sa-programs').data as unknown as SaRow[] | undefined;
   return () => {
     const w = wizStore.get(), f = w.info;
-    const key = resourceKey('sample__programs');
-    const L = qc.getQueryData<Row[]>(key) ?? ex ?? [];
+    const sa = isSA();
+    const key = resourceKey(sa ? 'sample__sa-programs' : 'sample__programs');
+    const exL = qc.getQueryData<Row[]>(resourceKey('sample__programs')) ?? ex ?? [];
+    const saL = qc.getQueryData<SaRow[]>(resourceKey('sample__sa-programs')) ?? saRows ?? [];
+    const L = (sa ? saL : exL) as Row[];
     const day = (x?: string) => (x ? new Date(`${x}T12:00`).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).replace('Sept', 'Sep') : '—');
     const old = w.editId ? L.find((x) => x.id === w.editId) : undefined;
-    const codes = [...L.map((x) => x.code), ...((sa.data?.rows ?? []) as Array<{ cells: Array<{ b?: string }> }>).map((x) => x.cells[0]?.b ?? '')];
-    const n = Math.max(...codes.map((x) => +x.replace(/\D/g, '') || 0)) + 1;
-    const row: Row = { ...(old ?? { id: `PEn${n}`, code: `#PRG-${n}`, responses: 0, deadline: '—', partners: 0 }), name: f.name.trim(), status: 'Active', stages: w.stages.length, start: day(f.allYear ? '' : f.start) } as Row;
+    const n = Math.max(...[...exL, ...saL].map((x) => +x.code.replace(/\D/g, '') || 0)) + 1;
+    const name = f.name.trim();
+    let row: Row;
+    if (sa) {
+      const picked = w.sch?.pick ?? [];
+      const o = (old as SaRow | undefined) ?? { id: `PSn${n}`, code: `#PRG-${n}`, responses: 0 };
+      row = { ...o, name, status: 'Active', stages: w.stages.filter((s) => !s.hidden).length, schools: picked.length, ccs: [...new Set(picked.map((id) => SCHOOLS.find((y) => y[0] === id)?.[2] ?? '').filter(Boolean))] } as unknown as Row;
+    } else {
+      row = { ...(old ?? { id: `PEn${n}`, code: `#PRG-${n}`, responses: 0, deadline: '—', partners: 0 }), name, status: 'Active', stages: w.stages.length, start: day(f.allYear ? '' : f.start) } as Row;
+    }
     qc.setQueryData<Row[]>(key, old ? L.map((x) => (x.id === row.id ? row : x)) : [row, ...L]);
     savedPrograms.set(row.id, wizSnapshot(w));
     wizStore.update((s) => { if (!s.doneR.includes('create/documents')) s.doneR.push('create/documents'); });
@@ -205,5 +247,5 @@ export function usePublishProgram() {
 /** The review step's "Edit" targets and footer navigation. */
 export function useReviewNav(ctx: Ctx) {
   const go = useNavigate();
-  return (step: string) => go(`/${ctx === 'core' ? 'core' : 'create'}/${step === 'Program Info' ? 'info' : step.toLowerCase()}`);
+  return (step: string) => go(modR(`/${ctx === 'core' ? 'core' : 'create'}/${step === 'Program Info' ? 'info' : step.toLowerCase()}`));
 }

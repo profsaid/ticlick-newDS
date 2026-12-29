@@ -4,7 +4,7 @@ import { PLAN_DUE, type PlanDue } from '@/components/molecules/PaymentPlan';
 import { PLACEMENTS } from '@/components/molecules/PlacementCell';
 import { removedToast, toast } from '@crm/shared/toast/toast';
 import { ExchangeWizardPage } from '@crm/shared/wizard/WizardShells';
-import { addImages, PROGRAM_TYPES, patchInfo, plan, setProgramType, useWiz } from '@crm/shared/wizard/wizardStore';
+import { addImages, isSA, PROGRAM_TYPES, patchInfo, plan, setProgramType, useWiz } from '@crm/shared/wizard/wizardStore';
 import type { WizardUi } from '@crm/shared/wizard/useWizardUi';
 
 function InfoStep({ ui }: { ui: WizardUi }) {
@@ -15,7 +15,7 @@ function InfoStep({ ui }: { ui: WizardUi }) {
   const items = i.plan?.items ?? [];
   return (
     <ProgramInfoForm
-      module="exchange"
+      module={isSA() ? 'studyAbroad' : 'exchange'}
       /* The tag: the program an imported or added placement already belongs to, other than this one. */
       placements={PLACEMENTS.map((p, k) => ({ ...p, id: p.id ?? String(k), usedIn: [(p as { prog?: string }).prog].filter((n): n is string => !!n && n !== i.name) }))}
       value={value}

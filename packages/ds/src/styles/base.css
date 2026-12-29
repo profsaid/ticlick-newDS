@@ -32,3 +32,6 @@ body:has(aside.pv-drawer[data-v1]) .overlay:not(.\!justify-end):not([style*="rel
 
 /* prototype 17 Dec popup icons: the "move" icon tile (injected by a script, gen-tokens does not see it) */
 .pst-mi.is-m { background: var(--c-primary-100); color: var(--c-primary-1000); }
+
+/* Flags of the Study Abroad countries added for the Schools step (not in the generated tokens). */
+:root{--raw-ffcc00:#FFCC00;--raw-000000:#000000}

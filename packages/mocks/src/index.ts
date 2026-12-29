@@ -93,106 +93,206 @@ export const RESOURCES = {
 
 /** The big resources: each one is loaded on its own, the first time it is asked for. Rows are plain records (see packages/mocks/README.md). */
 export const LAZY = {
-  'ce-all-participants__au-pair-usa': () => import('../data/ce-all-participants__au-pair-usa.json').then((m) => m.default as unknown as unknown[]),
-  'ce-all-participants__camp-counselor': () => import('../data/ce-all-participants__camp-counselor.json').then((m) => m.default as unknown as unknown[]),
-  'ce-all-participants__english-in-uk': () => import('../data/ce-all-participants__english-in-uk.json').then((m) => m.default as unknown as unknown[]),
-  'ce-all-participants__hospitality-in-dubai': () => import('../data/ce-all-participants__hospitality-in-dubai.json').then((m) => m.default as unknown as unknown[]),
-  'ce-all-participants__internship': () => import('../data/ce-all-participants__internship.json').then((m) => m.default as unknown as unknown[]),
-  'ce-all-participants__summer-work-travel': () => import('../data/ce-all-participants__summer-work-travel.json').then((m) => m.default as unknown as unknown[]),
-  'ce-all-participants__teach-abroad': () => import('../data/ce-all-participants__teach-abroad.json').then((m) => m.default as unknown as unknown[]),
-  'ce-all-participants__travel-in-turkey': () => import('../data/ce-all-participants__travel-in-turkey.json').then((m) => m.default as unknown as unknown[]),
-  'ce-all-participants__volunteer-in-spain': () => import('../data/ce-all-participants__volunteer-in-spain.json').then((m) => m.default as unknown as unknown[]),
-  'ce-all-participants__wt-usa': () => import('../data/ce-all-participants__wt-usa.json').then((m) => m.default as unknown as unknown[]),
-  'ce-app-profiles__au-pair-usa': () => import('../data/ce-app-profiles__au-pair-usa.json').then((m) => m.default as unknown as unknown[]),
-  'ce-app-profiles__camp-counselor': () => import('../data/ce-app-profiles__camp-counselor.json').then((m) => m.default as unknown as unknown[]),
-  'ce-app-profiles__english-in-uk': () => import('../data/ce-app-profiles__english-in-uk.json').then((m) => m.default as unknown as unknown[]),
-  'ce-app-profiles__hospitality-in-dubai': () => import('../data/ce-app-profiles__hospitality-in-dubai.json').then((m) => m.default as unknown as unknown[]),
-  'ce-app-profiles__internship': () => import('../data/ce-app-profiles__internship.json').then((m) => m.default as unknown as unknown[]),
-  'ce-app-profiles__summer-work-travel': () => import('../data/ce-app-profiles__summer-work-travel.json').then((m) => m.default as unknown as unknown[]),
-  'ce-app-profiles__teach-abroad': () => import('../data/ce-app-profiles__teach-abroad.json').then((m) => m.default as unknown as unknown[]),
-  'ce-app-profiles__travel-in-turkey': () => import('../data/ce-app-profiles__travel-in-turkey.json').then((m) => m.default as unknown as unknown[]),
-  'ce-app-profiles__volunteer-in-spain': () => import('../data/ce-app-profiles__volunteer-in-spain.json').then((m) => m.default as unknown as unknown[]),
-  'ce-app-profiles__wt-usa': () => import('../data/ce-app-profiles__wt-usa.json').then((m) => m.default as unknown as unknown[]),
-  'ce-applications__au-pair-usa': () => import('../data/ce-applications__au-pair-usa.json').then((m) => m.default as unknown as unknown[]),
-  'ce-applications__camp-counselor': () => import('../data/ce-applications__camp-counselor.json').then((m) => m.default as unknown as unknown[]),
-  'ce-applications__english-in-uk': () => import('../data/ce-applications__english-in-uk.json').then((m) => m.default as unknown as unknown[]),
-  'ce-applications__hospitality-in-dubai': () => import('../data/ce-applications__hospitality-in-dubai.json').then((m) => m.default as unknown as unknown[]),
-  'ce-applications__internship': () => import('../data/ce-applications__internship.json').then((m) => m.default as unknown as unknown[]),
-  'ce-applications__summer-work-travel': () => import('../data/ce-applications__summer-work-travel.json').then((m) => m.default as unknown as unknown[]),
-  'ce-applications__teach-abroad': () => import('../data/ce-applications__teach-abroad.json').then((m) => m.default as unknown as unknown[]),
-  'ce-applications__travel-in-turkey': () => import('../data/ce-applications__travel-in-turkey.json').then((m) => m.default as unknown as unknown[]),
-  'ce-applications__volunteer-in-spain': () => import('../data/ce-applications__volunteer-in-spain.json').then((m) => m.default as unknown as unknown[]),
-  'ce-applications__wt-usa': () => import('../data/ce-applications__wt-usa.json').then((m) => m.default as unknown as unknown[]),
-  'ce-documents__au-pair-usa': () => import('../data/ce-documents__au-pair-usa.json').then((m) => m.default as unknown as unknown[]),
-  'ce-documents__camp-counselor': () => import('../data/ce-documents__camp-counselor.json').then((m) => m.default as unknown as unknown[]),
-  'ce-documents__english-in-uk': () => import('../data/ce-documents__english-in-uk.json').then((m) => m.default as unknown as unknown[]),
-  'ce-documents__hospitality-in-dubai': () => import('../data/ce-documents__hospitality-in-dubai.json').then((m) => m.default as unknown as unknown[]),
-  'ce-documents__internship': () => import('../data/ce-documents__internship.json').then((m) => m.default as unknown as unknown[]),
-  'ce-documents__summer-work-travel': () => import('../data/ce-documents__summer-work-travel.json').then((m) => m.default as unknown as unknown[]),
-  'ce-documents__teach-abroad': () => import('../data/ce-documents__teach-abroad.json').then((m) => m.default as unknown as unknown[]),
-  'ce-documents__travel-in-turkey': () => import('../data/ce-documents__travel-in-turkey.json').then((m) => m.default as unknown as unknown[]),
-  'ce-documents__volunteer-in-spain': () => import('../data/ce-documents__volunteer-in-spain.json').then((m) => m.default as unknown as unknown[]),
-  'ce-documents__wt-usa': () => import('../data/ce-documents__wt-usa.json').then((m) => m.default as unknown as unknown[]),
-  'ce-kanban__au-pair-usa': () => import('../data/ce-kanban__au-pair-usa.json').then((m) => m.default as unknown as unknown[]),
-  'ce-kanban__camp-counselor': () => import('../data/ce-kanban__camp-counselor.json').then((m) => m.default as unknown as unknown[]),
-  'ce-kanban__english-in-uk': () => import('../data/ce-kanban__english-in-uk.json').then((m) => m.default as unknown as unknown[]),
-  'ce-kanban__hospitality-in-dubai': () => import('../data/ce-kanban__hospitality-in-dubai.json').then((m) => m.default as unknown as unknown[]),
-  'ce-kanban__internship': () => import('../data/ce-kanban__internship.json').then((m) => m.default as unknown as unknown[]),
-  'ce-kanban__summer-work-travel': () => import('../data/ce-kanban__summer-work-travel.json').then((m) => m.default as unknown as unknown[]),
-  'ce-kanban__teach-abroad': () => import('../data/ce-kanban__teach-abroad.json').then((m) => m.default as unknown as unknown[]),
-  'ce-kanban__travel-in-turkey': () => import('../data/ce-kanban__travel-in-turkey.json').then((m) => m.default as unknown as unknown[]),
-  'ce-kanban__volunteer-in-spain': () => import('../data/ce-kanban__volunteer-in-spain.json').then((m) => m.default as unknown as unknown[]),
-  'ce-kanban__wt-usa': () => import('../data/ce-kanban__wt-usa.json').then((m) => m.default as unknown as unknown[]),
-  'ce-placements__au-pair-usa': () => import('../data/ce-placements__au-pair-usa.json').then((m) => m.default as unknown as unknown[]),
-  'ce-placements__camp-counselor': () => import('../data/ce-placements__camp-counselor.json').then((m) => m.default as unknown as unknown[]),
-  'ce-placements__english-in-uk': () => import('../data/ce-placements__english-in-uk.json').then((m) => m.default as unknown as unknown[]),
-  'ce-placements__hospitality-in-dubai': () => import('../data/ce-placements__hospitality-in-dubai.json').then((m) => m.default as unknown as unknown[]),
-  'ce-placements__internship': () => import('../data/ce-placements__internship.json').then((m) => m.default as unknown as unknown[]),
-  'ce-placements__summer-work-travel': () => import('../data/ce-placements__summer-work-travel.json').then((m) => m.default as unknown as unknown[]),
-  'ce-placements__teach-abroad': () => import('../data/ce-placements__teach-abroad.json').then((m) => m.default as unknown as unknown[]),
-  'ce-placements__travel-in-turkey': () => import('../data/ce-placements__travel-in-turkey.json').then((m) => m.default as unknown as unknown[]),
-  'ce-placements__volunteer-in-spain': () => import('../data/ce-placements__volunteer-in-spain.json').then((m) => m.default as unknown as unknown[]),
-  'ce-placements__wt-usa': () => import('../data/ce-placements__wt-usa.json').then((m) => m.default as unknown as unknown[]),
-  'ce-profiles__au-pair-usa': () => import('../data/ce-profiles__au-pair-usa.json').then((m) => m.default as unknown as unknown[]),
-  'ce-profiles__camp-counselor': () => import('../data/ce-profiles__camp-counselor.json').then((m) => m.default as unknown as unknown[]),
-  'ce-profiles__english-in-uk': () => import('../data/ce-profiles__english-in-uk.json').then((m) => m.default as unknown as unknown[]),
-  'ce-profiles__hospitality-in-dubai': () => import('../data/ce-profiles__hospitality-in-dubai.json').then((m) => m.default as unknown as unknown[]),
-  'ce-profiles__internship': () => import('../data/ce-profiles__internship.json').then((m) => m.default as unknown as unknown[]),
-  'ce-profiles__summer-work-travel': () => import('../data/ce-profiles__summer-work-travel.json').then((m) => m.default as unknown as unknown[]),
-  'ce-profiles__teach-abroad': () => import('../data/ce-profiles__teach-abroad.json').then((m) => m.default as unknown as unknown[]),
-  'ce-profiles__travel-in-turkey': () => import('../data/ce-profiles__travel-in-turkey.json').then((m) => m.default as unknown as unknown[]),
-  'ce-profiles__volunteer-in-spain': () => import('../data/ce-profiles__volunteer-in-spain.json').then((m) => m.default as unknown as unknown[]),
-  'ce-profiles__wt-usa': () => import('../data/ce-profiles__wt-usa.json').then((m) => m.default as unknown as unknown[]),
-  'ce-tracker__au-pair-usa': () => import('../data/ce-tracker__au-pair-usa.json').then((m) => m.default as unknown as unknown[]),
-  'ce-tracker__camp-counselor': () => import('../data/ce-tracker__camp-counselor.json').then((m) => m.default as unknown as unknown[]),
-  'ce-tracker__english-in-uk': () => import('../data/ce-tracker__english-in-uk.json').then((m) => m.default as unknown as unknown[]),
-  'ce-tracker__hospitality-in-dubai': () => import('../data/ce-tracker__hospitality-in-dubai.json').then((m) => m.default as unknown as unknown[]),
-  'ce-tracker__internship': () => import('../data/ce-tracker__internship.json').then((m) => m.default as unknown as unknown[]),
-  'ce-tracker__summer-work-travel': () => import('../data/ce-tracker__summer-work-travel.json').then((m) => m.default as unknown as unknown[]),
-  'ce-tracker__teach-abroad': () => import('../data/ce-tracker__teach-abroad.json').then((m) => m.default as unknown as unknown[]),
-  'ce-tracker__travel-in-turkey': () => import('../data/ce-tracker__travel-in-turkey.json').then((m) => m.default as unknown as unknown[]),
-  'ce-tracker__volunteer-in-spain': () => import('../data/ce-tracker__volunteer-in-spain.json').then((m) => m.default as unknown as unknown[]),
-  'ce-tracker__wt-usa': () => import('../data/ce-tracker__wt-usa.json').then((m) => m.default as unknown as unknown[]),
-  'lead-profiles': () => import('../data/lead-profiles.json').then((m) => m.default as unknown as unknown[]),
-  'leads': () => import('../data/leads.json').then((m) => m.default as unknown as unknown[]),
-  'sa-applications__all-programs': () => import('../data/sa-applications__all-programs.json').then((m) => m.default as unknown as unknown[]),
-  'sa-applications__architecture-in-spain': () => import('../data/sa-applications__architecture-in-spain.json').then((m) => m.default as unknown as unknown[]),
-  'sa-applications__business-in-the-uk': () => import('../data/sa-applications__business-in-the-uk.json').then((m) => m.default as unknown as unknown[]),
-  'sa-applications__computer-science-in-the-netherlands': () => import('../data/sa-applications__computer-science-in-the-netherlands.json').then((m) => m.default as unknown as unknown[]),
-  'sa-applications__design-in-italy': () => import('../data/sa-applications__design-in-italy.json').then((m) => m.default as unknown as unknown[]),
-  'sa-applications__engineering-in-germany': () => import('../data/sa-applications__engineering-in-germany.json').then((m) => m.default as unknown as unknown[]),
-  'sa-applications__fashion-in-france': () => import('../data/sa-applications__fashion-in-france.json').then((m) => m.default as unknown as unknown[]),
-  'sa-applications__law-in-ireland': () => import('../data/sa-applications__law-in-ireland.json').then((m) => m.default as unknown as unknown[]),
-  'sa-applications__medicine-in-hungary': () => import('../data/sa-applications__medicine-in-hungary.json').then((m) => m.default as unknown as unknown[]),
-  'sa-documents__all-programs': () => import('../data/sa-documents__all-programs.json').then((m) => m.default as unknown as unknown[]),
-  'sa-documents__architecture-in-spain': () => import('../data/sa-documents__architecture-in-spain.json').then((m) => m.default as unknown as unknown[]),
-  'sa-documents__business-in-the-uk': () => import('../data/sa-documents__business-in-the-uk.json').then((m) => m.default as unknown as unknown[]),
-  'sa-documents__computer-science-in-the-netherlands': () => import('../data/sa-documents__computer-science-in-the-netherlands.json').then((m) => m.default as unknown as unknown[]),
-  'sa-documents__design-in-italy': () => import('../data/sa-documents__design-in-italy.json').then((m) => m.default as unknown as unknown[]),
-  'sa-documents__engineering-in-germany': () => import('../data/sa-documents__engineering-in-germany.json').then((m) => m.default as unknown as unknown[]),
-  'sa-documents__fashion-in-france': () => import('../data/sa-documents__fashion-in-france.json').then((m) => m.default as unknown as unknown[]),
-  'sa-documents__law-in-ireland': () => import('../data/sa-documents__law-in-ireland.json').then((m) => m.default as unknown as unknown[]),
-  'sa-documents__medicine-in-hungary': () => import('../data/sa-documents__medicine-in-hungary.json').then((m) => m.default as unknown as unknown[]),
+  // @ts-ignore -- vite text import
+  'ce-all-participants__au-pair-usa': () => import('../data/ce-all-participants__au-pair-usa.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-all-participants__camp-counselor': () => import('../data/ce-all-participants__camp-counselor.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-all-participants__english-in-uk': () => import('../data/ce-all-participants__english-in-uk.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-all-participants__hospitality-in-dubai': () => import('../data/ce-all-participants__hospitality-in-dubai.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-all-participants__internship': () => import('../data/ce-all-participants__internship.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-all-participants__summer-work-travel': () => import('../data/ce-all-participants__summer-work-travel.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-all-participants__teach-abroad': () => import('../data/ce-all-participants__teach-abroad.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-all-participants__travel-in-turkey': () => import('../data/ce-all-participants__travel-in-turkey.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-all-participants__volunteer-in-spain': () => import('../data/ce-all-participants__volunteer-in-spain.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-all-participants__wt-usa': () => import('../data/ce-all-participants__wt-usa.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-app-profiles__au-pair-usa': () => import('../data/ce-app-profiles__au-pair-usa.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-app-profiles__camp-counselor': () => import('../data/ce-app-profiles__camp-counselor.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-app-profiles__english-in-uk': () => import('../data/ce-app-profiles__english-in-uk.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-app-profiles__hospitality-in-dubai': () => import('../data/ce-app-profiles__hospitality-in-dubai.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-app-profiles__internship': () => import('../data/ce-app-profiles__internship.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-app-profiles__summer-work-travel': () => import('../data/ce-app-profiles__summer-work-travel.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-app-profiles__teach-abroad': () => import('../data/ce-app-profiles__teach-abroad.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-app-profiles__travel-in-turkey': () => import('../data/ce-app-profiles__travel-in-turkey.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-app-profiles__volunteer-in-spain': () => import('../data/ce-app-profiles__volunteer-in-spain.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-app-profiles__wt-usa': () => import('../data/ce-app-profiles__wt-usa.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-applications__au-pair-usa': () => import('../data/ce-applications__au-pair-usa.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-applications__camp-counselor': () => import('../data/ce-applications__camp-counselor.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-applications__english-in-uk': () => import('../data/ce-applications__english-in-uk.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-applications__hospitality-in-dubai': () => import('../data/ce-applications__hospitality-in-dubai.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-applications__internship': () => import('../data/ce-applications__internship.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-applications__summer-work-travel': () => import('../data/ce-applications__summer-work-travel.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-applications__teach-abroad': () => import('../data/ce-applications__teach-abroad.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-applications__travel-in-turkey': () => import('../data/ce-applications__travel-in-turkey.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-applications__volunteer-in-spain': () => import('../data/ce-applications__volunteer-in-spain.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-applications__wt-usa': () => import('../data/ce-applications__wt-usa.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-documents__au-pair-usa': () => import('../data/ce-documents__au-pair-usa.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-documents__camp-counselor': () => import('../data/ce-documents__camp-counselor.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-documents__english-in-uk': () => import('../data/ce-documents__english-in-uk.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-documents__hospitality-in-dubai': () => import('../data/ce-documents__hospitality-in-dubai.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-documents__internship': () => import('../data/ce-documents__internship.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-documents__summer-work-travel': () => import('../data/ce-documents__summer-work-travel.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-documents__teach-abroad': () => import('../data/ce-documents__teach-abroad.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-documents__travel-in-turkey': () => import('../data/ce-documents__travel-in-turkey.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-documents__volunteer-in-spain': () => import('../data/ce-documents__volunteer-in-spain.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-documents__wt-usa': () => import('../data/ce-documents__wt-usa.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-kanban__au-pair-usa': () => import('../data/ce-kanban__au-pair-usa.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-kanban__camp-counselor': () => import('../data/ce-kanban__camp-counselor.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-kanban__english-in-uk': () => import('../data/ce-kanban__english-in-uk.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-kanban__hospitality-in-dubai': () => import('../data/ce-kanban__hospitality-in-dubai.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-kanban__internship': () => import('../data/ce-kanban__internship.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-kanban__summer-work-travel': () => import('../data/ce-kanban__summer-work-travel.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-kanban__teach-abroad': () => import('../data/ce-kanban__teach-abroad.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-kanban__travel-in-turkey': () => import('../data/ce-kanban__travel-in-turkey.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-kanban__volunteer-in-spain': () => import('../data/ce-kanban__volunteer-in-spain.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-kanban__wt-usa': () => import('../data/ce-kanban__wt-usa.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-placements__au-pair-usa': () => import('../data/ce-placements__au-pair-usa.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-placements__camp-counselor': () => import('../data/ce-placements__camp-counselor.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-placements__english-in-uk': () => import('../data/ce-placements__english-in-uk.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-placements__hospitality-in-dubai': () => import('../data/ce-placements__hospitality-in-dubai.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-placements__internship': () => import('../data/ce-placements__internship.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-placements__summer-work-travel': () => import('../data/ce-placements__summer-work-travel.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-placements__teach-abroad': () => import('../data/ce-placements__teach-abroad.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-placements__travel-in-turkey': () => import('../data/ce-placements__travel-in-turkey.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-placements__volunteer-in-spain': () => import('../data/ce-placements__volunteer-in-spain.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-placements__wt-usa': () => import('../data/ce-placements__wt-usa.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-profiles__au-pair-usa': () => import('../data/ce-profiles__au-pair-usa.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-profiles__camp-counselor': () => import('../data/ce-profiles__camp-counselor.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-profiles__english-in-uk': () => import('../data/ce-profiles__english-in-uk.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-profiles__hospitality-in-dubai': () => import('../data/ce-profiles__hospitality-in-dubai.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-profiles__internship': () => import('../data/ce-profiles__internship.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-profiles__summer-work-travel': () => import('../data/ce-profiles__summer-work-travel.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-profiles__teach-abroad': () => import('../data/ce-profiles__teach-abroad.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-profiles__travel-in-turkey': () => import('../data/ce-profiles__travel-in-turkey.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-profiles__volunteer-in-spain': () => import('../data/ce-profiles__volunteer-in-spain.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-profiles__wt-usa': () => import('../data/ce-profiles__wt-usa.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-tracker__au-pair-usa': () => import('../data/ce-tracker__au-pair-usa.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-tracker__camp-counselor': () => import('../data/ce-tracker__camp-counselor.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-tracker__english-in-uk': () => import('../data/ce-tracker__english-in-uk.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-tracker__hospitality-in-dubai': () => import('../data/ce-tracker__hospitality-in-dubai.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-tracker__internship': () => import('../data/ce-tracker__internship.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-tracker__summer-work-travel': () => import('../data/ce-tracker__summer-work-travel.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-tracker__teach-abroad': () => import('../data/ce-tracker__teach-abroad.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-tracker__travel-in-turkey': () => import('../data/ce-tracker__travel-in-turkey.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-tracker__volunteer-in-spain': () => import('../data/ce-tracker__volunteer-in-spain.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-tracker__wt-usa': () => import('../data/ce-tracker__wt-usa.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'lead-profiles': () => import('../data/lead-profiles.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'leads': () => import('../data/leads.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-applications__all-programs': () => import('../data/sa-applications__all-programs.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-applications__architecture-in-spain': () => import('../data/sa-applications__architecture-in-spain.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-applications__business-in-the-uk': () => import('../data/sa-applications__business-in-the-uk.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-applications__computer-science-in-the-netherlands': () => import('../data/sa-applications__computer-science-in-the-netherlands.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-applications__design-in-italy': () => import('../data/sa-applications__design-in-italy.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-applications__engineering-in-germany': () => import('../data/sa-applications__engineering-in-germany.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-applications__fashion-in-france': () => import('../data/sa-applications__fashion-in-france.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-applications__law-in-ireland': () => import('../data/sa-applications__law-in-ireland.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-applications__medicine-in-hungary': () => import('../data/sa-applications__medicine-in-hungary.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-documents__all-programs': () => import('../data/sa-documents__all-programs.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-documents__architecture-in-spain': () => import('../data/sa-documents__architecture-in-spain.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-documents__business-in-the-uk': () => import('../data/sa-documents__business-in-the-uk.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-documents__computer-science-in-the-netherlands': () => import('../data/sa-documents__computer-science-in-the-netherlands.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-documents__design-in-italy': () => import('../data/sa-documents__design-in-italy.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-documents__engineering-in-germany': () => import('../data/sa-documents__engineering-in-germany.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-documents__fashion-in-france': () => import('../data/sa-documents__fashion-in-france.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-documents__law-in-ireland': () => import('../data/sa-documents__law-in-ireland.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-documents__medicine-in-hungary': () => import('../data/sa-documents__medicine-in-hungary.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
   // @ts-ignore -- vite text import
   'sa-profiles__apps': () => import('../data/sa-profiles__apps.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
   // @ts-ignore -- vite text import
@@ -201,33 +301,60 @@ export const LAZY = {
   'sa-profiles__track': () => import('../data/sa-profiles__track.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
   // @ts-ignore -- vite text import
   'sa-review__apps': () => import('../data/sa-review__apps.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
-  'sa-school-applications__all-programs': () => import('../data/sa-school-applications__all-programs.json').then((m) => m.default as unknown as unknown[]),
-  'sa-school-applications__architecture-in-spain': () => import('../data/sa-school-applications__architecture-in-spain.json').then((m) => m.default as unknown as unknown[]),
-  'sa-school-applications__business-in-the-uk': () => import('../data/sa-school-applications__business-in-the-uk.json').then((m) => m.default as unknown as unknown[]),
-  'sa-school-applications__computer-science-in-the-netherlands': () => import('../data/sa-school-applications__computer-science-in-the-netherlands.json').then((m) => m.default as unknown as unknown[]),
-  'sa-school-applications__design-in-italy': () => import('../data/sa-school-applications__design-in-italy.json').then((m) => m.default as unknown as unknown[]),
-  'sa-school-applications__engineering-in-germany': () => import('../data/sa-school-applications__engineering-in-germany.json').then((m) => m.default as unknown as unknown[]),
-  'sa-school-applications__fashion-in-france': () => import('../data/sa-school-applications__fashion-in-france.json').then((m) => m.default as unknown as unknown[]),
-  'sa-school-applications__law-in-ireland': () => import('../data/sa-school-applications__law-in-ireland.json').then((m) => m.default as unknown as unknown[]),
-  'sa-school-applications__medicine-in-hungary': () => import('../data/sa-school-applications__medicine-in-hungary.json').then((m) => m.default as unknown as unknown[]),
-  'sa-subrows__all-programs': () => import('../data/sa-subrows__all-programs.json').then((m) => m.default as unknown as unknown[]),
-  'sa-subrows__architecture-in-spain': () => import('../data/sa-subrows__architecture-in-spain.json').then((m) => m.default as unknown as unknown[]),
-  'sa-subrows__business-in-the-uk': () => import('../data/sa-subrows__business-in-the-uk.json').then((m) => m.default as unknown as unknown[]),
-  'sa-subrows__computer-science-in-the-netherlands': () => import('../data/sa-subrows__computer-science-in-the-netherlands.json').then((m) => m.default as unknown as unknown[]),
-  'sa-subrows__design-in-italy': () => import('../data/sa-subrows__design-in-italy.json').then((m) => m.default as unknown as unknown[]),
-  'sa-subrows__engineering-in-germany': () => import('../data/sa-subrows__engineering-in-germany.json').then((m) => m.default as unknown as unknown[]),
-  'sa-subrows__fashion-in-france': () => import('../data/sa-subrows__fashion-in-france.json').then((m) => m.default as unknown as unknown[]),
-  'sa-subrows__law-in-ireland': () => import('../data/sa-subrows__law-in-ireland.json').then((m) => m.default as unknown as unknown[]),
-  'sa-subrows__medicine-in-hungary': () => import('../data/sa-subrows__medicine-in-hungary.json').then((m) => m.default as unknown as unknown[]),
-  'sa-tracker__all-programs': () => import('../data/sa-tracker__all-programs.json').then((m) => m.default as unknown as unknown[]),
-  'sa-tracker__architecture-in-spain': () => import('../data/sa-tracker__architecture-in-spain.json').then((m) => m.default as unknown as unknown[]),
-  'sa-tracker__business-in-the-uk': () => import('../data/sa-tracker__business-in-the-uk.json').then((m) => m.default as unknown as unknown[]),
-  'sa-tracker__computer-science-in-the-netherlands': () => import('../data/sa-tracker__computer-science-in-the-netherlands.json').then((m) => m.default as unknown as unknown[]),
-  'sa-tracker__design-in-italy': () => import('../data/sa-tracker__design-in-italy.json').then((m) => m.default as unknown as unknown[]),
-  'sa-tracker__engineering-in-germany': () => import('../data/sa-tracker__engineering-in-germany.json').then((m) => m.default as unknown as unknown[]),
-  'sa-tracker__fashion-in-france': () => import('../data/sa-tracker__fashion-in-france.json').then((m) => m.default as unknown as unknown[]),
-  'sa-tracker__law-in-ireland': () => import('../data/sa-tracker__law-in-ireland.json').then((m) => m.default as unknown as unknown[]),
-  'sa-tracker__medicine-in-hungary': () => import('../data/sa-tracker__medicine-in-hungary.json').then((m) => m.default as unknown as unknown[]),
+  // @ts-ignore -- vite text import
+  'sa-school-applications__all-programs': () => import('../data/sa-school-applications__all-programs.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-school-applications__architecture-in-spain': () => import('../data/sa-school-applications__architecture-in-spain.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-school-applications__business-in-the-uk': () => import('../data/sa-school-applications__business-in-the-uk.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-school-applications__computer-science-in-the-netherlands': () => import('../data/sa-school-applications__computer-science-in-the-netherlands.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-school-applications__design-in-italy': () => import('../data/sa-school-applications__design-in-italy.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-school-applications__engineering-in-germany': () => import('../data/sa-school-applications__engineering-in-germany.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-school-applications__fashion-in-france': () => import('../data/sa-school-applications__fashion-in-france.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-school-applications__law-in-ireland': () => import('../data/sa-school-applications__law-in-ireland.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-school-applications__medicine-in-hungary': () => import('../data/sa-school-applications__medicine-in-hungary.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-subrows__all-programs': () => import('../data/sa-subrows__all-programs.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-subrows__architecture-in-spain': () => import('../data/sa-subrows__architecture-in-spain.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-subrows__business-in-the-uk': () => import('../data/sa-subrows__business-in-the-uk.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-subrows__computer-science-in-the-netherlands': () => import('../data/sa-subrows__computer-science-in-the-netherlands.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-subrows__design-in-italy': () => import('../data/sa-subrows__design-in-italy.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-subrows__engineering-in-germany': () => import('../data/sa-subrows__engineering-in-germany.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-subrows__fashion-in-france': () => import('../data/sa-subrows__fashion-in-france.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-subrows__law-in-ireland': () => import('../data/sa-subrows__law-in-ireland.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-subrows__medicine-in-hungary': () => import('../data/sa-subrows__medicine-in-hungary.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-tracker__all-programs': () => import('../data/sa-tracker__all-programs.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-tracker__architecture-in-spain': () => import('../data/sa-tracker__architecture-in-spain.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-tracker__business-in-the-uk': () => import('../data/sa-tracker__business-in-the-uk.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-tracker__computer-science-in-the-netherlands': () => import('../data/sa-tracker__computer-science-in-the-netherlands.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-tracker__design-in-italy': () => import('../data/sa-tracker__design-in-italy.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-tracker__engineering-in-germany': () => import('../data/sa-tracker__engineering-in-germany.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-tracker__fashion-in-france': () => import('../data/sa-tracker__fashion-in-france.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-tracker__law-in-ireland': () => import('../data/sa-tracker__law-in-ireland.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-tracker__medicine-in-hungary': () => import('../data/sa-tracker__medicine-in-hungary.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
 } as const;
 
 export type LazyKey = keyof typeof LAZY;

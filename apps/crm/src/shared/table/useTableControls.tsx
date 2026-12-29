@@ -20,7 +20,7 @@ export interface FilterSpec {
 export type FixtureRowLike = { id?: string | number; cells: TableFixture['rows'][number]['cells'] };
 export type FixtureCellLike = TableFixture['rows'][number]['cells'][number];
 /** One row of the Group by menu: its label in the prototype and the label of the table column it groups by. */
-export interface GroupSpec { label: string; col: string }
+export interface GroupSpec { label: string; col: string; /** A hidden column of the table (`groupColumns`) instead of `col`. */ key?: string }
 /** What the Filter panel and the Group by menu of one table offer, in the prototype's order (`filterFields`, `grpList`). A row whose column the table does not have is left out. */
 export interface ControlsSpec { filters: FilterSpec[]; groups: GroupSpec[] }
 
@@ -77,7 +77,7 @@ export function useTableControls(fixture: TableFixture | undefined, spec: Contro
       return a.length ? a.some((y) => v.includes(y)) : v.includes('__none');
     });
   }, [spec, filters, fixture]); // eslint-disable-line react-hooks/exhaustive-deps
-  const groups = useMemo(() => spec.groups.filter((g) => index(g.col) >= 0).map((g) => ({ label: g.label, key: keyOf(g.col) ?? '' })), [fixture, spec]); // eslint-disable-line react-hooks/exhaustive-deps
+  const groups = useMemo(() => spec.groups.filter((g) => !!g.key || index(g.col) >= 0).map((g) => ({ label: g.label, key: g.key ?? keyOf(g.col) ?? '' })), [fixture, spec]); // eslint-disable-line react-hooks/exhaustive-deps
   const core = useControlsCore(fields, groups, { filters, setFilters, groupBy, setGroupBy });
   return { ...core, tableProps: { ...core.tableProps, rowFilter } };
 }

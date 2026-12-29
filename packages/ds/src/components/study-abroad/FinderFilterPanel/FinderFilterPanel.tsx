@@ -143,7 +143,7 @@ function Field({ label, value, placeholder = 'Select', onOpen, help, sel }: { la
 function Toggle({ checked, label, onChange, tip }: { checked: boolean; label: string; onChange: (v: boolean) => void; tip?: string }) {
   return (
     <div className="togrow">
-      <Switch checked={checked} onChange={onChange} label={label} />
+      <span className="row g8 togl"><Switch checked={checked} onChange={onChange} aria-label={label} />{label}</span>
       {tip && <span title={tip} className="mut"><SaIcon name="outline/info-circle" size={16} /></span>}
     </div>
   );
@@ -193,7 +193,7 @@ export function FinderFilterPanel({ value: f, onChange, intakeOptions = ['Jan 20
           <Field label="Residence Country" value={f.residence} placeholder="Search countries" onOpen={onOpenSelect} sel={lists && { options: NATIONALITIES, clearable: true, clearLabel: 'Clear', raw: f.residence, onChange: (v: string) => set({ residence: v }) as never }} />
           <div className="col g4">
             <span className="lbl14">Academic Qualification · GPA</span>
-            <TextInput value={f.gpa} placeholder="e.g. 3.2" inputMode="decimal" error={!!f.gpa && (+f.gpa > 4 || isNaN(+f.gpa))} onChange={(e) => set({ gpa: e.target.value.replace(/[^\d.]/g, '').slice(0, 4) })} />
+            <span className="sfx"><TextInput value={f.gpa} placeholder="e.g. 3.2" inputMode="decimal" error={!!f.gpa && (+f.gpa > 4 || isNaN(+f.gpa))} onChange={(e) => set({ gpa: e.target.value.replace(/[^\d.]/g, '').slice(0, 4) })} /><span className="mut">/ 4.0</span></span>
             {!!f.gpa && (+f.gpa > 4 || isNaN(+f.gpa)) && <span className="ferr" role="alert">GPA is out of 4.0</span>}
           </div>
           <div className="col g8">

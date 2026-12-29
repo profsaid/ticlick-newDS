@@ -189,7 +189,7 @@ const D = (label: string, col = label) => ({ label, col, type: 'dq' as const, fo
 export const LIST_CONTROLS: Record<string, ControlsSpec> = {
   /** Study Abroad Schools and Majors (`filterFields('schools')` / `grpList('schools')`, `…('majors')`). Left out: Group by Level and Country on Majors (no column). */
   sa_schools: { filters: [{ label: 'Status', col: 'Status' }, { label: 'Countries', col: 'Country' }], groups: [{ label: 'Country', col: 'Country' }, { label: 'Status', col: 'Status' }] },
-  sa_majors: { filters: [{ label: 'Tuition / year', col: 'Tuition / year' }, { label: 'Next intake', col: 'Next intake' }], groups: [{ label: 'School', col: 'School' }, { label: 'Tuition', col: 'Tuition / year' }] },
+  sa_majors: { filters: [{ label: 'Tuition / year', col: 'Tuition / year' }, { label: 'Next intake', col: 'Next intake' }], groups: [{ label: 'School', col: 'School' }, { label: 'Degree level', col: '', key: 'g:level' }, { label: 'Country', col: '', key: 'g:cc' }, { label: 'Tuition / year', col: 'Tuition / year' }] },
   tasks: { filters: [{ label: 'Assignee', col: 'Assigned to' }, { label: 'Status', col: 'Status' }, { label: 'Priorities', col: 'Priority' }, D('Date'), D('Due Date')], groups: [{ label: 'Statuses', col: 'Status' }, { label: 'Priority', col: 'Priority' }] },
   'reminders__all-reminders': { filters: [{ label: 'Status', col: 'Status' }, { label: 'Channels', col: 'Channel' }, D('Program'), D('Sent At')], groups: [] },
   'system-users__staff': { filters: [{ label: 'Roles', col: 'Role' }, D('Added Date')], groups: [{ label: 'Role', col: 'Role' }] },

@@ -2,6 +2,8 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { Icon } from '@/components/atoms/Icon';
 import { Switch } from '@/components/atoms/Switch';
+import { CardClosed } from '@/components/molecules/CardClosed';
+import { FileChip } from '@/components/molecules/FileChip';
 
 /** The 13 answer types of an application question and their icon (prototype `QTYPES`, 20 Dec: Saeed's list, in this order). */
 export const QTYPES: ReadonlyArray<readonly [string, string]> = [
@@ -39,7 +41,17 @@ export interface QuestionCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 
   noteOpen?: boolean;
   /** Helper note. */
   note?: string;
+  /** Name of the file attached to the question. */
+  file?: string;
+  /** The fixed University question: a Dropdown of the Local Universities (no answers editor) — how many there are. */
+  universities?: number;
   onSelect?: () => void;
+  onFile?: (file: File) => void;
+  onRemoveFile?: () => void;
+  /** "Preview": the question as the student sees it. */
+  onPreview?: () => void;
+  /** "Open Local Universities". */
+  onOpenUniversities?: () => void;
   onTitle?: (v: string) => void;
   onNote?: (v: string) => void;
   onToggleNote?: () => void;
@@ -69,31 +81,32 @@ const FootBtn = ({ icon, label, onClick }: { icon: string; label: string; onClic
 
 /** Question card of the application builder (prototype `qCard`): collapsed summary or open editor, for all 13 answer types, fixed (locked type) and core questions. */
 export function QuestionCard({
-  title, type = 'Short Answer', kind = 'question', selected, required, fixed, sysName, hidden, child, answers = [], followUps = 0, followUpCounts = [], noteOpen, note,
+  file, universities, onFile, onRemoveFile, onPreview, onOpenUniversities,
+  title, type: typeProp, kind = 'question', selected, required, fixed, sysName, hidden, child, answers = [], followUps = 0, followUpCounts = [], noteOpen, note,
   onSelect, onTitle, onNote, onToggleNote, onTypeClick, onAnswer, onAddAnswer, onDeleteAnswer, onFollowUp, onDelete, onDuplicate, onToggleHide, onRequired, className, ...rest
 }: QuestionCardProps) {
+  const type = typeProp ?? 'Short Answer';
   const ti = QTYPES.find((t) => t[0] === type)?.[1] ?? 'question';
   const tIcon = `v:${ti}`;
-  const choice = (CHOICE_TYPES as readonly string[]).includes(type);
+  const isUni = universities !== undefined;
+  const choice = (CHOICE_TYPES as readonly string[]).includes(type) && !isUni;
   const root = child ? { 'data-child': '1' } : { draggable: true, 'data-drag': 'q' };
   const drag = <div className="flex justify-center -mt-1 mb-2 cursor-grab"><Icon name="v:drag" size={16} color="var(--c-primary-300)" /></div>;
   const sysLbl: ReactNode = fixed ? <div className="text-xs text-grey-500 mt-1 truncate" data-syslbl hidden={title === sysName}>System name: {sysName}</div> : null;
   const reqToggle = (
     <span className="inline-flex items-center gap-2 h-8">{child ? <span className="text-xs text-grey-500" data-only-shown>Only when shown ·</span> : null}Required *<Switch checked={!!required} aria-label="Required" onChange={onRequired} /></span>
   );
-  const pick = { onClick: onSelect, onKeyDown: (e: { key: string; preventDefault: () => void }) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect?.(); } } };
+  const preview = <FootBtn icon="vx:mobile" label="Preview" onClick={onPreview} />;
 
   if (kind === 'core') {
     if (!selected) {
       return (
-        <div {...root} role="button" tabIndex={0} aria-label={`Select question ${title}`} className={clsx('wcard qdef p-4 mb-3 transition', hidden && 'opacity-60', className)} {...pick} {...rest}>
-          {drag}
-          <div className="h-12 rounded-xl border border-primary-200 flex items-center gap-2 px-3 text-sm text-grey-900 bg-white">
-            <Icon name="v:calendar" size={18} color="var(--c-grey-800)" /><span className="flex-1 truncate">{title}</span>
-            <span className="pill !h-6 !px-2 !text-[11px] bg-grey-100 text-grey-700">Core</span>
-            {required ? <span className="text-xs text-grey-600">Required *</span> : null}
-          </div>
-        </div>
+        <CardClosed
+          {...root} {...rest} className={className} spacing={clsx('mb-3', hidden && 'opacity-60')} onOpen={onSelect}
+          aria={`Edit question ${title || 'Untitled question'}`} name={title} placeholder="Untitled question" required={required}
+          tags={<span className="pill !h-6 !px-2.5 !text-xs bg-grey-100 text-grey-700 shrink-0">Core</span>}
+          typeLabel={typeProp || 'Date'} typeIcon={<Icon name={typeProp ? tIcon : 'v:calendar'} size={18} />}
+        />
       );
     }
     return (
@@ -103,6 +116,7 @@ export function QuestionCard({
         <div className="flex items-center justify-between mt-3">
           <span className="pill !h-7 bg-grey-100 text-grey-700 !text-[13px]">Core</span>
           <div className="flex items-center text-sm text-grey-600">
+            {preview}<Sep />
             <FootBtn icon={hidden ? 'v:eyeOff' : 'v:eye'} label={hidden ? 'Show in this program' : 'Hide from this program'} onClick={onToggleHide} /><Sep />
             <FootBtn icon="v:copy" label="Duplicate" onClick={onDuplicate} /><Sep />{reqToggle}
           </div>
@@ -113,23 +127,18 @@ export function QuestionCard({
 
   if (!selected) {
     return (
-      <div {...root} role="button" tabIndex={0} aria-label={`Select question ${title || 'Untitled question'}`} className={clsx('wcard qdef p-4 mb-3 transition', className)} {...pick} {...rest}>
-        {drag}
-        <div className="flex items-center gap-3">
-          <div className="flex-1 min-w-0">
-            <div className={clsx('text-sm truncate', title ? 'text-grey-1000' : 'text-grey-500')}>{title || 'Untitled question'}{required ? <>{' '}<span className="text-red-600">*</span></> : null}</div>
-            {sysLbl}
-          </div>
-          <span className="inline-flex items-center gap-2 h-9 px-3 rounded-xl bg-primary-50 text-sm text-grey-800 shrink-0"><span className="text-primary-1000"><Icon name={tIcon} size={18} /></span>{type}</span>
-        </div>
-        {fixed || (!child && followUps) ? (
-          <div className="mt-2 flex items-center gap-2">
+      <CardClosed
+        {...root} draggable={!child} {...rest} className={className} onOpen={onSelect}
+        aria={`Edit question ${title || 'Untitled question'}`} name={title} placeholder="Untitled question" required={required}
+        typeLabel={type} typeIcon={<Icon name={tIcon} size={18} />}
+        tags={(
+          <>
             {fixed ? <FixedTag /> : null}
-            {!child && followUps ? <span className="inline-flex items-center gap-1 h-6 px-2.5 rounded-full bg-secondary-100 text-secondary-1100 text-xs font-medium" data-fu-badge>{followUps} follow-up{followUps > 1 ? 's' : ''}</span> : null}
-          </div>
-        ) : null}
-        {choice && answers.length ? <div className="text-xs text-grey-600 mt-2 truncate">{answers.filter(Boolean).slice(0, 4).join(' · ') || 'No answers yet'}</div> : null}
-      </div>
+            {!child && followUps ? <span className="inline-flex items-center gap-1 h-6 px-2.5 rounded-full bg-secondary-100 text-secondary-1100 text-xs font-medium shrink-0" data-fu-badge>{followUps} follow-up{followUps > 1 ? 's' : ''}</span> : null}
+          </>
+        )}
+        subs={[fixed && title !== sysName ? `System name: ${sysName}` : '', choice && answers.length ? answers.filter(Boolean).slice(0, 4).join(' · ') || 'No answers yet' : '']}
+      />
     );
   }
 
@@ -141,7 +150,7 @@ export function QuestionCard({
           <div className="fl">
             <label>{fixed ? 'Question name (shown to students)' : 'Question'}</label>
             <div className="fl-box flex items-center gap-2 !px-3">
-              <input className="flex-1 min-w-0 bg-transparent outline-none text-sm !h-auto" aria-label="Question" {...bind(title, onTitle)} />
+              <input className="flex-1 min-w-0 bg-transparent outline-none text-sm !h-auto" autoComplete="off" aria-label="Question" {...bind(title, onTitle)} />
               <button type="button" className="pill !h-7 bg-secondary-100 text-secondary-1100 shrink-0 hover:bg-secondary-200" onClick={onToggleNote}><Icon name="v:note" size={14} color="var(--c-secondary-1000)" />Add Note</button>
             </div>
           </div>
@@ -157,9 +166,14 @@ export function QuestionCard({
         </button>
       </div>
       {noteOpen ? <div className="fl mt-3"><label>Note</label><input placeholder="Helper text shown to the student" {...bind(note, onNote)} /></div> : null}
-      <div className="flex gap-3 mt-3">
-        <label className="dash h-10 px-4 inline-flex items-center gap-2 cursor-pointer !text-grey-600 !font-normal text-xs"><Icon name="v:upload" size={16} color="var(--c-primary-1000)" /><span className="text-[13px]">Upload file</span><span className="text-[10px]">Max size 10 Mb</span><input type="file" className="hidden" /></label>
-      </div>
+      <FileChip className="mt-3" name={file} onFile={onFile} onRemove={onRemoveFile} />
+      {isUni ? (
+        <div className="mt-4 rounded-xl bg-primary-50 px-4 py-3 flex items-center gap-3 text-sm" data-uni-note>
+          <Icon name="vx:building" size={20} color="var(--c-primary-1000)" />
+          <span className="flex-1 min-w-0 text-grey-800">Students pick one of the <b className="font-medium">{universities} universities</b> in Local Universities. To add one, add it there.</span>
+          <button type="button" className="text-sm font-medium text-primary-1000 hover:underline shrink-0" onClick={onOpenUniversities}>Open Local Universities</button>
+        </div>
+      ) : null}
       {choice ? (
         <>
           <div className="text-sm font-medium text-grey-1000 mt-4 mb-3">Answers :</div>
@@ -169,7 +183,7 @@ export function QuestionCard({
               return (
                 <div key={j} className="flex items-center gap-2">
                   <span className="cursor-grab"><Icon name="v:drag" size={16} color="var(--c-primary-300)" /></span>
-                  <input className="inp !bg-white flex-1 !h-12" aria-label={`Answer ${j + 1}`} {...bind(a, onAnswer ? (v) => onAnswer(j, v) : undefined)} />
+                  <input className="inp !bg-white flex-1 !h-12" autoComplete="off" aria-label={`Answer ${j + 1}`} {...bind(a, onAnswer ? (v) => onAnswer(j, v) : undefined)} />
                   {child ? null : (
                     <button type="button" className="h-10 px-3 rounded-lg border border-dashed border-primary-300 text-primary-1000 text-xs font-medium inline-flex items-center gap-1 hover:bg-primary-50 shrink-0" aria-haspopup="menu" aria-expanded="false" onClick={() => onFollowUp?.(j)}>
                       <Icon name="v:plus" size={14} />Follow-up{n ? <>{' '}<span className="ml-0.5 px-1.5 rounded-full bg-primary-100">{n}</span></> : null}
@@ -182,12 +196,10 @@ export function QuestionCard({
             <button type="button" className="dash h-12 inline-flex items-center justify-center gap-2" onClick={onAddAnswer}><Icon name="v:addSq" size={16} color="var(--c-primary-1000)" />Add Another Answer</button>
           </div>
         </>
-      ) : (
-        <div className="mt-4"><div className="inp flex items-center !bg-grey-50 text-grey-600">{type === 'Paragraph' ? 'Long answer text' : `${type} — student answer`}</div></div>
-      )}
+      ) : null}
       <div className={clsx('flex items-center mt-4 text-sm text-grey-600', fixed ? 'justify-between' : 'justify-end')}>
         {fixed ? <FixedTag /> : null}
-        <div className="flex items-center"><FootBtn icon="v:trash" label="Delete" onClick={onDelete} /><Sep /><FootBtn icon="v:copy" label="Duplicate" onClick={onDuplicate} /><Sep />{reqToggle}</div>
+        <div className="flex items-center">{preview}<Sep /><FootBtn icon="v:trash" label="Delete" onClick={onDelete} /><Sep /><FootBtn icon="v:copy" label="Duplicate" onClick={onDuplicate} /><Sep />{reqToggle}</div>
       </div>
     </div>
   );

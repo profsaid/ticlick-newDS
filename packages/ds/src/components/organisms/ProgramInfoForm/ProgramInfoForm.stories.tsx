@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { ProgramInfoForm, type ProgramInfoValue } from './ProgramInfoForm';
 
-const EMPTY: ProgramInfoValue = { name: '', desc: '', ptype: '', country: '', city: '', allYear: false, start: '', end: '', noPay: false, amount: '', images: [], plan: { unit: 'amt', items: [] } };
+const EMPTY: ProgramInfoValue = { name: '', desc: '', ptype: '', country: '', city: '', countries: [], citySel: [], allYear: false, start: '', end: '', noPay: false, amount: '', images: [], plan: { unit: 'amt', items: [] } };
 
 const meta = {
   title: 'Organisms/ProgramInfoForm',
@@ -20,12 +20,12 @@ export const Exchange: Story = {};
 /** Required fields empty after a failed Next. */
 export const ExchangeErrors: Story = { args: { errors: { name: 'Program name is required', ptype: 'Select a program type', country: 'Select a country', start: 'Start date is required', end: 'End date is required', amount: 'Enter the amount' } } };
 /** Filled in, All year round on (dates disabled). */
-export const ExchangeFilled: Story = { args: { value: { ...EMPTY, name: 'Work and Travel USA', ptype: 'Work and Travel', country: 'Germany', city: 'Berlin', allYear: true, amount: '2000$' } } };
+export const ExchangeFilled: Story = { args: { value: { ...EMPTY, name: 'Work and Travel USA', ptype: 'Work and Travel', country: 'Germany', city: 'Berlin', countries: ['Germany'], citySel: [['Germany', 'Berlin']], allYear: true, amount: '2000$' } } };
 /** Installments: three rows adding up to the total. */
 export const Installments: Story = {
   args: {
     value: {
-      ...EMPTY, name: 'Work and Travel USA', ptype: 'Work and Travel', country: 'Egypt', start: '2027-06-01', end: '2027-09-30', amount: '3000', mode: 'inst',
+      ...EMPTY, name: 'Work and Travel USA', ptype: 'Work and Travel', country: 'Egypt', countries: ['Egypt'], start: '2027-06-01', end: '2027-09-30', amount: '3000', mode: 'inst',
       plan: { unit: 'amt', items: [{ id: 'a', name: 'Deposit', val: '1000', due: 'enroll' }, { id: 'b', name: 'Installment 2', val: '1000', due: 'days', days: '30' }, { id: 'c', name: 'Final payment', val: '1000', due: 'days', days: '60' }] },
     },
   },

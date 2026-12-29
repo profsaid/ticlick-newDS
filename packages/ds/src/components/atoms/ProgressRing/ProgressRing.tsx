@@ -2,9 +2,10 @@
 export const APP_STATUS_COLORS: Record<string, string> = {
   'Waiting screening': 'var(--c-grey-600)',
   'In progress': 'var(--c-primary-1000)',
-  'Under review': 'var(--raw-1c64f2)',
-  Returned: 'var(--raw-ff5a1f)',
-  'Sent by partner': 'var(--c-yellow-600)',
+  'Under review': 'var(--raw-ff5a1f)',
+  Returned: 'var(--c-red-600)',
+  'Approved by partner': 'var(--raw-1c64f2)',
+  'Returned to partner': 'var(--c-yellow-600)',
   Approved: 'var(--c-green-500)',
   Withdraw: 'var(--c-red-600)',
   Archive: 'var(--c-grey-600)',

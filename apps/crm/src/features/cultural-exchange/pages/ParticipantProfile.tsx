@@ -23,7 +23,7 @@ import { ParticipantStatusMenu } from '@/components/molecules/ParticipantStatusM
 import { PARTICIPANT_PROFILE_TABS } from '@/components/molecules/ProfileTabs';
 import { WithdrawalBanner } from '@/components/molecules/WithdrawalBanner';
 import { ProfileTags } from '@crm/shared/profile/ProfileTags';
-import { APPLICATION_STATUS_ITEMS, type ApplicationStatus } from '@/components/molecules/ApplicationStatusCell';
+import { APPLICATION_STATUS_ITEMS, applicationStatusLabel, applicationStatusOfLabel, applicationStatusTip, type ApplicationStatus } from '@/components/molecules/ApplicationStatusCell';
 import { DropdownMenu } from '@/components/molecules/DropdownMenu';
 import { ChannelActions, AddLabel, Assignee, InfoGrid, Initials, NextFollowUp, ProgramWithStatus } from '@/components/templates/ProfilePage/parts';
 import { useStatusFlow, type ProgramRecord } from '@crm/shared/status/useStatusFlow';
@@ -43,8 +43,7 @@ const NOTES = [
   { id: 'n3', author: 'Ahmad Al-Mashaikh', at: '9 Oct 2026', text: 'Prefers a program that starts in summer.' },
 ];
 /** What the full profile reads from a participant of `ce-profiles__<program>` (the row the prototype's `pgProfile` is built from). */
-export interface LiveProfile { id: string; code: string; email: string; phone: string; assigned: string; partner: string; c: ParticipantCardsData }
-const fmtDob = (d?: string) => (d ? new Date(`${d}T00:00`).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '—');
+export interface LiveProfile { id: string; code: string; email: string; phone: string; assigned: string; partner: string; c: ParticipantCardsData; eng?: string; gender?: string; start?: string; end?: string }
 const initialsOf = (n: string) => n.split(/\s+/).map((x) => x[0]).slice(0, 2).join('').toUpperCase();
 const PX0: ProgramRecord = { name: 'Omar Khaled', program: 'Travel in Turkey', stage: 'Profile', status: 'Active' };
 
@@ -52,7 +51,7 @@ const Page = ({ initialTab = 'Application', record = PX0, live }: { initialTab?:
   const [tab, setTab] = useState(initialTab);
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const [notesTab, setNotesTab] = useState<'Notes' | 'Tasks'>('Notes');
-  const [appStatus, setAppStatus] = useState<ApplicationStatus>('In progress');
+  const [appStatus, setAppStatus] = useState<ApplicationStatus>('Waiting screening');
   const [nfu, setNfu] = useState('');            // YYYY-MM-DD (prototype r.nfuIso)
   const [nfuOpen, setNfuOpen] = useState(false);
   const [nfuDraft, setNfuDraft] = useState('');
@@ -75,7 +74,7 @@ const Page = ({ initialTab = 'Application', record = PX0, live }: { initialTab?:
   const stages = ['Profile', 'Ticket', 'Interview', 'Visa', 'Travel'];
   const MAIN_ = live ? { ...MAIN, fields: [
     { label: 'Full Name', value: r.name }, { label: 'Email', value: <CopyText value={edits?.email ?? live.email} label="Email" /> }, { label: 'Phone Number', value: <CopyText value={edits?.phone ?? live.phone} label="Phone number" /> }, { label: 'Whatsapp Number', value: <CopyText value={edits?.wa ?? edits?.phone ?? live.phone} label="WhatsApp number" /> },
-    { label: 'Date of Birth', value: fmtDob(edits?.dob !== undefined ? edits.dob : live.c.dob) }, { label: 'Gender', value: edits?.gender ?? live.c.gender ?? '—' }, { label: 'English Level', value: edits?.english ?? live.c.english ?? '—' }] } : MAIN;
+    { label: 'Date of Birth', value: '12 Dec 1991' /* prototype `pgProfile`: a fixed sample value */ }, { label: 'Gender', value: edits?.gender ?? (live.gender || 'Male') }, { label: 'English Level', value: edits?.english ?? (live.eng && live.eng !== '—' ? live.eng : 'Beginner') }] } : MAIN;
   const [appMenu, setAppMenu] = useState<HTMLElement | null>(null);
   const [stageView, setStageView] = useState<string | null>(null) /* prototype `stage` / `statusDDL`: the pipeline shows the picked stage */;
   const [stageMenu, setStageMenu] = useState<HTMLElement | null>(null);
@@ -85,13 +84,17 @@ const Page = ({ initialTab = 'Application', record = PX0, live }: { initialTab?:
   const [progEl, setProgEl] = useState<HTMLElement | null>(null) /* prototype `profProgram` → `progSwitch` */;
   const [progName, setProgName] = useState<string | null>(null);
   const appCur = (live ? (edits?.appStatus ?? live.c.application?.status) : appStatus) as ApplicationStatus;
-  const appPick = (v: string) => {
+  const [appAt, setAppAt] = useState<string>();
+  const appPick = (label: string) => {
+    const v = applicationStatusOfLabel(label);
     setAppMenu(null); if (v === appCur) return;
-    if (live) { const prev = editPax(r.program, live.id, { appStatus: v }); setSmall({ message: 'Application status updated', undo: '', onUndo: () => restorePax(r.program, live.id, prev) }); }
-    else { const prev = appStatus; setAppStatus(v as ApplicationStatus); setSmall({ message: 'Application status updated', undo: '', onUndo: () => setAppStatus(prev) }); }
+    const message = `${r.name}: application ${v.toLowerCase()}`;
+    if (live) { const prev = editPax(r.program, live.id, { appStatus: v, appAt: 'Just now' }); setSmall({ message, undo: '', onUndo: () => restorePax(r.program, live.id, prev) }); }
+    else { const prev = appStatus; setAppStatus(v); setAppAt('Just now'); setSmall({ message, undo: '', onUndo: () => setAppStatus(prev) }); }
   };
+  const appTip = applicationStatusTip(appCur, { id: live?.id ?? 'PX0', partner: partner || undefined, at: live ? edits?.appAt : appAt });
   const appOn = { open: !!appMenu, onClick: (e: import('react').MouseEvent<HTMLButtonElement>) => setAppMenu(appMenu ? null : e.currentTarget) };
-  const appHead = live?.c.application ? { percent: live.c.application.percent, code: live.c.application.id, status: appCur, ...appOn } : { percent: 9, code: 'APP-2611000', status: appCur, ...appOn };
+  const appHead = live?.c.application ? { percent: live.c.application.percent, code: live.c.application.id, status: appCur, tip: appTip, ...appOn } : { percent: 9, code: 'APP-2611000', status: appCur, tip: appTip, ...appOn };
   const sections = [MAIN_, PERS].map((s) => ({ ...s, open: open[s.key] !== false }));
   const onToggle = (k: string, o: boolean) => setOpen({ ...open, [k]: o });
   const body = {
@@ -116,7 +119,7 @@ const Page = ({ initialTab = 'Application', record = PX0, live }: { initialTab?:
       <ProfilePage
         route="profile"
         profile={{
-          tags: live ? <ProfileTags email={live.email} current={r.program} /> : undefined,
+          tags: <ProfileTags email={live ? live.email : 'omar.khaled@mail.com'} current={r.program} />,
           statusBanner: r.withdrawalRequest && r.status === 'Active' ? <WithdrawalBanner at={r.withdrawalRequest.at} why={r.withdrawalRequest.why} onAccept={() => flow.onSelect('wAccept')} onReject={() => flow.onSelect('wReject')} /> : undefined,
           backLabel: 'Back to Applications', onBack: () => { window.location.hash = '#applications'; }, avatar: <Initials text={live ? initialsOf(r.name) : 'OK'} badge />,
           name: <><span>{r.name}</span><span className="text-sm font-normal text-grey-600">{code}</span><button type="button" className="w-4 h-4 text-grey-600 hover:text-primary-1000" aria-label="Copy participant ID" onClick={() => { try { void navigator.clipboard.writeText(code); } catch { /* clipboard blocked */ } showToast('Participant ID copied'); }}><Icon name="vx:copy" size={16} /></button></>,
@@ -124,7 +127,7 @@ const Page = ({ initialTab = 'Application', record = PX0, live }: { initialTab?:
             open={!!menu && !menu.kebab} onClick={(e) => setMenu(menu ? null : { anchor: e.currentTarget, kebab: false })} />,
           right: <ChannelActions skype onChannel={(c) => showToast(`${c} — not part of this flow`)} lead={<AddLabel onClick={() => showToast('Add label — not part of this flow')} />} moreOpen={!!menu?.kebab} onMore={(a) => setMenu(menu ? null : { anchor: a, kebab: true })} />,
           statusLabel: 'Current Stage', status: stageView ?? r.stage, stages, current: Math.max(0, stages.indexOf(stageView ?? r.stage)), onStage: (i) => setStageView(stages[i]), onStatusClick: () => { const el = document.activeElement as HTMLElement | null; if (el && el !== document.body) setStageMenu(el); },
-          info: <InfoGrid items={[['v:user', 'Assigned to', assigned ? <Assignee key="a" name={assigned} /> : 'Unassigned'], ['v:building', 'Partner', partner || '—'], ['v:calendar', 'Next Follow Up', <NextFollowUp key="n" date={nfuText} onClick={() => { setNfuDraft(nfu); setNfuErr(false); setNfuOpen(true); }} />], ['v:calendar', 'Start & End Date', live ? '—' : '01 Jun 2027 : 30 Sep 2027']]}
+          info: <InfoGrid items={[['v:user', 'Assigned to', assigned ? <Assignee key="a" name={assigned} /> : 'Unassigned'], ['v:building', 'Partner', partner || '—'], ['v:calendar', 'Next Follow Up', <NextFollowUp key="n" date={nfuText} onClick={() => { setNfuDraft(nfu); setNfuErr(false); setNfuOpen(true); }} />], ['v:calendar', 'Start & End Date', live ? (live.start && live.end ? `${live.start} : ${live.end}` : '—') : '01 Jun 2027 : 30 Sep 2027']]}
             last={<span className="pill !h-9 bg-secondary-100 text-secondary-1100 !text-sm shrink-0">Pending <Icon name="v:info" size={16} color="var(--c-secondary-1000)" /></span>} />,
           tabs: PARTICIPANT_PROFILE_TABS, tab, onTab: setTab,
           children: body,
@@ -133,7 +136,7 @@ const Page = ({ initialTab = 'Application', record = PX0, live }: { initialTab?:
       {statusMenu}
       {progEl ? <ProgramPopover anchor={progEl} open programs={['Work and Travel', 'Internship', 'Teach Abroad', 'Au Pair']} value={progName ?? r.program} onClose={() => setProgEl(null)} onExpand={() => setProgEl(null)} onPick={(v) => { setProgEl(null); setProgName(v); }} /> : null}
       {stageMenu ? <DropdownMenu anchor={stageMenu} open items={stages} current={stageView ?? r.stage} onClose={() => setStageMenu(null)} onPick={(v) => { setStageMenu(null); setStageView(v); }} /> : null}
-      {appMenu ? <DropdownMenu anchor={appMenu} open items={APPLICATION_STATUS_ITEMS} className="app-st" current={appCur} field="application status" onClose={() => setAppMenu(null)} onPick={appPick} /> : null}
+      {appMenu ? <DropdownMenu anchor={appMenu} open items={APPLICATION_STATUS_ITEMS} className="app-st" search={false} current={applicationStatusLabel(appCur)} field="application status" onClose={() => setAppMenu(null)} onPick={appPick} /> : null}
       {nfuOpen ? (
         <NextFollowUpDialog open value={nfuDraft} hasDate={!!nfu} error={nfuErr} onChange={(v) => { setNfuDraft(v); setNfuErr(false); }}
           onCancel={() => setNfuOpen(false)} onClear={() => nfuSave('', 'Follow-up date cleared')}
@@ -159,7 +162,7 @@ function Live({ id, initialTab }: { id: string; initialTab: string }) {
   const { program: cur, programs } = useProgram('ce');
   const program = programOfPax(id, programs, cur);
   const file = useResource(`ce-profiles__${slugOf(program)}` as ResourceKey);
-  const rec = (file.data as unknown as { rows: Record<string, { h: { name: string; code: string; email: string; phone: string; assigned: string; partner: string; program: string; stage: string; pstat: string; exit: ProgramRecord['exit'] | null; arch: boolean; wreq: ProgramRecord['withdrawalRequest'] | null; done?: ProgramRecord['done'] | null }; c: ParticipantCardsData }> } | undefined)?.rows[id];
+  const rec = (file.data as unknown as { rows: Record<string, { h: { name: string; code: string; email: string; phone: string; assigned: string; partner: string; program: string; stage: string; pstat: string; exit: ProgramRecord['exit'] | null; arch: boolean; wreq: ProgramRecord['withdrawalRequest'] | null; done?: ProgramRecord['done'] | null; eng?: string; gender?: string; start?: string; end?: string }; c: ParticipantCardsData }> } | undefined)?.rows[id];
   const saved = usePaxRecord(program, id);
   /* `?as=<lead id>`: a lead enrolled in this program with no participant record, shown on a copy of one (prototype `leadPaxEnsure`) */
   const asId = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('as');
@@ -168,7 +171,7 @@ function Live({ id, initialTab }: { id: string; initialTab: string }) {
   if (!rec || (asId && !asH && lp.isLoading)) return file.isLoading || lp.isLoading ? null : <Page initialTab={initialTab} />;
   const h = asH ? { ...rec.h, name: asH.name, email: asH.email, phone: asH.phone } : rec.h;
   const base: ProgramRecord = { id, name: h.name, program: h.program, stage: h.stage, status: h.pstat as ProgramRecord['status'], exit: h.exit ?? undefined, done: h.done ?? undefined, archived: h.arch, withdrawalRequest: h.wreq ?? undefined };
-  return <Page key={`${program}|${id}|${asId ?? ''}`} initialTab={initialTab} record={saved ?? base} live={{ id, code: h.code, email: h.email, phone: h.phone, assigned: h.assigned, partner: h.partner, c: rec.c }} />;
+  return <Page key={`${program}|${id}|${asId ?? ''}`} initialTab={initialTab} record={saved ?? base} live={{ id, code: h.code, email: h.email, phone: h.phone, assigned: h.assigned, partner: h.partner, eng: rec.h.eng, gender: rec.h.gender, start: rec.h.start, end: rec.h.end, c: rec.c }} />;
 }
 /** Stages tab selected. */
 export const StagesTabSelected = () => <Page initialTab="Stages" />;

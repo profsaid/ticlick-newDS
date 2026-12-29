@@ -3,13 +3,16 @@ import { clsx } from 'clsx';
 import { Icon } from '@/components/atoms/Icon';
 import { Switch } from '@/components/atoms/Switch';
 import { HintBox } from '@/components/molecules/HintBox';
+import { CardClosed } from '@/components/molecules/CardClosed';
+import { ReminderLine } from '@/components/molecules/ReminderLine';
+import type { Reminder } from '@/utils/reminders';
 
 /** The 7 rule types of the live system (prototype `RULE_T`, 20 Dec): `[name, vuesax icon, the line shown under the name]`. */
 export const RULE_TYPES: ReadonlyArray<readonly [string, string, string]> = [
   ['True/False', 'tick-square', 'The rule is met when the selected option is chosen.'],
   ['Date', 'calendar', 'The rule is met once the date is entered.'],
   ['Meeting', 'video', 'The rule is met once the meeting is scheduled.'],
-  ['Program question', 'message-question', 'The rule is met when the student gives this answer.'],
+  ['Program question', 'message-question', 'The rule is met when the student answers this question.'],
   ['Document type', 'document-upload', 'The rule is met when this document is approved.'],
   ['Application submission', 'task-square', 'The rule is met once the application is submitted.'],
   ['Flight info', 'airplane', 'The rule is met once the flight details are added.'],
@@ -22,30 +25,27 @@ export const ruleType = (t?: string) => [...RULE_TYPES, RULE_PAYMENT].find((x) =
 export type RuleType = (typeof RULE_TYPES)[number][0] | 'Payment';
 
 /** A reminder attached to a rule. */
-export interface RuleReminder { ch: string; days: string; tpl: string }
-/** "When the stage starts" / "2 days after the stage starts" (prototype `remWhen`). */
-export const reminderWhen = (r: RuleReminder) => (+r.days ? `${+r.days} day${+r.days === 1 ? '' : 's'} after the stage starts` : 'When the stage starts');
+export type RuleReminder = Reminder;
 
 export interface RuleCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'onSelect'> {
   /** Id of the rule in the list (prototype `data-key`): keeps the card (and the focus in it) when the list changes. */
   'data-key'?: string;
-  /** `rule` (default) or `reminder` (the prototype builds the reminder from the rule card; it is not designed in Figma). */
+  /** `rule` (default) or `reminder` (a stage reminder: one coloured line, `reminder` below). */
   kind?: 'rule' | 'reminder';
-  /** Rule / reminder name. */
+  /** Rule name. */
   name: string;
-  /** Reminder message (`reminder` only). */
-  msg?: string;
+  /** The stage reminder (`kind="reminder"`). */
+  reminder?: Reminder;
   /** Rule type. */
   type?: RuleType;
   /** Open for editing. A closed rule shows one line: name, "Not linked yet", Internal, reminders, type. */
   selected?: boolean;
   /** Required: a red * after the name, and a Program question / Document type rule must be linked before publishing. */
   required?: boolean;
-  /** `Public` (default) or `Internal`. */
-  visibility?: 'Public' | 'Internal';
-  /** Helper note shown to the student. */
-  note?: string;
-  noteOpen?: boolean;
+  /** `Public` (default, all admins see the rule) or `Private` (only you). */
+  visibility?: 'Public' | 'Private';
+  /** Short description, shown under the rule name. */
+  desc?: string;
   /** Reminders of the rule. */
   reminders?: RuleReminder[];
   /** A Program question / Document type rule that is not linked yet: "Not linked yet" pill. */
@@ -60,24 +60,23 @@ export interface RuleCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onC
   pick?: number;
   /** Program question: title of the linked question ('' = none). */
   question?: string;
-  /** Program question: the linked question has a list of answers (choice or country types): the answer is picked, else typed. */
-  questionChoice?: boolean;
-  /** Program question: the required answer. */
-  answer?: string;
   /** Program question: the program has questions to link (changes the hint). */
   hasQuestions?: boolean;
   /** Document type: name of the linked document ('' = none). */
   document?: string;
   /** Document type: the program has documents to link (changes the hint). */
   hasDocuments?: boolean;
+  /** Flight info: `Destination` (default) or `Return`. */
+  flight?: string;
+  onFlight?: (v: string) => void;
   onSelect?: () => void;
   onName?: (v: string) => void;
-  onMsg?: (v: string) => void;
   /** Type button pressed (opens the type menu). */
   onTypeClick?: () => void;
-  /** Note button pressed. */
-  onToggleNote?: () => void;
-  onNote?: (v: string) => void;
+  /** The description button (or the line under the name) pressed. */
+  onDescribe?: (anchor: HTMLElement) => void;
+  /** "Preview": the stage as the student sees it. */
+  onPreview?: () => void;
   /** Condition button pressed (opens the condition menu). */
   onCondClick?: () => void;
   onAmount?: (v: string) => void;
@@ -86,12 +85,10 @@ export interface RuleCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onC
   onDelOpt?: (j: number) => void;
   onAddOpt?: () => void;
   onQuestionClick?: () => void;
-  onAnswerClick?: () => void;
-  onAnswer?: (v: string) => void;
   onDocumentClick?: () => void;
-  /** Public / Internal button pressed (opens the menu). */
+  /** Public / Private button pressed (opens the menu). */
   onVisibilityClick?: () => void;
-  /** "Add Reminder" / "Reminders (n)" pressed. */
+  /** "Add Reminder" pressed. */
   onAddReminder?: () => void;
   /** The pencil of reminder `j`. */
   onEditReminder?: (j: number) => void;
@@ -118,44 +115,38 @@ const Pick = ({ label, value, ph, onClick }: { label: string; value?: string; ph
   </div>
 );
 
-/** Rule (or reminder) card of the stage builder (prototype `ruleCard`): a one-line summary, or — when selected — name with a note, type, the line of that type and what it needs (options, amount, question, document), reminders, Public / Internal, Delete, Duplicate, Required. */
+/** Rule card of the stage builder (prototype `ruleCard`): closed — name, tags and type; open — name with a description, type, what the type needs, reminders, Public / Private, Preview, Add Reminder, Delete, Duplicate, Required. A stage reminder (`kind="reminder"`) is one coloured line. */
 export function RuleCard({
-  kind = 'rule', name, msg, type = 'True/False', selected, required, visibility = 'Public', note, noteOpen, reminders = [], unlinked, cond = '=', amount = '', opts = [], pick,
-  question = '', questionChoice, answer = '', hasQuestions, document = '', hasDocuments,
-  onSelect, onName, onMsg, onTypeClick, onToggleNote, onNote, onCondClick, onAmount, onPick, onOpt, onDelOpt, onAddOpt, onQuestionClick, onAnswerClick, onAnswer, onDocumentClick,
+  kind = 'rule', name, reminder, type = 'True/False', selected, required, visibility = 'Public', desc, reminders = [], unlinked, cond = '=', amount = '', opts = [], pick,
+  question = '', hasQuestions, document = '', hasDocuments, flight = 'Destination',
+  onSelect, onName, onTypeClick, onDescribe, onPreview, onCondClick, onAmount, onPick, onOpt, onDelOpt, onAddOpt, onQuestionClick, onDocumentClick, onFlight,
   onVisibilityClick, onAddReminder, onEditReminder, onDeleteReminder, onDuplicate, onRequired, onDelete, className, ...rest
 }: RuleCardProps) {
   if (kind === 'reminder') {
     return (
-      <div className={clsx('wcard p-4 mb-4', className)} draggable {...rest}>
-        <div className="flex justify-center -mt-1 mb-2 cursor-grab"><Icon name="v:drag" size={16} color="var(--c-primary-300)" /></div>
-        <div className="flex gap-3 items-center">
-          <div className="fl flex-1"><label>Reminder Name</label><input {...bind(name, onName)} /></div>
-          <button type="button" className="iconbtn !h-12 !w-12" aria-label="Delete reminder" onClick={onDelete}><Icon name="v:trash" size={18} color="var(--c-grey-800)" /></button>
-        </div>
-        <div className="fl mt-4"><label>Message</label><input {...bind(msg ?? '', onMsg)} /></div>
+      <div className={clsx('mb-3', className)} draggable {...rest}>
+        {reminder ? <ReminderLine reminder={reminder} onEdit={() => onEditReminder?.(0)} onDelete={onDelete} /> : null}
       </div>
     );
   }
   const T = ruleType(type);
-  const drag = <div className="flex justify-center -mt-1 mb-3 cursor-grab"><Icon name="v:drag" size={16} color="var(--c-primary-300)" /></div>;
-  const internal = visibility === 'Internal';
+  const priv = visibility === 'Private';
+  const pill = '!h-6 !px-2.5 !text-xs shrink-0';
 
   if (!selected) {
-    const pick1 = { onClick: onSelect, onKeyDown: (e: { key: string; preventDefault: () => void }) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect?.(); } } };
     return (
-      <div role="button" tabIndex={0} aria-label={`Edit rule ${name || 'Untitled rule'}`} className={clsx('wcard qdef p-4 mb-3 transition', className)} draggable {...pick1} {...rest}>
-        {drag}
-        <div className="flex items-center gap-3">
-          <div className="flex-1 min-w-0 flex items-center gap-2">
-            <span className={clsx('text-sm truncate', name ? 'text-grey-1000' : 'text-grey-500')}>{name || 'Untitled rule'}{required ? <>{' '}<span className="text-red-600" aria-label="Required">*</span></> : null}</span>
-            {unlinked ? <span className="pill !h-6 !px-2.5 !text-xs bg-secondary-100 text-secondary-1100 shrink-0" data-unlinked>Not linked yet</span> : null}
-            {internal ? <span className="pill !h-6 !px-2.5 !text-xs bg-grey-100 text-grey-700 shrink-0">Internal</span> : null}
+      <CardClosed
+        {...rest} className={className} onOpen={onSelect}
+        aria={`Edit rule ${name || 'Untitled rule'}`} name={name} placeholder="Untitled rule" required={required} subs={[desc]}
+        typeLabel={type === 'Flight info' ? `${type} · ${flight}` : type} typeIcon={<Icon name={`vx:${T[1]}`} size={18} />}
+        tags={(
+          <>
+            {unlinked ? <span className={`pill ${pill} bg-secondary-100 text-secondary-1100`} data-unlinked>Not linked yet</span> : null}
+            {priv ? <span className={`pill ${pill} bg-grey-100 text-grey-700`}>Private</span> : null}
             {reminders.length ? <span className="inline-flex items-center gap-1 text-xs text-grey-600 shrink-0"><Icon name="v:remF" size={16} color="var(--c-grey-700)" />{reminders.length}</span> : null}
-          </div>
-          <span className="inline-flex items-center gap-2 h-9 px-3 rounded-xl bg-primary-50 text-sm text-grey-800 shrink-0"><Icon name={`vx:${T[1]}`} size={18} color="var(--c-primary-1000)" />{type}</span>
-        </div>
-      </div>
+          </>
+        )}
+      />
     );
   }
 
@@ -185,14 +176,19 @@ export function RuleCard({
   } else if (type === 'Program question') {
     cfg = (
       <>
-        <div className="flex items-center gap-4 mt-4">
-          <Pick label="Question" value={question} ph="Select a question" onClick={onQuestionClick} />
-          {question && questionChoice ? <Pick label="Required answer" value={answer} ph="Select the answer" onClick={onAnswerClick} /> : (
-            <div className="fl flex-1 min-w-0"><label>Required answer</label><input data-rans disabled={!question} placeholder={question ? 'Type the answer' : 'Select a question first'} {...bind(answer, onAnswer)} /></div>
-          )}
-        </div>
+        <div className="flex items-center gap-4 mt-4"><Pick label="Question" value={question} ph="Select a question" onClick={onQuestionClick} /></div>
         {question ? null : <div className="mt-3"><HintBox>{hasQuestions ? 'Not linked yet. Pick a question, or link it after you add the question in the Application step.' : 'Not linked yet. There are no questions yet. Add them in the Application step, then come back to link this rule.'}</HintBox></div>}
       </>
+    );
+  } else if (type === 'Flight info') {
+    cfg = (
+      <div className="flex flex-col gap-3 mt-3" role="radiogroup" aria-label="Flight">
+        {['Destination', 'Return'].map((o) => (
+          <button key={o} type="button" className="inline-flex items-center gap-3 text-sm text-grey-900 w-fit" role="radio" aria-checked={flight === o} onClick={() => onFlight?.(o)}>
+            <span className={clsx('w-4 h-4 rounded-full border flex items-center justify-center shrink-0', flight === o ? 'border-primary-1000' : 'border-grey-300')}>{flight === o ? <span className="w-2 h-2 rounded-full bg-primary-1000" /> : null}</span>{o} flight
+          </button>
+        ))}
+      </div>
     );
   } else if (type === 'Document type') {
     cfg = (
@@ -202,50 +198,46 @@ export function RuleCard({
       </>
     );
   }
+  const drag = <div className="flex justify-center -mt-1 mb-3 cursor-grab"><Icon name="v:drag" size={16} color="var(--c-primary-300)" /></div>;
   return (
-    <div className={clsx('wcard qsel p-4 mb-3', className)} draggable {...rest}>
+    <div className={clsx('wcard qsel p-4 mb-3', className)} draggable data-rule {...rest}>
       {drag}
       <div className="flex gap-4 items-start">
         <div className="fl flex-1 min-w-0">
           <label>Rule Name</label>
           <div className="fl-box flex items-center gap-2 !px-3">
-            <input className="flex-1 min-w-0 bg-transparent outline-none text-sm !h-auto" placeholder="e.g. Agreement" aria-label="Rule name" {...bind(name, onName)} />
+            <input className="flex-1 min-w-0 bg-transparent outline-none text-sm !h-auto" placeholder="e.g. Agreement" aria-label="Rule name" autoComplete="off" {...bind(name, onName)} />
             <button
               type="button"
-              className={clsx('w-8 h-8 rounded-full inline-flex items-center justify-center shrink-0', note || noteOpen ? 'bg-primary-100 text-primary-1000' : 'bg-grey-100 text-grey-700 hover:bg-primary-100')}
-              aria-pressed={!!noteOpen}
-              aria-label={note ? 'Edit note' : 'Add note'}
-              data-tip={note ? 'Edit note' : 'Add note'}
-              onClick={onToggleNote}
+              className={clsx('w-8 h-8 rounded-full inline-flex items-center justify-center shrink-0', desc ? 'bg-primary-100 text-primary-1000' : 'bg-grey-100 text-grey-700 hover:bg-primary-100')}
+              data-describe
+              aria-haspopup="dialog"
+              aria-label={desc ? 'Edit rule description' : 'Add rule description'}
+              data-tip={desc ? 'Edit description' : 'Add description'}
+              onClick={(e) => onDescribe?.(e.currentTarget)}
             ><Icon name="vx:message-text" size={18} /></button>
           </div>
+          {desc ? <button type="button" className="block w-full text-left text-xs text-grey-600 mt-1.5 truncate hover:text-primary-1000" aria-label="Edit rule description" onClick={(e) => onDescribe?.(e.currentTarget.parentElement!.querySelector<HTMLElement>('[data-describe]')!)}>{desc}</button> : null}
         </div>
         <button type="button" className="h-12 w-[220px] rounded-xl border border-primary-200 bg-white px-4 flex items-center gap-2 text-sm font-medium text-grey-1000 hover:bg-primary-50" aria-haspopup="menu" aria-expanded="false" aria-label={`Rule type: ${type}`} onClick={onTypeClick}>
           <Icon name={`vx:${T[1]}`} size={20} color="var(--c-primary-1000)" /><span className="flex-1 text-left truncate">{type}</span><Chev />
         </button>
       </div>
-      {noteOpen ? <div className="fl mt-4"><label>Note</label><input placeholder="Helper text shown to the student" {...bind(note ?? '', onNote)} /></div> : null}
-      <div className="text-sm text-grey-800 mt-4" data-rule-line>{T[2]}</div>
+      <div className="text-sm text-grey-800 mt-4" data-rule-line>{type === 'Flight info' ? `The rule is met once the ${flight.toLowerCase()} flight details are added.` : T[2]}</div>
       {cfg}
       {reminders.length ? (
         <div className="flex flex-col gap-2 mt-4" data-rems>
-          {reminders.map((r, j) => (
-            <div key={j} className="h-11 rounded-xl border border-primary-200 pl-3 pr-1 flex items-center gap-2 text-sm">
-              <span className="text-primary-1000"><Icon name="v:remF" size={18} /></span>
-              <span className="flex-1 min-w-0 truncate text-grey-900">{r.ch} · {reminderWhen(r)} · <span className="text-grey-600">{r.tpl}</span></span>
-              <button type="button" className="iconbtn !w-9 !h-9 !border-0" aria-label="Edit reminder" onClick={() => onEditReminder?.(j)}><Icon name="v:edit" size={16} /></button>
-              <button type="button" className="iconbtn !w-9 !h-9 !border-0" aria-label="Delete reminder" onClick={() => onDeleteReminder?.(j)}><Icon name="v:trash" size={16} /></button>
-            </div>
-          ))}
+          {reminders.map((r, j) => <ReminderLine key={j} reminder={r} ruleType={type} onEdit={() => onEditReminder?.(j)} onDelete={() => onDeleteReminder?.(j)} />)}
         </div>
       ) : null}
       <div className="h-px bg-primary-200 mt-4 mb-3" />
       <div className="flex items-center justify-between gap-2 flex-wrap text-sm text-grey-700">
         <button type="button" className="inline-flex items-center gap-2 h-8 px-1 rounded font-medium hover:text-primary-1000" aria-haspopup="menu" aria-expanded="false" aria-label={`Visibility: ${visibility}`} onClick={onVisibilityClick}>
-          <Icon name={internal ? 'vx:profile-2user' : 'vx:global'} size={18} color="var(--c-primary-1000)" />{visibility}<Icon name="v:chevD" size={14} />
+          <Icon name={priv ? 'vx:lock' : 'vx:global'} size={18} color="var(--c-primary-1000)" />{visibility}<Icon name="v:chevD" size={14} />
         </button>
         <div className="flex items-center">
-          <FootBtn icon="v:remF" label={reminders.length ? `Reminders (${reminders.length})` : 'Add Reminder'} onClick={onAddReminder} /><Sep />
+          <FootBtn icon="vx:mobile" label="Preview" onClick={onPreview} /><Sep />
+          <FootBtn icon="v:remF" label="Add Reminder" onClick={onAddReminder} /><Sep />
           <FootBtn icon="v:trash" label="Delete" onClick={onDelete} /><Sep />
           <FootBtn icon="v:copy" label="Duplicate" onClick={onDuplicate} /><Sep />
           <span className="inline-flex items-center gap-2 h-8">Required<Switch aria-label="Required" checked={!!required} onChange={onRequired} /></span>

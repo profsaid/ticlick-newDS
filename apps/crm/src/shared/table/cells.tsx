@@ -9,7 +9,7 @@ import { Icon } from '@/components/atoms/Icon';
 import { EditableField, type FieldType } from '@/components/molecules/EditableField';
 import { InvoiceCell, type InvoiceState } from '@/components/molecules/InvoiceCell';
 import { PlacementCell, PLACEMENTS, type PlacementState } from '@/components/molecules/PlacementCell';
-import { ApplicationStatusCell, APPLICATION_STATUS_ITEMS, APPLICATION_STATUSES, type ApplicationStatus } from '@/components/molecules/ApplicationStatusCell';
+import { ApplicationStatusCell, APPLICATION_STATUS_ITEMS, APPLICATION_STATUSES, applicationStatusLabel, applicationStatusOfLabel, applicationStatusTip, type ApplicationStatus } from '@/components/molecules/ApplicationStatusCell';
 import { DropdownMenu } from '@/components/molecules/DropdownMenu';
 import { ProgramDatesCell, type DatesState } from '@/components/molecules/ProgramDatesCell';
 import { DatesLogPopover, type DatesLogEntry } from '@/components/molecules/DatesLogPopover';
@@ -96,20 +96,21 @@ function PickCell({ kind, value, id }: { kind: 'assigned' | 'partner'; value: st
   );
 }
 /** Application cell of a Cultural Exchange table: the prototype's `appSt` menu of the 6 statuses, saved in the shared edits store with an Undo toast. */
-function AppStCell({ id, status, percent }: { id: string; status: ApplicationStatus; percent: number }) {
+function AppStCell({ id, status, percent, name, partner }: { id: string; status: ApplicationStatus; percent: number; name: string; partner?: string }) {
   const { program } = useProgram('ce');
-  const e = usePaxEdits(program)[id]?.appStatus;
+  const edit = usePaxEdits(program)[id];
+  const e = edit?.appStatus;
   const cur = (e ?? status) as ApplicationStatus;
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
-  const [msg, setMsg] = useState<{ undo: () => void } | null>(null);
+  const [msg, setMsg] = useState<{ text: string; undo: () => void } | null>(null);
   return (
     <>
-      <ApplicationStatusCell status={cur} percent={percent} open={!!anchor} onClick={(ev) => { ev.stopPropagation(); setAnchor(anchor ? null : ev.currentTarget); }} />
+      <ApplicationStatusCell tip={applicationStatusTip(cur, { id, partner: edit?.partner ?? partner, at: edit?.appAt })} status={cur} percent={percent} open={!!anchor} onClick={(ev) => { ev.stopPropagation(); setAnchor(anchor ? null : ev.currentTarget); }} />
       {anchor ? (
-        <DropdownMenu anchor={anchor} open items={APPLICATION_STATUS_ITEMS} className="app-st" current={cur} field="application status" onClose={() => setAnchor(null)}
-          onPick={(v) => { setAnchor(null); if (v === cur) return; const prev = editPax(program, id, { appStatus: v }); setMsg({ undo: () => restorePax(program, id, prev) }); }} />
+        <DropdownMenu anchor={anchor} open items={APPLICATION_STATUS_ITEMS} className="app-st" search={false} current={applicationStatusLabel(cur)} field="application status" onClose={() => setAnchor(null)}
+          onPick={(label) => { setAnchor(null); const v = applicationStatusOfLabel(label); if (v === cur) return; const prev = editPax(program, id, { appStatus: v, appAt: 'Just now' }); setMsg({ text: `${name}: application ${v.toLowerCase()}`, undo: () => restorePax(program, id, prev) }); }} />
       ) : null}
-      {msg ? <Toast message="Application status updated" open autoClose onUndo={() => { msg.undo(); setMsg(null); }} onClose={() => setMsg(null)} /> : null}
+      {msg ? <Toast message={msg.text} open autoClose onUndo={() => { msg.undo(); setMsg(null); }} onClose={() => setMsg(null)} /> : null}
     </>
   );
 }
@@ -386,7 +387,7 @@ function fieldCell(c: CellDesc, rowId?: string | number, name = ''): ReactNode {
     case 'wa': return rowId != null ? (isCe() ? <ContactCell f="wa" id={String(rowId)} value={v} /> : <FxContactCell f="wa" id={String(rowId)} value={v} />) : <PhoneCell value={v || null} label="Whatsapp Number" />;
     case 'assigned': return rowId != null && isCe() ? <PickCell kind="assigned" id={String(rowId)} value={v.replace(/^[A-Z]{1,2}\s/, '')} /> : <AssigneeCell value={v.replace(/^[A-Z]{1,2}\s/, '') || null} />;
     case 'partner': return rowId != null && isCe() ? <PickCell kind="partner" id={String(rowId)} value={v.replace(/^[A-Z]{1,2}\s/, '')} /> : <PartnerCell value={v.replace(/^[A-Z]{1,2}\s/, '') || null} />;
-    case 'stage': return rowId != null ? <FxEdit fc="stage" id={String(rowId)} value={v} msg={(x) => `${name} moved to ${x}`}>{(x) => <StageCell stage={x} variant="editable" />}</FxEdit> : <StageCell stage={v} variant="editable" />;
+    case 'stage': return rowId != null ? <FxEdit fc="stage" id={String(rowId)} value={v} msg={(x) => `${name} moved to ${x} stage`}>{(x) => <StageCell stage={x} variant="editable" />}</FxEdit> : <StageCell stage={v} variant="editable" />;
     case 'labels': return rowId != null && isCe() ? <LabelsEditCell id={String(rowId)} value={v ? v.split(/\s*,\s*/) : []} /> : <LabelsCell value={v ? v.split(/\s*,\s*/) : []} />;
     default: {
       const label = (() => { const l = String(c.lab || '').replace(/^(Edit|Copy) /, ''); return v && l.endsWith(` ${v}`) ? l.slice(0, -v.length - 1) : l; })();
@@ -405,7 +406,7 @@ function fieldCell(c: CellDesc, rowId?: string | number, name = ''): ReactNode {
       if (COPY_SHORT.has(c.fc)) return fx((x) => <EditableField type="short" label={label} value={x} copy />);
       if (c.ty === 'country') return fx((x) => <EditableField type="country" label={label} value={x.replace(/^\p{Regional_Indicator}{2}\s*/u, '')} />);
       if ((c.fc === 'gender' || c.fc === 'eng') && rowId != null && isCe()) return <DdCell f={c.fc} id={String(rowId)} value={v} render={render} cls={FC_CLS[c.fc]} />;
-      return fx((x) => <EditableField type={c.ty as FieldType} label={label} value={x} render={x === v ? render : undefined} cls={FC_CLS[c.fc]} />);
+      return fx((x) => <EditableField type={c.ty as FieldType} label={label} value={c.ty === 'date' ? isoOfText(x) : x} render={x === v ? render : undefined} cls={FC_CLS[c.fc]} />);
     }
   }
 }
@@ -511,7 +512,7 @@ export function renderCell(c: CellDesc, row?: { id: string | number; cells: Cell
       return tagFrom(c.cls, c.t, c.ico);
     case 'fc': return fieldCell(c, row?.id, row ? rowName(row) : '');
     case 'flight': return row?.id != null ? <FlightLive kind={c.w} flight={c.fl ?? undefined} id={String(row.id)} name={rowName(row)} /> : <FlightCell kind={c.w} flight={c.fl ?? undefined} rowId={c.id} />;
-    case 'app': { const m = /(\d+)% answered, status (.+?) —/.exec(c.a) ?? []; if (row?.id != null && isCe() && m[2]) return <AppStCell id={String(row.id)} status={m[2] as ApplicationStatus} percent={Number(m[1])} />; return <ApplicationStatusCell status={(m[2] ?? 'Not started') as ApplicationStatus} percent={Number(m[1] ?? 0)} />; }
+    case 'app': { const m = /(\d+)% answered, status (.+?) —/.exec(c.a) ?? []; if (row?.id != null && isCe() && m[2]) return <AppStCell id={String(row.id)} status={m[2] as ApplicationStatus} percent={Number(m[1])} name={rowName(row)} partner={String(row.cells.find((x: CellDesc) => x.fc === 'partner')?.v ?? '').replace(/^[A-Z]{1,2}\s/, '')} />; return <ApplicationStatusCell status={(m[2] ?? 'Not started') as ApplicationStatus} percent={Number(m[1] ?? 0)} />; }
     case 'doc': { const m = /^(.+?): (.+?)\. Show/.exec(c.a) ?? []; const [, why] = String(c.tip).split(' · '); const st = (m[2] ?? 'Not uploaded') as DocumentStatus; return row?.id != null ? <LiveDocCell id={String(row.id)} name={rowName(row)} doc={m[1] ?? ''} status={st} why={why} /> : <DocumentCell document={m[1] ?? ''} status={st} reason={st === 'Rejected' ? why : undefined} approvedAt={st === 'Approved' ? why : undefined} />; }
     case 'inv': {
       if (/notes?$/.test(String(c.t)) || /^Latest /.test(String(c.tip))) return renderCell({ ...c, k: 'notes' }, row); /* some fixtures mark the Notes column `inv` */

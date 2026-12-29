@@ -22,9 +22,10 @@ export function ProfileTags({ email, current }: { email: string; current: 'lead'
   const id = Object.keys(rows).find((k) => k.startsWith('L') && rows[k].h.email === email);
   if (!id) return null;
   const progs = ((leads.data ?? []) as unknown as { id: string; progs?: string[] }[]).find((x) => x.id === id)?.progs ?? rows[id].c.enrolledIn ?? [];
-  const tags = progs.filter((p) => CE_PROGRAMS.includes(p)) /* Study Abroad programs are left out while that module is paused */;
+  const tags = progs;
   if (!tags.length) return null;
   const open = (p: string) => {
+    if (!CE_PROGRAMS.includes(p)) { window.location.hash = '#sa/profile'; return; } /* a Study Abroad program: the student profile */
     const k = `ce-profiles__${slugOf(p)}`;
     void qc.fetchQuery({ queryKey: resourceKey(k as never), queryFn: () => api.get(k as never) }).then((f) => {
       const R = (f as unknown as PaxProfiles).rows;

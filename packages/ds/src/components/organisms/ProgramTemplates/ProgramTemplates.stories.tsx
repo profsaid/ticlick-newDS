@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { ProgramTemplates, SaveTemplateForm, TemplateCard, TemplatePreview, type TemplateCardData } from './ProgramTemplates';
+import { ProgramTemplates, SaveTemplateForm, TemplateCard, type TemplateCardData } from './ProgramTemplates';
 
 const mk = (id: string, name: string, o: Partial<TemplateCardData> = {}): TemplateCardData => ({ id, name, sub: 'Ready-made by Ticlick', desc: 'Seasonal jobs in the United States for university students.', stages: 4, questions: 5, documents: 4, keywords: '', ...o });
 const MINE = mk('m1', 'Summer Work & Travel', { mine: true, sub: 'Saved 29 Nov 2026', desc: 'Work and Travel · United States', stages: 11, questions: 12, documents: 6, keywords: 'Work and Travel United States' });
@@ -16,7 +16,7 @@ const meta = {
   parameters: { layout: 'fullscreen' },
   decorators: [(S) => <div className="bg-app-bg" style={{ width: 1200 }}><S /></div>],
   args: { templates: [MINE, ...TICLICK] },
-  argTypes: { onBlank: { action: 'blank' }, onRetry: { action: 'retry' }, onClearSearch: { action: 'clear search' }, onMore: { action: 'more' }, onPreview: { action: 'preview' }, onUse: { action: 'use' }, onQuery: { action: 'query' } },
+  argTypes: { onBlank: { action: 'blank' }, onRetry: { action: 'retry' }, onClearSearch: { action: 'clear search' }, onMore: { action: 'more' }, onUse: { action: 'use' }, onQuery: { action: 'query' } },
 } satisfies Meta<typeof ProgramTemplates>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -44,24 +44,9 @@ export const Loading: Story = { args: { status: 'loading' } };
 export const LoadError: Story = { args: { status: 'error' } };
 /** One card. */
 export const Card: StoryObj<typeof TemplateCard> = { render: () => <div style={{ width: 300 }}><TemplateCard {...MINE} /></div> };
-/** Preview drawer body. */
-export const Preview: StoryObj<typeof TemplatePreview> = {
-  render: () => (
-    <div style={{ width: 440 }} className="bg-white p-5">
-      <TemplatePreview
-        about="Seasonal jobs in the United States for university students."
-        rows={[['Program type', 'Work and Travel'], ['Country', 'United States'], ['Payment', '$2,000 in 3 installments']]}
-        stages={[{ name: '1. Registration', sub: '3 rules' }, { name: '2. Job offer', sub: '2 rules' }, { name: '3. Visa', sub: '' }]}
-        sections={[{ name: 'Job preferences', sub: '3 questions' }, { name: 'Emergency Contact', sub: '2 questions' }]}
-        questions={5}
-        documents={[{ name: 'Passport', sub: 'Fixed document', required: true }, { name: 'DS-2019', sub: 'Fixed document' }]}
-      />
-    </div>
-  ),
-};
-/** Save as template dialog body: name, and what is copied. */
+/** Save as template dialog body: name and description. */
 export const SaveForm: StoryObj<typeof SaveTemplateForm> = {
-  render: () => <div style={{ width: 480 }} className="bg-white p-5"><SaveTemplateForm name="" summary={{ copied: ['Description, type and location', 'Payment plan and amounts', 'Stages and rules', 'Questions and documents'], notCopied: ['Program name and media', 'Start, end and due dates', 'Core questions', 'Participants'] }} /></div>,
+  render: () => <div style={{ width: 480 }} className="bg-white p-5"><SaveTemplateForm name="" about="" /></div>,
 };
 /** Name already used. */
-export const SaveFormError: StoryObj<typeof SaveTemplateForm> = { render: () => <div style={{ width: 480 }} className="bg-white p-5"><SaveTemplateForm name="Summer Work & Travel" error="You already have a template with this name" /></div> };
+export const SaveFormError: StoryObj<typeof SaveTemplateForm> = { render: () => <div style={{ width: 480 }} className="bg-white p-5"><SaveTemplateForm name="Summer Work & Travel" about="" error="You already have a template with this name" /></div> };

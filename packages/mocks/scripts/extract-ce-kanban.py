@@ -13,7 +13,7 @@ JS = """p=>{S.ce.prog=p;return S.T.ceTrack.filter(r=>r.program===p).map(r=>({act
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1512, "height": 982})
     pg.clock.install(time="2026-12-07T10:00:00+02:00")
-    pg.goto(src.as_uri() + "#tracker"); pg.wait_for_timeout(3500)
+    pg.goto(src.as_uri() + "#knowledge-center"); pg.wait_for_timeout(2500); pg.evaluate("location.hash='#tracker'"); pg.wait_for_timeout(2500)  # as a user gets there: the later prototype layers are applied
     for prog in pg.evaluate("()=>EXP"):
         cards = pg.evaluate(JS, prog)
         f = repo / f"packages/mocks/data/ce-kanban__{slug(prog)}.json"

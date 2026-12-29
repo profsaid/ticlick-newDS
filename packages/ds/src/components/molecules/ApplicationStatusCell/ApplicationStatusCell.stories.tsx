@@ -21,7 +21,7 @@ export const InProgress: Story = {};
 export const WaitingScreening: Story = { args: { status: 'Waiting screening', percent: 0 } };
 export const UnderReview: Story = { args: { status: 'Under review', percent: 64 } };
 export const Returned: Story = { args: { status: 'Returned', percent: 82 } };
-export const SentByPartner: Story = { args: { status: 'Sent by partner', percent: 91 } };
+export const SentByPartner: Story = { args: { status: 'Approved by partner', percent: 91 } };
 export const Approved: Story = { args: { status: 'Approved', percent: 100 } };
 /** Nothing answered yet. */
 export const ZeroPercent: Story = { args: { percent: 0 } };

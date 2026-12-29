@@ -5,31 +5,25 @@ import { bigToast, toast } from '@crm/shared/toast/toast';
 import { addTemplate, isEmptySnapshot, snapshotWizard, templateNameError } from './templates';
 import type { WizState } from './wizardStore';
 
-/** Exchange: what "Save as template" copies and what it leaves out (prototype `save`). */
-export const SAVE_SUMMARY = {
-  copied: ['Description, type and location', 'Payment plan and amounts', 'Stages and rules', 'Questions and documents'],
-  notCopied: ['Program name and media', 'Start, end and due dates', 'Core questions', 'Participants'],
-};
-
-/** "Save as template" and "Rename template" (prototype `ask`): the name is required and must not repeat one of your own templates. */
-export function TemplateNameDialog({ title, ok, name, id, summary, onDone, onClose }: {
-  title: string; ok: string; name: string; id?: string; summary?: typeof SAVE_SUMMARY; onDone: (name: string) => void; onClose: () => void;
+/** "Save as template" and "Edit template" (prototype `ask`): the name is required and must not repeat one of your own templates. */
+export function TemplateNameDialog({ title, ok, name, about = '', id, onDone, onClose }: {
+  title: string; ok: string; name: string; about?: string; id?: string; onDone: (name: string, about: string) => void; onClose: () => void;
 }) {
   const [v, setV] = useState(name);
+  const [ab, setAb] = useState(about);
   const [err, setErr] = useState('');
   const submit = () => {
     const e = templateNameError(v, id);
     if (e) { setErr(e); document.getElementById('pt-n')?.focus(); return; }
     onClose();
-    onDone(v.trim());
+    onDone(v.trim(), ab.trim());
   };
   return (
     <Modal title={title} wide actions={[{ label: 'Cancel', onClick: onClose }, { label: ok, variant: 'primary', onClick: submit }]} onClose={onClose} autoFocus={false}>
-      <SaveTemplateForm name={v} error={err} summary={summary} onName={(x) => { setV(x); setErr(''); }} onEnter={submit} />
+      <SaveTemplateForm name={v} about={ab} error={err} onName={(x) => { setV(x); setErr(''); }} onAbout={setAb} onEnter={submit} />
     </Modal>
   );
 }
-
 /** Save a program as your own template: `open(wizardState, programName)` checks it has something to copy, asks for the name, then confirms with a big toast. */
 export function useSaveTemplate() {
   const [ask, setAsk] = useState<{ w: WizState; from: string } | null>(null);
@@ -40,10 +34,10 @@ export function useSaveTemplate() {
   const node: ReactNode = ask ? (
     <TemplateNameDialog
       key={ask.from}
-      title="Save as template" ok="Save template" name={ask.from} summary={SAVE_SUMMARY}
+      title="Save as template" ok="Save template" name={ask.from}
       onClose={() => setAsk(null)}
-      onDone={(v) => {
-        const { undo } = addTemplate(v, snapshotWizard(ask.w), ask.from);
+      onDone={(v, ab) => {
+        const { undo } = addTemplate(v, ab, snapshotWizard(ask.w), ask.from);
         setTimeout(() => bigToast(`"${v}" saved as a template`, undo, { sub: 'Find it when you add a new program.' }));
       }}
     />

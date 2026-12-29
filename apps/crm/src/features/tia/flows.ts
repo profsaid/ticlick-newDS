@@ -101,11 +101,11 @@ export const FL: Record<FlowKind, FlowDef> = {
   reminder: {
     title: 'New reminder', steps: ['Reading your message', 'Checking channels'], go: 'reminders',
     intro: 'One quick question, then the reminder is ready.',
-    ask: () => [{ q: 'Which channel should I use?', opts: ['WhatsApp', 'Email', 'SMS'] }],
+    ask: () => [{ q: 'Which channel should I use?', opts: ['WhatsApp', 'Email', 'SMS', 'Push Notification'] }],
     pre: (a) => ({ ch: a[0] }),
     fields: [
       F('to', 'Send to', 'dd', { req: true, opts: (c) => c.people }), F('date', 'When', 'date', { req: true, min: true }), F('time', 'Time', 'time', { req: true }),
-      F('ch', 'Channel', 'dd', { req: true, opts: () => ['WhatsApp', 'Email', 'SMS'] }), F('msg', 'Message', 'area', { req: true }), F('name', 'Reminder name (optional)', 'text'),
+      F('ch', 'Channel', 'dd', { req: true, opts: () => ['WhatsApp', 'Email', 'SMS', 'Push Notification'] }), F('msg', 'Message', 'area', { req: true }), F('name', 'Reminder name (optional)', 'text'),
     ],
     conf: (v) => `Schedule reminder — ${v.name || v.to}`,
     say: (v) => ['Review — goes out on ', { b: fmtDate(v.date) }, '.'],

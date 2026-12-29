@@ -7,9 +7,10 @@ import type { ApplicationStatus } from './ApplicationStatusCell';
 export const APPLICATION_HEAD_CLASS: Record<ApplicationStatus, string> = {
   'Waiting screening': 'bg-grey-100 text-grey-700',
   'In progress': 'bg-primary-100 text-primary-1000',
-  'Under review': 'bg-blue-100 text-blue-700',
-  Returned: 'bg-secondary-100 text-secondary-1100',
-  'Sent by partner': 'bg-yellow-100 text-yellow-800',
+  'Under review': 'bg-orange-100 text-orange-700',
+  Returned: 'bg-red-100 text-red-700',
+  'Approved by partner': 'bg-blue-100 text-blue-700',
+  'Returned to partner': 'bg-yellow-100 text-yellow-800',
   Approved: 'bg-green-100 text-green-700',
 };
 
@@ -22,6 +23,8 @@ export interface ApplicationHeadProps extends Omit<ButtonHTMLAttributes<HTMLButt
   status: ApplicationStatus;
   /** The status menu is open (`aria-expanded`, purple halo). The menu is `DropdownMenu` with `APPLICATION_STATUSES` and `current`. */
   open?: boolean;
+  /** Tooltip of the pill (`applicationStatusTip`). */
+  tip?: string;
 }
 
 /**
@@ -29,12 +32,12 @@ export interface ApplicationHeadProps extends Omit<ButtonHTMLAttributes<HTMLButt
  * `(n%)` · application code · status pill with a chevron. The pill opens the application status menu (search + tick).
  * Also used by the Work & Travel application header.
  */
-export function ApplicationHead({ percent, code, status, open = false, className, type = 'button', ...rest }: ApplicationHeadProps) {
+export function ApplicationHead({ percent, code, status, open = false, tip, className, type = 'button', ...rest }: ApplicationHeadProps) {
   return (
     <>
       <span className="text-xl font-medium text-grey-1000 ml-1">({percent}%)</span>
       <span className="text-sm text-grey-600 ml-2">{code}</span>
-      <button type={type} className={clsx('app-hd', APPLICATION_HEAD_CLASS[status], className)} aria-haspopup="menu" aria-expanded={open} aria-label={`Application status ${status} — change`} {...rest}>
+      <button type={type} className={clsx('app-hd', APPLICATION_HEAD_CLASS[status], className)} aria-haspopup="menu" aria-expanded={open} aria-label={`Application status ${status} — change`} data-tip={tip} {...rest}>
         {status}<Icon name="v:chevD" size={14} color="currentColor" />
       </button>
     </>

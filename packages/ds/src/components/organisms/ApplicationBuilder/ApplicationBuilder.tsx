@@ -187,7 +187,7 @@ export function ApplicationBuilder({
       <div className="w-14 h-14 rounded-full bg-primary-100 flex items-center justify-center"><Icon name="v:cardList" size={24} color="var(--c-primary-1000)" /></div>
       <div className="font-semibold text-lg text-grey-1000">No section of questions yet</div>
       <div className="text-sm text-grey-600 max-w-[420px]">{context === 'core' ? 'Add the questions every program shares.' : 'Add the questions students answer only for this program.'} Start with a section to group related questions.</div>
-      <button type="button" className="btn btn-p h-12 px-4 mt-2" onClick={onAddSection}><Icon name="v:plus" size={16} strokeWidth={2} />Add Section</button>
+      <button type="button" className="btn btn-p h-11 px-4 mt-2" onClick={onAddSection}><Icon name="v:plus" size={16} strokeWidth={2} />Add Section</button>
       <div className="mt-5 text-xs text-grey-500">Or start from a recommended section</div>
       <div className="flex flex-wrap justify-center gap-2 mt-2 max-w-[560px]" data-tpl-chips>
         {RECOMMENDED_SECTIONS.map(([n]) => (
@@ -211,17 +211,22 @@ export function ApplicationBuilder({
               ))}
             </div>
           </CollapsiblePanel>
-          <CollapsiblePanel title="Recommended Sections" tip={PANEL_TIPS['Recommended Sections']} {...acc.props('Recommended Sections')}>
-            {RECOMMENDED_SECTIONS.map(([n, qs]) => (
-              <button key={n} type="button" className="w-full h-12 shrink-0 px-3 rounded-xl border border-primary-200 bg-white flex items-center gap-2 text-sm font-medium text-grey-900 hover:bg-primary-50 hover:border-primary-300 transition text-left" onClick={() => onOpenTemplate?.(n)}>
-                <span className="text-primary-1000"><Icon name="v:cardList" size={20} /></span>
-                <span className="flex-1 truncate">{n}</span>
-                <span className="text-xs text-grey-500 font-normal">{qs.length} questions</span>
-                {addedTemplates.includes(n) ? <span className="pill !h-5 !px-2 !text-[11px] bg-green-100 text-green-700">Added</span> : null}
-                <Icon name="v:chevR" size={16} color="var(--c-grey-600)" />
-              </button>
-            ))}
-          </CollapsiblePanel>
+          {/* searchable by section or question name */}
+          <ListPanel
+            title="Recommended Sections" tip={PANEL_TIPS['Recommended Sections']} {...acc.props('Recommended Sections')}
+            items={RECOMMENDED_SECTIONS.map(([n, qs]) => ({
+              label: `${n} · ${qs.join(' · ')}`,
+              node: (
+                <button type="button" className="w-full h-12 shrink-0 px-3 rounded-xl border border-primary-200 bg-white flex items-center gap-2 text-sm font-medium text-grey-900 hover:bg-primary-50 hover:border-primary-300 transition text-left" onClick={() => onOpenTemplate?.(n)}>
+                  <span className="text-primary-1000"><Icon name="v:cardList" size={20} /></span>
+                  <span className="flex-1 truncate">{n}</span>
+                  <span className="text-xs text-grey-500 font-normal">{qs.length} questions</span>
+                  {addedTemplates.includes(n) ? <span className="pill !h-5 !px-2 !text-[11px] bg-green-100 text-green-700">Added</span> : null}
+                  <Icon name="v:chevR" size={16} color="var(--c-grey-600)" />
+                </button>
+              ),
+            }))}
+          />
           <ListPanel title="Fixed Questions" tip={PANEL_TIPS['Fixed Questions']} {...acc.props('Fixed Questions')} hint={hint} items={fixedQuestions.map(([l, i, t]) => ({ label: l, node: <AddRow icon={`v:${i}`} label={l} disabled={noSec} onClick={() => onAddFixed?.(l, t)} /> }))} />
           <ListPanel title="Custom Questions" tip={PANEL_TIPS['Custom Questions']} {...acc.props('Custom Questions')} hint={hint} items={QTYPES.map(([l, i]) => ({ label: l, node: <AddRow icon={`v:${i}`} label={l} disabled={noSec} onClick={() => onAddCustom?.(l)} /> }))} />
         </div>

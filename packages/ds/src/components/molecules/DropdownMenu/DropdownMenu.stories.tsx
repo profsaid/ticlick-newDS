@@ -55,6 +55,8 @@ export const GroupsAndDisabled: Story = { args: { items: ENROLL, field: 'Program
 /** Icons, with a danger row. */
 export const IconsAndDanger: Story = { args: { items: ACTIONS } };
 export const NoMatches: Story = { args: { items: STAGES, defaultQuery: 'zzz' } };
+/** `create`: typing a value that is not in the list offers to add it. */
+export const CreateNew: Story = { args: { items: STAGES, search: true, create: true, defaultQuery: 'Orientation' } };
 
 /** Positioned mode: portalled to `body`, `position:fixed` 4 px under the trigger (flips above, clamps to the window). */
 export const Anchored: Story = {

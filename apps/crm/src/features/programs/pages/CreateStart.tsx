@@ -2,25 +2,23 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { WizardPage } from '@/components/templates/WizardPage';
-import { DrawerDialog } from '@/components/organisms/DrawerDialog';
-import { ProgramTemplates, TemplatePreview } from '@/components/organisms/ProgramTemplates';
+import { ProgramTemplates } from '@/components/organisms/ProgramTemplates';
 import { removedToast, toast } from '@crm/shared/toast/toast';
 import { useWizardUi } from '@crm/shared/wizard/useWizardUi';
 import { TemplateNameDialog } from '@crm/shared/wizard/TemplateDialogs';
 import {
-  deleteTemplate, findTemplate, renameTemplate, retryTemplates, setTemplateQuery, settleTemplates, startProgram, templateCard, templatePreview, useTemplates,
+  deleteTemplate, editTemplate, findTemplate, retryTemplates, setTemplateQuery, settleTemplates, startProgram, templateCard, useTemplates,
   type ProgramTemplate,
 } from '@crm/shared/wizard/templates';
 
-/** `#create/start` — Blank program, My templates, Ticlick templates. Preview opens a right drawer; ⋮ on your own: Rename, Delete (Undo). */
+/** `#create/start` — Blank program, My templates, Ticlick templates. ⋮ on your own: Edit, Delete (Undo). */
 export const Default = () => {
   const go = useNavigate();
   const ui = useWizardUi();
   const { status, list, query } = useTemplates();
-  const [view, setView] = useState<ProgramTemplate | null>(null);
-  const [rename, setRename] = useState<ProgramTemplate | null>(null);
+  const [edit, setEdit] = useState<ProgramTemplate | null>(null);
   useEffect(() => settleTemplates(), [status]);
-  const begin = (t: ProgramTemplate | null) => { setView(null); startProgram(t); go('/create/info'); if (t) toast(`"${t.name}" applied. You can change everything.`); };
+  const begin = (t: ProgramTemplate | null) => { startProgram(t); go('/create/info'); if (t) toast(`"${t.name}" applied. You can change everything.`); };
   return (
     <>
       <WizardPage route="create/start" wizard={{ title: 'New Exchange Program', onBack: () => go('/programs'), footer: null }}>
@@ -28,12 +26,12 @@ export const Default = () => {
           <ProgramTemplates
             status={status} templates={list.map(templateCard)} query={query}
             onQuery={setTemplateQuery} onClearSearch={() => setTemplateQuery('')} onRetry={retryTemplates} onBlank={() => begin(null)}
-            onPreview={(c) => setView(findTemplate(c.id) ?? null)} onUse={(c) => begin(findTemplate(c.id) ?? null)}
+            onUse={(c) => begin(findTemplate(c.id) ?? null)}
             onMore={(c, anchor) => {
               const t = findTemplate(c.id);
               if (!t) return;
-              ui.openMenu([{ label: 'Rename', icon: 'v:edit' }, { label: 'Delete', icon: 'v:trash', danger: true }], (v) => {
-                if (v === 'Rename') { setTimeout(() => setRename(t)); return; }
+              ui.openMenu([{ label: 'Edit', icon: 'v:edit' }, { label: 'Delete', icon: 'v:trash', danger: true }], (v) => {
+                if (v === 'Edit') { setTimeout(() => setEdit(t)); return; }
                 const undo = deleteTemplate(t.id);
                 removedToast('Template deleted', undo);
               }, { right: true });
@@ -43,13 +41,8 @@ export const Default = () => {
         </div>
       </WizardPage>
       {ui.node}
-      {view ? (
-        <DrawerDialog title={view.name} onClose={() => setView(null)} actions={[{ label: 'Close', onClick: () => setView(null) }, { label: 'Use template', variant: 'primary', onClick: () => begin(view) }]}>
-          <TemplatePreview {...templatePreview(view)} />
-        </DrawerDialog>
-      ) : null}
-      {rename ? (
-        <TemplateNameDialog title="Rename template" ok="Save" name={rename.name} id={rename.id} onClose={() => setRename(null)} onDone={(n) => { renameTemplate(rename.id, n); setTimeout(() => toast('Template renamed')); }} />
+      {edit ? (
+        <TemplateNameDialog title="Edit template" ok="Save" name={edit.name} about={edit.about} id={edit.id} onClose={() => setEdit(null)} onDone={(n, ab) => { editTemplate(edit.id, n, ab); setTimeout(() => toast('Template saved')); }} />
       ) : null}
     </>
   );

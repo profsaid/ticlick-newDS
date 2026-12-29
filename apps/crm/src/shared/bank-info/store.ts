@@ -30,6 +30,8 @@ export interface BankState {
   load: 0 | 1 | 2;
   /** The card that is open, with the owner whose page it is on. */
   open: { owner: Owner; id: string } | null;
+  /** The chosen chip per page: `true` = E-Wallets. */
+  tab: Partial<Record<Owner, boolean>>;
 }
 
 let ST: BankState | null = null;
@@ -52,7 +54,7 @@ export function initBank(seed: BankSeed) {
     for (let i = 3; i <= MAX; i += 1) wal.org.push({ ...wal.org[1], id: `WL${i}`, wname: `Sample Wallet ${i}`, num: `FWR-2045${i}` });
     for (let i = 4; i <= MAX; i += 1) rows.org.push({ ...seed.accounts.org[2], id: `BK${i}`, acc: `4009750-2 17${i}`, label: `First Sample Bank ${i} – USD` });
   }
-  ST = { rows, wal, log: {}, err: Q === 'error', perm: Q === 'noaccess' ? 'none' : Q === 'view' ? 'view' : 'edit', load: 0, open: null };
+  ST = { rows, wal, log: {}, err: Q === 'error', perm: Q === 'noaccess' ? 'none' : Q === 'view' ? 'view' : 'edit', load: 0, open: null, tab: {} };
   emit();
 }
 export const bankReady = () => !!ST;
@@ -80,6 +82,7 @@ export const snap = (o: Owner) => {
   return () => { S().rows[o] = b; S().wal[o] = w; S().log[o] = l; emit(); };
 };
 export const touch = () => emit();
+export const setTab = (o: Owner, wallet: boolean) => { S().tab[o] = wallet; S().open = null; emit(); };
 export const setOpen = (o: Owner, id: string | null) => { S().open = id ? { owner: o, id } : null; emit(); };
 export const retry = () => { S().err = false; S().load = 0; emit(); };
 export const startLoad = () => { if (!S().load) { S().load = 1; emit(); setTimeout(() => { S().load = 2; emit(); }, 450); } };

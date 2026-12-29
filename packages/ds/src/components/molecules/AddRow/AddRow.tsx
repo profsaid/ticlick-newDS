@@ -1,11 +1,11 @@
-import type { ButtonHTMLAttributes } from 'react';
+import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { Icon } from '@/components/atoms/Icon';
 
 export interface AddRowProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   /** Icon name on the left (registry key, e.g. `v:ruleF`). */
   icon: string;
   /** Row label. */
-  label: string;
+  label: ReactNode;
 }
 
 /** Full-width "add" row of a builder panel (prototype `addRow`): primary icon, label, "+" at the end. Disabled = grey, "Not available yet". */

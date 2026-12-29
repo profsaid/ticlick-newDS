@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Modal } from '@/components/molecules/Modal';
+import { Icon } from '@/components/atoms/Icon';
 import { DropdownMenu } from '@/components/molecules/DropdownMenu';
 import type { DropdownItem } from '@/components/molecules/DropdownMenu';
-import { BankAddButton, BankCard, BankCountry, BankList, BankMessage, BankSkeleton, type BankCell, type BankDetailSection } from '@/components/organisms/BankInfo';
+import { BankCard, BankCountry, BankList, BankMessage, BankSectionHead, BankSkeleton, type BankCell, type BankDetailSection } from '@/components/organisms/BankInfo';
 import { useResource } from '@crm/data';
 import { bigToast, removedToast, toast } from '@crm/shared/toast/toast';
 import { ADR, BASE, FIN, MAX, cName, def, ident, shown, type BankKey, type BankRec } from './rules';
 import { BankForm } from './BankForm';
-import { can, initBank, live, log, nm, ownerName, relabel, retry, setOpen, snap, startLoad, touch, useBank, bankReady, type BankSeed, type Owner } from './store';
+import { can, initBank, live, log, nm, ownerName, relabel, retry, setOpen, setTab, snap, startLoad, touch, useBank, bankReady, type BankSeed, type Owner } from './store';
 
 const permOfUrl = () => { const q = new URLSearchParams(location.search).get('bank'); return q === 'noaccess' ? 'none' : q === 'view' ? 'view' : 'edit'; };
 
@@ -47,8 +48,9 @@ export function BankInfoPanel({ owner }: BankInfoPanelProps) {
   const [form, setForm] = useState<{ rec?: BankRec; wallet?: boolean; key: number } | null>(null);
   const [menu, setMenu] = useState<{ anchor: HTMLElement; rec: BankRec } | null>(null);
   const [del, setDel] = useState<BankRec | null>(null);
+  const [addMenu, setAddMenu] = useState<HTMLElement | null>(null);
   useEffect(() => { if (st && perm !== 'none' && !st.load) startLoad(); });
-  useEffect(() => { setMenu(null); }, [owner]);
+  useEffect(() => { setMenu(null); setAddMenu(null); }, [owner]);
 
   const wrap = (children: ReactNode) => <div data-bkroot>{children}</div>;
   if (perm === 'none') return wrap(<BankMessage icon="v:info" title="You don’t have access to bank info">Ask an admin to change your role permissions.</BankMessage>);
@@ -101,35 +103,25 @@ export function BankInfoPanel({ owner }: BankInfoPanelProps) {
   };
   const mItems = menu ? menuItems(menu.rec) : [];
 
-  const walSec = (
-    <section className="mt-8" data-bkw>
-      {W.length ? (
-        <BankList title="E-Wallets" count={W.length} max={MAX} hint={org ? 'Students can pay to the wallets shown in the Student Portal. The default comes first.' : 'The default wallet comes first.'} addLabel={canEdit ? 'Add e-wallet' : undefined} onAdd={() => add(true)}>
-          {W.map(card)}
-        </BankList>
-      ) : (
-        <>
-          <h2 className="text-base font-medium text-grey-1000 mb-4">E-Wallets</h2>
-          <BankMessage icon="vx:wallet-money" title="No e-wallets yet" action={canEdit ? <BankAddButton className="mt-2" onClick={() => add(true)}>Add e-wallet</BankAddButton> : undefined}>
-            {canEdit ? `${org || owner === 'me' ? 'Add the wallet you want to be paid into.' : `Add the wallet ${ownerName(owner)} is paid into.`} The first one becomes the default.` : 'E-wallets appear here once an admin adds one.'}
-          </BankMessage>
-        </>
-      )}
-    </section>
-  );
+  const w = !!st.tab[owner];
+  const list = w ? W : L;
+  const sub = w ? (org ? 'Students can pay to the wallets shown in the Student Portal. The default comes first.' : 'The default wallet comes first.') : (org ? 'Invoices, payment requests and exports use the default account.' : 'The default account is used wherever one account is needed.');
+  const who = org || owner === 'me' ? 'you want to be paid into' : `${ownerName(owner)} is paid into`;
 
   return wrap(
     <>
-      {L.length ? (
-        <BankList title="Bank accounts" count={L.length} max={MAX} hint={org ? 'Invoices, payment requests and exports use the default account.' : 'The default account is used wherever one account is needed.'} addLabel={canEdit ? 'Add bank account' : undefined} onAdd={() => add(false)}>
-          {L.map(card)}
-        </BankList>
-      ) : (
-        <BankMessage icon="vx:bank" title="No bank accounts yet" action={canEdit ? <BankAddButton className="mt-2" onClick={() => add(false)}>Add bank account</BankAddButton> : undefined}>
-          {canEdit ? `${org || owner === 'me' ? 'Add the account you want to be paid into.' : `Add the account ${ownerName(owner)} is paid into.`} The first one becomes the default.` : 'Bank accounts appear here once an admin adds one.'}
-        </BankMessage>
-      )}
-      {walSec}
+      <BankSectionHead wallet={w} counts={{ bank: L.length, wallet: W.length }} onTab={(x) => setTab(owner, x)} onAdd={canEdit ? setAddMenu : undefined} />
+      <div {...(w ? { 'data-bkw': true } : { 'data-bkb': true })} role="tabpanel" aria-label={w ? 'E-Wallets' : 'Bank accounts'}>
+        {list.length ? <BankList count={list.length} max={MAX} hint={sub}>{list.map(card)}</BankList> : (
+          <BankMessage icon={w ? 'vx:wallet-money' : 'vx:bank'} title={w ? 'No e-wallets yet' : 'No bank accounts yet'}>
+            {canEdit ? `Use Add to add the ${w ? 'wallet' : 'account'} ${who}. The first one becomes the default.` : `${w ? 'E-wallets' : 'Bank accounts'} appear here once an admin adds one.`}
+          </BankMessage>
+        )}
+      </div>
+      {addMenu ? (
+        <DropdownMenu open anchor={addMenu} right items={([['Bank account', 'vx:bank'], ['E-wallet', 'vx:wallet-money']] as const).map(([label, icon]) => ({ label, svg: <span className="inline-flex shrink-0"><Icon name={icon} size={18} color="var(--c-primary-1000)" /></span> }))}
+          onClose={() => setAddMenu(null)} onPick={(_v, i) => add(i === 1)} />
+      ) : null}
       {menu ? <DropdownMenu open anchor={menu.anchor} right items={mItems} onClose={() => setMenu(null)} onPick={(_v, i) => mItems[i].go()} /> : null}
       {form ? <BankForm key={form.key} owner={owner} rec={form.rec} wallet={form.wallet} onDone={() => setForm(null)} /> : null}
       {del ? (

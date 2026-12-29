@@ -187,7 +187,7 @@ const Page = ({ view: asked }: { view: TrackerView }) => {
   const doMove = (code: string, name: string, to: string) => {
     const prev = moved[code];
     setMoved((m) => ({ ...m, [code]: to }));
-    setToast(`${name} moved to ${to}`);
+    setToast(`${name} moved to ${to} stage`);
     setUndo(() => () => setMoved((m) => { const n = { ...m }; if (prev) n[code] = prev; else delete n[code]; return n; }));
   };
   const onMoveCard = (from: string, code: string, to: string) => {

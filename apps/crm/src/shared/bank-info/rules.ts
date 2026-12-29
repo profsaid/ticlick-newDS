@@ -67,7 +67,7 @@ const BASE: Partial<Record<BankKey, FieldDef>> = {
   cc: { label: 'Bank country', req: 1, miss: 'Choose the bank country' }, bank: { label: 'Bank Name', req: 1, ph: 'e.g. Banco Galicia' }, ben: { label: 'Beneficiary Name', req: 1, ph: 'Name on the account' }, cur: { label: 'Currency', req: 1, miss: 'Choose a currency' },
   swift: { label: 'SWIFT', ph: '8 or 11 characters', norm: (v) => strip(v).toUpperCase(), help: 'Only needed for international transfers.', chk: (v) => (/^([A-Z0-9]{8}|[A-Z0-9]{11})$/i.test(strip(v)) ? '' : 'SWIFT must be 8 or 11 characters, letters and numbers only.') },
   a1: { label: 'Address 1', ph: 'Street and building' }, a2: { label: 'Address 2', ph: 'Floor, office' }, city: { label: 'City', ph: 'Enter the city' }, state: { label: 'State/Province', ph: 'Enter the state' }, zip: { label: 'ZIP/Postal Code', ph: 'Enter the code' },
-  wname: { label: 'Wallet', req: 1, ph: 'e.g. Fawra', max: 40, miss: 'Enter the wallet name' }, rec: { label: 'Recipient Name', req: 1, ph: 'Name on the wallet' }, num: { label: 'Recipient’s number / ID', req: 1, ph: 'Enter the number or ID', miss: 'Enter the recipient’s number or ID' },
+  wname: { label: 'Wallet', req: 1, ph: 'e.g. Fawra', max: 40, miss: 'Enter the wallet name' }, rec: { label: 'Recipient Name', req: 1, ph: 'Name on the wallet' }, num: { label: 'Recipient’s number / ID', req: 1, ph: 'Enter the number or ID', help: 'Wallet in Argentina with a CVU? Add it as a bank account instead.', miss: 'Enter the recipient’s number or ID' },
   label: { label: 'Account label', req: 1, ph: 'e.g. Banco Galicia – USD', max: 40, help: 'The name shown in the list.' },
 };
 export { BASE };

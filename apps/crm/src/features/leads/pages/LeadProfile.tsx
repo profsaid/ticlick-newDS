@@ -51,6 +51,7 @@ const ME = 'Mohamed Saeed';
 const nowText = () => { const d = new Date(); return d.toLocaleTimeString('en', { hour: 'numeric', minute: '2-digit' }); };
 const fmtDob = (d?: string) => (d ? new Date(`${d}T00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
 
+const dmy = (d: Date) => `${d.getDate()} ${d.toLocaleString('en', { month: 'short' })} ${d.getFullYear()}`;
 /** `#lead` / `#lead/<id>` — `pgLead`: the lead's header (source, English level, Archive, labels, channels, Enroll, ⋮), the status pipeline, Assigned to / Partner, and the seven tabs. */
 export const Default = () => {
   const id = decodeURIComponent(window.location.hash.replace(/^#\/?/, '').split('?')[0].split('/')[1] ?? '') || 'L0';
@@ -113,7 +114,11 @@ function LeadPage({ id, rec }: { id: string; rec: LeadProfileRec }) {
   const ovv = (k: string, d: string) => (k in ov ? ov[k] : d);
   const setOv = (k: string) => (v: string) => { const had = k in ov; const prev = ov[k]; setOvs((o) => ({ ...o, [k]: v })); return () => setOvs((o) => { const n = { ...o }; if (had) n[k] = prev; else delete n[k]; return n; }); };
   const F = (k: string, label: string, kind: LpKind, val: string, options?: string[]) => <LpField def={{ k, label, kind, options }} value={val} onSave={setOv(k)} onLog={log} />;
-  const D = { name: ovv('lname', h.name), email: ovv('email', h.email), phone: ovv('phone', h.phone), wa: ovv('wa', h.phone), dob: ovv('age', rec.c.dob ?? ''), gender: ovv('gender', row?.f.gender || rec.c.gender || ''), eng: ovv('eng', eng), nat: ovv('nat', 'Egypt'), country: ovv('country', ''), city: ovv('city', '') };
+  const D = { name: ovv('lname', h.name), email: ovv('email', h.email), phone: ovv('phone', h.phone), wa: ovv('wa', (row?.f as { wa?: string } | undefined)?.wa || '—' /* prototype: no WhatsApp number until one is added */), dob: ovv('age', rec.c.dob ?? ''), gender: ovv('gender', row?.f.gender || rec.c.gender || ''), eng: ovv('eng', eng), nat: ovv('nat', 'Egypt'), country: ovv('country', ''), city: ovv('city', '') };
+  /* prototype `lpInfo`: the earliest open follow-up and the last log entry (a lead starts with one 10 days ago) */
+  const fuDate = (rec.c as { notes?: { next?: { date?: string } } }).notes?.next?.date;
+  const nextFu = fuDate ? dmy(new Date(`${fuDate}T00:00`)) : '—';
+  const lastUpdate = logs.length ? `${dmy(new Date())}, ${logs[0].time}` : `${dmy(new Date(Date.now() - 10 * 864e5))}, 2:11 PM`;
   const MAIN = { key: 'main', title: 'Main Information', editing: !!lpEdit.main, fields: [
     { label: 'Full Name', value: D.name, edit: F('lname', 'Full Name', 'short', D.name) }, { label: 'Email', value: <CopyText value={D.email} label="Email" />, edit: F('email', 'Email', 'email', D.email) }, { label: 'Phone Number', value: <CopyText value={D.phone} label="Phone number" />, edit: F('phone', 'Phone Number', 'phone', D.phone) },
     { label: 'Whatsapp Number', value: <CopyText value={D.wa} label="WhatsApp number" />, edit: F('wa', 'Whatsapp Number', 'phone', D.wa) }, { label: 'Date of Birth', value: fmtDob(D.dob), edit: F('age', 'Date of Birth', 'date', D.dob) },
@@ -187,7 +192,7 @@ function LeadPage({ id, rec }: { id: string; rec: LeadProfileRec }) {
             end={<Button variant="primary" size="40" iconLeft="v:enroll" iconSize={18} className="!px-3" onClick={(e) => setMenu({ kind: 'enroll', anchor: e.currentTarget })}>Enroll</Button>}
             lead={<>
               <Button variant="white" size="40" className="!px-3" onClick={() => { const undo = write((r) => ({ ...r, archived: !archived })); log(archived ? 'unarchived this lead' : 'archived this lead'); toast(archived ? 'Lead unarchived' : 'Lead archived', undo); }}>
-                <Icon name="v:archive" size={18} />{archived ? 'Unarchive' : 'Archive'}
+                <span className="inline-flex text-grey-700"><Icon name="vx:archive" size={18} /></span>{archived ? 'Unarchive' : 'Archive'}
               </Button>
               <span className="lp-edit" onClickCapture={(e) => { const c = (e.target as HTMLElement).closest<HTMLElement>('.fc'); if (c) { e.stopPropagation(); setEdit({ kind: 'labels', anchor: c }); } }}>
                 <EditableField type="multi" label="Labels" value={labels} />
@@ -199,6 +204,9 @@ function LeadPage({ id, rec }: { id: string; rec: LeadProfileRec }) {
           info: <div className="flex items-center gap-x-8 gap-y-2 flex-wrap mt-4 px-1">
             <span className="flex items-center gap-2 text-sm text-grey-600"><Icon name="v:building" size={16} color="var(--c-grey-600)" /><span>Partner</span>
               <span className="font-medium text-grey-900 lp-edit" onClickCapture={(e) => { const c = (e.target as HTMLElement).closest<HTMLElement>('.fc'); if (c) { e.stopPropagation(); setEdit({ kind: 'partner', anchor: c }); } }}><EditableField type="single" label="Partner" value={partner} /></span></span>
+            {([['v:calendar', 'Next Follow Up', nextFu], ['v:activity', 'Last Update', lastUpdate]] as const).map(([icon, label, v]) => (
+              <span key={label} className="flex items-center gap-2 text-sm text-grey-600"><Icon name={icon} size={16} color="var(--c-grey-600)" /><span>{label}</span><span className="font-medium text-grey-900">{v}</span></span>
+            ))}
           </div>,
           tabs: TABS, tab, onTab: setTab,
           children: body,

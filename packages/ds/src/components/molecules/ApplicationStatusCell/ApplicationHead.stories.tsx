@@ -28,7 +28,7 @@ export const InProgress: Story = {};
 export const WaitingScreening: Story = { args: { percent: 0, code: 'APP-2611001', status: 'Waiting screening' } };
 export const UnderReview: Story = { args: { percent: 64, code: 'APP-2611003', status: 'Under review' } };
 export const Returned: Story = { args: { percent: 82, code: 'APP-2611007', status: 'Returned' } };
-export const SentByPartner: Story = { args: { percent: 91, code: 'APP-2611015', status: 'Sent by partner' } };
+export const SentByPartner: Story = { args: { percent: 91, code: 'APP-2611015', status: 'Approved by partner' } };
 export const Approved: Story = { args: { percent: 100, code: 'APP-2611021', status: 'Approved' } };
 /** Menu open: the pill has the purple halo; the menu (`DropdownMenu`, search + tick) lists the 6 statuses, anchored under the pill. */
 export const MenuOpen: Story = {

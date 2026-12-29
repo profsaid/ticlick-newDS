@@ -121,7 +121,8 @@
 {
 "k": "pill",
 "t": "Partially Paid",
-"cls": "pill bg-secondary-100 text-secondary-1100"
+"cls": "pill bg-secondary-100 text-secondary-1100",
+"ico": ""
 },
 {
 "k": "acts",
@@ -183,7 +184,8 @@
 {
 "k": "pill",
 "t": "Partially Paid",
-"cls": "pill bg-secondary-100 text-secondary-1100"
+"cls": "pill bg-secondary-100 text-secondary-1100",
+"ico": ""
 },
 {
 "k": "acts",
@@ -245,7 +247,8 @@
 {
 "k": "pill",
 "t": "Paid",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
 },
 {
 "k": "acts",
@@ -307,7 +310,8 @@
 {
 "k": "pill",
 "t": "Partially Paid",
-"cls": "pill bg-secondary-100 text-secondary-1100"
+"cls": "pill bg-secondary-100 text-secondary-1100",
+"ico": ""
 },
 {
 "k": "acts",
@@ -369,7 +373,8 @@
 {
 "k": "pill",
 "t": "Partially Paid",
-"cls": "pill bg-secondary-100 text-secondary-1100"
+"cls": "pill bg-secondary-100 text-secondary-1100",
+"ico": ""
 },
 {
 "k": "acts",
@@ -431,7 +436,8 @@
 {
 "k": "pill",
 "t": "Paid",
-"cls": "pill bg-green-100 text-green-500"
+"cls": "pill bg-green-100 text-green-500",
+"ico": ""
 },
 {
 "k": "acts",

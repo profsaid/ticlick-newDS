@@ -19,6 +19,8 @@ export interface TrackerStatusTabsProps extends Omit<HTMLAttributes<HTMLDivEleme
   view?: TrackerView;
   /** Counts on the two status tabs (participants of this program with that status, archived ones left out unless the Archived filter asks for them). */
   counts?: Partial<Record<'Completed' | 'Exited', number>>;
+  /** Count of the Confirmed sub-tab. Default: the Exited count. */
+  confirmed?: number;
   /** Open withdrawal requests of this program: a red count after Exited, and the Pending count. */
   pending?: number;
   /** Exited view only: `true` = the Pending sub-tab is chosen (Active participants with a withdrawal request), `false` = Confirmed. */
@@ -41,7 +43,7 @@ const TABS: Array<{ view: Exclude<TrackerView, 'Active'>; tone: 'is-g' | 'is-r';
  * then Completed (green) · Exited (red) as underline tabs with an icon, in their own colour. Exited carries a red count of pending withdrawal requests;
  * when it is chosen, Pending (orange) | Confirmed sub-tabs sit right after it, like Follow-ups Unresolved | Resolved.
  */
-export function TrackerStatusTabs({ stages, stage, view = 'Active', counts = {}, pending = 0, pendingOn = false, onStageChange, onViewChange, onPendingChange, className, ...rest }: TrackerStatusTabsProps) {
+export function TrackerStatusTabs({ stages, stage, view = 'Active', counts = {}, confirmed, pending = 0, pendingOn = false, onStageChange, onViewChange, onPendingChange, className, ...rest }: TrackerStatusTabsProps) {
   const tabs: TabItem[] = stages.map((s) => ({ label: s.label ?? s.stage, value: s.stage, count: s.count, icon: s.icon }));
   const key = (v: boolean) => (e: KeyboardEvent<HTMLSpanElement>) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPendingChange?.(v); } };
   return (
@@ -58,7 +60,7 @@ export function TrackerStatusTabs({ stages, stage, view = 'Active', counts = {},
           {c.view === 'Exited' && view === 'Exited' ? (
             <span className="fu-chips pst-subs">
               <span className="w-px h-6 bg-primary-200 mr-1" />
-              {([[true, 'Pending', pending, 'is-o'], [false, 'Confirmed', counts.Exited ?? 0, '']] as const).map(([v, l, n, x]) => (
+              {([[true, 'Pending', pending, 'is-o'], [false, 'Confirmed', confirmed ?? counts.Exited ?? 0, '']] as const).map(([v, l, n, x]) => (
                 <span key={l} role="button" tabIndex={0} aria-pressed={v === pendingOn} className={clsx('fu-chip', x, v === pendingOn && 'on')} onClick={() => onPendingChange?.(v)} onKeyDown={key(v)}>
                   {l}<span className="text-xs pst-sn">{n}</span>
                 </span>

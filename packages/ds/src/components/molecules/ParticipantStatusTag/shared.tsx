@@ -33,6 +33,8 @@ export interface ExitRecord {
   sub?: string | null;
   /** Typed reason (Other). */
   other?: string;
+  /** The reason as written, shown instead of the preset's name (Study Abroad exit reasons). */
+  label?: string;
   note?: string;
   /** Date text, e.g. `24 Nov 2026`. */
   at?: string;

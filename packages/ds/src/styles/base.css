@@ -35,3 +35,8 @@ body:has(aside.pv-drawer[data-v1]) .overlay:not(.\!justify-end):not([style*="rel
 
 /* Flags of the Study Abroad countries added for the Schools step (not in the generated tokens). */
 :root{--raw-ffcc00:#FFCC00;--raw-000000:#000000}
+
+/* Study Abroad side profile: the next action fills the stage card (prototype `.sp-act`) */
+.sp-act>button.btn,.sp-act>span.flex-1>button.btn{height:40px}
+/* Review Application is full screen: popups and drawers open above it (prototype `body.rv-open`) */
+body.rv-open .overlay{z-index:91}

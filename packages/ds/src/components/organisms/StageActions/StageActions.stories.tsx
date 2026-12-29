@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { TrackerPopupPreview } from './TrackerPopupPreview';
 import { ActionMessageDialog, ActionPreviewDialog, ActionRuleCard, type ActionMessage } from './StageActions';
 
 const MESSAGES: ActionMessage[] = [
@@ -24,4 +23,3 @@ export const Preview: Story = {
     return open ? <ActionPreviewDialog rule={RULE} messages={MESSAGES} onClose={() => setOpen(false)} /> : <button type="button" className="btn btn-w h-10 px-4" onClick={() => setOpen(true)}>Preview messages</button>;
   },
 };
-export const TrackerPopup: Story = { render: () => <TrackerPopupPreview stage="Offer" outcome="Accepted" onSave={() => undefined} onClose={() => undefined} /> };

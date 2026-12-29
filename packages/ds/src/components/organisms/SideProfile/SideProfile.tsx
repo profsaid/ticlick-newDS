@@ -26,6 +26,10 @@ export interface SideProfileCardSpec {
   count?: number;
   /** Body (`pvSec`): build it with `PvRow`, `PvField`, `PvBar` … and the molecules. */
   body: ReactNode;
+  /** No "Open ›" (the stage cards of a Study Abroad application). */
+  plain?: boolean;
+  /** Extra classes of the card (its border: current stage, Exit). */
+  className?: string;
 }
 
 /** Expand icon (`PV_X`). */
@@ -142,6 +146,12 @@ export interface SideProfileProps {
   onRename?: (name: string) => void;
   /** Shown right under the header card (prototype `wdBanSide`: the withdrawal request banner, `WithdrawalBanner side`). */
   banner?: ReactNode;
+  /** Study Abroad application: the header line in place of "Current stage <stage>" ("Left at …", "Joined …"). */
+  stageLine?: { label: string; value: string };
+  /** Participant kind: a full-width "Major" row in place of "Partner" (Study Abroad application). */
+  wideMajor?: string;
+  /** Stays at the bottom of the panel, under the scrolling cards (Review / Reject / Approve). */
+  footer?: ReactNode;
 }
 
 /**
@@ -155,7 +165,7 @@ const WithExtra = ({ extra, children }: { extra?: ReactNode; children: ReactNode
 export function SideProfile({
   kind, name, code, email, phone, assigned, source, school, major, partner, status, statusHidden, statusExtra, schools, schoolsSummary, exit, archived, withdrawalRequested, statusMenuOpen, onOpenStatusMenu, lead, participant, leadOf, programs, currentProgramId, position, total, enrolledPrograms, chatOpen,
   cards, order: orderProp, hidden: hiddenProp, setup: setupProp, inlineHeight, onNav, onSetupChange, onOrderChange, onHiddenChange, onOpenFull, onClose, onOpenCard, onSendMessage, onEnroll,
-  onProgramSelect, onAssignedChange, onOpenLeadField, onCopy, banner, leadTag, onRename,
+  onProgramSelect, onAssignedChange, onOpenLeadField, onCopy, banner, leadTag, onRename, stageLine, wideMajor, footer,
 }: SideProfileProps) {
   /* 15 Dec: a popup closes the side profile (slides out); Cancel brings it back as it was, a save leaves it closed */
   const popupHidden = usePopupGate(onClose, !inlineHeight);
@@ -258,8 +268,8 @@ export function SideProfile({
                         <span className="text-grey-400">•</span>
                       </>
                     )}
-                    <span className="text-grey-600">Current stage</span>
-                    <span className="font-medium text-grey-1000">{participant.stage || '—'}</span>
+                    <span className="text-grey-600">{stageLine?.label ?? 'Current stage'}</span>
+                    <span className="font-medium text-grey-1000">{(stageLine ? stageLine.value : participant.stage) || '—'}</span>
                   </>
                 ) : null}
               </div>
@@ -274,7 +284,7 @@ export function SideProfile({
             </div>
             {info('Phone', <CopyText value={phone} label="Phone number" onCopy={onCopy} />)}
             {info('Assigned to', <AssigneeDropdown value={assigned} onChange={onAssignedChange} />)}
-            {kind === 'lead' ? info('Source', source) : kind === 'application' ? info('Major', major) : info('Partner', partner)}
+            {kind === 'lead' ? info('Source', source) : kind === 'application' ? info('Major', major) : wideMajor !== undefined ? <div className="col-span-2 min-w-0">{info('Major', wideMajor)}</div> : info('Partner', partner)}
           </div>
           <div className="pv-acts mt-4">
             <button type="button" className="btn btn-p h-10 !text-sm" aria-pressed={!!chatOpen} onClick={onSendMessage}><MessageIcon />Send message</button>
@@ -293,6 +303,8 @@ export function SideProfile({
               key={c.name}
               name={c.name}
               count={c.count}
+              plain={c.plain}
+              className={c.className}
               setup={setup}
               hidden={hidden.includes(c.name)}
               dropMark={drag.over === c.name && drag.from !== c.name ? (drag.after ? 'b' : 'a') : undefined}
@@ -310,6 +322,7 @@ export function SideProfile({
         </div>
         {!setup && allHidden ? <div className="card !rounded-xl mt-3"><EmptyState title="All cards are hidden" description="Use the settings icon to show the cards you need." /></div> : null}
       </div>
+      {footer}
     </aside>
   );
 }

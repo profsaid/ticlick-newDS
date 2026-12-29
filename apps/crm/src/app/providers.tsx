@@ -1,4 +1,5 @@
-import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
+import { createContext, lazy, Suspense, useContext, useMemo, useState, type ReactNode } from 'react';
+import { PopupPreviewContext, type PopupPreviewProps } from '@crm/shared/wizard/popupPreview';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ApiContext, createMockApi, mockModeFromUrl, type TiclickApi } from '@crm/data';
 import { FLAGS, flagsFromUrl, type FlagKey } from './flags';
@@ -10,6 +11,9 @@ import { LedgerHost } from '@crm/shared/ledger/LedgerHost';
 import { VisaHost } from '@crm/shared/visa/VisaHost';
 import { ToastHost } from '@crm/shared/toast/toast';
 import { WithdrawalSlots } from '@crm/shared/status/WithdrawalSlots';
+
+const StagePopup = lazy(() => import('@crm/features/study-abroad/tracker/preview'));
+const PopupPreview = (props: PopupPreviewProps) => <Suspense fallback={null}><StagePopup {...props} /></Suspense>;
 
 const SessionContext = createContext<Session | null>(null);
 const FlagsContext = createContext<Record<FlagKey, boolean>>({ ...FLAGS });
@@ -37,7 +41,7 @@ export function AppProviders({ children, api, queryClient, session, flags }: App
     <QueryClientProvider client={qc}>
       <ApiContext.Provider value={theApi}>
         <SessionContext.Provider value={theSession}>
-          <FlagsContext.Provider value={theFlags}>{children}<PaxStatusHost /><LedgerHost /><VisaHost /><ToastHost /></FlagsContext.Provider>
+          <FlagsContext.Provider value={theFlags}><PopupPreviewContext.Provider value={PopupPreview}>{children}</PopupPreviewContext.Provider><PaxStatusHost /><LedgerHost /><VisaHost /><ToastHost /></FlagsContext.Provider>
         </SessionContext.Provider>
       </ApiContext.Provider>
     </QueryClientProvider>

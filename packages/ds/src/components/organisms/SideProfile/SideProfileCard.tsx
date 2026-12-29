@@ -25,10 +25,14 @@ export interface SideProfileCardProps {
   onDragOver?: (e: DragEvent<HTMLDivElement>, name: string) => void;
   onDrop?: (e: DragEvent<HTMLDivElement>, name: string) => void;
   onDragEnd?: (e: DragEvent<HTMLDivElement>, name: string) => void;
+  /** No "Open ›". */
+  plain?: boolean;
+  /** Extra classes of the card. */
+  className?: string;
 }
 
 /** One card of the side profile (prototype `pvCard`): title with count, "Open ›", body; in settings mode a drag handle and a show / hide eye. */
-export function SideProfileCard({ name, count, children, setup, hidden, dropMark, onOpen, onToggleHidden, onMove, onDragStart, onDragOver, onDrop, onDragEnd }: SideProfileCardProps) {
+export function SideProfileCard({ name, count, children, setup, hidden, dropMark, onOpen, onToggleHidden, onMove, onDragStart, onDragOver, onDrop, onDragEnd, plain, className }: SideProfileCardProps) {
   if (!setup && hidden) return null;
   const key = (e: KeyboardEvent<HTMLButtonElement>) => {
     if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); onMove?.(name, e.key === 'ArrowUp' ? -1 : 1); }
@@ -36,7 +40,7 @@ export function SideProfileCard({ name, count, children, setup, hidden, dropMark
   return (
     <div
       data-v1=""
-      className={clsx('rounded-xl border bg-white p-4 flex flex-col', setup && hidden ? 'border-dashed border-primary-200 opacity-50' : 'border-primary-200', dropMark && `drop-${dropMark}`)}
+      className={clsx('rounded-xl border bg-white p-4 flex flex-col', setup && hidden ? 'border-dashed border-primary-200 opacity-50' : 'border-primary-200', dropMark && `drop-${dropMark}`, className)}
       data-card={name}
       draggable={setup || undefined}
       onDragStart={setup ? (e) => onDragStart?.(e, name) : undefined}
@@ -60,7 +64,7 @@ export function SideProfileCard({ name, count, children, setup, hidden, dropMark
               <Icon name={hidden ? 'v:eyeOff' : 'v:eye'} size={16} />
             </button>
           </div>
-        ) : (
+        ) : plain ? null : (
           <button type="button" className="text-sm text-primary-1000 font-medium inline-flex items-center gap-1 hover:underline" onClick={() => onOpen?.(name)}>
             Open <Icon name="v:chevR" size={14} color="var(--c-primary-1000)" />
           </button>

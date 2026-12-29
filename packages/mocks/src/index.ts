@@ -302,6 +302,24 @@ export const LAZY = {
   // @ts-ignore -- vite text import
   'sa-documents__medicine-in-hungary': () => import('../data/sa-documents__medicine-in-hungary.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
   // @ts-ignore -- vite text import
+  'sa-people__architecture-in-spain': () => import('../data/sa-people__architecture-in-spain.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-people__business-in-the-uk': () => import('../data/sa-people__business-in-the-uk.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-people__computer-science-in-the-netherlands': () => import('../data/sa-people__computer-science-in-the-netherlands.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-people__design-in-italy': () => import('../data/sa-people__design-in-italy.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-people__engineering-in-germany': () => import('../data/sa-people__engineering-in-germany.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-people__fashion-in-france': () => import('../data/sa-people__fashion-in-france.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-people__law-in-ireland': () => import('../data/sa-people__law-in-ireland.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-people__medicine-in-hungary': () => import('../data/sa-people__medicine-in-hungary.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'sa-profile-index': () => import('../data/sa-profile-index.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
   'sa-profiles__apps': () => import('../data/sa-profiles__apps.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
   // @ts-ignore -- vite text import
   'sa-profiles__sch': () => import('../data/sa-profiles__sch.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape

@@ -15,7 +15,7 @@ export interface FilterSpec {
   /** `dq`: show the field even when no cell holds a date (the prototype offers it on that column). Multi: show it even with one value. */
   force?: boolean;
   /** A field with no column behind it, or whose value the cell text does not give (prototype `FSPEC` `get`): id `x:<col>`, applied through the table's `rowFilter`. */
-  x?: { type: 'multi' | 'dq'; values?: string[]; none?: boolean; get: (r: FixtureRowLike, cell: (label: string) => FixtureCellLike | undefined) => string | string[] };
+  x?: { type: 'multi' | 'dq'; values?: string[]; none?: boolean; /** Only on a table that has the column. */ ifColumn?: boolean; get: (r: FixtureRowLike, cell: (label: string) => FixtureCellLike | undefined) => string | string[] };
 }
 export type FixtureRowLike = { id?: string | number; cells: TableFixture['rows'][number]['cells'] };
 export type FixtureCellLike = TableFixture['rows'][number]['cells'][number];
@@ -42,6 +42,7 @@ export function useTableControls(fixture: TableFixture | undefined, spec: Contro
     const out: FilterField[] = [];
     for (const s of spec.filters) {
       if (s.x) {
+        if (s.x.ifColumn && index(s.col) < 0) continue;
         const id = `x:${s.col}`;
         out.push(s.x.type === 'dq' ? { id, label: s.label, type: 'dq', current: filters[id]?.[0] ?? '', none: s.x.none } : { id, label: s.label, values: [...(s.x.values ?? []), ...(s.x.none ? ['__none'] : [])], selected: filters[id] ?? [] });
         continue;

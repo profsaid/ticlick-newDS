@@ -201,7 +201,7 @@ function FxContactCell({ f, id, value }: { f: 'email' | 'phone' | 'wa'; id: stri
   );
 }
 /** A document cell of a table (prototype `docInfo`): the details pop-up with Approve / Reject / Remind / View / Upload; the status is kept for the session. */
-export function LiveDocCell({ id, name, doc, status, why, onSet }: { id: string; name: string; doc: string; status: DocumentStatus; why?: string; /** The record the cell belongs to keeps the status itself. */ onSet?: (nv: { s: DocumentStatus; why?: string }, msg: string) => void }) {
+export function LiveDocCell({ id, name, doc, status, why, onSet, className, tip, at: onDate }: { at?: string; className?: string; tip?: string; id: string; name: string; doc: string; status: DocumentStatus; why?: string; /** The record the cell belongs to keeps the status itself. */ onSet?: (nv: { s: DocumentStatus; why?: string }, msg: string) => void }) {
   const scope = `doc:${location.hash.split('?')[0]}`;
   const e = useRecEdits(scope)[id]?.[doc] as { s: DocumentStatus; why?: string } | undefined;
   const cur = (onSet ? undefined : e) ?? { s: status, why };
@@ -212,12 +212,12 @@ export function LiveDocCell({ id, name, doc, status, why, onSet }: { id: string;
   const set = (nv: { s: DocumentStatus; why?: string }, msg: string) => { if (onSet) { onSet(nv, msg); return; } const undo = editRec(scope, id, doc, nv); toast(msg, undo); };
   return (
     <>
-      <DocumentCell document={doc} status={cur.s} reason={cur.s === 'Rejected' ? cur.why : undefined} approvedAt={cur.s === 'Approved' ? cur.why : undefined} open={!!at}
+      <DocumentCell className={className} data-tip={tip} document={doc} status={cur.s} reason={cur.s === 'Rejected' ? cur.why : undefined} approvedAt={cur.s === 'Approved' ? cur.why : undefined} open={!!at}
         onClick={(ev) => { ev.stopPropagation(); if (at) { setAt(null); return; } const r = ev.currentTarget.getBoundingClientRect(); setAt({ left: Math.min(r.left, window.innerWidth - 310), top: r.bottom + 6 }); }} />
       {at ? (
         <>
           <div className="fixed inset-0 z-[359]" onClick={() => setAt(null)} />
-          <DocumentInfoPopover doc={doc} status={cur.s} first={first} why={cur.why} style={{ position: 'fixed', left: at.left, top: at.top, zIndex: 360 }}
+          <DocumentInfoPopover doc={doc} status={cur.s} first={first} at={onDate} why={cur.why} style={{ position: 'fixed', left: at.left, top: at.top, zIndex: 360 }}
             onAction={(a) => {
               setAt(null);
               if (a === 'ok') set({ s: 'Approved' }, `${doc} approved for ${first}`);
@@ -682,7 +682,7 @@ export function fixtureColumns(f: TableFixture): DataTableColumn<FixtureTableRow
     } as DataTableColumn<FixtureTableRow>;
   });
 }
-export const fixtureRows = (f: TableFixture): FixtureTableRow[] => f.rows.map((r) => ({ id: r.id, cells: r.cells, ...(r.cls.includes('dup') ? { dup: true } : {}) }));
+export const fixtureRows = (f: TableFixture): FixtureTableRow[] => f.rows.map((r) => ({ id: r.id, cells: r.cells, ...(r.cls.includes('dup') ? { dup: true } : {}), ...((r as { arch?: number }).arch ? { arch: 1 } : {}) }));
 export { clsx };
 
 /** Tabs of a fixture page (`.tabrow` text `Pending review 800`) as `Tabs` items. */

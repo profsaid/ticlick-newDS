@@ -9,7 +9,8 @@ export const stageName = (s: string) => STAGE_LABEL[s] ?? s;
 
 export interface Doc { s: string; at?: string; okBy?: string; why?: string }
 export interface VisaTry { id: string; date?: string; time?: string; res?: string; recvOn?: string; resOn?: string; recvFile?: string; refusedAfter?: number }
-export interface Invoice { no: string; y: number; amt: number; d?: string; u?: string; cur?: string; paid?: number; paidAmt?: number; paidOn?: string; pm?: string; file?: string; void?: { reason: string; note?: string; on: string; by: string } }
+export interface Pay { a: number; on?: string; pm?: string; note?: string; file?: string; cur?: string }
+export interface Invoice { pays?: Pay[]; no: string; y: number; amt: number; d?: string; u?: string; cur?: string; paid?: number; paidAmt?: number; paidOn?: string; pm?: string; file?: string; void?: { reason: string; note?: string; on: string; by: string } }
 export interface Plan { type: 'none' | 'fixed' | 'percent'; years: Array<{ v: number | string; d?: string; u?: string }>; cur?: string }
 export interface FlightLeg { no?: string; air?: string; date?: string; time?: string }
 export interface SaRec {
@@ -25,7 +26,7 @@ export interface SaRec {
   finalOn?: string; finalFile?: string; finalDocs2?: Array<{ type: string; no?: string; on?: string; file?: string }>; docOn?: string; docFile?: string;
   visaOpen?: boolean; vints?: VisaTry[]; vnotes?: Array<{ t: string; by: string; at: string }>; visaOk?: string; visaRecv?: string; visaNR?: number;
   stuNo?: string; joinFile?: string; invs?: Invoice[]; comPaidOn?: string; invOn?: string; xr?: string; xs?: string; xn?: string; closedBy?: string; rejWhy?: string;
-  wreq?: { at: string; why: string } | null; wrej?: unknown; subFile?: string; offerFile?: string; partner?: string;
+  invTo?: number; comPlan?: Plan; wreq?: { at: string; why: string } | null; wrej?: unknown; subFile?: string; offerFile?: string; partner?: string;
 }
 export interface TrackerFile { program: string; docs: string[]; hidden: string[]; rows: SaRec[] }
 
@@ -69,6 +70,8 @@ export function prepStage(r: SaRec, docs: string[]) {
   if (r.ss === 'Pending review' || D.includes('Pending')) return 'Pending review';
   return 'In progress';
 }
+/** Whether "University informed" means anything for a record yet (prototype `uiApp`). */
+export const uiApplies = (r: SaRec) => !!(r.uniInf != null || r.stuDec || r.ss === 'Deferral requested' || r.depPaid || (r.pst === 'Exited' && r.xr === 'Withdrawn by student' && ['Deposit', 'Final Offer'].includes(r.xs ?? '')));
 export const docLabel = (s?: string) => (s === 'Not sent' || !s ? 'Not uploaded' : s);
 export function prepReady(r: SaRec, docs: string[]) {
   const miss = docs.filter((d) => r.docs?.[d]?.s !== 'Approved');
@@ -133,6 +136,12 @@ export function planOf(r: SaRec): Plan {
   if (r.comRate === 'fixed') return { type: 'fixed', years: [{ v: r.com }] };
   return { type: 'percent', years: (+r.id.replace(/\D/g, '')) % 4 === 1 ? [{ v: 5 }, { v: 3 }, { v: 3 }] : [{ v: parseFloat(r.comRate) || 10 }] };
 }
+/** Payments of an invoice; a paid one with no list reads as one payment (`payList`). */
+export const payList = (x: Invoice): Pay[] => (x.pays?.length ? x.pays : x.paid ? [{ a: x.amt, on: x.paidOn, pm: x.pm || '', file: x.file || '' }] : []);
+export const invoiceStatus = (x: Invoice) => (x.void ? 'Voided' : x.paid ? 'Paid' : (x.paidAmt ?? 0) > 0 ? 'Partly paid' : 'Unpaid') as 'Voided' | 'Paid' | 'Partly paid' | 'Unpaid';
+export const canVoid = (x: Invoice) => !x.paid && !x.void && !((x.paidAmt ?? 0) > 0) && !(x.pays ?? []).length;
+export const allClosed = (r: SaRec) => (r.invs ?? []).length > 0 && r.invs!.every((x) => x.paid || x.void);
+
 export const planText = (r: SaRec) => { const p = planOf(r); return p.type === 'none' ? 'No commission' : p.years.map((y, i) => `Year ${i + 1}: ${p.type === 'percent' ? `${y.v}%` : money(r, y.v)}`).join(' · '); };
 
 /** Next action of a row (`step`): its label and what runs. `dis` = greyed with the reason in the tooltip. */

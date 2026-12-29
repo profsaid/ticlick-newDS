@@ -1,54 +1,43 @@
 /** The Tracker's stage dialogs (prototype `saStep` / `uaMenu` actions): what each asks, what it changes and the toast it leaves. */
-import { useEffect, useState, type ReactNode } from 'react';
+import { MoneyInput } from '@/components/molecules/MoneyInput';
+import { MonthPicker } from '@/components/molecules/MonthPicker';
+import { useState, type ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { Icon } from '@/components/atoms/Icon';
-import { Modal, type ModalAction } from '@/components/molecules/Modal';
+import { type ModalAction } from '@/components/molecules/Modal';
 import { DropdownMenu } from '@/components/molecules/DropdownMenu';
 import { ExitRefund, type ExitRefundChoice } from '@/components/molecules/ExitRefund';
-import { StatusAnimIcon, playStatusSound, reducedMotion, type StatusIconKind } from '@/components/molecules/ParticipantStatusTag';
 import { UaField, UaGrid, UaInput, UaNote, UaOptions, UaTextarea } from '@/components/organisms/AddPaymentDrawer/UaForm';
 import { ScheduleAppointmentDrawer } from '@/components/organisms/ScheduleAppointmentDrawer';
 import { allPayments, ledgerMoney, refunded } from '@/utils/ledger';
 import { addSaRecord, afterExit, canRefund, ledgerOf, useLedger } from '@crm/shared/ledger/store';
 import { toast } from '@crm/shared/toast/toast';
+import { apply } from './apply';
+import { Shell } from './shell';
+import { ApproveStart, RejectApplication } from './shortlist';
+import { AddPayment, CreateInvoice, EditPayment, MarkPaid, VoidInvoice } from './invoices';
 import { change, stageToast } from './store';
 import {
   apStatus, date, docLabel, lastVisaTry, money, nextOf, planText, prepReady, stageName, today, visaState, hasCom,
   type SaRec, type TrackerFile, type VisaTry,
 } from './model';
 
-export type DialogKind = 'approve' | 'anyway' | 'submit' | 'school' | 'schedule' | 'deposit' | 'deferral' | 'final' | 'flight' | 'visa' | 'visaRecv' | 'join' | 'exit' | 'wReject' | 'undo' | 'priority' | 'done';
-export interface DialogState { kind: DialogKind; id: string; reason?: string; to?: string; undo?: () => SaRec; init?: Record<string, unknown> }
+export type DialogKind = 'approve' | 'anyway' | 'submit' | 'school' | 'schedule' | 'deposit' | 'deferral' | 'final' | 'flight' | 'visa' | 'visaRecv' | 'join' | 'exit' | 'wReject' | 'undo' | 'priority' | 'done' | 'invoice' | 'pay' | 'editPay' | 'void' | 'paid' | 'apU' | 'rejU';
+export interface DialogState { kind: DialogKind; id: string; reason?: string; to?: string; undo?: () => SaRec; init?: Record<string, unknown>;
+  /** Invoice number and payment index (commission log). */
+  inv?: string; index?: number }
 
 interface Props { program: string; file: TrackerFile; state: DialogState; onClose: () => void; onState: (s: DialogState) => void }
 
 /* ---------- pieces */
 const Sub = ({ children }: { children: ReactNode }) => <p className="-mt-2 text-sm text-grey-600">{children}</p>;
 const Body = ({ children }: { children: ReactNode }) => <div className="flex flex-col gap-4">{children}</div>;
-const exitName = { r: 'exit', m: 'complete', p: 'back' } as const;
 
 /** A dialog with its animated icon on top (main action moves, exits or goes back): sound when it shows; on confirm it pops, sounds, and the dialog closes after it. */
-function Shell({ title, icon, actions, block, onClose, children }: { title: string; icon?: 'm' | 'r' | 'p' | null; actions: ModalAction[]; block?: boolean; onClose: () => void; children: ReactNode }) {
-  const [done, setDone] = useState(false);
-  useEffect(() => { if (icon) playStatusSound(icon === 'r' ? 'exitOpen' : 'open'); }, [icon]);
-  /* the main button: the last one */
-  const wrapped = actions.map((a, i) => (icon && i === actions.length - 1 ? { ...a, disabled: a.disabled || done, onClick: () => {
-    const ok = a.onClick as (() => boolean | void) | undefined;
-    if (ok?.() === false) return;
-    setDone(true); playStatusSound(exitName[icon]);
-    window.setTimeout(onClose, reducedMotion() ? 60 : 560);
-  } } : { ...a, onClick: () => { if ((a.onClick as (() => boolean | void) | undefined)?.() !== false) onClose(); } }));
-  return (
-    <Modal title={title} wide block={block} actions={wrapped} onClose={onClose}>
-      {icon ? <div className={clsx('pst-mi', `is-${icon}`, done && 'done')} aria-hidden="true"><StatusAnimIcon kind={icon as StatusIconKind} size={28} /></div> : null}
-      {children}
-    </Modal>
-  );
-}
 /** A full-width primary button; when it moves the record it reads "Confirm and move to › X". */
 const primary = (label: string, onClick: () => boolean | void, disabled?: boolean): ModalAction => ({ label, variant: 'primary', onClick: onClick as () => void, disabled, saves: true });
 const moveH = (to: string, onClick: () => boolean | void, disabled?: boolean): ModalAction => ({ ...primary(`Confirm and move to ${stageName(to)}`, onClick, disabled), content: <><span>Confirm and move to</span><Icon name="v:chevR" size={16} /><span>{stageName(to)}</span></> });
-const exitBtn = (onClick: () => boolean | void, disabled?: boolean, label = 'Confirm and mark as exit'): ModalAction => ({ label, className: disabled ? 'opacity-50 cursor-not-allowed' : undefined, variant: 'danger', onClick: onClick as () => void, disabled, saves: true, content: <><Icon name="v:logout" size={18} /><span>{label}</span></> });
+const exitBtn = (onClick: () => boolean | void, disabled?: boolean, label = 'Confirm and mark as exit'): ModalAction => ({ label, className: disabled ? 'opacity-50 cursor-not-allowed' : undefined, variant: 'danger', onClick: onClick as () => void, disabled, saves: true, content: <><Icon name="vx:logout" size={18} /><span>{label}</span></> });
 const cancel: ModalAction = { label: 'Cancel', variant: 'white' };
 
 /** Choice cards with a radio dot (`ua-opt`), two columns, or one with a description on the right. */
@@ -93,13 +82,6 @@ function Select({ label, value, options, onPick, search }: { label: string; valu
   );
 }
 
-/* ---------- the moves shared with the page */
-/** One change of one record with its toast. */
-export function apply(program: string, r: SaRec, patch: Partial<SaRec> | ((x: SaRec) => void), message: string, o: { flightDlg?: boolean } = {}) {
-  const before = { ...r };
-  const undo = change(program, r.id, patch);
-  stageToast(program, message, undo, [before], o);
-}
 const todayIso = () => today(0);
 
 /* ---------- dialogs */
@@ -160,12 +142,12 @@ function Submit({ program, file, r, onClose }: { program: string; file: TrackerF
   const [ch, setCh] = useState(CHANNELS.includes(r.ch) ? r.ch : r.ch ? 'Other' : 'Direct');
   const [other, setOther] = useState(CHANNELS.includes(r.ch) ? '' : r.ch);
   const [so, setSo] = useState(todayIso()), [ref, setRef] = useState(r.ref || ''), [re, setRe] = useState('');
-  const [fee, setFee] = useState(String(r.fee || '').replace(/[^\d.]/g, '')), [paid, setPaid] = useState('Not paid yet'), [proof, setProof] = useState('');
+  const [fee, setFee] = useState(String(r.fee || '').replace(/[^\d.]/g, '')), [cur, setCur] = useState(String(r.fee || '').match(/^[^\d\s]+/)?.[0] || r.cur || '$'), [paid, setPaid] = useState('Not paid yet'), [proof, setProof] = useState('');
   const run = () => {
     if (!so) { toast('Enter the submission date'); return false; }
     const channel = ch === 'Other' ? other.trim() : ch;
     if (!channel) { toast('Enter channel name'); return false; }
-    apply(program, r, { ss: 'Waiting school decision', status: 'Submitted', detail: 'Submitted to the school', stg: next, sub: so, ch: channel, ref, respBy: re, ...(re ? { next: re, nextT: 'Expected response' } : null), fee: +fee > 0 ? r.cur + Number(fee).toLocaleString('en-US') : '', feeSt: +fee > 0 ? paid : '', subFile: proof, upd: 'Just now' }, `${r.name}: submitted to ${r.school} → ${stageName(next)} stage`);
+    apply(program, r, { ss: 'Waiting school decision', status: 'Submitted', detail: 'Submitted to the school', stg: next, sub: so, ch: channel, ref, respBy: re, ...(re ? { next: re, nextT: 'Expected response' } : null), fee: +fee > 0 ? cur + Math.round(+fee).toLocaleString('en-US') : '', feeSt: +fee > 0 ? paid : '', subFile: proof, upd: 'Just now' }, `${r.name}: submitted to ${r.school} → ${stageName(next)} stage`);
     return true;
   };
   return (
@@ -185,10 +167,7 @@ function Submit({ program, file, r, onClose }: { program: string; file: TrackerF
           <UaField label="Response expected (optional)"><UaInput type="date" value={re} onChange={(e) => setRe(e.target.value)} /></UaField>
         </UaGrid>
         <Label label="Application fee">
-          <div className="flex items-stretch h-11 rounded-xl border border-primary-200 bg-white overflow-hidden focus-within:border-primary-1000 focus-within:ring-1 focus-within:ring-primary-1000">
-            <input type="number" min="0" step="any" inputMode="decimal" className="tnum flex-1 min-w-0 border-0 px-3 text-sm focus:ring-0 focus:outline-none" value={fee} placeholder="0" aria-label="Application fee" onChange={(e) => setFee(e.target.value)} />
-            <span className="px-3 inline-flex items-center gap-1 text-sm font-medium text-grey-800 bg-primary-50 border-l border-primary-200 shrink-0">{r.cur}</span>
-          </div>
+          <MoneyInput label="Application fee" value={fee} onChange={setFee} currency={cur} onCurrency={setCur} />
         </Label>
         {+fee > 0 ? <Label label="Who paid? *"><Radios values={[['Paid by student'], ['Paid by agency'], ['Not paid yet'], ['Waived']]} value={paid} onPick={setPaid} /></Label> : null}
         <Label label="Proof of submission (optional)"><Attach text="Attach file" value={proof} onPick={setProof} /></Label>
@@ -203,13 +182,14 @@ function School({ program, file, r, onClose, onState }: { program: string; file:
   const next = nextOf(r, file.hidden)!;
   const noDep = file.hidden.includes('Deposit');
   const [sd, setSd] = useState(r.ss === 'Waitlisted' ? 'Waitlisted' : r.ss === 'Interview requested' ? 'Interview requested' : r.ss === 'More info requested' ? 'More information requested' : '');
-  const [type, setType] = useState('Conditional'), [by, setBy] = useState(''), [amt, setAmt] = useState(''), [letter, setLetter] = useState('');
+  const [type, setType] = useState('Conditional'), [by, setBy] = useState(''), [amt, setAmt] = useState(String(r.depAmt || '').replace(/[^\d.]/g, '')), [letter, setLetter] = useState('');
+  const [cur, setCur] = useState(r.cur || '$');
   const [wd, setWd] = useState(r.waitDate ?? ''), [ask, setAsk] = useState(r.infoAsk ?? ''), [due, setDue] = useState(r.infoDue ?? '');
   const [why, setWhy] = useState(''), [note, setNote] = useState(''), [rej, setRej] = useState('');
   const run = () => {
     if (!sd) { toast('Choose what the school said'); return false; }
     if (sd === 'Offer') {
-      apply(program, r, { status: 'Offer accepted', detail: 'Offer received', offer: type, acceptBy: by, depAmt: amt ? money(r, amt) : '', ...(amt ? { dep: +amt } : null), offerFile: letter, offerOn: todayIso(), stg: next, ss: next === 'Deposit' ? 'Deposit due' : '', upd: 'Just now' }, `${r.name}: offer from ${r.school} → ${stageName(next)} stage`);
+      apply(program, r, { status: 'Offer accepted', detail: 'Offer received', offer: type, acceptBy: by, depAmt: amt ? money({ ...r, cur }, Math.round(+amt)) : '', ...(amt ? { dep: +amt } : null), offerFile: letter, offerOn: todayIso(), stg: next, ss: next === 'Deposit' ? 'Deposit due' : '', upd: 'Just now' }, `${r.name}: offer from ${r.school} → ${stageName(next)} stage`);
     } else if (sd === 'Rejected') {
       if (!why) { toast('Pick the reason the school gave'); return false; }
       apply(program, r, { pst: 'Exited', xr: 'Rejected by school', xs: 'Offer', xn: [why, note].filter(Boolean).join(' · '), status: 'Closed', detail: 'Rejected by school', closedOn: todayIso(), closedBy: 'You', ss: '', rejWhy: why, upd: 'Just now' }, `${r.name}: rejected by ${r.school} → Exited`);
@@ -237,7 +217,7 @@ function School({ program, file, r, onClose, onState }: { program: string; file:
           {noDep ? <UaField label="Student must accept by"><UaInput type="date" value={by} onChange={(e) => setBy(e.target.value)} /></UaField> : (
             <UaGrid>
               <UaField label="Student must accept by"><UaInput type="date" value={by} onChange={(e) => setBy(e.target.value)} /></UaField>
-              <UaField label="Deposit amount"><UaInput type="number" min="0" value={amt} placeholder="0" onChange={(e) => setAmt(e.target.value)} /></UaField>
+              <Label label="Deposit amount"><MoneyInput label="Deposit amount" value={amt} onChange={setAmt} currency={cur} onCurrency={setCur} /></Label>
             </UaGrid>
           )}
           <Label label="Offer letter (optional)"><Attach text="Attach file" value={letter} onPick={setLetter} /></Label>
@@ -252,13 +232,13 @@ function School({ program, file, r, onClose, onState }: { program: string; file:
           <UaNote>Next, schedule the interview in Schedule Appointment (online or onsite, date, time, timezone, link or location, interviewer). The application stays in Initial Offer stage with the status Interview Requested.</UaNote>
         </> : null}
         {sd === 'More information requested' ? <>
-          <UaField label="What did the school ask for? *"><UaTextarea value={ask} placeholder="For example final transcript" onChange={(e) => setAsk(e.target.value)} /></UaField>
+          <UaField label="What did the school ask for? *"><UaTextarea rows={4} className="w-full min-h-[96px] rounded-xl border border-primary-200 px-3 py-2.5 text-sm font-normal resize-y" value={ask} placeholder="For example final transcript" onChange={(e) => setAsk(e.target.value)} /></UaField>
           <UaField label="Due date"><UaInput type="date" value={due} onChange={(e) => setDue(e.target.value)} /></UaField>
           <UaNote>After saving, it stays in Initial Offer stage. The student gets a document request with your due date.</UaNote>
         </> : null}
         {exit ? <>
           <Label label="Reason the school gave *"><Radios value={why} onPick={setWhy} values={REJECT_WHY.map((x) => [x])} /></Label>
-          <UaField label="Note"><UaTextarea value={note} placeholder="Anything the school wrote" onChange={(e) => setNote(e.target.value)} /></UaField>
+          <UaField label="Note"><UaInput value={note} placeholder="Anything the school wrote" onChange={(e) => setNote(e.target.value)} /></UaField>
           <Label label="Rejection letter (optional)"><Attach text="Attach file" value={rej} onPick={setRej} /></Label>
           <UaNote>After saving, the application moves to <b>Exited · Rejected by school</b> with the reason you picked.</UaNote>
         </> : null}
@@ -267,32 +247,24 @@ function School({ program, file, r, onClose, onState }: { program: string; file:
   );
 }
 
-function Schedule({ program, r, onClose }: { program: string; r: SaRec; onClose: () => void }) {
+function Schedule({ program, r, edit, onClose }: { program: string; r: SaRec; edit?: boolean; onClose: () => void }) {
   return (
-    <ScheduleAppointmentDrawer title="Schedule Appointment" submitLabel="Schedule interview" onToast={toast} onClose={onClose}
-      values={{ title: `Interview with ${r.school}`, desc: `${r.major} · ${r.school}`, ...(r.intAt ? { date: r.intAt.slice(0, 10), time: r.intAt.slice(11, 16) } : null) } as never}
+    <ScheduleAppointmentDrawer title={edit ? 'Edit interview' : 'Schedule Appointment'} submitLabel={edit ? 'Save changes' : 'Schedule interview'} onToast={toast} onClose={onClose}
+      values={{ title: `Interview with ${r.school}`, desc: `${r.major} · ${r.school}`, ...(edit ? r.intAppt : null), ...(r.intAt ? { date: r.intAt.slice(0, 10), time: r.intAt.slice(11, 16) } : null) } as never}
       onSubmit={(v) => {
         const a = v as unknown as { date: string; time: string };
         onClose();
-        apply(program, r, { ss: 'Interview requested', detail: 'Interview requested', intAt: `${a.date}T${a.time}`, intAppt: v as unknown as Record<string, unknown>, next: a.date, nextT: 'Interview', upd: 'Just now' }, `${r.name}: interview with ${r.school} scheduled · ${date(a.date)}`);
+        apply(program, r, { ss: 'Interview requested', detail: 'Interview requested', intAt: `${a.date}T${a.time}`, intAppt: v as unknown as Record<string, unknown>, next: a.date, nextT: 'Interview', upd: 'Just now' }, edit ? `${r.name}: interview updated · ${date(a.date)}` : `${r.name}: interview with ${r.school} scheduled · ${date(a.date)}`);
       }} />
   );
 }
-
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-/** Intakes after the current one (Jan / May / Sep). */
-function laterIntakes(intake: string) {
-  const [m, y] = intake.split(' ');
-  const at = +y * 12 + MONTHS.indexOf(m);
-  return [0, 1, 2].flatMap((d) => ['Jan', 'May', 'Sep'].map((mm) => ({ t: `${mm} ${+y + d}`, n: (+y + d) * 12 + MONTHS.indexOf(mm) }))).filter((x) => x.n > at).map((x) => x.t);
-}
-
 function Deposit({ program, file, r, onClose }: { program: string; file: TrackerFile; r: SaRec; onClose: () => void }) {
   const next = nextOf(r, file.hidden)!;
   const final = r.stg === 'Final Offer';
   const [sd, setSd] = useState('');
-  const [amt, setAmt] = useState(r.dep ? String(r.dep) : ''), [on, setOn] = useState(todayIso()), [nr, setNr] = useState(false), [rcp, setRcp] = useState(''), [uni, setUni] = useState(false);
-  const [why, setWhy] = useState(''), [to, setTo] = useState(''), [reason, setReason] = useState('');
+  const [cur, setCur] = useState(r.cur || '$');
+  const [amt, setAmt] = useState(String(r.depAmt || r.dep || '').replace(/[^\d.]/g, '')), [on, setOn] = useState(todayIso()), [nr, setNr] = useState(false), [rcp, setRcp] = useState(''), [uni, setUni] = useState(false);
+  const [why, setWhy] = useState(''), [to, setTo] = useState(''), [toErr, setToErr] = useState(''), [reason, setReason] = useState('');
   const informed = uni ? { uniInf: todayIso() } : null;
   const run = () => {
     if (!sd) { toast('Choose what the student decided'); return false; }
@@ -301,11 +273,11 @@ function Deposit({ program, file, r, onClose }: { program: string; file: Tracker
       if (nr) { apply(program, r, { stuDec: 'Accepts', depNR: 1, status: 'Confirmed', detail: 'No deposit required', stg: next, ss: '', ...informed, upd: 'Just now' }, `${r.name}: no deposit required → ${stageName(next)} stage`); return true; }
       if (!amt) { toast('Enter the amount'); return false; }
       if (!on) { toast('Enter the payment date'); return false; }
-      apply(program, r, { stuDec: 'Accepts', depAmt: money(r, amt), depPaid: +amt, depOn: on, depFile: rcp, status: 'Confirmed', detail: 'Deposit paid', stg: next, ss: '', ...informed, upd: 'Just now' }, `${r.name}: deposit recorded → ${stageName(next)} stage`);
+      apply(program, r, { stuDec: 'Accepts', depAmt: money({ ...r, cur }, Math.round(+amt)), depPaid: +amt, depOn: on, depFile: rcp, status: 'Confirmed', detail: 'Deposit paid', stg: next, ss: '', ...informed, upd: 'Just now' }, `${r.name}: deposit recorded → ${stageName(next)} stage`);
     } else if (sd === 'Declines') {
       apply(program, r, { pst: 'Exited', xr: 'Withdrawn by student', xs: r.stg, xn: why, status: 'Closed', detail: 'Declined by student', stuDec: 'Declines', closedOn: todayIso(), closedBy: 'You', ss: '', ...informed, upd: 'Just now' }, `${r.name}: declined → Exited`);
     } else {
-      if (!to) { toast('Pick the month and year'); return false; }
+      if (!to) { setToErr('Pick the month and year'); return false; }
       apply(program, r, { ss: 'Deferral requested', deferTo: to, deferOn: todayIso(), deferWhy: reason, deferAns: '', stuDec: 'Asks to defer', ...informed, upd: 'Just now' }, `${r.name}: asked to defer to ${to} · waiting for ${r.school}`);
     }
     return true;
@@ -321,7 +293,7 @@ function Deposit({ program, file, r, onClose }: { program: string; file: Tracker
         </Label>
         {sd === 'Accepts' && !final ? <>
           <UaGrid>
-            <UaField label="Deposit amount *"><UaInput type="number" min="0" value={amt} disabled={nr} placeholder="0" onChange={(e) => setAmt(e.target.value)} /></UaField>
+            <Label label="Deposit amount *"><MoneyInput label="Deposit amount" value={amt} onChange={setAmt} currency={cur} onCurrency={setCur} disabled={nr} /></Label>
             <UaField label="Paid on *"><UaInput type="date" value={on} disabled={nr} onChange={(e) => setOn(e.target.value)} /></UaField>
           </UaGrid>
           <Check label="Deposit not required" checked={nr} onChange={setNr} />
@@ -339,8 +311,8 @@ function Deposit({ program, file, r, onClose }: { program: string; file: Tracker
           <UaNote>After saving, the application moves to <b>Exited · Withdrawn by student</b>.</UaNote>
         </> : null}
         {sd === 'Asks to defer' ? <>
-          <Label label="Which intake does the student want instead? *"><Select label="Intake" value={to || 'Pick month and year'} options={laterIntakes(r.intake)} onPick={setTo} /></Label>
-          <UaField label="Reason (optional)"><UaTextarea value={reason} placeholder="For example visa timing or funding" onChange={(e) => setReason(e.target.value)} /></UaField>
+          <Label label="Which intake does the student want instead? *"><MonthPicker value={to} onChange={(v) => { setTo(v); setToErr(''); }} current={r.intake} error={toErr} /></Label>
+          <UaField label="Reason (optional)"><UaInput value={reason} placeholder="For example visa timing or funding" onChange={(e) => setReason(e.target.value)} /></UaField>
           <Check label="University informed" checked={uni} onChange={setUni} />
           <UaNote>The application stays in {stageB} stage as <b>Deferral requested</b> until the school answers. If the school approves, it moves to <b>Preparing</b> stage with the new intake.</UaNote>
         </> : null}
@@ -369,7 +341,7 @@ function Deferral({ program, r, onClose }: { program: string; r: SaRec; onClose:
         <Label label="School email or updated offer letter (optional)"><Attach text="Attach file" value={mail} onPick={setMail} /></Label>
         <UaNote>{!da ? 'Pick the school’s answer.' : ok ? <>The intake changes to <b>{r.deferTo}</b> and the old intake ({r.intake}) stays in the history. The application moves to <b>Preparing</b> stage for the new intake.</>
           : r.stg === 'Final Offer' ? <>The intake stays <b>{r.intake}</b>. The application stays in <b>Final Offer</b> stage: record whether the student accepts or declines the offer.</>
-          : <>The intake stays <b>{r.intake}</b>. The application stays in <b>Deposit</b> stage: the student pays the deposit, or exits the program.</>}</UaNote>
+          : <>The intake stays <b>{r.intake}</b>. The application stays in <b>Student Decision</b> stage: the student pays the deposit, or exits the program.</>}</UaNote>
       </Body>
     </Shell>
   );
@@ -393,12 +365,13 @@ function Final({ program, file, r, onClose }: { program: string; file: TrackerFi
       <Body>
         <Sub>{`${r.name} · ${r.major} · ${r.school}`}<br />{`${({ DE: 'Germany', UK: 'United Kingdom', HU: 'Hungary', IT: 'Italy', NL: 'Netherlands', FR: 'France', IE: 'Ireland', ES: 'Spain' } as Record<string, string>)[r.cc] ?? r.cc} · Starts ${r.intake}`}</Sub>
         <UaField label="Final approval on *"><UaInput type="date" value={on} onChange={(e) => setOn(e.target.value)} /></UaField>
-        <Label label="Documents from the school (optional)">
+        <div className="flex flex-col gap-2">
+          <span className="text-sm font-semibold text-grey-1000">Documents from the school <span className="font-normal text-grey-600">(optional)</span></span>
           {docs.map((d, i) => (
-            <div key={i} className="flex flex-col gap-2 rounded-xl border border-primary-200 p-3 font-normal">
+            <div key={i} className="flex flex-col gap-3 rounded-xl bg-primary-50 p-3 font-normal [&_label.border-dashed]:bg-white">
               <div className="flex items-center gap-2">
                 <span className="flex-1 flex flex-col"><Select label="Document type" value={d.type} options={DOC_TYPES} onPick={(v) => set(i, { type: v })} /></span>
-                <button type="button" className="iconbtn !w-9 !h-9 !rounded-lg shrink-0" aria-label="Remove document" onClick={() => setDocs(docs.filter((_, k) => k !== i))}><Icon name="v:trash" size={16} /></button>
+                <button type="button" className="iconbtn !w-10 !h-10 !rounded-xl shrink-0" aria-label="Remove document" onClick={() => setDocs(docs.filter((_, k) => k !== i))}><Icon name="v:trash" size={16} /></button>
               </div>
               <UaGrid>
                 {DOC_NO[d.type] ? <UaField label={DOC_NO[d.type]}><UaInput value={d.no} onChange={(e) => set(i, { no: e.target.value })} /></UaField> : null}
@@ -407,13 +380,21 @@ function Final({ program, file, r, onClose }: { program: string; file: TrackerFi
               <Attach text="Attach the document" value={d.file} onPick={(v) => set(i, { file: v })} />
             </div>
           ))}
-          <button type="button" className="self-start text-sm font-medium text-primary-1000 inline-flex items-center gap-1.5" onClick={() => setDocs([...docs, { type: DOC_TYPES[0], no: '', on: '', file: '' }])}><Icon name="v:add" size={16} />Add another document</button>
-          <span className="text-xs font-normal text-grey-600">Shown to the student in the portal.</span>
-        </Label>
+          <button type="button" className="h-10 self-start px-1 inline-flex items-center gap-2 text-sm font-medium text-primary-1000 hover:underline" onClick={() => setDocs([...docs, { type: DOC_TYPES[0], no: '', on: '', file: '' }])}><Icon name="v:add" size={16} />Add another document</button>
+          </div>
+        <p className="text-xs text-grey-600">Shown to the student in the portal.</p>
       </Body>
     </Shell>
   );
 }
+
+/** Prototype `FL_TAKEOFF` / `FL_LANDING` (the landing plane is mirrored in the flight dialog). */
+const PlaneSvg = ({ landing }: { landing?: boolean }) => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={landing ? { transform: 'scaleX(-1)' } : undefined}>
+    <path d="M2.5 21.5h19" />
+    <path d={landing ? 'M3.3 9.2 4.6 5.6l1.6.45.95 3.05 3.6 1-1.9-7.2 1.95.55 3.95 7.7 4.35 1.2c1.12.3 1.78 1.45 1.48 2.56-.13.5-.65.8-1.15.66L4.1 11.06a1.5 1.5 0 0 1-.8-1.86Z' : 'M6.4 17.1 4.1 16.8l-1.9-3.7 1.05-.5a1.9 1.9 0 0 1 1.7 0l.18.1a1.9 1.9 0 0 0 1.7 0l1.5-.75L5.4 6.2l.9-.45a1.9 1.9 0 0 1 2 .2l3.85 2.9a1.9 1.9 0 0 0 2 .18l4-1.98a2.3 2.3 0 0 1 1.66-.16l.9.27c.83.25 1.24 1.18.85 1.95l-.36.72c-.22.44-.58.8-1.03 1.03L7.57 16.92a1.9 1.9 0 0 1-1.17.18Z'} />
+  </svg>
+);
 
 function FlightAdd({ program, file, r, onClose }: { program: string; file: TrackerFile; r: SaRec; onClose: () => void }) {
   const next = nextOf(r, file.hidden)!;
@@ -422,42 +403,44 @@ function FlightAdd({ program, file, r, onClose }: { program: string; file: Track
   const [ret, setRet] = useState(!!has?.ret);
   const [b, setB] = useState({ no: has?.ret?.no ?? '', air: has?.ret?.air ?? '', date: has?.ret?.date ?? '', time: has?.ret?.time ?? '' });
   const run = () => {
-    if (!a.date) { toast('Enter the arrival date'); return false; }
-    const fl = { arr: a, ...(ret && (b.no || b.air || b.date) ? { ret: b } : null) };
+    if (!a.date || (ret && !b.date)) { toast('Enter the arrival date'); return false; }
+    const fl = { arr: a, ...(ret ? { ret: b } : null) };
     apply(program, r, { fl, flights: fl, stg: next, ss: '', upd: 'Just now' }, `${r.name}: flight info added → ${stageName(next)} stage`, { flightDlg: true });
     return true;
   };
-  const card = (title: string, sub: string, v: typeof a, set: (x: typeof a) => void, airLabel: string, airPh: string, extra?: ReactNode, open = true, req = true) => (
-    <div className="rounded-xl border border-primary-200 p-4 flex flex-col gap-3">
-      <div className="flex items-start gap-3"><div className="flex-1"><div className="text-sm font-semibold text-grey-1000">{title}</div><div className="text-xs text-grey-600">{sub}</div></div>{extra}</div>
-      {open ? <>
+  const card = (ret2: boolean, title: ReactNode, sub: string, v: typeof a, set: (x: typeof a) => void, open: boolean, extra?: ReactNode) => (
+    <div className="rounded-xl bg-primary-50 p-4 flex flex-col gap-4">
+      <div className="flex items-center gap-3">
+        <span className="w-11 h-11 rounded-full bg-white grid place-items-center shrink-0 text-primary-1000"><PlaneSvg landing={ret2} /></span>
+        <span className="min-w-0 flex-1"><span className="block text-base font-medium text-grey-1000">{title}</span><span className="block text-sm text-grey-600">{sub}</span></span>
+        {extra}
+      </div>
+      {open ? <div className="flex flex-col gap-4">
+        <UaField label="Flight Number"><UaInput value={v.no} placeholder="e.g. AF006" onChange={(e) => set({ ...v, no: e.target.value })} /></UaField>
+        <UaField label="Arrival Airport"><UaInput value={v.air} placeholder="e.g. New York JFK" onChange={(e) => set({ ...v, air: e.target.value })} /></UaField>
         <UaGrid>
-          <UaField label="Flight Number"><UaInput value={v.no} placeholder="e.g. AF006" onChange={(e) => set({ ...v, no: e.target.value })} /></UaField>
-          <UaField label={airLabel}><UaInput value={v.air} placeholder={airPh} onChange={(e) => set({ ...v, air: e.target.value })} /></UaField>
-        </UaGrid>
-        <UaGrid>
-          <UaField label={req ? 'Arrival Date *' : 'Arrival Date'}><UaInput type="date" value={v.date} onChange={(e) => set({ ...v, date: e.target.value })} /></UaField>
+          <UaField label={ret2 ? 'Arrival Date' : 'Arrival Date *'}><UaInput type="date" value={v.date} onChange={(e) => set({ ...v, date: e.target.value })} /></UaField>
           <UaField label="Arrival Time"><UaInput type="time" value={v.time} onChange={(e) => set({ ...v, time: e.target.value })} /></UaField>
         </UaGrid>
-      </> : null}
+      </div> : null}
     </div>
   );
   return (
     <Shell title="Add flight info" icon="m" block onClose={onClose} actions={[moveH(next, run)]}>
       <Body>
         <Sub>{`${r.name} · ${r.major} · ${r.school}`}</Sub>
-        {card('Destination Flight', 'Flight that lands you at your destination', a, setA, 'Arrival Airport', 'e.g. New York JFK')}
-        {card('Return Home Flight (optional)', 'The flight that lands you back home', b, setB, 'Arrival Airport', 'e.g. New York JFK',
-          <button type="button" role="switch" aria-checked={ret} aria-label="Return Home Flight" className={clsx('relative w-9 h-5 rounded-full shrink-0', ret ? 'bg-primary-1000' : 'bg-grey-300')} onClick={() => setRet(!ret)}><span className={clsx('absolute top-0.5 w-4 h-4 rounded-full bg-white', ret ? 'left-[18px]' : 'left-0.5')} /></button>, ret, false)}
+        {card(false, 'Destination Flight', 'Flight that lands you at your destination', a, setA, true)}
+        {card(true, <>Return Home Flight <span className="font-normal text-grey-600">(optional)</span></>, 'The flight that lands you back home', b, setB, ret,
+          <button type="button" className="toggle shrink-0" role="switch" aria-checked={ret} aria-label="Add the return home flight" onClick={() => setRet(!ret)} />)}
       </Body>
     </Shell>
   );
 }
 
 const RESULTS = ['Not yet', 'Approved', 'Refused', 'Administrative hold', 'Not required'];
-function Visa({ program, file, r, isNew, onClose }: { program: string; file: TrackerFile; r: SaRec; isNew: boolean; onClose: () => void }) {
+function Visa({ program, file, r, isNew, edit, onClose }: { program: string; file: TrackerFile; r: SaRec; isNew: boolean; edit?: string; onClose: () => void }) {
   const next = nextOf(r, file.hidden)!;
-  const last = isNew ? undefined : lastVisaTry(r);
+  const last = isNew ? undefined : r.vints?.find((x) => x.id === edit) ?? lastVisaTry(r);
   const attempt = (r.vints?.length ?? 0) + (last ? 0 : 1);
   const [d, setD] = useState(last?.date ?? ''), [t, setT] = useState(last?.time ?? ''), [res, setRes] = useState(last?.res || 'Not yet');
   const [recv, setRecv] = useState(!!last?.recvOn), [recvOn, setRecvOn] = useState(last?.recvOn || todayIso()), [resOn, setResOn] = useState(last?.resOn || todayIso()), [note, setNote] = useState('');
@@ -469,7 +452,7 @@ function Visa({ program, file, r, isNew, onClose }: { program: string; file: Tra
     const tries: VisaTry[] = [...(r.vints ?? [])];
     const v: VisaTry = { id: last?.id ?? `v${Date.now()}`, date: d, time: t, res: value === 'Not yet' ? '' : value, ...(value !== 'Not yet' ? { resOn } : null), ...(value === 'Approved' && recv ? { recvOn } : null) };
     if (value !== 'Not required' || d) { const i = tries.findIndex((x) => x.id === v.id); if (i >= 0) tries[i] = v; else tries.push(v); }
-    const patch: Partial<SaRec> = { vints: tries, upd: 'Just now', ...(note.trim() ? { vnotes: [...(r.vnotes ?? []), { t: note.trim(), by: 'You', at: 'Just now' }] } : null), ...(value === 'Not required' ? { visaNR: 1 } : null), ...(moves ? { stg: next, ss: '' } : null) };
+    const patch: Partial<SaRec> = { vints: tries, upd: 'Just now', ...(note.trim() ? { vnotes: [...(r.vnotes ?? []), { t: note.trim(), by: 'Saeed Gamal', at: 'Just now' }] } : null), ...(value === 'Not required' ? { visaNR: 1 } : null), ...(moves ? { stg: next, ss: '' } : null) };
     const msg = moves ? (value === 'Not required' ? `${r.name}: visa not required → ${stageName(next)} stage` : `${r.name}: visa received → ${stageName(next)} stage`)
       : value === 'Approved' ? `${r.name}: visa approved · waiting to receive it` : value === 'Refused' ? `${r.name}: visa refused · stays in Visa stage` : `${r.name}: visa info saved`;
     apply(program, r, patch, msg);
@@ -486,15 +469,15 @@ function Visa({ program, file, r, isNew, onClose }: { program: string; file: Tra
         <Label label="Visa result"><Radios value={value} onPick={setRes} values={RESULTS.map((x) => [x])} disabled={ahead ? ['Approved', 'Refused', 'Administrative hold'] : []} />
           {ahead ? <span className="text-xs font-normal text-grey-600">The interview is still ahead. You can record the result after the interview date.</span> : null}
         </Label>
-        {value !== 'Not yet' && value !== 'Not required' ? <UaField label="Result date"><UaInput type="date" value={resOn} onChange={(e) => setResOn(e.target.value)} /></UaField> : null}
-        {value === 'Approved' ? <div className="rounded-xl border border-primary-200 p-3 flex flex-col gap-3">
+        {value !== 'Not yet' && value !== 'Not required' ? <div className="flex flex-col gap-1.5"><UaField label="Result date *"><UaInput type="date" value={resOn} max={todayIso()} onChange={(e) => setResOn(e.target.value)} /></UaField><p className="text-xs text-grey-600">The day the embassy gave the result. It shows under the status.</p></div> : null}
+        {value === 'Approved' ? <div className="rounded-xl bg-primary-50 p-3 flex flex-col gap-3">
           <Check label="Visa received" checked={recv} onChange={setRecv} />
           {recv ? <UaField label="Received on"><UaInput type="date" value={recvOn} onChange={(e) => setRecvOn(e.target.value)} /></UaField> : null}
-          <UaNote>{recv ? `The student moves to ${stageName(next)} stage.` : 'Not received yet: the student stays in Visa stage until you record it.'}</UaNote>
+          <p className="text-xs text-grey-600">{recv ? `The student moves to ${stageName(next)} stage.` : 'Not received yet: the student stays in Visa stage until you record it.'}</p>
         </div> : null}
         {value === 'Refused' ? <UaNote>The student stays in Visa stage. Record a new attempt when they apply again.</UaNote> : null}
         {value === 'Not required' ? <UaNote>The student doesn’t need a visa for this program and moves to <b>{stageName(next)}</b> stage.</UaNote> : null}
-        <UaField label="Notes (optional)"><UaTextarea value={note} placeholder="Anything about the interview or the embassy" onChange={(e) => setNote(e.target.value)} /></UaField>
+        <UaField label="Notes (optional)"><UaTextarea rows={3} className="w-full min-h-[72px] rounded-xl border border-primary-200 px-3 py-2.5 text-sm font-normal resize-y" value={note} placeholder="Anything about the interview or the embassy" onChange={(e) => setNote(e.target.value)} /></UaField>
       </Body>
     </Shell>
   );
@@ -507,7 +490,7 @@ function VisaReceived({ program, file, r, onClose }: { program: string; file: Tr
     if (!what) return false;
     const tries = (r.vints ?? []).map((v) => (v.id !== last.id ? v : what === 'Visa received' ? { ...v, recvOn: on, recvFile: copy } : { ...v, res: 'Refused', resOn: todayIso(), refusedAfter: 1 }));
     if (what === 'Visa received') { if (!on) { toast('Enter the date'); return false; } apply(program, r, { vints: tries, stg: next, ss: '', upd: 'Just now' }, `${r.name}: visa received → ${stageName(next)} stage`); }
-    else apply(program, r, { vints: tries, upd: 'Just now', ...(note.trim() ? { vnotes: [...(r.vnotes ?? []), { t: note.trim(), by: 'You', at: 'Just now' }] } : null) }, `${r.name}: visa refused after approval · stays in Visa stage`);
+    else apply(program, r, { vints: tries, upd: 'Just now', ...(note.trim() ? { vnotes: [...(r.vnotes ?? []), { t: note.trim(), by: 'Saeed Gamal', at: 'Just now' }] } : null) }, `${r.name}: visa refused after approval · stays in Visa stage`);
     return true;
   };
   return (
@@ -642,7 +625,7 @@ function Priority({ program, file, r, onClose }: { program: string; file: Tracke
 function AskDone({ program, r, onClose }: { program: string; r: SaRec; onClose: () => void }) {
   const paid = r.invs?.filter((x) => x.paid).length ?? 0, voided = r.invs?.filter((x) => x.void).length ?? 0;
   return (
-    <Shell title={`Move ${r.name} to Completed?`} icon="m" onClose={onClose} actions={[{ label: 'Stay in Commission', variant: 'white' }, primary('Move to Completed', () => apply(program, r, { pst: 'Completed', ss: '', comSt: 'Received', comPaidOn: todayIso(), upd: 'Just now' }, `${r.name} moved to Completed`))]}>
+    <Shell title={`Move ${r.name} to Completed?`} icon="m" onClose={onClose} actions={[{ label: 'Stay in Commission', variant: 'white' }, { ...primary('Move to Completed', () => apply(program, r, { pst: 'Completed', ss: '', comSt: 'Received', comPaidOn: todayIso(), upd: 'Just now' }, `${r.name} moved to Completed`)), saves: false }]}>
       <div className="flex flex-col gap-3">
         <p className="text-grey-700">Every commission invoice for <b className="font-medium">{r.school}</b> is now paid or voided.</p>
         <div className="flex flex-wrap gap-2">{paid ? <span className="pill !h-7 bg-green-100 text-green-700">{paid} paid</span> : null}{voided ? <span className="pill !h-7 bg-grey-100 text-grey-700">{voided} voided</span> : null}</div>
@@ -656,17 +639,18 @@ export function TrackerDialog({ program, file, state, onClose, onState, onUndoMo
   /* the record as it was when the dialog opened: the closing animation must not re-read the changed one */
   const [r] = useState(() => file.rows.find((x) => x.id === state.id)!);
   const p = { program, file, r, onClose };
+  const ask = () => onState({ kind: 'done', id: r.id });
   switch (state.kind) {
     case 'approve': return <Approve {...p} />;
     case 'anyway': return <Anyway {...p} />;
     case 'submit': return <Submit {...p} />;
     case 'school': return <School {...p} onState={onState} />;
-    case 'schedule': return <Schedule {...p} />;
+    case 'schedule': return <Schedule {...p} edit={state.reason === 'edit'} />;
     case 'deposit': return <Deposit {...p} />;
     case 'deferral': return <Deferral {...p} />;
     case 'final': return <Final {...p} />;
     case 'flight': return <FlightAdd {...p} />;
-    case 'visa': return <Visa {...p} isNew={state.reason === 'new' || visaState(r) === 'Refused'} />;
+    case 'visa': return <Visa {...p} edit={state.reason?.startsWith('edit:') ? state.reason.slice(5) : undefined} isNew={!state.reason?.startsWith('edit:') && (state.reason === 'new' || visaState(r) === 'Refused')} />;
     case 'visaRecv': return <VisaReceived {...p} />;
     case 'join': return <Join {...p} />;
     case 'exit': return <Exit {...p} reason={state.reason} />;
@@ -674,6 +658,14 @@ export function TrackerDialog({ program, file, state, onClose, onState, onUndoMo
     case 'undo': return <UndoMove program={program} r={r} to={state.to!} run={() => onUndoMove(r, state.to!)} onClose={onClose} />;
     case 'priority': return <Priority {...p} />;
     case 'done': return <AskDone program={program} r={r} onClose={onClose} />;
+    case 'invoice': return <CreateInvoice {...p} />;
+    /* nothing left to pay: ask to complete, or create the invoices first */
+    case 'pay': return (r.invs ?? []).some((x) => !x.paid && !x.void) ? <AddPayment {...p} invoice={state.inv} onDone={ask} /> : r.invs?.length ? <AskDone program={program} r={r} onClose={onClose} /> : <CreateInvoice {...p} />;
+    case 'editPay': return <EditPayment {...p} invoice={state.inv!} index={state.index!} onDone={ask} />;
+    case 'void': return <VoidInvoice {...p} invoice={state.inv!} onDone={ask} />;
+    case 'paid': return <MarkPaid {...p} />;
+    case 'apU': return <ApproveStart {...p} />;
+    case 'rejU': return <RejectApplication {...p} />;
     default: return null;
   }
 }

@@ -26,10 +26,12 @@ export interface ProgramHeaderCardProps {
   onAdd?: () => void;
   onReport?: () => void;
   onOpenSchool?: () => void;
+  /** The "More actions" button with its menu; without it a plain button is drawn. */
+  menu?: React.ReactNode;
 }
 
 /** White card at the top of the program page: school, program, facts, figures, freshness and the Save / Compare / Start application / Add to proposal actions (`ScreenProgram` header). */
-export function ProgramHeaderCard({ program: p, school: sc, saved, compared, added, compareCount = 0, onSave, onCompare, onStartApplication, onAdd, onReport, onOpenSchool }: ProgramHeaderCardProps) {
+export function ProgramHeaderCard({ program: p, school: sc, saved, compared, added, compareCount = 0, onSave, onCompare, onStartApplication, onAdd, onReport, onOpenSchool, menu }: ProgramHeaderCardProps) {
   const n = nextIntake(p);
   const meta: [string, string][] = [
     ['bold/location', p.campus + ', ' + COUNTRIES[sc.country].name], ['bold/bill', 'Taught in ' + p.language], ['bold/clock', durLabel(p.duration)], ['bold/tag-user', p.mode], ['bold/tag-user', p.schedule],
@@ -79,11 +81,11 @@ export function ProgramHeaderCard({ program: p, school: sc, saved, compared, add
           </button>
         </div>
         <div className="row g8 wrap">
-          <Button variant="outline" size="40" iconLeft="v:add" onClick={onStartApplication}>Start application</Button>
+          <Button variant="white" size="40" className="btn-s1" iconLeft="v:add" onClick={onStartApplication}>Start application</Button>
           <button type="button" className={clsx('addp tall', added && 'added')} aria-pressed={!!added} onClick={onAdd}>
             {added ? <><SaIcon name="bold/tick-circle" size={16} />Added</> : <><SaIcon name="plus" size={16} />Add to proposal</>}
           </button>
-          <button type="button" className="sq40" aria-label="More actions"><SaIcon name="linear/more" size={24} /></button>
+          {menu ?? <button type="button" className="sq40" aria-label="More actions"><SaIcon name="linear/more" size={24} /></button>}
         </div>
       </div>
     </div>

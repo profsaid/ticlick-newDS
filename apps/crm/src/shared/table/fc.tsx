@@ -57,7 +57,7 @@ export function useRowOps<R extends { id: string | number }>(resource?: Resource
 
 /** "<name> deleted" big toast with Undo (prototype `confirmDel`: delete at once, Undo in the toast). */
 export function DeletedToast({ name, onUndo, onClose }: { name: string; onUndo: () => void; onClose: () => void }) {
-  return <BigToast variant="danger" message={`${name.replace(/^./, (m) => m.toUpperCase())} deleted`} onUndo={onUndo} onClose={onClose} />;
+  return <BigToast variant="danger" icon="v:tickCircle" message={`${name.replace(/^./, (m) => m.toUpperCase())} deleted`} onUndo={onUndo} onClose={onClose} />;
 }
 
 function FcWrap<R extends { id: string | number }>({ scope, colKey, spec, row, draw, resource }: { scope: string; colKey: string; spec: FcSpec<R>; row: R; draw: (r: R) => ReactNode; resource?: ResourceKey }) {

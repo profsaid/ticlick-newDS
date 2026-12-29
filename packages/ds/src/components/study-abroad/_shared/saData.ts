@@ -290,7 +290,6 @@ export function compareRows(ps: Program[], st: EligStudent | null): CompareRow[]
     ['Next deadline', (p: Program) => upcoming(p)[0] ? fmtDate(upcoming(p)[0].deadline) : '—'],
     ['Entry requirements', (p: Program) => 'GPA ' + p.req.gpa.toFixed(1) + ' / 4.0'],
     ['English minimum', (p: Program) => 'IELTS ' + p.req.ielts.toFixed(1)],
-    ['Scholarships', (p: Program) => p.scholarship ? '✓' : '—'],
     ['Post-study work', (p: Program) => p.psw],
   ] as [string, (p: Program) => string][]).map(([k, f]) => { const vals = ps.map(f); return { k, vals, diff: new Set(vals).size > 1 }; });
   if (st) rows.push({ k: 'Eligibility · ' + st.name.split(' ')[0], elig: ps.map((p) => eligibility(p, st)), vals: ps.map((p) => eligibility(p, st).k), diff: new Set(ps.map((p) => eligibility(p, st).k)).size > 1 });

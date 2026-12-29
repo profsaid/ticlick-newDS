@@ -1,9 +1,9 @@
-import { Tag, type TagTone } from '@/components/atoms/Tag';
 import { fmtDate, intakeDate, intakeLong, intakeStatus, type Intake } from '../_shared/saData';
 import '../_shared/sa-base.css';
 import './IntakesTable.css';
 
-const TONE: Record<'open' | 'soon' | 'closed', TagTone> = { open: 'green-dark', soon: 'blue', closed: 'grey' };
+/** The app's own badge colours (`.bdg`). */
+const TONE: Record<'open' | 'soon' | 'closed', string> = { open: 'green', soon: 'blue', closed: 'gray' };
 
 export interface IntakesTableProps {
   /** Intakes of the program, in any order (sorted by start date). */
@@ -25,7 +25,7 @@ export function IntakesTable({ intakes }: IntakesTableProps) {
               return (
                 <tr key={i.label}>
                   <td>{intakeLong(i.label)}</td><td>{fmtDate(i.opens)}</td><td>{fmtDate(i.deadline)}</td>
-                  <td><Tag tone={TONE[st.k]} size="xs" className="!text-xs !px-2">{st.label}</Tag></td>
+                  <td><span className={`bdg ${TONE[st.k]}`}>{st.label}</span></td>
                 </tr>
               );
             })}

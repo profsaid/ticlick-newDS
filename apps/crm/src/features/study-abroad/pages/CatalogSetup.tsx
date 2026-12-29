@@ -7,6 +7,8 @@ import { SaDataTable, type SaColumn, type SaFilter } from '@/components/study-ab
 import { SaSelect } from '@/components/study-abroad/SaSelect';
 import { SaEmptyState } from '@/components/study-abroad/SaEmptyState';
 import { AddSchoolMenu, AddSchoolsDrawer } from '@/components/study-abroad/AddSchoolMenu';
+import { TEMPLATE_CSV } from '@/components/study-abroad/AddSchoolMenu/AddSchoolsDrawer';
+import { copyText } from './saUi';
 import { VIS_ICON } from '@/components/study-abroad/VisibilityStep';
 import { SaFlag } from '@/components/study-abroad/_shared/SaFlag';
 import { SaIcon } from '@/components/study-abroad/_shared/SaIcon';
@@ -16,7 +18,6 @@ import { SaGate, type SaPreset } from '../finder/SaGate';
 import { act, addSchools, useSaApp } from '../finder/store';
 import { VIS_LABEL, catalogRows, matchSchool, type CatalogRow } from '../finder/catalog';
 
-const go = (hash: string) => { location.hash = hash; };
 const openSchool = (id: string, tab?: string) => act.openSchool(id, tab);
 
 /** The "more" button of a row and its menu: open agreement, change visibility, remove. */
@@ -46,7 +47,29 @@ function Catalog() {
   const [url, setUrl] = useState('');
   const [urlErr, setUrlErr] = useState('');
   const [found, setFound] = useState<School | null>(null);
-  useEffect(() => { if (!drawer) { setUrl(''); setUrlErr(''); setFound(null); } }, [drawer]);
+  const [file, setFile] = useState('');
+  const [sheet, setSheet] = useState<{ n: string; s: School | undefined }[] | null>(null);
+  const [pick, setPick] = useState<string[]>([]);
+  const [fileErr, setFileErr] = useState('');
+  useEffect(() => { if (!drawer) { setFile(''); setSheet(null); setFileErr(''); setUrl(''); setUrlErr(''); setFound(null); } }, [drawer]);
+  const pickable = () => Array.from(new Set((sheet ?? []).filter((o) => o.s && !s.catalog[o.s.id]).map((o) => o.s!.id)));
+  const readFile = async (f: File) => {
+    setFile(f.name); setFileErr(''); setSheet(null);
+    /* the prototype loads an Excel reader from a CDN; without it, it asks for CSV (its own message) */
+    if (/\.xlsx?$|\.xlsm$/i.test(f.name)) { setFileErr('Excel reader could not load. Save the sheet as CSV and try again.'); return; }
+    if (!/\.csv$/i.test(f.name)) { setFileErr('Only XLSX, XLS or CSV files are supported.'); return; }
+    try {
+      const rows = parseCSV(await f.text());
+      if (!rows.length) { setFileErr('This file has no rows.'); return; }
+      let col = rows[0].map((h) => h.toLowerCase()).findIndex((h) => /school|university|institution|name/.test(h));
+      const hasHead = col > -1;
+      if (col < 0) col = 0;
+      const out = rows.slice(hasHead ? 1 : 0).map((r) => (r[col] || '').trim()).filter(Boolean).map((n) => ({ n, s: matchSchool(n) }));
+      setSheet(out);
+      setPick(Array.from(new Set(out.filter((o) => o.s && !s.catalog[o.s.id]).map((o) => o.s!.id))));
+    } catch { setFileErr('We could not read this file.'); }
+  };
+  const importRows = () => { const n = addSchools(pick, 'Uploaded'); setDrawer(null); act.toast(n + ' school' + (n === 1 ? '' : 's') + ' added from ' + file + '.'); };
 
   const lookup = () => {
     const v = url.trim();
@@ -91,14 +114,14 @@ function Catalog() {
 
   const tools = (
     <>
-      <Button variant="white" className="btn-orange" onClick={() => go('finder')}><SaIcon name="twotone/global-search" size={20} color="var(--c-secondary-1000)" />Program Finder</Button>
-      {rows.length > 0 && <Button variant="white" className="btn-orange" onClick={() => go('setup')}><SaIcon name="twotone/menu-board" size={20} color="var(--c-secondary-1000)" />Catalog Setup</Button>}
-      <AddMenu onPick={(w) => (w === 'database' ? go('setup') : setDrawer(w))} />
+      <Button size="40" variant="white" className="btn-orange" onClick={() => act.go('finder')}><SaIcon name="twotone/global-search" size={20} color="var(--c-secondary-1000)" />Program Finder</Button>
+      {rows.length > 0 && <Button size="40" variant="white" className="btn-orange" onClick={() => act.setupStart()}><SaIcon name="twotone/menu-board" size={20} color="var(--c-secondary-1000)" />Catalog Setup</Button>}
+      <AddMenu onPick={(w) => (w === 'database' ? act.setupStart() : setDrawer(w))} />
     </>
   );
   const empty = (
     <SaEmptyState title="Set up your schools catalog" text="Choose the schools your agency works with. Counsellors will be able to search their programs and send proposals to students.">
-      <Button onClick={() => go('setup')}><SaIcon name="linear/menu-board" size={20} color="var(--c-white)" />Choose from Ticlick database</Button>
+      <Button onClick={() => act.setupStart()}><SaIcon name="linear/menu-board" size={20} color="var(--c-white)" />Choose from Ticlick database</Button>
       <span className="or">And / or</span>
       <Button className="btn-s2" variant="white" onClick={() => setDrawer('upload')}><SaIcon name="linear/document-upload" size={20} color="var(--c-primary-1000)" />Upload partners list (Excel)</Button>
       <Button variant="text" iconRight="v:download" onClick={() => setDrawer('upload')}>Download Template First</Button>
@@ -134,17 +157,37 @@ function Catalog() {
       {drawer && (
         <AddSchoolsDrawer
           tab={drawer} onTab={(t) => setDrawer(t)} onClose={() => setDrawer(null)} url={url} urlError={urlErr} found={found} foundPrograms={found ? programsOf(found.id).length : 0}
-          alreadyAdded={!!found && !!s.catalog[found.id]} onUrl={(v) => { setUrl(v); setUrlErr(''); setFound(null); }} onSubmit={submit}
+          alreadyAdded={!!found && !!s.catalog[found.id]} onUrl={(v) => { setUrl(v); setUrlErr(''); setFound(null); }} onSubmit={drawer === 'upload' ? importRows : submit}
+          fileName={file || undefined} error={fileErr} onFile={(f) => void readFile(f)} onCopyTemplate={() => copyText(TEMPLATE_CSV, 'Template copied. Paste it into Excel or Google Sheets.')}
+          rows={sheet?.map((o) => ({ name: o.n, school: o.s ?? null, picked: !!o.s && pick.includes(o.s.id), inCatalog: !!o.s && !!s.catalog[o.s.id] }))}
+          onPickRow={(i) => { const id = sheet?.[i].s?.id; if (id) setPick((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id])); }}
+          onToggleAll={() => setPick(pick.length ? [] : pickable())}
         />
       )}
     </div>
   );
 }
 
+/** The prototype's CSV reader (`parseCSV`): commas or semicolons, quoted cells, blank lines dropped. */
+function parseCSV(text: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"' && text[i + 1] === '"') { cur += '"'; i++; } else if (ch === '"') q = false; else cur += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ',' || ch === ';') { row.push(cur); cur = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; }
+    else cur += ch;
+  }
+  if (cur || row.length) { row.push(cur); rows.push(row); }
+  return rows.filter((r) => r.some((c) => c.trim()));
+}
+
 /** "Add School" with its three ways. */
 function AddMenu({ onPick }: { onPick: (way: 'database' | 'upload' | 'web') => void }) {
   const [open, setOpen] = useState(false);
-  return <AddSchoolMenu open={open} onToggle={() => setOpen(!open)} onPick={(w) => { setOpen(false); onPick(w); }} />;
+  return <AddSchoolMenu size="40" open={open} onToggle={() => setOpen(!open)} onPick={(w) => { setOpen(false); onPick(w); }} />;
 }
 
 /** `#sa/catalog` — Catalog Setup: the schools the agency works with, in a table with filters, bulk visibility and remove. */

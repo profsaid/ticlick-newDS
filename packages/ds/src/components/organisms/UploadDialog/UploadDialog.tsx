@@ -129,6 +129,13 @@ export function UploadDialog({
     timer.current = window.setTimeout(() => tick(25), 180);
   };
   const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { if (open) setOpen(false); else onClose?.(); } };
+  /* Esc also closes while nothing inside the dialog has the focus (the prototype listens on the page). */
+  useEffect(() => {
+    if (inline) return;
+    const esc = (e: globalThis.KeyboardEvent) => { if (e.key === 'Escape' && !(e.target as HTMLElement).closest?.('[data-upl]')) onClose?.(); };
+    document.addEventListener('keydown', esc);
+    return () => document.removeEventListener('keydown', esc);
+  }, [inline, onClose]);
   const shown = file ?? null;
 
   return (

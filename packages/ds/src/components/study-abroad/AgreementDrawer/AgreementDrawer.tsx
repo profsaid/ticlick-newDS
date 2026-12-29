@@ -56,20 +56,25 @@ export interface AgreementDrawerProps {
 }
 
 /** "Agreement · <school>" drawer: contract, commission per year, documents, contacts, terms and notes (`AgreementDrawer` + `AgreementForm`). Mount it to open it. */
-export function AgreementDrawer({ school: sch, agreement, aggregators, onAddAggregator, onClose, onSave, onInvalid, inline }: AgreementDrawerProps) {
-  const [a, setA] = useState<Agreement>(() => structuredClone(agreement ?? emptyAgreement()));
-  const [errors, setErrors] = useState<Record<string, string>>({});
+export interface AgreementFormProps {
+  school: Pick<School, 'id' | 'name' | 'country'>;
+  agreement: Agreement;
+  errors: Record<string, string>;
+  /** Change fields of the agreement. */
+  set: (patch: Partial<Agreement>) => void;
+  aggregators: string[];
+  onAddAggregator?: (name: string) => void;
+}
+
+/** The sections of an agreement (`AgreementForm`): used by the drawer and by step 3 of the catalog wizard. */
+export function AgreementForm({ school: sch, agreement: a, errors, set, aggregators, onAddAggregator }: AgreementFormProps) {
   const [over, setOver] = useState(false);
-  const set = (p: Partial<Agreement>) => { const na = { ...a, ...p }; setA(na); if (Object.keys(errors).length) setErrors(validateAgreement(na)); };
   const setC = (p: Partial<Agreement['contact']>) => set({ contact: { ...a.contact, ...p } });
   const years = commissionYears(a);
   const setYears = (y: string[]) => set({ yrs: y, rate: y[0] });
   const addFile = (f?: File) => { if (f) set({ docs: [...a.docs, agreementDoc(f)] }); };
-  const save = () => { const e = validateAgreement(a); setErrors(e); if (Object.keys(e).length) { onInvalid?.(); return; } onSave(a); };
   return (
-    <SaModal drawer width={720} inline={inline} title={'Agreement · ' + sch.name} onClose={onClose}
-      footer={<><Button onClick={save}>Save agreement</Button><Button variant="white" className="btn-s1" onClick={onClose}>Cancel</Button></>}>
-      <div className="col g16 drwform">
+    <>
         <section className="card col g16">
           <div className="col g4"><h3 className="h20">Agreement · {sch.name}.</h3><span className="sub14 cap1st">how your agency works with this school, and for how long.</span></div>
           <SaSelect label="Agreement Type" required value={a.type} options={AGREEMENT_TYPES} placeholder="Select Type" error={errors.type} onChange={(v: string) => set({ type: v })} />
@@ -134,6 +139,20 @@ export function AgreementDrawer({ school: sch, agreement, aggregators, onAddAggr
           <SaTextArea label="Key Terms" value={a.terms} onChange={(v) => set({ terms: v })} placeholder="e.g. Commission is paid once the student has enrolled and paid the first semester." />
           <SaTextArea label="Internal Notes" value={a.notes} onChange={(v) => set({ notes: v })} placeholder="e.g. Prefers complete applications with all certified translations attached." />
         </section>
+    </>
+  );
+}
+
+export function AgreementDrawer({ school: sch, agreement, aggregators, onAddAggregator, onClose, onSave, onInvalid, inline }: AgreementDrawerProps) {
+  const [a, setA] = useState<Agreement>(() => structuredClone(agreement ?? emptyAgreement()));
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const set = (p: Partial<Agreement>) => { const na = { ...a, ...p }; setA(na); if (Object.keys(errors).length) setErrors(validateAgreement(na)); };
+  const save = () => { const e = validateAgreement(a); setErrors(e); if (Object.keys(e).length) { onInvalid?.(); return; } onSave(a); };
+  return (
+    <SaModal drawer width={720} inline={inline} title={'Agreement · ' + sch.name} onClose={onClose}
+      footer={<><Button onClick={save}>Save agreement</Button><Button variant="white" className="btn-s1" onClick={onClose}>Cancel</Button></>}>
+      <div className="col g16 drwform">
+        <AgreementForm school={sch} agreement={a} errors={errors} set={set} aggregators={aggregators} onAddAggregator={onAddAggregator} />
       </div>
     </SaModal>
   );

@@ -1,4 +1,5 @@
 // Page `StudentProfile` — one component per state; ../routes.ts says which one each route renders.
+import { ProfileTags } from '@crm/shared/profile/ProfileTags';
 import { SaDocViewer, useSaDocs } from '@crm/shared/profile/SaDocViewer';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -339,6 +340,7 @@ function Loaded({ program, file, people, id, rec, studentId, person }: { program
       <ProfilePage
         route="sa/profile"
         profile={{
+          tags: <ProfileTags email={person.email} current={program} />,
           backLabel: 'Back to Applications', onBack: () => nav('/sa/tracker'),
           avatar: <Initials text={person.name.split(/\s+/).slice(0, 2).map((x) => x[0]).join('').toUpperCase()} badge />,
           name: <><span>{person.name}</span><span className="text-sm font-normal text-grey-600">{rec ? rec.code : person.row.code}</span><button type="button" className="w-4 h-4 text-grey-600 hover:text-primary-1000" aria-label="Copy participant ID" onClick={() => toast('Participant ID copied')}><Icon name="vx:copy" size={16} /></button></>,

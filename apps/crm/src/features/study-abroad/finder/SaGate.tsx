@@ -1,4 +1,5 @@
-import { useMemo, type ReactNode } from 'react';
+import { useEffect, useMemo, type MouseEvent, type ReactNode } from 'react';
+import { SchoolPage } from '../pages/SchoolPage';
 import { PageFrame } from '@/components/templates/PageFrame';
 import { Loader } from '@/components/atoms/Loader';
 import { Toast } from '@/components/molecules/Toast';
@@ -33,20 +34,30 @@ export function SaGate({ route, what, preset, children }: { route: string; what:
   return (
     <PageFrame route={route}>
       {failed ? <LoadError what={what} onRetry={() => all.forEach((q) => void q.refetch())} />
-        : loaded ? <Host>{children}</Host>
+        : loaded ? <Host route={route}>{children}</Host>
         : <Loader />}
     </PageFrame>
   );
 }
 
 /** The embedded app's host: white, fills the area under the status bar, shows the app's toasts. */
-function Host({ children }: { children: ReactNode }) {
+function Host({ route, children }: { route: string; children: ReactNode }) {
   const s = useSaApp();
+  /* Program Finder is the other side of the embedded app: going there leaves a school page */
+  useEffect(() => { if (route === 'sa/finder') act.closeSchool(); }, [route]);
+  /* links inside the cards (`#school-<id>`) open the school page */
+  const onClick = (e: MouseEvent) => {
+    const href = (e.target as HTMLElement).closest('a')?.getAttribute('href');
+    if (!href?.startsWith('#school-')) return;
+    e.preventDefault();
+    act.openSchool(href.slice('#school-'.length));
+    if (route !== 'sa/catalog') location.hash = 'sa/catalog';
+  };
   return (
     <div className="sa-root h-full bg-white overflow-hidden">
       <div className="app">
         <div className="main">
-          <main className="scroll" id="scroller">{children}</main>
+          <main className="scroll" id="scroller" onClick={onClick}>{route === 'sa/catalog' && s.view ? <SchoolPage id={s.view} /> : children}</main>
         </div>
       </div>
       {s.toasts.slice(-1).map((t) => <Toast key={t.id} open message={t.msg} onClose={() => act.dismiss(t.id)} />)}

@@ -35,7 +35,7 @@ interface Common {
   /** Text of the clear row. Default "Clear Selection". */
   clearLabel?: string;
   /** Error look of the `field` trigger. */
-  error?: boolean;
+  error?: boolean | string;
   /** Visual form: `field` (48 px form field) · `pill` (search bar) · `chip` (small bulk-bar select) · `sort` ("Sort: Best fit"). */
   variant?: 'field' | 'pill' | 'chip' | 'sort';
   /** Study Abroad icon name in the trigger (pill, chip, field). */
@@ -156,5 +156,5 @@ export function SaSelect(props: SaSelectProps) {
     </div>
   );
   const body = <div className="dd" ref={ref}>{trigger}{menu}</div>;
-  return variant === 'field' ? <div className="sa-root"><SaField label={typeof label === 'string' ? label : undefined} htmlFor={fid} required={required} help={help}>{body}</SaField></div> : <div className="sa-root contents">{body}</div>;
+  return variant === 'field' ? <div className="sa-root"><SaField label={typeof label === 'string' ? label : undefined} htmlFor={fid} required={required} help={help} error={typeof error === 'string' ? error : undefined}>{body}</SaField></div> : <div className="sa-root contents">{body}</div>;
 }

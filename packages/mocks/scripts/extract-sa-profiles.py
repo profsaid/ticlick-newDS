@@ -20,6 +20,8 @@ JS = r"""key=>{const N=['Main Info','Application','Stages','Documents','Resume',
   const c={};for(const n of N){const h=pvSec(n,r,'app');c[n]={t:T(h),r:rowsOf(h)}}
   c.appx=appOf(pvSec('Application',r,'app'));c.stg=stg(pvSec('Stages',r,'app'));
   pxNotes(r);const nx=nextFu(r);
+  /* the side panel links a student to the lead of the same name and program on first open (prototype `leadOf`) */
+  if(!r.leadId){const l=S.leads.find(x=>x.progs?.includes(r.program)&&x.name===r.name);if(l)r.leadId=l.id}
   const lead=pvLeadOf(r),grp=pvGroup().map(x=>({id:x.id,label:x.program}));
   const sum=uaSum(r),L=uaOf(r);
   return {id:r.id,name:r.name,code:r.code,email:r.email,phone:r.phone,assigned:r.assigned||'',partner:r.partner||'',program:r.program,stage:r.stage,city:r.city||'',country:r.country||'',dob:r.dob||'',start:r.start||'',end:r.end||'',dst:(typeof dateSt==='function'?dateSt(r):''),

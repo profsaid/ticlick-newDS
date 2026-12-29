@@ -4,7 +4,6 @@ import { participantCards, type ParticipantCardsData } from '@/components/organi
 import { useCopyToast } from './useCopyToast';
 import { PeekChat } from './PeekChat';
 import { useAssign } from './useAssign';
-import { profileHash } from './profileTab';
 import { useResource, type ResourceKey } from '@crm/data';
 
 /** `sa-profiles__apps` (`SA…`: Applications, Documents) and `sa-profiles__track` (`ST…`: Tracker) — `packages/mocks/scripts/extract-sa-profiles.py`: header fields and card data of every Study Abroad student record. */
@@ -39,7 +38,7 @@ function Panel({ rows, id, ids, onChange, onClose, onReview }: { rows: SaProfile
         leadOf={h.leadOf ?? undefined} programs={h.tags.length ? h.tags : undefined} currentProgramId={shown} onProgramSelect={(t) => { if (rows[t]) setAlt(t === id ? null : t); }}
         position={i + 1} total={ids.length} cards={cards}
         onNav={(d) => { const n = ids[i + d]; if (n) onChange(n); }} onClose={onClose}
-        onOpenFull={() => { window.location.hash = `#profile/${shown}`; }} onOpenCard={(card) => { window.location.hash = profileHash(shown, card); }} onSendMessage={() => setChat((c) => !c)} chatOpen={chat} onCopy={copy.onCopy} />
+        onOpenFull={() => { window.location.hash = `#sa/profile/${shown}`; }} onOpenCard={() => { window.location.hash = `#sa/profile/${shown}`; }} onSendMessage={() => setChat((c) => !c)} chatOpen={chat} onCopy={copy.onCopy} />
       {chat ? <PeekChat id={shown} name={h.name} assigned={h.assigned || undefined} onClose={() => setChat(false)} /> : null}
       {asg.toast}
       {copy.toast}

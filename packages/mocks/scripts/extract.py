@@ -9,7 +9,7 @@ root = repo / "packages/ds"  # the offline prototype copy lives in packages/ds/s
 import os
 out = pathlib.Path(os.environ.get("OUT") or repo / "packages/mocks/data")
 ROUTES = ("reminders:All|reminders all-placements host-companies tasks universities announcements system-users:Staff system-users:Partners system-users:Roles "
-          "tracker:Completed tracker:Exited tracker:Archived dashboard:Employee accounting:Invoices accounting:Payments accounting:Products sa/accounting:Invoices sa/accounting:Payments commissions applications all-participants placements tracker documents sa/programs programs sa/applications sa/school-applications sa/documents sa/tracker sa/schools sa/majors").split()
+          "tracker:Completed tracker:Exited tracker:Archived dashboard:Employee accounting:Invoices accounting:Payments accounting:Products sa/accounting:Invoices sa/accounting:Payments commissions applications all-participants placements tracker documents sa/programs programs sa/applications sa/school-applications sa/documents sa/tracker").split()
 JS = r"""
 (opts)=>{
 const T=s=>(s||'').replace(/\s+/g,' ').trim();

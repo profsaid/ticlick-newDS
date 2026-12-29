@@ -40,3 +40,7 @@ body:has(aside.pv-drawer[data-v1]) .overlay:not(.\!justify-end):not([style*="rel
 .sp-act>button.btn,.sp-act>span.flex-1>button.btn{height:40px}
 /* Review Application is full screen: popups and drawers open above it (prototype `body.rv-open`) */
 body.rv-open .overlay{z-index:91}
+
+/* Table pages: the stat cells of one `statCards` card are separate 12px cards (prototype `.tbl-page>.card.grid`). */
+.tbl-page>.np-top>.card.grid{gap:12px;border:0 !important;border-radius:0 !important;box-shadow:none !important}
+.tbl-page>.np-top>.card.grid>div{padding:14px 20px;border:1px solid var(--c-primary-200) !important;border-radius:12px}

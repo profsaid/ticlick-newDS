@@ -91,7 +91,6 @@ export function ProgramCard({
         <div className="col g2">
           <span className="l">Application Fees</span>
           <span className="v">{p.appFee ? money(p.appFee, p.currency) + ' fees' : 'No fee'}</span>
-          {p.scholarship && <span className="x">Scholarship available</span>}
         </div>
       </div>
       {children}

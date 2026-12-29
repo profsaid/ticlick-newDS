@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import { clsx } from 'clsx';
-import { IconButton } from '@/components/atoms/IconButton';
 import { Tag } from '@/components/atoms/Tag';
 import { SaFlag } from '../_shared/SaFlag';
 import { SaIcon } from '../_shared/SaIcon';
@@ -41,7 +40,7 @@ export function SchoolHero({ school: sch, onReport, children }: SchoolHeroProps)
               {sch.recognised && <Tag tone="green-dark" size="xs" className="!text-xs !px-2">✓ Recognised in Egypt</Tag>}
             </div>
           </div>
-          <IconButton icon="v:info" aria-label="Report incorrect info" className="repbtn" onClick={onReport} />
+          <button type="button" aria-label="Report incorrect info" className="repbtn w-12 h-12 inline-flex items-center justify-center rounded-xl border border-primary-200" onClick={onReport}><SaIcon name="outline/danger" size={24} /></button>
         </div>
       </div>
       {children}

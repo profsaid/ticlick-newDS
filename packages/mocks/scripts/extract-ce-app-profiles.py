@@ -14,10 +14,13 @@ JS = r"""p=>{const N=['Main Info','Application','Stages','Documents','Resume','P
  return S.T.ceApps.filter(r=>r.program===p).map(r=>{
   const c={};for(const n of N){const h=pvSec(n,r,'app');c[n]={t:T(h),r:rowsOf(h)}}
   pxNotes(r);const nx=nextFu(r);
-  return {id:r.id,name:r.name,code:r.code,email:r.email,phone:r.phone,assigned:r.assigned||'',partner:r.partner||'',program:r.program,stage:r.stage,city:r.city||'',country:r.country||'',gender:r.gender||'',eng:r.eng||'',
+  const v=plView(r),pv={state:v.state,assigned:v.assigned||[],rej:v.rej||[],items:(v.items||[]).map(plFull)};
+  const steps=!!r.steps;
+  const rv={gender:r.gender||'',nat:r.nat||'',eng:r.eng||'',start:r.start||'',end:r.end||'',appSt:appStOf(r)};
+  return {rv,id:r.id,name:r.name,code:r.code,email:r.email,phone:r.phone,assigned:r.assigned||'',partner:r.partner||'',program:r.program,stage:r.stage,city:r.city||'',country:r.country||'',gender:r.gender||'',eng:r.eng||'',
    dob:r.dob||'',start:r.start||'',end:r.end||'',dst:(typeof dateSt==='function'?dateSt(r):''),
    notes:r.notes.map(n=>({t:n.t,by:n.by,at:n.at,role:n.role||undefined,sys:n.sys||undefined,fu:n.fu?{date:n.fu.date,channel:n.fu.ch,state:fuStat(n.fu)}:undefined})),
-   next:nx?{date:nx.fu.date,channel:nx.fu.ch,state:fuStat(nx.fu)}:null, c}})}"""
+   next:nx?{date:nx.fu.date,channel:nx.fu.ch,state:fuStat(nx.fu)}:null, pv,steps, c}})}"""
 
 def ps(card, label, nxt=None):
     """value after a label in the card text (labels are concatenated without spaces)"""
@@ -50,6 +53,8 @@ def build(r):
         dts = re.match(r"(\d{1,2} \w+ \d{4}) – (\d{1,2} \w+ \d{4})", pm.group(5))
         out["placement"] = {"position": pm.group(1), "company": pm.group(2), "location": ", ".join(x for x in (r["city"], r["country"]) if x) or pm.group(3), "state": pm.group(4), "applied": int(pm.group(7)), "interested": int(pm.group(8)), "assigned": int(pm.group(6)),
                             **({"start": dts.group(1), "end": dts.group(2), "datesState": r["dst"] or "Approved"} if dts else {})}
+    out["pv"] = r["pv"]
+    if "placement" in out: out["placement"]["state"] = r["pv"]["state"]
     ap = c["Appointments"]["t"]; apm = re.match(r"(\d+)(\w{3})(.+?)(\d{1,2}:\d{2} [AP]M · .+?)(Upcoming|Past|Cancelled|Done|Rescheduled)Upcoming (\d+)Past (\d+)", ap)
     if apm: out["appointments"] = {"upcoming": int(apm.group(6)), "past": int(apm.group(7)), "next": {"day": apm.group(1), "month": apm.group(2), "title": apm.group(3).strip(), "when": apm.group(4).strip(), "status": apm.group(5)}}
     else:
@@ -73,7 +78,7 @@ with sync_playwright() as p:
     for prog in pg.evaluate("()=>EXP"):
         rows = pg.evaluate(JS, prog); res = {}
         for r in rows:
-            res[r["id"]] = {"h": {k: r[k] for k in ("name", "code", "email", "phone", "assigned", "partner", "program", "stage")}, "c": build(r)}
+            res[r["id"]] = {"rv": r["rv"], "h": {k: r[k] for k in ("name", "code", "email", "phone", "assigned", "partner", "program", "stage")}, "c": build(r)}
         f = repo / f"packages/mocks/data/ce-app-profiles__{slug(prog)}.json"
         f.write_text(json.dumps({"program": prog, "rows": res}, separators=(",", ":"), ensure_ascii=False))
         bad = [i for i, v in res.items() if v["c"]["payments"].get("raw")]

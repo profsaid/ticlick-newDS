@@ -27,6 +27,8 @@ import { EMPTY_VISA, useVisaRecords } from '@crm/shared/visa/store';
 import { visaCommand } from '@crm/shared/visa/VisaHost';
 import { Toast } from '@/components/molecules/Toast';
 import { editPax, restorePax, usePaxEdits, DD_FIELDS } from '@crm/shared/status/paxEdits';
+import { usePlEdits } from '@crm/shared/placements/status';
+import { PlacementStatusCell } from '@crm/shared/placements/PlacementStatusCell';
 import { ScheduleAppointmentDrawer } from '@/components/organisms/ScheduleAppointmentDrawer';
 import { useQueryClient } from '@tanstack/react-query';
 import { resourceKey } from '@crm/data';
@@ -51,17 +53,17 @@ const fmtD = (v: string) => { if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return v; cons
 export interface LeadLink { programs: string[]; onLead: () => void; onProgram: (program: string) => void }
 
 /** The participant side panel (`pvHtml`, kind `pax`) of a Cultural Exchange record: header, the twelve cards, the status menu (Complete / Exit / Move back / Archive, with Undo), Previous / Next over `ids`, Close. */
-export function ParticipantPeek({ program, id, ids, onChange, onClose, as, lead, focusVisa, focusPayments }: {
-  /** Scroll to the Visa Info card and ring it (opened from a Visa status cell). */ focusVisa?: number; /** Same for the Payments card (opened from an Invoice cell). */ focusPayments?: number; program: string; id: string; ids: string[]; onChange: (id: string) => void; onClose: () => void; /** A lead enrolled in this program with no participant record yet: shown on a copy of a record (prototype `leadPaxEnsure`). */ as?: { name: string; email: string; phone: string; stage: string }; lead?: LeadLink }) {
+export function ParticipantPeek({ program, id, ids, onChange, onClose, as, lead, focusVisa, focusPayments, focusPlacements }: {
+  /** Scroll to the Visa Info card and ring it (opened from a Visa status cell). */ focusVisa?: number; /** Same for the Payments card (opened from an Invoice cell). */ focusPayments?: number; /** Same for the Placements card (opened from an approved Placement status). */ focusPlacements?: number; program: string; id: string; ids: string[]; onChange: (id: string) => void; onClose: () => void; /** A lead enrolled in this program with no participant record yet: shown on a copy of a record (prototype `leadPaxEnsure`). */ as?: { name: string; email: string; phone: string; stage: string }; lead?: LeadLink }) {
   const file = useResource(`ce-profiles__${slugOf(program)}` as ResourceKey);
   const base = (file.data as unknown as ProfilesFile | undefined)?.rows[id];
   const rec = base && as ? ({ ...base, h: { ...base.h, ...as, program } as Rec['h'], c: Object.fromEntries(Object.entries(base.c).map(([k, v]) => [k, k === 'name' ? as.name : k === 'email' ? as.email : k === 'phone' ? as.phone : v])) as Rec['c'] }) : base;
   if (!rec) return null;
   /* keyed by id: the panel of each record starts from its saved status while it walks Previous / Next */
-  return <Panel key={id} rec={rec} id={id} ids={ids} onChange={onChange} onClose={onClose} link={lead} focusVisa={focusVisa} focusPayments={focusPayments} ledger={!as} />;
+  return <Panel key={id} rec={rec} id={id} ids={ids} onChange={onChange} onClose={onClose} link={lead} focusVisa={focusVisa} focusPayments={focusPayments} focusPlacements={focusPlacements} ledger={!as} />;
 }
 
-function Panel({ rec, id, ids, onChange, onClose, link, focusVisa, focusPayments, ledger }: { rec: Rec; id: string; ids: string[]; onChange: (id: string) => void; onClose: () => void; link?: LeadLink; focusVisa?: number; focusPayments?: number; /** The record's own invoices (not for a lead shown on a copy of a record). */ ledger: boolean }) {
+function Panel({ rec, id, ids, onChange, onClose, link, focusVisa, focusPayments, focusPlacements, ledger }: { rec: Rec; id: string; ids: string[]; onChange: (id: string) => void; onClose: () => void; link?: LeadLink; focusVisa?: number; focusPayments?: number; focusPlacements?: number; /** The record's own invoices (not for a lead shown on a copy of a record). */ ledger: boolean }) {
   const h = rec.h;
   const { ready } = useLedger();
   const invoiced = ledger && ready && ceOn(id);
@@ -79,10 +81,27 @@ function Panel({ rec, id, ids, onChange, onClose, link, focusVisa, focusPayments
   const lpEarly = useResource('lead-profiles' as ResourceKey);
   const lpEarlyId = Object.entries((lpEarly.data as unknown as LeadProfiles | undefined)?.rows ?? {}).find(([k, v]) => k.startsWith('L') && v.h.email === h.email)?.[0];
   const leadNameEarly = useLeadName(lpEarlyId) /* the lead was renamed in this session: its participant record follows (prototype `setName`) */;
-  const cards = useMemo(() => participantCards({ ...rec.c, name: leadNameEarly ?? h.name, screening: ed?.screen !== undefined ? { ...(rec.c.screening ?? {}), date: fmtD(String(ed.screen)) } as typeof rec.c.screening : rec.c.screening, application: rec.c.application && app.status ? { ...rec.c.application, status: app.status } : rec.c.application, dob: (ed?.dob ?? (rec.c as { dob?: string }).dob) as string, notes: fu.notes, gender: ed?.gender ?? rec.c.gender, english: ed?.english ?? rec.c.english }, { onCopy: copy.onCopy, onAppStatus: app.onAppStatus, appStatusTip: app.tip, onOpenField: (f, el) => { if (f === 'gender' || f === 'eng') setDd({ f, el }); else if (f === 'age') setAgeEl(el); else if (f === 'screen') setScrEl(el); } }), [rec, ed, fu.notes, app.status, leadNameEarly]); // eslint-disable-line react-hooks/exhaustive-deps
+  const plEdit = usePlEdits(h.program)[id]?.e;
+  const pv = plEdit?.pv ?? rec.c.pv;
+  const cards = useMemo(() => participantCards({ ...rec.c, pv, name: leadNameEarly ?? h.name, screening: ed?.screen !== undefined ? { ...(rec.c.screening ?? {}), date: fmtD(String(ed.screen)) } as typeof rec.c.screening : rec.c.screening, application: rec.c.application && app.status ? { ...rec.c.application, status: app.status } : rec.c.application, dob: (ed?.dob ?? (rec.c as { dob?: string }).dob) as string, notes: fu.notes, gender: ed?.gender ?? rec.c.gender, english: ed?.english ?? rec.c.english }, { placementCell: rec.c.pv ? <PlacementStatusCell program={h.program} id={id} name={h.name} base={rec.c.pv} /> : undefined, onCopy: copy.onCopy, onAppStatus: app.onAppStatus, appStatusTip: app.tip, onOpenField: (f, el) => { if (f === 'gender' || f === 'eng') setDd({ f, el }); else if (f === 'age') setAgeEl(el); else if (f === 'screen') setScrEl(el); } }), [rec, ed, fu.notes, app.status, leadNameEarly, pv]); // eslint-disable-line react-hooks/exhaustive-deps
   const visa = useVisaRecords(rec.h.program)?.[id] ?? (rec as { visa?: VisaRecord }).visa ?? EMPTY_VISA;
   const withVisaCard = cards.map((c) => (c.name === 'Visa Info' ? { ...c, body: <VisaSection record={visa} onUnlock={() => visaCommand(rec.h.program, id, 'unlock')} onAction={() => visaCommand(rec.h.program, id, 'next')}
     onEdit={(v) => visaCommand(rec.h.program, id, { edit: v })} onDelete={(v) => visaCommand(rec.h.program, id, { delete: v })} onAddNote={() => visaCommand(rec.h.program, id, 'note')} /> } : c.name === 'Payments' && invoiced ? { ...c, body: <InvoiceLog invoices={ledgerOf(id)!.inv} onInvoiceMenu={(i, el) => openInvoiceMenu(id, i.no, el)} onPaymentMenu={(p, el) => openPaymentMenu(id, p.no, el)} onAddPayment={(i) => openAddPayment(id, i.no)} /> } : c));
+  useEffect(() => {
+    if (!focusPlacements) return undefined;
+    let n = 0, t = 0, off = 0;
+    let ringed: HTMLElement | null = null;
+    const go = () => {
+      const c = document.querySelector<HTMLElement>('[data-card="Placements"]');
+      if (!c) { if (n++ < 20) t = window.setTimeout(go, 60); return; }
+      c.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      ringed = c;
+      c.classList.add('ring-2', 'ring-primary-300');
+      off = window.setTimeout(() => c.classList.remove('ring-2', 'ring-primary-300'), 1400);
+    };
+    t = window.setTimeout(go, 120);
+    return () => { clearTimeout(t); clearTimeout(off); ringed?.classList.remove('ring-2', 'ring-primary-300'); };
+  }, [focusPlacements]);
   useEffect(() => {
     if (!focusPayments) return undefined;
     let n = 0, t = 0, off = 0;

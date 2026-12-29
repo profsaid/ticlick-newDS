@@ -30,7 +30,7 @@ const NOTE_COUNTS = (n: number) => (n === 0 ? 'No notes' : n === 1 ? '1 note' : 
  * Filter and Group by of a participant table (the prototype's `filterPanel` + `grpList`): the Filter button opens the panel with one field per entry of `spec.filters`
  * (choice values from the column's cells), the Group by button the menu of `spec.groups`. The values live in `filters` / `groupBy`, which the DataTable applies.
  */
-export function useTableControls(fixture: TableFixture | undefined, spec: ControlsSpec) {
+export function useTableControls(fixture: TableFixture | undefined, spec: ControlsSpec, /** Saved views of a table that is not the page's (a table in a drawer). */ viewsKey?: string) {
   const [filters, setFilters] = useState<TableFilters>({});
   const [groupBy, setGroupBy] = useState<string | null>(null);
 
@@ -78,12 +78,12 @@ export function useTableControls(fixture: TableFixture | undefined, spec: Contro
     });
   }, [spec, filters, fixture]); // eslint-disable-line react-hooks/exhaustive-deps
   const groups = useMemo(() => spec.groups.filter((g) => !!g.key || index(g.col) >= 0).map((g) => ({ label: g.label, key: g.key ?? keyOf(g.col) ?? '' })), [fixture, spec]); // eslint-disable-line react-hooks/exhaustive-deps
-  const core = useControlsCore(fields, groups, { filters, setFilters, groupBy, setGroupBy });
+  const core = useControlsCore(fields, groups, { filters, setFilters, groupBy, setGroupBy, viewsKey });
   return { ...core, tableProps: { ...core.tableProps, rowFilter } };
 }
 
 /** The state, panel and menu shared by every table: `fields` for the Filter panel, `groups` (label + column key) for the Group by menu. */
-export function useControlsCore(fields: FilterField[], groups: { label: string; key: string }[], state: { filters: TableFilters; setFilters: (f: TableFilters) => void; groupBy: string | null; setGroupBy: (g: string | null) => void }) {
+export function useControlsCore(fields: FilterField[], groups: { label: string; key: string }[], state: { filters: TableFilters; setFilters: (f: TableFilters) => void; groupBy: string | null; setGroupBy: (g: string | null) => void; viewsKey?: string }) {
   const { filters, setFilters, groupBy, setGroupBy } = state;
   const [panel, setPanel] = useState<{ anchor: HTMLElement; expanded: boolean } | null>(null);
   const [menu, setMenu] = useState<HTMLElement | null>(null);
@@ -92,7 +92,7 @@ export function useControlsCore(fields: FilterField[], groups: { label: string; 
   const svLast = useRef<HTMLElement | null>(null);
   /** The Edit view drawer: a draft of the view (name, privacy, default, filters) until Save. */
   const [edit, setEdit] = useState<{ id: string; name: string; privacy: ViewPrivacy; isDefault: boolean; filters: TableFilters; error: string; privacyOpen: boolean; askDiscard: boolean } | null>(null);
-  const table = tableKey();
+  const table = state.viewsKey ?? tableKey();
   const { views, currentId } = useSavedViews(table);
   /* Leads: the lead sources as system views (prototype `SRC`: Website, Social Media, Booths); picking one filters the Source column */
   const sysViews = table === 'leads' ? [{ label: 'Website', value: 'Website' }, { label: 'Social Media', value: 'Social Media' }, { label: 'Booths', value: 'Booths' }] : undefined;

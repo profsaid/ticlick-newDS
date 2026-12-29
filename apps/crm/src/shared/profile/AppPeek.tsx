@@ -9,6 +9,8 @@ import { useAssign } from './useAssign';
 import { profileHash } from './profileTab';
 import { useResource, type ResourceKey } from '@crm/data';
 import { slugOf } from '@crm/shared/status/paxStatus';
+import { usePlEdits } from '@crm/shared/placements/status';
+import { PlacementStatusCell } from '@crm/shared/placements/PlacementStatusCell';
 
 /** `ce-app-profiles__<program>` (`packages/mocks/scripts/extract-ce-app-profiles.py`): header fields and card data of every application row (`CA…`) of a Cultural Exchange program. */
 interface AppProfilesFile {
@@ -32,7 +34,8 @@ function Panel({ rec, id, ids, onChange, onClose }: { rec: Rec; id: string; ids:
   const asg = useAssign('app', id, h.assigned || null);
   const fu = useFollowUpDone(id, rec.c.notes);
   const app = useAppStatusMenu(h.program, id, rec.c.application?.status, h.name, h.partner);
-  const cards = useMemo(() => participantCards({ ...rec.c, notes: fu.notes, application: rec.c.application && app.status ? { ...rec.c.application, status: app.status } : rec.c.application }, { onCopy: copy.onCopy, onAppStatus: app.onAppStatus, appStatusTip: app.tip }), [rec, fu.notes, app.status, app.tip]); // eslint-disable-line react-hooks/exhaustive-deps
+  const plEdit = usePlEdits(h.program)[id]?.e;
+  const cards = useMemo(() => participantCards({ ...rec.c, pv: plEdit?.pv ?? rec.c.pv, notes: fu.notes, application: rec.c.application && app.status ? { ...rec.c.application, status: app.status } : rec.c.application }, { placementCell: rec.c.pv ? <PlacementStatusCell program={h.program} id={id} name={h.name} base={rec.c.pv} /> : undefined, onCopy: copy.onCopy, onAppStatus: app.onAppStatus, appStatusTip: app.tip }), [rec, fu.notes, app.status, app.tip, plEdit]); // eslint-disable-line react-hooks/exhaustive-deps
   const i = Math.max(0, ids.indexOf(id));
   return (
     <>

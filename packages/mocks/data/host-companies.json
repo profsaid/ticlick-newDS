@@ -45,6 +45,20 @@
 "ico": "call"
 },
 {
+"label": "Address Line 1",
+"w": 203,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Address Line 2",
+"w": 203,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
 "label": "City",
 "w": 170,
 "sort": true,
@@ -61,6 +75,20 @@
 {
 "label": "Country",
 "w": 170,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Postal Code",
+"w": 180,
+"sort": true,
+"dot": "",
+"ico": "note-text"
+},
+{
+"label": "Description",
+"w": 180,
 "sort": true,
 "dot": "",
 "ico": "note-text"
@@ -110,6 +138,14 @@
 "t": "—"
 },
 {
+"k": "dash",
+"t": "—"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
 "k": "txt",
 "t": "Sandusky",
 "cls": "cell"
@@ -123,6 +159,14 @@
 "k": "txt",
 "t": "United States",
 "cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "dash",
+"t": "—"
 },
 {
 "k": "acts",
@@ -173,6 +217,14 @@
 "t": "—"
 },
 {
+"k": "dash",
+"t": "—"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
 "k": "txt",
 "t": "Jackson",
 "cls": "cell"
@@ -186,6 +238,14 @@
 "k": "txt",
 "t": "United States",
 "cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "dash",
+"t": "—"
 },
 {
 "k": "acts",
@@ -236,6 +296,14 @@
 "t": "—"
 },
 {
+"k": "dash",
+"t": "—"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
 "k": "txt",
 "t": "Orlando",
 "cls": "cell"
@@ -249,6 +317,14 @@
 "k": "txt",
 "t": "United States",
 "cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "dash",
+"t": "—"
 },
 {
 "k": "acts",
@@ -299,6 +375,14 @@
 "t": "—"
 },
 {
+"k": "dash",
+"t": "—"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
 "k": "txt",
 "t": "Lake Placid",
 "cls": "cell"
@@ -312,6 +396,14 @@
 "k": "txt",
 "t": "United States",
 "cls": "cell"
+},
+{
+"k": "dash",
+"t": "—"
+},
+{
+"k": "dash",
+"t": "—"
 },
 {
 "k": "acts",

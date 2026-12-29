@@ -129,11 +129,11 @@
 "ico": "tc-flight-info"
 },
 {
-"label": "Placement",
+"label": "Placement status",
 "w": 260,
 "sort": false,
 "dot": "",
-"ico": "tc-placement"
+"ico": "status"
 },
 {
 "label": "Last update",
@@ -307,9 +307,29 @@
 },
 {
 "k": "pl",
-"t": "Approved",
-"tip": "",
-"cls": "pill !h-7 bg-green-100 text-green-700 cursor-default"
+"t": "Cedar Point",
+"tip": "Open the placement in the profile",
+"cls": "inline-flex items-center gap-1.5 max-w-full min-w-0 rounded-md text-sm font-medium text-green-700 hover:underline focus-visible:ring-2 focus-visible:ring-primary-300",
+"pv": {
+"state": "Approved",
+"assigned": [],
+"rej": [],
+"items": [
+{
+"id": "PLC1",
+"pos": "Food & Beverage Associate",
+"host": "Cedar Point",
+"city": "Sandusky",
+"state": "Ohio",
+"country": "USA",
+"wage": "$15.50 / hour",
+"rent": "$120 / week",
+"start": "01 Jun 2027",
+"end": "30 Sep 2027",
+"st": "Approved"
+}
+]
+}
 },
 {
 "k": "two",
@@ -482,9 +502,29 @@
 },
 {
 "k": "pl",
-"t": "Approved",
-"tip": "",
-"cls": "pill !h-7 bg-green-100 text-green-700 cursor-default"
+"t": "Hyatt Resort",
+"tip": "Open the placement in the profile",
+"cls": "inline-flex items-center gap-1.5 max-w-full min-w-0 rounded-md text-sm font-medium text-green-700 hover:underline focus-visible:ring-2 focus-visible:ring-primary-300",
+"pv": {
+"state": "Approved",
+"assigned": [],
+"rej": [],
+"items": [
+{
+"id": "PLC3",
+"pos": "Housekeeping",
+"host": "Hyatt Resort",
+"city": "Orlando",
+"state": "Florida",
+"country": "USA",
+"wage": "$14 / hour",
+"rent": "$135 / week",
+"start": "01 Jun 2027",
+"end": "15 Sep 2027",
+"st": "Approved"
+}
+]
+}
 },
 {
 "k": "two",
@@ -659,8 +699,14 @@
 {
 "k": "pl",
 "t": "Unassigned",
-"tip": "No placements assigned yet",
-"cls": "pill !h-7 gap-1 bg-grey-100 text-grey-700 pl-pill"
+"tip": "Assign placements",
+"cls": "pill !h-7 gap-1 bg-grey-100 text-grey-700 pl-pill",
+"pv": {
+"state": "Unassigned",
+"assigned": [],
+"rej": [],
+"items": []
+}
 },
 {
 "k": "two",
@@ -834,9 +880,29 @@
 },
 {
 "k": "pl",
-"t": "Approved",
-"tip": "",
-"cls": "pill !h-7 bg-green-100 text-green-700 cursor-default"
+"t": "Cedar Point",
+"tip": "Open the placement in the profile",
+"cls": "inline-flex items-center gap-1.5 max-w-full min-w-0 rounded-md text-sm font-medium text-green-700 hover:underline focus-visible:ring-2 focus-visible:ring-primary-300",
+"pv": {
+"state": "Approved",
+"assigned": [],
+"rej": [],
+"items": [
+{
+"id": "PLC1",
+"pos": "Food & Beverage Associate",
+"host": "Cedar Point",
+"city": "Sandusky",
+"state": "Ohio",
+"country": "USA",
+"wage": "$15.50 / hour",
+"rent": "$120 / week",
+"start": "01 Jun 2027",
+"end": "30 Sep 2027",
+"st": "Approved"
+}
+]
+}
 },
 {
 "k": "two",
@@ -1011,8 +1077,14 @@
 {
 "k": "pl",
 "t": "Unassigned",
-"tip": "No placements assigned yet",
-"cls": "pill !h-7 gap-1 bg-grey-100 text-grey-700 pl-pill"
+"tip": "Assign placements",
+"cls": "pill !h-7 gap-1 bg-grey-100 text-grey-700 pl-pill",
+"pv": {
+"state": "Unassigned",
+"assigned": [],
+"rej": [],
+"items": []
+}
 },
 {
 "k": "two",
@@ -1185,9 +1257,29 @@
 },
 {
 "k": "pl",
-"t": "Approved",
-"tip": "",
-"cls": "pill !h-7 bg-green-100 text-green-700 cursor-default"
+"t": "Hyatt Resort",
+"tip": "Open the placement in the profile",
+"cls": "inline-flex items-center gap-1.5 max-w-full min-w-0 rounded-md text-sm font-medium text-green-700 hover:underline focus-visible:ring-2 focus-visible:ring-primary-300",
+"pv": {
+"state": "Approved",
+"assigned": [],
+"rej": [],
+"items": [
+{
+"id": "PLC3",
+"pos": "Housekeeping",
+"host": "Hyatt Resort",
+"city": "Orlando",
+"state": "Florida",
+"country": "USA",
+"wage": "$14 / hour",
+"rent": "$135 / week",
+"start": "01 Jun 2027",
+"end": "15 Sep 2027",
+"st": "Approved"
+}
+]
+}
 },
 {
 "k": "two",

@@ -14,11 +14,15 @@ JS = r"""p=>{const N=['Main Info','Application','Stages','Documents','Resume','P
  return S.T.ceTrack.filter(r=>r.program===p).map(r=>{
   const c={};for(const n of N){const h=pvSec(n,r,'pax');c[n]={t:T(h),r:rowsOf(h)}}
   pxNotes(r);const nx=nextFu(r);
-  return {id:r.id,name:r.name,code:r.code,email:r.email,phone:r.phone,assigned:r.assigned||'',partner:r.partner||'',program:r.program,stage:r.stage,pstat:pstOf(r),exit:r.exit||null,arch:!!r.arch,wreq:r.wreq||null,done:r.done||null,
+  const v=plView(r),pv={state:v.state,assigned:v.assigned||[],rej:v.rej||[],items:(v.items||[]).map(plFull)};
+  // the card as it reads before an approval (29 Dec: an approved placement draws its own facts, which the app builds from `pv`)
+  const keep=r.plx;r.plx={state:'Unassigned'};const plBase=T(pvSec('Placements',r,'pax'));r.plx=keep;
+  const rv={gender:r.gender||'',nat:r.nat||'',eng:r.eng||'',start:r.start||'',end:r.end||'',appSt:appStOf(r)};
+  return {rv,id:r.id,name:r.name,code:r.code,email:r.email,phone:r.phone,assigned:r.assigned||'',partner:r.partner||'',program:r.program,stage:r.stage,pstat:pstOf(r),exit:r.exit||null,arch:!!r.arch,wreq:r.wreq||null,done:r.done||null,
    dob:r.dob||'',start:r.start||'',end:r.end||'',eng:r.eng||'',gender:r.gender||'',dst:(typeof dateSt==='function'?dateSt(r):''),
    notes:r.notes.map(n=>({t:n.t,by:n.by,at:n.at,role:n.role||undefined,sys:n.sys||undefined,fu:n.fu?{date:n.fu.date,channel:n.fu.ch,state:fuStat(n.fu)}:undefined})),
    next:nx?{date:nx.fu.date,channel:nx.fu.ch,state:fuStat(nx.fu)}:null,
-   visa:{open:!!r.visaOpen,on:r.visaOn||'',vints:r.vints||[],notes:r.vnotes||[]}, c}})}"""
+   visa:{open:!!r.visaOpen,on:r.visaOn||'',vints:r.vints||[],notes:r.vnotes||[]}, pv,plBase, c}})}"""
 
 def ps(card, label, nxt=None):
     """value after a label in the card text (labels are concatenated without spaces)"""
@@ -45,11 +49,12 @@ def build(r):
     if oth: out["documents"]["other"] = {"count": int(oth.group(1)), "names": oth.group(2).strip()}
     rs = c["Resume"]["t"]; rm = re.match(r"Last updated(.+?)Sections(\d+) / (\d+) filled(.*)$", rs)
     if rm: out["resume"] = {"updated": rm.group(1).strip(), "filled": int(rm.group(2)), "total": int(rm.group(3)), "sections": rm.group(4).strip()}
-    pl = c["Placements"]["t"]; pm = re.match(r"Position(.+?)Company(.+?)Location(.+?)Status(.+?)Program dates(.+?)Assigned (\d+)Applied (\d+)Interested (\d+)", pl)
+    pl = r["plBase"]; pm = re.match(r"Position(.+?)Company(.+?)Location(.+?)Status(.+?)Program dates(.+?)Assigned (\d+)Applied (\d+)Interested (\d+)", pl)
     if pm:
         dts = re.match(r"(\d{1,2} \w+ \d{4}) – (\d{1,2} \w+ \d{4})", pm.group(5))
         out["placement"] = {"position": pm.group(1), "company": pm.group(2), "location": pm.group(3), "state": pm.group(4), "applied": int(pm.group(7)), "interested": int(pm.group(8)), "assigned": int(pm.group(6)),
                             **({"start": dts.group(1), "end": dts.group(2), "datesState": r["dst"] or "Approved"} if dts else {})}
+    out["pv"] = r["pv"]
     ap = c["Appointments"]["t"]; apm = re.match(r"(\d+)(\w{3})(.+?)(\d{1,2}:\d{2} [AP]M · .+?)(Upcoming|Past|Cancelled|Done|Rescheduled)Upcoming (\d+)Past (\d+)", ap)
     if apm: out["appointments"] = {"upcoming": int(apm.group(6)), "past": int(apm.group(7)), "next": {"day": apm.group(1), "month": apm.group(2), "title": apm.group(3).strip(), "when": apm.group(4).strip(), "status": apm.group(5)}}
     else:
@@ -73,7 +78,7 @@ with sync_playwright() as p:
     for prog in pg.evaluate("()=>EXP"):
         rows = pg.evaluate(JS, prog); res = {}
         for r in rows:
-            res[r["id"]] = {"h": {k: r[k] for k in ("name", "code", "email", "phone", "assigned", "partner", "program", "stage", "pstat", "exit", "arch", "wreq", "done", "eng", "gender", "start", "end")}, "visa": r["visa"], "c": build(r)}
+            res[r["id"]] = {"rv": r["rv"], "h": {k: r[k] for k in ("name", "code", "email", "phone", "assigned", "partner", "program", "stage", "pstat", "exit", "arch", "wreq", "done", "eng", "gender", "start", "end")}, "visa": r["visa"], "c": build(r)}
         f = repo / f"packages/mocks/data/ce-profiles__{slug(prog)}.json"
         f.write_text(json.dumps({"program": prog, "rows": res}, separators=(",", ":"), ensure_ascii=False))
         bad = [i for i, v in res.items() if v["c"]["payments"].get("raw")]

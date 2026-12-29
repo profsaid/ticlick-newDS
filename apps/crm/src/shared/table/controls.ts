@@ -99,16 +99,16 @@ export const CONTROLS: Record<'applications' | 'all-participants' | 'placements'
   },
   placements: {
     filters: [
-      { label: 'Assignee', col: 'Assigned to' }, { label: 'Stage', col: 'Stage' }, { label: 'Placement Status', col: 'Status' }, { label: 'Gender', col: 'Gender', values: ['Male', 'Female'] }, { label: 'English Level', col: 'English Level' },
-      { label: 'Visa Status', col: 'Visa status' }, { label: 'Labels', col: 'Labels' }, { label: 'Sponsor', col: 'Sponsor' }, { label: 'Host Company', col: 'Host company' }, { label: 'Partners', col: 'Partner' },
-      { label: 'Participants Start Date', col: 'Start date', type: 'dq' }, { label: 'Participants End Date', col: 'End date', type: 'dq' }, { label: 'Host company', col: 'Host company', force: true }, ...FLIGHTS, ...NOTE_FIELDS,
+      { label: 'Assignee', col: 'Assigned to' }, { label: 'Stage', col: 'Stage' }, { label: 'Placement Status', col: 'Placement status' }, { label: 'Gender', col: 'Gender', values: ['Male', 'Female'] }, { label: 'English Level', col: 'English Level' },
+      { label: 'Visa Status', col: 'Visa status' }, { label: 'Labels', col: 'Labels' }, { label: 'Sponsor', col: 'Sponsor' }, { label: 'Host Company', col: 'Placement status', x: { type: 'multi', ifColumn: true, values: ['Cedar Point', 'Six Flags', 'Hyatt Resort', 'Camp Pinewood'], get: (_r, cell) => (cell('Placement status') as { pv?: { items?: { host?: string }[] } } | undefined)?.pv?.items?.[0]?.host ?? '' } }, { label: 'Partners', col: 'Partner' },
+      { label: 'Participants Start Date', col: 'Start date', type: 'dq' }, { label: 'Participants End Date', col: 'End date', type: 'dq' }, ...FLIGHTS, ...NOTE_FIELDS,
     ],
-    groups: [{ label: 'Placement status', col: 'Status' }, { label: 'Sponsor', col: 'Sponsor' }, { label: 'Assigned to', col: 'Assigned to' }, { label: 'Visa status', col: 'Visa status' }],
+    groups: [{ label: 'Placement status', col: 'Placement status' }, { label: 'Sponsor', col: 'Sponsor' }, { label: 'Assigned to', col: 'Assigned to' }, { label: 'Visa status', col: 'Visa status' }],
   },
   documents: {
     filters: [
       { label: 'Assignee', col: 'Assigned to' }, DOCS_FIELD, { label: 'Stages', col: 'Stage' },
-      { label: 'Placement Status', col: 'place', x: { type: 'multi', values: PLACE_ST, get: (_r, cell) => cellText(cell('Placement')) } },
+      { label: 'Placement Status', col: 'place', x: { type: 'multi', values: PLACE_ST, get: (_r, cell) => cellText(cell('Placement status')) } },
       { label: 'Payment Status', col: 'pay', x: { type: 'multi', values: PAY_ST, get: (_r, cell) => cellText(cell('Invoice')) } },
       { label: 'Visa Status', col: 'visa', x: { type: 'multi', values: VISA_ST, get: (_r, cell) => cellText(cell('Visa status')) } },
       { label: 'Passport', col: 'Passport' }, { label: 'Photo', col: 'Photo' }, { label: 'CV', col: 'CV' },
@@ -121,14 +121,14 @@ export const CONTROLS: Record<'applications' | 'all-participants' | 'placements'
   },
   tracker: {
     filters: [
-      { label: 'Assignee', col: 'Assigned to' }, { label: 'Stages', col: 'Stage', values: EX_STG }, { label: 'Partner', col: 'Partner' }, { label: 'Sponsor', col: 'Sponsor' }, { label: 'Placement Status', col: 'Placement' },
+      { label: 'Assignee', col: 'Assigned to' }, { label: 'Stages', col: 'Stage', values: EX_STG }, { label: 'Partner', col: 'Partner' }, { label: 'Sponsor', col: 'Sponsor' }, { label: 'Placement Status', col: 'Placement status' },
       { label: 'Label', col: 'Labels' }, { label: 'Invoice', col: 'Invoice' }, { label: 'Visa status', col: 'Visa status', values: VISA_ST }, { label: 'Enrolled date', col: 'Enrolled date', type: 'dq' },
       { label: 'Reached at', col: 'Reached at', type: 'dq' }, LAST_UPD, { label: 'Application form', col: 'Application', force: true }, { label: 'Passport copy', col: 'Passport', force: true }, { label: 'Photo', col: 'Photo', force: true },
       { label: 'Program Start & End Date', col: 'Program Start & End Date', type: 'dq' }, ...FLIGHTS, ...NOTE_FIELDS,
       /* 13 Dec (Saeed): Archived is no tab — it is the last field (prototype `ARCH_SP`). Nothing picked = archived records stay out (`pstArchOk`), applied by the Tracker page. */
       { label: 'Archived', col: 'Archived', x: { type: 'multi', values: ['Archived', 'Not archived'], get: (r) => ((r as { arch?: number }).arch ? 'Archived' : 'Not archived') } },
     ],
-    groups: [{ label: 'Stage', col: 'Stage' }, { label: 'Visa status', col: 'Visa status' }, { label: 'Assigned to', col: 'Assigned to' }, { label: 'Placement', col: 'Placement' }, { label: 'Partner', col: 'Partner' }, { label: 'Sponsor', col: 'Sponsor' }],
+    groups: [{ label: 'Stage', col: 'Stage' }, { label: 'Visa status', col: 'Visa status' }, { label: 'Assigned to', col: 'Assigned to' }, { label: 'Placement status', col: 'Placement status' }, { label: 'Partner', col: 'Partner' }, { label: 'Sponsor', col: 'Sponsor' }],
   },
 };
 

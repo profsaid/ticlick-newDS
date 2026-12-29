@@ -129,11 +129,11 @@
 "ico": "tc-flight-info"
 },
 {
-"label": "Placement",
+"label": "Placement status",
 "w": 260,
 "sort": false,
 "dot": "",
-"ico": "tc-placement"
+"ico": "status"
 },
 {
 "label": "Last update",
@@ -300,9 +300,55 @@
 },
 {
 "k": "pl",
-"t": "Rejected",
-"tip": "All 3 placements were rejected",
-"cls": "pill !h-7 gap-1 bg-red-100 text-red-600 pl-pill"
+"t": "Rejected · 3",
+"tip": "Assign new placements",
+"cls": "pill !h-7 gap-1 bg-red-100 text-red-600 pl-pill",
+"pv": {
+"state": "Rejected",
+"assigned": [],
+"rej": [],
+"items": [
+{
+"id": "PLC3",
+"pos": "Housekeeping",
+"host": "Hyatt Resort",
+"city": "Orlando",
+"state": "Florida",
+"country": "USA",
+"wage": "$14 / hour",
+"rent": "$135 / week",
+"start": "01 Jun 2027",
+"end": "15 Sep 2027",
+"st": "Rejected"
+},
+{
+"id": "PLC4",
+"pos": "Camp Counselor",
+"host": "Camp Pinewood",
+"city": "Lake Placid",
+"state": "New York",
+"country": "USA",
+"wage": "$2,600 / season",
+"rent": "Included",
+"start": "15 Jun 2027",
+"end": "20 Aug 2027",
+"st": "Rejected"
+},
+{
+"id": "PLC1",
+"pos": "Food & Beverage Associate",
+"host": "Cedar Point",
+"city": "Sandusky",
+"state": "Ohio",
+"country": "USA",
+"wage": "$15.50 / hour",
+"rent": "$120 / week",
+"start": "01 Jun 2027",
+"end": "30 Sep 2027",
+"st": "Rejected"
+}
+]
+}
 },
 {
 "k": "two",

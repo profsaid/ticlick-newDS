@@ -71,6 +71,7 @@ export const trackerView = (r: ProgramRecord): string | null => (r.deleted ? nul
 export const inPending = (r: ProgramRecord): boolean => !r.deleted && r.status === 'Active' && !!r.withdrawalRequest;
 
 let ask: ((rec: ProgramRecord, id: StatusActionId) => void) | null = null;
+let finish: ((rec: ProgramRecord) => void) | null = null;
 /** Starts a status change (menu row picked): opens the confirm / exit dialog or saves straight away, then shows the toast with Undo. */
 export const requestStatus = (rec: ProgramRecord, id: StatusActionId) => ask?.(rec, id);
 
@@ -92,7 +93,13 @@ export function PaxStatusHost() {
           open(h ? { ...rec, name: h.name, stage: h.stage, status: h.pstat as ProgramStatus, exit: h.exit, done: h.done ?? null, archived: h.arch, withdrawalRequest: h.wreq } : rec);
         }, () => open(rec));
     };
-    return () => { ask = null; };
+    finish = core.complete;
+    return () => { ask = null; finish = null; };
   });
   return <>{core.ui}</>;
 }
+
+/** The record saved in this session, outside React (the invoice ledger reads it). */
+export const paxRecordNow = (program: string, id: string): ProgramRecord | undefined => changed.get(key(program, id));
+/** "Move to Completed" from the invoice ledger (prototype `askDone`): saves with the "Marked as complete" toast. */
+export const markComplete = (rec: ProgramRecord) => finish?.(rec);

@@ -68,6 +68,8 @@ export interface SideProfileProps {
   exit?: ExitRecord | null;
   /** Participant: archived record (archive mark in the tag). */
   archived?: boolean;
+  /** Participant: drawn right after the status tag (the refund state of an exited student). */
+  statusExtra?: ReactNode;
   /** Participant: a withdrawal request is waiting (amber dot on the Active tag). The request card itself is inside the status menu (`ParticipantStatusMenu`). */
   withdrawalRequested?: boolean;
   /** Participant: the status menu is open (tag `aria-expanded`). */
@@ -148,8 +150,10 @@ export interface SideProfileProps {
  * Send message · Open full profile · Enroll) and the summary cards, each with a count, "Open ›" and an add action when empty.
  * Settings mode: drag the cards or use the arrow keys to reorder, the eye shows or hides them.
  */
+const WithExtra = ({ extra, children }: { extra?: ReactNode; children: ReactNode }) => (extra ? <span className="inline-flex items-center gap-1.5 max-w-full">{children} {extra}</span> : <>{children}</>);
+
 export function SideProfile({
-  kind, name, code, email, phone, assigned, source, school, major, partner, status, statusHidden, schools, schoolsSummary, exit, archived, withdrawalRequested, statusMenuOpen, onOpenStatusMenu, lead, participant, leadOf, programs, currentProgramId, position, total, enrolledPrograms, chatOpen,
+  kind, name, code, email, phone, assigned, source, school, major, partner, status, statusHidden, statusExtra, schools, schoolsSummary, exit, archived, withdrawalRequested, statusMenuOpen, onOpenStatusMenu, lead, participant, leadOf, programs, currentProgramId, position, total, enrolledPrograms, chatOpen,
   cards, order: orderProp, hidden: hiddenProp, setup: setupProp, inlineHeight, onNav, onSetupChange, onOrderChange, onHiddenChange, onOpenFull, onClose, onOpenCard, onSendMessage, onEnroll,
   onProgramSelect, onAssignedChange, onOpenLeadField, onCopy, banner, leadTag, onRename,
 }: SideProfileProps) {
@@ -227,7 +231,7 @@ export function SideProfile({
                 <span className="flex items-center gap-2 min-w-0">
                   {onRename ? <NameEdit name={name} onRename={onRename} /> : <span className="text-base font-semibold text-grey-1000 truncate">{name}</span>}
                   {kind === 'participant' && !statusHidden ? (
-                    <ParticipantStatusTag status={status} program={participant?.program} exit={exit} archived={archived} withdrawalRequested={withdrawalRequested} open={statusMenuOpen} onClick={(e) => onOpenStatusMenu?.(e.currentTarget)} />
+                    <WithExtra extra={statusExtra}><ParticipantStatusTag status={status} program={participant?.program} exit={exit} archived={archived} withdrawalRequested={withdrawalRequested} open={statusMenuOpen} onClick={(e) => onOpenStatusMenu?.(e.currentTarget)} /></WithExtra>
                   ) : null}
                 </span>
                 <CopyText variant="button" value={copyAll} label="Name, phone and email" onCopy={onCopy} />

@@ -29,3 +29,6 @@ body:has(aside.pv-drawer[data-v1]) .overlay:not(.\!justify-end):not([style*="rel
 /* 20 Dec: checkboxes in destructive choices (reject, exit, delete) are red (prototype `.ck.ck-red`; not picked up by gen-tokens) */
 .ck.ck-red:checked,.ck.ck-red:indeterminate,.modal.mdestr .ck:checked,.modal.mdestr .ck:indeterminate,[class*="has-[:checked]:bg-red-50"] .ck:checked{background-color:#E02424;border-color:#E02424}
 .ck.ck-red:focus-visible,.modal.mdestr .ck:focus-visible{outline-color:#E02424}
+
+/* prototype 17 Dec popup icons: the "move" icon tile (injected by a script, gen-tokens does not see it) */
+.pst-mi.is-m { background: var(--c-primary-100); color: var(--c-primary-1000); }

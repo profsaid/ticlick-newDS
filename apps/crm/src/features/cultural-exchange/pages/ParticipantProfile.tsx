@@ -27,6 +27,8 @@ import { APPLICATION_STATUS_ITEMS, applicationStatusLabel, applicationStatusOfLa
 import { DropdownMenu } from '@/components/molecules/DropdownMenu';
 import { ChannelActions, AddLabel, Assignee, InfoGrid, Initials, NextFollowUp, ProgramWithStatus } from '@/components/templates/ProfilePage/parts';
 import { useStatusFlow, type ProgramRecord } from '@crm/shared/status/useStatusFlow';
+import { LedgerPill } from '@/utils/ledgerPill';
+import { ceOn, refundState, useLedger } from '@crm/shared/ledger/store';
 import { useResource, type ResourceKey } from '@crm/data';
 import { programOfPax, useProgram } from '@crm/shared/program/useProgram';
 import { slugOf, usePaxRecord } from '@crm/shared/status/paxStatus';
@@ -60,8 +62,11 @@ const Page = ({ initialTab = 'Application', record = PX0, live }: { initialTab?:
   const nfuText = nfu ? new Date(`${nfu}T00:00`).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : undefined;
   const nfuSave = (v: string, message: string) => { setSmall({ message, undo: nfu }); setNfu(v); setNfuOpen(false); };
   const [menu, setMenu] = useState<{ anchor: HTMLElement; kebab: boolean } | null>(null);
-  const flow = useStatusFlow(record);
+  const flow = useStatusFlow({ ...record, id: live?.id ?? 'PX0' } /* the id links the exit dialog to the record's invoices */);
   const r = flow.record;
+  const ledgerId = live?.id ?? 'PX0';
+  const { ready } = useLedger(r.status === 'Exited');
+  const rf = r.status === 'Exited' && ready && ceOn(ledgerId) ? refundState(ledgerId) : '';
   const statusMenu = menu ? (
     <ParticipantStatusMenu open anchor={menu.anchor} right={menu.kebab} status={r.status} program={r.program} exit={r.exit} done={r.done} archived={r.archived}
       withdrawalRequest={r.withdrawalRequest} onClose={() => setMenu(null)} onSelect={flow.onSelect}
@@ -123,7 +128,7 @@ const Page = ({ initialTab = 'Application', record = PX0, live }: { initialTab?:
           statusBanner: r.withdrawalRequest && r.status === 'Active' ? <WithdrawalBanner at={r.withdrawalRequest.at} why={r.withdrawalRequest.why} onAccept={() => flow.onSelect('wAccept')} onReject={() => flow.onSelect('wReject')} /> : undefined,
           backLabel: 'Back to Applications', onBack: () => { window.location.hash = '#applications'; }, avatar: <Initials text={live ? initialsOf(r.name) : 'OK'} badge />,
           name: <><span>{r.name}</span><span className="text-sm font-normal text-grey-600">{code}</span><button type="button" className="w-4 h-4 text-grey-600 hover:text-primary-1000" aria-label="Copy participant ID" onClick={() => { try { void navigator.clipboard.writeText(code); } catch { /* clipboard blocked */ } showToast('Participant ID copied'); }}><Icon name="vx:copy" size={16} /></button></>,
-          sub: <ProgramWithStatus program={progName ?? r.program} onProgram={() => setProgEl((document.activeElement as HTMLElement | null) ?? null)} status={r.status} exit={r.exit} archived={r.archived} withdrawalRequested={!!r.withdrawalRequest}
+          sub: <ProgramWithStatus extra={rf && rf !== 'No refund' ? <LedgerPill status={rf} /> : undefined} program={progName ?? r.program} onProgram={() => setProgEl((document.activeElement as HTMLElement | null) ?? null)} status={r.status} exit={r.exit} archived={r.archived} withdrawalRequested={!!r.withdrawalRequest}
             open={!!menu && !menu.kebab} onClick={(e) => setMenu(menu ? null : { anchor: e.currentTarget, kebab: false })} />,
           right: <ChannelActions skype onChannel={(c) => showToast(`${c} — not part of this flow`)} lead={<AddLabel onClick={() => showToast('Add label — not part of this flow')} />} moreOpen={!!menu?.kebab} onMore={(a) => setMenu(menu ? null : { anchor: a, kebab: true })} />,
           statusLabel: 'Current Stage', status: stageView ?? r.stage, stages, current: Math.max(0, stages.indexOf(stageView ?? r.stage)), onStage: (i) => setStageView(stages[i]), onStatusClick: () => { const el = document.activeElement as HTMLElement | null; if (el && el !== document.body) setStageMenu(el); },

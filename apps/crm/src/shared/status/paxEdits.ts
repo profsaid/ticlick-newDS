@@ -40,3 +40,6 @@ export function usePaxEdits(program: string): Record<string, PaxEdit> {
 }
 /** Employees an Assigned to picker lists (prototype `cellPick`). */
 export const EMPLOYEES = ['Mohamed Saeed', 'Ahmad Al-Mashaikh', 'Saad Mohamed', 'Aya Alaa', 'Ehab Mutaweaa'];
+
+/** The edits of one participant, outside React. */
+export const paxEditNow = (program: string, id: string): PaxEdit | undefined => edits.get(key(program, id));

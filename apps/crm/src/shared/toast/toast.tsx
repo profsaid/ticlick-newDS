@@ -19,6 +19,8 @@ export function removedToast(message: string, undo?: () => void, o: { undoLabel?
 /** The prototype's `bigToast(message, undo)` without `danger`: the same card with the green tick ("… is now the default account"). */
 export function bigToast(message: string, undo?: () => void, o: { sub?: string; undoLabel?: string } = {}) { big = { id: ++seq, message, sub: o.sub, undo, undoLabel: o.undoLabel, variant: 'success' }; emit(); }
 const closeBig = (id: number) => { if (big?.id === id) { big = null; emit(); } };
+/** The prototype keeps one big toast: a status toast that follows takes its place. */
+export function dismissBigToast() { big = null; emit(); }
 
 /** Mounted once by the app providers. */
 export function ToastHost() {
@@ -43,7 +45,8 @@ export function protoToastClick(e: MouseEvent, opts: { add?: string; duplicate?:
   const lab = (b.getAttribute('aria-label') ?? '').trim();
   const txt = (b.textContent ?? '').trim();
   let msg = '';
-  if (opts.add && txt === opts.add) msg = `${opts.add} — not part of this flow`;
+  if (b.dataset.msg) msg = b.dataset.msg /* the button says its own message (`data-msg`) */;
+  else if (opts.add && txt === opts.add) msg = `${opts.add} — not part of this flow`;
   else if (txt === 'Export') msg = 'Export started';
   else if (b.closest('td')) {
     if (lab === 'eye' || lab === 'View') msg = 'Opened (prototype)';

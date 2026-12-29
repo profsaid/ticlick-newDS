@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { DataTable } from '@/components/organisms/DataTable';
 import { TableToolbar, type TableToolbarProps } from '@/components/organisms/TableToolbar';
 import { Button } from '@/components/atoms/Button';
@@ -23,12 +23,16 @@ export interface FixtureTableProps {
   exportBtn?: boolean;
   /** Overrides for the toolbar. */
   toolbar?: Partial<TableToolbarProps>;
+  /** Rows worked out at run time on top of the resource's columns (Accounting reads the invoice ledger). `undefined` = still loading. Keep it stable between renders. */
+  map?: (fixture: TableFixture) => TableFixture | undefined;
 }
 
 /** The table card of an `npTbl` / `objTbl` list: `TableToolbar` (leads variant) + `DataTable`. */
-export function FixtureTable({ fixture, add, exportBtn, toolbar }: FixtureTableProps) {
+export function FixtureTable({ fixture, add, exportBtn, toolbar, map }: FixtureTableProps) {
   const T = DataTable as unknown as (p: Record<string, unknown>) => JSX.Element;
-  const q = useTableFixture(fixture);
+  const raw = useTableFixture(fixture);
+  const fx = useMemo(() => (map && raw.fixture ? map(raw.fixture) : raw.fixture), [map, raw.fixture]);
+  const q = { ...raw, fixture: fx };
   const spec = typeof fixture === 'string' ? LIST_CONTROLS[fixture] : undefined;
   const ctl = useTableControls(q.fixture, spec ?? NONE);
   const cs = useColumnSettings<FixtureTableRow>(`fx:${typeof fixture === 'string' ? fixture : 'inline'}`, q.fixture ? fixtureColumns(q.fixture) : LOADING_COLUMNS as never);

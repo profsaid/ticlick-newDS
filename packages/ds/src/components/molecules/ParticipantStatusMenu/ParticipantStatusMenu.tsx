@@ -9,7 +9,7 @@ import type { DoneRecord, ExitRecord, ProgramStatus, PstVxName, WithdrawalReques
 import { useDismiss, useExpanded } from '@/components/molecules/Popover/usePlacement';
 
 /** What a menu row / the request card asks for (prototype `data-pk`). */
-export type StatusActionId = 'complete' | 'exit' | 'wAccept' | 'wReject' | 'back' | 'arch' | 'unarch' | 'del';
+export type StatusActionId = 'complete' | 'exit' | 'wAccept' | 'wReject' | 'back' | 'arch' | 'unarch' | 'del' | 'refund';
 
 /** An extra row under the status rows (prototype `o.extra`, e.g. the profile menu's "Edit participant"). */
 export interface StatusMenuExtra {
@@ -34,6 +34,8 @@ export interface ParticipantStatusMenuProps {
   withdrawalRequest?: WithdrawalRequest | null;
   /** Table row menu: no helper text, adds Archive / Unarchive and Delete (Exited). */
   table?: boolean;
+  /** Table row menu of an exited participant: adds "Refund" (for admins who may refund). */
+  refund?: boolean;
   /** Extra rows in a second block. */
   extra?: StatusMenuExtra[];
   /** A status row or Accept / Reject was picked. The menu closes (`onClose`) first, as the prototype does. */
@@ -54,7 +56,12 @@ export interface ParticipantStatusMenuProps {
 interface Opt { id: StatusActionId; icon: PstVxName; color: string; label: string; help: string; red?: boolean }
 
 /** Prototype `pstOpts(r, o)` (4cb1a0c). */
-export function statusOptions(status: ProgramStatus, archived: boolean | undefined, table: boolean | undefined): Opt[] {
+export function statusOptions(status: ProgramStatus, archived: boolean | undefined, table: boolean | undefined, refund?: boolean): Opt[] {
+  const L = baseOptions(status, archived, table);
+  if (refund && table && status === 'Exited') L.splice(1, 0, { id: 'refund', icon: 'rotate-left', color: 'var(--c-primary-1000)', label: 'Refund', help: 'Return payments the student made for this program.' });
+  return L;
+}
+function baseOptions(status: ProgramStatus, archived: boolean | undefined, table: boolean | undefined): Opt[] {
   const back: Opt = { id: 'back', icon: 'rotate-left', color: 'var(--c-grey-800)', label: 'Move back to active', help: 'If the status was set by mistake. The participant goes back to the same stage.' };
   if (status === 'Active') {
     return [
@@ -71,10 +78,10 @@ export function statusOptions(status: ProgramStatus, archived: boolean | undefin
 
 /** Prototype `pstPop(anchor, r, o)` — the status menu (`.popover.pst-pop`, 320 px): "Status in <program> only", who / when for Completed and Exited, the withdrawal request card, one row per option with helper text, optional extra rows. Arrow keys move between rows, Esc closes. */
 export function ParticipantStatusMenu({
-  status, program, exit, done, archived, withdrawalRequest, table, extra = [], onSelect, onClose, anchor, right, open = true, autoFocus, className,
+  status, program, exit, done, archived, withdrawalRequest, table, refund, extra = [], onSelect, onClose, anchor, right, open = true, autoFocus, className,
 }: ParticipantStatusMenuProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const rows = statusOptions(status, archived, table);
+  const rows = statusOptions(status, archived, table, refund);
   const rec = status === 'Exited' ? exit : status === 'Completed' ? done : null;
 
   useExpanded(anchor, open);

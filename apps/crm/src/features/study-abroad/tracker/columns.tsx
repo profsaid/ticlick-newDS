@@ -239,7 +239,7 @@ function columnsFor(tab: string, pend: boolean, file: TrackerFile, acts: Acts): 
   const { docs, hidden, rows } = file;
   const nx = nxWidth(rows.filter((r) => inTab(r, tab)), docs, hidden);
   const student: Col = { label: 'Student', w: 200, cell: (r) => node(<div className="leading-tight min-w-0"><span className="cell text-grey-900">{r.name}</span><span className="sub2">{`Priority ${r.prio} of ${r.of}`}</span></div>, r.name) };
-  const program: Col = { label: 'Program', w: 300, cell: (r) => node(<div className="leading-tight min-w-0"><span className="cell text-grey-900">{r.major}</span><span className="sub2 truncate">{`${r.school} · ${countryName(r.cc)} · ${r.level}`}</span></div>, `${r.major} ${r.school}`) };
+  const program: Col = { label: 'Program', w: 300, cell: (r) => ({ ...node(<div className="leading-tight min-w-0"><span className="cell text-grey-900">{r.major}</span><span className="sub2 truncate">{`${r.school} · ${countryName(r.cc)} · ${r.level}`}</span></div>, `${r.major} ${r.school}`), sv: r.major /* the prototype sorts the column by the major alone */ }) };
   const assigned: Col = { label: 'Assigned to', w: 180, cell: (r) => node(<AssignCell r={r} acts={acts} />, r.assigned || '—') };
   const next: Col = { label: 'Next action', w: tab === 'Completed' ? 178 : Math.max(150, nx + 82), sort: false, cell: (r) => nextCell(r, nx, docs, hidden, acts) };
   if (pend) {

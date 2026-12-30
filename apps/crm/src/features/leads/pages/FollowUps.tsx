@@ -11,7 +11,7 @@ import { ActionsCell, AssigneeCell } from '@/components/organisms/DataTable/cell
 import { Toast } from '@/components/molecules/Toast';
 import { TableToolbar } from '@/components/organisms/TableToolbar';
 import { FOLLOWUP_COLUMNS, type FollowRow } from '@/components/organisms/DataTable/samples';
-import type { DataTableColumn } from '@/components/organisms/DataTable';
+import type { DataTableColumn, TableSort } from '@/components/organisms/DataTable';
 import { ResourceDataTable } from '@crm/shared/table/ResourceDataTable';
 import { useResource } from '@crm/data';
 import { LeadPeek } from '@crm/shared/profile/LeadPeek';
@@ -46,12 +46,12 @@ const cardsFor = (tab: Tab, T0: string) => tab === 'Unresolved'
     { key: 'rall' as CardKey, label: 'All Resolved', color: '#5B31AA', icon: 'vx:profile-2user', test: () => true },
   ];
 
-const followsIn = (tab: Tab, query: string, only?: (r: FollowFull) => boolean) => (rows: FollowFull[]) => {
+const followsIn = (tab: Tab, query: string, only?: (r: FollowFull) => boolean, sorted?: boolean) => (rows: FollowFull[]) => {
   const q = query.trim().toLowerCase();
   const res = tab === 'Resolved';
-  return rows
-    .filter((r) => r.resolved === res && (!only || only(r)) && (!q || [r.name, r.ref, r.email].some((v) => v.toLowerCase().includes(q))))
-    .sort(res ? (a, b) => (a.resolvedAtIso < b.resolvedAtIso ? 1 : a.resolvedAtIso > b.resolvedAtIso ? -1 : 0) : (a, b) => (a.fdateIso < b.fdateIso ? -1 : a.fdateIso > b.fdateIso ? 1 : 0));
+  const list = rows.filter((r) => r.resolved === res && (!only || only(r)) && (!q || [r.name, r.ref, r.email].some((v) => v.toLowerCase().includes(q))));
+  /* a column sort starts from the records' own order, not from the date order (prototype: `if(!S.sort.follow.k)`) */
+  return sorted ? list : list.sort(res ? (a, b) => (a.resolvedAtIso < b.resolvedAtIso ? 1 : a.resolvedAtIso > b.resolvedAtIso ? -1 : 0) : (a, b) => (a.fdateIso < b.fdateIso ? -1 : a.fdateIso > b.fdateIso ? 1 : 0));
 };
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -70,7 +70,8 @@ const FU_FC: Partial<Record<string, FcSpec<FollowFull>>> = {
 function columnsFor(tab: Tab, act?: (r: FollowFull) => ReactNode): DataTableColumn<FollowFull>[] {
   const base = (FOLLOWUP_COLUMNS as unknown as DataTableColumn<FollowFull>[]).map((c) =>
     c.key === 'mn' ? { ...c, filter: { kind: 'notes' as const, dates: () => [] as string[], count: (r: FollowFull) => Number((r as unknown as { mn?: number }).mn ?? 0) } } /* prototype: Meetings Note filters by dates and number of notes */
-    : c.key === 'fdate' || c.key === 'created' || c.key === 'upd' ? { ...c, sortValue: (r: FollowFull) => isoOf(String(r[c.key as 'fdate' | 'created' | 'upd'])), filter: { kind: 'date' as const, date: (r: FollowFull) => isoOfText(String(r[c.key as 'fdate' | 'created' | 'upd'])) } }
+    : c.key === 'fdate' || c.key === 'created' || c.key === 'upd' ? { ...c, /* the prototype compares Last Update as text; the record has no `src` for Source to sort by */ sortValue: (r: FollowFull) => (c.key === 'upd' ? r.upd : isoOf(String(r[c.key as 'fdate' | 'created']))), filter: { kind: 'date' as const, date: (r: FollowFull) => isoOfText(String(r[c.key as 'fdate' | 'created' | 'upd'])) } }
+    : c.key === 'src' ? { ...c, sortValue: () => '' }
     : c.key === 'lbl' ? { ...c, filter: { kind: 'choice' as const, values: (r: FollowFull) => r.labels } }
     : c.key === 'ln' ? { ...c, filter: { kind: 'notes' as const, dates: (r: FollowFull) => (r.lnLatest ? [r.lnLatest.at] : []), count: (r: FollowFull) => r.ln } } : c);
   const wired = wireFc('followups', base, FU_FC, 'followups').map((c) => (c.key === 'act' && act ? { ...c, render: act }
@@ -100,7 +101,8 @@ const Page = ({ first = 'Unresolved' }: { first?: Tab }) => {
   const cards = useMemo(() => cardsFor(tab, T0), [tab, T0]);
   const counts = useMemo(() => cards.map((c) => rows.filter((r) => r.resolved === (tab === 'Resolved') && c.test(r)).length), [cards, rows, tab]);
   const only = cards.find((c) => c.key === pick)?.test;
-  const select = useCallback(followsIn(tab, query, only), [tab, query, only]);
+  const [sort, setSort] = useState<TableSort>({ key: null, dir: 1 });
+  const select = useCallback(followsIn(tab, query, only, !!sort.key), [tab, query, only, !!sort.key]);
   const ops = useRowOps<FollowFull>('followups');
   const [small, setSmall] = useState<{ text: string; undo: () => void } | null>(null);
   const [gone, setGone] = useState<{ name: string; undo: () => void } | null>(null);
@@ -151,7 +153,7 @@ const Page = ({ first = 'Unresolved' }: { first?: Tab }) => {
     >
       <Card className="mt-4 overflow-hidden">
         <TableToolbar variant="leads" showAdd={false} onSettings={cs.onSettings} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} {...ctl.toolbar} />
-        <ResourceDataTable<FollowFull> key={tab} resource="followups" select={selectX} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} onRowClick={(r) => setPeek(String(r.id))} onViewRows={(rs) => setViewIds(rs.map((r) => String(r.id)))} openRowId={peek ?? undefined} variant="page" columns={columns} {...ctl.tableProps} />
+        <ResourceDataTable<FollowFull> key={tab} resource="followups" select={selectX} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} onRowClick={(r) => setPeek(String(r.id))} onViewRows={(rs) => setViewIds(rs.map((r) => String(r.id)))} openRowId={peek ?? undefined} sort={sort} onSortChange={setSort} variant="page" columns={columns} {...ctl.tableProps} />
         {ctl.overlays}
         {cs.drawer}
         {small ? <Toast message={small.text} open autoClose onUndo={() => { small.undo(); setSmall(null); }} onClose={() => setSmall(null)} /> : null}

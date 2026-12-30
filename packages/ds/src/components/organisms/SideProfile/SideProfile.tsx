@@ -43,6 +43,24 @@ export const MessageIcon = () => (
   </svg>
 );
 
+/** The panel's keys (prototype `pv` keydown): Esc closes it, ← / → show the previous / next record. Not while a popup or drawer form is open. */
+function usePanelKeys(enabled: boolean, onClose?: () => void, onNav?: (delta: -1 | 1) => void) {
+  const last = useRef({ onClose, onNav });
+  last.current = { onClose, onNav };
+  useEffect(() => {
+    if (!enabled) return;
+    let popup = false; /* read before the popup's own Esc takes it away */
+    const before = () => { popup = !!document.querySelector('.modal'); };
+    const key = (e: KeyboardEvent) => {
+      if (popup) return;
+      if (e.key === 'Escape' && !e.defaultPrevented) last.current.onClose?.();
+      if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !(e.target as Element).closest?.('input,textarea')) last.current.onNav?.(e.key === 'ArrowRight' ? 1 : -1);
+    };
+    window.addEventListener('keydown', before, true); window.addEventListener('keydown', key);
+    return () => { window.removeEventListener('keydown', before, true); window.removeEventListener('keydown', key); };
+  }, [enabled]);
+}
+
 export interface SideProfileProps {
   /** Lead or participant: sets the header line, the info grid and the actions row. */
   kind: 'lead' | 'participant' | 'application';
@@ -169,6 +187,7 @@ export function SideProfile({
 }: SideProfileProps) {
   /* 15 Dec: a popup closes the side profile (slides out); Cancel brings it back as it was, a save leaves it closed */
   const popupHidden = usePopupGate(onClose, !inlineHeight);
+  usePanelKeys(!inlineHeight, onClose, onNav);
   const [orderIn, setOrderIn] = useState<string[]>(cards.map((c) => c.name));
   const [hiddenIn, setHiddenIn] = useState<string[]>([]);
   const [setupIn, setSetupIn] = useState(false);

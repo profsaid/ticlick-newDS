@@ -100,7 +100,7 @@ export function StatusAnimIcon({ kind, size = 28, still }: { kind: StatusIconKin
 }
 
 /** Tile colour class + progress-bar colour per toast kind (prototype `PST_TOAST`). */
-export type StatusToastKind = 'complete' | 'exit' | 'back' | 'arch' | 'unarch' | 'del';
+export type StatusToastKind = 'complete' | 'exit' | 'back' | 'arch' | 'unarch' | 'del' | 'move';
 export const STATUS_TOAST: Record<StatusToastKind, { icon: StatusIconKind; tone: 'g' | 'r' | 'p' | 'n'; bar?: string }> = {
   complete: { icon: 'g', tone: 'g', bar: 'var(--c-green-500)' },
   exit: { icon: 'r', tone: 'r', bar: 'var(--c-red-600)' },
@@ -108,6 +108,8 @@ export const STATUS_TOAST: Record<StatusToastKind, { icon: StatusIconKind; tone:
   arch: { icon: 'n', tone: 'n', bar: 'var(--c-grey-600)' },
   unarch: { icon: 'no', tone: 'n', bar: 'var(--c-grey-600)' },
   del: { icon: 'd', tone: 'r', bar: 'var(--c-red-600)' },
+  /* 17 Dec: popups that move a record (prototype `TST.m`) */
+  move: { icon: 'm', tone: 'p', bar: 'var(--c-primary-1000)' },
 };
 
 /* ---- sound (Web Audio, no file) — prototype `pstSnd(k)` ---- */

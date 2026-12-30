@@ -12,6 +12,8 @@ src = repo / "packages/ds/scripts/ref/proto-offline.html"
 slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 JS = r"""prog=>{
+ /* rendering the Exited tab fills "Assigned to" of some exited records: keep what every record shows before that */
+ window.__asg=window.__asg||new Map(S.T.saSch.map(r=>[r.id,r.assigned||'']));
  S.sa.prog=prog;for(const t of ['All','Shortlist','Preparing','Offer','Deposit','Final Offer','Visa','Flight','Commission','Completed','Exited']){S.saT.wp=0;S.saT.tab=t;render()}
  const docs=window.saDocCols().map(c=>c.k.slice(3));
  const L=S.T.saSch.filter(r=>r.program===prog);
@@ -21,6 +23,7 @@ JS = r"""prog=>{
   window.saDocCols().forEach(c=>c.r(r));
   const a=S.T.saApps.find(x=>x.name===r.name&&x.program===r.program);
   const o={...r};delete o._hist;
+  if(window.__asg.get(r.id)!==(r.assigned||''))o.assignedFirst=window.__asg.get(r.id);
   if(a){o.studentId=a.id;o.docs=a.docs||{}}
   o.appPct=window.saAppPct?.(r)??0;
   const ap=window.saApStOf(r);o.apTip=window.APF?window.APF.tip(ap,r):ap;
@@ -51,7 +54,8 @@ PEOPLE = r"""prog=>{
     sinotes:(l.si&&l.si.notes||[]).map(n=>({by:n.by,t:n.t,at:n.at,role:n.role||undefined,sys:n.sys||undefined})),
     notes:l.notes.map(n=>({t:n.t,by:n.by,at:n.at,role:n.role||undefined,sys:n.sys||undefined,fu:n.fu?{date:n.fu.date,channel:n.fu.ch,state:fuStat(n.fu)}:undefined})),
     next:nx?{date:nx.fu.date,channel:nx.fu.ch,state:fuStat(nx.fu)}:null,text:c}}}
- return {program:prog,people,records:recs}}"""
+ const f=(S.T.saTrack||S.T.saApps)[0];
+ return {program:prog,people,records:recs,first:{id:f.id,labels:rowLabels(f)}}}"""
 
 def clean(o):
     if isinstance(o, dict): return {k: clean(v) for k, v in o.items() if v not in (None, "")}

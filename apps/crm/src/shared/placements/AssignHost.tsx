@@ -82,7 +82,7 @@ function AssignDrawer({ req }: { req: AssignRequest }) {
             {q.error ? <LoadError what="this table" table onRetry={q.retry} />
               : !ready || !q.fixture ? <>{[1, 2, 3, 4].map((i) => <div key={i} className="h-12 rounded-lg bg-primary-50 animate-pulse mb-2" aria-hidden="true" />)}<span className="sr-only" role="status">Loading placements…</span></>
               : !all.length ? <div className="py-10 text-center"><div className="text-sm font-medium text-grey-1000">No placements yet</div><div className="text-xs text-grey-600 mt-1">Add placements in View Placements, then assign them here.</div></div>
-              : <T variant="full" columns={cs.columns} rows={rows} bulkBar={false} openRowId={null} page={page} onPageChange={setPage} query={query} onClearSearch={() => setQuery('')}
+              : <T variant="full" columns={cs.columns} rows={rows} bulkBar={false} plainSelectAll openRowId={null} page={page} onPageChange={setPage} query={query} onClearSearch={() => setQuery('')}
                   selection={sel} onSelectionChange={(v: (string | number)[]) => setPicked(v.map(String))}
                   rowState={(r: FixtureTableRow) => { const b = blocked(r); return b ? { disabled: true, className: 'opacity-60', tip: b === 'rej' ? 'Rejected before — can’t be offered again' : 'Full — no open spots' } : undefined; }}
                   onRowClick={(r: FixtureTableRow) => { if (blocked(r)) return; const id = String(r.id); setPicked(sel.includes(id) ? sel.filter((x) => x !== id) : [...sel, id]); }}

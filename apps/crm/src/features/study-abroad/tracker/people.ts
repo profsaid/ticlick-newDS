@@ -14,7 +14,7 @@ export interface Person {
   /** The student's own row (header and info cards of the full profile). */
   row: { code: string; assigned: string; partner: string; visa: string; start: string; end: string; stage: string; labels?: string[] };
 }
-export interface PeopleFile { program: string; people: Record<string, Person>; records: Record<string, { labels?: string[]; stage?: string }> }
+export interface PeopleFile { program: string; people: Record<string, Person>; records: Record<string, { labels?: string[]; stage?: string }>; /** The row `#sa/profile` (no id) opens: the first tracker row, whose labels differ from the application's. */ first?: { id: string; labels: string[] } }
 
 export function usePeople(program: string) {
   return useResource(`sa-people__${programSlug(program)}` as ResourceKey).data as unknown as PeopleFile | undefined;

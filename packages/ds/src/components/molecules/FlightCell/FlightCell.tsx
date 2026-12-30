@@ -23,8 +23,8 @@ export interface Flight {
 
 /** Labels of the two flights (prototype `FL_DEF`): column name, drawer card title and note, field labels. */
 export const FLIGHT_DEF: Record<FlightKind, { label: string; title: string; sub: string; air: string; date: string; time: string }> = {
-  arr: { label: 'Arrival Flight', title: 'Destination Flight', sub: 'Flight that lands you at your destination', air: 'Arrival Airport', date: 'Arrival Date', time: 'Arrival Time' },
-  ret: { label: 'Return Flight', title: 'Return Home Flight', sub: 'The flight that lands you back home', air: 'Return Airport', date: 'Return Date', time: 'Return Time' },
+  arr: { label: 'Destination flight', title: 'Destination flight', sub: 'Flight that lands you at your destination', air: 'Arrival Airport', date: 'Arrival Date', time: 'Arrival Time' },
+  ret: { label: 'Return flight', title: 'Return flight', sub: 'The flight that lands you back home', air: 'Return Airport', date: 'Return Date', time: 'Return Time' },
 };
 
 /** The rows of the flight card (prototype `flFacts`): Flight Number, airport, date, time — the empty ones left out. */
@@ -48,7 +48,7 @@ export function FlightCard({ flight, kind }: { flight: Flight; kind: FlightKind 
 }
 
 export interface FlightCellProps {
-  /** Arrival or return flight. Sets the aria-label ("Edit Arrival Flight"). */
+  /** Arrival or return flight. Sets the aria-label ("Edit Destination flight"). */
   kind: FlightKind;
   /** The flight. Without a date the cell is empty: "—" and "+ Add" on hover. */
   flight?: Flight;
@@ -62,7 +62,7 @@ export interface FlightCellProps {
 }
 
 /**
- * Arrival Flight / Return Flight column cell (prototype `flCell`, 7 Dec): the date with its time ("28 Nov 2026 · 3:30 PM") and a pen on hover; empty = "—" and "+ Add".
+ * Destination flight / Return flight column cell (prototype `flCell`, 7 Dec): the date with its time ("28 Nov 2026 · 3:30 PM") and a pen on hover; empty = "—" and "+ Add".
  * Hover or focus on a filled cell shows the flight card (Flight Number, airport, date, time); click opens `FlightDrawer`.
  */
 export function FlightCell({ kind, flight, rowId, showCard = false, onEdit, className }: FlightCellProps) {

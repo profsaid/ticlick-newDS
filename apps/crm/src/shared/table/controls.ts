@@ -2,7 +2,7 @@ import { VISA_STATUSES } from '@/utils/visa';
 import type { ControlsSpec, FilterSpec } from './useTableControls';
 import { cellText, isoOfText } from './cells';
 
-const FLIGHTS = [{ label: 'Arrival Flight', col: 'Arrival Flight', type: 'dq' }, { label: 'Return Flight', col: 'Return Flight', type: 'dq' }] as const;
+const FLIGHTS = [{ label: 'Destination flight', col: 'Destination flight', type: 'dq' }, { label: 'Return flight', col: 'Return flight', type: 'dq' }] as const;
 const NOTES = { label: 'Number of notes', col: 'Notes', type: 'notes' } as const;
 /* Filter panel fields the cells do not give directly (prototype `FSPEC` getters), read from the row's cells by column label */
 const relIso = (t: string) => { const d = new Date(); const n = /^Today/.test(t) ? 0 : /^Yesterday/.test(t) ? 1 : Number(/^(\d+) days?/.exec(t)?.[1] ?? NaN); if (Number.isNaN(n)) return isoOfText(t); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10); };

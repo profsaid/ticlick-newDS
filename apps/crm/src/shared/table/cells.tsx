@@ -550,7 +550,7 @@ function PaxRowActs({ row, onPreview }: { row: { id: string | number; cells: Cel
 /** A participant's name cell; the name follows a rename of the lead it came from (13 Dec, prototype `setName` renames `l.pax`). */
 function PaxName({ name, email, code, st }: { name: string; email: string; code: string; st: ReturnType<typeof statusOf> }) {
   const renamed = useLeadNameByEmail(email || undefined);
-  return <NameCell variant="participant" name={renamed ?? name} code={code} {...st} />;
+  return <NameCell variant="participant" name={renamed ?? name} code={code} {...st} withdrawalRequested={st.wreq} />;
 }
 /** Renders one extracted cell with the library's cell components. */
 /** Name of a fixture row (its first cell). */
@@ -697,6 +697,8 @@ export function fixtureColumns(f: TableFixture): DataTableColumn<FixtureTableRow
         : isNotes ? { kind: 'notes', dates: () => [], count: (r: FixtureTableRow) => parseInt(String(r.cells[i]?.t ?? '0'), 10) || 0 } : undefined),
       render: (r: FixtureTableRow) => renderCell(r.cells[i], r),
       text: (r: FixtureTableRow) => cellText(r.cells[i]),
+      /* a few columns sort by the record's raw value, not by what the cell shows (`sv`) */
+      ...(f.rows[0]?.cells[i]?.sv !== undefined ? { sortValue: (r: FixtureTableRow) => String(r.cells[i]?.sv) } : null),
     } as DataTableColumn<FixtureTableRow>;
   });
 }

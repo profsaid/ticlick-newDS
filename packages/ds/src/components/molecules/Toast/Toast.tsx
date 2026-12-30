@@ -23,20 +23,24 @@ const INLINE: CSSProperties = { position: 'static', transform: 'none', width: 'f
 export function Toast({ message, onUndo, open = true, onClose, autoClose, inline, className, style, ...rest }: ToastProps) {
   const [out, setOut] = useState(false);
   const timer = useRef<number>();
+  /* the caller's callbacks are new on every render: the countdown must not start again with them */
+  const done = useRef(onClose);
+  done.current = onClose;
+  const undoable = !!onUndo;
   useEffect(() => {
     setOut(false);
     if (!open || !autoClose) return undefined;
     timer.current = window.setTimeout(() => {
       setOut(true);
-      timer.current = window.setTimeout(() => onClose?.(), 180);
-    }, onUndo ? 5000 : 2600);
+      timer.current = window.setTimeout(() => done.current?.(), 180);
+    }, undoable ? 5000 : 2600);
     return () => window.clearTimeout(timer.current);
-  }, [open, autoClose, message, onUndo, onClose]);
+  }, [open, autoClose, message, undoable]);
   if (!open) return null;
   return (
     <div className={clsx('tst-s', out && 'out', className)} role="status" style={inline ? { ...INLINE, ...style } : style} {...rest}>
       <span className="truncate">{message}</span>
-      {onUndo ? <button type="button" onClick={() => { onUndo(); onClose?.(); }}>Undo</button> : null}
+      {onUndo ? <button type="button" onClick={() => { onUndo(); onClose?.(); /* prototype `toast`: Undo is answered with "Undone" — the app listens */ document.dispatchEvent(new CustomEvent('tc:undone')); }}>Undo</button> : null}
     </div>
   );
 }

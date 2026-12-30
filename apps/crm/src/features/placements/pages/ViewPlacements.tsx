@@ -23,9 +23,7 @@ function onPlacementClick(e: MouseEvent) {
 /** `#all-placements` — `pgAllPlacements` (View Placements). */
 export const Default = () => (
   <ListPage route="all-placements">
-    <div style={{ display: 'contents' }} onClickCapture={onPlacementClick}>
-      <FixtureTable fixture={'all-placements' satisfies ResourceKey} add="Add Placement" exportBtn />
-    </div>
+    <FixtureTable fixture={'all-placements' satisfies ResourceKey} add="Add Placement" exportBtn onClickCapture={onPlacementClick} />
   </ListPage>
 );
 /** `#host-companies` — the Host Companies sub page of the same function. */

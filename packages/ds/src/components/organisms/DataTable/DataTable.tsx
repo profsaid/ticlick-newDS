@@ -79,6 +79,10 @@ export interface DataTableProps<R extends TableRow = TableRow> {
   rowClassName?: string;
   /** A row that can't be chosen (its checkbox is disabled, greyed, with a tooltip) — the Assign placements drawer. */
   rowState?: (row: R) => { disabled?: boolean; tip?: string; className?: string } | undefined;
+  /** The header checkbox never shows the dash, and stays ticked after "select all" even when some rows can't be chosen (the Assign placements drawer, as the prototype draws it). */
+  plainSelectAll?: boolean;
+  /** `full`: a capture click on the card (the list pages answer their sample buttons there, with no wrapper around the card: `.tbl-page>.card:last-child`). */
+  onClickCapture?: (e: ReactMouseEvent<HTMLDivElement>) => void;
   /** Sort state. Omit for local state. */
   sort?: TableSort;
   onSortChange?: (sort: TableSort) => void;
@@ -157,7 +161,7 @@ const cwMin = <R extends TableRow>(c: DataTableColumn<R>) => {
  * empty states; loading rows; the pager and the bulk bar. Every piece of state is controlled when its prop is given and local otherwise.
  */
 export function DataTable<R extends TableRow = TableRow>({
-  columns, rows, variant = 'full', toolbar, className, rowClassName, rowState,
+  columns, rows, variant = 'full', toolbar, className, rowClassName, rowState, plainSelectAll, onClickCapture,
   sort: sortProp, onSortChange, filters: filtersProp, onFiltersChange, selection: selProp, onSelectionChange,
   groupBy: groupProp, onGroupByChange, collapsedGroups: colProp, onCollapsedGroupsChange, page: pageProp, onPageChange, pageSize: sizeProp, onPageSizeChange,
   openRowId: openProp, onOpenRowChange, columnWidths: wProp, onColumnWidthsChange, onRowClick, onViewRows, renderSubRows, loading = false, query = '', onClearSearch,
@@ -260,6 +264,9 @@ export function DataTable<R extends TableRow = TableRow>({
   const sel = new Set(selection);
   const all = sorted.length > 0 && sorted.every((r) => sel.has(r.id));
   const some = sorted.some((r) => sel.has(r.id));
+  const selKey = (ids: RowId[]) => ids.map(String).sort().join();
+  const [held, setHeld] = useState<string | null>(null) /* `plainSelectAll`: the selection the header click produced */;
+  const headOn = all || (!!plainSelectAll && held === selKey(selection));
 
   // pinned columns: sticky `left` from each pinned header's offset (prototype `pinLayout`), edge shadows on scroll (`tblShadows`).
   // One scoped style rule per pinned column (same values as the prototype's inline styles) instead of writing every cell: only the header offsets are read.
@@ -490,7 +497,7 @@ export function DataTable<R extends TableRow = TableRow>({
           <thead>
             <tr>
               <th style={{ padding: '0 0 0 20px' }}>
-                <Checkbox checked={all} indeterminate={some && !all} onChange={(e) => setSelection(e.target.checked ? [...new Set([...selection, ...sorted.filter((r) => !rowState?.(r)?.disabled).map((r) => r.id)])] : selection.filter((id) => !sorted.some((r) => r.id === id)))} aria-label="Select all" />
+                <Checkbox checked={headOn} indeterminate={!plainSelectAll && some && !all} onChange={(e) => { const next = e.target.checked ? [...new Set([...selection, ...sorted.filter((r) => !rowState?.(r)?.disabled).map((r) => r.id)])] : selection.filter((id) => !sorted.some((r) => r.id === id)); setHeld(e.target.checked ? selKey(next) : null); setSelection(next); }} aria-label="Select all" />
               </th>
               {cols.map((c, j) => {
                 const ico = c.icon && c.key !== 'act' ? <span className="hico shrink-0" data-i={c.icon}><Icon name={c.icon} size={16} /></span> : null;
@@ -545,5 +552,5 @@ export function DataTable<R extends TableRow = TableRow>({
   if (variant === 'page') return table;
   if (variant === 'bare') return <div data-v1="" className={className}>{table}</div>;
   if (variant === 'compact') return <div data-v1="" className={clsx('card !rounded-xl overflow-hidden tbl-compact', className)}>{table}</div>;
-  return <div data-v1="" className={clsx('card !rounded-xl overflow-hidden np-tcard', className)}>{toolbar}{table}</div>;
+  return <div data-v1="" className={clsx('card !rounded-xl overflow-hidden np-tcard', className)} onClickCapture={onClickCapture}>{toolbar}{table}</div>;
 }

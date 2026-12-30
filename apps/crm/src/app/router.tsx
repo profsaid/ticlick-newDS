@@ -60,6 +60,12 @@ function Unknown() {
 }
 
 /** Hash routes, like the prototype: `#leads`, `#sa/tracker`, `#profile/<id>`. The prototype's default page is Leads. */
+/* The prototype's addresses are `#route`; the hash router writes `#/route` (and reads both). Drop the slash as it writes. */
+for (const m of ['pushState', 'replaceState'] as const) {
+  const write = window.history[m].bind(window.history);
+  window.history[m] = (state, unused, url) => write(state, unused, typeof url === 'string' ? url.replace('#/', '#') : url);
+}
+
 export const router = createHashRouter([
   {
     path: '/',

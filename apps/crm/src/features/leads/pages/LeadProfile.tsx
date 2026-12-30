@@ -52,6 +52,8 @@ const nowText = () => { const d = new Date(); return d.toLocaleTimeString('en', 
 const fmtDob = (d?: string) => (d ? new Date(`${d}T00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
 
 const dmy = (d: Date) => `${d.getDate()} ${d.toLocaleString('en', { month: 'short' })} ${d.getFullYear()}`;
+/** The prototype's label colours (`LABELS`). */
+const LABEL_PILL: Record<string, string> = { Design: 'bg-pink-100 text-pink-700', VIP: 'bg-teal-100 text-teal-700', Urgent: 'bg-red-100 text-red-600', Returning: 'bg-primary-100 text-primary-1000', 'Docs missing': 'bg-yellow-100 text-yellow-800' };
 /** `#lead` / `#lead/<id>` — `pgLead`: the lead's header (source, English level, Archive, labels, channels, Enroll, ⋮), the status pipeline, Assigned to / Partner, and the seven tabs. */
 export const Default = () => {
   const id = decodeURIComponent(window.location.hash.replace(/^#\/?/, '').split('?')[0].split('/')[1] ?? '') || 'L0';
@@ -195,9 +197,9 @@ function LeadPage({ id, rec }: { id: string; rec: LeadProfileRec }) {
               <Button variant="white" size="40" className="!px-3" onClick={() => { const undo = write((r) => ({ ...r, archived: !archived })); log(archived ? 'unarchived this lead' : 'archived this lead'); toast(archived ? 'Lead unarchived' : 'Lead archived', undo); }}>
                 <span className="inline-flex text-grey-700"><Icon name="vx:archive" size={18} /></span>{archived ? 'Unarchive' : 'Archive'}
               </Button>
-              <span className="lp-edit" onClickCapture={(e) => { const c = (e.target as HTMLElement).closest<HTMLElement>('.fc'); if (c) { e.stopPropagation(); setEdit({ kind: 'labels', anchor: c }); } }}>
-                <EditableField type="multi" label="Labels" value={labels} />
-              </span>
+              <div className="lp-lbl min-h-10 flex items-center rounded-xl border border-primary-200 bg-white px-1 max-w-[320px]" onClickCapture={(e) => { const c = (e.target as HTMLElement).closest<HTMLElement>('.fc'); if (c) { e.stopPropagation(); setEdit({ kind: 'labels', anchor: c }); } }}>
+                <EditableField type="multi" label="Labels" value={labels} pill={(x: string) => LABEL_PILL[x] ?? 'bg-grey-100 text-grey-700'} />
+              </div>
             </>} />,
           statusLabel: 'Current Status', status, stages: LEAD_ST, current: Math.max(0, LEAD_ST.indexOf(status)),
           onStage: (i) => setStatus(LEAD_ST[i]), onStatusClick: () => { const el = document.activeElement as HTMLElement | null; if (el && el !== document.body) setMenu({ kind: 'status', anchor: el }); },
@@ -234,7 +236,7 @@ function LeadPage({ id, rec }: { id: string; rec: LeadProfileRec }) {
           onPick={(v) => {
             const a = menu.anchor; setMenu(null);
             if (v === 'Edit lead info') { setTab('Application'); setOpen({}); }
-            else if (v === 'Add label') { const c = document.querySelector<HTMLElement>('.lp-edit .fc-multi') ?? a; setEdit({ kind: 'labels', anchor: c }); }
+            else if (v === 'Add label') { const c = document.querySelector<HTMLElement>('.lp-lbl .fc-multi') ?? a; setEdit({ kind: 'labels', anchor: c }); }
             else setDel(true);
           }} />
       ) : null}

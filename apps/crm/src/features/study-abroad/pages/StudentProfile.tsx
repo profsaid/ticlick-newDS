@@ -171,16 +171,16 @@ const NOTES = [
 ];
 
 /* ---------- the page */
-function Page({ id }: { id: string }) {
+function Page({ id, bare }: { id: string; bare?: boolean }) {
   const index = useResource('sa-profile-index' as ResourceKey).data as unknown as Record<string, string> | undefined;
   const slug = index?.[id];
   const program = slug ? PROGRAMS.find((p) => p.toLowerCase().replace(/[^a-z0-9]+/g, '-') === slug) : undefined;
   if (!index) return null;
-  return program ? <Profile key={id} id={id} program={program} /> : <Profile key="SA0" id="SA0" program={PROGRAMS[0]} />;
+  return program ? <Profile key={id} id={id} program={program} bare={bare} /> : <Profile key="SA0" id="SA0" program={PROGRAMS[0]} />;
 }
 const PROGRAMS = ['Engineering in Germany', 'Business in the UK', 'Medicine in Hungary', 'Design in Italy', 'Computer Science in the Netherlands', 'Fashion in France', 'Law in Ireland', 'Architecture in Spain'];
 
-function Profile({ id, program }: { id: string; program: string }) {
+function Profile({ id, program, bare }: { id: string; program: string; bare?: boolean }) {
   const { data } = useTracker(program);
   const people = usePeople(program);
   if (!data || !people) return null;
@@ -188,10 +188,10 @@ function Profile({ id, program }: { id: string; program: string }) {
   const studentId = rec ? rec.studentId : id;
   const person = studentId ? people.people[studentId] : undefined;
   if (!person || !studentId) return null;
-  return <Loaded program={program} file={data} people={people} id={id} rec={rec} studentId={studentId} person={person} />;
+  return <Loaded program={program} file={data} people={people} id={id} rec={rec} studentId={studentId} person={person} bare={bare} />;
 }
 
-function Loaded({ program, file, people, id, rec, studentId, person }: { program: string; file: TrackerFile; people: PeopleFile; id: string; rec?: SaRec; studentId: string; person: Person }) {
+function Loaded({ program, file, people, id, rec, studentId, person, bare }: { program: string; file: TrackerFile; people: PeopleFile; id: string; rec?: SaRec; studentId: string; person: Person; bare?: boolean }) {
   const nav = useNavigate();
   useReviewVersion();
   const [tab, setTab] = useState(() => { const t = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('tab'); return t && TABS.includes(t) ? t : 'Application'; });
@@ -205,7 +205,7 @@ function Loaded({ program, file, people, id, rec, studentId, person }: { program
   const [notesTab, setNotesTab] = useState<'Notes' | 'Tasks'>('Notes');
   const [stageMenu, setStageMenu] = useState<HTMLElement | null>(null);
   const [kebab, setKebab] = useState<HTMLElement | null>(null);
-  const row = rec ? { code: rec.code, assigned: rec.assigned && rec.assigned !== '—' ? rec.assigned : '', partner: '', visa: '', start: '', end: '', stage: people.records[id]?.stage ?? '', labels: people.records[id]?.labels } : person.row;
+  const row = rec ? { code: rec.code, assigned: rec.assigned && rec.assigned !== '—' ? rec.assigned : '', partner: '', visa: '', start: '', end: '', stage: people.records[id]?.stage ?? '', labels: people.records[id]?.labels } : bare ? { ...person.row, labels: people.first?.labels } : person.row;
   const [stage, setStage] = useState(() => { const i = SA_STG.indexOf(row.stage === 'Offer' ? 'Initial Offer' : row.stage); return i >= 0 ? i : 1; });
   const { acts, layer } = useTrackerActs({ program, data: file, card: () => setTab('Universities Applications'), review: (r) => setReview({ id: r.id }), stepReview: (r) => setReview({ id: r.id }) });
 
@@ -368,6 +368,6 @@ function Loaded({ program, file, people, id, rec, studentId, person }: { program
 
 /** `#sa/profile/<id>` — `pgProfile` (Study Abroad): the student of a Tracker record (`SS…`) or of an application (`SA…`); without an id the first student. */
 export const Default = () => {
-  const id = window.location.hash.replace(/^#\/?/, '').split('?')[0].split('/')[2] || 'SA0';
-  return <Page key={id} id={id} />;
+  const id = window.location.hash.replace(/^#\/?/, '').split('?')[0].split('/')[2] ?? '';
+  return <Page key={id || 'SA0'} id={id || 'SA0'} bare={!id} />;
 };

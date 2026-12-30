@@ -5,7 +5,7 @@ import type { FollowRow as DsFollowRow, LeadRow as DsLeadRow } from '@/component
  * Pure functions: the provider passes the current rows in.
  */
 /** The table rows, with ids that are always strings (the sample rows use `L0`, `FU11`). */
-export type LeadRow = Omit<DsLeadRow, 'id'> & { id: string };
+export type LeadRow = Omit<DsLeadRow, 'id'> & { id: string; /** The earliest open follow-up of the lead's notes, `YYYY-MM-DD` (prototype `nextFuD`). */ nfu?: string };
 export type FollowRow = Omit<DsFollowRow, 'id'> & { id: string };
 
 /** The team a lead can be assigned to — the same list as the "Assigned to" dropdown of the tables. */
@@ -29,13 +29,12 @@ export const ownerOf = (r: { assigned: string }) => r.assigned || '';
 export const progOf = (r: LeadRow) => (r.prog ?? []).join(', ');
 export const phoneOf = (r: LeadRow) => (Array.isArray(r.f?.phone) ? r.f.phone.join(' ') : '');
 
-/** A follow-up that is past its date and not done: the rows whose status is Overdue, oldest first. */
-export interface Overdue { row: FollowRow; iso: string }
-export const overdueList = (followups: FollowRow[]): Overdue[] =>
-  followups.map((row) => ({ row, iso: isoFromText(row.fdate) })).filter((x) => x.row.fst === 'Overdue' && x.iso && x.iso < today()).sort((a, b) => (a.iso < b.iso ? -1 : 1));
-/** The next unresolved follow-up date of a lead (matched by name — follow-up rows carry the person's name). */
-export const nextFollowUp = (r: { name: string }, followups: FollowRow[]) =>
-  followups.filter((f) => f.name.toLowerCase() === r.name.toLowerCase() && f.fst !== 'Resolved').map((f) => isoFromText(f.fdate)).filter(Boolean).sort()[0] ?? '';
+/** A lead whose follow-up is past its date and not done, oldest first (prototype `overdueList`: the leads' own notes, archived ones left out). */
+export interface Overdue { row: LeadRow; iso: string }
+/** The next open follow-up date of a lead (prototype `nextFuD`). */
+export const nextFollowUp = (r: { nfu?: string }) => r.nfu ?? '';
+export const overdueList = (leads: LeadRow[]): Overdue[] =>
+  activeLeads(leads).map((row) => ({ row, iso: nextFollowUp(row) })).filter((x) => x.iso && x.iso < today()).sort((a, b) => (a.iso < b.iso ? -1 : 1));
 
 /** Phone text → `[+20, 1001234560]` like the table's phone cell. */
 export function parsePhone(t: string): [string, string] | null {

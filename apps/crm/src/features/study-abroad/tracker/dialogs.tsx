@@ -13,12 +13,12 @@ import { allPayments, ledgerMoney, refunded } from '@/utils/ledger';
 import { addSaRecord, afterExit, canRefund, ledgerOf, useLedger } from '@crm/shared/ledger/store';
 import { toast } from '@crm/shared/toast/toast';
 import { apply } from './apply';
-import { Shell } from './shell';
+import { Shell } from '@crm/shared/status/MoveShell';
 import { ApproveStart, RejectApplication } from './shortlist';
 import { AddPayment, CreateInvoice, EditPayment, MarkPaid, VoidInvoice } from './invoices';
 import { change, stageToast } from './store';
 import {
-  apStatus, date, docLabel, lastVisaTry, money, nextOf, planText, prepReady, stageName, today, visaState, hasCom,
+  AP_HEX, apStatus, date, docLabel, lastVisaTry, money, nextOf, planText, prepReady, stageName, today, visaState, hasCom,
   type SaRec, type TrackerFile, type VisaTry,
 } from './model';
 
@@ -118,18 +118,18 @@ function Approve({ program, file, r, onClose }: { program: string; file: Tracker
 const DOC_HEX: Record<string, string> = { Approved: '#057A55', Pending: '#C27803', Rejected: '#E02424' };
 function Anyway({ program, file, r, onClose }: { program: string; file: TrackerFile; r: SaRec; onClose: () => void }) {
   const k = prepReady(r, file.docs), next = nextOf(r, file.hidden)!;
-  const items: Array<[string, ReactNode]> = [
-    ...(k.app ? [] : [['Application', <span key="a" className="text-grey-700">{`${apStatus(r)} · ${r.appPct}% answered`}</span>] as [string, ReactNode]]),
-    ...k.miss.map((d): [string, ReactNode] => { const s = docLabel(r.docs?.[d]?.s); return [d, <span key={d} className="font-medium" style={{ color: DOC_HEX[s] ?? '#6B7280' }}>{s}</span>]; }),
+  const items: Array<[string, string, string]> = [
+    ...(k.app ? [] : [['Application', `${apStatus(r)} · ${r.appPct ?? 0}% answered`, AP_HEX[apStatus(r)] ?? '#5B31AA'] as [string, string, string]]),
+    ...k.miss.map((d): [string, string, string] => { const s = docLabel(r.docs?.[d]?.s); return [d, s, DOC_HEX[s] ?? '#6B7280']; }),
   ];
   const n = items.length;
   return (
-    <Shell title="Move anyway?" icon="m" onClose={onClose} actions={[{ label: 'Back', variant: 'soft' as ModalAction['variant'], className: 'flex-1 justify-center' }, { ...primary('Move anyway', () => apply(program, r, { stg: next, ss: '', status: 'Approved', detail: 'Moved without approving everything', movedAnyway: items.map((x) => x[0]), upd: 'Just now' }, `${r.name}: moved to ${stageName(next)} stage without ${n} item${n > 1 ? 's' : ''}`)), className: 'flex-1 justify-center' }]}>
+    <Shell title="Move anyway?" icon="m" onClose={onClose} actions={[{ label: 'Back', className: 'flex-1 justify-center !bg-primary-100 !text-primary-1000 !border-primary-100' }, { ...primary('Move anyway', () => apply(program, r, { stg: next, ss: '', status: 'Approved', detail: 'Moved without approving everything', movedAnyway: items.map((x) => x[0]), upd: 'Just now' }, `${r.name}: moved to ${stageName(next)} stage without ${n} item${n > 1 ? 's' : ''}`)), className: 'flex-1 justify-center' }]}>
       <Body>
-        <Sub>{`${r.name} · ${r.major} · ${r.school}`}</Sub>
+        <p className="text-sm text-grey-600">{`${r.name} · ${r.major} · ${r.school}`}</p>
         <UaNote>{`${n} item${n > 1 ? 's are' : ' is'} not approved yet. If you move anyway, the application goes to `}<b>{stageName(next)}</b>{` stage without ${n > 1 ? 'them' : 'it'}.`}</UaNote>
-        <div className="flex flex-col">
-          {items.map(([a, b]) => <div key={a} className="flex items-center justify-between gap-3 text-sm py-1"><span className="text-grey-800">{a}</span>{b}</div>)}
+        <div className="rounded-xl border border-primary-200 divide-y divide-primary-100">
+          {items.map(([name, s, c]) => <div key={name} className="flex items-center justify-between gap-3 px-3 py-2.5 text-sm"><span className="text-grey-1000 font-medium min-w-0 truncate">{name}</span><span className="inline-flex items-center gap-1.5 font-medium shrink-0" style={{ color: c }}><span className="w-1.5 h-1.5 rounded-full" style={{ background: c }} />{s}</span></div>)}
         </div>
       </Body>
     </Shell>

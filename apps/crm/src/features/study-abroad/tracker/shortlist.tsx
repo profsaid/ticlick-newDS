@@ -4,7 +4,7 @@ import { clsx } from 'clsx';
 import { Icon } from '@/components/atoms/Icon';
 import { Modal } from '@/components/molecules/Modal';
 import { UaField, UaNote, UaTextarea } from '@/components/organisms/AddPaymentDrawer/UaForm';
-import { Shell } from './shell';
+import { Shell } from '@crm/shared/status/MoveShell';
 import { applyAll } from './apply';
 import { today, type SaRec, type TrackerFile } from './model';
 

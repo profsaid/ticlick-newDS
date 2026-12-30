@@ -100,15 +100,15 @@ export function PageFrame({ route: pageRoute, menuCollapsed, title, icon, toolba
       {ntf ? (
         <>
           <div className="fixed inset-0 z-[359]" onClick={() => setNtf(null)} />
-          <NotificationsPanel items={ntfItems} tasks={NOTIFICATION_TASKS} withdrawals={myWithdrawals(wdAll)} withdrawalsAll={wdAll.length} tab={ntf.tab} style={{ position: 'fixed', right: ntf.right, top: ntf.top, zIndex: 360 }}
+          <NotificationsPanel items={ntfItems} tasks={NOTIFICATION_TASKS} withdrawals={myWithdrawals(wdAll)} withdrawalsAll={slots.withdrawalsTotal ?? wdAll.length} tab={ntf.tab} style={{ position: 'fixed', right: ntf.right, top: ntf.top, zIndex: 360 }}
             onTab={(t) => setNtf({ ...ntf, tab: t })} onClose={() => setNtf(null)}
             onRead={(id) => setNtfItems((l) => l.map((x) => (x.id === id ? { ...x, unread: false } : x)))}
             onMarkAll={() => { const prev = ntfItems; setNtfItems((l) => l.map((x) => ({ ...x, unread: false }))); setBig({ text: 'All notifications marked as read', undo: () => setNtfItems(prev) }); }}
             onTaskOpen={() => { setNtf(null); go('tasks'); }}
-            onWithdrawalOpen={(id) => { setNtf(null); go(`profile/${id}`); }}
+            onWithdrawalOpen={(id) => { setNtf(null); const r = wdAll.find((x) => x.id === id); if (r?.sa && slots.onWithdrawal) slots.onWithdrawal('open', r); else go(`profile/${id}`); }}
             onWithdrawalAccept={(id) => { setNtf(null); if (slots.onWithdrawal) slots.onWithdrawal('accept', wdAll.find((r) => r.id === id)!); else go(`profile/${id}`); }}
             onWithdrawalReject={(id) => { setNtf(null); if (slots.onWithdrawal) slots.onWithdrawal('reject', wdAll.find((r) => r.id === id)!); else go(`profile/${id}`); }}
-            onShowAllWithdrawals={() => { setNtf(null); const r = myWithdrawals(wdAll)[0] ?? wdAll[0]; if (slots.onWithdrawal && r) slots.onWithdrawal('all', r); else go('tracker'); }} />
+            onShowAllWithdrawals={() => { setNtf(null); const r = myWithdrawals(wdAll).find((x) => !x.sa) ?? wdAll.find((x) => !x.sa); if (slots.onWithdrawal && r) slots.onWithdrawal('all', r); else go('tracker'); }} />
         </>
       ) : null}
       {big ? <BigToast message={big.text} onUndo={() => { big.undo(); setBig(null); }} onClose={() => setBig(null)} /> : null}

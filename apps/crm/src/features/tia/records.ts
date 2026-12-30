@@ -87,7 +87,7 @@ export function participantRow(f: Fix, v: FlowValues, n: number): NewRow | null 
       case 'Actions': case 'Stage': break;
       case 'Date of Birth': case 'Application': case 'Invoice': case 'WhatsApp Number': row.cells[i] = { ...dash }; break;
       case 'Payments': row.cells[i] = { k: 'num', t: '$0' }; break;
-      case 'Arrival Flight': case 'Return Flight': if (cell) { cell.id = row.id; cell.fl = null; } break;
+      case 'Destination flight': case 'Return flight': if (cell) { cell.id = row.id; cell.fl = null; } break;
       case 'Refer': row.cells[i] = { k: 'txt', t: '—', cls: 'cell' }; break;
       default: if (cell?.k === 'fc') { cell.v = ''; cell.tags = []; cell.lab = cell.lab ?? ''; } break;
     }

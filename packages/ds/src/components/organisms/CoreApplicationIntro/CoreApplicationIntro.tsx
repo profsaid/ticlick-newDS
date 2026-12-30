@@ -14,6 +14,8 @@ export interface CoreApplicationIntroProps {
   onModule?: (m: 'ex' | 'sa') => void;
   /** "Build Core Application" / "Edit Application" pressed. */
   onStart?: () => void;
+  /** "Prototype only: fill with sample data" under the build button; left out when not given. */
+  onSample?: () => void;
   onEditDocuments?: () => void;
   /** Play button of the explainer video slot. */
   onPlay?: () => void;
@@ -48,7 +50,7 @@ const Stat = ({ n, l }: { n: number; l: string }) => (
 );
 
 /** Core Application creation page (`coreCreation`, `coreModTabs`): explainer (banner, what it is, steps, key terms, video slot) and the status card that starts the build. */
-export function CoreApplicationIntro({ created = false, stats = { sections: 0, questions: 0, documents: 0 }, module = 'ex', saLocked = false, onModule, onStart, onEditDocuments, onPlay, onBack, bare, height }: CoreApplicationIntroProps) {
+export function CoreApplicationIntro({ created = false, stats = { sections: 0, questions: 0, documents: 0 }, module = 'ex', saLocked = false, onModule, onStart, onSample, onEditDocuments, onPlay, onBack, bare, height }: CoreApplicationIntroProps) {
   const left: ReactNode = (
     <>
       <div className="rounded-xl bg-primary-100 px-4 py-3 flex items-start gap-3">
@@ -112,6 +114,7 @@ export function CoreApplicationIntro({ created = false, stats = { sections: 0, q
         <div className="text-lg font-semibold text-grey-1000">No core application yet</div>
         <div className="text-sm text-grey-700 max-w-[300px]">Build it once. Every program application starts from it.</div>
         <button type="button" className="btn btn-p h-12 w-full mt-3" onClick={onStart}><Icon name="v:plus" size={18} strokeWidth={2} />Build Core Application</button>
+        {onSample ? <button type="button" className="text-xs text-grey-500 hover:text-primary-1000 underline mt-1" onClick={onSample}>Prototype only: fill with sample data</button> : null}
       </div>
     </div>
   );

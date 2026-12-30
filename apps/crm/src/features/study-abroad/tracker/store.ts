@@ -17,14 +17,33 @@ const clone = <T,>(o: T): T => JSON.parse(JSON.stringify(o)) as T;
 const key = (r: SaRec) => `${r.stg}|${r.pst}`;
 const bk = (program: string, id: string) => `${program}|${id}`;
 
+/* The prototype fills "Assigned to" of some exited records only when the Exited tab is first drawn: until then they show `assignedFirst`. */
+let exitedSeen = false;
+type Seeded = SaRec & { assignedFirst?: string; assignedExited?: string };
+const unseen = (f: TrackerFile): TrackerFile => ({ ...f, rows: f.rows.map((r: Seeded) => (r.assignedFirst === undefined ? r : { ...r, assigned: r.assignedFirst, assignedExited: r.assigned })) });
+export function seeExited() {
+  if (exitedSeen) return;
+  exitedSeen = true;
+  DB.forEach((f, program) => DB.set(program, { ...f, rows: f.rows.map((r: Seeded) => (r.assignedExited !== undefined && r.assigned === r.assignedFirst ? { ...r, assigned: r.assignedExited } : r)) }));
+  emit();
+}
+
 export function useTracker(program: string) {
   const file = useResource(`sa-tracker__${programSlug(program)}` as ResourceKey);
   const v = useSyncExternalStore(subscribe, () => version);
   const raw = file.data as unknown as TrackerFile | undefined;
-  useEffect(() => { if (raw && !DB.has(raw.program)) { DB.set(raw.program, clone(raw)); emit(); } }, [raw]);
+  useEffect(() => { if (raw && !DB.has(raw.program)) { DB.set(raw.program, clone(exitedSeen ? raw : unseen(raw))); emit(); } }, [raw]);
   const data = useMemo(() => (raw ? DB.get(raw.program) ?? raw : undefined), [raw, v]);
   return { data, version: v, isError: file.isError, refetch: file.refetch };
 }
+
+/** Changes with every change of a record (the bell drops a request that is answered). */
+export const useSaVersion = () => useSyncExternalStore(subscribe, () => version);
+
+/** The bell's name link (prototype `wdOpen`): the Tracker takes it once and opens Exited › Pending on that application. */
+let asked: string | null = null;
+export const askSaRequest = (id: string) => { asked = id; window.dispatchEvent(new CustomEvent('sa-tracker-request')); };
+export const takeSaRequest = () => { const id = asked; asked = null; return id; };
 
 export const getRec = (program: string, id: string) => DB.get(program)?.rows.find((r) => r.id === id);
 export const getFile = (program: string) => DB.get(program);

@@ -14,7 +14,7 @@ import { useTableControls } from '@crm/shared/table/useTableControls';
 import { trackerControls } from '@crm/shared/table/controls';
 import { useLedger } from '@crm/shared/ledger/store';
 import { toast } from '@crm/shared/toast/toast';
-import { useTracker, viewHandlers } from '../tracker/store';
+import { seeExited, takeSaRequest, useTracker, viewHandlers } from '../tracker/store';
 import { STAGE_TABS, TAB_ICON, trackerFixture } from '../tracker/columns';
 import { byStudent, hasCom, inTab, stageName, type SaRec } from '../tracker/model';
 import { StatusHoverCard } from '../tracker/hover';
@@ -58,8 +58,17 @@ export const Default = () => {
   /* prototype `saT.wp`: the requests view until "Confirmed" is picked, and it stays that way on the other tabs */
   const [wp, setWp] = useState(true);
   if (tab === 'Exited' && wp !== pend) setWp(pend);
+  useEffect(() => { if (tab === 'Exited' && data) seeExited(); }, [tab, data]);
 
   const go = (t: string) => { setOpen(null); close(); setPage(1); setPend(null); setTab(t); };
+
+  /* the bell's name link: Exited › Pending with that application's side profile */
+  useEffect(() => {
+    const take = () => { const id = takeSaRequest(); if (id) { setTab('Exited'); setPend(null); setWp(true); setPage(1); setOpen({ id }); } };
+    take();
+    window.addEventListener('sa-tracker-request', take);
+    return () => window.removeEventListener('sa-tracker-request', take);
+  }, []);
 
   /* a status cell opens the side profile on the card of its stage */
   const card = (r: SaRec, section?: string) => setOpen({ id: r.id, section: section ?? (r.pst === 'Exited' ? 'Exit' : r.pst === 'Completed' ? (hasCom(r) ? 'Commission' : 'Join') : stageName(r.stg)) });

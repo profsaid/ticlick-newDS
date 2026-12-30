@@ -13,6 +13,7 @@ import { AssignHost } from '@crm/shared/placements/AssignHost';
 import { CeReviewHost } from '@crm/shared/review/CeReviewHost';
 import { ToastHost } from '@crm/shared/toast/toast';
 import { WithdrawalSlots } from '@crm/shared/status/WithdrawalSlots';
+import { SaWithdrawalSlots } from './SaWithdrawals';
 
 const StagePopup = lazy(() => import('@crm/features/study-abroad/tracker/preview'));
 const PopupPreview = (props: PopupPreviewProps) => <Suspense fallback={null}><StagePopup {...props} /></Suspense>;
@@ -61,5 +62,5 @@ export const useCan = (permission: Permission) => can(useSession().user.role, pe
 
 /** Ask Tia needs the router (it navigates and reads the route), so it is mounted inside it: `app/router.tsx` wraps the routes in this. */
 export function WithAskTia({ children }: { children: ReactNode }) {
-  return <TiaProvider userName={useSession().user.name}><WithdrawalSlots>{children}</WithdrawalSlots></TiaProvider>;
+  return <TiaProvider userName={useSession().user.name}><WithdrawalSlots><SaWithdrawalSlots>{children}</SaWithdrawalSlots></WithdrawalSlots></TiaProvider>;
 }

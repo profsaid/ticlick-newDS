@@ -65,6 +65,7 @@ function CeReview({ req: { program, id } }: { req: CeReviewRequest }) {
   const save = (draft: Record<string, string>) => {
     const prev = ceAnswers(k);
     setCeAnswers(k, { ...prev, ...draft });
+    editPax(program, id, { saved: true }) /* Undo takes the answers back, not the "Last update" line, as the prototype does */;
     plToast('Changes saved', () => setCeAnswers(k, prev));
   };
   const btn = 'btn h-12 px-5 xl:px-6';

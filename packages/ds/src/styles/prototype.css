@@ -255,9 +255,9 @@ html,body{height:100%}
   /* ===== list pages: the table fills the page, scrolling happens inside it ===== */
   #page>.tbl-page{min-height:100%;display:flex;flex-direction:column}
   .tbl-page>:first-child{margin-top:0 !important}
-  .tbl-page>.card:last-child{flex:1 1 0;min-height:440px;display:flex;flex-direction:column}
-  .tbl-page>.card:last-child>*{flex-shrink:0}
-  .tbl-page>.card:last-child>.tbl-wrap{flex:1 1 0;min-height:0;overflow:auto}
+  .tbl-page>.card:not(:has(~.card)){flex:1 1 0;min-height:440px;display:flex;flex-direction:column}
+  .tbl-page>.card:not(:has(~.card))>*{flex-shrink:0}
+  .tbl-page>.card:not(:has(~.card))>.tbl-wrap{flex:1 1 0;min-height:0;overflow:auto}
   .tbl-page .tbl thead th{position:sticky;top:0;z-index:4}
   .tbl-page .tbl thead th:first-child,.tbl-page .tbl thead th:last-child,.tbl-page .tbl.stk2 thead th:nth-child(2){z-index:5}
   .tbl-page .tbl tfoot td{position:sticky;bottom:0;z-index:3}
@@ -267,7 +267,7 @@ html,body{height:100%}
   .tbl-page>*{margin:0 !important}
   .tbl-page>.card,.tbl-page>.grid>.card{border:0 !important;border-radius:0 !important;box-shadow:none !important}
   .tbl-page>.card{border-bottom:1px solid var(--c-primary-200) !important}
-  .tbl-page>.card:last-child{border-bottom:0 !important}
+  .tbl-page>.card:not(:has(~.card)){border-bottom:0 !important}
   /* statistics stay raised as bordered cards so the page isn't only horizontal lines */
   .tbl-page>.grid,.tbl-page>.card.grid{gap:12px !important;padding:16px 24px;background:var(--c-white);border-bottom:1px solid var(--c-primary-200) !important}
   .tbl-page>.grid>.card{border:1px solid var(--c-primary-200) !important;border-radius:12px !important}
@@ -279,14 +279,14 @@ html,body{height:100%}
   .tbl-page .tabrow{padding:0 24px;gap:20px}
   .tbl-page .tabrow button{height:48px;font-size:14px}
   .tbl-page .tabrow button:not(.on){color:var(--c-grey-600)}
-  .tbl-page>.card:last-child>.p-4{padding:10px 24px;border-bottom:1px solid var(--c-primary-200)}
-  .tbl-page>.card:last-child>.px-4.pb-3{padding:8px 24px;border-bottom:1px solid var(--c-primary-100);margin:0}
+  .tbl-page>.card:not(:has(~.card))>.p-4{padding:10px 24px;border-bottom:1px solid var(--c-primary-200)}
+  .tbl-page>.card:not(:has(~.card))>.px-4.pb-3{padding:8px 24px;border-bottom:1px solid var(--c-primary-100);margin:0}
   .tbl-page .tbl th:first-child,.tbl-page .tbl td:first-child{padding-left:12px !important}
   .tbl-page .pg-pill{height:32px;padding:0 12px;font-size:13px}
   /* horizontal strips scroll without a scrollbar (it was reserving 6px and pushing the pills/tabs off-centre) */
   .pg-strip,.tabrow{scrollbar-width:none}.pg-strip::-webkit-scrollbar,.tabrow::-webkit-scrollbar{display:none}
   .pg-strip{align-items:center}
-  .tbl-page .card:last-child>div:last-child.border-t{padding:10px 24px}
+  .tbl-page .card:not(:has(~.card))>div:last-child.border-t{padding:10px 24px}
   #page-title .chip svg{width:16px;height:16px}
   #page-title>span:first-child{flex-shrink:0}
   /* narrow screens: tighten the right side before truncating the title */

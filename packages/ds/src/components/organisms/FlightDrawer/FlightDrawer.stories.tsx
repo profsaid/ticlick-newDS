@@ -20,9 +20,9 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** "Arrival Flight" with a flight already added. */
+/** "Destination flight" with a flight already added. */
 export const ArrivalFilled: Story = { args: { values: { no: 'TK 1002', air: 'Istanbul Airport (IST)', date: '2026-11-28', time: '15:30' } } };
-/** "Return Flight" not added yet: every field empty. */
+/** "Return flight" not added yet: every field empty. */
 export const ReturnEmpty: Story = { args: { kind: 'ret' } };
 /** Flight number filled, the date left empty and Confirm pressed: "Enter the arrival date". */
 export const WithError: Story = { args: { values: { no: 'TK 1002' }, error: 'Enter the arrival date' } };

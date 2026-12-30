@@ -52,7 +52,7 @@ const HOSTS = ['Cedar Point', 'Six Flags', 'Hyatt Resort', 'Camp Pinewood'];
 const PRODS: [string, number][] = [['Summer Work & Travel 2027', 2750], ['Camp Counselor 2027', 1450], ['Canada Visa Application', 120], ['United Kingdom Visiting Visa', 60], ['Internship Asia', 2250]];
 
 /** The person Tia is talking about on a lead profile: a lead, or the follow-up row's person. Fields a source does not have are `undefined`. */
-interface Person { id: string; name: string; code: string; email: string; phone: string; status: string; assigned: string; created: string; prog: string[]; rank: string; age?: string; eng?: string; fromLead: boolean }
+interface Person { id: string; name: string; code: string; email: string; phone: string; status: string; assigned: string; created: string; prog: string[]; rank: string; age?: string; eng?: string; nfu?: string; fromLead: boolean }
 
 const touch = (el: Element | null | undefined) => { if (!el) return; el.classList.remove('tia-touch'); void (el as HTMLElement).offsetWidth; el.classList.add('tia-touch'); window.setTimeout(() => el.classList.remove('tia-touch'), 2700); };
 const flashRows = (ids: string[]) => ids.forEach((id) => { const tr = document.querySelector(`#page tr[data-id="${CSS.escape(id)}"]`); if (tr) { tr.classList.remove('tia-flash'); void (tr as HTMLElement).offsetWidth; tr.classList.add('tia-flash'); } });
@@ -129,11 +129,11 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
     if (!m) return null;
     const id = m[1] ?? 'L0';
     const l = leads.find((r) => r.id === id) ?? (m[1] ? undefined : leads[0]);
-    if (l) return { id: l.id, name: l.name, code: l.code, email: l.email, phone: phoneOf(l), status: l.status, assigned: l.assigned, created: l.created, prog: l.prog ?? [], rank: l.rank, age: l.f?.age ?? '', eng: l.f?.eng ?? '', fromLead: true };
+    if (l) return { id: l.id, name: l.name, code: l.code, email: l.email, phone: phoneOf(l), status: l.status, assigned: l.assigned, created: l.created, prog: l.prog ?? [], rank: l.rank, age: l.f?.age ?? '', eng: l.f?.eng ?? '', nfu: l.nfu, fromLead: true };
     const f = fu.find((r) => r.id === id);
-    if (f) return { id: f.id, name: f.name, code: f.code, email: f.email, phone: f.phone, status: f.lstatus, assigned: f.assigned, created: isoFromText(f.created), prog: [f.program], rank: f.rank, fromLead: false };
+    if (f) return { id: f.id, name: f.name, code: f.code, email: f.email, phone: f.phone, status: f.lstatus, assigned: f.assigned, created: isoFromText(f.created), prog: [f.program], rank: f.rank, nfu: f.fst === 'Resolved' ? '' : isoFromText(f.fdate), fromLead: false };
     const first = leads[0];
-    return first ? { id: first.id, name: first.name, code: first.code, email: first.email, phone: phoneOf(first), status: first.status, assigned: first.assigned, created: first.created, prog: first.prog ?? [], rank: first.rank, age: first.f?.age ?? '', eng: first.f?.eng ?? '', fromLead: true } : null;
+    return first ? { id: first.id, name: first.name, code: first.code, email: first.email, phone: phoneOf(first), status: first.status, assigned: first.assigned, created: first.created, prog: first.prog ?? [], rank: first.rank, age: first.f?.age ?? '', eng: first.f?.eng ?? '', nfu: first.nfu, fromLead: true } : null;
   }, [route, leads, fu]);
   const personR = useRef(person);
   personR.current = person;
@@ -354,8 +354,8 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
     },
     summary() {
       respond(['Checking your notes', 'Looking through your leads', 'Looking through your follow-ups'], (m) => {
-        const { leads: L, fu: F } = D.current;
-        const nw = newSince(L), od = overdueList(F), qn = byStatus(L, 'Qualified').length, cn = byStatus(L, 'Contacted').length, nq = nw.filter((r) => r.status === 'Qualified').length;
+        const { leads: L } = D.current;
+        const nw = newSince(L), od = overdueList(L), qn = byStatus(L, 'Qualified').length, cn = byStatus(L, 'Contacted').length, nq = nw.filter((r) => r.status === 'Qualified').length;
         stream(m, ["Here's your day. ", { b: `${od.length} follow-up${od.length === 1 ? ' is' : 's are'} overdue` }, ` and ${nw.length} new lead${nw.length === 1 ? '' : 's'} came in since yesterday${nw.length ? ` — ${nq} of them ${nq === 1 ? 'is' : 'are'} already Qualified` : ''}.`], () => {
           addBlock(m, { id: uid('b'), t: 'stats', stats: [
             { value: nw.length, label: 'New leads since yesterday', act: { k: 'go', path: 'leads' } }, { value: qn, label: 'Qualified leads', act: { k: 'filter', status: 'Qualified' } },
@@ -376,7 +376,7 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
     },
     overdue() {
       respond(['Looking through your follow-ups'], (m) => {
-        const r = overdueList(D.current.fu);
+        const r = overdueList(D.current.leads);
         if (!r.length) {
           stream(m, ['Nothing is overdue — every follow-up is on time.'], () => { addBlock(m, { id: uid('b'), t: 'nil', title: 'No overdue follow-ups', text: 'Every follow-up is on time.', icon: 'clock' }); finish(m, null, ['Summary for today']); });
           return;
@@ -528,7 +528,7 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
     leadSummary() {
       const l = personR.current; if (!l) return;
       respond(['Reading the lead', 'Checking notes and follow-ups', 'Checking programs'], (m) => {
-        const f = nextFollowUp(l, D.current.fu);
+        const f = nextFollowUp(l);
         const n = D.current.noteCount(l.id).length;
         const gaps = [!f && 'No follow-up date', !l.rank && 'No rank', l.age === '' && 'No birth date', l.eng === '' && 'No English level'].filter(Boolean) as string[];
         stream(m, [{ b: l.name }, ' is ', l.status ? { b: l.status } : 'without a status', l.prog.length ? `, interested in ${l.prog.join(', ')}` : '', `, ${l.assigned ? `assigned to ${l.assigned}` : 'not assigned yet'}.${gaps.length ? ' The gaps to act on are below.' : ''}`], () => {
@@ -563,7 +563,7 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
         const cnt: Record<string, number> = {};
         r.forEach((x) => { const p = x.prog?.[0]; if (p) cnt[p] = (cnt[p] ?? 0) + 1; });
         const top = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0];
-        stream(m, ['Of these ', { b: String(r.length) }, `: ${r.filter((x) => x.status === 'Qualified').length} Qualified, ${r.filter((x) => !nextFollowUp(x, D.current.fu)).length} without a follow-up date, ${r.filter((x) => !ownerOf(x)).length} unassigned.`, ...(top ? [' Most are interested in ', { b: top[0] }, '.'] : [])],
+        stream(m, ['Of these ', { b: String(r.length) }, `: ${r.filter((x) => x.status === 'Qualified').length} Qualified, ${r.filter((x) => !nextFollowUp(x)).length} without a follow-up date, ${r.filter((x) => !ownerOf(x)).length} unassigned.`, ...(top ? [' Most are interested in ', { b: top[0] }, '.'] : [])],
           () => finish(m, [`${r.length} selected lead${r.length > 1 ? 's' : ''}`], ['Assign them']));
       });
     },
@@ -690,7 +690,7 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
     if (om) {
       const nm = om[1].trim();
       const x = activeLeads(D.current.leads).find((r) => r.name.toLowerCase() === nm);
-      if (x) return R.openLead(x.id, x.name, nextFollowUp(x, D.current.fu));
+      if (x) return R.openLead(x.id, x.name, nextFollowUp(x));
       const f = D.current.fu.find((r) => r.name.toLowerCase() === nm); // **[OUT OF SCOPE – suggestion]** the sample follow-ups belong to people who are not in the 25 sample leads
       if (f) return R.openLead(f.id, f.name, isoFromText(f.fdate));
     }
@@ -787,8 +787,11 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
         const src = D.current.fu.find((x) => x.id === p.id);
         const f = { ...(src ?? {}), id: `FUT${Date.now().toString(36)}`, name: p.name, code: p.code, email: p.email, phone: p.phone, assigned: p.assigned, program: p.prog[0] ?? '', lstatus: p.status, ln: 1, lnLatest: { at: fmtDate(today()), by: D.current.me }, fst: d === today() ? 'Due today' : 'Upcoming', mn: 0, src: src?.src ?? '', rank: p.rank, labels: [], created: fmtDate(p.created), upd: fmtDate(today()), fdate: fmtDate(d), channel: ch, lnFollow: { kind: d === today() ? 'today' : 'upcoming', date: fmtDate(d) } } as unknown as FollowRow;
         writeFu((r) => [f, ...r]);
+        const hadNfu = D.current.leads.find((x) => x.id === p.id)?.nfu ?? '';
+        const setNfu = (nfu: string) => writeLeads((r) => r.map((x) => (x.id === p.id ? { ...x, nfu } : x)));
+        if (p.fromLead) setNfu(hadNfu && hadNfu < d ? hadNfu : d);
         window.setTimeout(() => touch(pageCard()), 50);
-        done(mid, bid, 'fu', { name: `Follow-up · ${fmtDate(d)}`, meta: `With ${p.name}`, chips: [ch], open: { k: 'open', id: p.id } }, () => writeFu((r) => r.filter((x) => x.id !== f.id)));
+        done(mid, bid, 'fu', { name: `Follow-up · ${fmtDate(d)}`, meta: `With ${p.name}`, chips: [ch], open: { k: 'open', id: p.id } }, () => { writeFu((r) => r.filter((x) => x.id !== f.id)); if (p.fromLead) setNfu(hadNfu); });
       });
     } else if (b.kind === 'assign') {
       const o = v.o, ids = [...D.current.selection];
@@ -1276,17 +1279,17 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   /* the daily peek: once a day, 2.5 s after the data is in, only when something is overdue */
   useEffect(() => {
-    if (!fuQ.data || peekGone) return undefined;
+    if (!leadsQ.data || peekGone) return undefined;
     const t = window.setTimeout(() => {
       if (openR.current || D.current.finder || /^(sa\/)?(create|core)/.test(D.current.route)) return;
       let shown = false; try { shown = localStorage.getItem('tiaPeek') === today(); } catch { /* storage blocked */ }
-      const n = overdueList(D.current.fu).length;
+      const n = overdueList(D.current.leads).length;
       if (shown || !n) return;
       void loadTiaKit().catch(() => undefined);
       setPeek(n);
     }, 2500);
     return () => window.clearTimeout(t);
-  }, [!!fuQ.data, peekGone]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [!!leadsQ.data, peekGone]); // eslint-disable-line react-hooks/exhaustive-deps
   const dismissPeek = () => { try { localStorage.setItem('tiaPeek', today()); } catch { /* storage blocked */ } setPeek(null); setPeekGone(true); };
   /* "Hey Tia" listens from page load (default on): at once when the browser already allows the microphone, after the first click or key press when it will ask */
   useEffect(() => {

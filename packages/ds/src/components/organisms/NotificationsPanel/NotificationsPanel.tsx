@@ -46,6 +46,8 @@ export interface NotificationWithdrawal {
   at: string;
   /** Staff member the participant is assigned to (the tab lists the signed-in member's requests). */
   assigned?: string;
+  /** A Study Abroad application: its program (`program` reads "<program> · <school>"). */
+  sa?: string;
 }
 
 export interface NotificationsPanelProps {

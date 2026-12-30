@@ -38,6 +38,23 @@ with sync_playwright() as p:
             if d is None: print("NO TABLE", prog, v); continue
             if not out.get("tabs"): out["tabs"] = d["tabs"]
             out["views"][v] = {"cols": d["cols"], "rows": d["rows"], "pager": d["pager"]}
+        # Completed / Exited / Pending keep the step columns of the stage tab chosen last: read them for the other stages (Profile's are in the views; Visa and All have none)
+        out["statusSteps"] = {}
+        click = "t=>{const b=[...document.querySelectorAll('#page .tabrow button')].find(x=>x.innerText.trim().startsWith(t));b&&b.click()}"
+        for st in ("Ticket", "Interview", "Travel"):
+            step = out["statusSteps"][st] = {"cols": [], "rows": {}}
+            for v in ("Completed", "Exited", "Pending"):
+                pg.evaluate("()=>{S.xf&&S.xf.ceTrack&&delete S.xf.ceTrack.arch;render()}"); pg.wait_for_timeout(300)
+                pg.evaluate(click, st); pg.wait_for_timeout(500)
+                pg.evaluate(click, "Exited" if v == "Pending" else v); pg.wait_for_timeout(600)
+                pg.evaluate("p=>{pstS().pend=p;render()}", v == "Pending"); pg.wait_for_timeout(300)
+                if v != "Pending": pg.evaluate("()=>{S.xf=S.xf||{};S.xf.ceTrack=S.xf.ceTrack||{};S.xf.ceTrack.arch=new Set(['Archived','Not archived']);render()}"); pg.wait_for_timeout(500)
+                d = pg.evaluate(ex.JS, ["tracker", v])
+                if d is None: continue
+                names = [c["label"] for c in d["cols"]]
+                a, z = names.index("Last update") + 1, names.index("Actions")
+                step["cols"] = d["cols"][a:z]
+                for r in d["rows"]: step["rows"][r["id"]] = r["cells"][a:z]
         out["tabs"] = [{"t": m.group(1), "n": m.group(2)} if (m := re.match(r"^(.*?)\s+(\d[\d,]*)", t["t"])) else {"t": t["t"], "n": "0"} for t in out["tabs"]]  # Exited also carries the red count of pending requests after its own count
         f = repo / f"packages/mocks/data/ce-tracker__{slug(prog)}.json"
         f.write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False))

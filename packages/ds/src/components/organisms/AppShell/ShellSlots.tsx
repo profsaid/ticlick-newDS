@@ -27,7 +27,9 @@ export interface ShellSlots {
   /** Open withdrawal requests of every participant (the bell lists the signed-in member's, "Show all withdrawals" counts them all). Omit for the sample data. */
   withdrawals?: NotificationWithdrawal[];
   /** The bell's Withdrawals tab: "Review and accept" (`accept`), Reject (`reject`) or "Show all withdrawals" (`all`, with the first request to open on). */
-  onWithdrawal?: (action: 'accept' | 'reject' | 'all', request: NotificationWithdrawal) => void;
+  onWithdrawal?: (action: 'accept' | 'reject' | 'all' | 'open', request: NotificationWithdrawal) => void;
+  /** "Show all withdrawals <n>" when it is not the number of `withdrawals` (the prototype counts the Cultural Exchange requests only). */
+  withdrawalsTotal?: number;
 }
 
 const ShellSlotsContext = createContext<ShellSlots>({});

@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import type { BuilderQuestion, BuilderSection } from '@/components/organisms/ApplicationBuilder';
-import { LINKED_QUESTIONS } from '@/components/organisms/ApplicationBuilder/builderData';
+import { LINKED_QUESTIONS, RECOMMENDED_SECTIONS } from '@/components/organisms/ApplicationBuilder/builderData';
 import type { BuilderDocument } from '@/components/organisms/DocumentsBuilder';
 import { checkMedia } from '@/components/molecules/FileDropzone';
 import type { RuleType } from '@/components/molecules/RuleCard';
@@ -182,6 +182,16 @@ export const wtSections = (): StoreSection[] => WT_APP.map((sec) => ({
 }));
 /** What was published from the wizard, by row id (prototype `S.progWiz`). */
 export const savedPrograms = new Map<string, WizSnapshot>();
+/** The prototype's `coreSample` shortcut: every recommended section with its fixed questions, three fixed documents, published. */
+export function fillCoreSample() {
+  const off = (t: (typeof RECOMMENDED_SECTIONS)[number]) => [...(t[2] ?? []), ...(isSA() ? t[3] ?? [] : [])];
+  coreStore.update((c) => {
+    c.sections = RECOMMENDED_SECTIONS.map((t) => ({ id: uid(), name: t[0], badge: '', questions: t[1].filter((n) => !off(t).includes(n)).map((n) => mkFx(n)) }));
+    c.docs = ['Passport', 'University Transcripts', 'National ID'].map((n) => ({ id: uid(), fixed: true, sysName: n, name: n, required: false }));
+    c.secIdx = 0; c.docSel = 0; c.created = true;
+    c.base = structuredClone({ sections: c.sections, docs: c.docs });
+  });
+}
 export const wizSnapshot = (w: WizState): WizSnapshot => structuredClone({ info: w.info, stages: w.stages, sections: w.sections, docs: w.docs, sch: w.sch, saFixed: w.saFixed });
 
 export interface ProgramTableRow { id?: string | number; name: string; status?: string; start?: string; deadline?: string }

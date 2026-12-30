@@ -20,9 +20,9 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Arrival Flight with a flight: date in the cell colour, " · time" in grey; the pen shows on hover. */
+/** Destination flight with a flight: date in the cell colour, " · time" in grey; the pen shows on hover. */
 export const FilledArrival: Story = {};
-/** Return Flight with a flight. */
+/** Return flight with a flight. */
 export const FilledReturn: Story = { args: { kind: 'ret', flight: RETURN } };
 /** No flight yet: "—", and "+ Add" on hover. */
 export const Empty: Story = { args: { flight: undefined } };

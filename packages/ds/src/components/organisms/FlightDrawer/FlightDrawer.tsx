@@ -7,7 +7,7 @@ import { UaField, UaGrid, UaInput, UaNote } from '@/components/organisms/AddPaym
 import { DrawerDialog } from '@/components/organisms/DrawerDialog';
 
 export interface FlightDrawerProps {
-  /** Which flight: "Arrival Flight" (Destination Flight card) or "Return Flight" (Return Home Flight card). */
+  /** Which flight: "Destination flight" or "Return flight". */
   kind: FlightKind;
   /** Participant's full name, shown in the note at the top. */
   name: string;
@@ -26,7 +26,7 @@ export interface FlightDrawerProps {
 }
 
 /**
- * Prototype `flDlg(r, w)` (7 Dec) — the flight drawer opened by `FlightCell`: title "Arrival Flight" / "Return Flight", the participant's name in a note,
+ * Prototype `flDlg(r, w)` (7 Dec) — the flight drawer opened by `FlightCell`: title "Destination flight" / "Return flight", the participant's name in a note,
  * one card with the flight-info icon in a 44 px primary-100 circle, its title and sub-title, and the fields Flight Number, Arrival / Return Airport, Arrival / Return Date * and Arrival / Return Time.
  * The date is required as soon as any other field is filled ("Enter the arrival date" / "Enter the return date"). Cancel / Confirm. Built on `DrawerDialog`.
  */

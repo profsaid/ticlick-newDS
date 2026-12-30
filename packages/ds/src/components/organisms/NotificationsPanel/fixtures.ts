@@ -230,7 +230,7 @@ export const NOTIFICATION_TASKS: NotificationTask[] = [
 
 /** The prototype's withdrawal requests (`bellWd()`: Active participants with a request, from every program). */
 /** Every open withdrawal request of the Cultural Exchange participants (prototype `wdAllL()`), with the staff member each participant is assigned to.
- * 9 Dec 19:44: requests with no assignee were given to the signed-in staff member (`ME`) in the sample data. Study Abroad requests (15 Dec) are not here: that module is paused. */
+ * 9 Dec 19:44: requests with no assignee were given to the signed-in staff member (`ME`) in the sample data. Study Abroad requests are `SA_WITHDRAWALS`. */
 export const NOTIFICATION_WITHDRAWALS: NotificationWithdrawal[] = [
   { id: 'PX8', name: 'Salma Helmy', program: 'Volunteer in Spain', why: 'I want to join next year instead.', at: '23 Nov 2026', assigned: 'Mohamed Saeed' },
   { id: 'PX429', name: 'Adam Ramadan', program: 'Hospitality in Dubai', why: 'I got a job offer and can’t travel this summer.', at: '22 Nov 2026', assigned: 'Ahmad Al-Mashaikh' },
@@ -239,6 +239,18 @@ export const NOTIFICATION_WITHDRAWALS: NotificationWithdrawal[] = [
   { id: 'PX1692', name: 'Farah Yassin', program: 'English in UK', why: 'I got a job offer and can’t travel this summer.', at: '23 Nov 2026', assigned: 'Aya Alaa' },
   { id: 'PX2113', name: 'Mostafa Said', program: 'Internship', why: 'My family can’t cover the program fees.', at: '22 Nov 2026', assigned: 'Ehab Mutaweaa' },
   { id: 'PX2955', name: 'Ali Shawky', program: 'Summer Work & Travel', why: 'I got a job offer and can’t travel this summer.', at: '20 Nov 2026', assigned: 'Mohamed Saeed' },
+];
+/** The Study Abroad requests of the applications assigned to the signed-in staff member (prototype `bellWd()`, 15 Dec): listed after the Cultural Exchange ones. */
+export const SA_WITHDRAWALS: NotificationWithdrawal[] = [
+  { id: 'SS571', name: 'Fady Essam', sa: 'Business in the UK', program: 'Business in the UK · University of Liverpool', why: 'I got a better offer from another university', at: 'Today', assigned: 'Mohamed Saeed' },
+  { id: 'SS2960', name: 'Reem Said', sa: 'Engineering in Germany', program: 'Engineering in Germany · University of Bonn', why: 'I want to apply next intake instead', at: '2 days ago', assigned: 'Mohamed Saeed' },
+  { id: 'SS3751', name: 'Ali Kamal', sa: 'Architecture in Spain', program: 'Architecture in Spain · University of Málaga', why: 'I got a better offer from another university', at: 'Today', assigned: 'Mohamed Saeed' },
+  { id: 'SS5610', name: 'Khaled Zaki', sa: 'Business in the UK', program: 'Business in the UK · University of Leeds', why: 'I want to apply next intake instead', at: '2 days ago', assigned: 'Mohamed Saeed' },
+  { id: 'SS6132', name: 'Mostafa Lotfy', sa: 'Fashion in France', program: 'Fashion in France · Université de Strasbourg', why: 'I got a better offer from another university', at: 'Today', assigned: 'Mohamed Saeed' },
+  { id: 'SS8521', name: 'Farah Sabry', sa: 'Computer Science in the Netherlands', program: 'Computer Science in the Netherlands · Erasmus University Rotterdam', why: 'I want to apply next intake instead', at: '2 days ago', assigned: 'Mohamed Saeed' },
+  { id: 'SS10111', name: 'Khaled Khaled', sa: 'Design in Italy', program: 'Design in Italy · University of Pisa', why: 'I got a better offer from another university', at: 'Today', assigned: 'Mohamed Saeed' },
+  { id: 'SS10641', name: 'Jana Ibrahim', sa: 'Engineering in Germany', program: 'Engineering in Germany · University of Freiburg', why: 'I can’t afford the tuition this year', at: 'Yesterday', assigned: 'Mohamed Saeed' },
+  { id: 'SS11171', name: 'Ziad Helmy', sa: 'Fashion in France', program: 'Fashion in France · Université de Strasbourg', why: 'I want to apply next intake instead', at: '2 days ago', assigned: 'Mohamed Saeed' },
 ];
 /** The signed-in staff member of the sample data (prototype `ME`). */
 export const NOTIFICATION_ME = 'Mohamed Saeed';

@@ -7,7 +7,7 @@ const meta = {
   parameters: { layout: 'padded' },
   decorators: [(S) => <div style={{ width: 1248, height: 939 }}><S /></div>],
   args: { height: 939 },
-  argTypes: { created: { control: 'boolean' }, module: { control: 'inline-radio', options: ['ex', 'sa'] }, onStart: { action: 'start' }, onEditDocuments: { action: 'edit documents' }, onModule: { action: 'module' } },
+  argTypes: { created: { control: 'boolean' }, module: { control: 'inline-radio', options: ['ex', 'sa'] }, onStart: { action: 'start' }, onEditDocuments: { action: 'edit documents' }, onSample: { action: 'sample' }, onModule: { action: 'module' } },
 } satisfies Meta<typeof CoreApplicationIntro>;
 export default meta;
 type Story = StoryObj<typeof meta>;

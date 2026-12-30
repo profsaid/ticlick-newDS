@@ -3,7 +3,6 @@ import { Avatar } from '@/components/atoms/Avatar';
 import { Checkbox } from '@/components/atoms/Checkbox';
 import { IconButton } from '@/components/atoms/IconButton';
 import { SelectButton } from '@/components/atoms/SelectButton';
-import { Switch } from '@/components/atoms/Switch';
 import { TextInput } from '@/components/atoms/TextInput';
 import { NumStepper } from '../NumStepper';
 import { RangeSlider } from '../RangeSlider';
@@ -143,7 +142,10 @@ function Field({ label, value, placeholder = 'Select', onOpen, help, sel }: { la
 function Toggle({ checked, label, onChange, tip }: { checked: boolean; label: string; onChange: (v: boolean) => void; tip?: string }) {
   return (
     <div className="togrow">
-      <span className="row g8 togl"><Switch checked={checked} onChange={onChange} aria-label={label} />{label}</span>
+      <label className="row g8 togl">
+        <input type="checkbox" role="switch" className="sr-only" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+        <span className={checked ? 'tog on' : 'tog'} aria-hidden="true" />{label}
+      </label>
       {tip && <span title={tip} className="mut"><SaIcon name="outline/info-circle" size={16} /></span>}
     </div>
   );

@@ -1,12 +1,13 @@
 // Page `CeTracker` — one component per state; ../routes.ts says which one each route renders.
 import { openColumnSettings } from '@crm/shared/table/useColumnSettings';
 import { RowOpsContext } from '@crm/shared/table/cells';
-import { toast as showToast } from '@crm/shared/toast/toast';
+import { bigToast, toast as showToast } from '@crm/shared/toast/toast';
 import { useEffect, useMemo, useState } from 'react';
 import { ListPage } from '@/components/templates/ListPage';
 import { Icon } from '@/components/atoms/Icon';
 import { ProgramSwitcher } from '@/components/molecules/ProgramSwitcher';
-import { ConfirmDialog } from '@/components/molecules/ConfirmDialog';
+import { Shell } from '@crm/shared/status/MoveShell';
+import { StatusToast } from '@/components/molecules/StatusToast';
 import { Toast } from '@/components/molecules/Toast';
 import { PickerPopover } from '@/components/molecules/PickerPopover';
 import { Avatar } from '@/components/atoms/Avatar';
@@ -46,7 +47,7 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
 
 /** One program's tracker, extracted from the prototype (`packages/mocks/scripts/extract-ce-tracker.py`): the 5 stage views, Completed, Exited and Exited › Pending,
  * each with its own columns and every row. Completed / Exited hold the archived rows too, marked `arch` (13 Dec: Archived is a filter, not a tab). */
-interface TrackerFile { program: string; tabs: Array<{ t: string; n: string }>; views: Record<string, TableFixture> }
+interface TrackerFile { program: string; tabs: Array<{ t: string; n: string }>; views: Record<string, TableFixture>; /** The step cells of the Completed / Exited / Pending records under the other stages (the views hold Profile's). */ statusSteps?: Record<string, { cols: TableFixture['cols']; rows: Record<string, Cell[]> }> }
 type Cell = Record<string, unknown>;
 
 /**
@@ -113,6 +114,35 @@ function withLedger(fx: TableFixture): TableFixture {
     return { ...r, cells };
   }) };
 }
+/** Saved in the application review: the prototype writes the text 'Just now' into a number of days, so its cell reads "Just now days ago" (copied as it is). */
+function withSaved(fx: TableFixture, edits: Record<string, { saved?: boolean }>): TableFixture {
+  const at = fx.cols.findIndex((c) => c.label === 'Last update');
+  if (at < 0 || !Object.values(edits).some((e) => e.saved)) return fx;
+  return { ...fx, rows: fx.rows.map((r) => {
+    if (!edits[r.id]?.saved) return r;
+    const cells = r.cells.slice();
+    cells[at] = { ...cells[at], a: 'Just now days ago', cls: 'cell text-grey-900' } as never;
+    return { ...r, cells };
+  }) };
+}
+/** Completed / Exited / Exited › Pending keep the step columns of the stage tab chosen last (the prototype's `ui.stage`): Visa and All have none. */
+function withStageSteps(views: Record<string, TableFixture>, raw: TrackerFile, stage: string): Record<string, TableFixture> {
+  if (stage === 'Profile') return views;
+  const own = STEPS.Profile, cols = raw.statusSteps?.[stage]?.cols ?? [];
+  return Object.fromEntries(Object.entries(views).map(([v, fx]) => {
+    if (v !== 'Completed' && v !== 'Exited' && v !== 'Pending') return [v, fx];
+    const labels = fx.cols.map((c) => c.label);
+    const end = labels.indexOf('Actions'), from = labels.indexOf('Last update') + 1;
+    if (from < 1 || end < 0 || !own) return [v, fx];
+    /* a participant who reached this tab during the session has no extracted step cells: its row in the stage view has them */
+    const inStage = new Map((raw.views[stage]?.rows ?? []).map((r) => [r.id, r]));
+    const at = raw.views[stage]?.cols.map((c) => c.label) ?? [];
+    return [v, { ...fx, cols: [...fx.cols.slice(0, from), ...cols, ...fx.cols.slice(end)], rows: fx.rows.map((r) => {
+      const steps = raw.statusSteps?.[stage]?.rows[r.id] ?? cols.map((c) => inStage.get(r.id)?.cells[at.indexOf(c.label)] ?? { k: 'dash', t: '–' });
+      return { ...r, cells: [...r.cells.slice(0, from), ...steps, ...r.cells.slice(end)] };
+    }) } as TableFixture];
+  }));
+}
 const txt = (c: Cell | undefined) => String(c?.name ?? c?.t ?? c?.v ?? '').toLowerCase();
 
 /** The prototype's search on the Tracker (`paxRows`): name, code, email and phone. */
@@ -151,7 +181,7 @@ const Page = ({ view: asked }: { view: TrackerView }) => {
   const visas = useVisaRecords(program);
   const { version: ledgerVersion } = useLedger(false);
   const plEdits = usePlEdits(program);
-  const data = useMemo(() => (raw ? { ...raw, views: Object.fromEntries(Object.entries(withEdits(withChanges(raw.views, changes), edited)).map(([v, fx]) => [v, withPlacements(withLedger(withVisa(fx, visas)), plEdits) as TableFixture])) as Record<string, TableFixture> } : undefined), [raw, changes, edited, visas, ledgerVersion, plEdits]);
+  const data = useMemo(() => (raw ? { ...raw, views: Object.fromEntries(Object.entries(withStageSteps(withEdits(withChanges(raw.views, changes), edited), raw, stage)).map(([v, fx]) => [v, withSaved(withPlacements(withLedger(withVisa(fx, visas)), plEdits) as TableFixture, edited)])) as Record<string, TableFixture> } : undefined), [raw, changes, edited, visas, ledgerVersion, plEdits, stage]);
   const [plMore, setPlMore] = useState<{ anchor: HTMLElement; ids: string[]; clear: () => void } | null>(null) /* bulk More → Assign placements (prototype `paxMore`) */;
   const key = view === 'Active' ? stage : view === 'Exited' && pend ? 'Pending' : status;
   const [archSel, setArchSel] = useState<string[]>([]);
@@ -208,11 +238,13 @@ const Page = ({ view: asked }: { view: TrackerView }) => {
     else if (a.startsWith('Width')) setWidth((w) => ({ ...w, [st]: { 'Width: Compact': 248, 'Width: Default': 300, 'Width: Wide': 380 }[a as string] as number }));
     else setSort((m) => ({ ...m, [st]: a === 'Default order' ? null : a.includes('name') ? 'name' : a.includes('progress') ? 'progress' : 'reached' }));
   };
-  const doMove = (code: string, name: string, to: string) => {
+  const [moveToast, setMoveToast] = useState<{ message: string; undo: () => void } | null>(null) /* after "Move anyway": the toast with the popup's arrow */;
+  const doMove = (code: string, name: string, to: string, confirmed?: boolean) => {
     const prev = moved[code];
     setMoved((m) => ({ ...m, [code]: to }));
-    setToast(`${name} moved to ${to} stage`);
-    setUndo(() => () => setMoved((m) => { const n = { ...m }; if (prev) n[code] = prev; else delete n[code]; return n; }));
+    const message = `${name} moved to ${to} stage`;
+    const undo = () => { setMoved((m) => { const n = { ...m }; if (prev) n[code] = prev; else delete n[code]; return n; }); showToast('Undone'); };
+    if (confirmed) setMoveToast({ message, undo }); else bigToast(message, undo);
   };
   const onMoveCard = (from: string, code: string, to: string) => {
     const c = (board.data as unknown as KanbanFile | undefined)?.cards.find((x) => x.code === code);
@@ -237,7 +269,7 @@ const Page = ({ view: asked }: { view: TrackerView }) => {
       <PaxCard>
         {layout === 'kanban' ? null : <TrackerStatusTabs stages={['All', ...STAGES].map((s) => ({ stage: s, count: count(s) }))} stage={stage} view={view}
           counts={{ Completed: count('Completed'), Exited: count('Exited') }} pending={data?.views.Pending?.rows.length ?? 0} pendingOn={pend}
-          onStageChange={(s) => go('Active', s)} onViewChange={(v) => go(v, 'Profile', v)} onPendingChange={(v) => { setOpen(null); setPend(v); setPage(1); }} />}
+          onStageChange={(s) => go('Active', s)} onViewChange={(v) => go(v, stage, v)} onPendingChange={(v) => { setOpen(null); setPend(v); setPage(1); }} />}
         <TableToolbar variant="participants" layout={layout} onLayoutChange={setLayout} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} {...ctl.toolbar} onSettings={() => openColumnSettings('page:tracker')} extra={<button type="button" className="btn btn-p h-10 px-4" aria-label="Add" onClick={() => showToast('Add Participants — not part of this flow')}><Icon name="v:plus" size={18} />Add</button>} />
         {layout === 'kanban' ? <KanbanBoard columns={columns}
             onColumnAction={onColumn} onMoveCard={onMoveCard} onResizeColumn={(st, w) => setWidth((m) => { const n = { ...m }; if (w) n[st] = w; else delete n[st]; return n; })} onAssignCard={(_st, code, anchor) => { const c = (board.data as unknown as KanbanFile | undefined)?.cards.find((x) => x.code === code); if (c) setPick({ id: c.id, name: c.name, anchor }); }} onOpenCard={(_st, code) => { const c = (board.data as unknown as KanbanFile | undefined)?.cards.find((x) => x.code === code); if (c) setOpen(c.id); }} onExpand={(st) => setHidden((h) => h.filter((x) => x !== st))}
@@ -253,10 +285,11 @@ const Page = ({ view: asked }: { view: TrackerView }) => {
         items={EMPLOYEES.map((o) => ({ value: o, content: <><Avatar name={o} size={22} /><span className="flex-1 truncate">{o}</span>{cur(pick.id) === o ? <Icon name="v:tickCircle" size={16} color="var(--c-primary-1000)" /> : null}</> }))}
         footer={cur(pick.id) ? { label: 'Clear Selection', value: '' } : undefined}
         onPick={(v) => { const { id, name } = pick; const prev = editPax(program, id, { assigned: v }); setToast(v ? `Assigned to ${v}` : 'Unassigned'); setUndo(() => () => restorePax(program, id, prev)); void name; }} /> : null}
-      {ask ? <ConfirmDialog title={`Move ${ask.name} to ${ask.to}?`} confirmLabel="Move anyway" onCancel={() => setAsk(null)} onConfirm={() => { doMove(ask.code, ask.name, ask.to); setAsk(null); }}>
-        <p className="text-sm mb-3">{ask.missing.length} step{ask.missing.length > 1 ? 's are' : ' is'} not complete yet. The participant can still be moved — the steps stay open in their stage.</p>
+      {ask ? <Shell title={`Move ${ask.name} to ${ask.to}?`} icon="m" onClose={() => setAsk(null)} actions={[{ label: 'Cancel' }, { label: 'Move anyway', variant: 'primary', onClick: () => { doMove(ask.code, ask.name, ask.to, true); } }]}>
+        <div className="flex items-start gap-3 rounded-xl bg-yellow-100 text-yellow-800 p-3 mb-3"><Icon name="v:info" size={20} color="#C27803" /><div className="text-sm">{ask.missing.length} step{ask.missing.length > 1 ? 's are' : ' is'} not complete yet. The participant can still be moved — the steps stay open in their stage.</div></div>
         <ul className="flex flex-col gap-2">{ask.missing.map(([s, x]) => <li key={s + x} className="flex items-center gap-2 text-sm"><span className="w-5 h-5 rounded-full border-2 border-grey-300" /><span className="text-grey-1000">{x}</span><span className="pill !h-6 !px-2 !text-[11px] bg-primary-100 text-primary-1000 ml-auto">{s}</span></li>)}</ul>
-      </ConfirmDialog> : null}
+      </Shell> : null}
+      {moveToast ? <StatusToast kind="move" message={moveToast.message} onUndo={() => moveToast.undo()} onClose={() => setMoveToast(null)} /> : null}
       {toast ? <Toast message={toast} open autoClose onUndo={undo ?? undefined} onClose={() => { setToast(null); setUndo(null); }} /> : null}
     </ListPage>
   );

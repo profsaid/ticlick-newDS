@@ -1,3 +1,4 @@
+import { Select } from '@/components/atoms/Select';
 import type { ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { Icon } from '@/components/atoms/Icon';
@@ -52,10 +53,7 @@ export function NoteComposer({ variant = 'form', minDate, followUpLabel, onSave,
       <div className={clsx('grid grid-cols-2 gap-2 mt-2')}>
         <label className="text-[11px] text-grey-600">Next follow-up date<input type="date" min={minDate} className="inp !h-9 !text-sm mt-1" /></label>
         <label className="text-[11px] text-grey-600">Channel
-          <select className="inp !h-9 !text-sm !py-0 mt-1" defaultValue="">
-            <option value="">Select</option>
-            {FOLLOW_UP_CHANNELS.map((c) => <option key={c}>{c}</option>)}
-          </select>
+          <Select className="inp !h-9 !text-sm !py-0 mt-1" aria-label="Channel" options={[{ value: '', label: 'Select' }, ...FOLLOW_UP_CHANNELS.map((c) => ({ value: c, label: c }))]} />
         </label>
       </div>
     </div>

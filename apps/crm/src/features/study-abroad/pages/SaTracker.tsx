@@ -37,6 +37,7 @@ export const Default = () => {
   const { data, version, isError, refetch } = useTracker(program);
   const { version: ledgerVersion } = useLedger();
   const [tab, setTab] = useState('Shortlist');
+  const [dash, setDash] = useState(false) /* the header's dashboard button (prototype `dashBtn`): this page has no cards to show, only the button's state */;
   const [pendPick, setPend] = useState<boolean | null>(null);
   const [query, setQueryRaw] = useState('');
   const [page, setPage] = useState(1);
@@ -117,7 +118,7 @@ export const Default = () => {
   void version; void ledgerVersion;
 
   return (
-    <ListPage route="sa/tracker" chips={<ProgramSwitcher programs={list} value={program} counts={counts} defaultProgram={defaultProgram} onDefaultChange={setDefault} onApplied={(m) => toast(m)}
+    <ListPage route="sa/tracker" dashboardToggle statsOpen={dash} onToggleStats={() => setDash((d) => !d)} chips={<ProgramSwitcher programs={list} value={program} counts={counts} defaultProgram={defaultProgram} onDefaultChange={setDefault} onApplied={(m) => toast(m)}
       onChange={(p) => { setOpen(null); close(); setProgram(p); setPage(1); setQueryRaw(''); setPend(null); ctl.reset(); }} />}>
       <PaxCard>
         <TrackerStatusTabs
@@ -132,7 +133,7 @@ export const Default = () => {
               <div className="text-base font-medium text-grey-1000">{`Nothing in ${stageName(tab)}`}</div>
               <div className="text-sm text-grey-600 mt-1">{tab === 'Exited' ? 'Applications that exit show here with their reason.' : tab === 'Completed' ? 'Students who joined show here.' : 'No application is in this stage right now.'}</div>
             </div>
-          ) : <FixturePageTable key={`${tab}${pend}`} bulkExtra={['Deposit', 'Final Offer', 'Exited'].includes(tab) ? bulkExtra : undefined} settingsKey={`page:sa/tracker:${tab}${pend ? ':p' : ''}`} onRowClick={(r: { id: string }) => setOpen({ id: String(r.id) })} onViewRows={(rs: { id: string }[]) => setViewIds(rs.map((r) => String(r.id)))} fixture={fixture} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} />}
+          ) : <FixturePageTable key={`${tab}${pend}`} bulkExtra={['Deposit', 'Final Offer', 'Exited'].includes(tab) ? bulkExtra : undefined} openRowId={open?.id ?? null} settingsKey={`page:sa/tracker:${tab}${pend ? ':p' : ''}`} onRowClick={(r: { id: string }) => setOpen({ id: String(r.id) })} onViewRows={(rs: { id: string }[]) => setViewIds(rs.map((r) => String(r.id)))} fixture={fixture} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} />}
       </PaxCard>
       {ctl.overlays}
       {data ? <StatusHoverCard file={data} /> : null}

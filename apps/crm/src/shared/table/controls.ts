@@ -1,5 +1,5 @@
 import { VISA_STATUSES } from '@/utils/visa';
-import type { ControlsSpec, FilterSpec } from './useTableControls';
+import type { ControlsSpec, FilterSpec, FixtureRowLike } from './useTableControls';
 import { cellText, isoOfText } from './cells';
 
 const FLIGHTS = [{ label: 'Destination flight', col: 'Destination flight', type: 'dq' }, { label: 'Return flight', col: 'Return flight', type: 'dq' }] as const;
@@ -8,15 +8,24 @@ const NOTES = { label: 'Number of notes', col: 'Notes', type: 'notes' } as const
 const relIso = (t: string) => { const d = new Date(); const n = /^Today/.test(t) ? 0 : /^Yesterday/.test(t) ? 1 : Number(/^(\d+) days?/.exec(t)?.[1] ?? NaN); if (Number.isNaN(n)) return isoOfText(t); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10); };
 const latestOf = (c: unknown) => /Latest (.+) by (.+)$/.exec(String((c as { tip?: string } | undefined)?.tip ?? ''));
 const NOTE_PEOPLE = ['Mohamed Saeed', 'Ahmad Al-Mashaikh', 'Saad Mohamed', 'Aya Alaa', 'Ehab Mutaweaa'];
+/* Choice lists the prototype's panel holds whatever the rows hold (`FC_DEF.assigned`, `LABELS`, `PRT`); `__none` = "None" */
+const ASSIGNEES = [...NOTE_PEOPLE, '__none'];
+const APP_VALUES = ['Waiting screening', 'In progress', 'Under review', 'Returned', 'Approved by partner', 'Returned to partner', 'Approved'];
+const LABEL_LIST = ['Design', 'VIP', 'Urgent', 'Returning', 'Docs missing', '__none'];
+const PARTNER_AUTHORS = ['Elif Campus German', 'Travel Gates', 'Global Bridge', 'CIEE'];
+/* All Participants filters on the record's own fields, which its cells do not show; in the sample they follow the record number (`CA<n>`, prototype `S.T.ceApps`) */
+const caNo = (r: FixtureRowLike) => Number(String(r.id).replace(/\D/g, '')) || 0;
+const CA_ASSIGNEE = ['Mohamed Saeed', '', 'Ahmad Al-Mashaikh', 'Saad Mohamed', '', 'Aya Alaa', 'Ehab Mutaweaa'];
+const CA_ENGLISH = ['Beginner', 'Intermediate', 'Advanced', ''];
 const EX_STG = ['Profile', 'Ticket', 'Interview', 'Visa', 'Travel'];
 const VISA_ST = [...VISA_STATUSES];
-const PAY_ST = ['Paid', 'Partially Paid', 'Unpaid', 'Overdue'];
+const PAY_ST = ['Paid', 'Partially Paid', 'Unpaid'];
 const PLACE_ST = ['Unassigned', 'Selecting', 'Waiting approval', 'Approved', 'Rejected'];
 const DOCS_F = ['Passport missing', 'Photo missing', 'CV missing', 'Bank Statement missing', 'Medical Certificate missing', 'Any Pending', 'Any Rejected', 'All Approved', 'Any not uploaded'];
 /** Note created date · Number of notes · Note by, read from the Notes cell's "Latest <date> by <name>" (prototype `ndate` / `nby`). */
 const NOTE_FIELDS: FilterSpec[] = [
   { label: 'Note created date', col: 'ndate', x: { type: 'dq', get: (_r, cell) => { const m = latestOf(cell('Notes')); return m ? isoOfText(m[1]) : ''; } } }, NOTES,
-  { label: 'Note by', col: 'nby', x: { type: 'multi', values: NOTE_PEOPLE, get: (_r, cell) => latestOf(cell('Notes'))?.[2] ?? '' } },
+  { label: 'Note by', col: 'nby', x: { type: 'multi', values: [...NOTE_PEOPLE, ...PARTNER_AUTHORS], get: (_r, cell) => latestOf(cell('Notes'))?.[2] ?? '' } },
 ];
 /** Last update by date presets, from "Today" / "12 days ago" (prototype `updIso`). */
 const LAST_UPD: FilterSpec = { label: 'Last update', col: 'upd', x: { type: 'dq', get: (_r, cell) => relIso(cellText(cell('Last update'))) } };
@@ -84,32 +93,34 @@ export const SA_CONTROLS: Record<'documents' | 'applications' | 'tracker' | 'sch
 export const CONTROLS: Record<'applications' | 'all-participants' | 'placements' | 'documents' | 'tracker', ControlsSpec> = {
   applications: {
     filters: [
-      { label: 'Assignee', col: 'Assigned to' }, { label: 'Stages', col: 'Stage' }, { label: 'Applications Status', col: 'Applications Status' }, { label: 'Partners', col: 'Partner' }, { label: 'Labels', col: 'Labels' },
+      { label: 'Assignee', col: 'Assigned to', values: ASSIGNEES }, { label: 'Stages', col: 'Stage' }, { label: 'Applications Status', col: 'Applications Status', values: APP_VALUES }, { label: 'Partners', col: 'Partner' }, { label: 'Labels', col: 'Labels', values: LABEL_LIST },
       { label: 'Age', col: 'Age', type: 'dq', force: true }, { label: 'Enrolled Date', col: 'Enrolled Date', type: 'dq' }, ...FLIGHTS, ...NOTE_FIELDS,
     ],
     groups: [{ label: 'Status', col: 'Applications Status' }, { label: 'Assigned to', col: 'Assigned to' }, { label: 'Partner', col: 'Partner' }, { label: 'Stage', col: 'Stage' }],
   },
   'all-participants': {
     filters: [
-      { label: 'Assignee', col: 'assigned', x: { type: 'multi', values: NOTE_PEOPLE, none: true, get: () => '' } },
-      { label: 'Stages', col: 'Stage' }, { label: 'Application', col: 'Application' }, { label: 'Level of English', col: 'Level of English', force: true }, { label: 'Invoices', col: 'Invoice' }, { label: 'Labels', col: 'Labels' },
+      { label: 'Assignee', col: 'assigned', x: { type: 'multi', values: NOTE_PEOPLE, none: true, get: (r) => CA_ASSIGNEE[caNo(r) % 7]! } },
+      { label: 'Stages', col: 'Stage' }, { label: 'Application', col: 'Application', values: APP_VALUES },
+      { label: 'Level of English', col: 'eng', x: { type: 'multi', values: ['Beginner', 'Advanced'], get: (r) => CA_ENGLISH[caNo(r) % 4]! } },
+      { label: 'Invoices', col: 'pay', x: { type: 'multi', values: ['Open', 'Partially Paid'], get: (r) => (caNo(r) % 3 === 0 ? 'Open' : 'Partially Paid') } }, { label: 'Labels', col: 'Labels', values: LABEL_LIST },
       { label: 'Enrolled Date', col: 'Enrolled Date', type: 'dq' }, { label: 'Date of Birth', col: 'Date of Birth', type: 'dq' }, ...FLIGHTS,
     ],
     groups: [{ label: 'Status', col: 'Application' }, { label: 'Stage', col: 'Stage' }, { label: 'Level of English', col: 'Level of English' }, { label: 'Invoice', col: 'Invoice' }],
   },
   placements: {
     filters: [
-      { label: 'Assignee', col: 'Assigned to' }, { label: 'Stage', col: 'Stage' }, { label: 'Placement Status', col: 'Placement status' }, { label: 'Gender', col: 'Gender', values: ['Male', 'Female'] }, { label: 'English Level', col: 'English Level' },
-      { label: 'Visa Status', col: 'Visa status' }, { label: 'Labels', col: 'Labels' }, { label: 'Sponsor', col: 'Sponsor' }, { label: 'Host Company', col: 'Placement status', x: { type: 'multi', ifColumn: true, values: ['Cedar Point', 'Six Flags', 'Hyatt Resort', 'Camp Pinewood'], get: (_r, cell) => (cell('Placement status') as { pv?: { items?: { host?: string }[] } } | undefined)?.pv?.items?.[0]?.host ?? '' } }, { label: 'Partners', col: 'Partner' },
+      { label: 'Assignee', col: 'Assigned to', values: ASSIGNEES }, { label: 'Stage', col: 'Stage' }, { label: 'Placement Status', col: 'Placement status', values: PLACE_ST }, { label: 'Gender', col: 'Gender', values: ['Male', 'Female'] }, { label: 'English Level', col: 'English Level' },
+      { label: 'Visa Status', col: 'Visa status', values: VISA_ST }, { label: 'Labels', col: 'Labels', values: LABEL_LIST }, { label: 'Sponsor', col: 'Sponsor', values: ['CIEE', 'Intrax', 'InterExchange'] }, { label: 'Host Company', col: 'Placement status', x: { type: 'multi', ifColumn: true, values: ['Cedar Point', 'Six Flags', 'Hyatt Resort', 'Camp Pinewood'], get: (_r, cell) => (cell('Placement status') as { pv?: { items?: { host?: string }[] } } | undefined)?.pv?.items?.[0]?.host ?? '' } }, { label: 'Partners', col: 'Partner' },
       { label: 'Participants Start Date', col: 'Start date', type: 'dq' }, { label: 'Participants End Date', col: 'End date', type: 'dq' }, ...FLIGHTS, ...NOTE_FIELDS,
     ],
     groups: [{ label: 'Placement status', col: 'Placement status' }, { label: 'Sponsor', col: 'Sponsor' }, { label: 'Assigned to', col: 'Assigned to' }, { label: 'Visa status', col: 'Visa status' }],
   },
   documents: {
     filters: [
-      { label: 'Assignee', col: 'Assigned to' }, DOCS_FIELD, { label: 'Stages', col: 'Stage' },
+      { label: 'Assignee', col: 'Assigned to', values: ASSIGNEES }, DOCS_FIELD, { label: 'Stages', col: 'Stage' },
       { label: 'Placement Status', col: 'place', x: { type: 'multi', values: PLACE_ST, get: (_r, cell) => cellText(cell('Placement status')) } },
-      { label: 'Payment Status', col: 'pay', x: { type: 'multi', values: PAY_ST, get: (_r, cell) => cellText(cell('Invoice')) } },
+      { label: 'Payment Status', col: 'pay', x: { type: 'multi', values: PAY_ST, get: (r) => (r as { pay?: string }).pay ?? '' } },
       { label: 'Visa Status', col: 'visa', x: { type: 'multi', values: VISA_ST, get: (_r, cell) => cellText(cell('Visa status')) } },
       { label: 'Passport', col: 'Passport' }, { label: 'Photo', col: 'Photo' }, { label: 'CV', col: 'CV' },
       { label: 'Bank Statement', col: 'Bank Statement' }, { label: 'Medical Certificate', col: 'Medical Certificate' }, LAST_UPD, ...FLIGHTS,
@@ -121,9 +132,10 @@ export const CONTROLS: Record<'applications' | 'all-participants' | 'placements'
   },
   tracker: {
     filters: [
-      { label: 'Assignee', col: 'Assigned to' }, { label: 'Stages', col: 'Stage', values: EX_STG }, { label: 'Partner', col: 'Partner' }, { label: 'Sponsor', col: 'Sponsor' }, { label: 'Placement Status', col: 'Placement status' },
-      { label: 'Label', col: 'Labels' }, { label: 'Invoice', col: 'Invoice' }, { label: 'Visa status', col: 'Visa status', values: VISA_ST }, { label: 'Enrolled date', col: 'Enrolled date', type: 'dq' },
-      { label: 'Reached at', col: 'Reached at', type: 'dq' }, LAST_UPD, { label: 'Application form', col: 'Application', force: true }, { label: 'Passport copy', col: 'Passport', force: true }, { label: 'Photo', col: 'Photo', force: true },
+      { label: 'Assignee', col: 'Assigned to', values: ASSIGNEES }, { label: 'Stages', col: 'Stage', values: EX_STG }, { label: 'Partner', col: 'Partner' }, { label: 'Sponsor', col: 'Sponsor', values: ['CIEE', 'Intrax', 'InterExchange'] }, { label: 'Placement Status', col: 'Placement status', values: PLACE_ST },
+      { label: 'Label', col: 'Labels', values: LABEL_LIST },
+      { label: 'Invoice', col: 'pay', x: { type: 'multi', values: ['Paid', 'Partially Paid', 'Unpaid'], get: (r) => (r as { pay?: string }).pay ?? '' } }, { label: 'Visa status', col: 'Visa status', values: VISA_ST }, { label: 'Enrolled date', col: 'Enrolled date', type: 'dq' },
+      { label: 'Reached at', col: 'Reached at', type: 'dq' }, LAST_UPD, { label: 'Applications Status', col: 'Applications Status', force: true }, { label: 'Application form', col: 'Application', force: true }, { label: 'Passport copy', col: 'Passport', force: true }, { label: 'Photo', col: 'Photo', force: true },
       { label: 'Program Start & End Date', col: 'Program Start & End Date', type: 'dq' }, ...FLIGHTS, ...NOTE_FIELDS,
       /* 13 Dec (Saeed): Archived is no tab — it is the last field (prototype `ARCH_SP`). Nothing picked = archived records stay out (`pstArchOk`), applied by the Tracker page. */
       { label: 'Archived', col: 'Archived', x: { type: 'multi', values: ['Archived', 'Not archived'], get: (r) => ((r as { arch?: number }).arch ? 'Archived' : 'Not archived') } },

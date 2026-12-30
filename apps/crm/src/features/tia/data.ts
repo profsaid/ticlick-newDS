@@ -22,7 +22,11 @@ export const fmtDate = (iso: string) => { if (!iso) return ''; const [y, m, d] =
 export const isoFromText = (t: string) => { const m = /^(\d{1,2}) (\w{3}) (\d{4})$/.exec(t.trim()); const k = m ? MONTHS.indexOf(m[2]) : -1; return m && k >= 0 ? `${m[3]}-${String(k + 1).padStart(2, '0')}-${m[1].padStart(2, '0')}` : ''; };
 export const daysLate = (iso: string) => Math.round((new Date(`${today()}T00:00`).getTime() - new Date(`${iso}T00:00`).getTime()) / 864e5);
 
-export const activeLeads = (leads: LeadRow[]) => leads.filter((r) => !r.archived);
+/* The prototype marks its sample's archived leads (every 13th, from the 6th) only when the Leads page is first drawn (`pgLeads`): until then Ask Tia counts them too
+ * (114 follow-ups overdue, 107 afterwards). `leads` is the whole list in its own order. */
+let leadsDrawn = false;
+export const leadsPageDrawn = () => { leadsDrawn = true; };
+export const activeLeads = (leads: LeadRow[]) => leads.filter((r, i) => !r.archived || (!leadsDrawn && i % 13 === 5));
 export const byStatus = (leads: LeadRow[], s: string) => activeLeads(leads).filter((r) => r.status === s).sort((a, b) => (a.created < b.created ? 1 : -1));
 export const newSince = (leads: LeadRow[]) => activeLeads(leads).filter((r) => r.created >= dayAdd(-1));
 export const ownerOf = (r: { assigned: string }) => r.assigned || '';

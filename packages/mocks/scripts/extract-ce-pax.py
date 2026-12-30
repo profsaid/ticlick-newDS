@@ -34,6 +34,9 @@ with sync_playwright() as p:
         pg.evaluate("a=>{S.ce.prog=a;PS.ceDocs=2000;PG.ceDocs=1;S.cf.stg=new Set();render()}", prog); pg.wait_for_timeout(900)
         v = view(pg, "documents")
         if v is None: print("NO TABLE documents", prog); continue
+        pay = pg.evaluate("ids=>ids.map(id=>(findRow(id).row||{}).invoice||'')", [r["id"] for r in v["rows"]])
+        for r, x in zip(v["rows"], pay):
+            if x: r["pay"] = x  # the record's own invoice state: the Filter panel's Payment Status reads it (the table has no invoice column)
         out = {"program": prog, "cols": v["cols"], "rows": v["rows"], "pager": v["pager"]}
         f = repo / f"packages/mocks/data/ce-documents__{slug(prog)}.json"
         f.write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False))

@@ -7,6 +7,7 @@ import type { ExitRecord, ProgramStatus, WithdrawalRequest } from '@/components/
 import { WithdrawalBanner } from '@/components/molecules/WithdrawalBanner';
 import { LeadPeek } from './LeadPeek';
 import { useLeadName } from './leadNames';
+import { useProgramTabs } from './programTabs';
 import { ParticipantStatusMenu } from '@/components/molecules/ParticipantStatusMenu';
 import { useCopyToast } from './useCopyToast';
 import { useAppStatusMenu } from './useAppStatusMenu';
@@ -156,15 +157,18 @@ function Panel({ rec, id, ids, onChange, onClose, link, focusVisa, focusPayments
     qc.setQueryData<LeadLite[]>(key, (rs) => rs?.map((x) => (x.id === lpId ? { ...x, [field]: v } : x)));
     toast(`${field === 'status' ? 'Status' : 'Rank'} changed to ${v}`, () => qc.setQueryData(key, old));
   };
+  const uni = useProgramTabs(leadName ?? h.name, link ? link.programs : progTabs?.map((t) => t.id) ?? []);
+  const tags = uni.tabs.length ? uni.tabs : undefined;
+  /* a university tag opens that application from a lead's panel; on a participant table it does nothing (prototype fault: its handler throws) */
+  const onTag = link ? (p: string) => link.onProgram(p) : (p: string) => { if (!p.startsWith('uni:')) setProg(p); };
   useEffect(() => { if (r.deleted) onClose(); }, [r.deleted]); // eslint-disable-line react-hooks/exhaustive-deps
   if (leadOn && lpId && !link) return <LeadPeek id={lpId} ids={[lpId]} onChange={() => undefined} onClose={onClose} back={{ program: h.program, onBack: () => setLeadOn(false) }} />;
   const leadTag = link ? { selected: false, onSelect: link.onLead } : lpId ? { selected: false, onSelect: () => setLeadOn(true) } : undefined;
-  const tags = link ? link.programs.map((p) => ({ id: p, label: p })) : progTabs;
   return (
     <>
       <SideProfile kind="participant" name={leadName ?? h.name} code={h.code} email={h.email} phone={h.phone} assigned={asg.assigned} onAssignedChange={asg.onChange} partner={h.partner}
         status={r.status} statusExtra={r.status === 'Exited' && invoiced && refundPill(id) ? <LedgerPill status={refundPill(id)} /> : undefined} exit={r.exit} archived={r.archived} withdrawalRequested={!!r.withdrawalRequest} statusMenuOpen={!!menu} onOpenStatusMenu={setMenu}
-        participant={{ program: prog, stage: h.stage }} leadOf={leadOf} programs={tags} leadTag={leadTag} currentProgramId={link ? h.program : prog} onProgramSelect={link ? link.onProgram : setProg} onOpenLeadField={(field, el) => setLeadMenu({ field, el })} position={i + 1} total={ids.length} cards={withVisaCard}
+        participant={{ program: prog, stage: h.stage }} leadOf={leadOf} programs={tags} programsMax={uni.max} leadTag={leadTag} currentProgramId={link ? h.program : prog} onProgramSelect={onTag} onOpenLeadField={(field, el) => setLeadMenu({ field, el })} position={i + 1} total={ids.length} cards={withVisaCard}
         onNav={(d) => { const n = ids[i + d]; if (n) onChange(n); }} onClose={onClose}
         onOpenFull={() => { window.location.hash = `#profile/${id}`; }} onOpenCard={(card) => { window.location.hash = profileHash(id, card); }} onSendMessage={() => setChat((c) => !c)} chatOpen={chat} onCopy={copy.onCopy}
         banner={r.withdrawalRequest && r.status === 'Active' ? <WithdrawalBanner side at={r.withdrawalRequest.at} why={r.withdrawalRequest.why} onAccept={() => requestStatus(r, 'wAccept')} onReject={() => requestStatus(r, 'wReject')} /> : undefined} />

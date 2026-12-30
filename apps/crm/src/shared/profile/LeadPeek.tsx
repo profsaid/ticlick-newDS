@@ -2,6 +2,7 @@ import { PeekChat } from './PeekChat';
 import { setLeadName, useLeadName } from './leadNames';
 import { ParticipantPeek } from './ParticipantPeek';
 import { slugOf } from '@crm/shared/status/paxStatus';
+import { openUniTag, useProgramTabs } from './programTabs';
 
 const EX_STG = ['Profile', 'Ticket', 'Interview', 'Visa', 'Travel'];
 const CE_PROGRAMS = ['Travel in Turkey', 'WT USA', 'English in UK', 'Internship', 'Camp Counselor', 'Summer Work & Travel', 'Au Pair USA', 'Teach Abroad', 'Volunteer in Spain', 'Hospitality in Dubai'];
@@ -31,16 +32,20 @@ type Rec = ProfilesFile['rows'][string];
 /** The lead side panel (`pvHtml`, kind `lead`) of a Leads or Follow-ups row: header with Status • Rank (editable, toast with Undo), the eight cards, Previous / Next over `ids`, Close, Open full profile.
  * 13 Dec (prototype `pvLead`, 19:44): every lead shows the "Lead" tag and opens on it; an enrolled lead's program tags follow, each opening that program's participant record
  * (the one with the lead's e-mail, else a copy of one — `leadPaxEnsure`). `back`: opened from a participant's Lead tag — its program tag goes back to that participant. */
-export function LeadPeek({ id, ids, onChange, onClose, back }: { id: string; ids: string[]; onChange: (id: string) => void; onClose: () => void; back?: { program: string; onBack: () => void } }) {
+export function LeadPeek({ id, ids, onChange, onClose, back, start }: { /** Open on this program's participant record instead of the lead. */ start?: string; id: string; ids: string[]; onChange: (id: string) => void; onClose: () => void; back?: { program: string; onBack: () => void } }) {
   const file = useResource('lead-profiles' as ResourceKey);
   const rec = (file.data as unknown as ProfilesFile | undefined)?.rows[id];
   const leads = useResource('leads');
   const progs = ((leads.data ?? []) as unknown as { id: string; progs?: string[] }[]).find((x) => x.id === id)?.progs ?? (rec?.c as { enrolledIn?: string[] } | undefined)?.enrolledIn ?? [];
-  const tags = progs.filter((p) => CE_PROGRAMS.includes(p)) /* Study Abroad program tags are left out while that module is paused */;
-  const [vs, setVs] = useState({ id, v: 'lead' }) /* the panel opens on Lead again on another lead (Previous / Next) */;
+  const tags = progs;
+  const [vs, setVs] = useState({ id, v: start ?? 'lead' }) /* the panel opens on Lead again on another lead (Previous / Next) */;
   const view = vs.id === id ? vs.v : 'lead';
   const setView = (v: string) => setVs({ id, v });
-  const pick = (p: string) => { if (back && p === back.program) back.onBack(); else setView(p); };
+  const pick = (p: string) => {
+    if (openUniTag(p)) { onClose(); return; }
+    if (!CE_PROGRAMS.includes(p)) return;
+    if (back && p === back.program) back.onBack(); else setView(p);
+  };
   const ce = view !== 'lead' ? view : '';
   const pax = useResource(`ce-profiles__${slugOf(ce || 'Travel in Turkey')}` as ResourceKey, { enabled: !!ce });
   const paxRows = (pax.data as unknown as { rows: Record<string, { h: { email: string } }> } | undefined)?.rows ?? {};
@@ -61,6 +66,7 @@ export function LeadPeek({ id, ids, onChange, onClose, back }: { id: string; ids
 function Panel({ rec, id, ids, onChange, onClose, tags, onProgram }: { rec: Rec; id: string; ids: string[]; onChange: (id: string) => void; onClose: () => void; tags: string[]; onProgram: (program: string) => void }) {
   const h = rec.h;
   const copy = useCopyToast();
+  const uni = useProgramTabs(h.name, tags);
   /* Age / Gender / English level / WhatsApp editors in the cards (prototype `fcEdit` in the side panel) */
   const [cf, setCf] = useState<Record<string, unknown>>({});
   const [ed, setEd] = useState<{ f: string; anchor: HTMLElement } | null>(null);
@@ -114,7 +120,7 @@ function Panel({ rec, id, ids, onChange, onClose, tags, onProgram }: { rec: Rec;
     <>
       <SideProfile kind="lead" name={nm} onRename={id.startsWith('FU') ? undefined : rename} code={h.code} email={h.email} phone={h.phone} assigned={h.assigned || null} source={h.source}
         lead={lead} enrolledPrograms={rec.c.enrolledIn.length} onOpenLeadField={(field, anchor) => setMenu({ field, anchor })}
-        leadTag={{ selected: true }} programs={tags.map((p) => ({ id: p, label: p }))} onProgramSelect={onProgram}
+        leadTag={{ selected: true }} programs={uni.tabs} programsMax={uni.max} onProgramSelect={onProgram}
         position={i + 1} total={ids.length} cards={cards}
         onNav={(d) => { const n = ids[i + d]; if (n) onChange(n); }} onClose={onClose}
         onOpenFull={() => { window.location.hash = `#lead/${encodeURIComponent(id)}`; }} onOpenCard={() => { window.location.hash = `#lead/${encodeURIComponent(id)}`; }} onCopy={copy.onCopy} onSendMessage={() => setChat((x) => !x)} chatOpen={chat} />

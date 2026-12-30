@@ -18,7 +18,7 @@ import { getSfxOn, setSfxOn, subscribeSfx } from '@crm/shared/sfx/sfx';
 import { setLeadsTable, useLeadsTableState } from '@crm/shared/tia/leadsTable';
 import { wantTab } from '@crm/shared/tia/pageTab';
 import {
-  OWNERS, activeLeads, byStatus, dayAdd, daysLate, fmtDate, newSince, nextFollowUp, overdueList, ownerOf, parsePhone, phoneOf, plainOf, richTokens, today, EMAIL_RE, emailError,
+  OWNERS, activeLeads, leadsPageDrawn, byStatus, dayAdd, daysLate, fmtDate, newSince, nextFollowUp, overdueList, ownerOf, parsePhone, phoneOf, plainOf, richTokens, today, EMAIL_RE, emailError,
   isoFromText, type FollowRow, type LeadRow, type Rich,
 } from './data';
 import { bindPlacements, createPlacement, openAfterSave, placements } from '@crm/shared/placements/store';
@@ -119,6 +119,7 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
 
   const finder = route === 'sa/finder';
   const onLeads = route === 'leads';
+  if (onLeads) leadsPageDrawn();
   const selection = onLeads ? table.selection.map(String) : [];
   const exPrograms = ((progQ.data ?? []) as unknown as { name: string }[]).map((p) => p.name);
   const D = useRef({ exPrograms, leads, fu, progs, route, selection, me: userName, finder, hosts, products, tasks: taskQ.data, noteCount, sub });

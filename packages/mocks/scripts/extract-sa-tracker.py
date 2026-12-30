@@ -65,7 +65,7 @@ def clean(o):
 def card(r):
     """The `LeadCardsData` of the lead cards (as extract-lead-profiles.py builds it)."""
     text = r.pop("text")
-    a = re.match(r"Answers(\d+) / (\d+) questionsDegree(.+?)Major(.+?)Year(.+)$", text.get("Application", "").replace("\n", ""))
+    a = re.match(r"Answers\s*(\d+) / (\d+) questions\s*Degree\s*(.+?)\s*Major\s*(.+?)\s*Year\s*(.+?)(?:\s+Full Name.*)?$", text.get("Application", "").replace("\n", ""))
     tk = re.search(r"Open tasks\s*(.+)$", text.get("Notes & Tasks", ""))
     logs = [[x.strip(), w] for x, w in re.findall(r"(.+?)\s*(Today|\d+d ago)\s*", text.get("Activity Logs", ""))]
     screen, si, sinotes, nx = r.pop("screen", ""), r.pop("si", None), r.pop("sinotes", None), r.pop("next", None)

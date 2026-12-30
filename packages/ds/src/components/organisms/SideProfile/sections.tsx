@@ -63,8 +63,8 @@ export function SideProfileNotes({ next, notes, openTasks, tab: tab0 = 'fu', onD
         </div>
       ) : null}
       <div className="flex gap-4 border-b border-primary-100 mb-2.5 text-sm" role="tablist">
-        <button type="button" role="tab" aria-selected={tab === 'fu'} className={clsx('ntab', tab === 'fu' && 'on')} onClick={() => setTab('fu')}>Follow-up</button>
-        <button type="button" role="tab" aria-selected={tab === 'last'} className={clsx('ntab', tab === 'last' && 'on')} onClick={() => setTab('last')}>Last Notes{notes.length ? <> <span className="tab-n">{notes.length}</span></> : null}</button>
+        <button type="button" role="tab" aria-selected={tab === 'fu'} className={clsx('ntab has-tico', tab === 'fu' && 'on')} onClick={() => setTab('fu')}><span className="tico"><Icon name="vx:calendar-tick" size={18} /></span>Follow-up</button>
+        <button type="button" role="tab" aria-selected={tab === 'last'} className={clsx('ntab', tab === 'last' && 'on')} onClick={() => setTab('last')}>Last Notes <span className="tab-n">{notes.length}</span></button>
       </div>
       {tab === 'fu' ? (
         <>

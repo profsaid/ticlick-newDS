@@ -1,3 +1,4 @@
+import { Select } from '@/components/atoms/Select';
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { createPortal } from 'react-dom';
@@ -294,7 +295,7 @@ function Body({ tab, mode, title, sub, tabs, onClose, add }: { tab: TiaKbTab; mo
   return (
     <TiaDialog title={title} sub={sub} tabs={tabs} onClose={onClose} foot={F2(go)}>
       <label className="tx-fld"><span>URL <span className="tx-req">*</span></span><input ref={urlEl} className="inp" id="tiaUu" inputMode="url" placeholder="https://" autoComplete="off" value={url} onChange={(e) => setUrl(e.target.value)} /><Er show={urlBad}>Enter a valid URL</Er></label>
-      <label className="tx-fld"><span>Crawl</span><select className="inp" id="tiaUm" value={crawl} onChange={(e) => setCrawl(e.target.value)}><option>Extract URLs in this domain</option><option>Extract URLs under this path</option><option>This exact URL only</option></select></label>
+      <label className="tx-fld"><span>Crawl</span><Select className="inp" id="tiaUm" aria-label="Crawl" value={crawl} onChange={setCrawl} options={['Extract URLs in this domain', 'Extract URLs under this path', 'This exact URL only']} /></label>
     </TiaDialog>
   );
 }

@@ -72,3 +72,17 @@
 @media (max-width:860px){.spwrap h1{font-size:24px}}
 @media (max-width:520px){.stats{grid-template-columns:1fr}}
 @keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+/* "Show only difference" (the Study Abroad `Toggle`: `.togl` / `.tog`) */
+.sa-root.spwrap .togl{cursor:pointer;font:500 14px/1.5 var(--fP);color:var(--c-grey-900)}
+.sa-root.spwrap .tog{width:40px;height:20px;border-radius:40px;background:var(--raw-999999);position:relative;transition:background .2s;flex:none}
+.sa-root.spwrap .tog::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:40px;background:var(--c-white);transition:transform .2s}
+.sa-root.spwrap .tog.on{background:var(--raw-5962ed)}
+.sa-root.spwrap .tog.on::after{transform:translateX(20px)}
+.sa-root.spwrap .togl input:focus-visible+.tog{outline:2px solid var(--c-primary-1000);outline-offset:2px}
+
+/* Programs / Compare pills (the Study Abroad `Tabs variant="pill"` inside `.spwrap`) */
+.sa-root.spwrap .pills{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sa-root.spwrap .pills .pill{height:40px;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:9999px;border:1px solid var(--stLine,#cccccc);font:500 14px/20px var(--fP);color:var(--raw-666666);transition:background .15s,color .15s;white-space:nowrap;background:var(--c-white)}
+.sa-root.spwrap .pills .pill:hover{background:var(--c-primary-50)}
+.sa-root.spwrap .pills .pill.on{background:var(--c-primary-100);border-color:var(--raw-dee0fb);color:var(--raw-5962ed)}

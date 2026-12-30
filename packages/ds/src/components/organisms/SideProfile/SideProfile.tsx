@@ -110,6 +110,8 @@ export interface SideProfileProps {
   leadOf?: { status: string; rank: string };
   /** Enrolled programs: program tags at the top (`pvTabs`). */
   programs?: ProgramTagItem[];
+  /** How many program tags show before "+n more". */
+  programsMax?: number;
   /** "Lead" tag before the program tags (13 Dec: every lead, and every participant who has a lead). `selected` while the lead view is shown. */
   leadTag?: { selected: boolean; onSelect?: () => void };
   /** Id of the chosen program tag. */
@@ -181,7 +183,7 @@ export interface SideProfileProps {
 const WithExtra = ({ extra, children }: { extra?: ReactNode; children: ReactNode }) => (extra ? <span className="inline-flex items-center gap-1.5 max-w-full">{children} {extra}</span> : <>{children}</>);
 
 export function SideProfile({
-  kind, name, code, email, phone, assigned, source, school, major, partner, status, statusHidden, statusExtra, schools, schoolsSummary, exit, archived, withdrawalRequested, statusMenuOpen, onOpenStatusMenu, lead, participant, leadOf, programs, currentProgramId, position, total, enrolledPrograms, chatOpen,
+  kind, name, code, email, phone, assigned, source, school, major, partner, status, statusHidden, statusExtra, schools, schoolsSummary, exit, archived, withdrawalRequested, statusMenuOpen, onOpenStatusMenu, lead, participant, leadOf, programs, programsMax, currentProgramId, position, total, enrolledPrograms, chatOpen,
   cards, order: orderProp, hidden: hiddenProp, setup: setupProp, inlineHeight, onNav, onSetupChange, onOrderChange, onHiddenChange, onOpenFull, onClose, onOpenCard, onSendMessage, onEnroll,
   onProgramSelect, onAssignedChange, onOpenLeadField, onCopy, banner, leadTag, onRename, stageLine, wideMajor, footer,
 }: SideProfileProps) {
@@ -245,7 +247,7 @@ export function SideProfile({
           <IconButton icon="v:x" iconSize={18} size="36" aria-label="Close preview" title="Close (Esc)" onClick={onClose} />
         </div>
       </div>
-      {programs?.length || leadTag ? <ProgramTags tabs={programs ?? []} currentId={currentProgramId ?? programs?.[0]?.id ?? ''} onSelect={onProgramSelect} lead={leadTag} /> : null}
+      {programs?.length || leadTag ? <ProgramTags max={programsMax} tabs={programs ?? []} currentId={currentProgramId ?? programs?.[0]?.id ?? ''} onSelect={onProgramSelect} lead={leadTag} /> : null}
       <div className="flex-1 overflow-y-auto p-4" data-pvbody>
         {setup ? (
           <div className="rounded-xl bg-primary-50 border border-primary-200 p-3 mb-3 text-sm text-grey-800 flex items-start gap-2">

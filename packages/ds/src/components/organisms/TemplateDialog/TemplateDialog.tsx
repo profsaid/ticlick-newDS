@@ -1,3 +1,4 @@
+import { Select } from '@/components/atoms/Select';
 import { clsx } from 'clsx';
 import { Icon } from '@/components/atoms/Icon';
 import { Checkbox } from '@/components/atoms/Checkbox';
@@ -124,10 +125,7 @@ export function AddSectionModal({ name = '', when = 'start', stage = '', stages 
             <span className="flex-1">
               <span className="block font-medium text-grey-1000">At a specific stage</span>
               <span className="block text-grey-600 mb-2">{none ? 'No stages yet — add a stage in the Stages step first.' : 'Students see it once they reach the selected stage.'}</span>
-              <select className="inp" disabled={when !== 'stage'} aria-label="Stage" value={stage} style={errors.stage ? { borderColor: 'var(--c-red-600)' } : undefined} onChange={(e) => set({ stage: e.target.value })}>
-                <option value="">Select a stage</option>
-                {stages.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-              </select>
+              <Select className="inp" disabled={when !== 'stage'} aria-label="Stage" value={stage} style={errors.stage ? { borderColor: 'var(--c-red-600)' } : undefined} onChange={(v) => set({ stage: v })} options={[{ value: '', label: 'Select a stage' }, ...stages.map((s) => ({ value: s.id, label: s.name }))]} />
               {errors.stage ? <span className="block text-xs text-red-600 mt-1.5" role="alert">{errors.stage}</span> : null}
             </span>
           </label>

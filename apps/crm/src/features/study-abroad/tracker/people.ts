@@ -1,5 +1,5 @@
 /** The students behind the Tracker's records (`sa-people__<program>`, extract-sa-tracker.py): application answers, documents, the agency review and the lead cards. */
-import { useSyncExternalStore } from 'react';
+import { useMemo, useSyncExternalStore } from 'react';
 import { useResource, type ResourceKey } from '@crm/data';
 import { programSlug } from '@crm/shared/table/ProgramTablePage';
 import type { LeadCardsData } from '@/components/organisms/SideProfile/sections';
@@ -72,3 +72,21 @@ export type Decision = Pick<Person, 'status' | 'reviewBy' | 'reviewAt' | 'rejWhy
 const DECIDED = new Map<string, Decision>();
 export const decide = (studentId: string, d: Decision | undefined) => { if (d) DECIDED.set(studentId, d); else DECIDED.delete(studentId); bump(); };
 export const decisionOf = (studentId: string) => DECIDED.get(studentId);
+
+/** The lead records the prototype makes on first open (`sa-lead-seq`, extract-sa-lead-seq.py): the n-th student with no lead opened in a session gets the n-th record. */
+type LeadSeq = { status: string; rank: string; card: Partial<LeadCardsData> }[];
+const LAZY = new Map<string, number>();
+
+/** The person with the lead record the prototype would have made for them now (students who have a lead keep it). */
+export function useLeadRecord(person: Person | undefined, studentId: string | undefined): Person | undefined {
+  const lazy = !!person?.lead.id.startsWith('LSA');
+  const seq = useResource('sa-lead-seq' as ResourceKey, { enabled: lazy }).data as unknown as LeadSeq | undefined;
+  return useMemo(() => {
+    if (!person || !studentId || !lazy) return person;
+    if (!seq) return undefined;
+    if (!LAZY.has(studentId)) LAZY.set(studentId, LAZY.size);
+    const k = LAZY.get(studentId)!, x = seq[k % seq.length]!;
+    const own = person.card as unknown as Record<string, unknown>;
+    return { ...person, lead: { id: `LSA${1500 + k}`, status: x.status, rank: x.rank }, card: { email: own.email, phone: own.phone, programs: own.programs, enrolledIn: own.enrolledIn, majors: own.majors, ...x.card } as Person['card'] };
+  }, [person, studentId, lazy, seq]);
+}

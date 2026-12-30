@@ -20,7 +20,7 @@ export const ADMIN = 'Saeed Gamal';
 
 type CeSeed = [string, string, string, string, string, string, number, number, string];
 export interface SaSeed { id: string; stuId: string; name: string; school: string; program: string; assigned: string; pst: string; lastActive: boolean }
-interface Seeds { ce: CeSeed[]; sa: SaSeed[] }
+interface Seeds { ce: CeSeed[]; /** Applications / All Participants records (`CA…`): known to the ledger, not listed in Accounting. */ ca: CeSeed[]; sa: SaSeed[] }
 export interface LedgerRecord { id: string; name: string; program: string; stage: string; assigned: string; invoice: string; total: number; paid: number; pstat: string; sa?: boolean; lastActive: boolean }
 export interface Ledger { rec: LedgerRecord; inv: Invoice[]; /** The answer to the exit dialog's refund question. */ st: '' | 'pending' | 'none'; /** Text of the row's "Last update" after a change in the ledger. */ updWhat?: string }
 
@@ -42,7 +42,7 @@ const snap = () => version;
 function load(data: Seeds) {
   if (seeds === data) return;
   seeds = data;
-  ce = new Map(data.ce.map((r) => [r[0], r]));
+  ce = new Map([...data.ce, ...data.ca].map((r) => [r[0], r]));
   sa = new Map(data.sa.map((r) => [r.id, r]));
 }
 

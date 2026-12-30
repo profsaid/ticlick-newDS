@@ -32,9 +32,10 @@ with sync_playwright() as p:
             if v in ("Completed", "Exited"): pg.evaluate("()=>{S.xf=S.xf||{};S.xf.ceTrack=S.xf.ceTrack||{};S.xf.ceTrack.arch=new Set(['Archived','Not archived']);render()}"); pg.wait_for_timeout(500)
             d = pg.evaluate(ex.JS, ["tracker", v])
             if d is not None:
-                arch = pg.evaluate("ids=>ids.map(id=>!!(findRow(id).row||{}).arch)", [r["id"] for r in d["rows"]])
-                for r, a in zip(d["rows"], arch):
+                meta = pg.evaluate("ids=>ids.map(id=>{const r=findRow(id).row||{};return [!!r.arch,r.invoice||'']})", [r["id"] for r in d["rows"]])
+                for r, (a, pay) in zip(d["rows"], meta):
                     if a: r["arch"] = 1
+                    if pay: r["pay"] = pay  # the record's own invoice state: the Filter panel's Invoice field reads it, not the cell
             if d is None: print("NO TABLE", prog, v); continue
             if not out.get("tabs"): out["tabs"] = d["tabs"]
             out["views"][v] = {"cols": d["cols"], "rows": d["rows"], "pager": d["pager"]}

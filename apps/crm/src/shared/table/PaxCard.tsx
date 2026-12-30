@@ -1,3 +1,4 @@
+import { protoSort } from './protoSort';
 import { useMemo } from 'react';
 import { useColumnSettings } from './useColumnSettings';
 import { removedScope, type FixtureTableRow } from './cells';
@@ -19,7 +20,8 @@ export function PaxCard({ className = 'mt-6', children, onClickCapture }: { clas
 export function FixturePageTable({ fixture, settingsKey, groupColumns, ...rest }: { /** Hidden columns that only serve Group by. */ groupColumns?: unknown[]; fixture: ResourceKey | TableFixture; /** Columns drawer of this table (`openColumnSettings(settingsKey)`). */ settingsKey?: string } & Record<string, unknown>) {
   const T = DataTable as unknown as (p: Record<string, unknown>) => JSX.Element;
   const q = useTableFixture(fixture);
-  const cols = useMemo(() => (q.fixture ? fixtureColumns(q.fixture) : LOADING_COLUMNS), [q.fixture]);
+  const table = (settingsKey ?? `page:${location.hash.split('?')[0]}`).split(':').slice(0, 2).join(':'); /* SA tracker keys add the tab: `page:sa/tracker:Shortlist` */
+  const cols = useMemo(() => (q.fixture ? protoSort(table, fixtureColumns(q.fixture)) : LOADING_COLUMNS), [q.fixture, table]);
   const removed = useRecEdits(removedScope());
   const cs = useColumnSettings<FixtureTableRow>(settingsKey ?? `page:${location.hash.split('?')[0]}`, cols as never);
   if (q.error) return <LoadError what="this table" table onRetry={q.retry} />;

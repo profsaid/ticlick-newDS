@@ -25,6 +25,7 @@ export * from './components/atoms/ProgressRing';
 export * from './components/atoms/Radio';
 export * from './components/atoms/RankTag';
 export * from './components/atoms/SearchInput';
+export * from './components/atoms/Select';
 export * from './components/atoms/SelectButton';
 export * from './components/atoms/Skeleton';
 export * from './components/atoms/Spinner';

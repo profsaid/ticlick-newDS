@@ -61,6 +61,10 @@ export const countStatuses = (fx: TableFixture, label: string): Record<string, n
  * A Cultural Exchange page that is one participant table per program (`paxPage`: Placements, Documents): the program switcher in the status bar, search,
  * and the program's every row read from `<resource>__<program>`. Changing the program loads that program's file and starts on page 1 with an empty search.
  */
+/** The Applications rows as last listed this session: All Participants' Previous / Next follow them; before that it walks all 3,000 applications (prototype `VIS.ceApps`). */
+let appView: string[] | null = null;
+const ALL_APPS = Array.from({ length: 3000 }, (_, i) => `CA${i}`);
+
 export function ProgramTablePage({ route, resource, countKey, controls, list, statusLabel, statCards, searchPhone = true, scope = 'ce', docStats, legend, showAdd, saStatus }: {
   route: string; resource: string; countKey: string;
   /** What the Filter panel and the Group by menu offer. */
@@ -90,6 +94,7 @@ export function ProgramTablePage({ route, resource, countKey, controls, list, st
   const peek = scope === 'ce' && (route === 'placements' || route === 'documents') /* the rows are the participants of `ce-profiles__<program>` */;
   const saPeek = scope === 'sa' && (route === 'sa/applications' || route === 'sa/documents') /* the rows are the students of `sa-profiles__apps` */;
   const appPeek = scope === 'ce' && (route === 'applications' || route === 'all-participants') /* the rows are the application records of `ce-app-profiles__<program>` */;
+  useEffect(() => { if (route === 'applications' && scope === 'ce' && viewIds) appView = viewIds; }, [route, scope, viewIds]);
   const [req, setReq] = useState<{ id: string; school?: string } | null>(null) /* the review peek (`saPeek`) */;
   const dec = useSaDecisions();
   const reviewing = saStatus && route === 'sa/applications';
@@ -200,7 +205,7 @@ export function ProgramTablePage({ route, resource, countKey, controls, list, st
         {legend ? <div className="flex items-center gap-4 text-xs text-grey-600 px-6 pt-1 pb-3"><span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-secondary-1000"></span>Required by the program</span></div> : null}
         {saStatus && tab !== 'All' ? <div className="px-6 pb-2 -mt-1 text-sm text-grey-600">{tab === 'Pending review' ? 'Students waiting for the agency to review their application · oldest first' : <>Showing students with a school application in <b className="font-medium text-grey-900">{tab}</b> · only those applications are listed</>}</div> : null}
         {file.isError ? <LoadError what="this table" table onRetry={() => void file.refetch()} />
-          : fixture ? <SubRowsContext.Provider value={{ open: openSubs, toggle: toggleSub }}><RowOpsContext.Provider value={rowOps}><FixturePageTable settingsKey={`page:${route}`} key={program} bulkTable={BULK_TABLE[route]} onBulkAction={route === 'sa/documents' ? bulk.onBulkAction : BULK_TABLE[route] === 'cePlace' ? (a: string, ids: (string | number)[], clear: () => void) => { if (a === 'more') setPlMore({ anchor: [...document.querySelectorAll<HTMLElement>('#bulkbar button[aria-label="More"]')].pop()!, ids: ids.map(String), clear }); } : undefined} onRowClick={peek || appPeek || saPeek ? (r: { id: string }) => setOpen(r.id) : undefined} onViewRows={peek || appPeek || saPeek || route === 'sa/documents' ? (rs: { id: string }[]) => setViewIds(rs.map((r) => String(r.id))) : undefined} fixture={fixture} renderSubRows={saStatus && subFile ? (row: { id: string }, span: number) => (openSubs.has(row.id) ? <SaSubTable studentId={row.id} file={subFile} span={span} /> : null) : undefined} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} /></RowOpsContext.Provider></SubRowsContext.Provider>
+          : fixture ? <SubRowsContext.Provider value={{ open: openSubs, toggle: toggleSub }}><RowOpsContext.Provider value={rowOps}><FixturePageTable settingsKey={`page:${route}`} key={program} openRowId={peek || appPeek || saPeek ? open : undefined} bulkTable={BULK_TABLE[route]} onBulkAction={route === 'sa/documents' ? bulk.onBulkAction : BULK_TABLE[route] === 'cePlace' ? (a: string, ids: (string | number)[], clear: () => void) => { if (a === 'more') setPlMore({ anchor: [...document.querySelectorAll<HTMLElement>('#bulkbar button[aria-label="More"]')].pop()!, ids: ids.map(String), clear }); } : undefined} onRowClick={peek || appPeek || saPeek ? (r: { id: string }) => setOpen(r.id) : undefined} onViewRows={peek || appPeek || saPeek || route === 'sa/documents' ? (rs: { id: string }[]) => setViewIds(rs.map((r) => String(r.id))) : undefined} fixture={fixture} renderSubRows={saStatus && subFile ? (row: { id: string }, span: number) => (openSubs.has(row.id) ? <SaSubTable studentId={row.id} file={subFile} span={span} /> : null) : undefined} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} /></RowOpsContext.Provider></SubRowsContext.Provider>
           : <DataTable variant="page" loading columns={LOADING_COLUMNS} rows={[]} />}
       </PaxCard>
       {ctl.overlays}
@@ -209,7 +214,7 @@ export function ProgramTablePage({ route, resource, countKey, controls, list, st
       {upload ? <UploadDialog participant={upload.ids.length === 1 ? upName : undefined} count={upload.ids.length > 1 ? upload.ids.length : undefined} documents={upDocs} onClose={() => setUpload(null)} onUpload={uploaded} /> : null}
       {saPeek && open ? <SaPeek source="apps" id={open} ids={viewIds ?? fixture?.rows.map((r) => String(r.id)) ?? []} onChange={setOpen} onClose={() => setOpen(null)} onReview={reviewing ? (id, u) => { setOpen(null); setReq({ id, school: u }); } : undefined} /> : null}
       {reviewing ? <SaReviewLayer listIds={viewIds ?? fixture?.rows.map((r) => String(r.id)) ?? []} request={req} onClose={() => setReq(null)} /> : null}
-      {appPeek && open ? <AppPeek program={program} id={open} ids={viewIds ?? fixture?.rows.map((r) => String(r.id)) ?? []} onChange={setOpen} onClose={() => setOpen(null)} /> : null}
+      {appPeek && open ? <AppPeek program={program} id={open} ids={route === 'all-participants' ? appView ?? ALL_APPS : viewIds ?? fixture?.rows.map((r) => String(r.id)) ?? []} onChange={setOpen} onClose={() => setOpen(null)} /> : null}
       {peek && open ? <ParticipantPeek program={program} id={open} ids={viewIds ?? fixture?.rows.map((r) => String(r.id)) ?? []} onChange={(i) => { setVisaAsk(0); setOpen(i); }} onClose={() => { setVisaAsk(0); setOpen(null); }} focusVisa={visaAsk} focusPlacements={plAsk} /> : null}
       {toast ? <Toast message={toast} open autoClose onClose={() => setToast(null)} /> : null}
     </ListPage>

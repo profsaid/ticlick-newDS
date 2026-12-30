@@ -5,6 +5,7 @@ import { swapMod } from '@crm/shared/wizard/wizardStore';
 import { toRouteObject, type AppRoute } from './routes';
 import { RouteError } from './RouteError';
 import { WithAskTia } from './providers';
+import { SaSubPeek } from './SaSubPeek';
 import * as NotFound from './pages/NotFound';
 import { leadsRoutes } from '@crm/features/leads/routes';
 import { culturalExchangeRoutes } from '@crm/features/cultural-exchange/routes';
@@ -53,7 +54,7 @@ function ModuleSlots({ children }: { children: ReactNode }) {
   return <ShellSlotsProvider value={slots}>{children}</ShellSlotsProvider>;
 }
 function Root() {
-  return <WithAskTia><ModuleSlots><Outlet /></ModuleSlots></WithAskTia>;
+  return <WithAskTia><ModuleSlots><Outlet /><SaSubPeek /></ModuleSlots></WithAskTia>;
 }
 function Unknown() {
   return <NotFound.Default path={useLocation().pathname.replace(/^\//, '')} />;

@@ -702,7 +702,7 @@ export function fixtureColumns(f: TableFixture): DataTableColumn<FixtureTableRow
     } as DataTableColumn<FixtureTableRow>;
   });
 }
-export const fixtureRows = (f: TableFixture): FixtureTableRow[] => f.rows.map((r) => ({ id: r.id, cells: r.cells, ...(r.cls.includes('dup') ? { dup: true } : {}), ...((r as { arch?: number }).arch ? { arch: 1 } : {}) }));
+export const fixtureRows = (f: TableFixture): FixtureTableRow[] => f.rows.map((r) => ({ id: r.id, cells: r.cells, ...(r.cls.includes('dup') ? { dup: true } : {}), ...((r as { arch?: number }).arch ? { arch: 1 } : {}), ...((r as { pay?: string }).pay ? { pay: (r as { pay?: string }).pay } : {}) }));
 export { clsx };
 
 /** Tabs of a fixture page (`.tabrow` text `Pending review 800`) as `Tabs` items. */

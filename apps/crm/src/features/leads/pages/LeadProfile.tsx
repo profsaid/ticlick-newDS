@@ -1,8 +1,9 @@
+import { askedLeadTab, clearLeadTab } from '@crm/shared/profile/profileTab';
 // Page `LeadProfile` — one component per state; ../routes.ts says which one each route renders.
 import { ProfileTags } from '@crm/shared/profile/ProfileTags';
 import { useLeadAppts } from '@crm/shared/profile/leadAppts';
 import { useWantedTab } from '@crm/shared/tia/pageTab';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { ProfilePage } from '@/components/templates/ProfilePage';
@@ -88,7 +89,8 @@ function LeadPage({ id, rec }: { id: string; rec: LeadProfileRec }) {
   const interested = row?.prog ?? rec.c.programs;
   const [enrolled, setEnrolled] = useState<string[]>(rec.c.enrolledIn);
   const [majors, setMajors] = useState<string[]>(rec.c.majors);
-  const [tab, setTab] = useState('Application');
+  const [tab, setTab] = useState(askedLeadTab);
+  useEffect(clearLeadTab, []);
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const [lpEdit, setLpEdit] = useState<Record<string, boolean>>({});
   const [ov, setOvs] = useState<Record<string, string>>({});

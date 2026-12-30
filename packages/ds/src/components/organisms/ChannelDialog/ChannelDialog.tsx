@@ -1,3 +1,4 @@
+import { Select } from '@/components/atoms/Select';
 import { useState } from 'react';
 import { Icon } from '@/components/atoms/Icon';
 import { Modal } from '@/components/molecules/Modal';
@@ -63,7 +64,7 @@ export function ChannelDialog({
             <button type="button" className="btn btn-w h-10 px-3 !text-sm" onClick={onCopy}><Icon name="v:copy" size={16} />Copy</button>
           </div>
           <label className="text-sm font-medium text-grey-900">Call outcome
-            <select className="inp mt-1.5" value={outcome} onChange={(e) => setOutcome(e.target.value)}>{CALL_OUTCOMES.map((o) => <option key={o}>{o}</option>)}</select>
+            <Select className="inp mt-1.5" aria-label="Call outcome" value={outcome} onChange={setOutcome} options={CALL_OUTCOMES} />
           </label>
           <label className="text-sm font-medium text-grey-900">Call note <span className="text-grey-500 font-normal">(optional)</span>
             <textarea className="inp !h-24 py-2 mt-1.5" placeholder="What did you talk about?" value={note} onChange={(e) => setNote(e.target.value)} />

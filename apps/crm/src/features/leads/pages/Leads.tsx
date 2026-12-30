@@ -33,7 +33,7 @@ const leadsMatching = (query: string, filters: TableFilters = {}) => (rows: Lead
 /** Labels is a list per lead: the column filter matches each label, not the joined text. */
 const daysAgoIso = (n: number) => { const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10); };
 /* prototype column filters: Labels by each label · Status lists all 10 statuses in their order (`fspec`) · Last Update by date presets · Meetings Note by dates and number of notes */
-const BASE_COLUMNS = LEAD_COLUMNS.map((c) => (c.key === 'lbl' ? { ...c, filter: { kind: 'choice' as const, values: (r: LeadRow) => r.labels } }
+const BASE_COLUMNS = LEAD_COLUMNS.map((c) => (['prog', 'src', 'upd', 'enr'].includes(c.key) ? { ...c, /* the prototype sorts by the record's field of the column's name; its leads have none for these four */ sortValue: () => '' } : c)).map((c) => (c.key === 'lbl' ? { ...c, filter: { kind: 'choice' as const, values: (r: LeadRow) => r.labels } }
   : c.key === 'status' ? { ...c, filter: { kind: 'choice' as const, options: LEAD_ST } }
     : c.key === 'upd' ? { ...c, filter: { kind: 'date' as const, date: (r: LeadRow) => (String(r.upd).match(/^\d+$/) ? daysAgoIso(+r.upd) : '') } }
       : c.key === 'mn' ? { ...c, filter: { kind: 'notes' as const, dates: () => [] as string[], count: (r: LeadRow) => r.mn } }

@@ -24,7 +24,7 @@ import { apply } from './apply';
 import { CommissionValue, stepLabel, visaWord, type Acts } from './columns';
 import type { DialogState } from './dialogs';
 import { removePayment, restoreInvoice } from './invoices';
-import { answersOf, answered, answerStat, openComments, useReviewVersion, type Person } from './people';
+import { answersOf, answered, answerStat, openComments, useReviewVersion, useLeadRecord, type Person } from './people';
 import {
   canVoid, date, docLabel, hasCom, invoiceStatus, money, payList, planText, prepReady, prepStage, uiApplies, STG, stageName, statusHex, statusLabel, step, time12,
   type SaRec, type TrackerFile, type VisaTry,
@@ -324,7 +324,7 @@ export function SaSideProfile(p: Props) {
   const [order, setOrder] = useState<string[] | null>(null);
   const leadView = lead === id;
   const r = file.rows.find((x) => x.id === id);
-  const person = r?.studentId ? people[r.studentId] : undefined;
+  const person = useLeadRecord(r?.studentId ? people[r.studentId] : undefined, r?.studentId);
   const ready = !!person;
 
   /* a status or commission cell opens the panel on its card, with a short ring (`saSsGo`, `secOpen`) */
@@ -360,7 +360,7 @@ export function SaSideProfile(p: Props) {
     <div className="shrink-0 bg-white border-t border-primary-200 px-4 py-3" data-sa-foot="">
       <div className="flex items-center gap-2 w-full">
         <button type="button" className="btn btn-w !h-10 px-4 shrink-0 !text-red-600" onClick={() => onDialog({ kind: 'rejU', id: r.id })}>Reject</button>
-        <button type="button" className="btn btn-gr !h-10 px-4 flex-1 min-w-0 whitespace-nowrap" onClick={() => acts.step(r, 'apU')}><Icon name="vx:tick-circle" size={18} color="#00B637" />Approve &amp; Start Application</button>
+        <button type="button" className="btn btn-gr !h-10 px-4 flex-1 min-w-0 whitespace-nowrap" onClick={() => acts.step(r, 'apU')}><Icon name="v:tickCircle" size={18} color="#00B637" />Approve &amp; Start Application</button>
       </div>
     </div>
   ) : prep ? (

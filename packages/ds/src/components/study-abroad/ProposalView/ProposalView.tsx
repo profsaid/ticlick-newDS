@@ -1,6 +1,4 @@
 import { Banner } from '@/components/molecules/Banner';
-import { PillTabs } from '@/components/molecules/PillTabs';
-import { Switch } from '@/components/atoms/Switch';
 import { EligibilityChip } from '../EligibilityChip';
 import { FreshnessTag } from '../FreshnessTag';
 import { SaFlag } from '../_shared/SaFlag';
@@ -198,8 +196,17 @@ export function ProposalView({ proposal: pr, programs, student, lang = 'en', tab
           <p>{pr.intro}</p>
         </div>
         <div className="row jsb wrap g8">
-          <PillTabs variant="pill" value={tab} onChange={(v) => onTab?.(v as 'programs' | 'compare')} tabs={[{ label: t.programs, value: 'programs' }, { label: t.compare, value: 'compare' }]} />
-          {tab === 'compare' && <Switch checked={!!diff} onChange={(v) => onDiff?.(v)} label={t.diff} />}
+          <div className="pills" role="tablist">
+            {(['programs', 'compare'] as const).map((v) => (
+              <button key={v} type="button" role="tab" aria-selected={tab === v} tabIndex={tab === v ? 0 : -1} className={tab === v ? 'pill on' : 'pill'} onClick={() => onTab?.(v)}>{t[v]}</button>
+            ))}
+          </div>
+          {tab === 'compare' && (
+            <label className="row g8 togl">
+              <input type="checkbox" role="switch" className="sr" checked={!!diff} onChange={(e) => onDiff?.(e.target.checked)} />
+              <span className={diff ? 'tog on' : 'tog'} aria-hidden="true" />{t.diff}
+            </label>
+          )}
         </div>
         {tab === 'compare'
           ? <SpCompare programs={programs} student={student} lang={lang} diff={diff} />

@@ -86,7 +86,7 @@ export function PvTasksLine({ children }: { children?: ReactNode }) {
  * Prototype `pvQs` (13 Dec, note e): the application questions in the side profile's Application card — question over answer, 5 at a time,
  * "See more questions · <left>" adds 5 more and moves focus to the first one it adds.
  */
-export function PvQuestions({ questions }: { questions: Array<[string, string]> }) {
+export function PvQuestions({ questions, onMore }: { questions: Array<[string, string]>; /** "See more questions" was pressed. */ onMore?: () => void }) {
   const [n, setN] = useState(5);
   const list = useRef<HTMLDivElement>(null);
   const focus = useRef<number | null>(null);
@@ -103,7 +103,7 @@ export function PvQuestions({ questions }: { questions: Array<[string, string]> 
     <div ref={list} className="pv-qs" role="list" aria-label="Application questions">
       {shown.map(([q, a], i) => <div key={i} className="pv-q" role="listitem"><div className="pv-q-l">{q}</div><div className="pv-q-a">{a || '—'}</div></div>)}
       {left ? (
-        <button type="button" className="pv-q-more" onClick={() => { focus.current = n; setN(n + 5); }}>
+        <button type="button" className="pv-q-more" onClick={() => { focus.current = n; setN(n + 5); onMore?.(); }}>
           See more questions<span className="text-grey-500 font-normal">· {left}</span><Icon name="v:chevD" size={14} color="currentColor" />
         </button>
       ) : null}

@@ -103,6 +103,21 @@ export function PvAllTags({ values, emptyText, pill = () => NEU, onOpen }: { val
   );
 }
 
+/** The lead's Application card. 13 Dec (prototype `pvQs`): Degree, Major and Year come first; Answers = answered / all questions of the list.
+ * As in the prototype, "See more questions" redraws the list without those three, and the count follows. */
+function LeadApplication({ questions }: { questions: Array<[string, string]> }) {
+  const [more, setMore] = useState(false);
+  const list = more ? questions.slice(3) : questions;
+  const done = list.filter(([, v]) => v && v !== '—').length;
+  return (
+    <>
+      <PvRow label="Answers">{done} / {list.length} questions</PvRow>
+      <PvBar percent={Math.round((done / list.length) * 100)} />
+      <PvQuestions questions={list} onMore={() => setMore(true)} />
+    </>
+  );
+}
+
 /** Data of a lead's side profile (the values `pvSec` shows for a lead). */
 export interface LeadCardsData {
   /** Full name (the first application question, 13 Dec). */
@@ -158,10 +173,7 @@ export function leadCards(d: LeadCardsData, h: LeadCardsHandlers = {}): SideProf
     ) },
     { name: 'Application', body: (
       <>
-        {/* 13 Dec (prototype `pvQs`): Degree, Major and Year become the first application questions; Answers = answered / all questions of the list */}
-        <PvRow label="Answers">{leadQs.filter(([, v]) => v && v !== '—').length} / {leadQs.length} questions</PvRow>
-        <PvBar percent={Math.round((leadQs.filter(([, v]) => v && v !== '—').length / leadQs.length) * 100)} />
-        <PvQuestions questions={leadQs} />
+        <LeadApplication questions={leadQs} />
       </>
     ) },
     { name: 'Programs Interested', count: d.programs.length, body: (

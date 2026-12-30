@@ -10,3 +10,10 @@ const PV_TAB: Record<string, string> = {
 export const profileTab = (card?: string): string => PV_TAB[card ?? ''] ?? 'Application';
 /** `#profile/<id>?tab=<tab>` */
 export const profileHash = (id: string, card?: string) => `#profile/${id}?tab=${encodeURIComponent(profileTab(card))}`;
+
+/* The lead profile keeps the address `#lead/<id>`, so the tab a card asks for is handed over here (prototype `pvGo` for a lead: only these three cards have a tab of their own). */
+const LEAD_TAB: Record<string, string> = { 'Screening interview': 'Appointments', 'Notes & Tasks': 'Tasks', 'Activity Logs': 'Activity Logs' };
+let leadTab: string | null = null;
+export const askLeadTab = (card?: string) => { leadTab = LEAD_TAB[card ?? ''] ?? null; };
+export const askedLeadTab = () => leadTab ?? 'Application';
+export const clearLeadTab = () => { leadTab = null; };

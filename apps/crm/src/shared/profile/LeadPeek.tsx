@@ -6,7 +6,16 @@ import { openUniTag, useProgramTabs } from './programTabs';
 
 const EX_STG = ['Profile', 'Ticket', 'Interview', 'Visa', 'Travel'];
 const CE_PROGRAMS = ['Travel in Turkey', 'WT USA', 'English in UK', 'Internship', 'Camp Counselor', 'Summer Work & Travel', 'Au Pair USA', 'Teach Abroad', 'Volunteer in Spain', 'Hospitality in Dubai'];
-import { ScheduleAppointmentDrawer } from '@/components/organisms/ScheduleAppointmentDrawer';
+const SA_PROGRAMS = ['Engineering in Germany', 'Business in the UK', 'Medicine in Hungary', 'Design in Italy', 'Computer Science in the Netherlands', 'Fashion in France', 'Law in Ireland', 'Architecture in Spain'];
+const programCode = (v: string) => `#PRG-${2600 + Math.max(0, [...CE_PROGRAMS, ...SA_PROGRAMS].indexOf(v)) * 7}`;
+import { DropdownMenu, type DropdownItem } from '@/components/molecules/DropdownMenu';
+import { EnrollPopover } from '@/components/organisms/EnrollPopover';
+import { PhoneEditor } from '@/components/molecules/PhoneEditor';
+import { PROGS, UNIS } from '@crm/shared/table/fc';
+import { SI_MEMBERS } from './siMembers';
+import { askLeadTab } from './profileTab';
+import { toast as appToast } from '@crm/shared/toast/toast';
+import { ScheduleAppointmentDrawer, type AppointmentValues } from '@/components/organisms/ScheduleAppointmentDrawer';
 import { NotesPopover, type NotesPopoverNote } from '@/components/organisms/NotesPopover';
 import { useNotes } from '@crm/shared/table/notes';
 import { toast as showToast } from '@crm/shared/toast/toast';
@@ -63,6 +72,12 @@ export function LeadPeek({ id, ids, onChange, onClose, back, start }: { /** Open
   return <Panel key={id} rec={rec} id={id} ids={ids} onChange={onChange} onClose={onClose} tags={tags} onProgram={pick} />;
 }
 
+/** The dialog's values for an interview that is already set (prototype `siSeed`). */
+function interviewValues(sc: { date?: string; interview?: unknown }): Partial<AppointmentValues> {
+  const i = sc.interview as { title?: string; desc?: string; time?: string; tz?: string; platform?: string; link?: string; who?: string };
+  return { title: i.title ?? 'Screening interview', desc: i.desc ?? '', date: /^\d{4}-/.test(sc.date ?? '') ? sc.date! : '', time: i.time ?? '', ...(i.tz ? { tz: i.tz } : {}), platform: (i.platform ?? 'Google Meet') as AppointmentValues['platform'], link: i.link ?? '', who: SI_MEMBERS.find((m) => m.name === i.who) ?? null };
+}
+
 function Panel({ rec, id, ids, onChange, onClose, tags, onProgram }: { rec: Rec; id: string; ids: string[]; onChange: (id: string) => void; onClose: () => void; tags: string[]; onProgram: (program: string) => void }) {
   const h = rec.h;
   const copy = useCopyToast();
@@ -80,7 +95,8 @@ function Panel({ rec, id, ids, onChange, onClose, tags, onProgram }: { rec: Rec;
   const nmForCards = useLeadName(id) ?? h.name;
   const cards = useMemo(() => leadCards({ ...(c as typeof rec.c), name: nmForCards, screening: { ...(c as typeof rec.c).screening, notes: siNotes.map((n) => ({ by: n.by, t: n.text, ...(n.role ? { role: n.role } : {}) })) } } as typeof rec.c, {
     onCopy: copy.onCopy,
-    onOpenField: (f, cell) => { if (['age', 'gender', 'eng'].includes(f)) setEd({ f, anchor: cell }); },
+    onOpenField: (f, cell) => setEd({ f, anchor: cell }),
+    onAddUniversity: () => { const el = document.activeElement as HTMLElement | null; if (el) setEd({ f: 'uni', anchor: el }); },
     onSchedule: () => setSched(true),
     onInterviewNotes: () => setNoteEl((document.activeElement as HTMLElement | null) ?? null),
   }), [c, siNotes, nmForCards]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -116,20 +132,48 @@ function Panel({ rec, id, ids, onChange, onClose, tags, onProgram }: { rec: Rec;
     const next = { ...lead, [menu.field]: v };
     setLead(next); sync(next);
   };
+  const majors = useResource('sa_majors' as ResourceKey).data as unknown as { rows: { cells: { a?: string; name?: string }[] }[] } | undefined;
+  const majorOpts = (majors?.rows ?? []).map((r) => `${r.cells[0]?.a} · ${r.cells[1]?.name}`);
+  /* Programs Interested: an enrolled program cannot be taken out (prototype `FC_DEF.prog.put`) */
+  const savePrograms = (v: string[]) => {
+    const kept = ((c as { enrolledIn?: string[] }).enrolledIn ?? []).filter((x) => !v.includes(x) && ((c as { programs?: string[] }).programs ?? []).includes(x));
+    if (kept.length) appToast(`Enrolled programs stay: ${kept.join(', ')}`);
+    const next = [...kept, ...v];
+    setCf((x) => ({ ...x, programs: next }));
+    const key = resourceKey('leads');
+    qc.setQueryDefaults(key, { staleTime: Infinity });
+    qc.setQueryData<{ id: string; prog?: string[] }[]>(key, (rs) => rs?.map((r) => (r.id === id ? { ...r, prog: next } : r)));
+  };
+  /* Enroll (prototype `enroll` → `enrollPop`): pick a program, confirm; the lead's tags, cards and table row follow */
+  const [enrollAt, setEnrollAt] = useState<HTMLElement | null>(null);
+  const [enroll, setEnroll] = useState<{ program: string; step: 'ask' | 'enrolling' | 'done' } | null>(null);
+  const enrolled = (c as { enrolledIn?: string[] }).enrolledIn ?? [];
+  const mark = (x: string) => (enrolled.includes(x) ? { label: x, disabled: true, badge: 'Enrolled', tip: 'Already enrolled in this program' } : x);
+  const enrollItems: DropdownItem[] = [{ group: 'Cultural Exchange' }, ...CE_PROGRAMS.map(mark), { group: 'Study Abroad' }, ...SA_PROGRAMS.map(mark)];
+  const doEnroll = (program: string) => {
+    setEnroll({ program, step: 'enrolling' });
+    window.setTimeout(() => {
+      const key = resourceKey('leads');
+      qc.setQueryDefaults(key, { staleTime: Infinity });
+      qc.setQueryData<{ id: string; progs: string[]; upd?: string }[]>(key, (rs) => rs?.map((r) => (r.id === id && !r.progs.includes(program) ? { ...r, progs: [...r.progs, program], upd: 'Just now' } : r)));
+      setCf((x) => ({ ...x, enrolledIn: enrolled.includes(program) ? enrolled : [...enrolled, program] }));
+      setEnroll({ program, step: 'done' });
+    }, 900);
+  };
   return (
     <>
       <SideProfile kind="lead" name={nm} onRename={id.startsWith('FU') ? undefined : rename} code={h.code} email={h.email} phone={h.phone} assigned={h.assigned || null} source={h.source}
-        lead={lead} enrolledPrograms={rec.c.enrolledIn.length} onOpenLeadField={(field, anchor) => setMenu({ field, anchor })}
+        lead={lead} enrolledPrograms={enrolled.length} onEnroll={(a) => setEnrollAt(enrollAt ? null : a)} onOpenLeadField={(field, anchor) => setMenu({ field, anchor })}
         leadTag={{ selected: true }} programs={uni.tabs} programsMax={uni.max} onProgramSelect={onProgram}
         position={i + 1} total={ids.length} cards={cards}
         onNav={(d) => { const n = ids[i + d]; if (n) onChange(n); }} onClose={onClose}
-        onOpenFull={() => { window.location.hash = `#lead/${encodeURIComponent(id)}`; }} onOpenCard={() => { window.location.hash = `#lead/${encodeURIComponent(id)}`; }} onCopy={copy.onCopy} onSendMessage={() => setChat((x) => !x)} chatOpen={chat} />
+        onOpenFull={() => { window.location.hash = `#lead/${encodeURIComponent(id)}`; }} onOpenCard={(card) => { askLeadTab(card); window.location.hash = `#lead/${encodeURIComponent(id)}`; }} onCopy={copy.onCopy} onSendMessage={() => setChat((x) => !x)} chatOpen={chat} />
       {sched ? (
-        <ScheduleAppointmentDrawer open title={sc?.interview ? 'Reschedule screening interview' : 'Schedule screening interview'} submitLabel={sc?.interview ? 'Save' : 'Schedule'}
-          values={{ date: sc?.date && /^\d{4}-/.test(sc.date) ? sc.date : '' }} onClose={() => setSched(false)}
+        <ScheduleAppointmentDrawer open title={sc?.interview ? 'Reschedule screening interview' : 'Schedule Appointment'} submitLabel={sc?.interview ? 'Save changes' : 'Schedule'}
+          values={sc?.interview ? interviewValues(sc) : { date: '' }} members={SI_MEMBERS} onClose={() => setSched(false)}
           onSubmit={(v) => {
             setSched(false); const had = !!sc?.interview; const prev = cf.screening;
-            setCf((x) => ({ ...x, screening: { ...(sc ?? {}), date: v.date, interview: { ...((sc?.interview as object) ?? {}), title: v.title || 'Screening interview', time: v.time, tz: v.tz, type: v.type } } }));
+            setCf((x) => ({ ...x, screening: { ...(sc ?? {}), date: v.date, interview: { ...((sc?.interview as object) ?? {}), title: v.title || 'Screening interview', time: v.time, tz: v.tz, type: v.type, platform: v.platform, link: v.link, desc: v.desc, who: v.who?.name } } }));
             showToast(had ? 'Screening interview updated' : 'Screening interview scheduled', () => setCf((x) => ({ ...x, screening: prev })));
           }} />
       ) : null}
@@ -139,8 +183,10 @@ function Panel({ rec, id, ids, onChange, onClose, tags, onProgram }: { rec: Rec;
           onEdit={(i, text) => setSiNotes(siNotes.map((x, j) => (j === i ? { ...x, text, edited: true } : x)))}
           onDelete={(i) => setSiNotes(siNotes.filter((_, j) => j !== i))} />
       ) : null}
+      {enrollAt ? <DropdownMenu open anchor={enrollAt} items={enrollItems} search onClose={() => setEnrollAt(null)} onPick={(v) => { setEnrollAt(null); setEnroll({ program: v, step: 'ask' }); }} /> : null}
+      {enroll ? <EnrollPopover name={nm} email={h.email} program={enroll.program} programCode={programCode(enroll.program)} step={enroll.step} onClose={() => setEnroll(null)} onEnroll={() => doEnroll(enroll.program)} onOpenProfile={() => { setEnroll(null); window.location.hash = '#profile'; }} /> : null}
       {chat ? <PeekChat id={id} name={h.name} assigned={h.assigned || undefined} onClose={() => setChat(false)} /> : null}
-      {ed ? (
+      {ed && ['age', 'gender', 'eng'].includes(ed.f) ? (
         <FieldEditor anchor={ed.anchor} onCancel={() => setEd(null)}
           {...(ed.f === 'age' ? { type: 'date' as const, label: 'Age', age: true, hint: 'Date of birth', value: String((c as { dob?: string }).dob ?? '') }
             : ed.f === 'gender' ? { type: 'dd' as const, label: 'Gender', options: ['Male', 'Female'], search: false, value: String((c as { gender?: string }).gender ?? '') }
@@ -154,6 +200,10 @@ function Panel({ rec, id, ids, onChange, onClose, tags, onProgram }: { rec: Rec;
             setToast2({ text: `${f === 'age' ? 'Age' : f === 'gender' ? 'Gender' : 'English Level'} updated`, undo: () => setCf((x) => ({ ...x, [key]: prev })) });
           }} />
       ) : null}
+      {ed?.f === 'wa' ? <PhoneEditor label="Whatsapp Number" value={(c as { whatsapp?: [string, string] }).whatsapp ?? null} anchor={ed.anchor} onCancel={() => setEd(null)} onSave={(v) => { setEd(null); setCf((x) => ({ ...x, whatsapp: v ? [v[0] ?? '', v[1]] : undefined })); }} /> : null}
+      {ed?.f === 'uni' ? <FieldEditor type="dd" label="University" anchor={ed.anchor} options={UNIS} value={(c as { university?: string }).university ?? null} onCancel={() => setEd(null)} onSave={(v) => { setEd(null); setCf((x) => ({ ...x, university: String(v ?? '') })); }} /> : null}
+      {ed?.f === 'prog' ? <FieldEditor type="multi" label="Programs" anchor={ed.anchor} options={PROGS} value={(c as { programs?: string[] }).programs ?? []} onCancel={() => setEd(null)} onSave={(v) => { setEd(null); savePrograms((v as string[]) ?? []); }} /> : null}
+      {ed?.f === 'majs' ? <FieldEditor type="multi" label="Majors Interested" anchor={ed.anchor} options={majorOpts} value={(c as { majors?: string[] }).majors ?? []} onCancel={() => setEd(null)} onSave={(v) => { setEd(null); setCf((x) => ({ ...x, majors: (v as string[]) ?? [] })); }} /> : null}
       {toast2 ? <Toast message={toast2.text} open autoClose onUndo={() => { toast2.undo(); setToast2(null); }} onClose={() => setToast2(null)} /> : null}
       {menu ? <FieldEditor type="single" anchor={menu.anchor} label={menu.field === 'status' ? 'Status' : 'Ranks'} options={menu.field === 'status' ? STATUSES : RANKS} search={menu.field === 'status' ? undefined : false} renderOption={menu.field === 'rank' ? (o: string) => <RankTag value={o as 'Hot' | 'Warm' | 'Cold'} /> : undefined} value={lead[menu.field] || null} onCancel={() => setMenu(null)} onSave={(v) => { setMenu(null); pick(String(v ?? '')); }} /> : null}
       {copy.toast}

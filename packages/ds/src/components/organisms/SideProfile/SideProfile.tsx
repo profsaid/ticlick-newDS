@@ -150,8 +150,8 @@ export interface SideProfileProps {
   onOpenCard?: (name: string) => void;
   /** Send message pressed. */
   onSendMessage?: () => void;
-  /** Enroll pressed. */
-  onEnroll?: () => void;
+  /** Enroll pressed: the button, to anchor the program menu to. */
+  onEnroll?: (anchor: HTMLElement) => void;
   /** A program tag was chosen. */
   onProgramSelect?: (id: string) => void;
   /** Assigned to changed. */
@@ -311,7 +311,7 @@ export function SideProfile({
             <button type="button" className="btn btn-p h-10 !text-sm" aria-pressed={!!chatOpen} onClick={onSendMessage}><MessageIcon />Send message</button>
             <button type="button" className="btn btn-w h-10 !text-sm" onClick={onOpenFull}><ExpandIcon />Open full profile</button>
             {kind === 'lead' ? (
-              <button type="button" className="btn btn-w h-10 !text-sm col-span-2" aria-haspopup="menu" aria-expanded="false" onClick={onEnroll}>
+              <button type="button" className="btn btn-w h-10 !text-sm col-span-2" aria-haspopup="menu" aria-expanded="false" onClick={(e) => onEnroll?.(e.currentTarget)}>
                 <Icon name="vx:teacher" size={18} color="var(--c-primary-1000)" />Enroll{enrolledPrograms ? <> <span className="text-grey-500 font-normal">· in {enrolledPrograms} program{enrolledPrograms > 1 ? 's' : ''}</span></> : null}
               </button>
             ) : null}

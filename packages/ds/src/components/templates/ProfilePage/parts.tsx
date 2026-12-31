@@ -66,11 +66,11 @@ export const AssignedTo = ({ name }: { name: string }) => (
 );
 
 /** Program dropdown + divider + the participant status tag, the grey line under the name of the participant profile (prototype `profProgram` button + `pstTag`, v1.1.0). */
-export const ProgramWithStatus = ({ program, onProgram, extra, ...status }: { program: string; onProgram?: () => void; /** Drawn after the status tag (refund state). */ extra?: ReactNode } & ParticipantStatusTagProps) => (
+export const ProgramWithStatus = ({ program, onProgram, extra, programOnly, ...status }: { program: string; onProgram?: () => void; /** An application record carries no status tag (prototype `pgProfile` of a `CA…` row). */ programOnly?: boolean; /** Drawn after the status tag (refund state). */ extra?: ReactNode } & ParticipantStatusTagProps) => (
   <>
     <button type="button" className="inline-flex items-center gap-1 text-sm font-medium text-secondary-1100" aria-haspopup="menu" aria-expanded="false" onClick={onProgram}>{program}<Icon name="vx:arrow-square-down" size={16} /></button>
-    <span className="w-px h-5 bg-primary-200 mx-1" aria-hidden="true" />
-    {extra ? <span className="inline-flex items-center gap-1.5 max-w-full"><ParticipantStatusTag program={program} {...status} /> {extra}</span> : <ParticipantStatusTag program={program} {...status} />}
+    {programOnly ? null : <><span className="w-px h-5 bg-primary-200 mx-1" aria-hidden="true" />
+    {extra ? <span className="inline-flex items-center gap-1.5 max-w-full"><ParticipantStatusTag program={program} {...status} /> {extra}</span> : <ParticipantStatusTag program={program} {...status} />}</>}
   </>
 );
 /** Value of the "Next Follow Up" info card (prototype `nfuView`): the date with a pencil, or a "Set a date" link. Pressing either opens `NextFollowUpDialog`. */

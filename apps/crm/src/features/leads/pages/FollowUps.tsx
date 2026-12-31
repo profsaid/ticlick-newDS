@@ -1,3 +1,4 @@
+import { undoToast } from '@crm/shared/toast/toast';
 // Page `FollowUps` — one component per state; ../routes.ts says which one each route renders.
 import { useCallback, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
@@ -8,7 +9,6 @@ import { Card } from '@/components/molecules/Card';
 import { Icon } from '@/components/atoms/Icon';
 import { clsx } from 'clsx';
 import { ActionsCell, AssigneeCell } from '@/components/organisms/DataTable/cells';
-import { Toast } from '@/components/molecules/Toast';
 import { TableToolbar } from '@/components/organisms/TableToolbar';
 import { FOLLOWUP_COLUMNS, type FollowRow } from '@/components/organisms/DataTable/samples';
 import type { DataTableColumn, TableSort } from '@/components/organisms/DataTable';
@@ -104,7 +104,6 @@ const Page = ({ first = 'Unresolved' }: { first?: Tab }) => {
   const [sort, setSort] = useState<TableSort>({ key: null, dir: 1 });
   const select = useCallback(followsIn(tab, query, only, !!sort.key), [tab, query, only, !!sort.key]);
   const ops = useRowOps<FollowFull>('followups');
-  const [small, setSmall] = useState<{ text: string; undo: () => void } | null>(null);
   const [gone, setGone] = useState<{ name: string; undo: () => void } | null>(null);
   /* prototype `fuResolve`: resolved by the signed-in admin today, the row leaves the tab; Undo puts it back. Delete (`rowDel`): at once, big toast with Undo. */
   const act = useCallback((r: FollowFull) => (
@@ -115,7 +114,7 @@ const Page = ({ first = 'Unresolved' }: { first?: Tab }) => {
           const undo = ops.write(String(r.id), (x) => (x.resolved
             ? { ...x, resolved: false, resolvedBy: '', resolvedAt: '', resolvedAtIso: '' }
             : { ...x, resolved: true, resolvedBy: 'Mohamed Saeed', resolvedAt: `${now.getDate()} ${MONTHS[now.getMonth()]} ${now.getFullYear()}`, resolvedAtIso: iso }));
-          setSmall({ text: r.resolved ? `Follow-up for ${r.name} reopened` : `Follow-up for ${r.name} resolved`, undo });
+          undoToast(r.resolved ? `Follow-up for ${r.name} reopened` : `Follow-up for ${r.name} resolved`, undo);
         }}
         onView={() => { location.hash = `#lead/${encodeURIComponent(String(r.id))}`; } /* prototype: View opens the lead's full profile */}
         onDelete={() => { const undo = ops.remove(String(r.id)); setGone({ name: r.name, undo }); }} />
@@ -156,7 +155,6 @@ const Page = ({ first = 'Unresolved' }: { first?: Tab }) => {
         <ResourceDataTable<FollowFull> key={tab} resource="followups" select={selectX} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} onRowClick={(r) => setPeek(String(r.id))} onViewRows={(rs) => setViewIds(rs.map((r) => String(r.id)))} openRowId={peek ?? undefined} sort={sort} onSortChange={setSort} variant="page" columns={columns} {...ctl.tableProps} />
         {ctl.overlays}
         {cs.drawer}
-        {small ? <Toast message={small.text} open autoClose onUndo={() => { small.undo(); setSmall(null); }} onClose={() => setSmall(null)} /> : null}
         {gone ? <DeletedToast name={gone.name} onUndo={() => { gone.undo(); setGone(null); }} onClose={() => setGone(null)} /> : null}
         {peek ? <LeadPeek id={peek} ids={peekIds} onChange={setPeek} onClose={() => setPeek(null)} /> : null}
       </Card>

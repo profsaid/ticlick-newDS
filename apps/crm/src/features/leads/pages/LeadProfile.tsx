@@ -27,7 +27,7 @@ import { NotesTasksTab } from '@/components/organisms/NotesTasksTab';
 import { ActivityLogsTab } from '@/components/organisms/ActivityLogsTab';
 import type { LeadRow } from '@/components/organisms/DataTable/samples';
 import { resourceKey, useResource, type ResourceKey } from '@crm/data';
-import { toast } from '@crm/shared/toast/toast';
+import { toast, undoToast } from '@crm/shared/toast/toast';
 import { LpField, type LpKind } from '../lpFields';
 import { LABEL_NAMES, LEAD_ST, PARTNERS, STAFF } from '@crm/shared/table/fc';
 
@@ -57,14 +57,16 @@ const dmy = (d: Date) => `${d.getDate()} ${d.toLocaleString('en', { month: 'shor
 const LABEL_PILL: Record<string, string> = { Design: 'bg-pink-100 text-pink-700', VIP: 'bg-teal-100 text-teal-700', Urgent: 'bg-red-100 text-red-600', Returning: 'bg-primary-100 text-primary-1000', 'Docs missing': 'bg-yellow-100 text-yellow-800' };
 /** `#lead` / `#lead/<id>` — `pgLead`: the lead's header (source, English level, Archive, labels, channels, Enroll, ⋮), the status pipeline, Assigned to / Partner, and the seven tabs. */
 export const Default = () => {
-  const id = decodeURIComponent(window.location.hash.replace(/^#\/?/, '').split('?')[0].split('/')[1] ?? '') || 'L0';
+  const asked = decodeURIComponent(window.location.hash.replace(/^#\/?/, '').split('?')[0].split('/')[1] ?? '') || 'L0';
+  /* prototype `leadRec`: an id that is not a lead (a follow-up row's View) shows the first lead */
+  const id = /^FU/.test(asked) ? 'L0' : asked;
   const file = useResource('lead-profiles' as ResourceKey);
   const rec = (file.data as unknown as { rows: Record<string, LeadProfileRec> } | undefined)?.rows[id];
   if (!rec) return file.isLoading ? null : <ProfilePage route="lead" profile={{ backLabel: 'Back to Leads', name: 'Lead not found', statusLabel: 'Current Status', status: '', stages: [], current: 0, tabs: [], tab: '' }} />;
-  return <LeadPage key={id} id={id} rec={rec} />;
+  return <LeadPage key={asked} id={id} rec={rec} untagged={id !== asked} />;
 };
 
-function LeadPage({ id, rec }: { id: string; rec: LeadProfileRec }) {
+function LeadPage({ id, rec, untagged }: { id: string; rec: LeadProfileRec; untagged?: boolean }) {
   const go = useNavigate();
   const qc = useQueryClient();
   const leads = useResource('leads');
@@ -183,7 +185,7 @@ function LeadPage({ id, rec }: { id: string; rec: LeadProfileRec }) {
       <ProfilePage
         route="lead"
         profile={{
-          tags: <ProfileTags email={h.email} current="lead" />,
+          tags: untagged ? undefined : <ProfileTags email={h.email} current="lead" />,
           backLabel: 'Back to Leads', onBack: () => go('/leads'), gap: true, avatar: <Initials text={h.name.split(' ').map((x) => x[0]).slice(0, 2).join('')} />,
           name: <><span>{h.name}</span><span className="text-sm font-normal text-grey-600">{h.code}</span><CopyText variant="button" value={`${h.name}\n${h.phone}\n${h.email}`} label="Name, phone and email" />{archived ? <span className="pill !h-6 bg-grey-100 text-grey-700 !text-xs">Archived</span> : null}</>,
           sub: <>
@@ -196,7 +198,7 @@ function LeadPage({ id, rec }: { id: string; rec: LeadProfileRec }) {
             moreOpen={menu?.kind === 'more'} onMore={(a) => setMenu({ kind: 'more', anchor: a })}
             end={<Button variant="primary" size="40" iconLeft="v:enroll" iconSize={18} className="!px-3" onClick={(e) => setMenu({ kind: 'enroll', anchor: e.currentTarget })}>Enroll</Button>}
             lead={<>
-              <Button variant="white" size="40" className="!px-3" onClick={() => { const undo = write((r) => ({ ...r, archived: !archived })); log(archived ? 'unarchived this lead' : 'archived this lead'); toast(archived ? 'Lead unarchived' : 'Lead archived', undo); }}>
+              <Button variant="white" size="40" className="!px-3" onClick={() => { const undo = write((r) => ({ ...r, archived: !archived })); log(archived ? 'unarchived this lead' : 'archived this lead'); undoToast(archived ? 'Lead unarchived' : 'Lead archived', undo); }}>
                 <span className="inline-flex text-grey-700"><Icon name="vx:archive" size={18} /></span>{archived ? 'Unarchive' : 'Archive'}
               </Button>
               <div className="lp-lbl min-h-10 flex items-center rounded-xl border border-primary-200 bg-white px-1 max-w-[320px]" onClickCapture={(e) => { const c = (e.target as HTMLElement).closest<HTMLElement>('.fc'); if (c) { e.stopPropagation(); setEdit({ kind: 'labels', anchor: c }); } }}>
@@ -276,7 +278,7 @@ function LeadPage({ id, rec }: { id: string; rec: LeadProfileRec }) {
             setDel(false);
             const key = resourceKey('leads'); const old = qc.getQueryData<LeadRow[]>(key);
             qc.setQueryData<LeadRow[]>(key, (rs) => rs?.filter((r) => String(r.id) !== id));
-            go('/leads'); toast('1 record moved to Trash', () => { if (old) qc.setQueryData(key, old); });
+            go('/leads'); undoToast('1 record moved to Trash', () => { if (old) qc.setQueryData(key, old); });
           }}>
           <p className="text-sm text-grey-800"><b>{h.name}</b> ({h.code}) will be moved to Trash and removed from Leads. You can undo it right after.</p>
         </ConfirmDialog>

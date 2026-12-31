@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { SideProfile } from '@/components/organisms/SideProfile';
 import { participantCards, type ParticipantCardsData } from '@/components/organisms/SideProfile/sections';
+import { linkRecord } from './ProfileTags';
 import { useCopyToast } from './useCopyToast';
 import { PeekChat } from './PeekChat';
 import { useAssign } from './useAssign';
@@ -25,6 +26,7 @@ function Panel({ rows, id, ids, onChange, onClose, onReview }: { rows: SaProfile
   const [alt, setAlt] = useState<string | null>(null) /* a program tag chosen: the record of that program, the list position stays (`S.pv.alt`) */;
   const shown = alt && rows[alt] ? alt : id;
   const rec: Rec = rows[shown];
+  linkRecord(shown);
   const h = rec.h;
   const copy = useCopyToast();
   const [chat, setChat] = useState(false) /* Send message: the chat panel beside the side profile */;

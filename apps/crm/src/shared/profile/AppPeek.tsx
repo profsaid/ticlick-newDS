@@ -1,3 +1,4 @@
+import { linkRecord } from '@crm/shared/profile/ProfileTags';
 import { useMemo, useState } from 'react';
 import { SideProfile } from '@/components/organisms/SideProfile';
 import { participantCards, type ParticipantCardsData } from '@/components/organisms/SideProfile/sections';
@@ -47,6 +48,7 @@ export function AppPeek({ program: shown, id, ids, onChange, onClose }: { progra
 }
 
 function Panel({ rec, id, ids, onChange, onClose }: { rec: Rec; id: string; ids: string[]; onChange: (id: string) => void; onClose: () => void }) {
+  linkRecord(id);
   const h = rec.h;
   const copy = useCopyToast();
   const [chat, setChat] = useState(false) /* Send message: the chat panel beside the side profile */;

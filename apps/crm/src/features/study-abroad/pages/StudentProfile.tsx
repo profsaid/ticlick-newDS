@@ -340,7 +340,7 @@ function Loaded({ program, file, people, id, rec, studentId, person, bare }: { p
       <ProfilePage
         route="sa/profile"
         profile={{
-          tags: <ProfileTags email={person.email} current={program} />,
+          tags: <ProfileTags email={person.email} current={program} record={bare ? undefined : id} />,
           backLabel: 'Back to Applications', onBack: () => nav('/sa/tracker'),
           avatar: <Initials text={person.name.split(/\s+/).slice(0, 2).map((x) => x[0]).join('').toUpperCase()} badge />,
           name: <><span>{person.name}</span><span className="text-sm font-normal text-grey-600">{rec ? rec.code : person.row.code}</span><button type="button" className="w-4 h-4 text-grey-600 hover:text-primary-1000" aria-label="Copy participant ID" onClick={() => toast('Participant ID copied')}><Icon name="vx:copy" size={16} /></button></>,

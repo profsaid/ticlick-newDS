@@ -6,7 +6,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { resourceKey, useApi, type ResourceKey } from '@crm/data';
 import { editPax, paxEditById, paxEditNow } from '@crm/shared/status/paxEdits';
 import { patchPax } from '@crm/shared/status/paxStatus';
-import { cellText, removedScope, type TableFixture } from './cells';
+import { cellText, COUNTRY, removedScope, type TableFixture } from './cells';
 import { editRec, recEditsNow, LEAD_ST, STAFF } from './fc';
 
 /** The label set of the prototype's bulk "Label" (`LABELS`). */
@@ -26,6 +26,9 @@ const csv = (v: string) => { const x = v.replace(/\s+/g, ' ').trim(); return /["
 const num = (n: number) => n.toLocaleString('en');
 
 type Pop = { kind: 'assign' | 'label' | 'export' | 'stage' | 'status'; anchor: HTMLElement; ids: string[] };
+
+/** Export file names that are not the table's key. */
+const FILE_NAME: Record<string, string> = { saSch: 'schools', saMaj: 'majors' };
 
 /** Cultural Exchange stages (prototype `EX_STG`). */
 const EX_STG = ['Profile', 'Ticket', 'Interview', 'Visa', 'Travel'];
@@ -66,7 +69,7 @@ export function useBulk({ model, view, onUpload, onMore, allArchived }: { model:
     const { head, lines } = await model.csv(ids);
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([`\ufeff${head}\n${lines.join('\n')}`], { type: 'text/csv' }));
-    a.download = `${model.name}-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `${FILE_NAME[model.name] ?? model.name}-${new Date().toISOString().slice(0, 10)}.csv`;
     document.body.appendChild(a); a.click(); a.remove();
     toast(`${num(lines.length)} ${leads ? 'leads' : 'rows'} exported`);
   };
@@ -166,7 +169,11 @@ export function fixtureModel(name: string, fixture: TableFixture | undefined, re
     if (label === 'Partner' && e?.partner !== undefined) return e.partner;
     if (label === 'Labels' && e?.labels) return e.labels.join(', ');
     if (label === 'Stage') { const v = recEditsNow(`fx:${route}`)[id]?.stage; if (v !== undefined) return String(v); }
-    return i < 0 ? '' : cellText(r.cells[i]);
+    const t = i < 0 ? '' : cellText(r.cells[i]);
+    /* the prototype writes the record's own value where the cell shows another text */
+    if (name === 'saSch' && label === 'Country') return COUNTRY[t] ?? t;
+    if (name === 'saDocs' && label === 'Application status' && t === 'Pending review') return 'Pending';
+    return t;
   };
   const shown = (r: FxRow, i: number) => shownIn(fixture, program, r, fixture.cols[i].label);
   const labelsNow = (id: string): string[] => {

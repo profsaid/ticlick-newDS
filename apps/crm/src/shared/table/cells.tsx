@@ -75,7 +75,7 @@ export interface FixtureRow { id: string; cls: string; cells: CellDesc[] }
 export interface TableFixture { route: string; tab: string; cols: FixtureCol[]; rows: FixtureRow[]; pager: string; btns: string[] }
 
 const dash = (t = '—') => <span className="text-grey-500">{t}</span>;
-const COUNTRY: Record<string, string> = { France: 'FR', Germany: 'DE', Hungary: 'HU', Ireland: 'IE', Italy: 'IT', Netherlands: 'NL', Spain: 'ES', 'United Kingdom': 'UK' };
+export const COUNTRY: Record<string, string> = { France: 'FR', Germany: 'DE', Hungary: 'HU', Ireland: 'IE', Italy: 'IT', Netherlands: 'NL', Spain: 'ES', 'United Kingdom': 'UK' };
 
 /** Tone of a Tag from the prototype's classes (`pill bg-green-100 text-green-500 …`) and the leftovers (`!h-7` …). */
 export function tagFrom(cls: string, text: ReactNode, ico?: string): ReactNode {

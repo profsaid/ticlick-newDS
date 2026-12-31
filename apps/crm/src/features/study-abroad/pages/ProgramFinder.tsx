@@ -1,4 +1,5 @@
 // Page `ProgramFinder` — `#sa/finder`. One component per state; ../routes.ts says which one each route renders.
+import { useParams } from 'react-router-dom';
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { Button } from '@/components/atoms/Button';
 import { Drawer } from '@/components/molecules/Drawer';
@@ -35,6 +36,8 @@ function Finder() {
   const [shown, setShown] = useState(10);
   const [fd, setFd] = useState(false);
   useEffect(() => setQ(f.q), [f.q]);
+  /* the status bar's Ask Tia button opens this page's own Tia (sent by the tia feature) */
+  useEffect(() => { const on = () => act.tia(true); window.addEventListener('finder-tia', on); return () => window.removeEventListener('finder-tia', on); }, []);
   const key = JSON.stringify(f);
   useEffect(() => setShown(10), [key]);
 
@@ -184,4 +187,7 @@ function matchedBy(query: string, p: (typeof PROGRAM)[string], sc: (typeof SCHOO
 }
 
 /** `#sa/finder` — Program Finder: search bar, student bar, filter panel, results with sort, trays and the Ask Tia panel. */
-export const Default = ({ preset }: { preset?: SaPreset } = {}) => <SaGate route="sa/finder" what="Program Finder" preset={preset}><Finder /></SaGate>;
+export const Default = ({ preset, screen }: { preset?: SaPreset; screen?: string } = {}) => <SaGate screen={screen} route="sa/finder" what="Program Finder" preset={preset}><Finder /></SaGate>;
+
+/** The page at its address: `#sa/finder` or `#sa/finder/<screen>`. */
+export const Routed = () => <Default screen={useParams().screen ?? 'finder'} />;

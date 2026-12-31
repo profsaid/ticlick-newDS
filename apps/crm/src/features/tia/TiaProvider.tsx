@@ -80,7 +80,7 @@ const newKb = (name: string, desc: string, active: boolean): TiaKb => ({ id: uid
 /**
  * Ask Tia: the docked AI assistant (prototype v1.10 + Knowledge Base). Mounted once inside the router. It owns the conversation, reads leads and follow-ups through the data layer,
  * writes through the query cache (Undo restores the old rows), and plugs its column and the status-bar button into the shell through `ShellSlotsProvider`.
- * Program Finder (`sa/finder`) keeps its own Tia: here the button and Ctrl+J do nothing on that route.
+ * Program Finder (`sa/finder`) keeps its own Tia: on that route the button opens it (`finder-tia` event) and Ctrl+J does nothing. Its inner screens (`sa/finder/compare` …) use this one.
  */
 export function TiaProvider({ children, userName }: { children: ReactNode; userName: string }) {
   const navigate = useNavigate();
@@ -1407,7 +1407,7 @@ export function TiaProvider({ children, userName }: { children: ReactNode; userN
   );
 
   const sound = useSyncExternalStore(subscribeSfx, getSfxOn);
-  const slots = useMemo<ShellSlots>(() => ({ sound, onSound: setSfxOn, ...(finder ? {} : {
+  const slots = useMemo<ShellSlots>(() => ({ sound, onSound: setSfxOn, ...(finder ? { onAskTia: () => window.dispatchEvent(new Event('finder-tia')) } : {
     aside: open ? column : null, onAskTia: toggle, onAskTiaHover: () => { void loadTiaKit().catch(() => undefined); }, askTiaOpen: open, askTiaListening: mic,
   }) }), [finder, open, mic, column, sound]); // eslint-disable-line react-hooks/exhaustive-deps
   const ctx = useMemo(() => ({ open, openTia, closeTia, run: (t: string) => runR.current(t) }), [open]); // eslint-disable-line react-hooks/exhaustive-deps

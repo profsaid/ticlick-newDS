@@ -15,13 +15,13 @@ import '@/components/study-abroad/_shared/sa-base.css';
 import '@/components/study-abroad/_shared/sa-app.css';
 import { useResource } from '@crm/data';
 import { LoadError } from '@crm/shared/states/LoadError';
-import { act, getSaApp, parseRoute, resetSaApp, saGroup, seedSaApp, useSaApp, type SaSeed } from './store';
+import { act, FIRST_SCREEN, getSaApp, parseRoute, resetSaApp, saGroup, seedSaApp, useSaApp, type SaSeed } from './store';
 
 /** Puts the page in a state before it first draws (stories). The page state is reset first, so stories do not leak into each other. */
 export type SaPreset = (a: typeof act) => void;
 
 /** Reads the four Program Finder resources through the data layer, hands them to the Study Abroad helpers and the page state, then shows the page. */
-export function SaGate({ route, what, preset, children }: { route: string; what: string; preset?: SaPreset; children: ReactNode }) {
+export function SaGate({ route, screen, what, preset, children }: { route: string; screen?: string; what: string; preset?: SaPreset; children: ReactNode }) {
   const schools = useResource('sa_finder__schools');
   const programs = useResource('sa_finder__programs');
   const students = useResource('sa_finder__students');
@@ -41,18 +41,22 @@ export function SaGate({ route, what, preset, children }: { route: string; what:
   return (
     <PageFrame route={route}>
       {failed ? <LoadError what={what} onRetry={() => all.forEach((q) => void q.refetch())} />
-        : loaded ? <Host route={route}>{children}</Host>
+        : loaded ? <Host route={route} screen={screen}>{children}</Host>
         : <Loader />}
     </PageFrame>
   );
 }
 
-/** The embedded app's host: white, fills the area under the status bar, shows the app's toasts. Its inner address picks the screen. */
-function Host({ route, children }: { route: string; children: ReactNode }) {
+/** Fills the area under the status bar and shows the pages' toasts. The address picks the screen (`screen` = the part after `sa/finder/`), so refresh, Back and shared links work; stories have no address and pass none. */
+function Host({ route, screen: asked, children }: { route: string; screen?: string; children: ReactNode }) {
   const s = useSaApp();
   /* `syncFrame`: arriving on a CRM page whose inner address belongs to the other one goes to that page's first screen */
   const here = saGroup(s.route.name) === route;
-  useLayoutEffect(() => { if (saGroup(getSaApp().route.name) !== route) act.enter(parseRoute(route === 'sa/finder' ? 'finder' : 'schools')); }, [route]);
+  useLayoutEffect(() => {
+    const cur = getSaApp().route;
+    const want = parseRoute(asked ?? FIRST_SCREEN[route]);
+    if (asked === undefined ? saGroup(cur.name) !== route : cur.name !== want.name || cur.id !== want.id) act.enter(want);
+  }, [route, asked]);
   /* the app's own links (`#school-<id>`, `#program-<id>`) stay inside the app */
   const onClick = (e: MouseEvent) => {
     const href = (e.target as HTMLElement).closest('a')?.getAttribute('href');

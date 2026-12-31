@@ -15,7 +15,6 @@
 
 ## Added with the Program Finder and Catalog Setup pages
 - Tokens: `#ce8900` -> c-yellow-600, `#f1ecf9` -> raw-f3eff9, `#ffe5e5` -> c-red-100, `#fff5f5` -> raw-fdf2f2, `#fffafa` -> raw-fbfafd, orange hover border `#ffd3a6` -> c-secondary-300, `#e6def3` hover -> c-primary-200.
-- Embedded-app routes that are not built yet (school, program, compare, builder, proposal, setup wizard) are plain hash links; they show "Page not found" in the app.
 - Add Schools drawer: the website tab is wired (lookup by link); the Excel upload tab opens but cannot read a file (no file chooser in `AddSchoolsDrawer`).
 - Row menu of Catalog Setup: the library DropdownMenu only takes registry icons, so the visibility and agreement rows have no icon (only Remove has one).
 - "Skip setup - load sample catalog (prototype only)" is kept because the prototype has it.

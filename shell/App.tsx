@@ -169,7 +169,7 @@ const ComponentPage = ({ c, data }: { c: Comp; data: Data }) => {
         </div>
       </header>
 
-      <div role="tablist" aria-label="Component documentation" className="sticky top-0 z-20 -mx-2 flex gap-1 overflow-x-auto border-b border-d-border bg-d-bg/90 px-2 backdrop-blur">
+      <div role="tablist" aria-label="Component documentation" className="sticky top-0 z-20 -mx-2 flex gap-1 overflow-x-auto overflow-y-hidden border-b border-d-border bg-d-bg/90 px-2 backdrop-blur">
         {TABS.map(([k, l]) => (
           <button key={k} role="tab" id={`tab-${k}`} aria-selected={tab === k} aria-controls={`panel-${k}`} onClick={() => setTab(k)}
             onKeyDown={(e) => { const i = TABS.findIndex(([t]) => t === k), d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? 3 : 0; if (d) { const n = TABS[(i + d) % 4]![0]; setTab(n); document.getElementById(`tab-${n}`)?.focus(); } }}

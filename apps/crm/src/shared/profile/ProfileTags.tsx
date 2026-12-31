@@ -23,7 +23,7 @@ export function ProfileTags({ email, current }: { email: string; current: 'lead'
   if (!id) return null;
   const progs = ((leads.data ?? []) as unknown as { id: string; progs?: string[] }[]).find((x) => x.id === id)?.progs ?? rows[id].c.enrolledIn ?? [];
   const tags = progs;
-  if (!tags.length) return null;
+  if (!tags.length || (current !== 'lead' && !tags.includes(current))) return null; /* a record is only linked to a lead enrolled in its program (prototype `linkLead`) */
   const open = (p: string) => {
     if (!CE_PROGRAMS.includes(p)) { window.location.hash = '#sa/profile'; return; } /* a Study Abroad program: the student profile */
     const k = `ce-profiles__${slugOf(p)}`;

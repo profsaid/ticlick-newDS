@@ -366,9 +366,9 @@ function Loaded({ program, file, people, id, rec, studentId, person, bare }: { p
   );
 }
 
-/** `#sa/profile/<id>` — `pgProfile` (Study Abroad): the student of a Tracker record (`SS…`) or of an application (`SA…`, or `ST…` from the Tracker); without an id the first student. */
+/** `#sa/profile/<id>` — `pgProfile` (Study Abroad): the student of a Tracker record (`SS…`) or of an application (`SA…`); without an id the first student. */
 export const Default = () => {
   const raw = window.location.hash.replace(/^#\/?/, '').split('?')[0].split('/')[2] ?? '';
-  const id = /^(SS|SA|ST)\d/.test(raw) ? raw : ''; /* any other id falls back to the first student, as the prototype does */
+  const id = /^(SS|SA)\d/.test(raw) ? raw : ''; /* any other id (the prototype's first record `ST0` too) is the first student */
   return <Page key={id || 'SA0'} id={id || 'SA0'} bare={!id} />;
 };

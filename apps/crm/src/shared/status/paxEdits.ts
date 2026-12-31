@@ -4,7 +4,7 @@ import { useMemo, useSyncExternalStore } from 'react';
  * Field edits of the Cultural Exchange participants in this session (prototype `cellPick`: `r.assigned = v`, `r.partner = v`).
  * One store for every screen, so a change made on a Kanban card shows on the table row and the other way round. Local to the session.
  */
-export type PaxEdit = { assigned?: string; partner?: string; gender?: string; english?: string; email?: string; phone?: string; wa?: string; labels?: string[]; appStatus?: string; /** When the status was changed here ("Just now"). */ appAt?: string; dob?: string; screen?: string; /** The application review saved answers (prototype `r.upd='Just now'`). */ saved?: boolean };
+export type PaxEdit = { /** Text under "Today" in the row's Last update after a change (prototype `r.upd=0; r.updWhat=…`). */ updWhat?: string; assigned?: string; partner?: string; gender?: string; english?: string; email?: string; phone?: string; wa?: string; labels?: string[]; appStatus?: string; /** When the status was changed here ("Just now"). */ appAt?: string; dob?: string; screen?: string; /** The application review saved answers (prototype `r.upd='Just now'`). */ saved?: boolean };
 /** Options of the two drop-down fields (prototype `FC_DEF.gender` / `FC_DEF.eng`, no search). */
 export const DD_FIELDS = {
   gender: { label: 'Gender', key: 'gender' as const, opts: ['Male', 'Female'] },
@@ -20,7 +20,8 @@ const snap = () => version;
 /** Saves a field of one participant; `''` clears it. Returns the value it replaced. */
 export function editPax(program: string, id: string, patch: PaxEdit) {
   const k = key(program, id), prev = edits.get(k);
-  edits.set(k, { ...prev, ...patch });
+  const what = patch.assigned !== undefined ? (patch.assigned ? `Assigned to ${patch.assigned}` : 'Unassigned') : patch.partner !== undefined ? (patch.partner ? `Partner set to ${patch.partner}` : 'Partner removed') : undefined;
+  edits.set(k, { ...prev, ...(what ? { updWhat: what } : {}), ...patch });
   version += 1; subs.forEach((f) => f());
   return prev;
 }

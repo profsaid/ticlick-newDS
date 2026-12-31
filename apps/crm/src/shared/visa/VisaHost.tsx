@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { editPax, restorePax } from '@crm/shared/status/paxEdits';
 import { useQueryClient } from '@tanstack/react-query';
 import { useApi, resourceKey } from '@crm/data';
 import { RecordVisaDialog, UnlockVisaDialog, VisaNoteDialog, VisaReceivedDialog, type VisaEntry, type VisaReceivedEntry } from '@/components/organisms/VisaDialogs';
@@ -60,7 +61,9 @@ export function VisaHost() {
   const rec = current();
   const close = () => setT(null);
   const unlock = () => {
-    const undo = saveVisa(program, id, { ...current(), open: true, on: visaToday() });
+    const unsave = saveVisa(program, id, { ...current(), open: true, on: visaToday() });
+    const was = editPax(program, id, { updWhat: 'Visa stage unlocked' });
+    const undo = () => { unsave(); restorePax(program, id, was); };
     bigToast(`${name}: Visa stage unlocked`, undo);
   };
 

@@ -90,7 +90,7 @@ function withChanges(views: Record<string, TableFixture>, changes: Record<string
   return Object.fromEntries(Object.entries(views).map(([v, fx]) => [v, { ...fx, rows: moved.has(v) ? [...rows[v]].sort((a, b) => n(a.id) - n(b.id)) : rows[v] }]));
 }
 /** Assigned to / Partner edited this session (Kanban Assign, table pickers): the cell shows the new name; cleared shows the empty cell. */
-function withEdits(views: Record<string, TableFixture>, edits: Record<string, { assigned?: string; partner?: string }>): Record<string, TableFixture> {
+function withEdits(views: Record<string, TableFixture>, edits: Record<string, { assigned?: string; partner?: string; updWhat?: string }>): Record<string, TableFixture> {
   if (!Object.keys(edits).length) return views;
   const initials = (n: string) => n.split(' ').map((x) => x[0]).slice(0, 2).join('');
   return Object.fromEntries(Object.entries(views).map(([v, fx]) => {
@@ -100,6 +100,8 @@ function withEdits(views: Record<string, TableFixture>, edits: Record<string, { 
       if (!e) return r;
       const cells = r.cells.slice();
       if (e.assigned !== undefined && ai >= 0) cells[ai] = { ...cells[ai], v: e.assigned ? `${initials(e.assigned)} ${e.assigned}` : '' } as never;
+      const ui = fx.cols.findIndex((c) => c.label === 'Last update');
+      if (e.updWhat && ui >= 0) cells[ui] = { k: 'two', a: 'Today', b: e.updWhat, cls: 'cell text-grey-900', cb: 'sub2' } as never;
       if (e.partner !== undefined && pi >= 0) cells[pi] = { ...cells[pi], v: e.partner ? `${initials(e.partner)} ${e.partner}` : '' } as never;
       return { ...r, cells };
     }) }];

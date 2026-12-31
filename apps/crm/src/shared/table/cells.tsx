@@ -331,6 +331,7 @@ function InvoiceOwn({ invoice, total, paid, id, name, email }: { invoice: Invoic
 const MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const dtFmt = (iso: string) => { const d = new Date(`${iso}T00:00`); return `${String(d.getDate()).padStart(2, '0')} ${MON3[d.getMonth()]} ${d.getFullYear()}`; };
 function DatesLive({ id, name, start, end, state, why }: { id: string; name: string; start?: string; end?: string; state: DatesState; why?: string }) {
+  const { program } = useProgram('ce');
   const scope = `dt:${location.hash.split('?')[0]}`;
   const e = useRecEdits(scope)[id] as { start?: string; end?: string; state?: DatesState; why?: string } | undefined;
   const cur = { start: e?.start ?? start, end: e?.end ?? end, state: e?.state ?? state, why: e && 'why' in e ? e.why : why };
@@ -344,7 +345,8 @@ function DatesLive({ id, name, start, end, state, why }: { id: string; name: str
   const log = (e as { log?: DatesLogEntry[] } | undefined)?.log ?? log0;
   const set = (v: Partial<typeof cur>, msg: string, line: DatesLogEntry) => {
     setEl(null);
-    const u = [...Object.entries(v).map(([k, x]) => editRec(scope, id, k, x)), editRec(scope, id, 'log', [...log, line])];
+    const was = editPax(program, id, { updWhat: msg });
+    const u = [...Object.entries(v).map(([k, x]) => editRec(scope, id, k, x)), editRec(scope, id, 'log', [...log, line]), () => restorePax(program, id, was)];
     undoToast(`${msg} · ${name}`, () => u.reverse().forEach((f) => f()));
   };
   return (

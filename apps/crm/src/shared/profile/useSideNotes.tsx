@@ -24,7 +24,7 @@ export interface NoteLead { name: string; code: string; email: string; phone: st
  * Notes & Tasks of a side profile: Save (prototype `pvNoteSave`) and "Mark as done" on the Next follow-up strip (`pvFuDone`:
  * the strip goes and its note shows Completed; the toast's Undo puts both back).
  */
-export function useSideNotes(id: string, n0: SideProfileNotesData, lead?: () => NoteLead) {
+export function useSideNotes(id: string, n0: SideProfileNotesData, lead?: () => NoteLead, /** A note was added: what the row's Last update says. */ onAdded?: (what: string) => void) {
   const qc = useQueryClient();
   const api = useApi();
   useSyncExternalStore(subscribe, () => ver);
@@ -60,6 +60,7 @@ export function useSideNotes(id: string, n0: SideProfileNotesData, lead?: () => 
           qc.setQueryData<unknown[]>(key, (rs) => [row, ...(rs ?? [])]);
         });
       }
+      onAdded?.(date ? 'Follow-up scheduled' : 'Note added');
       say(date ? `Follow-up set for ${fuFmt(date)}` : 'Note added');
       return true;
     },

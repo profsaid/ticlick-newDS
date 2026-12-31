@@ -73,7 +73,7 @@ function AssignDrawer({ req }: { req: AssignRequest }) {
   return (
     <div id="layer" style={{ display: 'contents' }}>
       <DrawerDialog title="Assign placements" className="mdrawer-xl" autoFocus={false} onClose={close}
-        actions={[{ label: 'Cancel', onClick: close }, { label, variant: 'primary', disabled: !changed, onClick: save }]}>
+        actions={[{ label: 'Cancel', onClick: close }, { label, variant: 'primary', disabled: !changed, className: changed ? undefined : 'opacity-50 cursor-not-allowed', onClick: save }]}>
         <div className="flex flex-col gap-3 plpk">
           <div className="text-sm text-grey-700">Choose the placements {one ? <b className="text-grey-1000">{first.name}</b> : <b className="text-grey-1000">{ok.length} participants</b>} can pick from. They then choose the most suitable ones.</div>
           {skip ? <div className="rounded-xl bg-primary-50 px-3 py-2.5 text-xs text-grey-700">{skip} selected participant{skip > 1 ? 's are' : ' is'} skipped — already waiting approval or approved.</div> : null}

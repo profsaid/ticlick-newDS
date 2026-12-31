@@ -77,7 +77,7 @@ function Panel({ rec, id, ids, onChange, onClose, link, focusVisa, focusPayments
   const [ddToast, setDdToast] = useState<{ text: string; undo: () => void } | null>(null);
   const [ageEl, setAgeEl] = useState<HTMLElement | null>(null) /* Age: date of birth calendar */;
   const [scrEl, setScrEl] = useState<HTMLElement | null>(null) /* Screening Interviews: date (prototype `fc` screen) */;
-  const fu = useSideNotes(id, rec.c.notes);
+  const fu = useSideNotes(id, rec.c.notes, undefined, (w) => { editPax(h.program, id, { updWhat: w }); });
   const app = useAppStatusMenu(h.program, id, rec.c.application?.status, h.name, h.partner);
   const lpEarly = useResource('lead-profiles' as ResourceKey);
   const lpEarlyId = Object.entries((lpEarly.data as unknown as LeadProfiles | undefined)?.rows ?? {}).find(([k, v]) => k.startsWith('L') && v.h.email === h.email)?.[0];

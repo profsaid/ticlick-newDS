@@ -9,6 +9,8 @@ import { RouteError } from './RouteError';
 export interface AppRoute {
   /** The prototype route — the part after `#` (`leads`, `sa/tracker`, `profile/:id`). Same URLs as the prototype. */
   path: string;
+  /** Inner screens a `:screen?` path accepts; anything else is "Page not found". */
+  screens?: RegExp;
   /** Feature the screen belongs to (its view permission). */
   module: Module;
   /** The page component, loaded with its feature's chunk. */

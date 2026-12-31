@@ -128,7 +128,8 @@ Add `?mock=` to the URL, **before** the `#`:
 - **Data:** reads through `useResource`; writes go through `queryClient.setQueryData(resourceKey(...))` with `staleTime: Infinity` on that key, and Undo restores the old rows. Leads table selection and filters reach Tia through `shared/tia/leadsTable.ts`.
 - **3D Tia:** `tia-kit.js` is the prototype's engine bundle, untouched, loaded lazily with a script tag; still images when WebGL2 is missing.
 - **Voice:** "Hey Tia" and dictation need SpeechRecognition (Chrome, Edge).
-- **Program Finder** (`sa/finder`) keeps its own Tia.
+- **Program Finder** (`sa/finder`) keeps its own Tia: the status-bar button opens it (`finder-tia` window event). Its inner screens use Ask Tia.
+- **Inner screens have addresses:** `#sa/finder/compare`, `/builder`, `/preview`, `/program-<id>`, `#sa/catalog/setup`, `/school-<id>` (`:screen?` + `screens` in `routes.ts`). Refresh, Back and links work; filters, trays and drafts live in the tab.
 - Compare and gaps: `packages/ds/docs/compare/ask-tia.md`, `packages/ds/docs/gaps/ask-tia.md`.
 - **TableToolbar** now fits one line (three compaction levels, ResizeObserver, `/` opens search, icon-only buttons get tooltips).
 

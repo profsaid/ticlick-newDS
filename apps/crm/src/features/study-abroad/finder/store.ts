@@ -22,7 +22,7 @@ export interface SaState {
   tiaBusy: boolean;
   tiaPhase: string;
   toasts: ToastMsg[];
-  /** The embedded app's inner address (`schools`, `setup`, `school-tum`, `program-…`, `compare`, `builder`, `preview`, `proposal-…`); the CRM address stays `#sa/catalog` or `#sa/finder`. */
+  /** The embedded app's inner address (`schools`, `setup`, `school-tum`, `program-…`, `compare`, `builder`, `preview`, `proposal-…`); the CRM address follows it: `#sa/finder/compare`, `#sa/catalog/school-tum` … */
   route: SaRoute;
   schoolTab: string;
   campus: string;
@@ -60,7 +60,12 @@ export function parseRoute(h: string): SaRoute {
   return m ? { name: m[1], id: m[2] } : { name: h || 'schools', id: null };
 }
 /** The CRM page that hosts an inner address (`saGroup`). */
-export const saGroup = (name: string) => (/^(finder|compare|builder|proposal|preview)/.test(name) ? 'sa/finder' : /^participants?/.test(name) ? 'sa/participants' : /^programs$/.test(name) ? 'sa/programs' : 'sa/catalog');
+export const saGroup = (name: string) => (/^(finder|compare|builder|proposal|preview|program$)/.test(name) ? 'sa/finder' : /^participants?/.test(name) ? 'sa/participants' : /^programs$/.test(name) ? 'sa/programs' : 'sa/catalog');
+
+/** Address of an inner screen (`sa/finder/compare`); the first screen of a page has the page's own address. */
+export const saAddress = (path: string) => { const g = saGroup(parseRoute(path).name); return g + (path === FIRST_SCREEN[g] ? '' : '/' + path); };
+/** The screen a page opens on. */
+export const FIRST_SCREEN: Record<string, string> = { 'sa/finder': 'finder', 'sa/catalog': 'schools' };
 
 export function defaultTitle(items: string[]): string {
   const ps = items.map((i) => PROGRAM[i]).filter(Boolean);
@@ -125,7 +130,8 @@ export const act = {
       return;
     }
     act.enter(r, keepTab);
-    if (location.hash !== '#' + g) location.hash = g;
+    const to = saAddress(path);
+    if (location.hash !== '#' + to) location.hash = to;
     const sc = document.getElementById('scroller');
     if (sc) sc.scrollTop = 0;
   },

@@ -6,6 +6,6 @@ export const studyAbroadRoutes = defineRoutes('study-abroad', [
   { path: 'sa/documents', page: () => import('./pages/SaDocuments').then((m) => m.Default) },
   { path: 'sa/profile', page: () => import('./pages/StudentProfile').then((m) => m.Default) },
   { path: 'sa/profile/:id', page: () => import('./pages/StudentProfile').then((m) => m.Default) },
-  { path: 'sa/finder', page: () => import('./pages/ProgramFinder').then((m) => m.Default) },
-  { path: 'sa/catalog', page: () => import('./pages/CatalogSetup').then((m) => m.Default) },
+  { path: 'sa/finder/:screen?', screens: /^(finder|compare|builder|preview|proposal(-.+)?|program-.+)$/, page: () => import('./pages/ProgramFinder').then((m) => m.Routed) },
+  { path: 'sa/catalog/:screen?', screens: /^(schools|setup|school-.+)$/, page: () => import('./pages/CatalogSetup').then((m) => m.Routed) },
 ], { plan: 'studyAbroad' });

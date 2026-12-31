@@ -1,4 +1,5 @@
 // Page `CatalogSetup` — `#sa/catalog`. One component per state; ../routes.ts says which one each route renders.
+import { useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/atoms/Button';
 import { ConfirmDialog } from '@/components/molecules/ConfirmDialog';
@@ -191,4 +192,7 @@ function AddMenu({ onPick }: { onPick: (way: 'database' | 'upload' | 'web') => v
 }
 
 /** `#sa/catalog` — Catalog Setup: the schools the agency works with, in a table with filters, bulk visibility and remove. */
-export const Default = ({ preset }: { preset?: SaPreset } = {}) => <SaGate route="sa/catalog" what="Catalog Setup" preset={preset}><Catalog /></SaGate>;
+export const Default = ({ preset, screen }: { preset?: SaPreset; screen?: string } = {}) => <SaGate screen={screen} route="sa/catalog" what="Catalog Setup" preset={preset}><Catalog /></SaGate>;
+
+/** The page at its address: `#sa/catalog` or `#sa/catalog/<screen>`. */
+export const Routed = () => <Default screen={useParams().screen ?? 'schools'} />;

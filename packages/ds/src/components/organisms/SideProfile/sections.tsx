@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { Icon } from '@/components/atoms/Icon';
@@ -48,11 +48,22 @@ export interface SideProfileNotesData {
   tab?: 'fu' | 'last';
   /** The tick on the next follow-up strip ("Mark as done") was pressed. */
   onDone?: () => void;
+  /** "Save" under the composer. Return `false` to stay on the composer (nothing was added). */
+  onSave?: (note: { t: string; date: string; channel: string }) => boolean;
 }
 
 /** Notes & Tasks card body (prototype `notesCard`): next follow-up strip, Follow-up / Last Notes tabs, composer or list, Open tasks line. */
-export function SideProfileNotes({ next, notes, openTasks, tab: tab0 = 'fu', onDone }: SideProfileNotesData) {
+export function SideProfileNotes({ next, notes, openTasks, tab: tab0 = 'fu', onDone, onSave }: SideProfileNotesData) {
   const [tab, setTab] = useState<'fu' | 'last'>(tab0);
+  const form = useRef<HTMLDivElement>(null);
+  const [channel, setChannel] = useState('');
+  const [round, setRound] = useState(0) /* a press on a tab redraws the composer empty, as the prototype redraws the panel */;
+  const save = () => {
+    const ed = form.current?.querySelector<HTMLElement>('.ne-ed');
+    const t = (ed?.innerText ?? '').trim();
+    if (!t) ed?.focus();
+    if (onSave?.({ t, date: form.current?.querySelector<HTMLInputElement>('input[data-dt="date"], input[type="date"]') /* the unified date field turns the input into a text one; its value stays ISO */?.value ?? '', channel })) { setChannel(''); setTab('last'); }
+  };
   return (
     <div data-v1="" style={{ display: 'contents' }}>
       {next ? (
@@ -63,14 +74,14 @@ export function SideProfileNotes({ next, notes, openTasks, tab: tab0 = 'fu', onD
         </div>
       ) : null}
       <div className="flex gap-4 border-b border-primary-100 mb-2.5 text-sm" role="tablist">
-        <button type="button" role="tab" aria-selected={tab === 'fu'} className={clsx('ntab has-tico', tab === 'fu' && 'on')} onClick={() => setTab('fu')}><span className="tico"><Icon name="vx:calendar-tick" size={18} /></span>Follow-up</button>
+        <button type="button" role="tab" aria-selected={tab === 'fu'} className={clsx('ntab has-tico', tab === 'fu' && 'on')} onClick={() => { setTab('fu'); setChannel(''); setRound((n) => n + 1); }}><span className="tico"><Icon name="vx:calendar-tick" size={18} /></span>Follow-up</button>
         <button type="button" role="tab" aria-selected={tab === 'last'} className={clsx('ntab', tab === 'last' && 'on')} onClick={() => setTab('last')}>Last Notes <span className="tab-n">{notes.length}</span></button>
       </div>
       {tab === 'fu' ? (
-        <>
-          <NoteComposer variant="form" minDate="2026-11-25" />
-          <div className="flex justify-end mt-2.5"><button type="button" className="btn btn-p h-9 px-4 !text-sm">Save</button></div>
-        </>
+        <div ref={form} data-v1="" style={{ display: 'contents' }}>
+          <NoteComposer key={round} variant="form" minDate="2026-11-25" onChannel={setChannel} />
+          <div className="flex justify-end mt-2.5"><button type="button" className="btn btn-p h-9 px-4 !text-sm" onClick={save}>Save</button></div>
+        </div>
       ) : (
         <div className="flex flex-col gap-2 max-h-[260px] overflow-y-auto">
           {notes.length ? notes.map((n, i) => (

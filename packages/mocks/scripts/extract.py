@@ -23,7 +23,7 @@ function desc(td){
     const ty=(c.match(/fc-(dd|single|multi|short|date|country|phone|long|num|link|email)\b/)||[])[1]||'single';
     const v=q('.fc-v')?T(q('.fc-v').innerText):'';
     const tags=[...td.querySelectorAll('.fc-v .pill')].map(e=>T(e.innerText));
-    return {k:'fc',fc,ty,lab:f.getAttribute('aria-label')||'',v:f.dataset.num||v,tags,pcls:(td.querySelector('.fc-v .pill')||{}).className||'',copy:f.classList.contains('fc-copy')};}
+    return {k:'fc',fc,ty,lab:f.getAttribute('aria-label')||'',v:f.dataset.num||v,tags,pcls:(td.querySelector('.fc-v .pill')||{}).className||'',copy:f.classList.contains('fc-copy'),...(f.classList.contains('fc-stg')?{ready:true}:{})};}
   if(q('.ring-2')){return {k:'flags',names:[...td.querySelectorAll('.ring-2')].map(e=>e.title),more:T(td.innerText)}}
   if(f.matches('span.flex.items-center.gap-2')&&f.querySelector('svg[viewBox="0 0 3 3"]')){return {k:'cc',t:T(f.innerText)}}
   if(f.matches('div.flex')&&f.querySelector('span.rounded-lg.font-bold')){const ab=f.querySelector('span.rounded-lg.font-bold'),lt=f.querySelector('.leading-tight');return {k:'school',abbr:T(ab.innerText),name:T(lt.children[0].innerText),city:T(lt.children[1].innerText)}}
@@ -41,7 +41,7 @@ function desc(td){
   const av=f.querySelector&&f.querySelector('.rounded-full.shrink-0');
   if(av&&f.matches('div')&&f.querySelector('.leading-tight')){const lt=f.querySelector('.leading-tight');const nm=T(lt.children[0].innerText);const sub=lt.children[1]?T(lt.children[1].innerText):'';
     const w=av.style.width; return {k:w?'pax':'who',name:nm,sub,w:w||'32px',tone:av.className};}
-  if(f.matches('div.leading-tight')&&f.children.length>=2){return {k:'two',a:T(f.children[0].innerText),b:T(f.children[1].innerText),cls:f.children[0].className,cb:f.children[1].className}}
+  if(f.matches('div.leading-tight')&&f.children.length>=2){return {k:'two',a:T(f.children[0].innerText),b:T(f.children[1].innerText),cls:f.children[0].className,cb:f.children[1].className,...(f.children[0].querySelector('svg[data-ic=info]')?{ico:'info'}:{})}}
   if(f.matches('.pill')&&td.children.length===1){return {k:'pill',t,cls:f.className,ico:(f.querySelector('svg')||{dataset:{}}).dataset.ic||''}}
   if(f.matches('.tnum')&&td.children.length===1){return {k:'num',t}}
   if(f.matches('.cell')&&td.children.length===1&&!f.children.length){return {k:'txt',t,cls:f.className}}

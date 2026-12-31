@@ -1,3 +1,4 @@
+import { enrollMenuItems } from '@crm/shared/profile/enrollMenu';
 import { PeekChat } from './PeekChat';
 import { setLeadName, useLeadName } from './leadNames';
 import { ParticipantPeek } from './ParticipantPeek';
@@ -8,7 +9,7 @@ const EX_STG = ['Profile', 'Ticket', 'Interview', 'Visa', 'Travel'];
 const CE_PROGRAMS = ['Travel in Turkey', 'WT USA', 'English in UK', 'Internship', 'Camp Counselor', 'Summer Work & Travel', 'Au Pair USA', 'Teach Abroad', 'Volunteer in Spain', 'Hospitality in Dubai'];
 const SA_PROGRAMS = ['Engineering in Germany', 'Business in the UK', 'Medicine in Hungary', 'Design in Italy', 'Computer Science in the Netherlands', 'Fashion in France', 'Law in Ireland', 'Architecture in Spain'];
 const programCode = (v: string) => `#PRG-${2600 + Math.max(0, [...CE_PROGRAMS, ...SA_PROGRAMS].indexOf(v)) * 7}`;
-import { DropdownMenu, type DropdownItem } from '@/components/molecules/DropdownMenu';
+import { DropdownMenu } from '@/components/molecules/DropdownMenu';
 import { EnrollPopover } from '@/components/organisms/EnrollPopover';
 import { PhoneEditor } from '@/components/molecules/PhoneEditor';
 import { PROGS, UNIS } from '@crm/shared/table/fc';
@@ -18,6 +19,7 @@ import { toast as appToast } from '@crm/shared/toast/toast';
 import { ScheduleAppointmentDrawer, type AppointmentValues } from '@/components/organisms/ScheduleAppointmentDrawer';
 import { NotesPopover, type NotesPopoverNote } from '@/components/organisms/NotesPopover';
 import { useNotes } from '@crm/shared/table/notes';
+import { useSideNotes } from './useSideNotes';
 import { toast as showToast } from '@crm/shared/toast/toast';
 import { RankTag } from '@/components/atoms/RankTag';
 import { FieldEditor } from '@/components/molecules/FieldEditor';
@@ -93,13 +95,14 @@ function Panel({ rec, id, ids, onChange, onClose, tags, onProgram }: { rec: Rec;
   const sc = (c as { screening?: { date?: string; interview?: unknown; notes?: { by: string; t: string; role?: 'partner' | 'admin' }[] } }).screening;
   const [siNotes, setSiNotes] = useNotes(`si|${id}`, () => (sc?.notes ?? []).map((n): NotesPopoverNote => ({ by: n.by, text: n.t, at: '', ...(n.role === 'partner' ? { role: 'partner' as const } : {}) })));
   const nmForCards = useLeadName(id) ?? h.name;
-  const cards = useMemo(() => leadCards({ ...(c as typeof rec.c), name: nmForCards, screening: { ...(c as typeof rec.c).screening, notes: siNotes.map((n) => ({ by: n.by, t: n.text, ...(n.role ? { role: n.role } : {}) })) } } as typeof rec.c, {
+  const fu = useSideNotes(id, (c as typeof rec.c).notes, () => ({ name: nm, code: String((h as { code?: string }).code ?? ''), email: h.email, phone: h.phone || '—', assigned: h.assigned || '—', program: tags[0] ?? '—', rank: lead.rank || 'Warm', lstatus: lead.status || '—' }));
+  const cards = useMemo(() => leadCards({ ...(c as typeof rec.c), notes: fu.notes, name: nmForCards, screening: { ...(c as typeof rec.c).screening, notes: siNotes.map((n) => ({ by: n.by, t: n.text, ...(n.role ? { role: n.role } : {}) })) } } as typeof rec.c, {
     onCopy: copy.onCopy,
     onOpenField: (f, cell) => setEd({ f, anchor: cell }),
     onAddUniversity: () => { const el = document.activeElement as HTMLElement | null; if (el) setEd({ f: 'uni', anchor: el }); },
     onSchedule: () => setSched(true),
     onInterviewNotes: () => setNoteEl((document.activeElement as HTMLElement | null) ?? null),
-  }), [c, siNotes, nmForCards]); // eslint-disable-line react-hooks/exhaustive-deps
+  }), [c, siNotes, nmForCards, fu.notes]); // eslint-disable-line react-hooks/exhaustive-deps
   const [lead, setLead] = useState({ status: h.status, rank: h.rank });
   const [menu, setMenu] = useState<{ field: 'status' | 'rank'; anchor: HTMLElement } | null>(null);
   const [toast, setToast] = useState<{ message: string; undo: typeof lead } | null>(null);
@@ -148,8 +151,7 @@ function Panel({ rec, id, ids, onChange, onClose, tags, onProgram }: { rec: Rec;
   const [enrollAt, setEnrollAt] = useState<HTMLElement | null>(null);
   const [enroll, setEnroll] = useState<{ program: string; step: 'ask' | 'enrolling' | 'done' } | null>(null);
   const enrolled = (c as { enrolledIn?: string[] }).enrolledIn ?? [];
-  const mark = (x: string) => (enrolled.includes(x) ? { label: x, disabled: true, badge: 'Enrolled', tip: 'Already enrolled in this program' } : x);
-  const enrollItems: DropdownItem[] = [{ group: 'Cultural Exchange' }, ...CE_PROGRAMS.map(mark), { group: 'Study Abroad' }, ...SA_PROGRAMS.map(mark)];
+  const enrollItems = enrollMenuItems(enrolled, CE_PROGRAMS, SA_PROGRAMS);
   const doEnroll = (program: string) => {
     setEnroll({ program, step: 'enrolling' });
     window.setTimeout(() => {
@@ -158,7 +160,7 @@ function Panel({ rec, id, ids, onChange, onClose, tags, onProgram }: { rec: Rec;
       qc.setQueryData<{ id: string; progs: string[]; upd?: string }[]>(key, (rs) => rs?.map((r) => (r.id === id && !r.progs.includes(program) ? { ...r, progs: [...r.progs, program], upd: 'Just now' } : r)));
       setCf((x) => ({ ...x, enrolledIn: enrolled.includes(program) ? enrolled : [...enrolled, program] }));
       setEnroll({ program, step: 'done' });
-    }, 900);
+    }, 500);
   };
   return (
     <>
@@ -204,6 +206,7 @@ function Panel({ rec, id, ids, onChange, onClose, tags, onProgram }: { rec: Rec;
       {ed?.f === 'uni' ? <FieldEditor type="dd" label="University" anchor={ed.anchor} options={UNIS} value={(c as { university?: string }).university ?? null} onCancel={() => setEd(null)} onSave={(v) => { setEd(null); setCf((x) => ({ ...x, university: String(v ?? '') })); }} /> : null}
       {ed?.f === 'prog' ? <FieldEditor type="multi" label="Programs" anchor={ed.anchor} options={PROGS} value={(c as { programs?: string[] }).programs ?? []} onCancel={() => setEd(null)} onSave={(v) => { setEd(null); savePrograms((v as string[]) ?? []); }} /> : null}
       {ed?.f === 'majs' ? <FieldEditor type="multi" label="Majors Interested" anchor={ed.anchor} options={majorOpts} value={(c as { majors?: string[] }).majors ?? []} onCancel={() => setEd(null)} onSave={(v) => { setEd(null); setCf((x) => ({ ...x, majors: (v as string[]) ?? [] })); }} /> : null}
+      {fu.ui}
       {toast2 ? <Toast message={toast2.text} open autoClose onUndo={() => { toast2.undo(); setToast2(null); }} onClose={() => setToast2(null)} /> : null}
       {menu ? <FieldEditor type="single" anchor={menu.anchor} label={menu.field === 'status' ? 'Status' : 'Ranks'} options={menu.field === 'status' ? STATUSES : RANKS} search={menu.field === 'status' ? undefined : false} renderOption={menu.field === 'rank' ? (o: string) => <RankTag value={o as 'Hot' | 'Warm' | 'Cold'} /> : undefined} value={lead[menu.field] || null} onCancel={() => setMenu(null)} onSave={(v) => { setMenu(null); pick(String(v ?? '')); }} /> : null}
       {copy.toast}

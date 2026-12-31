@@ -1,3 +1,5 @@
+import { leadsTabCount } from '../leadsSeen';
+import { undoToast } from '@crm/shared/toast/toast';
 // Page `FollowUps` — one component per state; ../routes.ts says which one each route renders.
 import { useCallback, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
@@ -8,7 +10,6 @@ import { Card } from '@/components/molecules/Card';
 import { Icon } from '@/components/atoms/Icon';
 import { clsx } from 'clsx';
 import { ActionsCell, AssigneeCell } from '@/components/organisms/DataTable/cells';
-import { Toast } from '@/components/molecules/Toast';
 import { TableToolbar } from '@/components/organisms/TableToolbar';
 import { FOLLOWUP_COLUMNS, type FollowRow } from '@/components/organisms/DataTable/samples';
 import type { DataTableColumn, TableSort } from '@/components/organisms/DataTable';
@@ -18,6 +19,7 @@ import { LeadPeek } from '@crm/shared/profile/LeadPeek';
 import { useRecordControls, matchExtras } from '@crm/shared/table/useRecordControls';
 import { FOLLOWUPS_CONTROLS } from '@crm/shared/table/controls';
 import { isoOfText } from '@crm/shared/table/cells';
+import { useRecordBulk } from '@crm/shared/table/useBulkActions';
 import { useColumnSettings } from '@crm/shared/table/useColumnSettings';
 import { LiveNotesCell } from '@crm/shared/table/notes';
 import { DeletedToast, useRowOps, wireFc, STAFF, LEAD_ST, RANKS, PROGS, LABEL_NAMES, type FcSpec } from '@crm/shared/table/fc';
@@ -86,6 +88,18 @@ function columnsFor(tab: Tab, act?: (r: FollowFull) => ReactNode): DataTableColu
   return [...wired.filter((c) => c.key !== 'fst').slice(0, at - 1), ...extra, ...wired.slice(at)];
 }
 
+/** A follow-up's cell as the prototype's CSV export writes it (`cellText`). */
+function exportText(key: string, r: FollowFull): string {
+  switch (key) {
+    case 'fdate': return r.fdate ? isoOf(String(r.fdate)) : '';
+    case 'created': return r.created ? isoOf(String(r.created)) : '';
+    case 'ln': return r.ln ? `${r.ln} note${r.ln > 1 ? 's' : ''}` : '';
+    case 'mn': return Number((r as unknown as { mn?: number }).mn ?? 0) ? 'Asked about the visa interview dates.' : '';
+    case 'lbl': return r.labels.join(', ');
+    default: return String((r as unknown as Record<string, unknown>)[key] ?? '');
+  }
+}
+
 const Page = ({ first = 'Unresolved' }: { first?: Tab }) => {
   const [tab, setTabRaw] = useState<Tab>(first);
   const [query, setQueryRaw] = useState('');
@@ -104,7 +118,6 @@ const Page = ({ first = 'Unresolved' }: { first?: Tab }) => {
   const [sort, setSort] = useState<TableSort>({ key: null, dir: 1 });
   const select = useCallback(followsIn(tab, query, only, !!sort.key), [tab, query, only, !!sort.key]);
   const ops = useRowOps<FollowFull>('followups');
-  const [small, setSmall] = useState<{ text: string; undo: () => void } | null>(null);
   const [gone, setGone] = useState<{ name: string; undo: () => void } | null>(null);
   /* prototype `fuResolve`: resolved by the signed-in admin today, the row leaves the tab; Undo puts it back. Delete (`rowDel`): at once, big toast with Undo. */
   const act = useCallback((r: FollowFull) => (
@@ -115,7 +128,7 @@ const Page = ({ first = 'Unresolved' }: { first?: Tab }) => {
           const undo = ops.write(String(r.id), (x) => (x.resolved
             ? { ...x, resolved: false, resolvedBy: '', resolvedAt: '', resolvedAtIso: '' }
             : { ...x, resolved: true, resolvedBy: 'Mohamed Saeed', resolvedAt: `${now.getDate()} ${MONTHS[now.getMonth()]} ${now.getFullYear()}`, resolvedAtIso: iso }));
-          setSmall({ text: r.resolved ? `Follow-up for ${r.name} reopened` : `Follow-up for ${r.name} resolved`, undo });
+          undoToast(r.resolved ? `Follow-up for ${r.name} reopened` : `Follow-up for ${r.name} resolved`, undo);
         }}
         onView={() => { location.hash = `#lead/${encodeURIComponent(String(r.id))}`; } /* prototype: View opens the lead's full profile */}
         onDelete={() => { const undo = ops.remove(String(r.id)); setGone({ name: r.name, undo }); }} />
@@ -131,6 +144,7 @@ const Page = ({ first = 'Unresolved' }: { first?: Tab }) => {
   const fx = ctl.tableProps.filters;
   const selectX = useCallback((rs: FollowFull[]) => matchExtras(select(rs), FOLLOWUPS_CONTROLS, fx), [select, fx]) /* Filter panel fields with no column */;
   const shown = rows.length ? n : { Unresolved: 700, Resolved: 100 };
+  const bulk = useRecordBulk<FollowFull>({ name: 'follow', resource: 'followups', columns: columns.filter((c) => !c.hidden && c.key !== 'act').map((c) => ({ key: c.key, label: String(c.label) })), text: exportText, view: peekIds });
   return (
     <ListPage
       route="leads/follow-ups"
@@ -149,14 +163,14 @@ const Page = ({ first = 'Unresolved' }: { first?: Tab }) => {
           ))}
         </div>
       )}
-      tabs={<Tabs value="leads/follow-ups" onChange={(v) => { window.location.hash = `#${v}`; }} tabs={[{ label: 'Leads', value: 'leads', count: '1500' }, { label: 'Follow-ups', value: 'leads/follow-ups', count: shown.Unresolved + shown.Resolved }]}><PillTabs variant="chip" value={tab} onChange={(v) => setTab(v as Tab)} tabs={[{ label: 'Unresolved', count: shown.Unresolved }, { label: 'Resolved', count: shown.Resolved }]} /></Tabs>}
+      tabs={<Tabs value="leads/follow-ups" onChange={(v) => { window.location.hash = `#${v}`; }} tabs={[{ label: 'Leads', value: 'leads', count: leadsTabCount() }, { label: 'Follow-ups', value: 'leads/follow-ups', count: shown.Unresolved + shown.Resolved }]}><PillTabs variant="chip" value={tab} onChange={(v) => setTab(v as Tab)} tabs={[{ label: 'Unresolved', count: shown.Unresolved }, { label: 'Resolved', count: shown.Resolved }]} /></Tabs>}
     >
       <Card className="mt-4 overflow-hidden">
         <TableToolbar variant="leads" showAdd={false} onSettings={cs.onSettings} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} {...ctl.toolbar} />
-        <ResourceDataTable<FollowFull> key={tab} resource="followups" select={selectX} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} onRowClick={(r) => setPeek(String(r.id))} onViewRows={(rs) => setViewIds(rs.map((r) => String(r.id)))} openRowId={peek ?? undefined} sort={sort} onSortChange={setSort} variant="page" columns={columns} {...ctl.tableProps} />
+        <ResourceDataTable<FollowFull> key={tab} resource="followups" onBulkAction={bulk.onBulkAction} select={selectX} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} onRowClick={(r) => setPeek(String(r.id))} onViewRows={(rs) => setViewIds(rs.map((r) => String(r.id)))} openRowId={peek ?? undefined} sort={sort} onSortChange={setSort} variant="page" columns={columns} {...ctl.tableProps} />
+        {bulk.overlay}
         {ctl.overlays}
         {cs.drawer}
-        {small ? <Toast message={small.text} open autoClose onUndo={() => { small.undo(); setSmall(null); }} onClose={() => setSmall(null)} /> : null}
         {gone ? <DeletedToast name={gone.name} onUndo={() => { gone.undo(); setGone(null); }} onClose={() => setGone(null)} /> : null}
         {peek ? <LeadPeek id={peek} ids={peekIds} onChange={setPeek} onClose={() => setPeek(null)} /> : null}
       </Card>

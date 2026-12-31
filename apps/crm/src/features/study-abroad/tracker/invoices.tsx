@@ -10,6 +10,7 @@ import { DropdownMenu } from '@/components/molecules/DropdownMenu';
 import { Modal } from '@/components/molecules/Modal';
 import { MoneyInput } from '@/components/molecules/MoneyInput';
 import { DrawerDialog } from '@/components/organisms/DrawerDialog';
+import { AttachField } from '@/components/organisms/InvoiceDialogs';
 import { UaField, UaGrid, UaInput, UaNote, UaOptions } from '@/components/organisms/AddPaymentDrawer/UaForm';
 import { toast } from '@crm/shared/toast/toast';
 import { apply } from './apply';
@@ -21,15 +22,6 @@ const copy = <T,>(o: T): T => JSON.parse(JSON.stringify(o)) as T;
 const Req = () => <> <span className="text-red-600" aria-hidden="true">*</span></>;
 const field = 'flex flex-col gap-1.5 text-sm font-medium text-grey-900';
 const Err = ({ children }: { children: string }) => (children ? <div className="text-xs text-red-600 -mt-2" role="alert">{children}</div> : null);
-
-function Receipt({ value, onPick }: { value: string; onPick: (v: string) => void }) {
-  return (
-    <label className="h-11 w-full rounded-xl border border-dashed border-primary-300 bg-primary-30 px-3 text-sm text-grey-700 text-left inline-flex items-center gap-2 cursor-pointer">
-      <Icon name="v:paperclip" size={16} /><span className="truncate">{value || 'Attach receipt'}</span>
-      <input type="file" className="sr-only" onChange={(e) => onPick(e.target.files?.[0]?.name ?? '')} />
-    </label>
-  );
-}
 
 /* ---------- the changes */
 /** After payments change: paid / unpaid again, and a Completed application with an open invoice goes back to Commission (`recalc`). */
@@ -231,7 +223,7 @@ export function AddPayment({ program, r, invoice, onClose, onDone }: { program: 
           </UaGrid>
           <Err>{error}</Err>
           <div className={field}><span>Method</span><UaOptions values={METHODS} value={method} onPick={setMethod} /></div>
-          <div className={field}><span>Receipt (optional)</span><Receipt value={file} onPick={setFile} /></div>
+          <div className={field}><span>Receipt (optional)</span><AttachField label="Attach receipt" onChange={(f) => setFile(f?.name ?? '')} /></div>
           <label className={field}><span>Note (optional)</span><textarea className="w-full rounded-xl border border-primary-200 px-3 py-2 text-sm font-normal" rows={2} value={note} placeholder="e.g. paid by the school's finance office" onChange={(e) => setNote(e.target.value)} /></label>
           <p className="text-xs text-grey-600">Payments recorded in Accounting count too.</p>
         </div>

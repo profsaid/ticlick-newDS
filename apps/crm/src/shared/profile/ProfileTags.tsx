@@ -8,22 +8,26 @@ const CE_PROGRAMS = ['Travel in Turkey', 'WT USA', 'English in UK', 'Internship'
 type LeadProfiles = { rows: Record<string, { h: { email: string; name: string }; c: { enrolledIn?: string[] } }> };
 type PaxProfiles = { rows: Record<string, { h: { email: string } }> };
 
+/* records a side panel has linked to their lead (prototype `linkLead`, run by `pvOpen`); a record opened straight from a table has no tags */
+const linkedRecords = new Set<string>();
+export const linkRecord = (id: string) => { linkedRecords.add(id); };
+
 /**
  * The full profiles' tags (13 Dec, prototype `ppTags`): "Lead" + one tag per enrolled program, under the header, on the lead profile and on the profile of
  * a participant who came from a lead. Lead opens `#lead/<id>`; a program opens that program's participant record (the one with the lead's e-mail, else
  * a copy of one with the lead's details — prototype `leadPaxEnsure`). Nothing when the person has no lead or no program.
  */
-export function ProfileTags({ email, current }: { email: string; current: 'lead' | string }) {
+export function ProfileTags({ email, current, record }: { email: string; current: 'lead' | string; /** Set for a record that shows the tags only once a side panel has linked it. */ record?: string }) {
   const qc = useQueryClient();
   const api = useApi();
   const lp = useResource('lead-profiles' as ResourceKey);
   const leads = useResource('leads');
   const rows = (lp.data as unknown as LeadProfiles | undefined)?.rows ?? {};
   const id = Object.keys(rows).find((k) => k.startsWith('L') && rows[k].h.email === email);
-  if (!id) return null;
+  if (!id || (record && !linkedRecords.has(record))) return null;
   const progs = ((leads.data ?? []) as unknown as { id: string; progs?: string[] }[]).find((x) => x.id === id)?.progs ?? rows[id].c.enrolledIn ?? [];
   const tags = progs;
-  if (!tags.length) return null;
+  if (!tags.length || (current !== 'lead' && !tags.includes(current))) return null; /* a record is only linked to a lead enrolled in its program (prototype `linkLead`) */
   const open = (p: string) => {
     if (!CE_PROGRAMS.includes(p)) { window.location.hash = '#sa/profile'; return; } /* a Study Abroad program: the student profile */
     const k = `ce-profiles__${slugOf(p)}`;

@@ -1,3 +1,6 @@
+import { visaCommand } from '@crm/shared/visa/VisaHost';
+import { useVisaRecords } from '@crm/shared/visa/store';
+import { createPortal } from 'react-dom';
 import { useLeadNameByEmail } from '@crm/shared/profile/leadNames';
 import type { ReactNode } from 'react';
 import { clsx } from 'clsx';
@@ -34,7 +37,7 @@ import { editPax, restorePax, usePaxEdits, EMPLOYEES, DD_FIELDS } from '@crm/sha
 import { useProgram } from '@crm/shared/program/useProgram';
 import { FieldEditor, type FieldEditorProps } from '@/components/molecules/FieldEditor';
 import { editRec, useRecEdits } from './fc';
-import { deletedToast, toast } from '@crm/shared/toast/toast';
+import { deletedToast, toast, undoToast } from '@crm/shared/toast/toast';
 import { LiveNotesCell } from './notes';
 import { CeVisaCell } from '@crm/shared/visa/CeVisaCell';
 import { LedgerPill } from '@/utils/ledgerPill';
@@ -63,13 +66,16 @@ function LiveVisaCell({ id, name, record }: { id: string; name: string; record: 
 const ADMIN = 'Saeed Gamal';
 
 /** One cell of a page table, as extracted from the prototype page by `fixtures/extract.py`. */
+/** Dialogs and drawers opened from a cell live on `body`, as the prototype's `#layer`: a table cell would give them its font, its icon colour and (sticky cells) its stacking order. */
+const inBody = (node: ReactNode) => createPortal(<div style={{ display: 'contents' }} onClick={(e) => e.stopPropagation()}>{node}</div>, document.body);
+
 export type CellDesc = { k: string; [key: string]: any }; // eslint-disable-line @typescript-eslint/no-explicit-any
 export interface FixtureCol { label: string; w: number; sort: boolean; ico: string; dot?: string }
 export interface FixtureRow { id: string; cls: string; cells: CellDesc[] }
 export interface TableFixture { route: string; tab: string; cols: FixtureCol[]; rows: FixtureRow[]; pager: string; btns: string[] }
 
 const dash = (t = '—') => <span className="text-grey-500">{t}</span>;
-const COUNTRY: Record<string, string> = { France: 'FR', Germany: 'DE', Hungary: 'HU', Ireland: 'IE', Italy: 'IT', Netherlands: 'NL', Spain: 'ES', 'United Kingdom': 'UK' };
+export const COUNTRY: Record<string, string> = { France: 'FR', Germany: 'DE', Hungary: 'HU', Ireland: 'IE', Italy: 'IT', Netherlands: 'NL', Spain: 'ES', 'United Kingdom': 'UK' };
 
 /** Tone of a Tag from the prototype's classes (`pill bg-green-100 text-green-500 …`) and the leftovers (`!h-7` …). */
 export function tagFrom(cls: string, text: ReactNode, ico?: string): ReactNode {
@@ -254,15 +260,15 @@ export function LiveDocCell({ id, name, doc, status, why, onSet, className, tip,
             onPrivacy={(v) => toast(v === 'Visible' ? `${doc} is now visible to ${first}` : `${doc} is now internal — ${first} can’t see it`)} />
         </>
       ) : null}
-      {viewer && renderViewer ? renderViewer(viewer === 'reject', () => setViewer(false)) : viewer ? (
+      {viewer && renderViewer ? inBody(renderViewer(viewer === 'reject', () => setViewer(false))) : viewer ? inBody(
         <DocumentViewer participant={{ id, name, code: '', program: '', stage: '' }} documents={[{ name: doc, status: cur.s, why: cur.why }]} current={doc} reject={viewer === 'reject'}
           onClose={() => setViewer(false)}
           onApprove={() => { setViewer(false); set({ s: 'Approved' }, `${doc} approved`); }}
           onReject={(_d, reason, notify) => { setViewer(false); set({ s: 'Rejected', why: reason }, `${doc} ${cur.s === 'Approved' ? 'approval revoked' : 'rejected'}${notify ? ` — ${first} was notified` : ''}`); }}
           onRemind={() => toast(`Reminder sent to ${first}`)} onUpload={() => { setViewer(false); setUp(true); }} onDownload={() => toast(`Downloading ${doc}`)} />
       ) : null}
-      {up ? <UploadDialog participant={name} doc={doc} documents={[{ name: doc, status: cur.s }]} onClose={() => setUp(false)}
-        onUpload={() => { setUp(false); set({ s: 'Pending' }, `${doc} uploaded for ${first}`); }} /> : null}
+      {up ? inBody(<UploadDialog participant={name} doc={doc} documents={[{ name: doc, status: cur.s }]} onClose={() => setUp(false)}
+        onUpload={() => { setUp(false); set({ s: 'Pending' }, `${doc} uploaded for ${first}`); }} />) : null}
     </>
   );
 }
@@ -276,8 +282,8 @@ function FlightLive({ kind, flight, id, name }: { kind: FlightKind; flight?: Fli
   return (
     <span onClick={(ev) => ev.stopPropagation()}>
       <FlightCell kind={kind} flight={cur} rowId={id} onEdit={() => setOpen(true)} />
-      {open ? <FlightDrawer open kind={kind} name={name} values={cur} onClose={() => setOpen(false)}
-        onSave={(f) => { setOpen(false); const undo = editRec(scope, id, kind, f); toast(f?.date ? `${label} saved for ${name}` : `${label} removed for ${name}`, undo); }} /> : null}
+      {open ? inBody(<FlightDrawer open kind={kind} name={name} values={cur} onClose={() => setOpen(false)}
+        onSave={(f) => { setOpen(false); const undo = editRec(scope, id, kind, f); undoToast(f?.date ? `${label} saved for ${name}` : `${label} removed for ${name}`, undo); }} />) : null}
     </span>
   );
 }
@@ -300,8 +306,8 @@ function InvoiceNew({ id, name, email }: { id: string; name: string; email: stri
   return (
     <span onClick={(ev) => ev.stopPropagation()}>
       <InvoiceCell invoice="" name={name} onAdd={() => setOpen(true)} />
-      {open ? <CreateInvoiceDrawer open customer={{ name, email }} today={isoDay(0)} due={isoDay(30)} onClose={() => setOpen(false)}
-        onConfirm={(v) => { setOpen(false); const undo = createInvoice(id, v.total); toast(`Invoice created for ${name} · ${usd$(v.total)}${v.email ? ' · emailed' : ''}`, undo); }} /> : null}
+      {open ? inBody(<CreateInvoiceDrawer open customer={{ name, email }} today={isoDay(0)} due={isoDay(30)} onClose={() => setOpen(false)}
+        onConfirm={(v) => { setOpen(false); const undo = createInvoice(id, v.total); undoToast(`Invoice created for ${name} · ${usd$(v.total)}${v.email ? ' · emailed' : ''}`, undo); }} />) : null}
     </span>
   );
 }
@@ -314,10 +320,10 @@ function InvoiceOwn({ invoice, total, paid, id, name, email }: { invoice: Invoic
   return (
     <span onClick={(ev) => ev.stopPropagation()}>
       <InvoiceCell {...cur} name={name} onAdd={() => setOpen(true)} />
-      {open && !cur.invoice ? <CreateInvoiceDrawer open customer={{ name, email }} today={isoDay(0)} due={isoDay(30)} onClose={() => setOpen(false)}
-        onConfirm={(v) => { setOpen(false); const undo = set({ invoice: 'Unpaid', total: v.total, paid: 0 }); toast(`Invoice created for ${name} · ${usd$(v.total)}${v.email ? ' · emailed' : ''}`, undo); }} /> : null}
-      {open && cur.invoice ? <AddPaymentDrawer open name={name} total={cur.total} paid={cur.paid} today={isoDay(0)} onClose={() => setOpen(false)}
-        onSave={(v) => { const a = v.amountNumber; setOpen(false); const p = cur.paid + a; const undo = set({ invoice: p >= cur.total ? 'Paid' : 'Partially Paid', total: cur.total, paid: p }); toast(`${usd$(a)} recorded for ${name}`, undo); }} /> : null}
+      {open && !cur.invoice ? inBody(<CreateInvoiceDrawer open customer={{ name, email }} today={isoDay(0)} due={isoDay(30)} onClose={() => setOpen(false)}
+        onConfirm={(v) => { setOpen(false); const undo = set({ invoice: 'Unpaid', total: v.total, paid: 0 }); undoToast(`Invoice created for ${name} · ${usd$(v.total)}${v.email ? ' · emailed' : ''}`, undo); }} />) : null}
+      {open && cur.invoice ? inBody(<AddPaymentDrawer open name={name} total={cur.total} paid={cur.paid} today={isoDay(0)} onClose={() => setOpen(false)}
+        onSave={(v) => { const a = v.amountNumber; setOpen(false); const p = cur.paid + a; const undo = set({ invoice: p >= cur.total ? 'Paid' : 'Partially Paid', total: cur.total, paid: p }); undoToast(`${usd$(a)} recorded for ${name}`, undo); }} />) : null}
     </span>
   );
 }
@@ -325,6 +331,7 @@ function InvoiceOwn({ invoice, total, paid, id, name, email }: { invoice: Invoic
 const MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const dtFmt = (iso: string) => { const d = new Date(`${iso}T00:00`); return `${String(d.getDate()).padStart(2, '0')} ${MON3[d.getMonth()]} ${d.getFullYear()}`; };
 function DatesLive({ id, name, start, end, state, why }: { id: string; name: string; start?: string; end?: string; state: DatesState; why?: string }) {
+  const { program } = useProgram('ce');
   const scope = `dt:${location.hash.split('?')[0]}`;
   const e = useRecEdits(scope)[id] as { start?: string; end?: string; state?: DatesState; why?: string } | undefined;
   const cur = { start: e?.start ?? start, end: e?.end ?? end, state: e?.state ?? state, why: e && 'why' in e ? e.why : why };
@@ -338,8 +345,9 @@ function DatesLive({ id, name, start, end, state, why }: { id: string; name: str
   const log = (e as { log?: DatesLogEntry[] } | undefined)?.log ?? log0;
   const set = (v: Partial<typeof cur>, msg: string, line: DatesLogEntry) => {
     setEl(null);
-    const u = [...Object.entries(v).map(([k, x]) => editRec(scope, id, k, x)), editRec(scope, id, 'log', [...log, line])];
-    toast(`${msg} · ${name}`, () => u.reverse().forEach((f) => f()));
+    const was = editPax(program, id, { updWhat: msg });
+    const u = [...Object.entries(v).map(([k, x]) => editRec(scope, id, k, x)), editRec(scope, id, 'log', [...log, line]), () => restorePax(program, id, was)];
+    undoToast(`${msg} · ${name}`, () => u.reverse().forEach((f) => f()));
   };
   return (
     <span onClick={(ev) => ev.stopPropagation()}>
@@ -437,7 +445,7 @@ function fieldCell(c: CellDesc, rowId?: string | number, name = ''): ReactNode {
     case 'wa': return rowId != null ? (isCe() ? <ContactCell f="wa" id={String(rowId)} value={v} /> : <FxContactCell f="wa" id={String(rowId)} value={v} />) : <PhoneCell value={v || null} label="Whatsapp Number" />;
     case 'assigned': return rowId != null && isCe() ? <PickCell kind="assigned" id={String(rowId)} value={v.replace(/^[A-Z]{1,2}\s/, '')} /> : rowId != null ? <BulkAssigned id={String(rowId)} value={v.replace(/^[A-Z]{1,2}\s/, '')} /> : <AssigneeCell value={v.replace(/^[A-Z]{1,2}\s/, '') || null} />;
     case 'partner': return rowId != null && isCe() ? <PickCell kind="partner" id={String(rowId)} value={v.replace(/^[A-Z]{1,2}\s/, '')} /> : <PartnerCell value={v.replace(/^[A-Z]{1,2}\s/, '') || null} />;
-    case 'stage': return rowId != null ? <FxEdit fc="stage" id={String(rowId)} value={v} msg={(x) => `${name} moved to ${x} stage`}>{(x) => <StageCell stage={x} variant="editable" />}</FxEdit> : <StageCell stage={v} variant="editable" />;
+    case 'stage': return rowId != null ? <FxEdit fc="stage" id={String(rowId)} value={v} msg={(x) => `${name} moved to ${x} stage`}>{(x) => <StageCell stage={x} variant="editable" ready={!!c.ready && x === v} />}</FxEdit> : <StageCell stage={v} variant="editable" ready={!!c.ready} />;
     case 'labels': return rowId != null && isCe() ? <LabelsEditCell id={String(rowId)} value={v ? v.split(/\s*,\s*/) : []} /> : <LabelsCell value={v ? v.split(/\s*,\s*/) : []} />;
     default: {
       const label = (() => { const l = String(c.lab || '').replace(/^(Edit|Copy) /, ''); return v && l.endsWith(` ${v}`) ? l.slice(0, -v.length - 1) : l; })();
@@ -476,13 +484,13 @@ function RowActs({ c, id, name, row }: { c: CellDesc; id?: string; name: string;
   const del = () => { if (id) deletedToast(name, editRec(ops.delScope ?? removedScope(), id, 'gone', true)); };
   const extra = (
     <>
-      {up ? <UploadDialog participant={name} onClose={() => setUp(false)} onUpload={(r) => { setUp(false); toast(`${r.document} uploaded for ${first}`); }} /> : null}
+      {up ? inBody(<UploadDialog participant={name} onClose={() => setUp(false)} onUpload={(r) => { setUp(false); toast(`${r.document} uploaded for ${first}`); }} />) : null}
     </>
   );
   const wrap = (n: ReactNode) => <span onClick={(e) => e.stopPropagation()}>{n}{extra}</span>;
   if (key === '|Delete|View' || key === 'null|Delete|View') return <ActionsCell variant="delete-view" review onReview={() => window.dispatchEvent(new CustomEvent('sa-review', { detail: { id: String(id) } }))} />;
-  if (key === 'Preview|More actions') return wrap(row?.cells.some(isPstCell) ? <PaxRowActs row={row} onPreview={preview} /> : <ParticipantActionsCell onPreview={preview} />);
-  if (key === 'Upload a document|Preview|More actions') return wrap(<ParticipantActionsCell upload onPreview={preview} onUpload={() => setUp(true)} />);
+  if (key === 'Preview|More actions') return wrap(row?.cells.some((x) => isPstCell(x) || x.k === 'pax') ? <PaxRowActs row={row} onPreview={preview} /> : <ParticipantActionsCell onPreview={preview} />);
+  if (key === 'Upload a document|Preview|More actions') return wrap(row?.cells.some((x) => x.k === 'pax') ? <PaxRowActs row={row} onPreview={preview} onUpload={() => setUp(true)} /> : <ParticipantActionsCell upload onPreview={preview} onUpload={() => setUp(true)} />);
   if (key === 'Preview|Delete') return wrap(<ActionsCell variant="preview" onView={preview} onDelete={del} />);
   if (key === 'Upload a document|Preview|Delete') return wrap(<ActionsCell variant="preview" upload onView={preview} onUpload={() => setUp(true)} onDelete={del} />);
   if (key === 'Duplicate|Edit|Delete') return <ActionsCell variant="program" />;
@@ -538,12 +546,19 @@ function PaxStatusCell({ base, program, row }: { base: ReturnType<typeof statusO
   return pill ? <span className="inline-flex items-center gap-1.5 max-w-full">{tag} <LedgerPill status={pill} /></span> : tag;
 }
 /** Preview + ⋮ of a Tracker row: the menu of the row's status; an exited student also offers Refund. */
-function PaxRowActs({ row, onPreview }: { row: { id: string | number; cells: CellDesc[] }; onPreview: () => void }) {
-  const c = row.cells.find(isPstCell)!;
-  const cur = usePaxRow(statusOf(c.t), pstProgram(c), row);
+function PaxRowActs({ row, onPreview, onUpload }: { row: { id: string | number; cells: CellDesc[] }; onPreview: () => void; onUpload?: () => void }) {
+  /* the Tracker carries the status in its own cell; Placements and Documents under the name */
+  const c = row.cells.find(isPstCell);
+  const pax = row.cells.find((x) => x.k === 'pax');
+  const { program } = useProgram('ce');
+  const cur = usePaxRow(c ? statusOf(c.t) : statusOf(String(pax?.sub ?? '').split(' ').slice(1).join(' ')), c ? pstProgram(c) : program, row);
   const exited = cur.status === 'Exited';
   const { ready } = useLedger(exited && isCe());
-  return <ParticipantActionsCell status={cur.status} program={cur.program} exit={cur.exit} done={cur.done} archived={cur.archived} withdrawalRequest={cur.withdrawalRequest}
+  /* prototype `pstRow`: an active participant whose Visa stage is still locked can unlock it from the row */
+  const id = String(row.id);
+  const visa = useVisaRecords(cur.program, cur.status === 'Active' && /^PX/.test(id))?.[id];
+  const extra = visa && !visa.open ? [{ label: 'Unlock Visa stage', icon: '', onSelect: () => visaCommand(cur.program, id, 'unlock') }] : undefined;
+  return <ParticipantActionsCell upload={!!onUpload} onUpload={onUpload} extra={extra} status={cur.status} program={cur.program} exit={cur.exit} done={cur.done} archived={cur.archived} withdrawalRequest={cur.withdrawalRequest}
     refund={exited && ready && isCe() && canRefund(String(row.id))} onPreview={onPreview} onSelect={(a) => { if (a === 'refund') openRefund(String(row.id)); else requestStatus(cur, a); }} />;
 }
 
@@ -574,9 +589,9 @@ export function renderCell(c: CellDesc, row?: { id: string | number; cells: Cell
     case 'pax': { const [code, ...st] = String(c.sub).split(' '); return <PaxName name={c.name} email={String(row?.cells.find((x) => x.k === 'fc' && x.fc === 'email')?.v ?? '')} code={code} st={statusOf(st.join(' '))} />; }
     case 'two':
       if (c.cls === 'cell text-grey-900' && c.cb === 'sub2') return <NameCell variant="plain" name={c.a} code={c.b} />;
-      return <div className="leading-tight min-w-0"><span className={c.cls}>{c.a}</span><div className={c.cb}>{c.b}</div></div>;
+      return <div className="leading-tight min-w-0"><span className={c.cls}>{c.a}{c.ico === 'info' ? <> <Icon name="v:info" size={13} color="currentColor" /></> : null}</span><div className={c.cb}>{c.b}</div></div>;
     case 'pill':
-      { const dm = /^(\d{2} \w{3} \d{4}) – (\d{2} \w{3} \d{4})$/.exec(String(c.t)); if (dm && row?.id != null) return <DatesLive id={String(row.id)} name={rowName(row)} start={dm[1]} end={dm[2]} state={/green/.test(c.cls) ? 'Approved' : /red/.test(c.cls) ? 'Rejected' : 'Waiting'} why={c.tip ? String(c.tip).split(' · ')[1] : undefined} />; }
+      { const dm = /^(\d{2} \w{3} \d{4}) – (\d{2} \w{3} \d{4})$/.exec(String(c.t)); if (dm && row?.id != null) return <DatesLive id={String(row.id)} name={rowName(row)} start={dm[1]} end={dm[2]} state={/green/.test(c.cls) ? 'Approved' : /red/.test(c.cls) ? 'Rejected' : 'Waiting'} why={c.tip ? String(c.tip).split(' · ')[1] : /red/.test(c.cls) ? 'Dates clash with the host company season' /* the one reason the sample records carry */ : undefined} />; }
       /* a `Pending review` pill is a button that opens the review peek (prototype `data-act="saReview"`) */
       if (c.ico === 'chevron' && c.t === 'Pending review' && row) return <button type="button" title="Preview the application to review it" className="inline-flex" onClick={() => window.dispatchEvent(new CustomEvent('sa-review', { detail: { id: String(row.id) } }))}>{tagFrom(c.cls, c.t, c.ico)}</button>;
       return tagFrom(c.cls, c.t, c.ico);
@@ -636,10 +651,10 @@ export type FixtureTableRow = TableRow & { cells: CellDesc[] };
 
 /** Columns for a fixture: one per header, rendering the extracted cell. The first column is the sticky name column; `Actions` is `act`. */
 /** Header icon of a fixture column, as the prototype's `colIco` draws it: `tc-x` → `tc:x`, others → `vx:x`.
- *  The extractor records `gen` when the svg carries no name of its own; the only such header is Photo, which `colIco` draws as `gallery`. */
+ *  `gen` = the header has no icon of its own (the extractor met the column-filter glyph first), e.g. Photo: the prototype draws none. */
 export function colIcon(c: FixtureCol): string | undefined {
   if (!c.ico) return undefined;
-  if (c.ico === 'gen') return /^photo/i.test(c.label) ? 'vx:gallery' : undefined;
+  if (c.ico === 'gen') return undefined;
   return c.ico.startsWith('tc-') ? `tc:${c.ico.slice(3)}` : `vx:${c.ico}`;
 }
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

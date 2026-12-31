@@ -49,7 +49,7 @@
 .sa-root .vis-dd:hover{border-color:var(--c-grey-300)}
 .sa-root .sortbtn{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--c-white);border:1px solid var(--c-primary-200);border-radius:8px;font:500 14px/1.5 var(--fP);color:var(--c-grey-800);white-space:nowrap}
 .sa-root .sortbtn:hover{background:var(--c-primary-50)}
-.sa-root .tbl{border:1px solid var(--c-primary-200);border-radius:12px;background:var(--c-white)}
+.sa-root .sa-tbl{border:1px solid var(--c-primary-200);border-radius:12px;background:var(--c-white)}
 .sa-root .tbar2{display:flex;align-items:center;gap:16px;padding:15px 16px;border-bottom:1px solid var(--c-primary-200);flex-wrap:wrap;border-radius:12px 12px 0 0}
 .sa-root .sgrp{display:flex;align-items:center;height:40px;border:1px solid var(--c-primary-200);border-radius:12px;width:374px;max-width:100%}
 .sa-root .sgrp .si{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:0 12px 0 16px;height:100%;background:var(--c-app-input);border-radius:12px 0 0 12px}
@@ -127,7 +127,7 @@
 .sa-root .menu .mclr button{display:flex;align-items:center;width:100%;height:36px;padding:0 10px;border-radius:8px;font:500 13px/1 var(--fP);color:var(--c-red-600);text-align:left}
 .sa-root .menu .mclr button:hover{background:var(--raw-fdf2f2)}
 .sa-root .page.tblpage{padding:0!important;gap:0!important;max-width:none!important}
-.sa-root .page.tblpage>.tbl{border-left:0!important;border-right:0!important;border-top:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
+.sa-root .page.tblpage>.sa-tbl{border-left:0!important;border-right:0!important;border-top:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
 .sa-root .page.tblpage .tcard{border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
 .sa-root table.dt{border-collapse:collapse;width:100%;table-layout:fixed}
 .sa-root.contents{display:contents}
@@ -152,10 +152,6 @@
 .sa-root .btn.btn-s2:hover,.sa-root .btn.btn-s2:active{background:var(--c-primary-200)}
 .sa-root .btn.btn-orange{background:var(--c-white);border:1px solid var(--c-primary-200);color:var(--c-grey-800)}
 .sa-root .btn.btn-orange:hover{background:var(--c-secondary-100);border-color:var(--c-secondary-300)}
-/* the CRM's own `.tbl` rule pins the last column; the Study Abroad table scrolls as a whole */
-.sa-root .tbl th:last-child,.sa-root .tbl td:last-child{position:static;z-index:auto;box-shadow:none}
-/* the CRM's own `.tbl td` rules do not reach the study-abroad table (the prototype draws it inside its own frame) */
-.sa-root.tbl .dt tbody tr td{background:transparent}
 /* `size="40"` (the prototype's `.btn.md`) */
 .sa-root .btn.h-10{height:40px;padding:8px 16px}
 /* the CRM has its own `.toast` (fixed): these sit in the stack */
@@ -164,5 +160,4 @@
 .sa-root .alert{display:flex;align-items:flex-start;gap:8px;padding:8px 12px;border-radius:12px;background:#faf3e5;color:#ce8900;font:400 14px/1.5 var(--fP)}
 .sa-root .alert svg{margin-top:-1px}
 .sa-root .btn.sm{height:36px;padding:6px 12px;font-size:13px;border-radius:8px}
-/* the CRM pins the first column of `.tbl` tables; this one scrolls like any column */
-.sa-root.tbl .dt tr>th,.sa-root.tbl .dt tr>td{position:static;box-shadow:none}
+/* 31 Dec: the table's frame is `.sa-tbl` (not `.tbl`), so none of the CRM's `.tbl` rules reach it (the prototype draws it in its own shadow root) */

@@ -69,7 +69,7 @@ export function ProgramSearchBar({ query = '', onQueryChange, country, level, le
           <span className="vline" />
           {slots?.type ?? <SearchPill icon="tc/course" label="Type" value={type} />}
         </div>
-        <Button type="submit" size="40" iconLeft="v:search">Search</Button>
+        <Button type="submit" size="40"><SaIcon name="magnifier" size={20} color="currentColor" />Search</Button>
       </form>
     </section>
   );

@@ -7,6 +7,8 @@ import { change } from './store';
 import { LiveDocCell } from '@crm/shared/table/cells';
 import type { DocumentStatus } from '@/components/organisms/DataTable/cells/DocumentCell';
 import { useEffect, useLayoutEffect, useState, type ReactNode } from 'react';
+import type { SideProfileNotesData } from '@/components/organisms/SideProfile/sections';
+import { useSideNotes } from '@crm/shared/profile/useSideNotes';
 import { createPortal } from 'react-dom';
 import { clsx } from 'clsx';
 import { Icon } from '@/components/atoms/Icon';
@@ -325,6 +327,7 @@ export function SaSideProfile(p: Props) {
   const leadView = lead === id;
   const r = file.rows.find((x) => x.id === id);
   const person = useLeadRecord(r?.studentId ? people[r.studentId] : undefined, r?.studentId);
+  const fu = useSideNotes(id, (person?.card.notes ?? { notes: [] }) as SideProfileNotesData);
   const ready = !!person;
 
   /* a status or commission cell opens the panel on its card, with a short ring (`saSsGo`, `secOpen`) */
@@ -345,7 +348,7 @@ export function SaSideProfile(p: Props) {
   if (!r || !person) return null;
   const mine = file.rows.filter((x) => x.name === r.name).sort(byPrio);
   const at = ids.indexOf(id);
-  const cardsLead = leadCards({ ...person.card, name: r.name }, { onCopy: copy.onCopy });
+  const cardsLead = leadCards({ ...person.card, name: r.name, notes: fu.notes }, { onCopy: copy.onCopy });
   const pick = (n: string) => cardsLead.filter((c) => c.name === n);
   const cards: SideProfileCardSpec[] = leadView
     ? ['Main Info', 'Application', 'Programs Interested', 'Majors Interested', 'Notes & Tasks', 'Activity Logs'].flatMap(pick)
@@ -389,6 +392,7 @@ export function SaSideProfile(p: Props) {
         onNav={(d) => { const n = ids[at + d]; if (n) onChange(n); }} onClose={onClose} onOpenFull={() => onOpenFull(r)} onOpenCard={() => onOpenFull(r)}
         onSendMessage={() => toast(`Message ${r.name} — not part of this flow`)} onAssignedChange={(v) => acts.assign(r, v ?? '')} onCopy={copy.onCopy}
       />
+      {fu.ui}
       {st ? <StatusMenu r={r} anchor={st} onClose={() => setSt(null)} onPick={(k) => {
         setSt(null);
         if (k === 'done') onDialog({ kind: 'join', id: r.id });

@@ -144,7 +144,7 @@ export function ParticipantStatusMenu({
         <div className="pst-l pst-x">
           {extra.map((x, i) => (
             <button key={i} type="button" role="menuitem" className="pst-o" onClick={() => { onClose?.(); x.onSelect?.(); }}>
-              <Icon name={x.icon} size={18} color="var(--c-grey-800)" />
+              {x.icon ? <Icon name={x.icon} size={18} color="var(--c-grey-800)" /> : <span className="w-[18px] h-[18px] shrink-0" aria-hidden="true" /> /* the prototype's `lock` draws nothing */}
               <span className="pst-t !font-normal">{x.label}</span>
             </button>
           ))}

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { Button } from '@/components/atoms/Button';
-import { Checkbox } from '@/components/atoms/Checkbox';
+import { SaCheckbox as Checkbox } from '../_shared/SaCheckbox';
 import { SaIcon } from '../_shared/SaIcon';
 import { SaSelect, type SaSelectOption } from '../SaSelect';
 import { useOutside } from '../_shared/useOutside';
@@ -105,7 +105,7 @@ export function SaDataTable<R>({ columns, rows, rowKey = asKey, onRowClick, tool
   const nums: (number | '…')[] = [];
   for (let i = 1; i <= pages; i++) { if (i === 1 || i === pages || Math.abs(i - pg) <= 1) nums.push(i); else if (nums[nums.length - 1] !== '…') nums.push('…'); }
   return (
-    <div className="sa-root tbl">
+    <div className="sa-root sa-tbl">
       <div className="tbar2">
         <div className="row g12 f1 wrap">
           <div className="sgrp">

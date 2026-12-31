@@ -29,7 +29,7 @@
 .selbtn{color:var(--c-primary-1000);font:600 16px/1.5 var(--fP);cursor:pointer}
 
 /* text field with a unit at its end ("/ 4.0") */
-.sfx{position:relative;display:block}.sfx input{padding-right:48px}.sfx>.mut{position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none}
+.sfx{position:relative;display:block}.sfx input{padding-right:48px}.sfx>.mut{position:absolute;right:17px;top:50%;transform:translateY(-50%);pointer-events:none}
 .togrow .togl{font-weight:500;font-size:13px}
 .togrow .togl{cursor:pointer}
 .togrow .tog{width:40px;height:20px;border-radius:40px;background:var(--raw-999999);position:relative;transition:background .2s;flex:none}
@@ -37,3 +37,5 @@
 .togrow .tog.on{background:var(--c-primary-1000)}
 .togrow .tog.on::after{transform:translateX(20px)}
 .togrow .togl input:focus-visible+.tog{outline:2px solid var(--c-primary-1000);outline-offset:2px}
+.sa-root .grid2s input.inp,.sa-root .grid2s .inp{height:44px}
+.sa-root .togrow .togl{color:var(--c-grey-900);line-height:1.5}

@@ -1,9 +1,10 @@
+import { linkRecord } from '@crm/shared/profile/ProfileTags';
 import { useMemo, useState } from 'react';
 import { SideProfile } from '@/components/organisms/SideProfile';
 import { participantCards, type ParticipantCardsData } from '@/components/organisms/SideProfile/sections';
 import { useCopyToast } from './useCopyToast';
 import { useAppStatusMenu } from './useAppStatusMenu';
-import { useFollowUpDone } from './useFollowUpDone';
+import { useSideNotes } from './useSideNotes';
 import { PeekChat } from './PeekChat';
 import { useAssign } from './useAssign';
 import { profileHash } from './profileTab';
@@ -47,11 +48,12 @@ export function AppPeek({ program: shown, id, ids, onChange, onClose }: { progra
 }
 
 function Panel({ rec, id, ids, onChange, onClose }: { rec: Rec; id: string; ids: string[]; onChange: (id: string) => void; onClose: () => void }) {
+  linkRecord(id);
   const h = rec.h;
   const copy = useCopyToast();
   const [chat, setChat] = useState(false) /* Send message: the chat panel beside the side profile */;
   const asg = useAssign('app', id, h.assigned || null);
-  const fu = useFollowUpDone(id, rec.c.notes);
+  const fu = useSideNotes(id, rec.c.notes);
   const app = useAppStatusMenu(h.program, id, rec.c.application?.status, h.name, h.partner);
   const plEdit = usePlEdits(h.program)[id]?.e;
   const cards = useMemo(() => participantCards({ ...rec.c, name: h.name, pv: plEdit?.pv ?? rec.c.pv, notes: fu.notes, application: rec.c.application && app.status ? { ...rec.c.application, status: app.status } : rec.c.application }, { placementCell: rec.c.pv ? <PlacementStatusCell program={h.program} id={id} name={h.name} base={rec.c.pv} /> : undefined, onCopy: copy.onCopy, onAppStatus: app.onAppStatus, appStatusTip: app.tip, /* the empty cards' add buttons open the card on the full profile (`pvGo`) */ onCreateResume: () => { window.location.hash = profileHash(id, 'Resume'); }, onAddPlacement: () => { window.location.hash = profileHash(id, 'Placements'); }, onAddAppointment: () => { window.location.hash = profileHash(id, 'Appointments'); }, onAddFlight: () => { window.location.hash = profileHash(id, 'Flights info'); } }), [rec, fu.notes, app.status, app.tip, plEdit]); // eslint-disable-line react-hooks/exhaustive-deps

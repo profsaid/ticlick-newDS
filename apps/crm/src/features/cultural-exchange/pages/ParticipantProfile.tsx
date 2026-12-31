@@ -1,3 +1,4 @@
+import { undoToast } from '@crm/shared/toast/toast';
 // Page `ParticipantProfile` — one component per state; ../routes.ts says which one each route renders.
 import { toast as showToast } from '@crm/shared/toast/toast';
 import { DocumentsTab } from '@/components/organisms/DocumentsTab';
@@ -26,6 +27,7 @@ import { ProfileTags } from '@crm/shared/profile/ProfileTags';
 import { APPLICATION_STATUS_ITEMS, applicationStatusLabel, applicationStatusOfLabel, applicationStatusTip, type ApplicationStatus } from '@/components/molecules/ApplicationStatusCell';
 import { DropdownMenu } from '@/components/molecules/DropdownMenu';
 import { ChannelActions, AddLabel, Assignee, InfoGrid, Initials, NextFollowUp, ProgramWithStatus } from '@/components/templates/ProfilePage/parts';
+import { labelPills } from '@crm/shared/table/useBulkActions';
 import { useStatusFlow, type ProgramRecord } from '@crm/shared/status/useStatusFlow';
 import { LedgerPill } from '@/utils/ledgerPill';
 import { ceOn, refundState, useLedger } from '@crm/shared/ledger/store';
@@ -35,6 +37,7 @@ import { slugOf, usePaxRecord } from '@crm/shared/status/paxStatus';
 import { usePaxEdits, editPax, restorePax } from '@crm/shared/status/paxEdits';
 import type { ParticipantCardsData } from '@/components/organisms/SideProfile/sections';
 
+const CE_APP_PROGRAMS = ['Travel in Turkey', 'WT USA', 'English in UK', 'Internship', 'Camp Counselor', 'Summer Work & Travel', 'Au Pair USA', 'Teach Abroad', 'Volunteer in Spain', 'Hospitality in Dubai'];
 const MAIN = { key: 'pmain', title: 'Main Information', fields: [
   { label: 'Full Name', value: 'Omar Khaled' }, { label: 'Email', value: <CopyText value="omar.khaled@mail.com" label="Email" /> }, { label: 'Phone Number', value: <CopyText value="+20 1044331656" label="Phone number" /> }, { label: 'Whatsapp Number', value: <CopyText value="+20 1044331656" label="WhatsApp number" /> },
   { label: 'Date of Birth', value: '12 Dec 1991' }, { label: 'Gender', value: 'Male' }, { label: 'English Level', value: 'Beginner' }] };
@@ -45,7 +48,7 @@ const NOTES = [
   { id: 'n3', author: 'Ahmad Al-Mashaikh', at: '9 Oct 2026', text: 'Prefers a program that starts in summer.' },
 ];
 /** What the full profile reads from a participant of `ce-profiles__<program>` (the row the prototype's `pgProfile` is built from). */
-export interface LiveProfile { id: string; code: string; email: string; phone: string; assigned: string; partner: string; c: ParticipantCardsData; eng?: string; gender?: string; start?: string; end?: string }
+export interface LiveProfile { id: string; code: string; email: string; phone: string; assigned: string; partner: string; c: ParticipantCardsData; /** An Applications / All Participants record. */ app?: boolean; eng?: string; gender?: string; start?: string; end?: string }
 const initialsOf = (n: string) => n.split(/\s+/).map((x) => x[0]).slice(0, 2).join('').toUpperCase();
 const PX0: ProgramRecord = { name: 'Omar Khaled', program: 'Travel in Turkey', stage: 'Profile', status: 'Active' };
 
@@ -94,8 +97,8 @@ const Page = ({ initialTab = 'Application', record = PX0, live }: { initialTab?:
     const v = applicationStatusOfLabel(label);
     setAppMenu(null); if (v === appCur) return;
     const message = `${r.name}: application ${v.toLowerCase()}`;
-    if (live) { const prev = editPax(r.program, live.id, { appStatus: v, appAt: 'Just now' }); setSmall({ message, undo: '', onUndo: () => restorePax(r.program, live.id, prev) }); }
-    else { const prev = appStatus; setAppStatus(v); setAppAt('Just now'); setSmall({ message, undo: '', onUndo: () => setAppStatus(prev) }); }
+    if (live) { const prev = editPax(r.program, live.id, { appStatus: v, appAt: 'Just now' }); undoToast(message, () => restorePax(r.program, live.id, prev)); }
+    else { const prev = appStatus; setAppStatus(v); setAppAt('Just now'); undoToast(message, () => setAppStatus(prev)); }
   };
   const appTip = applicationStatusTip(appCur, { id: live?.id ?? 'PX0', partner: partner || undefined, at: live ? edits?.appAt : appAt });
   const appOn = { open: !!appMenu, onClick: (e: import('react').MouseEvent<HTMLButtonElement>) => setAppMenu(appMenu ? null : e.currentTarget) };
@@ -124,13 +127,13 @@ const Page = ({ initialTab = 'Application', record = PX0, live }: { initialTab?:
       <ProfilePage
         route="profile"
         profile={{
-          tags: <ProfileTags email={live ? live.email : 'omar.khaled@mail.com'} current={r.program} />,
+          tags: <ProfileTags email={live ? live.email : 'omar.khaled@mail.com'} current={r.program} record={live?.app ? live.id : undefined} />,
           statusBanner: r.withdrawalRequest && r.status === 'Active' ? <WithdrawalBanner at={r.withdrawalRequest.at} why={r.withdrawalRequest.why} onAccept={() => flow.onSelect('wAccept')} onReject={() => flow.onSelect('wReject')} /> : undefined,
           backLabel: 'Back to Applications', onBack: () => { window.location.hash = '#applications'; }, avatar: <Initials text={live ? initialsOf(r.name) : 'OK'} badge />,
           name: <><span>{r.name}</span><span className="text-sm font-normal text-grey-600">{code}</span><button type="button" className="w-4 h-4 text-grey-600 hover:text-primary-1000" aria-label="Copy participant ID" onClick={() => { try { void navigator.clipboard.writeText(code); } catch { /* clipboard blocked */ } showToast('Participant ID copied'); }}><Icon name="vx:copy" size={16} /></button></>,
-          sub: <ProgramWithStatus extra={rf && rf !== 'No refund' ? <LedgerPill status={rf} /> : undefined} program={progName ?? r.program} onProgram={() => setProgEl((document.activeElement as HTMLElement | null) ?? null)} status={r.status} exit={r.exit} archived={r.archived} withdrawalRequested={!!r.withdrawalRequest}
+          sub: <ProgramWithStatus programOnly={live?.app} extra={rf && rf !== 'No refund' ? <LedgerPill status={rf} /> : undefined} program={progName ?? r.program} onProgram={() => setProgEl((document.activeElement as HTMLElement | null) ?? null)} status={r.status} exit={r.exit} archived={r.archived} withdrawalRequested={!!r.withdrawalRequest}
             open={!!menu && !menu.kebab} onClick={(e) => setMenu(menu ? null : { anchor: e.currentTarget, kebab: false })} />,
-          right: <ChannelActions skype onChannel={(c) => showToast(`${c} — not part of this flow`)} lead={<AddLabel onClick={() => showToast('Add label — not part of this flow')} />} moreOpen={!!menu?.kebab} onMore={(a) => setMenu(menu ? null : { anchor: a, kebab: true })} />,
+          right: <ChannelActions skype onChannel={(c) => showToast(`${c} — not part of this flow`)} lead={<AddLabel labels={live ? labelPills(live.id, edits?.labels) : []} onClick={() => showToast('Add label — not part of this flow')} />} moreOpen={!!menu?.kebab} onMore={(a) => setMenu(menu ? null : { anchor: a, kebab: true })} />,
           statusLabel: 'Current Stage', status: stageView ?? r.stage, stages, current: Math.max(0, stages.indexOf(stageView ?? r.stage)), onStage: (i) => setStageView(stages[i]), onStatusClick: () => { const el = document.activeElement as HTMLElement | null; if (el && el !== document.body) setStageMenu(el); },
           info: <InfoGrid items={[['v:user', 'Assigned to', assigned ? <Assignee key="a" name={assigned} /> : 'Unassigned'], ['v:building', 'Partner', partner || '—'], ['v:calendar', 'Next Follow Up', <NextFollowUp key="n" date={nfuText} onClick={() => { setNfuDraft(nfu); setNfuErr(false); setNfuOpen(true); }} />], ['v:calendar', 'Start & End Date', live ? (live.start && live.end ? `${live.start} : ${live.end}` : '—') : '01 Jun 2027 : 30 Sep 2027']]}
             last={<span className="pill !h-9 bg-secondary-100 text-secondary-1100 !text-sm shrink-0">Pending <Icon name="v:info" size={16} color="var(--c-secondary-1000)" /></span>} />,
@@ -165,8 +168,10 @@ export const Default = () => {
 /** The profile of one participant (`#profile/<id>`): the record of the chosen program, like the prototype's `pgProfile` built from the row. Unknown ids show the story record. */
 function Live({ id, initialTab }: { id: string; initialTab: string }) {
   const { program: cur, programs } = useProgram('ce');
-  const program = programOfPax(id, programs, cur);
-  const file = useResource(`ce-profiles__${slugOf(program)}` as ResourceKey);
+  /* `CA…`: a row of Applications / All Participants (prototype `S.T.ceApps`, the programs in turn) */
+  const app = /^CA(\d+)$/.exec(id);
+  const program = app ? CE_APP_PROGRAMS[Number(app[1]) % CE_APP_PROGRAMS.length] : programOfPax(id, programs, cur);
+  const file = useResource(`ce-${app ? 'app-' : ''}profiles__${slugOf(program)}` as ResourceKey);
   const rec = (file.data as unknown as { rows: Record<string, { h: { name: string; code: string; email: string; phone: string; assigned: string; partner: string; program: string; stage: string; pstat: string; exit: ProgramRecord['exit'] | null; arch: boolean; wreq: ProgramRecord['withdrawalRequest'] | null; done?: ProgramRecord['done'] | null; eng?: string; gender?: string; start?: string; end?: string }; c: ParticipantCardsData }> } | undefined)?.rows[id];
   const saved = usePaxRecord(program, id);
   /* `?as=<lead id>`: a lead enrolled in this program with no participant record, shown on a copy of one (prototype `leadPaxEnsure`) */
@@ -175,8 +180,8 @@ function Live({ id, initialTab }: { id: string; initialTab: string }) {
   const asH = asId ? (lp.data as unknown as { rows: Record<string, { h: { name: string; email: string; phone: string } }> } | undefined)?.rows[asId]?.h : undefined;
   if (!rec || (asId && !asH && lp.isLoading)) return file.isLoading || lp.isLoading ? null : <Page initialTab={initialTab} />;
   const h = asH ? { ...rec.h, name: asH.name, email: asH.email, phone: asH.phone } : rec.h;
-  const base: ProgramRecord = { id, name: h.name, program: h.program, stage: h.stage, status: h.pstat as ProgramRecord['status'], exit: h.exit ?? undefined, done: h.done ?? undefined, archived: h.arch, withdrawalRequest: h.wreq ?? undefined };
-  return <Page key={`${program}|${id}|${asId ?? ''}`} initialTab={initialTab} record={saved ?? base} live={{ id, code: h.code, email: h.email, phone: h.phone, assigned: h.assigned, partner: h.partner, eng: rec.h.eng, gender: rec.h.gender, start: rec.h.start, end: rec.h.end, c: rec.c }} />;
+  const base: ProgramRecord = { id, name: h.name, program: h.program, stage: h.stage, status: (h.pstat ?? 'Active') as ProgramRecord['status'], exit: h.exit ?? undefined, done: h.done ?? undefined, archived: h.arch, withdrawalRequest: h.wreq ?? undefined };
+  return <Page key={`${program}|${id}|${asId ?? ''}`} initialTab={initialTab} record={saved ?? base} live={{ id, code: h.code, email: h.email, phone: h.phone, assigned: h.assigned, partner: h.partner, eng: rec.h.eng ?? (app ? rec.c.english : undefined), gender: rec.h.gender ?? (app ? rec.c.gender : undefined), start: rec.h.start, end: rec.h.end, app: !!app, c: rec.c }} />;
 }
 /** Stages tab selected. */
 export const StagesTabSelected = () => <Page initialTab="Stages" />;

@@ -3,7 +3,6 @@ import { SettingsPage } from '@/components/templates/SettingsPage';
 import { Tabs } from '@/components/molecules/Tabs';
 import { Card } from '@/components/molecules/Card';
 import { EmptyState } from '@/components/molecules/EmptyState';
-import { Button } from '@/components/atoms/Button';
 import { toast } from '@crm/shared/toast/toast';
 import { useRememberedTab } from '@crm/shared/tabs/rememberedTab';
 import { BankInfoPanel } from '@crm/shared/bank-info/BankInfoPanel';
@@ -43,7 +42,7 @@ const Pre = () => (
   <div className="flex items-center gap-3 ">
     <span className="w-14 h-14 rounded-xl bg-primary-50 text-primary-1000 text-lg font-semibold flex items-center justify-center">F</span>
     <div className="leading-tight"><div className="text-lg font-medium text-grey-1000">Fawry <span className="text-sm text-grey-600 font-normal">LEV-002</span></div><div className="text-sm text-grey-600">Egypt</div></div>
-    <Button variant="white" className="ml-auto !rounded-xl" onClick={() => toast('Edit Organization Profile — not part of this flow')}>Edit Organization Profile</Button>
+    <button type="button" className="ml-auto h-10 px-4 rounded-xl border border-primary-200 text-sm text-grey-800 hover:bg-primary-50" onClick={() => toast('Edit Organization Profile — not part of this flow')}>Edit Organization Profile</button>
   </div>
 );
 const Page = ({ tab: first, remember }: { tab: string; remember?: boolean }) => {

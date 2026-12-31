@@ -1,3 +1,4 @@
+import { SaIcon } from '../_shared/SaIcon';
 import { Button } from '@/components/atoms/Button';
 import { DropdownMenu } from '@/components/molecules/DropdownMenu';
 import '../_shared/sa-base.css';
@@ -26,7 +27,7 @@ const WAYS = ['database', 'upload', 'web'] as const;
 export function AddSchoolMenu({ label = 'Add School', size, open, onPick, onToggle }: AddSchoolMenuProps) {
   return (
     <div className="sa-root col g8" style={{ alignItems: 'flex-end' }}>
-      <Button size={size} iconLeft="v:add" iconRight="v:chevD" aria-expanded={!!open} aria-haspopup="menu" onClick={onToggle}>{label}</Button>
+      <Button size={size} aria-expanded={!!open} aria-haspopup="menu" onClick={onToggle}><SaIcon name="plus" size={20} />{label}<SaIcon name="chevron-mini" size={20} /></Button>
       {open && <DropdownMenu items={ITEMS} right onPick={(_, i) => onPick?.(WAYS[i])} />}
     </div>
   );

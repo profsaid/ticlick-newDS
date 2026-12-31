@@ -54,3 +54,6 @@ tr:hover .ce-rv,.ce-rv:focus-visible,.pv-drawer .ce-rv{opacity:1}
 /* prototype `#pv-layer` rules (the side profile's layer): the app has no `#pv-layer`, the drawer carries them */
 .pv-drawer [data-card="Main Info"] .pv-fc .fc{min-height:20px!important;height:20px!important;padding-top:0!important;padding-bottom:0!important}
 .pv-drawer .pv-asg{display:flex;min-width:0;max-width:100%}.pv-drawer .pv-asg .fc{min-width:0;max-width:100%;display:inline-flex}.pv-drawer .pv-asg .fc-v{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* prototype: the programs table's "Save as template" glyph has a literal stroke, so the row-action grey does not reach it */
+.tbl td:last-child button svg[data-ic="vx:layer"]{color:var(--c-grey-800) !important}

@@ -180,6 +180,16 @@ export const LAZY = {
   // @ts-ignore -- vite text import
   'ce-documents__wt-usa': () => import('../data/ce-documents__wt-usa.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
   // @ts-ignore -- vite text import
+  'ce-export__ceAll': () => import('../data/ce-export__ceAll.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-export__ceApps': () => import('../data/ce-export__ceApps.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-export__ceDocs': () => import('../data/ce-export__ceDocs.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-export__cePlace': () => import('../data/ce-export__cePlace.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
+  'ce-export__ceTrack': () => import('../data/ce-export__ceTrack.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
+  // @ts-ignore -- vite text import
   'ce-kanban__au-pair-usa': () => import('../data/ce-kanban__au-pair-usa.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape
   // @ts-ignore -- vite text import
   'ce-kanban__camp-counselor': () => import('../data/ce-kanban__camp-counselor.json?raw').then((m) => JSON.parse(m.default as string) as unknown[]), // json as text: TypeScript never infers its shape

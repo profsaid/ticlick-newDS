@@ -68,8 +68,8 @@ const countPill = (n: number, cls: string) => <span className={`pill !h-8 !px-3 
 export const PROGRAM_COLUMNS: DataTableColumn<ProgramRow>[] = [
   { key: 'name', label: 'Program', width: 230, sortable: true, filter: false, icon: 'tc:program-catalog', render: (r) => <NameCell variant="plain" name={r.name} code={r.code} />, text: (r) => r.name },
   { key: 'status', label: 'Status', sortable: true, icon: 'vx:status', render: (r) => <StatusCell value={r.status} /> },
-  { key: 'start', label: 'Start Date', sortable: true, icon: 'vx:calendar', render: (r) => (r.start ? <span className="cell">{r.start}</span> : dash) },
-  { key: 'deadline', label: 'Deadline', sortable: true, icon: 'tc:deadline', render: (r) => (r.deadline ? <span className="cell">{r.deadline}</span> : dash) },
+  { key: 'start', label: 'Start Date', sortable: true, icon: 'vx:calendar', render: (r) => (r.start && r.start !== '—' ? <span className="cell">{r.start}</span> : dash) },
+  { key: 'deadline', label: 'Deadline', sortable: true, icon: 'tc:deadline', render: (r) => (r.deadline && r.deadline !== '—' ? <span className="cell">{r.deadline}</span> : dash) },
   { key: 'stages', label: 'Num of Stages', sortable: true, icon: 'tc:stages', render: (r) => <>{r.stages}</> },
   { key: 'responses', label: 'Responses', sortable: true, icon: 'vx:message-question', render: (r) => countPill(r.responses, 'bg-secondary-100 text-secondary-1100') },
   { key: 'partners', label: 'Partners', sortable: true, icon: 'tc:partner', render: (r) => countPill(r.partners, 'bg-primary-100 text-primary-1000') },

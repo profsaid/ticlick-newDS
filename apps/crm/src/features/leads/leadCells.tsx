@@ -1,7 +1,8 @@
+import { enrollMenuItems } from '@crm/shared/profile/enrollMenu';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ActionsCell, EnrollCell, ScreeningInterviewCell } from '@/components/organisms/DataTable/cells';
-import { DropdownMenu, type DropdownItem } from '@/components/molecules/DropdownMenu';
+import { DropdownMenu } from '@/components/molecules/DropdownMenu';
 import { EnrollPopover } from '@/components/organisms/EnrollPopover';
 import { ScheduleAppointmentDrawer, type AppointmentValues } from '@/components/organisms/ScheduleAppointmentDrawer';
 import type { LeadRow } from '@/components/organisms/DataTable/samples';
@@ -52,8 +53,7 @@ export function LeadEnrollCell({ r }: { r: LeadRow }) {
   const ops = useRowOps<LeadRow>('leads');
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const [pop, setPop] = useState<{ program: string; step: 'ask' | 'enrolling' | 'done' } | null>(null);
-  const mark = (x: string) => (r.progs.includes(x) ? { label: x, disabled: true, badge: 'Enrolled', tip: 'Already enrolled in this program' } : x);
-  const items: DropdownItem[] = [{ group: 'Cultural Exchange' }, ...EXP.map(mark), { group: 'Study Abroad' }, ...SAP.map(mark)];
+  const items = enrollMenuItems(r.progs, EXP, SAP);
   return (
     <span onClick={stop}>
       <span onClickCapture={(e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('button'); if (b) { e.stopPropagation(); setAnchor(anchor ? null : b); } }}>
@@ -64,7 +64,7 @@ export function LeadEnrollCell({ r }: { r: LeadRow }) {
         <EnrollPopover name={r.name} email={r.email} program={pop.program} programCode={code(pop.program)} step={pop.step} onClose={() => setPop(null)}
           onEnroll={() => {
             setPop({ ...pop, step: 'enrolling' });
-            window.setTimeout(() => { ops.write(String(r.id), (x) => ({ ...x, progs: x.progs.includes(pop.program) ? x.progs : [...x.progs, pop.program], upd: 'Just now' })); setPop({ program: pop.program, step: 'done' }); }, 900);
+            window.setTimeout(() => { ops.write(String(r.id), (x) => ({ ...x, progs: x.progs.includes(pop.program) ? x.progs : [...x.progs, pop.program], upd: 'Just now' })); setPop({ program: pop.program, step: 'done' }); }, 500);
           }}
           onOpenProfile={() => { setPop(null); window.location.hash = '#profile'; }} />
       ) : null}

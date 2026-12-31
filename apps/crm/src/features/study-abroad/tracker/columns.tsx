@@ -66,7 +66,8 @@ function deadlineCell(r: SaRec): CellDesc {
   const x = deadline(r);
   if (!x) return node(dash(), '—');
   const n = daysTo(x.d);
-  return node(two(date(x.d), x.l + (n < 0 ? ' · overdue' : n <= 7 ? ` · in ${n}d` : ''), n < 0 ? 'text-red-600 font-medium' : n <= 7 ? 'text-secondary-1100' : 'text-grey-900'), date(x.d));
+  const sub = x.l + (n < 0 ? ' · overdue' : n <= 7 ? ` · in ${n}d` : '');
+  return { ...node(two(date(x.d), sub, n < 0 ? 'text-red-600 font-medium' : n <= 7 ? 'text-secondary-1100' : 'text-grey-900'), date(x.d)), ft: `${date(x.d)} ${sub}` /* the Filter panel lists the whole cell */ };
 }
 
 function informedCell(r: SaRec): CellDesc {
@@ -168,7 +169,7 @@ function commissionCell(r: SaRec, acts: Acts): CellDesc {
   if (!(r.pst === 'Completed' || (r.pst === 'Active' && r.stg === 'Commission'))) return node(dash(), '—');
   const c = commissionValue(r, acts);
   if (!r.invs?.length) return c;
-  return node(<button type="button" className="text-left min-w-0 rounded-md hover:bg-primary-50" onClick={stop(() => acts.card(r, 'comlog'))}>{c.node as ReactNode}</button>, c.t ?? '');
+  return node(<button type="button" className="text-left min-w-0 rounded-md hover:bg-primary-50" aria-label={`Open the commission invoices of ${r.name}`} onClick={stop(() => acts.card(r, 'comlog'))}>{c.node as ReactNode}</button>, c.t ?? '');
 }
 /** What the commission cell and the side profile's Commission row show (`saComCell`). */
 export function CommissionValue({ r, acts }: { r: SaRec; acts: Acts }) { return <>{commissionValue(r, acts).node as ReactNode}</>; }
@@ -239,13 +240,13 @@ function columnsFor(tab: string, pend: boolean, file: TrackerFile, acts: Acts): 
   const { docs, hidden, rows } = file;
   const nx = nxWidth(rows.filter((r) => inTab(r, tab)), docs, hidden);
   const student: Col = { label: 'Student', w: 200, cell: (r) => node(<div className="leading-tight min-w-0"><span className="cell text-grey-900">{r.name}</span><span className="sub2">{`Priority ${r.prio} of ${r.of}`}</span></div>, r.name) };
-  const program: Col = { label: 'Program', w: 300, cell: (r) => ({ ...node(<div className="leading-tight min-w-0"><span className="cell text-grey-900">{r.major}</span><span className="sub2 truncate">{`${r.school} · ${countryName(r.cc)} · ${r.level}`}</span></div>, `${r.major} ${r.school}`), sv: r.major /* the prototype sorts the column by the major alone */ }) };
+  const program: Col = { label: 'Program', w: 300, cell: (r) => ({ ...node(<div className="leading-tight min-w-0"><span className="cell text-grey-900">{r.major}</span><span className="sub2 truncate">{`${r.school} · ${countryName(r.cc)} · ${r.level}`}</span></div>, `${r.major} ${r.school}`), ft: r.major /* the Filter panel lists the major alone */ }) };
   const assigned: Col = { label: 'Assigned to', w: 180, cell: (r) => node(<AssignCell r={r} acts={acts} />, r.assigned || '—') };
   const next: Col = { label: 'Next action', w: tab === 'Completed' ? 178 : Math.max(150, nx + 82), sort: false, cell: (r) => nextCell(r, nx, docs, hidden, acts) };
   if (pend) {
     return [student, program,
       { label: 'Current stage', w: 177, cell: (r) => text(stageName(r.stg)) },
-      { label: 'Request', w: 320, cell: (r) => node(<div className="leading-tight min-w-0"><span className="cell truncate" title={r.wreq?.why}>{`“${r.wreq?.why ?? ''}”`}</span><span className="sub2">{`From the Student Portal · ${r.wreq?.at ?? ''}`}</span></div>, r.wreq?.why ?? '') },
+      { label: 'Request', w: 320, cell: (r) => ({ ...node(<div className="leading-tight min-w-0"><span className="cell truncate" title={r.wreq?.why}>{`“${r.wreq?.why ?? ''}”`}</span><span className="sub2">{`From the Student Portal · ${r.wreq?.at ?? ''}`}</span></div>, r.wreq?.why ?? ''), ft: `“${r.wreq?.why ?? ''}” From the Student Portal · ${r.wreq?.at ?? ''}` }) },
       assigned,
       { label: 'Action', w: 270, sort: false, cell: (r) => node(
         <span className="flex items-center gap-1.5">
@@ -292,7 +293,7 @@ function columnsFor(tab: string, pend: boolean, file: TrackerFile, acts: Acts): 
     case 'Uni Application': return [...head, appDl, channel, fee, ...tail];
     case 'Offer': return [...head, { label: 'School answer so far', w: 230, cell: (r) => schoolAnswerCell(r, acts) },
       { label: 'Submitted', w: 165, cell: (r) => text(r.sub ? date(r.sub) : '—') },
-      { label: 'Days waiting', w: 170, cell: (r) => (r.sub ? node(two(-daysTo(r.sub), 'since submitted', 'tnum'), String(-daysTo(r.sub))) : node(dash(), '—')) },
+      { label: 'Days waiting', w: 170, cell: (r) => (r.sub ? { ...node(two(-daysTo(r.sub), 'since submitted', 'tnum'), String(-daysTo(r.sub))), ft: `${-daysTo(r.sub)} since submitted` } : node(dash(), '—')) },
       { label: 'School reference', w: 200, cell: (r) => text(r.ref || '—') }, assigned, status, next];
     case 'Deposit': return [...head, offer, { label: 'Offer date', w: 154, cell: (r) => text(r.offerOn ? date(r.offerOn) : '—') }, { label: 'Accept by', w: 165, cell: (r) => text(r.acceptBy ? date(r.acceptBy) : '—') }, deposit,
       { label: 'Deposit due', w: 162, cell: (r) => text(r.depPaid ? 'Paid' : r.depDue || r.acceptBy ? date(r.depDue || r.acceptBy) : '—') }, conditions, informed, assigned, status, next];
@@ -317,11 +318,26 @@ function columnsFor(tab: string, pend: boolean, file: TrackerFile, acts: Acts): 
 }
 
 /** The rows of a tab, in the order the prototype lists them, and the table of the tab. */
-export function trackerFixture(file: TrackerFile, tab: string, pend: boolean, query: string, acts: Acts): TableFixture {
+/* The record field each column sorts by (the prototype compares `String(record[field])`; a field no record has leaves the rows as they are) */
+const SORT_FIELD: Record<string, string> = { Student: 'name', Program: 'major', Intake: 'intake', 'Program starts': 'intake', Stage: 'stg', 'Next deadline': '_dl', 'Application deadline': '_dl', 'Tuition a year': 'tuition', Channel: 'ch', Added: 'enrolled', 'Assigned to': 'assigned', Status: 'ss', Submitted: 'sub', 'Accept by': 'acceptBy', 'Joined date': 'enr', 'Destination flight': 'fl_arr', 'Return flight': 'fl_ret' };
+/** The one sort of the Tracker: a record field, kept from tab to tab. */
+export type TrackerSort = { field: string; label: string; dir: 1 | -1 } | null;
+export const sortKeyOn = (fx: TableFixture, sort: TrackerSort) => {
+  if (!sort) return null;
+  let i = fx.cols.findIndex((c) => c.label === sort.label);
+  if (i < 0) i = fx.cols.findIndex((c) => SORT_FIELD[c.label] === sort.field);
+  return i < 0 ? null : `c${i}`;
+};
+export const sortOf = (label: string, dir: 1 | -1): TrackerSort => ({ field: SORT_FIELD[label] ?? label, label, dir });
+
+export function trackerFixture(file: TrackerFile, tab: string, pend: boolean, query: string, acts: Acts, sort: TrackerSort = null): TableFixture {
   const cols = columnsFor(tab, pend, file, acts);
   const q = query.trim().toLowerCase();
-  const rows = byStudent(file.rows.filter((r) => (pend ? r.pst === 'Active' && !!r.wreq : inTab(r, tab))
-    && (!q || [r.name, r.school, r.major, r.intake, statusLabel(r, file.docs), r.status].some((v) => String(v ?? '').toLowerCase().includes(q)))));
+  const found = file.rows.filter((r) => (pend ? r.pst === 'Active' && !!r.wreq : inTab(r, tab))
+    && (!q || [r.name, r.school, r.major, r.intake, statusLabel(r, file.docs), r.status].some((v) => String(v ?? '').toLowerCase().includes(q))));
+  /* sorted, a student's applications no longer sit together: the file's order breaks the ties */
+  const at = (r: SaRec) => String((r as unknown as Record<string, unknown>)[sort!.field]);
+  const rows = sort ? [...found].sort((a, b) => at(a).localeCompare(at(b), undefined, { numeric: true }) * sort.dir) : byStudent(found);
   return {
     route: 'sa/tracker', tab, pager: '', btns: [],
     cols: cols.map((c) => ({ label: c.label, w: c.w, sort: c.sort !== false && !NOSORT.has(c.label) && !(c.label === 'Joined date' && tab !== 'Completed'), ico: HEAD_ICO[c.label] ?? 'note-text' })),

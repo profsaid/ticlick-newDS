@@ -78,7 +78,7 @@ with sync_playwright() as p:
     for prog in pg.evaluate("()=>EXP"):
         rows = pg.evaluate(JS, prog); res = {}
         for r in rows:
-            res[r["id"]] = {"rv": r["rv"], "h": {k: r[k] for k in ("name", "code", "email", "phone", "assigned", "partner", "program", "stage")}, "c": build(r)}
+            res[r["id"]] = {"rv": r["rv"], "h": {k: r[k] for k in ("name", "code", "email", "phone", "assigned", "partner", "program", "stage", "start", "end")}, "c": build(r)}
         f = repo / f"packages/mocks/data/ce-app-profiles__{slug(prog)}.json"
         f.write_text(json.dumps({"program": prog, "rows": res}, separators=(",", ":"), ensure_ascii=False))
         bad = [i for i, v in res.items() if v["c"]["payments"].get("raw")]

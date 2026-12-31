@@ -36,8 +36,9 @@ export const ChannelActions = ({ skype, lead, end, onMore, moreOpen, onChannel }
     <button type="button" className="w-10 h-10 rounded-xl border border-primary-200 bg-white flex items-center justify-center hover:bg-primary-50" aria-haspopup="menu" aria-expanded={!!moreOpen} aria-label="More" onClick={(e) => onMore?.(e.currentTarget)}><Icon name="v:kebab" size={20} /></button>
   </>
 );
-export const AddLabel = ({ onClick }: { onClick?: () => void } = {}) => (
+export const AddLabel = ({ onClick, labels = [] }: { onClick?: () => void; /** The record's labels, before the + (pill classes per label). */ labels?: { label: string; cls: string }[] } = {}) => (
   <div className="h-10 flex items-center gap-1 p-1 rounded-xl border border-primary-200 bg-white">
+    {labels.map((l) => <span key={l.label} className={`h-8 px-3 rounded-lg ${l.cls} text-sm inline-flex items-center max-w-[140px]`}><span className="truncate" data-tip={l.label}>{l.label}</span></span>)}
     <button type="button" className="w-8 h-8 rounded-lg hover:bg-primary-50 inline-flex items-center justify-center text-grey-800" aria-label="Add label" onClick={onClick}><Icon name="v:plus" size={16} /></button>
   </div>
 );
@@ -66,11 +67,11 @@ export const AssignedTo = ({ name }: { name: string }) => (
 );
 
 /** Program dropdown + divider + the participant status tag, the grey line under the name of the participant profile (prototype `profProgram` button + `pstTag`, v1.1.0). */
-export const ProgramWithStatus = ({ program, onProgram, extra, ...status }: { program: string; onProgram?: () => void; /** Drawn after the status tag (refund state). */ extra?: ReactNode } & ParticipantStatusTagProps) => (
+export const ProgramWithStatus = ({ program, onProgram, extra, programOnly, ...status }: { program: string; onProgram?: () => void; /** An application record carries no status tag (prototype `pgProfile` of a `CA…` row). */ programOnly?: boolean; /** Drawn after the status tag (refund state). */ extra?: ReactNode } & ParticipantStatusTagProps) => (
   <>
     <button type="button" className="inline-flex items-center gap-1 text-sm font-medium text-secondary-1100" aria-haspopup="menu" aria-expanded="false" onClick={onProgram}>{program}<Icon name="vx:arrow-square-down" size={16} /></button>
-    <span className="w-px h-5 bg-primary-200 mx-1" aria-hidden="true" />
-    {extra ? <span className="inline-flex items-center gap-1.5 max-w-full"><ParticipantStatusTag program={program} {...status} /> {extra}</span> : <ParticipantStatusTag program={program} {...status} />}
+    {programOnly ? null : <><span className="w-px h-5 bg-primary-200 mx-1" aria-hidden="true" />
+    {extra ? <span className="inline-flex items-center gap-1.5 max-w-full"><ParticipantStatusTag program={program} {...status} /> {extra}</span> : <ParticipantStatusTag program={program} {...status} />}</>}
   </>
 );
 /** Value of the "Next Follow Up" info card (prototype `nfuView`): the date with a pencil, or a "Set a date" link. Pressing either opens `NextFollowUpDialog`. */

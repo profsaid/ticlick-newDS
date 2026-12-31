@@ -22,6 +22,18 @@ const commit = (r: ProgramRecord) => { if (!r.id) return; changed.set(key(r.prog
 const subscribe = (f: () => void) => { subs.add(f); return () => { subs.delete(f); }; };
 const snap = () => version;
 
+/**
+ * The bulk bar's "Stage" and "Delete" (prototype `bbStage`, `bbDelete`): no dialog, the record is written at once. Returns the Undo.
+ */
+export function patchPax(program: string, rows: { id: string; name: string; stage: string }[], patch: Partial<ProgramRecord>) {
+  const prev = rows.map((r) => [r.id, changed.get(key(program, r.id))] as const);
+  rows.forEach((r) => commit({ id: r.id, name: r.name, program, stage: r.stage, status: 'Active', ...changed.get(key(program, r.id)), ...patch }));
+  return () => {
+    prev.forEach(([id, old]) => { if (old) changed.set(key(program, id), old); else changed.delete(key(program, id)); });
+    version += 1; subs.forEach((f) => f());
+  };
+}
+
 /** The saved record of a row, or `undefined` while it still is what the data says. */
 export function usePaxRecord(program: string | undefined, id: string | undefined): ProgramRecord | undefined {
   useSyncExternalStore(subscribe, snap, snap);

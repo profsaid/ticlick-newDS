@@ -1,3 +1,4 @@
+import { useSideNotes } from './useSideNotes';
 import { useMemo, useState } from 'react';
 import { SideProfile } from '@/components/organisms/SideProfile';
 import { applicationCards, type ApplicationCardsData } from '@/components/organisms/SideProfile/sections';
@@ -25,7 +26,8 @@ function Panel({ rec, id, ids, onChange, onClose }: { rec: SchProfilesFile['rows
   const copy = useCopyToast();
   const [chat, setChat] = useState(false) /* Send message: the chat panel beside the side profile */;
   const asg = useAssign('sa-sch', id, h.assigned || null);
-  const cards = useMemo(() => applicationCards({ application: rec.a, school: rec.s, notes: { ...rec.notes, openTasks: undefined }, logs: rec.logs }), [rec]);
+  const fu = useSideNotes(id, { ...rec.notes, openTasks: undefined });
+  const cards = useMemo(() => applicationCards({ application: rec.a, school: rec.s, notes: fu.notes, logs: rec.logs }), [rec, fu.notes]);
   const i = Math.max(0, ids.indexOf(id));
   return (
     <>
@@ -34,6 +36,7 @@ function Panel({ rec, id, ids, onChange, onClose }: { rec: SchProfilesFile['rows
         onOpenFull={() => { window.location.hash = '#sa/school-applications'; }} onSendMessage={() => setChat((c) => !c)} chatOpen={chat} onCopy={copy.onCopy} />
       {chat ? <PeekChat id={id} name={h.name} assigned={asg.assigned || undefined} onClose={() => setChat(false)} /> : null}
       {asg.toast}
+      {fu.ui}
       {copy.toast}
     </>
   );

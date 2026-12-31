@@ -11,3 +11,5 @@
 .tbx[data-cmp="2"] .tbx-sv,.tbx[data-cmp="3"] .tbx-sv{font-size:0;gap:0;width:40px;padding:0;justify-content:center}
 .tbx[data-cmp="2"] .tbx-sv>span,.tbx[data-cmp="3"] .tbx-sv>span{display:none}
 .tbx[data-cmp="3"] .tbx-flt,.tbx[data-cmp="3"]>.tbx-r .btn{font-size:0;gap:4px;min-width:40px;padding:0 10px;justify-content:center}
+/* Filter button while its panel is open (prototype `[data-act=filterMenu][aria-expanded=true]`) */
+.tbx-flt[aria-expanded="true"]{background:var(--c-secondary-100)}

@@ -11,7 +11,7 @@ import { useProgramTabs } from './programTabs';
 import { ParticipantStatusMenu } from '@/components/molecules/ParticipantStatusMenu';
 import { useCopyToast } from './useCopyToast';
 import { useAppStatusMenu } from './useAppStatusMenu';
-import { useFollowUpDone } from './useFollowUpDone';
+import { useSideNotes } from './useSideNotes';
 import { PeekChat } from './PeekChat';
 import { useAssign } from './useAssign';
 import { profileHash } from './profileTab';
@@ -77,7 +77,7 @@ function Panel({ rec, id, ids, onChange, onClose, link, focusVisa, focusPayments
   const [ddToast, setDdToast] = useState<{ text: string; undo: () => void } | null>(null);
   const [ageEl, setAgeEl] = useState<HTMLElement | null>(null) /* Age: date of birth calendar */;
   const [scrEl, setScrEl] = useState<HTMLElement | null>(null) /* Screening Interviews: date (prototype `fc` screen) */;
-  const fu = useFollowUpDone(id, rec.c.notes);
+  const fu = useSideNotes(id, rec.c.notes, undefined, (w) => { editPax(h.program, id, { updWhat: w }); });
   const app = useAppStatusMenu(h.program, id, rec.c.application?.status, h.name, h.partner);
   const lpEarly = useResource('lead-profiles' as ResourceKey);
   const lpEarlyId = Object.entries((lpEarly.data as unknown as LeadProfiles | undefined)?.rows ?? {}).find(([k, v]) => k.startsWith('L') && v.h.email === h.email)?.[0];
@@ -140,7 +140,9 @@ function Panel({ rec, id, ids, onChange, onClose, link, focusVisa, focusPayments
   const leads = useResource('leads');
   const lp = useResource('lead-profiles' as ResourceKey);
   const lpRows = (lp.data as unknown as LeadProfiles | undefined)?.rows ?? {};
-  const lpId = Object.keys(lpRows).find((k) => k.startsWith('L') && lpRows[k].h.email === h.email);
+  /* a record is only linked to a lead enrolled in its program (prototype `linkLead`); a panel opened from a lead keeps its link */
+  const lpId = Object.keys(lpRows).find((k) => k.startsWith('L') && lpRows[k].h.email === h.email
+    && (!!link || (((leads.data ?? []) as unknown as { id: string; progs?: string[] }[]).find((x) => x.id === k)?.progs ?? lpRows[k].c.enrolledIn ?? []).includes(h.program)));
   const leadRow = ((leads.data ?? []) as unknown as LeadLite[]).find((x) => x.id === lpId);
   const leadOf = lpId ? { status: leadRow?.status ?? lpRows[lpId].h.status, rank: leadRow?.rank ?? lpRows[lpId].h.rank } : undefined;
   const enrolledIn = lpId ? lpRows[lpId].c.enrolledIn ?? [] : [];

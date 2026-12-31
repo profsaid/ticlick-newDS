@@ -1,6 +1,6 @@
 import type { MouseEventHandler, ReactNode } from 'react';
 import { clsx } from 'clsx';
-import { Checkbox } from '@/components/atoms/Checkbox';
+import { SaCheckbox as Checkbox } from '../_shared/SaCheckbox';
 import { SaIcon } from '../_shared/SaIcon';
 import { SaLogo } from '../_shared/SaLogo';
 import type { School } from '../_shared/saData';

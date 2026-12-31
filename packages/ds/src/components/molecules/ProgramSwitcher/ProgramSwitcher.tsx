@@ -142,6 +142,8 @@ export interface ProgramSwitcherProps {
   onChange: (program: string) => void;
   /** Rows per program for the table on the page; the chip shows the chosen one's. */
   counts?: Record<string, number>;
+  /** Rows per program in the two panels, when they count another table than the chip. */
+  menuCounts?: Record<string, number>;
   /** Program the page opens with, `null` for none. */
   defaultProgram?: string | null;
   onDefaultChange?: (program: string | null) => void;
@@ -152,7 +154,7 @@ export interface ProgramSwitcherProps {
 }
 
 /** The program chip with its two panels (prototype `tbChip` + `progSwitch` + `progDrawer`): the chip opens the popover, the popover's expand button opens the "All Programs" drawer. */
-export function ProgramSwitcher({ programs, value, onChange, counts, defaultProgram = null, onDefaultChange, onApplied, className }: ProgramSwitcherProps): ReactNode {
+export function ProgramSwitcher({ programs, value, onChange, counts, menuCounts, defaultProgram = null, onDefaultChange, onApplied, className }: ProgramSwitcherProps): ReactNode {
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const [pop, setPop] = useState(false);
   const [drawer, setDrawer] = useState(false);
@@ -161,13 +163,13 @@ export function ProgramSwitcher({ programs, value, onChange, counts, defaultProg
       <ProgramChip variant="toolbar" label={value} count={counts?.[value]} open={pop} className={className}
         onClick={(e) => { setAnchor(e.currentTarget); setPop(!pop); }} />
       {pop ? (
-        <ProgramPopover programs={programs} value={value} counts={counts} anchor={anchor}
+        <ProgramPopover programs={programs} value={value} counts={menuCounts ?? counts} anchor={anchor}
           onClose={() => { setPop(false); anchor?.focus(); }}
           onPick={(p) => { setPop(false); onChange(p); }}
           onExpand={() => { setPop(false); setDrawer(true); }} />
       ) : null}
       {drawer ? (
-        <ProgramDrawer programs={programs} value={value} defaultProgram={defaultProgram} counts={counts} onClose={() => setDrawer(false)}
+        <ProgramDrawer programs={programs} value={value} defaultProgram={defaultProgram} counts={menuCounts ?? counts} onClose={() => setDrawer(false)}
           onApply={(p, d) => {
             setDrawer(false);
             onDefaultChange?.(d);

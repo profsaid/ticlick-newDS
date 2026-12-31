@@ -295,7 +295,7 @@ export function FilterPanel({ variant = 'popover', count = 0, anchor, onExpand, 
     );
   }
   return (
-    <Popover data-v1="" width={400} maxHeight="min(640px,calc(100vh - 140px))" aria-label="Filters" anchor={anchor} onClose={onClose}
+    <Popover data-v1="" width={400} maxHeight="min(640px,calc(100vh - 140px))" aria-label="Filters" anchor={anchor} shiftLeft={240} onClose={onClose}
       header={<FilterHeader count={count} onExpand={onExpand} onClose={onClose} />}
       footer={<FilterFooter count={count} onCreateView={onCreateView} onClearAll={onClearAll} />}
     >

@@ -34,7 +34,7 @@ export function VisaStatusCell({ status, name, sub, subLabel, onUnlock, onOpen }
     );
   }
   return (
-    <button type="button" className="vs-go flex flex-col items-start justify-center gap-0.5 max-w-full text-left" aria-label={`Visa status: ${status}${sub ? `, ${subLabel ?? ''} ${sub}` : ''}. Open the visa section`} onClick={(e) => { e.stopPropagation(); onOpen?.(); }}>
+    <button type="button" className="vs-go flex flex-col items-start justify-center gap-0.5 max-w-full text-left" aria-label={`Visa status: ${status}${sub ? `, ${subLabel ?? ''} ${sub.replace(/^(Unlocked|Attempt \d+) · /, '') /* the line's prefix is not part of the name */}` : ''}. Open the visa section`} onClick={(e) => { e.stopPropagation(); onOpen?.(); }}>
       <VisaStatusPill status={status} small />
       {sub ? <span className="text-[11px] leading-4 text-grey-600">{sub}</span> : null}
     </button>

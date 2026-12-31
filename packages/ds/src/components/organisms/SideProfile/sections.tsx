@@ -62,7 +62,7 @@ export function SideProfileNotes({ next, notes, openTasks, tab: tab0 = 'fu', onD
     const ed = form.current?.querySelector<HTMLElement>('.ne-ed');
     const t = (ed?.innerText ?? '').trim();
     if (!t) ed?.focus();
-    if (onSave?.({ t, date: form.current?.querySelector<HTMLInputElement>('input[type="date"]')?.value ?? '', channel })) { setChannel(''); setTab('last'); }
+    if (onSave?.({ t, date: form.current?.querySelector<HTMLInputElement>('input[data-dt="date"], input[type="date"]') /* the unified date field turns the input into a text one; its value stays ISO */?.value ?? '', channel })) { setChannel(''); setTab('last'); }
   };
   return (
     <div data-v1="" style={{ display: 'contents' }}>

@@ -5,6 +5,7 @@ import { CloseSquare, CloseCircle, ArrowDown2, ArrowRight2, ArrowLeft, TickCircl
 import * as Flags from 'country-flag-icons/react/3x2'
 import { ICal, IClock } from './icons'
 import { COUNTRIES } from './countries'
+import { PickInput } from './picker'
 
 export const cx = clsx
 export const useDesktop = () => {
@@ -48,10 +49,10 @@ const box = (e?: any, d?: boolean) => cx('flex h-12 w-full items-center gap-2.5 
 let uid = 0
 const useUid = () => useRef('f' + ++uid).current
 export function Input({ label, icon = undefined as any, error, required, right, hint, className, ...p }: any) {
-  const id = useUid(); if (!icon && p.type === 'date') icon = <ICal size={20} />; if (!icon && p.type === 'time') icon = <IClock size={20} />
+  const id = useUid(), field = useRef<HTMLDivElement>(null), pick = p.type === 'date' || p.type === 'time', T: any = pick ? PickInput : 'input', more = pick ? { kind: p.type, box: field } : {}; if (!icon && p.type === 'date') icon = <ICal size={20} />; if (!icon && p.type === 'time') icon = <IClock size={20} />
   return <div className={className}>{label && <Label htmlFor={id} required={required} hint={hint}>{label}</Label>}
-    <div className={cx(box(error), 'relative')}>{icon && <span className="text-neutral-60">{icon}</span>}
-      <input id={id} aria-invalid={!!error} {...p} className="h-full min-w-0 flex-1 bg-transparent text-sm text-neutral-80 outline-none placeholder:text-neutral-60 disabled:cursor-not-allowed" />{right}</div><Err>{error}</Err></div>
+    <div ref={field} className={cx(box(error), 'relative')}>{icon && <span className="text-neutral-60">{icon}</span>}
+      <T id={id} aria-invalid={!!error} {...p} {...more} className="h-full min-w-0 flex-1 bg-transparent text-sm text-neutral-80 outline-none placeholder:text-neutral-60 disabled:cursor-not-allowed" />{right}</div><Err>{error}</Err></div>
 }
 export function Password(p: any) {
   const [s, set] = useState(false)
@@ -156,10 +157,11 @@ export function Drawer({ open, onClose, title, children, footer }: { open: boole
       <div className="min-h-0 flex-1 overflow-y-auto p-4">{children}</div>
       {footer && <div className="flex shrink-0 gap-4 bg-white p-4 pb-[max(16px,env(safe-area-inset-bottom))] shadow-up [&>*]:flex-1">{footer}</div>}</div></div>, document.body)
 }
-export function Dialog({ open, onClose, children, label, wide }: any) {
-  const ref = useOverlay(open, onClose)
+/** `locked`: a click outside or Esc does not close it; only its own buttons do. */
+export function Dialog({ open, onClose, children, label, wide, locked }: any) {
+  const ref = useOverlay(open, locked ? () => { } : onClose)
   if (!open) return null
-  return createPortal(<div className="fixed inset-0 z-[60]"><div className="absolute inset-0 animate-fade bg-black/60" onClick={onClose} /><div ref={ref} data-overlay tabIndex={-1} role="dialog" aria-modal="true" aria-label={label} className={cx('absolute left-1/2 top-1/2 max-h-[90dvh] w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 animate-pop overflow-y-auto rounded-2xl bg-white p-6 outline-none', wide ? 'max-w-[520px]' : 'max-w-[416px]')}>{children}</div></div>, document.body)
+  return createPortal(<div className="fixed inset-0 z-[60]"><div className="absolute inset-0 animate-fade bg-black/60" onClick={locked ? undefined : onClose} onMouseDown={locked ? e => e.preventDefault() : undefined} /><div ref={ref} data-overlay tabIndex={-1} role="dialog" aria-modal="true" aria-label={label} className={cx('absolute left-1/2 top-1/2 max-h-[90dvh] w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 animate-pop overflow-y-auto rounded-2xl bg-white p-6 outline-none', wide ? 'max-w-[520px]' : 'max-w-[416px]')}>{children}</div></div>, document.body)
 }
 export function Confirm({ open, onClose, title, text, ok = 'Confirm', cancel = 'Cancel', danger, onOk, icon, children, disabled }: any) {
   return <Dialog open={open} onClose={onClose} label={title}><div className="flex flex-col items-center gap-2 text-center">{icon || <span className={cx('mb-2 flex size-20 items-center justify-center rounded-full', danger ? 'bg-error-10 text-error' : 'bg-primary-10 text-primary')}>{danger ? <Trash size={40} variant="Bulk" /> : <InfoCircle size={40} variant="Bulk" />}</span>}<h3 className="text-xl font-medium text-neutral-80">{title}</h3><p className="text-sm text-neutral-60">{text}</p></div>{children}<div className="mt-6 flex gap-3 [&>*]:flex-1">{cancel && <Btn v="ghost" onClick={onClose}>{cancel}</Btn>}<Btn v={danger ? 'dangerSolid' : 'primary'} disabled={disabled} onClick={onOk}>{ok}</Btn></div></Dialog>

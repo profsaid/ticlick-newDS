@@ -28,7 +28,8 @@ export function Shell() {
     </aside>
     <div className={cx('relative min-w-0 flex-1', key === 'home' && loc.search.includes('tab=placement') ? 'pb-40 lg:pb-0' : 'pb-24 lg:pb-0')}>
       <img src="/img/sky.webp" alt="" className={cx('pointer-events-none absolute inset-x-0 top-0 -z-10 h-[274px] w-full object-cover object-top lg:block lg:h-[352px]', (!sky || loc.search.includes('placementId')) && 'hidden', key === 'programs' && loc.pathname.split('/')[3] && 'max-lg:hidden', key === 'invoices' && loc.pathname.split('/')[3] && 'lg:hidden')} />
-      <header className="hidden h-20 items-center gap-3 border-b border-neutral-20 px-6 lg:flex">
+      <header className="sticky top-0 z-30 hidden h-20 items-center gap-3 border-b border-neutral-20 bg-white px-6 lg:flex">
+        <span aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"><img src="/img/sky.webp" alt="" className={cx('h-[352px] w-full max-w-none object-cover object-top', key === 'invoices' && loc.pathname.split('/')[3] && 'hidden')} /></span>
         <button aria-label="Toggle Sidebar" onClick={() => sm(!mini)} className="mr-1 text-neutral-60"><SidebarLeft size={24} className={cx('transition-transform', mini && 'rotate-180')} /></button>
         <div className="flex-1"><p className="text-base font-semibold text-black">Hey {db.user.first} 👋</p><p className="text-sm font-medium text-neutral-60">Let’s keep moving forward.</p></div>
         <IconBtn size={48} aria-label="My tasks" className="!rounded-2xl !bg-white/40" onClick={() => go('home#tasks')}><TaskSquare size={24} /></IconBtn>

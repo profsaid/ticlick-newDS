@@ -12,6 +12,7 @@ import { VisaTab, VisaCard } from './visa'
 import { FlightTab } from './flight'
 import { ApptActions, ApptCard } from './appointments'
 import { InvoiceRow } from './payments'
+import { DatesDialog } from './dates'
 
 const fmt = (d?: string) => d ? dayjs(d).format('DD MMM YYYY') : '--/--/----'
 export const useTab = () => { const [q, sq] = useSearchParams(); return { tab: q.get('tab') || 'summary', q, go: (t: string, extra: any = {}) => { sq({ ...(t === 'summary' ? {} : { tab: t }), ...extra }); window.scrollTo({ top: 0 }) } } }
@@ -52,14 +53,6 @@ export function Banner({ sub }: { sub: Sub }) {
   </>
 }
 const HelloName = () => <>{useDB().db.user.first}</>
-function DatesDialog({ open, onClose }: any) {
-  const { sub, upd } = useSub(), p = prog(sub.program), [a, sa] = useState(''), [b, sb] = useState(''), [t, st] = useState(false), toast = useToast()
-  useEffect(() => { if (open) { sa(sub.dates.start || ''); sb(sub.dates.end || ''); st(false) } }, [open])
-  const out = (d: string) => (p.start && d < p.start) || (p.end && d > p.end)
-  const e1 = !a ? 'Start date is required' : out(a) ? 'Start date must be within the program dates' : '', e2 = !b ? 'End date is required' : b < a ? 'End date must be on or after start date' : out(b) ? 'End date must be within the program dates' : ''
-  return <Drawer open={open} onClose={onClose} title="Program’s Actual Start & End Date" footer={<><Btn onClick={() => { st(true); if (e1 || e2) return; upd(s => { s.dates = { start: a, end: b, status: 'Pending' } }); toast('Program dates saved successfully'); onClose() }}>Confirm</Btn><Btn v="outline" onClick={onClose}>Cancel</Btn></>}>
-    <div className="space-y-4">{p.start && <p className="rounded-xl bg-primary-10 p-3 text-sm text-primary">Program dates: {fmt(p.start)} to {fmt(p.end)}</p>}<Input label="Start Day" type="date" min={p.start} max={p.end} value={a} onChange={(e: any) => sa(e.target.value)} error={t && e1} /><Input label="End Day" type="date" min={a || p.start} max={p.end} value={b} onChange={(e: any) => sb(e.target.value)} error={t && e2} /><p className="flex items-center gap-2 text-sm text-neutral-60"><InfoCircle size={18} />You can request to change them again later</p></div></Drawer>
-}
 
 /* ---------- Tasks ---------- */
 export function useTasks() {
@@ -82,7 +75,7 @@ const TaskCard = ({ t }: any) => <article className="flex flex-col gap-2 rounded
   {t.appt ? <><div className="space-y-2 rounded-xl border border-neutral-20 p-3"><p className="text-lg font-medium text-black">{t.appt.name}</p><p className="flex items-center gap-1 font-medium text-neutral-60"><Clock size={20} />{dayjs(t.appt.start).format('DD MMM, hh:mm A')}</p><p className="flex items-center gap-1 font-medium text-neutral-60">{t.appt.online ? <Video size={20} /> : <Location size={20} />}{t.appt.platform || t.appt.location}</p></div><ApptActions a={t.appt} split /></> : <Btn v="orange" size="md" className="w-full" onClick={t.on}>{t.label}</Btn>}</article>
 function TasksPanel() {
   const t = useTasks(), { db } = useDB()
-  return <aside id="tasks" className="sticky top-6 hidden h-[min(584px,calc(100dvh-48px))] w-[352px] shrink-0 flex-col overflow-hidden rounded-2xl lg:flex" style={{ background: t.length ? '#FD8100' : '#00B637' }}><div className="px-4 py-3 text-white"><p className="text-base font-semibold uppercase">{t.length ? 'Need Your Attention!' : 'To-do'}</p><p className="text-sm font-medium">Quick Access To All Your Tasks</p></div>
+  return <aside id="tasks" className="sticky top-[104px] hidden h-[min(584px,calc(100dvh-128px))] w-[352px] shrink-0 flex-col overflow-hidden rounded-2xl lg:flex" style={{ background: t.length ? '#FD8100' : '#00B637' }}><div className="px-4 py-3 text-white"><p className="text-base font-semibold uppercase">{t.length ? 'Need Your Attention!' : 'To-do'}</p><p className="text-sm font-medium">Quick Access To All Your Tasks</p></div>
     <div className={cx('min-h-0 flex-1 rounded-2xl border bg-neutral-3', t.length ? 'space-y-3 overflow-y-auto border-secondary p-[15px]' : 'relative border-success')}>{t.length ? t.map(x => <TaskCard key={x.k} t={x} />) : <Caught name={db.user.first} />}</div></aside>
 }
 const Caught = ({ name }: any) => <div className="flex h-full flex-col justify-between overflow-hidden rounded-2xl"><img src="/img/confetti.webp" alt="" className="w-full" /><p className="px-4 text-center text-xl font-semibold leading-9 text-neutral-80">Perfect, {name} 👏<br />You’re all caught up!</p><img src="/img/relax.webp" alt="" className="mx-auto w-[320px] max-w-full" /></div>
@@ -117,7 +110,7 @@ export function Timeline({ title = true }: any) {
     <ol className="min-w-0 flex-1">{STAGES.map((s, i) => { const cur = i === sel, past = i < sub.stage, now = i === sub.stage; const c = past ? 'success' : now ? 'primary' : 'neutral'; return <li key={s.t} className={cx('flex gap-3 rounded-2xl border px-[11px]', cur ? 'min-h-20 border-primary' : 'min-h-[72px] border-transparent')}>
       <span aria-hidden className="flex w-10 shrink-0 flex-col items-center"><i className={cx('w-px flex-1 border-l border-dashed', i === 0 && 'invisible', past ? 'border-success' : now ? 'border-primary' : 'border-neutral-20')} /><span className={cx('flex size-10 items-center justify-center rounded-full', { success: 'bg-success-10', primary: 'bg-primary-10', neutral: 'bg-neutral-5' }[c])}>{past ? <TickCircle size={24} variant="Bulk" className="text-success" /> : <i className={cx('size-5 rounded-full border', now ? 'border-primary-30 bg-primary-50' : 'border-neutral-20 bg-neutral-30')} />}</span><i className={cx('w-px flex-1 border-l border-dashed', i === STAGES.length - 1 && 'invisible', past ? 'border-success' : 'border-neutral-20')} /></span>
       <span className="flex min-w-0 flex-1 flex-col justify-center"><button onClick={() => ss(i)} aria-pressed={cur} className={cx('w-full py-1 text-left text-lg font-medium', cur || past ? 'text-neutral-80' : 'text-neutral-60')}>{s.t}</button>{cur && <span className="-mt-0.5 hidden gap-3 pb-1 text-sm text-neutral-60 lg:flex"><button onClick={() => sh('read')} className="flex items-center gap-1"><InfoCircle size={24} className="text-primary" />Read how it works</button><button onClick={() => sh('video')} className="flex items-center gap-1"><PlayCircle size={24} className="text-primary" />Video how it works</button></span>}{cur && <span className="-mt-0.5 flex pb-1 text-sm lg:hidden"><button onClick={() => sm(true)} className={cx('flex items-center gap-1', title ? 'text-primary' : 'text-neutral-60')}><InfoCircle size={24} className="text-primary" />{title ? 'Click to know more' : 'How it works'}</button></span>}</span></li> })}</ol>
-    <div className={cx('shrink-0 lg:block lg:sticky lg:top-6 lg:w-[277px]', title && 'hidden')}>{panel}</div></div>
+    <div className={cx('shrink-0 lg:block lg:sticky lg:top-[104px] lg:w-[277px]', title && 'hidden')}>{panel}</div></div>
     <Drawer open={more} onClose={() => sm(false)} title={stg.t}>{panel}<div className="mt-4 flex gap-2 [&>*]:flex-1"><Btn v="pale" className="!gap-1 whitespace-nowrap !px-1" onClick={() => { sm(false); sh('read') }}><InfoCircle size={20} />Read how it works</Btn><Btn v="pale" className="!gap-1 whitespace-nowrap !px-1" onClick={() => { sm(false); sh('video') }}><PlayCircle size={20} />Video how it works</Btn></div></Drawer>
     <Drawer open={!!how} onClose={() => sh('')} title={how === 'video' ? 'Video how it works' : 'Read how it works'} footer={<Btn v="pale" onClick={() => sh('')}>Got it</Btn>}>{how === 'video' && <div className="mb-4 flex aspect-video items-center justify-center rounded-xl bg-neutral-90 text-white"><div className="text-center"><PlayCircle size={56} variant="Bulk" className="mx-auto" /><p className="mt-2 text-sm">The agency’s video for this stage plays here</p></div></div>}<h3 className="text-lg font-medium text-black">{stg.t}</h3><p className="mt-1 text-sm text-neutral-60">To finish this stage, complete the steps below. Your agency moves you to the next stage after reviewing them.</p><ol className="mt-3 list-decimal space-y-2 pl-5 text-sm">{stg.rules.map(r => <li key={r}>{r}</li>)}</ol></Drawer></section>
 }

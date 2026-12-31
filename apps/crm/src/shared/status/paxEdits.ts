@@ -43,3 +43,5 @@ export const EMPLOYEES = ['Mohamed Saeed', 'Ahmad Al-Mashaikh', 'Saad Mohamed', 
 
 /** The edits of one participant, outside React. */
 export const paxEditNow = (program: string, id: string): PaxEdit | undefined => edits.get(key(program, id));
+/** The edits of a participant of any program (ids are unique across programs). */
+export const paxEditById = (id: string): PaxEdit | undefined => { for (const [k, e] of edits) if (k.endsWith(`|${id}`)) return e; return undefined; };

@@ -34,6 +34,9 @@ import { cellText, isoOfText } from '@crm/shared/table/cells';
 import { CONTROLS } from '@crm/shared/table/controls';
 import { usePlEdits, withPlacements, openAssign, type PlView } from '@crm/shared/placements/status';
 import { PlacementMore } from '@crm/shared/placements/PlacementMore';
+import { fixtureModel, useBulk, useEveryProgram } from '@crm/shared/table/useBulkActions';
+import { useRecEdits } from '@crm/shared/table/fc';
+import { removedScope } from '@crm/shared/table/cells';
 
 /** The prototype's `EX_STG`: the stage tabs of a Cultural Exchange program. */
 const STAGES = ['Profile', 'Ticket', 'Interview', 'Visa', 'Travel'];
@@ -143,6 +146,15 @@ function withStageSteps(views: Record<string, TableFixture>, raw: TrackerFile, s
     }) } as TableFixture];
   }));
 }
+/** Every participant of the program with the columns of the tab shown, whatever stage or status each is under (the bulk bar and its export). */
+function everyone(views: Record<string, TableFixture>, cols: TableFixture['cols'], base: TableFixture): TableFixture {
+  const rows = new Map<string, TableFixture['rows'][number]>();
+  for (const fx of [base, ...Object.values(views)]) {
+    const from = fx.cols.map((c) => c.label);
+    for (const r of fx.rows) if (!rows.has(r.id)) rows.set(r.id, fx === base ? r : { ...r, cells: cols.map((c) => r.cells[from.indexOf(c.label)] ?? { k: 'dash', t: '–' }) });
+  }
+  return { ...base, cols, rows: [...rows.values()] };
+}
 const txt = (c: Cell | undefined) => String(c?.name ?? c?.t ?? c?.v ?? '').toLowerCase();
 
 /** The prototype's search on the Tracker (`paxRows`): name, code, email and phone. */
@@ -182,6 +194,8 @@ const Page = ({ view: asked }: { view: TrackerView }) => {
   const { version: ledgerVersion } = useLedger(false);
   const plEdits = usePlEdits(program);
   const data = useMemo(() => (raw ? { ...raw, views: Object.fromEntries(Object.entries(withStageSteps(withEdits(withChanges(raw.views, changes), edited), raw, stage)).map(([v, fx]) => [v, withSaved(withPlacements(withLedger(withVisa(fx, visas)), plEdits) as TableFixture, edited)])) as Record<string, TableFixture> } : undefined), [raw, changes, edited, visas, ledgerVersion, plEdits, stage]);
+  const removedRows = useRecEdits(removedScope());
+  const every = useEveryProgram('ceTrack', programs, counts);
   const [plMore, setPlMore] = useState<{ anchor: HTMLElement; ids: string[]; clear: () => void } | null>(null) /* bulk More → Assign placements (prototype `paxMore`) */;
   const key = view === 'Active' ? stage : view === 'Exited' && pend ? 'Pending' : status;
   const [archSel, setArchSel] = useState<string[]>([]);
@@ -194,6 +208,11 @@ const Page = ({ view: asked }: { view: TrackerView }) => {
     return rs.filter((r) => (archSel.includes('Archived') && !!r.arch) || (archSel.includes('Not archived') && !r.arch)).length;
   };
   const fixture = useMemo(() => (shownViews?.[key] ? matching(shownViews[key], query) : undefined), [shownViews, key, query]);
+  const bulk = useBulk({
+    model: data?.views[key] ? fixtureModel('ceTrack', everyone(data.views, data.views[key].cols, data.views[key]), removedRows, program, every) : null,
+    view: viewIds,
+    onMore: (ids, clear) => setPlMore({ anchor: [...document.querySelectorAll<HTMLElement>('#bulkbar button[aria-label="More"]')].pop()!, ids, clear }),
+  });
   /** On the board the Filter panel offers the values of every stage (Stages included), as the prototype does; on the table, those of the tab shown. */
   const boardFx = useMemo(() => (data?.views.Profile ? { ...data.views.Profile, rows: STAGES.flatMap((st) => data.views[st]?.rows ?? []) } : undefined), [data]);
   const ctl = useTableControls(layout === 'kanban' ? boardFx : data?.views[key], CONTROLS.tracker);
@@ -225,7 +244,7 @@ const Page = ({ view: asked }: { view: TrackerView }) => {
     const q = query.trim().toLowerCase();
     const all = ((board.data as unknown as KanbanFile | undefined)?.cards ?? []).filter((c) => (!q || `${c.name} ${c.code} ${c.email}`.toLowerCase().includes(q)) && (changes[c.id] ? changes[c.id].status === 'Active' && trackerView(changes[c.id]) === changes[c.id].stage : !!c.act) /* the board lists Active participants: Completed, Exited, archived and deleted leave it, and come back when a change makes them Active again */ && passes(c));
     return STAGES.map((st) => {
-      let cs = all.map((c) => (moved[c.code] ? { ...c, stage: moved[c.code], done: c.steps[STAGES.indexOf(moved[c.code])] } : c)).filter((c) => c.stage === st);
+      let cs = all.map((c) => { const to = changes[c.id]?.stage; return to && to !== c.stage && STAGES.includes(to as never) ? { ...c, stage: to, done: c.steps[STAGES.indexOf(to as never)] } : c; }).map((c) => (moved[c.code] ? { ...c, stage: moved[c.code], done: c.steps[STAGES.indexOf(moved[c.code])] } : c)).filter((c) => c.stage === st);
       const by = sort[st];
       if (by) cs = [...cs].sort(by === 'name' ? (a, b) => a.name.localeCompare(b.name) : by === 'progress' ? (a, b) => b.done / STEPS[st].length - a.done / STEPS[st].length : (a, b) => (Date.parse(a.reached) < Date.parse(b.reached) ? 1 : -1));
       return { stage: st, minimised: hidden.includes(st), width: width[st], pageSize: shown[st] ?? PAGE,
@@ -275,11 +294,12 @@ const Page = ({ view: asked }: { view: TrackerView }) => {
             onColumnAction={onColumn} onMoveCard={onMoveCard} onResizeColumn={(st, w) => setWidth((m) => { const n = { ...m }; if (w) n[st] = w; else delete n[st]; return n; })} onAssignCard={(_st, code, anchor) => { const c = (board.data as unknown as KanbanFile | undefined)?.cards.find((x) => x.code === code); if (c) setPick({ id: c.id, name: c.name, anchor }); }} onOpenCard={(_st, code) => { const c = (board.data as unknown as KanbanFile | undefined)?.cards.find((x) => x.code === code); if (c) setOpen(c.id); }} onExpand={(st) => setHidden((h) => h.filter((x) => x !== st))}
             onShowMore={(st) => setShown((m) => ({ ...m, [st]: (m[st] ?? PAGE) + PAGE }))} />
           : file.isError ? <LoadError what="this table" table onRetry={() => void file.refetch()} />
-          : fixture ? <RowOpsContext.Provider value={rowOps}><FixturePageTable openRowId={open} settingsKey="page:tracker" key={key} bulkTable="ceTrack" onBulkAction={(a: string, ids: (string | number)[], clear: () => void) => { if (a === 'more') setPlMore({ anchor: [...document.querySelectorAll<HTMLElement>('#bulkbar button[aria-label="More"]')].pop()!, ids: ids.map(String), clear }); }} onRowClick={(r: { id: string }) => { setVisaAsk(0); setPayAsk(0); setOpen(r.id); }} onViewRows={(rs: { id: string }[]) => setViewIds(rs.map((r) => String(r.id)))} fixture={fixture} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} /></RowOpsContext.Provider>
+          : fixture ? <RowOpsContext.Provider value={rowOps}><FixturePageTable openRowId={open} settingsKey="page:tracker" key={key} bulkTable="ceTrack" onBulkAction={bulk.onBulkAction} onRowClick={(r: { id: string }) => { setVisaAsk(0); setPayAsk(0); setOpen(r.id); }} onViewRows={(rs: { id: string }[]) => setViewIds(rs.map((r) => String(r.id)))} fixture={fixture} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} /></RowOpsContext.Provider>
           : <DataTable variant="page" loading columns={LOADING_COLUMNS} rows={[]} />}
       </PaxCard>
       {ctl.overlays}
       {open ? <ParticipantPeek program={program} id={open} ids={layout === 'kanban' ? (board.data as unknown as KanbanFile | undefined)?.cards.map((c) => c.id) ?? [] : viewIds ?? fixture?.rows.map((r) => String(r.id)) ?? []} onChange={(i) => { setVisaAsk(0); setPayAsk(0); setOpen(i); }} onClose={() => { setVisaAsk(0); setPayAsk(0); setOpen(null); }} focusVisa={visaAsk} focusPayments={payAsk} focusPlacements={plAsk} /> : null}
+      {bulk.overlay}
       {plMore ? <PlacementMore anchor={plMore.anchor} onClose={() => setPlMore(null)} onPick={() => { const byId = new Map((fixture?.rows ?? []).map((r) => [String(r.id), r])); openAssign(program, plMore.ids.flatMap((id) => { const r = byId.get(id); const pv = r?.cells.find((c) => c.k === 'pl')?.pv as PlView | undefined; return r && pv ? [{ id, name: String((r.cells[0] as Cell).name ?? (r.cells[0] as Cell).a ?? ''), pv }] : []; }), plMore.clear); }} /> : null}
       {pick ? <PickerPopover anchor={pick.anchor} search="Search employees…" onClose={() => setPick(null)}
         items={EMPLOYEES.map((o) => ({ value: o, content: <><Avatar name={o} size={22} /><span className="flex-1 truncate">{o}</span>{cur(pick.id) === o ? <Icon name="v:tickCircle" size={16} color="var(--c-primary-1000)" /> : null}</> }))}

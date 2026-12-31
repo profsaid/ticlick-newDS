@@ -27,6 +27,8 @@ export function editRec(scope: string, id: string, key: string, value: unknown) 
   store.set(scope, s); emit();
   return () => { const t = { ...(store.get(scope) ?? {}) }; const r = { ...t[id] }; if (had) r[key] = prev; else delete r[key]; t[id] = r; store.set(scope, t); emit(); };
 }
+/** The edits of a scope, outside React. */
+export const recEditsNow = (scope: string): Edits => store.get(scope) ?? {};
 /** The edits of a scope: `{ [recordId]: { [field]: value } }`. */
 export function useRecEdits(scope: string): Edits {
   useSyncExternalStore(subscribe, () => ver);

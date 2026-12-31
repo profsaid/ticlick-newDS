@@ -18,6 +18,7 @@ import { LeadPeek } from '@crm/shared/profile/LeadPeek';
 import { useRecordControls, matchExtras } from '@crm/shared/table/useRecordControls';
 import { FOLLOWUPS_CONTROLS } from '@crm/shared/table/controls';
 import { isoOfText } from '@crm/shared/table/cells';
+import { useRecordBulk } from '@crm/shared/table/useBulkActions';
 import { useColumnSettings } from '@crm/shared/table/useColumnSettings';
 import { LiveNotesCell } from '@crm/shared/table/notes';
 import { DeletedToast, useRowOps, wireFc, STAFF, LEAD_ST, RANKS, PROGS, LABEL_NAMES, type FcSpec } from '@crm/shared/table/fc';
@@ -86,6 +87,18 @@ function columnsFor(tab: Tab, act?: (r: FollowFull) => ReactNode): DataTableColu
   return [...wired.filter((c) => c.key !== 'fst').slice(0, at - 1), ...extra, ...wired.slice(at)];
 }
 
+/** A follow-up's cell as the prototype's CSV export writes it (`cellText`). */
+function exportText(key: string, r: FollowFull): string {
+  switch (key) {
+    case 'fdate': return r.fdate ? isoOf(String(r.fdate)) : '';
+    case 'created': return r.created ? isoOf(String(r.created)) : '';
+    case 'ln': return r.ln ? `${r.ln} note${r.ln > 1 ? 's' : ''}` : '';
+    case 'mn': return Number((r as unknown as { mn?: number }).mn ?? 0) ? 'Asked about the visa interview dates.' : '';
+    case 'lbl': return r.labels.join(', ');
+    default: return String((r as unknown as Record<string, unknown>)[key] ?? '');
+  }
+}
+
 const Page = ({ first = 'Unresolved' }: { first?: Tab }) => {
   const [tab, setTabRaw] = useState<Tab>(first);
   const [query, setQueryRaw] = useState('');
@@ -130,6 +143,7 @@ const Page = ({ first = 'Unresolved' }: { first?: Tab }) => {
   const fx = ctl.tableProps.filters;
   const selectX = useCallback((rs: FollowFull[]) => matchExtras(select(rs), FOLLOWUPS_CONTROLS, fx), [select, fx]) /* Filter panel fields with no column */;
   const shown = rows.length ? n : { Unresolved: 700, Resolved: 100 };
+  const bulk = useRecordBulk<FollowFull>({ name: 'follow', resource: 'followups', columns: columns.filter((c) => !c.hidden && c.key !== 'act').map((c) => ({ key: c.key, label: String(c.label) })), text: exportText, view: peekIds });
   return (
     <ListPage
       route="leads/follow-ups"
@@ -152,7 +166,8 @@ const Page = ({ first = 'Unresolved' }: { first?: Tab }) => {
     >
       <Card className="mt-4 overflow-hidden">
         <TableToolbar variant="leads" showAdd={false} onSettings={cs.onSettings} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} {...ctl.toolbar} />
-        <ResourceDataTable<FollowFull> key={tab} resource="followups" select={selectX} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} onRowClick={(r) => setPeek(String(r.id))} onViewRows={(rs) => setViewIds(rs.map((r) => String(r.id)))} openRowId={peek ?? undefined} sort={sort} onSortChange={setSort} variant="page" columns={columns} {...ctl.tableProps} />
+        <ResourceDataTable<FollowFull> key={tab} resource="followups" onBulkAction={bulk.onBulkAction} select={selectX} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} onRowClick={(r) => setPeek(String(r.id))} onViewRows={(rs) => setViewIds(rs.map((r) => String(r.id)))} openRowId={peek ?? undefined} sort={sort} onSortChange={setSort} variant="page" columns={columns} {...ctl.tableProps} />
+        {bulk.overlay}
         {ctl.overlays}
         {cs.drawer}
         {gone ? <DeletedToast name={gone.name} onUndo={() => { gone.undo(); setGone(null); }} onClose={() => setGone(null)} /> : null}

@@ -18,6 +18,7 @@ import { useColumnSettings } from '@crm/shared/table/useColumnSettings';
 import { LeadActionsCell, LeadEnrollCell, LeadScreenCell } from '../leadCells';
 import { LiveNotesCell } from '@crm/shared/table/notes';
 import { withFlag } from '@crm/shared/table/cells';
+import { useRecordBulk } from '@crm/shared/table/useBulkActions';
 import { wireFc, STAFF, PARTNERS, UNIS, LEAD_ST, RANKS, ENG, PROGS, LABEL_NAMES, type FcSpec } from '@crm/shared/table/fc';
 
 
@@ -62,6 +63,25 @@ const COLUMNS = wireFc('leads', BASE_COLUMNS, LEAD_FC, 'leads').map((c) => (
   : c.key === 'enr' ? { ...c, render: (r: LeadRow) => <LeadEnrollCell r={r} /> }
   : c.key === 'act' ? { ...c, render: (r: LeadRow) => <LeadActionsCell r={r} /> } : c));
 
+/** A lead's cell as the prototype's CSV export writes it (`cellText`). */
+const notes = (n: number) => (n ? `${n} note${n > 1 ? 's' : ''}` : '');
+function exportText(key: string, r: LeadRow): string {
+  switch (key) {
+    case 'name': return r.name;
+    case 'phone': return r.f.phone[1] ? withFlag(r.f.phone.join(' ')) : '';
+    case 'wa': return r.f.wa?.[1] ? withFlag(r.f.wa.join(' ')) : '';
+    case 'gender': case 'eng': case 'uni': case 'age': case 'screen': return r.f[key] ?? '';
+    case 'mn': return notes(r.mn);
+    case 'ln': return r.lnLatest?.on ?? '';
+    case 'partner': return r.f.partner ? `${r.f.partner.split(' ').map((x) => x[0]).slice(0, 2).join('')} ${r.f.partner}` : '';
+    case 'prog': return r.prog.join(', ');
+    case 'lbl': return r.labels.join(', ');
+    case 'penr': return r.progs.join(', ');
+    case 'est': return r.progs.length ? 'Enrolled' : 'Not Enrolled';
+    default: return String((r as unknown as Record<string, unknown>)[key] ?? '');
+  }
+}
+
 const LeadsTabs = ({ route = 'leads' }: { route?: string }) => <Tabs value={route} onChange={(v) => { window.location.hash = `#${v}`; }} tabs={[{ label: 'Leads', value: 'leads', count: '1385' }, { label: 'Follow-ups', value: 'leads/follow-ups', count: 800 }]} />;
 
 const Page = ({ collapsed = false, stats = false }: { collapsed?: boolean; stats?: boolean }) => {
@@ -79,11 +99,16 @@ const Page = ({ collapsed = false, stats = false }: { collapsed?: boolean; stats
   const peekIds = useMemo(() => viewIds ?? select(active).map((r) => String(r.id)), [viewIds, select, active]);
   const cs = useColumnSettings<LeadRow>('leads', COLUMNS);
   const ctl = useRecordControls<LeadRow>(active, cs.columns, LEADS_CONTROLS, { filters: t.filters, onFiltersChange: t.onFiltersChange });
+  const chosen = useMemo(() => { const set = new Set(t.selection.map(String)); return ((all.data ?? []) as unknown as LeadRow[]).filter((r) => set.has(String(r.id))); }, [all.data, t.selection]);
+  const allArchived = !!chosen.length && chosen.every((r) => r.archived);
+  const bulk = useRecordBulk<LeadRow>({ name: 'leads', resource: 'leads', columns: cs.columns.filter((c) => !c.hidden && c.key !== 'act' && c.key !== 'enr').map((c) => ({ key: c.key, label: String(c.label) })), text: exportText,
+    view: peekIds, allArchived, status: (r, v) => ({ ...r, status: v }), archive: (r, on) => ({ ...r, archived: on }) });
   return (
     <ListPage route="leads" menuCollapsed={collapsed} dashboardToggle statsOpen={open} onToggleStats={() => setOpen(!open)} tabs={<LeadsTabs />}>
       <Card className="mt-6 overflow-hidden">
         <TableToolbar variant="leads" addLabel="Add Leads" onAdd={() => toast('Add Leads — not part of this flow')} {...ctl.toolbar} onSettings={cs.onSettings} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} />
-        <ResourceDataTable<LeadRow> resource="leads" select={select} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} onRowClick={(r) => setPeek(String(r.id))} onViewRows={(rows) => setViewIds(rows.map((r) => String(r.id)))} openRowId={peek ?? undefined} variant="page" columns={cs.columns} selection={t.selection} onSelectionChange={t.onSelectionChange} {...ctl.tableProps} />
+        <ResourceDataTable<LeadRow> resource="leads" bulkTable="leads" bulkAllArchived={allArchived} onBulkAction={bulk.onBulkAction} select={select} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} onRowClick={(r) => setPeek(String(r.id))} onViewRows={(rows) => setViewIds(rows.map((r) => String(r.id)))} openRowId={peek ?? undefined} variant="page" columns={cs.columns} selection={t.selection} onSelectionChange={t.onSelectionChange} {...ctl.tableProps} />
+        {bulk.overlay}
         {ctl.overlays}
         {cs.drawer}
         {peek ? <LeadPeek id={peek} ids={peekIds} onChange={setPeek} onClose={() => setPeek(null)} /> : null}

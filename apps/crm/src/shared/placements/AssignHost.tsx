@@ -86,7 +86,7 @@ function AssignDrawer({ req }: { req: AssignRequest }) {
                   selection={sel} onSelectionChange={(v: (string | number)[]) => setPicked(v.map(String))}
                   rowState={(r: FixtureTableRow) => { const b = blocked(r); return b ? { disabled: true, className: 'opacity-60', tip: b === 'rej' ? 'Rejected before — can’t be offered again' : 'Full — no open spots' } : undefined; }}
                   onRowClick={(r: FixtureTableRow) => { if (blocked(r)) return; const id = String(r.id); setPicked(sel.includes(id) ? sel.filter((x) => x !== id) : [...sel, id]); }}
-                  toolbar={<TableToolbar variant="leads" addLabel="" showAdd={false} query={query} onQueryChange={(x: string) => { setQuery(x); setPage(1); }} onClearSearch={() => setQuery('')} {...ctl.toolbar} onSettings={cs.onSettings} />}
+                  toolbar={<TableToolbar variant="leads" addLabel="" showAdd={false} query={query} onQueryChange={(x: string) => { setQuery(x); setPage(1); }} onClearSearch={() => setQuery('')} {...ctl.toolbar} groupable={false} onSettings={cs.onSettings} />}
                   {...ctl.tableProps} />}
           </div>
         </div>

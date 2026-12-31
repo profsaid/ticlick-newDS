@@ -136,6 +136,8 @@ export interface DataTableProps<R extends TableRow = TableRow> {
   bulkExtra?: (ids: RowId[], clear: () => void) => ReactNode;
   /** Which table the default bulk bar belongs to (picks its actions, e.g. Stage on the Tracker). */
   bulkTable?: BulkTable;
+  /** Every chosen row is archived: the default bar says Unarchive. */
+  bulkAllArchived?: boolean;
   /** A bulk bar button was pressed: the action, the chosen rows and a way to clear the choice. */
   onBulkAction?: (action: BulkAction, ids: RowId[], clear: () => void) => void;
   /** Pager under the table. `false` hides it. Default `true`. */
@@ -165,7 +167,7 @@ export function DataTable<R extends TableRow = TableRow>({
   sort: sortProp, onSortChange, filters: filtersProp, onFiltersChange, selection: selProp, onSelectionChange,
   groupBy: groupProp, onGroupByChange, collapsedGroups: colProp, onCollapsedGroupsChange, page: pageProp, onPageChange, pageSize: sizeProp, onPageSizeChange,
   openRowId: openProp, onOpenRowChange, columnWidths: wProp, onColumnWidthsChange, onRowClick, onViewRows, renderSubRows, loading = false, query = '', onClearSearch,
-  extraChips = [], rowFilter, onRemoveChip, onClearFilters, bulkBar, bulkExtra, bulkTable, onBulkAction, pager = true, today, onColumnFilterOpen,
+  extraChips = [], rowFilter, onRemoveChip, onClearFilters, bulkBar, bulkExtra, bulkTable, bulkAllArchived, onBulkAction, pager = true, today, onColumnFilterOpen,
 }: DataTableProps<R>) {
   const [sort, setSort] = useControl<TableSort>(sortProp, { key: null, dir: 1 }, onSortChange);
   const [filters, setFilters] = useControl<TableFilters>(filtersProp, {}, onFiltersChange);
@@ -543,7 +545,7 @@ export function DataTable<R extends TableRow = TableRow>({
       {loading || !pager ? null : (
         <Pager total={nTot} page={pg} pageSize={pageSize} onPageChange={setPage} onPageSizeChange={(s) => { setPageSize(s); setPage(1); }} />
       )}
-      {selection.length && bulkBar !== false ? (bulkBar ?? <BulkActionBar count={selection.length} table={bulkTable} extra={bulkExtra?.(selection, () => setSelection([]))} onClear={() => setSelection([])} onAction={onBulkAction ? (a) => onBulkAction(a, selection, () => setSelection([])) : undefined} />) : null}
+      {selection.length && bulkBar !== false ? (bulkBar ?? <BulkActionBar count={selection.length} table={bulkTable} allArchived={bulkAllArchived} extra={bulkExtra?.(selection, () => setSelection([]))} onClear={() => setSelection([])} onAction={onBulkAction ? (a) => onBulkAction(a, selection, () => setSelection([])) : undefined} />) : null}
       {popEl}
     </>
   );

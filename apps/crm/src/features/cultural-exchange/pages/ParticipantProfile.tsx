@@ -27,6 +27,7 @@ import { ProfileTags } from '@crm/shared/profile/ProfileTags';
 import { APPLICATION_STATUS_ITEMS, applicationStatusLabel, applicationStatusOfLabel, applicationStatusTip, type ApplicationStatus } from '@/components/molecules/ApplicationStatusCell';
 import { DropdownMenu } from '@/components/molecules/DropdownMenu';
 import { ChannelActions, AddLabel, Assignee, InfoGrid, Initials, NextFollowUp, ProgramWithStatus } from '@/components/templates/ProfilePage/parts';
+import { labelPills } from '@crm/shared/table/useBulkActions';
 import { useStatusFlow, type ProgramRecord } from '@crm/shared/status/useStatusFlow';
 import { LedgerPill } from '@/utils/ledgerPill';
 import { ceOn, refundState, useLedger } from '@crm/shared/ledger/store';
@@ -132,7 +133,7 @@ const Page = ({ initialTab = 'Application', record = PX0, live }: { initialTab?:
           name: <><span>{r.name}</span><span className="text-sm font-normal text-grey-600">{code}</span><button type="button" className="w-4 h-4 text-grey-600 hover:text-primary-1000" aria-label="Copy participant ID" onClick={() => { try { void navigator.clipboard.writeText(code); } catch { /* clipboard blocked */ } showToast('Participant ID copied'); }}><Icon name="vx:copy" size={16} /></button></>,
           sub: <ProgramWithStatus programOnly={live?.app} extra={rf && rf !== 'No refund' ? <LedgerPill status={rf} /> : undefined} program={progName ?? r.program} onProgram={() => setProgEl((document.activeElement as HTMLElement | null) ?? null)} status={r.status} exit={r.exit} archived={r.archived} withdrawalRequested={!!r.withdrawalRequest}
             open={!!menu && !menu.kebab} onClick={(e) => setMenu(menu ? null : { anchor: e.currentTarget, kebab: false })} />,
-          right: <ChannelActions skype onChannel={(c) => showToast(`${c} — not part of this flow`)} lead={<AddLabel onClick={() => showToast('Add label — not part of this flow')} />} moreOpen={!!menu?.kebab} onMore={(a) => setMenu(menu ? null : { anchor: a, kebab: true })} />,
+          right: <ChannelActions skype onChannel={(c) => showToast(`${c} — not part of this flow`)} lead={<AddLabel labels={live ? labelPills(live.id, edits?.labels) : []} onClick={() => showToast('Add label — not part of this flow')} />} moreOpen={!!menu?.kebab} onMore={(a) => setMenu(menu ? null : { anchor: a, kebab: true })} />,
           statusLabel: 'Current Stage', status: stageView ?? r.stage, stages, current: Math.max(0, stages.indexOf(stageView ?? r.stage)), onStage: (i) => setStageView(stages[i]), onStatusClick: () => { const el = document.activeElement as HTMLElement | null; if (el && el !== document.body) setStageMenu(el); },
           info: <InfoGrid items={[['v:user', 'Assigned to', assigned ? <Assignee key="a" name={assigned} /> : 'Unassigned'], ['v:building', 'Partner', partner || '—'], ['v:calendar', 'Next Follow Up', <NextFollowUp key="n" date={nfuText} onClick={() => { setNfuDraft(nfu); setNfuErr(false); setNfuOpen(true); }} />], ['v:calendar', 'Start & End Date', live ? (live.start && live.end ? `${live.start} : ${live.end}` : '—') : '01 Jun 2027 : 30 Sep 2027']]}
             last={<span className="pill !h-9 bg-secondary-100 text-secondary-1100 !text-sm shrink-0">Pending <Icon name="v:info" size={16} color="var(--c-secondary-1000)" /></span>} />,

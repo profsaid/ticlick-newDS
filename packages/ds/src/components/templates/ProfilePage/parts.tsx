@@ -36,8 +36,9 @@ export const ChannelActions = ({ skype, lead, end, onMore, moreOpen, onChannel }
     <button type="button" className="w-10 h-10 rounded-xl border border-primary-200 bg-white flex items-center justify-center hover:bg-primary-50" aria-haspopup="menu" aria-expanded={!!moreOpen} aria-label="More" onClick={(e) => onMore?.(e.currentTarget)}><Icon name="v:kebab" size={20} /></button>
   </>
 );
-export const AddLabel = ({ onClick }: { onClick?: () => void } = {}) => (
+export const AddLabel = ({ onClick, labels = [] }: { onClick?: () => void; /** The record's labels, before the + (pill classes per label). */ labels?: { label: string; cls: string }[] } = {}) => (
   <div className="h-10 flex items-center gap-1 p-1 rounded-xl border border-primary-200 bg-white">
+    {labels.map((l) => <span key={l.label} className={`h-8 px-3 rounded-lg ${l.cls} text-sm inline-flex items-center max-w-[140px]`}><span className="truncate" data-tip={l.label}>{l.label}</span></span>)}
     <button type="button" className="w-8 h-8 rounded-lg hover:bg-primary-50 inline-flex items-center justify-center text-grey-800" aria-label="Add label" onClick={onClick}><Icon name="v:plus" size={16} /></button>
   </div>
 );

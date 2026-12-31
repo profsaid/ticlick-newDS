@@ -22,6 +22,8 @@ const labelsOf = (id: string) => {
   }
   return s;
 };
+/** The labels of a record with their pill classes, for a profile header (prototype `pgProfile`). */
+export const labelPills = (id: string, edited?: string[]) => (edited ?? [...labelsOf(id)]).map((label) => ({ label, cls: LABELS.find((x) => x[0] === label)?.[1] ?? (label === 'Scholarship' ? 'bg-blue-100 text-blue-700' : 'bg-grey-100 text-grey-700') }));
 const csv = (v: string) => { const x = v.replace(/\s+/g, ' ').trim(); return /[",\n]/.test(x) ? `"${x.replace(/"/g, '""')}"` : x; };
 const num = (n: number) => n.toLocaleString('en');
 

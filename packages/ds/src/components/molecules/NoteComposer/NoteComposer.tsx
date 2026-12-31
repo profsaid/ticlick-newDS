@@ -24,11 +24,13 @@ export interface NoteComposerProps extends Pick<NoteEditorProps, 'value' | 'onIn
   onRemoveFollowUp?: () => void;
   /** Popover: the follow-up picker panel under the button. */
   children?: ReactNode;
+  /** Form: the Channel select changed. */
+  onChannel?: (channel: string) => void;
   className?: string;
 }
 
 /** Note composer: rich note editor plus its follow-up controls (prototype `noteComposer` and the composer inside `notePop`). */
-export function NoteComposer({ variant = 'form', minDate, followUpLabel, onSave, onFollowUp, onRemoveFollowUp, value, onInput, askLink, children, className }: NoteComposerProps) {
+export function NoteComposer({ variant = 'form', minDate, followUpLabel, onSave, onFollowUp, onRemoveFollowUp, value, onInput, askLink, onChannel, children, className }: NoteComposerProps) {
   if (variant === 'popover') {
     return (
       <div className={className}>
@@ -53,7 +55,7 @@ export function NoteComposer({ variant = 'form', minDate, followUpLabel, onSave,
       <div className={clsx('grid grid-cols-2 gap-2 mt-2')}>
         <label className="text-[11px] text-grey-600">Next follow-up date<input type="date" min={minDate} className="inp !h-9 !text-sm mt-1" /></label>
         <label className="text-[11px] text-grey-600">Channel
-          <Select className="inp !h-9 !text-sm !py-0 mt-1" aria-label="Channel" options={[{ value: '', label: 'Select' }, ...FOLLOW_UP_CHANNELS.map((c) => ({ value: c, label: c }))]} />
+          <Select className="inp !h-9 !text-sm !py-0 mt-1" aria-label="Channel" onChange={onChannel} options={[{ value: '', label: 'Select' }, ...FOLLOW_UP_CHANNELS.map((c) => ({ value: c, label: c }))]} />
         </label>
       </div>
     </div>

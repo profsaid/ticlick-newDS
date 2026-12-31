@@ -169,7 +169,7 @@ function commissionCell(r: SaRec, acts: Acts): CellDesc {
   if (!(r.pst === 'Completed' || (r.pst === 'Active' && r.stg === 'Commission'))) return node(dash(), '—');
   const c = commissionValue(r, acts);
   if (!r.invs?.length) return c;
-  return node(<button type="button" className="text-left min-w-0 rounded-md hover:bg-primary-50" onClick={stop(() => acts.card(r, 'comlog'))}>{c.node as ReactNode}</button>, c.t ?? '');
+  return node(<button type="button" className="text-left min-w-0 rounded-md hover:bg-primary-50" aria-label={`Open the commission invoices of ${r.name}`} onClick={stop(() => acts.card(r, 'comlog'))}>{c.node as ReactNode}</button>, c.t ?? '');
 }
 /** What the commission cell and the side profile's Commission row show (`saComCell`). */
 export function CommissionValue({ r, acts }: { r: SaRec; acts: Acts }) { return <>{commissionValue(r, acts).node as ReactNode}</>; }

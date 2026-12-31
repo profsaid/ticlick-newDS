@@ -140,7 +140,9 @@ function Panel({ rec, id, ids, onChange, onClose, link, focusVisa, focusPayments
   const leads = useResource('leads');
   const lp = useResource('lead-profiles' as ResourceKey);
   const lpRows = (lp.data as unknown as LeadProfiles | undefined)?.rows ?? {};
-  const lpId = Object.keys(lpRows).find((k) => k.startsWith('L') && lpRows[k].h.email === h.email);
+  /* a record is only linked to a lead enrolled in its program (prototype `linkLead`); a panel opened from a lead keeps its link */
+  const lpId = Object.keys(lpRows).find((k) => k.startsWith('L') && lpRows[k].h.email === h.email
+    && (!!link || (((leads.data ?? []) as unknown as { id: string; progs?: string[] }[]).find((x) => x.id === k)?.progs ?? lpRows[k].c.enrolledIn ?? []).includes(h.program)));
   const leadRow = ((leads.data ?? []) as unknown as LeadLite[]).find((x) => x.id === lpId);
   const leadOf = lpId ? { status: leadRow?.status ?? lpRows[lpId].h.status, rank: leadRow?.rank ?? lpRows[lpId].h.rank } : undefined;
   const enrolledIn = lpId ? lpRows[lpId].c.enrolledIn ?? [] : [];

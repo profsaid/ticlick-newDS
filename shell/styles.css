@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Docs-site chrome only (not product tokens). Component previews always use the product's light tokens. */
+:root {
+  --d-bg: #F7F6FA;
+  --d-panel: #FFFFFF;
+  --d-border: #EAE6F1;
+  --d-hover: #F3F0F8;
+  --d-text: #1A0E33;
+  --d-body: #4B3D66;
+  --d-muted: #6D5E88;
+  --d-accent: #5B31AA;
+  --d-accent-soft: #EFEAF6;
+  --d-code: #1A0F2E;
+  --d-ok: #03543F; --d-ok-bg: #DEF7EC;
+  --d-warn: #8E4B10; --d-warn-bg: #FDF6B2;
+  --d-bad: #C81E1E;
+  color-scheme: light;
+}
+[data-mode='dark'] {
+  --d-bg: #0E0819;
+  --d-panel: #150D26;
+  --d-border: #2A1F40;
+  --d-hover: #1E1534;
+  --d-text: #F4F0FB;
+  --d-body: #C9BEDF;
+  --d-muted: #A79BC2;
+  --d-accent: #B9A4E8;
+  --d-accent-soft: #2A1C4A;
+  --d-code: #0A0613;
+  --d-ok: #6EE7B7; --d-ok-bg: #0F2E25;
+  --d-warn: #FCD34D; --d-warn-bg: #3A2A08;
+  --d-bad: #FCA5A5;
+  color-scheme: dark;
+}
+
+html, body, #root { height: 100%; }
+body { font-family: Poppins, sans-serif; -webkit-font-smoothing: antialiased; background: var(--d-bg); transition: background-color .2s; }
+::selection { background: rgba(91, 49, 170, .25); }

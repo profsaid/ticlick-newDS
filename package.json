@@ -1,0 +1,7 @@
+{
+  "name": "ticlick-ds-docs", "private": true, "version": "2.0.0", "type": "module",
+  "description": "ticlick-ds.saeed.design — live documentation of the Ticlick CRM and Student Portal components, built from the branches staging and student-portal",
+  "scripts": { "build": "node scripts/build.mjs", "scan": "node scripts/scan.mjs" },
+  "dependencies": { "@fontsource/poppins": "^5.3.1", "react": "^18.3.1", "react-dom": "^18.3.1" },
+  "devDependencies": { "@types/node": "^22.0.0", "@types/react": "^18.3.32", "@types/react-dom": "^18.3.7", "@vitejs/plugin-react": "^4.7.0", "autoprefixer": "^10.7.1", "postcss": "^8.5.34", "react-docgen": "^7.1.1", "tailwindcss": "^3.4.19", "typescript": "5.6", "vite": "^6.4.6" }
+}

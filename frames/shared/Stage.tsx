@@ -20,7 +20,7 @@ export function Stage({ name, ex, wrap }: { name: string; ex: Ex; wrap?: (n: Rea
   const thumb = params.has('thumb'), canvas = params.get('bg') !== 'card';
   const node = <Guard key={n}><ex.View {...o} /></Guard>;
   if (wrap) return <>{wrap(node)}</>;
-  return <div style={{ minHeight: thumb ? undefined : '100vh', width: ex.full ? '100%' : 'max-content', minWidth: thumb ? undefined : '100%', boxSizing: 'border-box', padding: ex.full || thumb ? 0 : 40, display: 'flex', ...(canvas && !ex.full && !thumb ? { background: '#F9F8FA', backgroundImage: 'radial-gradient(rgba(140,111,195,.16) 1px, transparent 1px)', backgroundSize: '18px 18px' } : {}) }}>
+  return <div data-stage={ex.full ? '1' : '81'} style={{ minHeight: thumb ? undefined : '100vh', width: ex.full ? '100%' : 'max-content', minWidth: thumb ? undefined : '100%', boxSizing: 'border-box', padding: ex.full || thumb ? 0 : 40, display: 'flex', ...(canvas && !ex.full && !thumb ? { background: '#F9F8FA', backgroundImage: 'radial-gradient(rgba(140,111,195,.16) 1px, transparent 1px)', backgroundSize: '18px 18px' } : {}) }}>
     <div style={{ margin: 'auto', minWidth: 0, width: ex.full ? '100%' : undefined, maxWidth: params.has('narrow') ? 'calc(100vw - 80px)' : undefined }}>{node}</div></div>;
 }
 /** Every value of one prop, side by side, with its code. */

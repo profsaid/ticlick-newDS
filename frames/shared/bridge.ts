@@ -96,8 +96,8 @@ export const plain = (args: Record<string, any>) => Object.fromEntries(Object.en
 export function measure(thumb: boolean) {
   const el = document.getElementById('root')!;
   if (thumb) {
-    document.documentElement.style.overflow = 'hidden';
-    const fit = () => { const s = el.firstElementChild as HTMLElement; if (!s) return; s.style.zoom = '1'; const w = Math.max(s.scrollWidth, s.offsetWidth), h = Math.max(s.scrollHeight, s.offsetHeight); if (w && h) s.style.zoom = String(Math.max(0.12, Math.min(0.9, (innerWidth - 24) / w, (innerHeight - 20) / h))); };
+    document.documentElement.style.overflow = 'hidden'; el.style.cssText = 'height:100vh;display:flex;align-items:center;justify-content:center';
+    const fit = () => { const s = el.firstElementChild as HTMLElement; if (!s) return; s.style.zoom = '1'; s.style.flexShrink = '0'; const w = Math.max(s.scrollWidth, s.offsetWidth), h = Math.max(s.scrollHeight, s.offsetHeight); if (w && h) s.style.zoom = String(Math.max(0.12, Math.min(1.7, (innerWidth - 48) / w, (innerHeight - 48) / h))); };
     [60, 400, 1200].forEach((t) => setTimeout(fit, t));
     return;
   }
@@ -105,11 +105,12 @@ export function measure(thumb: boolean) {
   const go = () => {
     const over = [...document.querySelectorAll('body *')].slice(0, 4000).some((e) => { const c = getComputedStyle(e); return c.position === 'fixed' && c.pointerEvents !== 'none' && (e as HTMLElement).offsetHeight > 30; });
     const s = el.firstElementChild as HTMLElement | null;
-    const h = Math.max(s ? s.scrollHeight : 0, over ? 640 : 0);
+    const inner = s?.dataset.stage ? (s.firstElementChild as HTMLElement) : s;
+    const h = Math.max(inner ? Math.max(inner.scrollHeight, inner.offsetHeight) + Number(s!.dataset.stage || 0) : 0, over ? 640 : 0);
     if (Math.abs(h - last) > 4) { last = h; send({ t: 'size', h }); }
   };
-  [100, 500, 1500].forEach((t) => setTimeout(go, t));
-  new ResizeObserver(go).observe(el); document.addEventListener('click', () => setTimeout(go, 250));
+  [100, 500, 1500, 3000].forEach((t) => setTimeout(go, t));
+  new ResizeObserver(go).observe(el); { const i = el.firstElementChild?.firstElementChild; if (i) new ResizeObserver(go).observe(i); } document.addEventListener('click', () => setTimeout(go, 250));
 }
 export async function audit(run: (el: Element) => Promise<any>) {
   await wait(700);

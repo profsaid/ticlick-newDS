@@ -18,6 +18,7 @@ const cx = (...a: (string | false | undefined | null)[]) => a.filter(Boolean).jo
 const words = (s: string) => s.replace(/([a-z])([A-Z0-9])/g, '$1 $2').replace(/([0-9])([A-Z][a-z])/g, '$1 $2');
 const PAGES: Record<string, string> = { leads: 'Leads', 'leads/follow-ups': 'Follow-ups', lead: 'Lead profile', profile: 'Participant profile', 'sa/profile': 'Study Abroad › Student profile', 'sa/finder': 'Study Abroad › Program Finder', 'sa/catalog': 'Study Abroad › Catalog Setup' };
 const pageName = (r: string) => PAGES[r] ?? (r.startsWith('sa/') ? 'Study Abroad › ' : '') + r.replace(/^sa\//, '').split('/').map((x) => x.replace(/\?tab=/, ' › ').replace(/-/g, ' ')).join(' › ').replace(/^./, (c) => c.toUpperCase());
+const after = (v: string) => (/^\d+$/.test(v) ? 'click a row' : v);
 const rich = (s: string) => s.split(/(`[^`]+`)/).map((p, i) => (p.startsWith('`') && p.length > 2 ? <code key={i} className="rounded bg-d-bg px-1 font-mono text-[.88em]">{p.slice(1, -1)}</code> : p));
 
 type Route = { page: 'home' } | { page: 'foundation'; id: string } | { page: 'component'; id: string };
@@ -107,14 +108,14 @@ const def = (p?: Prop) => { const d = p?.def; if (d === undefined) return undefi
 const InProduct = ({ c }: { c: Comp }) => {
   const [i, setI] = React.useState(0), [hl, setHl] = React.useState(true), [found, setFound] = React.useState<number | null>(null), [dev, setDev] = React.useState<'web' | 'mobile'>('web');
   const [box, w] = useWidth(), f = React.useRef<HTMLIFrameElement>(null), pg = c.pages[i];
-  React.useEffect(() => { setFound(null); }, [i, dev]);
+  React.useEffect(() => { setFound(null); }, [i]);
   React.useEffect(() => { tell(f.current, { t: 'hl', on: hl }); }, [hl]);
   if (!pg) return <Panel title="Not on a page yet"><p className="text-[14px] leading-6 text-d-body">No page uses this component yet, or it opens only after several steps. Its live examples are in the Playground tab.</p></Panel>;
   const W = dev === 'mobile' ? 390 : 1440, H = dev === 'mobile' ? 800 : 900, z = w ? Math.min(1, w / W) : 1;
   const url = src('app', { file: c.file!, c: c.tag, via: pg.via, n: pg.n ? String(pg.n) : undefined, route: PORTAL ? pg.r : undefined }, PORTAL ? '' : `#${pg.r}`);
   return (<>
     <div className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl border border-d-border bg-d-panel px-5 py-3">
-      <label className="flex min-w-0 items-center gap-2"><span className="text-[12px] text-d-muted">Page</span><select value={i} onChange={(e) => setI(Number(e.target.value))} className={cx(boxCls, '!w-auto max-w-[320px]')}>{c.pages.map((p, k) => <option key={k} value={k}>{p.label ?? pageName(p.r)}{p.via ? ` · ${p.via}` : ''}</option>)}</select></label>
+      <label className="flex min-w-0 items-center gap-2"><span className="text-[12px] text-d-muted">Page</span><select value={i} onChange={(e) => setI(Number(e.target.value))} className={cx(boxCls, '!w-auto max-w-[320px]')}>{c.pages.map((p, k) => <option key={k} value={k}>{p.label ?? pageName(p.r)}{p.via ? ` · ${after(p.via)}` : ''}</option>)}</select></label>
       {PORTAL && <Seg label="Screen" value={dev} onChange={setDev} options={[['web', 'Web'], ['mobile', 'Mobile']]} />}
       <Seg label="Outline" value={hl ? 'on' : 'off'} onChange={(v) => setHl(v === 'on')} options={[['on', 'On'], ['off', 'Off']]} />
       <span aria-live="polite" className="text-[12px] text-d-muted">{found === null ? 'Loading the page…' : found ? `${found} on screen` : pg.maybe ? 'Not on screen yet: it opens from an action on this page' : 'Not on screen right now'}</span>
@@ -127,6 +128,7 @@ const InProduct = ({ c }: { c: Comp }) => {
 };
 
 /* ───────── component page ───────── */
+type Vw = 'auto' | '1280' | '768' | '390';
 type Tab = 'playground' | 'in-ticlick' | 'instructions' | 'code';
 const TABS: [Tab, string][] = [['playground', 'Playground'], ['in-ticlick', TXT.where], ['instructions', 'Instructions'], ['code', 'Code']];
 
@@ -135,7 +137,7 @@ const ComponentPage = ({ c, data }: { c: Comp; data: Data }) => {
   const fromHash = (): Tab => { const t = location.hash.split('--')[1] as Tab; return TABS.some(([k]) => k === t) ? t : live ? 'playground' : 'in-ticlick'; };
   const [tab, setTabState] = React.useState<Tab>(fromHash), [story, setStory] = React.useState(PORTAL ? '' : c.stories[0]?.key ?? '');
   const [ready, setReady] = React.useState<Ready | null>(null), [edit, setEdit] = React.useState<Record<string, any>>({}), [code, setCode] = React.useState(''), [h, setH] = React.useState(0), [err, setErr] = React.useState('');
-  const [ctx, setCtx] = React.useState<'isolated' | 'page'>('isolated'), [bg, setBg] = React.useState<'canvas' | 'card'>('canvas'), [vw, setVw] = React.useState<'auto' | '768' | '390'>('auto'), [ver, setVer] = React.useState(0);
+  const [ctx, setCtx] = React.useState<'isolated' | 'page'>('isolated'), [bg, setBg] = React.useState<'canvas' | 'card'>('canvas'), [vw, setVw] = React.useState<Vw>((PORTAL ? /Overlays|Program|Cards|Navigation/.test(c.group) || c.id === 'hero' : /Organisms|Templates/.test(c.group)) ? '1280' : 'auto'), [ver, setVer] = React.useState(0);
   const [axe, setAxe] = React.useState<any>(null);
   const f = React.useRef<HTMLIFrameElement>(null), [box, bw] = useWidth();
   React.useEffect(() => { const onH = () => setTabState(fromHash()); addEventListener('hashchange', onH); return () => removeEventListener('hashchange', onH); }, []);
@@ -149,11 +151,11 @@ const ComponentPage = ({ c, data }: { c: Comp; data: Data }) => {
   const cur = names.current.find((s) => s.key === (story || ready?.story)) ?? names.current[0];
   const ctls = controlsOf(c, ready), selects = ctls.filter((x) => x.kind === 'select' && x.options!.length > 1 && x.options!.length <= 14 && x.options!.every((o) => typeof o === 'string')).slice(0, 5);
   const shown = code && !ready?.fixed ? code : cur?.source || c.source || '';
-  const pageW = 1240, z = ctx === 'page' && bw ? Math.min(1, bw / pageW) : 1;
-  const url = src('frame', { ...base, bg: bg === 'card' ? 'card' : undefined, narrow: vw !== 'auto' && '1', page: ctx === 'page' ? (c.pages.find((p) => !p.r.includes('create'))?.r ?? 'leads') : undefined });
+  const wide = ctx === 'page' || vw === '1280', pageW = ctx === 'page' ? 1240 : 1330, z = wide && bw ? Math.min(1, bw / pageW) : 1;
+  const url = src('frame', { ...base, bg: bg === 'card' ? 'card' : undefined, narrow: (vw === '768' || vw === '390') && '1', page: ctx === 'page' ? (c.pages.find((p) => !p.r.includes('create'))?.r ?? 'leads') : undefined });
   const onMsg = (m: any) => { if (m.t === 'ready') { setReady(m); if (Object.keys(edit).length) tell(f.current, { t: 'args', args: edit }); } if (m.t === 'code') setCode(m.code); if (m.t === 'size') setH(m.h); if (m.t === 'error') setErr(m.message); };
   const idx = data.components.indexOf(c), prev = data.components[idx - 1], next = data.components[idx + 1];
-  const frameH = Math.max(360, Math.min(860, h || 380));
+  const wideH = Math.max(420, Math.min(960, h || 420)), frameH = Math.max(360, Math.min(860, h || 380));
   const none = <Panel title="Live example"><p className="text-[14px] leading-6 text-d-body">{c.group === 'Pages' ? 'This is a full page. Use it' : 'This component has no separate example yet. See it'} in the <button onClick={() => setTab('in-ticlick')} className="font-medium text-d-accent underline">{TXT.where}</button> tab.</p></Panel>;
   return (
     <div className="mx-auto flex max-w-[1320px] flex-col gap-6 px-4 py-6 sm:px-6 lg:gap-8 lg:px-10 lg:py-10">
@@ -180,17 +182,17 @@ const ComponentPage = ({ c, data }: { c: Comp; data: Data }) => {
             {names.current.length > 1 && <label className="flex min-w-0 items-center gap-2"><span className="text-[12px] text-d-muted">Example</span><select value={cur?.key ?? ''} onChange={(e) => pick(e.target.value)} className={cx(boxCls, '!w-auto max-w-[260px]')}>{names.current.map((s) => <option key={s.key} value={s.key}>{s.name}</option>)}</select></label>}
             {!PORTAL && c.group !== 'Templates' && <Seg label="Context" value={ctx} onChange={(v) => { setCtx(v); setH(0); }} options={[['isolated', 'Isolated'], ['page', 'In a Ticlick page']]} />}
             {ctx === 'isolated' && <Seg label="Surface" value={bg} onChange={setBg} options={[['canvas', 'Canvas'], ['card', 'White']]} />}
-            {ctx === 'isolated' && <Seg label="Width" value={vw} onChange={setVw} options={[['auto', 'Auto'], ['768', '768'], ['390', '390']]} />}
+            {ctx === 'isolated' && <Seg label="Width" value={vw} onChange={setVw} options={[['auto', 'Auto'], ['1280', PORTAL ? 'Web' : '1280'], ['768', '768'], ['390', PORTAL ? 'Mobile' : '390']]} />}
           </div>
           {cur?.note && <p className="-mb-2 text-[14px] leading-6 text-d-muted">{rich(cur.note)}</p>}
           <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_300px]">
             <div className="flex min-w-0 flex-col gap-4">
-              <div ref={box} className="relative overflow-hidden rounded-2xl border border-d-border bg-white" style={{ height: ctx === 'page' ? 780 * z : frameH }}>
+              <div ref={box} className="relative overflow-hidden rounded-2xl border border-d-border bg-white" style={{ height: ctx === 'page' ? 780 * z : vw === '1280' ? Math.max(300, wideH * z) : frameH }}>
                 <span className="pointer-events-none absolute left-3 top-3 z-10 rounded-md bg-d-panel/90 px-2 py-0.5 text-[11px] font-medium text-d-muted shadow-sm">Live</span>
-                <Frame ref={f} url={url} title={`${c.name} example`} onMsg={onMsg} className="mx-auto block" style={ctx === 'page' ? { width: pageW, height: 780, border: 0, transform: `scale(${z})`, transformOrigin: '0 0' } : { width: vw === 'auto' ? '100%' : Number(vw), maxWidth: vw === 'auto' ? '100%' : undefined, height: '100%', border: 0 }} />
+                <Frame ref={f} url={url} title={`${c.name} example`} onMsg={onMsg} className={wide ? 'block' : 'mx-auto block'} style={wide ? { width: pageW, height: ctx === 'page' ? 780 : Math.max(300 / z, wideH), border: 0, transform: `scale(${z})`, transformOrigin: '0 0' } : { width: vw === 'auto' ? '100%' : Number(vw), maxWidth: vw === 'auto' ? '100%' : undefined, height: '100%', border: 0 }} />
               </div>
               {err && <p role="alert" className="text-[13px] text-[var(--d-bad)]">This example could not start: {err}</p>}
-              {shown && <CodeBlock code={shown} title={ready?.fixed ? 'Example source' : 'React'} />}
+              {shown && <CodeBlock code={shown} title={!ready?.fixed ? 'React' : cur?.source ? 'Example source' : 'Component source'} />}
             </div>
             <aside className="flex h-fit flex-col gap-4 rounded-2xl border border-d-border bg-d-panel p-5">
               <div className="flex items-center justify-between"><h3 className="text-[14px] font-semibold text-d-text">Props</h3><button onClick={reset} className="text-[12px] font-medium text-d-accent">Reset</button></div>
@@ -207,17 +209,17 @@ const ComponentPage = ({ c, data }: { c: Comp; data: Data }) => {
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             <Panel title="Overview" className="md:col-span-2"><p className="whitespace-pre-line text-[14px] leading-6 text-d-body">{c.note ? rich(c.note) : 'No description in the code yet.'}</p>{c.frozen && <p className="mt-3 text-[14px] leading-6 text-[var(--d-warn)]">Locked component: it changes only after Saeed unlocks it.</p>}</Panel>
             {names.current.length > 0 && <Panel title="Variants and states" className="md:col-span-2"><ul className="grid grid-cols-1 gap-x-8 gap-y-2 text-[14px] leading-6 text-d-body lg:grid-cols-2">{names.current.map((s) => <li key={s.key}><button onClick={() => { pick(s.key); setTab('playground'); }} className="font-medium text-d-accent hover:underline">{s.name}</button>{s.note && <span> — {rich(s.note)}</span>}</li>)}</ul></Panel>}
-            <Panel title={`Where it is used`}>{c.pages.length ? <ul className="flex list-disc flex-col gap-2 pl-5 text-[14px] leading-6 text-d-body">{c.pages.map((p, i) => <li key={i}>{p.label ?? pageName(p.r)}{p.via && <span className="text-d-muted"> — after “{p.via}”</span>}</li>)}</ul> : <p className="text-[14px] text-d-body">No page found yet.</p>}</Panel>
+            <Panel title={`Where it is used`}>{c.pages.length ? <ul className="flex list-disc flex-col gap-2 pl-5 text-[14px] leading-6 text-d-body">{c.pages.map((p, i) => <li key={i}>{p.label ?? pageName(p.r)}{p.via && <span className="text-d-muted"> — {/^\d+$/.test(p.via) ? 'click a row' : `after “${p.via}”`}</span>}</li>)}</ul> : <p className="text-[14px] text-d-body">No page found yet.</p>}</Panel>
             <Panel title="General rules"><ul className="flex list-disc flex-col gap-2 pl-5 text-[14px] leading-6 text-d-body"><li>Use tokens for colours, spacing and radius, not raw values.</li><li>Icons come from the Vuesax set.</li><li>English only, left to right, light mode only.</li><li>A change to a component applies everywhere it is used.</li></ul></Panel>
             {live && <Panel title="Accessibility check" className="md:col-span-2"><p className="mb-3 text-[13px] text-d-muted">Runs now on the first example (axe, WCAG 2.2 A and AA rules). It covers what can be checked automatically.</p>
               {!axe ? <p className="text-[14px] text-d-body">Checking…</p> : axe.error ? <p className="text-[14px] text-d-body">The check could not run on this example.</p> : <><p className="text-[14px] text-d-body"><b className="text-[var(--d-ok)]">{axe.passes} rules passed</b>{axe.violations.length ? <> · <b className="text-[var(--d-bad)]">{axe.violations.length} to fix</b></> : ' · nothing to fix'}</p>
                 <ul className="mt-2 flex list-disc flex-col gap-1.5 pl-5 text-[14px] leading-6 text-d-body">{axe.violations.map((v: any) => <li key={v.id}>{v.help} <span className="text-d-muted">({v.impact}, {v.n} {v.n === 1 ? 'place' : 'places'})</span></li>)}</ul></>}
-              <Frame url={src('frame', { ...base, s: undefined, axe: '1' })} title="Accessibility check" tabIndex={-1} aria-hidden onMsg={(m) => { if (m.t === 'a11y') setAxe(m); if (m.t === 'error') setAxe({ error: 1 }); }} style={{ position: 'fixed', left: -3000, top: 0, width: 1280, height: 800, border: 0 }} /></Panel>}
+              <Frame url={src('frame', { ...base, s: c.stories[0]?.key || undefined, axe: '1' })} title="Accessibility check" tabIndex={-1} aria-hidden onMsg={(m) => { if (m.t === 'a11y') setAxe(m); if (m.t === 'error') setAxe({ error: 1 }); }} style={{ position: 'fixed', left: -3000, top: 0, width: 1280, height: 800, border: 0 }} /></Panel>}
           </div>)}
 
         {tab === 'code' && (<>
           <CodeBlock title="Import" code={PORTAL ? `import { ${c.tag} } from '${c.file!.replace(/^src\//, './').replace(/\.tsx$/, '')}'` : `import { ${c.tag} } from '@/${(c.file ?? '').replace('packages/ds/src/', '').replace(/\/[^/]+\.tsx$/, '')}';`} />
-          {live && <CodeBlock title={cur?.name || 'Example'} code={shown || 'Loading…'} />}
+          {live && <CodeBlock title={cur?.source || (code && !ready?.fixed) ? cur?.name || 'Example' : 'Component source'} code={shown || 'Loading…'} />}
           {live && !ready && <Frame url={src('frame', base)} title="Example" aria-hidden tabIndex={-1} onMsg={onMsg} style={{ position: 'fixed', left: -3000, top: 0, width: 1280, height: 800, border: 0 }} />}
           {selects.map((x) => <GridFrame key={x.name} prop={x.name} options={x.options!} url={src('frame', { ...base, grid: x.name, o: x.options!.join('|') })} />)}
           {c.props.length > 0 && <div className="overflow-x-auto rounded-2xl border border-d-border bg-d-panel">
@@ -226,7 +228,7 @@ const ComponentPage = ({ c, data }: { c: Comp; data: Data }) => {
               <tbody>{c.props.map((p) => <tr key={p.name} className="border-t border-d-border align-top"><th scope="row" className="whitespace-nowrap px-5 py-3 text-left font-mono text-[13px] font-normal text-d-accent">{p.name}{p.required && <span className="text-[var(--d-bad)]" title="Required"> *</span>}</th>
                 <td className="max-w-[340px] px-5 py-3 text-d-body">{p.options ? p.options.map((o) => <code key={o} className="mb-1 mr-1.5 inline-block rounded bg-d-bg px-1.5 py-0.5 font-mono text-[12px]">{o}</code>) : <code className="break-words font-mono text-[12px]">{p.type || '—'}</code>}</td>
                 <td className="px-5 py-3 font-mono text-[12px] text-d-muted">{p.def ?? '—'}</td><td className="px-5 py-3 text-[13px] leading-5 text-d-body">{rich(p.note)}</td></tr>)}</tbody></table></div>}
-          {PORTAL && c.source && <CodeBlock title={`Source · ${c.file}`} code={c.source} />}
+          {PORTAL && c.source && shown !== c.source && <CodeBlock title={`Source · ${c.file}`} code={c.source} />}
         </>)}
       </section>
 
@@ -246,7 +248,7 @@ const Foundation = ({ id, data }: { id: string; data: Data }) => {
   const f = data.foundations.find((x) => x.id === id), [h, setH] = React.useState(600);
   if (!f) return <Missing />;
   return <article className="mx-auto flex max-w-[1240px] flex-col gap-8 px-4 py-6 sm:px-10 sm:py-10"><header className="flex flex-col gap-3"><span className="text-[12px] font-medium uppercase tracking-[.14em] text-d-accent">Foundations</span><h1 className="text-[30px] font-semibold text-d-text sm:text-[44px]">{f.name}</h1>{f.note && <p className="text-[16px] text-d-body">{rich(f.note)}</p>}</header>
-    <div className="overflow-hidden rounded-2xl border border-d-border bg-white"><Frame url={PORTAL ? src('frame', { foundation: f.key }) : src('frame', { f: f.file, c: f.key, s: f.key, bg: 'card' })} title={f.name} onMsg={(m) => { if (m.t === 'size') setH(m.h + 100); }} style={{ width: '100%', height: h, border: 0, display: 'block' }} /></div></article>;
+    <div className="overflow-hidden rounded-2xl border border-d-border bg-white"><Frame url={PORTAL ? src('frame', { foundation: f.key }) : src('frame', { f: f.file, c: f.key, s: f.key, bg: 'card', narrow: '1' })} title={f.name} onMsg={(m) => { if (m.t === 'size') setH(m.h + 8); }} style={{ width: '100%', height: h, border: 0, display: 'block' }} /></div></article>;
 };
 const Missing = () => <div className="p-10"><h1 className="text-[28px] font-semibold text-d-text">Component not found</h1><p className="mt-2 text-d-body">It may have been renamed. <a href="#home" className="font-medium text-d-accent underline">Back to all components</a></p></div>;
 
@@ -255,7 +257,7 @@ const Thumb = ({ c }: { c: Comp }) => {
   const ref = React.useRef<HTMLDivElement>(null), [on, setOn] = React.useState(false), live = PORTAL ? c.live : c.stories.length > 0;
   React.useEffect(() => { let t = 0; const o = new IntersectionObserver(([e]) => { clearTimeout(t); t = window.setTimeout(() => setOn(e!.isIntersecting), e!.isIntersecting ? 150 : 1500); }, { rootMargin: '120px' }); o.observe(ref.current!); return () => { clearTimeout(t); o.disconnect(); }; }, []);
   return <div ref={ref} className="pointer-events-none relative flex h-44 items-center justify-center overflow-hidden bg-[#F9F8FA]">
-    {live ? on && <iframe src={src('frame', { f: c.storyFile, c: c.tag, thumb: '1' })} title="" aria-hidden tabIndex={-1} style={{ border: 0, width: '200%', height: '200%', transform: 'scale(.5)', flexShrink: 0 }} />
+    {live ? on && <iframe src={src('frame', { f: c.storyFile, c: c.tag, s: c.stories[0]?.key || undefined, thumb: '1' })} title="" aria-hidden tabIndex={-1} style={{ border: 0, width: '200%', height: '200%', transform: 'scale(.5)', flexShrink: 0 }} />
       : <span className="px-4 text-center text-[13px] text-[#6D5E88]">{c.group === 'Pages' ? 'Full page' : `See it ${TXT.where.toLowerCase().replace('ticlick', 'Ticlick')}`}</span>}</div>;
 };
 const Home = ({ data }: { data: Data }) => (

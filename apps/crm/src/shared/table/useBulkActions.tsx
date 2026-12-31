@@ -171,7 +171,7 @@ export function fixtureModel(name: string, fixture: TableFixture | undefined, re
     if (label === 'Stage') { const v = recEditsNow(`fx:${route}`)[id]?.stage; if (v !== undefined) return String(v); }
     const t = i < 0 ? '' : cellText(r.cells[i]);
     /* the prototype writes the record's own value where the cell shows another text */
-    if (name === 'saSch' && label === 'Country') return COUNTRY[t] ?? t;
+    if (name === 'saSch' && label === 'Country') return { ...COUNTRY, Malaysia: 'MY', Turkey: 'TR', 'United Arab Emirates': 'AE', 'United States': 'US' }[t] ?? t;
     if (name === 'saDocs' && label === 'Application status' && t === 'Pending review') return 'Pending';
     return t;
   };

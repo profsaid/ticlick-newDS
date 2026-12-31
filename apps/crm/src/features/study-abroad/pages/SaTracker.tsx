@@ -46,7 +46,7 @@ export const Default = () => {
   const [pendPick, setPend] = useState<boolean | null>(null);
   const [query, setQueryRaw] = useState('');
   const [page, setPage] = useState(1);
-  const [open, setOpen] = useState<{ id: string; section?: string } | null>(null);
+  const [open, setOpen] = useState<{ id: string; section?: string; ids?: string[] } | null>(null);
   const people = usePeople(program);
   const [viewIds, setViewIds] = useState<string[] | null>(null);
   const [review, setReview] = useState<{ id: string; comments?: boolean } | null>(null);
@@ -79,7 +79,7 @@ export const Default = () => {
 
   /* a status cell opens the side profile on the card of its stage */
   const card = (r: SaRec, section?: string) => setOpen({ id: r.id, section: section ?? (r.pst === 'Exited' ? 'Exit' : r.pst === 'Completed' ? (hasCom(r) ? 'Commission' : 'Join') : stageName(r.stg)) });
-  const { acts, setDialog, close, layer } = useTrackerActs({ program, data, card, review: (r) => { setOpen(null); setReview({ id: r.id }); }, stepReview: (r) => setOpen({ id: r.id }) });
+  const { acts, setDialog, close, layer } = useTrackerActs({ program, data, card, review: (r) => { setOpen(null); setReview({ id: r.id }); }, stepReview: (r) => setOpen({ id: r.id, ids: (data?.rows ?? []).filter((x) => x.name === r.name).sort((a, b) => a.prio - b.prio).map((x) => x.id) /* the pager walks the student's applications */ }) });
   /* Deposit, Final Offer and Exited add "Mark university informed"; Exited adds Archive (not on the requests view) */
   const bulkExtra = (ids: (string | number)[], clear: () => void) => {
     const list = (data?.rows ?? []).filter((r) => ids.includes(r.id));
@@ -156,8 +156,8 @@ export const Default = () => {
       {ctl.overlays}
       {adding && data ? <AddApplication program={program} onClose={() => setAdding(false)} onAdded={() => { ctl.reset(); go('All'); }} /> : null}
       {data ? <StatusHoverCard file={data} /> : null}
-      {open && data && people ? <SaSideProfile program={program} file={data} people={people.people} id={open.id} ids={viewIds ?? [open.id]} section={open.section} acts={acts}
-        onDialog={setDialog} onReview={(r, comments) => { setOpen(null); setReview({ id: r.id, comments }); }} onChange={(id) => setOpen({ id })} onClose={() => setOpen(null)} onOpenFull={(r) => nav(`/sa/profile/${r.id}`)} /> : null}
+      {open && data && people ? <SaSideProfile program={program} file={data} people={people.people} id={open.id} ids={open.ids ?? viewIds ?? [open.id]} section={open.section} acts={acts}
+        onDialog={setDialog} onReview={(r, comments) => { setOpen(null); setReview({ id: r.id, comments }); }} onChange={(id) => setOpen({ id, ids: open.ids })} onClose={() => setOpen(null)} onOpenFull={(r) => nav(`/sa/profile/${r.id}`)} /> : null}
       {layer}
       {review && data && people ? <ReviewApplication program={program} file={data} people={people.people} id={review.id} comments={review.comments} acts={acts} onDialog={setDialog} onClose={() => setReview(null)} /> : null}
     </ListPage>

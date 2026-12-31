@@ -58,6 +58,15 @@ function Radios({ values, value, onPick, cols = 2, disabled }: { values: Array<[
     </div>
   );
 }
+/** Prototype `uaReq`: Confirm marks each empty required field red and writes the reason under it; the mark stays until the next Confirm. */
+function useReq() {
+  const [errs, setErrs] = useState<Record<string, string>>({});
+  return {
+    req: (list: [key: string, value: unknown, message: string][]) => { const n: Record<string, string> = {}; list.forEach(([k, v, m]) => { if (!v) n[k] = m; }); setErrs(n); return !Object.keys(n).length; },
+    bad: (k: string, v: unknown) => { if (v) delete errs[k]; /* typing a value takes the mark away for good */ return errs[k] ? '!border-red-500' : undefined; },
+    msg: (k: string) => (errs[k] ? <span className="ua-err text-xs font-normal text-red-600">{errs[k]}</span> : null),
+  };
+}
 const Label = ({ label, children }: { label: ReactNode; children: ReactNode }) => <div className="flex flex-col gap-1.5 text-sm font-medium text-grey-900"><span>{label}</span>{children}</div>;
 const Check = ({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) => (
   <label className="flex items-center gap-2.5 text-sm text-grey-900"><input type="checkbox" className="ck shrink-0" checked={checked} onChange={(e) => onChange(e.target.checked)} />{label}</label>
@@ -137,8 +146,9 @@ function Submit({ program, file, r, onClose }: { program: string; file: TrackerF
   const [other, setOther] = useState(CHANNELS.includes(r.ch) ? '' : r.ch);
   const [so, setSo] = useState(todayIso()), [ref, setRef] = useState(r.ref || ''), [re, setRe] = useState('');
   const [fee, setFee] = useState(String(r.fee || '').replace(/[^\d.]/g, '')), [cur, setCur] = useState(String(r.fee || '').match(/^[^\d\s]+/)?.[0] || r.cur || '$'), [paid, setPaid] = useState('Not paid yet'), [proof, setProof] = useState('');
+  const { req, bad, msg } = useReq();
   const run = () => {
-    if (!so) { toast('Enter the submission date'); return false; }
+    if (!req([['so', so, 'Enter the submission date']])) return false;
     const channel = ch === 'Other' ? other.trim() : ch;
     if (!channel) { toast('Enter channel name'); return false; }
     apply(program, r, { ss: 'Waiting school decision', status: 'Submitted', detail: 'Submitted to the school', stg: next, sub: so, ch: channel, ref, respBy: re, ...(re ? { next: re, nextT: 'Expected response' } : null), fee: +fee > 0 ? cur + Math.round(+fee).toLocaleString('en-US') : '', feeSt: +fee > 0 ? paid : '', subFile: proof, upd: 'Just now' }, `${r.name}: submitted to ${r.school} → ${stageName(next)} stage`);
@@ -153,7 +163,7 @@ function Submit({ program, file, r, onClose }: { program: string; file: TrackerF
           {ch === 'Other' ? <div className="flex flex-col gap-1.5 mt-1"><span className="text-sm font-medium text-grey-900">Channel name <span className="text-red-600">*</span></span><input className="inp !h-11 !text-sm" value={other} placeholder="Enter channel name" aria-label="Channel name" onChange={(e) => setOther(e.target.value)} /></div> : null}
         </Label>
         <UaGrid>
-          <UaField label="Submitted on *"><UaInput type="date" value={so} onChange={(e) => setSo(e.target.value)} /></UaField>
+          <UaField label="Submitted on *"><UaInput className={bad('so', so)} type="date" value={so} onChange={(e) => setSo(e.target.value)} />{msg('so')}</UaField>
           <UaField label="School reference number"><UaInput value={ref} placeholder="e.g. REF-30417" onChange={(e) => setRef(e.target.value)} /></UaField>
         </UaGrid>
         <UaGrid>
@@ -180,6 +190,7 @@ function School({ program, file, r, onClose, onState }: { program: string; file:
   const [cur, setCur] = useState(r.cur || '$');
   const [wd, setWd] = useState(r.waitDate ?? ''), [ask, setAsk] = useState(r.infoAsk ?? ''), [due, setDue] = useState(r.infoDue ?? '');
   const [why, setWhy] = useState(''), [note, setNote] = useState(''), [, setRej] = useState('');
+  const { req, bad, msg } = useReq();
   const run = () => {
     if (!sd) { toast('Choose what the school said'); return false; }
     if (sd === 'Offer') {
@@ -191,7 +202,7 @@ function School({ program, file, r, onClose, onState }: { program: string; file:
       onState({ kind: 'schedule', id: r.id });
       return false;
     } else {
-      if (sd === 'More information requested' && !ask.trim()) { toast('Required: Write what the school asked for'); return false; }
+      if (sd === 'More information requested' && !req([['ia', ask.trim(), 'Write what the school asked for']])) return false;
       const ss = sd === 'Waitlisted' ? 'Waitlisted' : 'More info requested';
       apply(program, r, sd === 'Waitlisted' ? { ss, detail: ss, waitDate: wd, upd: 'Just now' } : { ss, detail: ss, infoAsk: ask.trim(), infoDue: due, upd: 'Just now' }, `${r.name}: ${ss}`);
     }
@@ -226,7 +237,7 @@ function School({ program, file, r, onClose, onState }: { program: string; file:
           <UaNote>Next, schedule the interview in Schedule Appointment (online or onsite, date, time, timezone, link or location, interviewer). The application stays in Initial Offer stage with the status Interview Requested.</UaNote>
         </> : null}
         {sd === 'More information requested' ? <>
-          <UaField label="What did the school ask for? *"><UaTextarea rows={4} className="w-full min-h-[96px] rounded-xl border border-primary-200 px-3 py-2.5 text-sm font-normal resize-y" value={ask} placeholder="For example final transcript" onChange={(e) => setAsk(e.target.value)} /></UaField>
+          <UaField label="What did the school ask for? *"><UaTextarea rows={4} className={clsx(bad('ia', ask.trim()), 'w-full min-h-[96px] rounded-xl border border-primary-200 px-3 py-2.5 text-sm font-normal resize-y')} value={ask} placeholder="For example final transcript" onChange={(e) => setAsk(e.target.value)} />{msg('ia')}</UaField>
           <UaField label="Due date"><UaInput type="date" value={due} onChange={(e) => setDue(e.target.value)} /></UaField>
           <UaNote>After saving, it stays in Initial Offer stage. The student gets a document request with your due date.</UaNote>
         </> : null}
@@ -244,7 +255,7 @@ function School({ program, file, r, onClose, onState }: { program: string; file:
 function Schedule({ program, r, edit, onClose }: { program: string; r: SaRec; edit?: boolean; onClose: () => void }) {
   return (
     <ScheduleAppointmentDrawer title={edit ? 'Edit interview' : 'Schedule Appointment'} submitLabel={edit ? 'Save changes' : 'Schedule interview'} onToast={toast} onClose={onClose}
-      values={{ title: `Interview with ${r.school}`, desc: `${r.major} · ${r.school}`, ...(edit ? r.intAppt : null), ...(r.intAt ? { date: r.intAt.slice(0, 10), time: r.intAt.slice(11, 16) } : null) } as never}
+      values={{ title: `Interview with ${r.school}`, desc: `${r.major} · ${r.school}`, ...(edit ? r.intAppt : null), ...(edit && r.intAt ? { date: r.intAt.slice(0, 10), time: r.intAt.slice(11, 16) } : null) } as never}
       onSubmit={(v) => {
         const a = v as unknown as { date: string; time: string };
         onClose();
@@ -260,13 +271,13 @@ function Deposit({ program, file, r, onClose }: { program: string; file: Tracker
   const [amt, setAmt] = useState(String(r.depAmt || r.dep || '').replace(/[^\d.]/g, '')), [on, setOn] = useState(todayIso()), [nr, setNr] = useState(false), [rcp, setRcp] = useState(''), [uni, setUni] = useState(false);
   const [why, setWhy] = useState(''), [to, setTo] = useState(''), [toErr, setToErr] = useState(''), [reason, setReason] = useState('');
   const informed = uni ? { uniInf: todayIso() } : null;
+  const { req, bad, msg } = useReq();
   const run = () => {
     if (!sd) { toast('Choose what the student decided'); return false; }
     if (sd === 'Accepts') {
       if (final) { apply(program, r, { stuDec: 'Accepts', ss: '', ...informed, upd: 'Just now' }, `${r.name}: accepted the offer · record the final offer next`); return true; }
       if (nr) { apply(program, r, { stuDec: 'Accepts', depNR: 1, status: 'Confirmed', detail: 'No deposit required', stg: next, ss: '', ...informed, upd: 'Just now' }, `${r.name}: no deposit required → ${stageName(next)} stage`); return true; }
-      if (!amt) { toast('Enter the amount'); return false; }
-      if (!on) { toast('Enter the payment date'); return false; }
+      if (!req([['amt', amt, 'Enter the amount'], ['on', on, 'Enter the payment date']])) return false;
       apply(program, r, { stuDec: 'Accepts', depAmt: money({ ...r, cur }, Math.round(+amt)), depPaid: +amt, depOn: on, depFile: rcp, status: 'Confirmed', detail: 'Deposit paid', stg: next, ss: '', ...informed, upd: 'Just now' }, `${r.name}: deposit recorded → ${stageName(next)} stage`);
     } else if (sd === 'Declines') {
       apply(program, r, { pst: 'Exited', xr: 'Withdrawn by student', xs: r.stg, xn: why, status: 'Closed', detail: 'Declined by student', stuDec: 'Declines', closedOn: todayIso(), closedBy: 'You', ss: '', ...informed, upd: 'Just now' }, `${r.name}: declined → Exited`);
@@ -287,8 +298,8 @@ function Deposit({ program, file, r, onClose }: { program: string; file: Tracker
         </Label>
         {sd === 'Accepts' && !final ? <>
           <UaGrid>
-            <Label label="Deposit amount *"><MoneyInput label="Deposit amount" value={amt} onChange={setAmt} currency={cur} onCurrency={setCur} disabled={nr} /></Label>
-            <UaField label="Paid on *"><UaInput type="date" value={on} disabled={nr} onChange={(e) => setOn(e.target.value)} /></UaField>
+            <Label label="Deposit amount *"><div className={bad('amt', amt) && '[&_input]:!border-red-500'}><MoneyInput label="Deposit amount" value={amt} onChange={setAmt} currency={cur} onCurrency={setCur} disabled={nr} /></div>{msg('amt')}</Label>
+            <UaField label="Paid on *"><UaInput className={bad('on', on)} type="date" value={on} disabled={nr} onChange={(e) => setOn(e.target.value)} />{msg('on')}</UaField>
           </UaGrid>
           <Check label="Deposit not required" checked={nr} onChange={setNr} />
           <Label label="Receipt (optional)"><Attach text="Attach receipt" disabled={nr} onPick={setRcp} /></Label>
@@ -348,8 +359,9 @@ function Final({ program, file, r, onClose }: { program: string; file: TrackerFi
   const [on, setOn] = useState(todayIso());
   const [docs, setDocs] = useState([{ k: 0, type: DOC_TYPES[0], no: '', on: '', file: '' }]);
   const set = (i: number, p: Partial<(typeof docs)[number]>) => setDocs(docs.map((d, k) => (k === i ? { ...d, ...p } : d)));
+  const { req, bad, msg } = useReq();
   const run = () => {
-    if (!on) { toast('Enter the date'); return false; }
+    if (!req([['on', on, 'Enter the date']])) return false;
     const d = docs[0];
     apply(program, r, { ss: '', finalOn: on, finalFile: d?.file ?? '', finalDocs2: docs, doc: d?.type ?? '', docNo: d?.no ?? '', docOn: d?.on ?? '', docFile: d?.file ?? '', detail: 'Final offer received', stg: next, upd: 'Just now' }, `${r.name}: final offer recorded → ${stageName(next)} stage`);
     return true;
@@ -358,7 +370,7 @@ function Final({ program, file, r, onClose }: { program: string; file: TrackerFi
     <Shell title="Record final offer" icon="m" block onClose={onClose} actions={[moveH(next, run)]}>
       <Body>
         <Sub>{`${r.name} · ${r.major} · ${r.school}`}<br />{`${({ DE: 'Germany', UK: 'United Kingdom', HU: 'Hungary', IT: 'Italy', NL: 'Netherlands', FR: 'France', IE: 'Ireland', ES: 'Spain' } as Record<string, string>)[r.cc] ?? r.cc} · Starts ${r.intake}`}</Sub>
-        <UaField label="Final approval on *"><UaInput type="date" value={on} onChange={(e) => setOn(e.target.value)} /></UaField>
+        <UaField label="Final approval on *"><UaInput className={bad('on', on)} type="date" value={on} onChange={(e) => setOn(e.target.value)} />{msg('on')}</UaField>
         <div className="flex flex-col gap-2">
           <span className="text-sm font-semibold text-grey-1000">Documents from the school <span className="font-normal text-grey-600">(optional)</span></span>
           {docs.map((d, i) => (
@@ -396,8 +408,9 @@ function FlightAdd({ program, file, r, onClose }: { program: string; file: Track
   const [a, setA] = useState({ no: has?.arr?.no ?? '', air: has?.arr?.air ?? '', date: has?.arr?.date ?? '', time: has?.arr?.time ?? '' });
   const [ret, setRet] = useState(!!has?.ret);
   const [b, setB] = useState({ no: has?.ret?.no ?? '', air: has?.ret?.air ?? '', date: has?.ret?.date ?? '', time: has?.ret?.time ?? '' });
+  const { req, bad, msg } = useReq();
   const run = () => {
-    if (!a.date || (ret && !b.date)) { toast('Enter the arrival date'); return false; }
+    if (!req([['arr', a.date, 'Enter the arrival date'], ...(ret ? [['ret', b.date, 'Enter the arrival date'] as [string, string, string]] : [])])) return false;
     const fl = { arr: a, ...(ret ? { ret: b } : null) };
     apply(program, r, { fl, flights: fl, stg: next, ss: '', upd: 'Just now' }, `${r.name}: flight info added → ${stageName(next)} stage`, { flightDlg: true });
     return true;
@@ -413,7 +426,7 @@ function FlightAdd({ program, file, r, onClose }: { program: string; file: Track
         <UaField label="Flight Number"><UaInput value={v.no} placeholder="e.g. AF006" onChange={(e) => set({ ...v, no: e.target.value })} /></UaField>
         <UaField label="Arrival Airport"><UaInput value={v.air} placeholder="e.g. New York JFK" onChange={(e) => set({ ...v, air: e.target.value })} /></UaField>
         <UaGrid>
-          <UaField label={ret2 ? 'Arrival Date' : 'Arrival Date *'}><UaInput type="date" value={v.date} onChange={(e) => set({ ...v, date: e.target.value })} /></UaField>
+          <UaField label={ret2 ? 'Arrival Date' : 'Arrival Date *'}><UaInput className={bad(ret2 ? 'ret' : 'arr', v.date)} type="date" value={v.date} onChange={(e) => set({ ...v, date: e.target.value })} />{msg(ret2 ? 'ret' : 'arr')}</UaField>
           <UaField label="Arrival Time"><UaInput type="time" value={v.time} onChange={(e) => set({ ...v, time: e.target.value })} /></UaField>
         </UaGrid>
       </div> : null}
@@ -441,8 +454,9 @@ function Visa({ program, file, r, isNew, edit, onClose }: { program: string; fil
   const ahead = !!d && `${d}T${t || '00:00'}` > `${todayIso()}T${new Date().toTimeString().slice(0, 5)}`;
   const value = ahead && ['Approved', 'Refused', 'Administrative hold'].includes(res) ? 'Not yet' : res;
   const moves = (value === 'Approved' && recv) || value === 'Not required';
+  const { req, bad, msg } = useReq();
   const run = () => {
-    if (value !== 'Not required') { if (!d) { toast('Enter the interview date'); return false; } if (!t) { toast('Enter the interview time'); return false; } }
+    if (value !== 'Not required' && !req([['d', d, 'Enter the interview date'], ['t', t, 'Enter the interview time']])) return false;
     const tries: VisaTry[] = [...(r.vints ?? [])];
     const v: VisaTry = { id: last?.id ?? `v${Date.now()}`, date: d, time: t, res: value === 'Not yet' ? '' : value, ...(value !== 'Not yet' ? { resOn } : null), ...(value === 'Approved' && recv ? { recvOn } : null) };
     if (value !== 'Not required' || d) { const i = tries.findIndex((x) => x.id === v.id); if (i >= 0) tries[i] = v; else tries.push(v); }
@@ -457,8 +471,8 @@ function Visa({ program, file, r, isNew, edit, onClose }: { program: string; fil
       <Body>
         <Sub>{`${r.name} · ${r.school}${attempt > 1 ? ` · attempt ${attempt}` : ''}`}</Sub>
         <UaGrid>
-          <UaField label="Interview date *"><UaInput type="date" value={d} onChange={(e) => setD(e.target.value)} /></UaField>
-          <UaField label="Interview time *"><UaInput type="time" value={t} onChange={(e) => setT(e.target.value)} /></UaField>
+          <UaField label="Interview date *"><UaInput className={bad('d', d)} type="date" value={d} onChange={(e) => setD(e.target.value)} />{msg('d')}</UaField>
+          <UaField label="Interview time *"><UaInput className={bad('t', t)} type="time" value={t} onChange={(e) => setT(e.target.value)} />{msg('t')}</UaField>
         </UaGrid>
         <Label label="Visa result"><Radios value={value} onPick={setRes} values={RESULTS.map((x) => [x])} disabled={ahead ? ['Approved', 'Refused', 'Administrative hold'] : []} />
           {ahead ? <span className="text-xs font-normal text-grey-600">The interview is still ahead. You can record the result after the interview date.</span> : null}
@@ -480,10 +494,11 @@ function Visa({ program, file, r, isNew, edit, onClose }: { program: string; fil
 function VisaReceived({ program, file, r, onClose }: { program: string; file: TrackerFile; r: SaRec; onClose: () => void }) {
   const next = nextOf(r, file.hidden)!, last = lastVisaTry(r)!;
   const [what, setWhat] = useState(''), [on, setOn] = useState(todayIso()), [copy, setCopy] = useState(''), [note, setNote] = useState('');
+  const { req, bad, msg } = useReq();
   const run = () => {
     if (!what) return false;
     const tries = (r.vints ?? []).map((v) => (v.id !== last.id ? v : what === 'Visa received' ? { ...v, recvOn: on, recvFile: copy } : { ...v, res: 'Refused', resOn: todayIso(), refusedAfter: 1 }));
-    if (what === 'Visa received') { if (!on) { toast('Enter the date'); return false; } apply(program, r, { vints: tries, stg: next, ss: '', upd: 'Just now' }, `${r.name}: visa received → ${stageName(next)} stage`); }
+    if (what === 'Visa received') { if (!req([['on', on, 'Enter the date']])) return false; apply(program, r, { vints: tries, stg: next, ss: '', upd: 'Just now' }, `${r.name}: visa received → ${stageName(next)} stage`); }
     else apply(program, r, { vints: tries, upd: 'Just now', ...(note.trim() ? { vnotes: [...(r.vnotes ?? []), { t: note.trim(), by: 'Saeed Gamal', at: 'Just now' }] } : null) }, `${r.name}: visa refused after approval · stays in Visa stage`);
     return true;
   };
@@ -493,7 +508,7 @@ function VisaReceived({ program, file, r, onClose }: { program: string; file: Tr
         <Sub>{`${r.name} · ${r.school} · approved after the interview of ${date(last.date)}`}</Sub>
         <Label label="What happened? *"><Radios value={what} onPick={setWhat} values={[['Visa received'], ['Refused after approval']]} /></Label>
         {what === 'Visa received' ? <>
-          <UaField label="Received on *"><UaInput type="date" value={on} onChange={(e) => setOn(e.target.value)} /></UaField>
+          <UaField label="Received on *"><UaInput className={bad('on', on)} type="date" value={on} onChange={(e) => setOn(e.target.value)} />{msg('on')}</UaField>
           <Label label="Copy of the visa (optional)"><Attach text="Attach file" onPick={setCopy} /></Label>
         </> : null}
         {what === 'Refused after approval' ? <>
@@ -508,8 +523,9 @@ function VisaReceived({ program, file, r, onClose }: { program: string; file: Tr
 function Join({ program, r, onClose }: { program: string; r: SaRec; onClose: () => void }) {
   const [on, setOn] = useState(todayIso()), [no, setNo] = useState(''), [proof, setProof] = useState('');
   const com = hasCom(r);
+  const { req, bad, msg } = useReq();
   const run = () => {
-    if (!on) { toast('Enter the date'); return false; }
+    if (!req([['on', on, 'Enter the join date']])) return false;
     apply(program, r, { status: 'Enrolled', detail: 'Enrolment confirmed', enr: on, stuNo: no, joinFile: proof, ...(com ? { pst: 'Active' as const, stg: 'Commission', ss: 'Invoice not created', comSt: 'Can be claimed' } : { pst: 'Completed' as const, stg: 'Join', ss: '' }), upd: 'Just now' }, com ? `${r.name}: joined → Commission` : `${r.name}: joined — Completed`);
     return true;
   };
@@ -518,7 +534,7 @@ function Join({ program, r, onClose }: { program: string; r: SaRec; onClose: () 
       <Body>
         <Sub>{`${r.name} · ${r.major} · ${r.school}`}</Sub>
         <UaGrid>
-          <UaField label="Join date *"><UaInput type="date" value={on} onChange={(e) => setOn(e.target.value)} /></UaField>
+          <UaField label="Join date *"><UaInput className={bad('on', on)} type="date" value={on} onChange={(e) => setOn(e.target.value)} />{msg('on')}</UaField>
           <UaField label="Student number (optional)"><UaInput value={no} placeholder="Enter the student number" onChange={(e) => setNo(e.target.value)} /></UaField>
         </UaGrid>
         <Label label="Proof (optional)"><Attach text="Attach proof" onPick={setProof} /></Label>

@@ -589,7 +589,7 @@ export function renderCell(c: CellDesc, row?: { id: string | number; cells: Cell
       if (c.cls === 'cell text-grey-900' && c.cb === 'sub2') return <NameCell variant="plain" name={c.a} code={c.b} />;
       return <div className="leading-tight min-w-0"><span className={c.cls}>{c.a}{c.ico === 'info' ? <> <Icon name="v:info" size={13} color="currentColor" /></> : null}</span><div className={c.cb}>{c.b}</div></div>;
     case 'pill':
-      { const dm = /^(\d{2} \w{3} \d{4}) – (\d{2} \w{3} \d{4})$/.exec(String(c.t)); if (dm && row?.id != null) return <DatesLive id={String(row.id)} name={rowName(row)} start={dm[1]} end={dm[2]} state={/green/.test(c.cls) ? 'Approved' : /red/.test(c.cls) ? 'Rejected' : 'Waiting'} why={c.tip ? String(c.tip).split(' · ')[1] : undefined} />; }
+      { const dm = /^(\d{2} \w{3} \d{4}) – (\d{2} \w{3} \d{4})$/.exec(String(c.t)); if (dm && row?.id != null) return <DatesLive id={String(row.id)} name={rowName(row)} start={dm[1]} end={dm[2]} state={/green/.test(c.cls) ? 'Approved' : /red/.test(c.cls) ? 'Rejected' : 'Waiting'} why={c.tip ? String(c.tip).split(' · ')[1] : /red/.test(c.cls) ? 'Dates clash with the host company season' /* the one reason the sample records carry */ : undefined} />; }
       /* a `Pending review` pill is a button that opens the review peek (prototype `data-act="saReview"`) */
       if (c.ico === 'chevron' && c.t === 'Pending review' && row) return <button type="button" title="Preview the application to review it" className="inline-flex" onClick={() => window.dispatchEvent(new CustomEvent('sa-review', { detail: { id: String(row.id) } }))}>{tagFrom(c.cls, c.t, c.ico)}</button>;
       return tagFrom(c.cls, c.t, c.ico);

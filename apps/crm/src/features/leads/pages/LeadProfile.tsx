@@ -1,3 +1,5 @@
+import { PartnerCell } from '@/components/organisms/DataTable/cells/PartnerCell';
+import { enrollMenuItems } from '@crm/shared/profile/enrollMenu';
 import { askedLeadTab, clearLeadTab } from '@crm/shared/profile/profileTab';
 // Page `LeadProfile` — one component per state; ../routes.ts says which one each route renders.
 import { ProfileTags } from '@crm/shared/profile/ProfileTags';
@@ -15,7 +17,7 @@ import { ChannelActions, Initials } from '@/components/templates/ProfilePage/par
 import { Avatar } from '@/components/atoms/Avatar';
 import { CopyText } from '@/components/molecules/CopyText';
 import { EditableField } from '@/components/molecules/EditableField';
-import { DropdownMenu, type DropdownItem } from '@/components/molecules/DropdownMenu';
+import { DropdownMenu } from '@/components/molecules/DropdownMenu';
 import { FieldEditor } from '@/components/molecules/FieldEditor';
 import { ConfirmDialog } from '@/components/molecules/ConfirmDialog';
 import { ChannelDialog, type ChannelKind } from '@/components/organisms/ChannelDialog';
@@ -66,6 +68,9 @@ export const Default = () => {
   return <LeadPage key={asked} id={id} rec={rec} untagged={id !== asked} />;
 };
 
+/* prototype `S.lead.enrolled`: once a lead is enrolled from this header, the header says "Enrolled" */
+let headerEnrolled = false;
+
 function LeadPage({ id, rec, untagged }: { id: string; rec: LeadProfileRec; untagged?: boolean }) {
   const go = useNavigate();
   const qc = useQueryClient();
@@ -89,7 +94,7 @@ function LeadPage({ id, rec, untagged }: { id: string; rec: LeadProfileRec; unta
   const labels = row?.labels ?? [];
   const archived = !!row?.archived;
   const interested = row?.prog ?? rec.c.programs;
-  const [enrolled, setEnrolled] = useState<string[]>(rec.c.enrolledIn);
+  const enrolled: string[] = (row as { progs?: string[] } | undefined)?.progs ?? rec.c.enrolledIn;
   const [majors, setMajors] = useState<string[]>(rec.c.majors);
   const [tab, setTab] = useState(askedLeadTab);
   useEffect(clearLeadTab, []);
@@ -157,10 +162,7 @@ function LeadPage({ id, rec, untagged }: { id: string; rec: LeadProfileRec; unta
     try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/plain' })); a.download = `${h.code}-application.txt`; a.click(); } catch { /* download blocked */ }
     log('downloaded the application'); toast('Application downloaded');
   };
-  const enrollItems: DropdownItem[] = [
-    { group: 'Cultural Exchange' }, ...EXP.map((x) => (enrolled.includes(x) ? { label: x, disabled: true, badge: 'Enrolled', tip: 'Already enrolled in this program' } : x)),
-    { group: 'Study Abroad' }, ...SAP.map((x) => (enrolled.includes(x) ? { label: x, disabled: true, badge: 'Enrolled', tip: 'Already enrolled in this program' } : x)),
-  ];
+  const enrollItems = enrollMenuItems(enrolled, EXP, SAP);
   const body = {
     Application: <ApplicationTab layout="fields" lead sections={[MAIN, PERS].map((s) => ({ ...s, open: open[s.key] !== false }))} onToggle={(k, o) => setOpen({ ...open, [k]: o })}
       onDownload={download} onEditSection={(k) => { const on = !lpEdit[k]; setLpEdit({ ...lpEdit, [k]: on }); if (on) setOpen({ ...open, [k]: true }); }}
@@ -196,7 +198,7 @@ function LeadPage({ id, rec, untagged }: { id: string; rec: LeadProfileRec; unta
           right: <ChannelActions
             onChannel={(c) => { if (c !== 'Skype') setChan(c); }}
             moreOpen={menu?.kind === 'more'} onMore={(a) => setMenu({ kind: 'more', anchor: a })}
-            end={<Button variant="primary" size="40" iconLeft="v:enroll" iconSize={18} className="!px-3" onClick={(e) => setMenu({ kind: 'enroll', anchor: e.currentTarget })}>Enroll</Button>}
+            end={<>{headerEnrolled ? <span className="h-10 px-3 rounded-xl bg-green-100 text-green-500 text-sm font-medium inline-flex items-center gap-2" data-tip={`Enrolled in:\n${enrolled.join('\n') || 'a program'}`}><Icon name="v:tickCircle" size={18} color="var(--c-green-500)" />Enrolled</span> : null}<Button variant="primary" size="40" iconLeft="v:enroll" iconSize={18} className="!px-3" onClick={(e) => setMenu({ kind: 'enroll', anchor: e.currentTarget })}>Enroll</Button></>}
             lead={<>
               <Button variant="white" size="40" className="!px-3" onClick={() => { const undo = write((r) => ({ ...r, archived: !archived })); log(archived ? 'unarchived this lead' : 'archived this lead'); undoToast(archived ? 'Lead unarchived' : 'Lead archived', undo); }}>
                 <span className="inline-flex text-grey-700"><Icon name="vx:archive" size={18} /></span>{archived ? 'Unarchive' : 'Archive'}
@@ -210,7 +212,7 @@ function LeadPage({ id, rec, untagged }: { id: string; rec: LeadProfileRec; unta
           assigned: <span className="ml-auto text-xs text-grey-600 inline-flex items-center gap-1.5">Assigned to <span className="lp-edit" onClickCapture={(e) => { const c = (e.target as HTMLElement).closest<HTMLElement>('.fc'); if (c) { e.stopPropagation(); setEdit({ kind: 'assigned', anchor: c }); } }}><EditableField type="single" label="Assigned to" value={assigned} render={(v: string) => <><Avatar name={v} size={20} /><span className="cell">{v}</span></>} /></span></span>,
           info: <div className="flex items-center gap-x-8 gap-y-2 flex-wrap mt-4 px-1">
             <span className="flex items-center gap-2 text-sm text-grey-600"><Icon name="v:building" size={16} color="var(--c-grey-600)" /><span>Partner</span>
-              <span className="font-medium text-grey-900 lp-edit" onClickCapture={(e) => { const c = (e.target as HTMLElement).closest<HTMLElement>('.fc'); if (c) { e.stopPropagation(); setEdit({ kind: 'partner', anchor: c }); } }}><EditableField type="single" label="Partner" value={partner} /></span></span>
+              <span className="font-medium text-grey-900 lp-edit" onClickCapture={(e) => { const c = (e.target as HTMLElement).closest<HTMLElement>('.fc'); if (c) { e.stopPropagation(); setEdit({ kind: 'partner', anchor: c }); } }}><PartnerCell value={partner || null} /></span></span>
             {([['v:calendar', 'Next Follow Up', nextFu], ['v:activity', 'Last Update', lastUpdate]] as const).map(([icon, label, v]) => (
               <span key={label} className="flex items-center gap-2 text-sm text-grey-600"><Icon name={icon} size={16} color="var(--c-grey-600)" /><span>{label}</span><span className="font-medium text-grey-900">{v}</span></span>
             ))}
@@ -265,7 +267,7 @@ function LeadPage({ id, rec, untagged }: { id: string; rec: LeadProfileRec; unta
       {enroll ? (
         <EnrollPopover name={h.name} email={h.email} program={enroll.program} programCode={progCode(enroll.program)} step={enroll.step}
           onClose={() => setEnroll(null)}
-          onEnroll={() => { setEnroll({ ...enroll, step: 'enrolling' }); window.setTimeout(() => { setEnrolled((e) => (e.includes(enroll.program) ? e : [...e, enroll.program])); log(`enrolled in ${enroll.program}`); setEnroll({ program: enroll.program, step: 'done' }); }, 900); }}
+          onEnroll={() => { setEnroll({ ...enroll, step: 'enrolling' }); window.setTimeout(() => { write((r) => { const progs = (r as { progs?: string[] }).progs ?? enrolled; return { ...r, progs: progs.includes(enroll.program) ? progs : [...progs, enroll.program] } as LeadRow; }); headerEnrolled = true; setEnroll({ program: enroll.program, step: 'done' }); }, 500); }}
           onOpenProfile={() => { setEnroll(null); go('/profile'); }} />
       ) : null}
       {appMore ? (() => { const ed = !!(lpEdit.main || lpEdit.pers); return (

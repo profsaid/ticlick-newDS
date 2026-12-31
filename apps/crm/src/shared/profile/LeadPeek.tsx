@@ -1,3 +1,4 @@
+import { enrollMenuItems } from '@crm/shared/profile/enrollMenu';
 import { PeekChat } from './PeekChat';
 import { setLeadName, useLeadName } from './leadNames';
 import { ParticipantPeek } from './ParticipantPeek';
@@ -8,7 +9,7 @@ const EX_STG = ['Profile', 'Ticket', 'Interview', 'Visa', 'Travel'];
 const CE_PROGRAMS = ['Travel in Turkey', 'WT USA', 'English in UK', 'Internship', 'Camp Counselor', 'Summer Work & Travel', 'Au Pair USA', 'Teach Abroad', 'Volunteer in Spain', 'Hospitality in Dubai'];
 const SA_PROGRAMS = ['Engineering in Germany', 'Business in the UK', 'Medicine in Hungary', 'Design in Italy', 'Computer Science in the Netherlands', 'Fashion in France', 'Law in Ireland', 'Architecture in Spain'];
 const programCode = (v: string) => `#PRG-${2600 + Math.max(0, [...CE_PROGRAMS, ...SA_PROGRAMS].indexOf(v)) * 7}`;
-import { DropdownMenu, type DropdownItem } from '@/components/molecules/DropdownMenu';
+import { DropdownMenu } from '@/components/molecules/DropdownMenu';
 import { EnrollPopover } from '@/components/organisms/EnrollPopover';
 import { PhoneEditor } from '@/components/molecules/PhoneEditor';
 import { PROGS, UNIS } from '@crm/shared/table/fc';
@@ -148,8 +149,7 @@ function Panel({ rec, id, ids, onChange, onClose, tags, onProgram }: { rec: Rec;
   const [enrollAt, setEnrollAt] = useState<HTMLElement | null>(null);
   const [enroll, setEnroll] = useState<{ program: string; step: 'ask' | 'enrolling' | 'done' } | null>(null);
   const enrolled = (c as { enrolledIn?: string[] }).enrolledIn ?? [];
-  const mark = (x: string) => (enrolled.includes(x) ? { label: x, disabled: true, badge: 'Enrolled', tip: 'Already enrolled in this program' } : x);
-  const enrollItems: DropdownItem[] = [{ group: 'Cultural Exchange' }, ...CE_PROGRAMS.map(mark), { group: 'Study Abroad' }, ...SA_PROGRAMS.map(mark)];
+  const enrollItems = enrollMenuItems(enrolled, CE_PROGRAMS, SA_PROGRAMS);
   const doEnroll = (program: string) => {
     setEnroll({ program, step: 'enrolling' });
     window.setTimeout(() => {
@@ -158,7 +158,7 @@ function Panel({ rec, id, ids, onChange, onClose, tags, onProgram }: { rec: Rec;
       qc.setQueryData<{ id: string; progs: string[]; upd?: string }[]>(key, (rs) => rs?.map((r) => (r.id === id && !r.progs.includes(program) ? { ...r, progs: [...r.progs, program], upd: 'Just now' } : r)));
       setCf((x) => ({ ...x, enrolledIn: enrolled.includes(program) ? enrolled : [...enrolled, program] }));
       setEnroll({ program, step: 'done' });
-    }, 900);
+    }, 500);
   };
   return (
     <>

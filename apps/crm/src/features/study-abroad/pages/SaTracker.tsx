@@ -88,7 +88,12 @@ export const Default = () => {
     );
   };
   const fixture = shown ? trackerFixture(shown, tab, pend, query, acts) : undefined;
-  const controls = useMemo(() => trackerControls(tab === 'Exited' && pend ? 'Exited pending' : tab), [tab, pend]);
+  /* an empty tab keeps the Filter fields of the last tab that had rows (the prototype reads them from the table it drew last) */
+  const view = tab === 'Exited' && pend ? 'Exited pending' : tab;
+  const filled = useRef<{ view: string; fixture: typeof fixture }>();
+  if (fixture?.rows.length) filled.current = { view, fixture };
+  const from = filled.current ?? { view, fixture };
+  const controls = trackerControls(from.view, from.fixture);
   const ctl = useTableControls(fixture, controls);
   const archNow = ctl.tableProps.filters['x:Archived'] ?? [];
   if (archNow.join('|') !== archSel.join('|')) setArchSel(archNow);

@@ -135,8 +135,13 @@ export const CONTROLS: Record<'applications' | 'all-participants' | 'placements'
       { label: 'Assignee', col: 'Assigned to', values: ASSIGNEES }, { label: 'Stages', col: 'Stage', values: EX_STG }, { label: 'Partner', col: 'Partner' }, { label: 'Sponsor', col: 'Sponsor', values: ['CIEE', 'Intrax', 'InterExchange'] }, { label: 'Placement Status', col: 'Placement status', values: PLACE_ST },
       { label: 'Label', col: 'Labels', values: LABEL_LIST },
       { label: 'Invoice', col: 'pay', x: { type: 'multi', values: ['Paid', 'Partially Paid', 'Unpaid'], get: (r) => (r as { pay?: string }).pay ?? '' } }, { label: 'Visa status', col: 'Visa status', values: VISA_ST }, { label: 'Enrolled date', col: 'Enrolled date', type: 'dq' },
-      { label: 'Reached at', col: 'Reached at', type: 'dq' }, LAST_UPD, { label: 'Applications Status', col: 'Applications Status', force: true }, { label: 'Application form', col: 'Application', force: true }, { label: 'Passport copy', col: 'Passport', force: true }, { label: 'Photo', col: 'Photo', force: true },
-      { label: 'Program Start & End Date', col: 'Program Start & End Date', type: 'dq' }, ...FLIGHTS, ...NOTE_FIELDS,
+      { label: 'Reached at', col: 'Reached at', type: 'dq' }, LAST_UPD, { label: 'Applications Status', col: 'Applications Status' }, { label: 'Participant status', col: 'Participant status', x: { type: 'multi', ifColumn: true, derive: true,
+        /* status and exit reason only: the refund and withdrawal-request tags are not part of the value (prototype `pstOf`) */
+        get: (_r, cell) => cellText(cell('Participant status')).replace(/ (Refunded|Refund pending)$/, '').replace('Withdrawal requested', 'Active') } },
+      /* the step columns of the open stage (prototype `autoSpec`: a choice column with two values or more) */
+      ...['Flight booked', 'Ticket uploaded', 'Interview booked', 'Interview passed', 'Pre-departure briefing', 'Arrival confirmed'].map((l): FilterSpec => ({ label: l, col: l, x: { type: 'multi', ifColumn: true, derive: true, get: (_r, cell) => (cellText(cell(l)) === 'Done' ? 'Done' : 'Not done') } })),
+      { label: 'Application form', col: 'Application', force: true }, { label: 'Passport copy', col: 'Passport', force: true }, { label: 'Photo', col: 'Photo', force: true },
+      { label: 'Program Start & End Date', col: 'Program Start & End Date', type: 'dq', force: true }, ...FLIGHTS.map((f) => ({ ...f, force: true })), ...NOTE_FIELDS,
       /* 13 Dec (Saeed): Archived is no tab — it is the last field (prototype `ARCH_SP`). Nothing picked = archived records stay out (`pstArchOk`), applied by the Tracker page. */
       { label: 'Archived', col: 'Archived', x: { type: 'multi', values: ['Archived', 'Not archived'], get: (r) => ((r as { arch?: number }).arch ? 'Archived' : 'Not archived') } },
     ],
@@ -233,8 +238,33 @@ const TRACKER_TABS: Record<string, [filters: string, groups: string]> = {
   'Exited pending': ['Assignee|Programs|Requests', 'Program|Request'],
   Exited: ['Assignee|Left at stage|Programs|Exit reason|University informed|Closed by|Refunds|Intake|Exited on|Archived', 'Status|Program'],
 };
-export function trackerControls(tab: string): ControlsSpec {
+/* The SA Tracker's choice lists, read from the open tab's rows as the prototype's `autoSpec` reads them: the record's text (not the cell's), "None" when a row has none, date presets when the texts parse as dates */
+const blank = (t: string) => !t || t === '—' || t === '–';
+const filterText = (c: unknown) => { const x = c as { ft?: string; t?: string } | undefined; const t = x?.ft ?? cellText(c as never); return blank(t) ? '' : t; };
+/** Prototype `fuParse`: whatever the browser's `Date` takes, so "Sep 2027", "REF-48014" and "10%" are dates there too. */
+const protoIso = (t: string) => { const d = new Date(t); return !t || Number.isNaN(d.getTime()) ? '' : new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+function saField(f: FilterSpec, tab: string, rows: { cells: unknown[] }[], at: (label: string) => number): FilterSpec {
+  const col = f.col;
+  const texts = (get: (c: unknown) => string) => rows.map((r) => get(r.cells[at(col)]));
+  const multi = (get: (c: unknown) => string, fixed?: string[]): FilterSpec => {
+    const all = texts(get); const values = fixed ?? [...new Set(all.filter(Boolean))];
+    return { label: f.label, col, x: { type: 'multi', values: all.some((t) => !t) && !fixed ? [...values, '__none'] : values, get: (_r, cell) => get(cell(col)) } };
+  };
+  const dq: FilterSpec = { label: f.label, col, x: { type: 'dq', none: true, get: (_r, cell) => protoIso(filterText(cell(col))) } };
+  switch (f.label) {
+    case 'Assignee': return multi(filterText, ASSIGNEES);
+    case 'Programs': return multi((c) => (c as { sv?: string } | undefined)?.sv ?? '');
+    case 'Offers': case 'Days waiting': case 'Requests': return multi(filterText);
+    case 'University informed': return multi((c) => /^(Not informed|Informed)/.exec(filterText(c))?.[1] ?? '', ['Informed', 'Not informed', '__none']);
+    case 'Visa status': return multi(filterText, VISA_ST.filter((v) => v !== 'Not started'));
+    case 'Intake': case 'School reference': case 'Rate': case 'Program starts': case 'Destination flight': case 'Return flight': return dq;
+    case 'Application deadline': return tab === 'Preparing' || tab === 'Uni Application' ? multi(filterText) : f;
+    default: return f;
+  }
+}
+export function trackerControls(tab: string, fixture?: { cols: { label: string }[]; rows: { cells: unknown[] }[] }): ControlsSpec {
   const [f, g] = TRACKER_TABS[tab] ?? TRACKER_TABS.All!;
   const fields = f.split('|'), groups = g.split('|');
-  return { filters: SA_CONTROLS.tracker.filters.filter((x) => fields.includes(x.label)), groups: SA_CONTROLS.tracker.groups.filter((x) => groups.includes(x.label)) };
+  const at = (label: string) => fixture?.cols.findIndex((c) => c.label === label) ?? -1;
+  return { filters: SA_CONTROLS.tracker.filters.filter((x) => fields.includes(x.label)).map((x) => (fixture ? saField(x, tab, fixture.rows, at) : x)), groups: SA_CONTROLS.tracker.groups.filter((x) => groups.includes(x.label)) };
 }

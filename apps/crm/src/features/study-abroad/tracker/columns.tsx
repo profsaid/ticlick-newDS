@@ -66,7 +66,8 @@ function deadlineCell(r: SaRec): CellDesc {
   const x = deadline(r);
   if (!x) return node(dash(), '—');
   const n = daysTo(x.d);
-  return node(two(date(x.d), x.l + (n < 0 ? ' · overdue' : n <= 7 ? ` · in ${n}d` : ''), n < 0 ? 'text-red-600 font-medium' : n <= 7 ? 'text-secondary-1100' : 'text-grey-900'), date(x.d));
+  const sub = x.l + (n < 0 ? ' · overdue' : n <= 7 ? ` · in ${n}d` : '');
+  return { ...node(two(date(x.d), sub, n < 0 ? 'text-red-600 font-medium' : n <= 7 ? 'text-secondary-1100' : 'text-grey-900'), date(x.d)), ft: `${date(x.d)} ${sub}` /* the Filter panel lists the whole cell */ };
 }
 
 function informedCell(r: SaRec): CellDesc {
@@ -245,7 +246,7 @@ function columnsFor(tab: string, pend: boolean, file: TrackerFile, acts: Acts): 
   if (pend) {
     return [student, program,
       { label: 'Current stage', w: 177, cell: (r) => text(stageName(r.stg)) },
-      { label: 'Request', w: 320, cell: (r) => node(<div className="leading-tight min-w-0"><span className="cell truncate" title={r.wreq?.why}>{`“${r.wreq?.why ?? ''}”`}</span><span className="sub2">{`From the Student Portal · ${r.wreq?.at ?? ''}`}</span></div>, r.wreq?.why ?? '') },
+      { label: 'Request', w: 320, cell: (r) => ({ ...node(<div className="leading-tight min-w-0"><span className="cell truncate" title={r.wreq?.why}>{`“${r.wreq?.why ?? ''}”`}</span><span className="sub2">{`From the Student Portal · ${r.wreq?.at ?? ''}`}</span></div>, r.wreq?.why ?? ''), ft: `“${r.wreq?.why ?? ''}” From the Student Portal · ${r.wreq?.at ?? ''}` }) },
       assigned,
       { label: 'Action', w: 270, sort: false, cell: (r) => node(
         <span className="flex items-center gap-1.5">
@@ -292,7 +293,7 @@ function columnsFor(tab: string, pend: boolean, file: TrackerFile, acts: Acts): 
     case 'Uni Application': return [...head, appDl, channel, fee, ...tail];
     case 'Offer': return [...head, { label: 'School answer so far', w: 230, cell: (r) => schoolAnswerCell(r, acts) },
       { label: 'Submitted', w: 165, cell: (r) => text(r.sub ? date(r.sub) : '—') },
-      { label: 'Days waiting', w: 170, cell: (r) => (r.sub ? node(two(-daysTo(r.sub), 'since submitted', 'tnum'), String(-daysTo(r.sub))) : node(dash(), '—')) },
+      { label: 'Days waiting', w: 170, cell: (r) => (r.sub ? { ...node(two(-daysTo(r.sub), 'since submitted', 'tnum'), String(-daysTo(r.sub))), ft: `${-daysTo(r.sub)} since submitted` } : node(dash(), '—')) },
       { label: 'School reference', w: 200, cell: (r) => text(r.ref || '—') }, assigned, status, next];
     case 'Deposit': return [...head, offer, { label: 'Offer date', w: 154, cell: (r) => text(r.offerOn ? date(r.offerOn) : '—') }, { label: 'Accept by', w: 165, cell: (r) => text(r.acceptBy ? date(r.acceptBy) : '—') }, deposit,
       { label: 'Deposit due', w: 162, cell: (r) => text(r.depPaid ? 'Paid' : r.depDue || r.acceptBy ? date(r.depDue || r.acceptBy) : '—') }, conditions, informed, assigned, status, next];

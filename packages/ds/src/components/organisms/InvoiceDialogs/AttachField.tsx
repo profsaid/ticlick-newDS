@@ -11,10 +11,12 @@ export interface AttachFieldProps {
   label: string;
   /** The attached file, or `null` after Remove. */
   onChange?: (file: File | null) => void;
+  /** Greyed out and not pressable (e.g. no deposit required). */
+  disabled?: boolean;
 }
 
 /** Prototype `uaFile` with its real file picker (15 Dec 18:37): opens the picker or takes a dropped file; shows name, size, Replace, View file and Remove. PDF, image or Word, up to 10 MB. */
-export function AttachField({ label, onChange }: AttachFieldProps) {
+export function AttachField({ label, onChange, disabled }: AttachFieldProps) {
   const [file, setFile] = useState<{ file: File; url: string } | null>(null);
   const [error, setError] = useState('');
   const [over, setOver] = useState(false);
@@ -30,9 +32,10 @@ export function AttachField({ label, onChange }: AttachFieldProps) {
     onChange?.(f);
   };
   return (
-    <span className="flex flex-col">
+    <span className="contents">
       <button ref={button} type="button"
-        className={clsx('h-11 w-full rounded-xl border border-dashed border-primary-300 bg-primary-30 px-3 text-sm text-grey-700 text-left inline-flex items-center gap-2', file && '!border-primary-1000', error && '!border-red-500', over && '!bg-primary-100')}
+        className={clsx('h-11 w-full rounded-xl border border-dashed border-primary-300 bg-primary-30 px-3 text-sm text-grey-700 text-left inline-flex items-center gap-2', file && '!border-primary-1000', error && '!border-red-500', over && '!bg-primary-100', disabled && 'opacity-50 pointer-events-none')}
+        disabled={disabled}
         onClick={(e) => { e.preventDefault(); input.current?.click(); }}
         onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)}
         onDrop={(e) => { e.preventDefault(); setOver(false); take(e.dataTransfer?.files?.[0]); }}>

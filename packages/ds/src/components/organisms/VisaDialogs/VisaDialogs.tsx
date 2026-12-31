@@ -1,7 +1,8 @@
 import { useState, type ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { Modal } from '@/components/molecules/Modal';
-import { UaFile, UaGrid, UaInput, UaNote } from '@/components/organisms/AddPaymentDrawer/UaForm';
+import { AttachField } from '@/components/organisms/InvoiceDialogs/AttachField';
+import { UaGrid, UaInput, UaNote } from '@/components/organisms/AddPaymentDrawer/UaForm';
 import { isFutureInterview, visaDate, visaToday, VISA_RESULT_SET, type VisaAttempt, type VisaResult } from '@/utils/visa';
 
 /** Radio cards in two columns (prototype `radios()`, `ua-opt`). */
@@ -121,12 +122,12 @@ export type VisaReceivedEntry = { what: 'Visa received'; on: string; file?: stri
 export function VisaReceivedDialog({ name, program, interviewDate, onSave, onClose, inline }: { name: string; program: string; interviewDate: string; onSave: (e: VisaReceivedEntry) => void; onClose: () => void; inline?: boolean }) {
   const [what, setWhat] = useState('');
   const [on, setOn] = useState(visaToday());
-  const [file, setFile] = useState(false);
+  const [file, setFile] = useState('');
   const [note, setNote] = useState('');
   const [tried, setTried] = useState(false);
   const save = () => {
     if (!what) return;
-    if (what === 'Visa received') { if (!on) { setTried(true); return; } onSave({ what, on, file: file ? 'File.pdf' : undefined }); }
+    if (what === 'Visa received') { if (!on) { setTried(true); return; } onSave({ what, on, file: file || undefined }); }
     else onSave({ what: 'Refused after approval', note: note.trim() });
   };
   return (
@@ -137,7 +138,7 @@ export function VisaReceivedDialog({ name, program, interviewDate, onSave, onClo
         {what === 'Visa received' ? (
           <div className="flex flex-col gap-4">
             <Field label="Received on *" error={tried && !on ? 'Enter the date' : undefined}><UaInput type="date" value={on} onChange={(e) => setOn(e.target.value)} /></Field>
-            <div className="flex flex-col gap-1.5 text-sm font-medium text-grey-900">Copy of the visa (optional)<UaFile onClick={() => setFile((x) => !x)}>{file ? '✓ File.pdf attached' : 'Attach file'}</UaFile></div>
+            <div className="flex flex-col gap-1.5 text-sm font-medium text-grey-900">Copy of the visa (optional)<AttachField label="Attach file" onChange={(f) => setFile(f?.name ?? '')} /></div>
           </div>
         ) : null}
         {what === 'Refused after approval' ? (

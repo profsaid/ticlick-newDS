@@ -7,6 +7,7 @@ import { Icon } from '@/components/atoms/Icon';
 import { type ModalAction } from '@/components/molecules/Modal';
 import { DropdownMenu } from '@/components/molecules/DropdownMenu';
 import { ExitRefund, type ExitRefundChoice } from '@/components/molecules/ExitRefund';
+import { AttachField } from '@/components/organisms/InvoiceDialogs';
 import { UaField, UaGrid, UaInput, UaNote, UaOptions, UaTextarea } from '@/components/organisms/AddPaymentDrawer/UaForm';
 import { ScheduleAppointmentDrawer } from '@/components/organisms/ScheduleAppointmentDrawer';
 import { allPayments, ledgerMoney, refunded } from '@/utils/ledger';
@@ -61,15 +62,8 @@ const Label = ({ label, children }: { label: ReactNode; children: ReactNode }) =
 const Check = ({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) => (
   <label className="flex items-center gap-2.5 text-sm text-grey-900"><input type="checkbox" className="ck shrink-0" checked={checked} onChange={(e) => onChange(e.target.checked)} />{label}</label>
 );
-/** "Attach …": the chosen file's name takes the text's place. */
-function Attach({ text, value, onPick, disabled }: { text: string; value: string; onPick: (name: string) => void; disabled?: boolean }) {
-  return (
-    <label className={clsx('h-11 w-full rounded-xl border border-dashed border-primary-300 bg-primary-30 px-3 text-sm text-grey-700 text-left inline-flex items-center gap-2 cursor-pointer', disabled && 'opacity-50 pointer-events-none')}>
-      <Icon name="v:paperclip" size={16} /><span className="truncate">{value || text}</span>
-      <input type="file" className="sr-only" disabled={disabled} onChange={(e) => onPick(e.target.files?.[0]?.name ?? '')} />
-    </label>
-  );
-}
+/** "Attach …": a real file field (pick or drop); the dialog keeps the file's name. */
+const Attach = ({ text, onPick, disabled }: { text: string; onPick: (name: string) => void; disabled?: boolean }) => <AttachField label={text} disabled={disabled} onChange={(f) => onPick(f?.name ?? '')} />;
 function Select({ label, value, options, onPick, search }: { label: string; value: string; options: string[]; onPick: (v: string) => void; search?: boolean }) {
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   return (
@@ -170,7 +164,7 @@ function Submit({ program, file, r, onClose }: { program: string; file: TrackerF
           <MoneyInput label="Application fee" value={fee} onChange={setFee} currency={cur} onCurrency={setCur} />
         </Label>
         {+fee > 0 ? <Label label="Who paid? *"><Radios values={[['Paid by student'], ['Paid by agency'], ['Not paid yet'], ['Waived']]} value={paid} onPick={setPaid} /></Label> : null}
-        <Label label="Proof of submission (optional)"><Attach text="Attach file" value={proof} onPick={setProof} /></Label>
+        <Label label="Proof of submission (optional)"><Attach text="Attach file" onPick={setProof} /></Label>
         <UaNote>After saving, the application moves to <b>{stageName(next)}</b> stage as <b>Waiting school decision</b>. If you pick a response date, the table shows it as the next deadline.</UaNote>
       </Body>
     </Shell>
@@ -185,7 +179,7 @@ function School({ program, file, r, onClose, onState }: { program: string; file:
   const [type, setType] = useState('Conditional'), [by, setBy] = useState(''), [amt, setAmt] = useState(String(r.depAmt || '').replace(/[^\d.]/g, '')), [letter, setLetter] = useState('');
   const [cur, setCur] = useState(r.cur || '$');
   const [wd, setWd] = useState(r.waitDate ?? ''), [ask, setAsk] = useState(r.infoAsk ?? ''), [due, setDue] = useState(r.infoDue ?? '');
-  const [why, setWhy] = useState(''), [note, setNote] = useState(''), [rej, setRej] = useState('');
+  const [why, setWhy] = useState(''), [note, setNote] = useState(''), [, setRej] = useState('');
   const run = () => {
     if (!sd) { toast('Choose what the school said'); return false; }
     if (sd === 'Offer') {
@@ -220,7 +214,7 @@ function School({ program, file, r, onClose, onState }: { program: string; file:
               <Label label="Deposit amount"><MoneyInput label="Deposit amount" value={amt} onChange={setAmt} currency={cur} onCurrency={setCur} /></Label>
             </UaGrid>
           )}
-          <Label label="Offer letter (optional)"><Attach text="Attach file" value={letter} onPick={setLetter} /></Label>
+          <Label label="Offer letter (optional)"><Attach text="Attach file" onPick={setLetter} /></Label>
           <UaNote>{noDep ? <>After saving, the application moves to <b>{stageName(next)}</b> stage. Record there whether the student accepts, declines or asks to defer, then the final offer.</> : <>After saving, the application moves to <b>{stageName(next)}</b> stage, where the student accepts or declines.</>}</UaNote>
         </> : null}
         {sd === 'Waitlisted' ? <>
@@ -239,7 +233,7 @@ function School({ program, file, r, onClose, onState }: { program: string; file:
         {exit ? <>
           <Label label="Reason the school gave *"><Radios value={why} onPick={setWhy} values={REJECT_WHY.map((x) => [x])} /></Label>
           <UaField label="Note"><UaInput value={note} placeholder="Anything the school wrote" onChange={(e) => setNote(e.target.value)} /></UaField>
-          <Label label="Rejection letter (optional)"><Attach text="Attach file" value={rej} onPick={setRej} /></Label>
+          <Label label="Rejection letter (optional)"><Attach text="Attach file" onPick={setRej} /></Label>
           <UaNote>After saving, the application moves to <b>Exited · Rejected by school</b> with the reason you picked.</UaNote>
         </> : null}
       </Body>
@@ -297,7 +291,7 @@ function Deposit({ program, file, r, onClose }: { program: string; file: Tracker
             <UaField label="Paid on *"><UaInput type="date" value={on} disabled={nr} onChange={(e) => setOn(e.target.value)} /></UaField>
           </UaGrid>
           <Check label="Deposit not required" checked={nr} onChange={setNr} />
-          <Label label="Receipt (optional)"><Attach text="Attach receipt" value={rcp} disabled={nr} onPick={setRcp} /></Label>
+          <Label label="Receipt (optional)"><Attach text="Attach receipt" disabled={nr} onPick={setRcp} /></Label>
           <Check label="University informed" checked={uni} onChange={setUni} />
           <UaNote>{nr ? <>No deposit for this application. After saving, the application moves to <b>{stageName(next)}</b> stage.</> : <>After saving, the deposit is sent to the school and the application moves to <b>{stageName(next)}</b> stage.</>}</UaNote>
         </> : null}
@@ -338,7 +332,7 @@ function Deferral({ program, r, onClose }: { program: string; r: SaRec; onClose:
         <UaGrid><UaField label="Requested on"><UaInput value={r.deferOn ? date(r.deferOn) : ''} disabled /></UaField><UaField label="Reason"><UaInput value={r.deferWhy ?? ''} disabled /></UaField></UaGrid>
         <Label label="What did the school say? *"><Radios value={da} onPick={setDa} values={[['Approved by school'], ['Rejected by school'], ['Student cancelled it']]} /></Label>
         {ok ? <UaField label="New deadline to accept the offer (optional)"><UaInput type="date" value={nab} onChange={(e) => setNab(e.target.value)} /></UaField> : null}
-        <Label label="School email or updated offer letter (optional)"><Attach text="Attach file" value={mail} onPick={setMail} /></Label>
+        <Label label="School email or updated offer letter (optional)"><Attach text="Attach file" onPick={setMail} /></Label>
         <UaNote>{!da ? 'Pick the school’s answer.' : ok ? <>The intake changes to <b>{r.deferTo}</b> and the old intake ({r.intake}) stays in the history. The application moves to <b>Preparing</b> stage for the new intake.</>
           : r.stg === 'Final Offer' ? <>The intake stays <b>{r.intake}</b>. The application stays in <b>Final Offer</b> stage: record whether the student accepts or declines the offer.</>
           : <>The intake stays <b>{r.intake}</b>. The application stays in <b>Student Decision</b> stage: the student pays the deposit, or exits the program.</>}</UaNote>
@@ -352,7 +346,7 @@ const DOC_NO: Record<string, string> = { 'CAS (UK)': 'CAS number', 'I-20 (USA)':
 function Final({ program, file, r, onClose }: { program: string; file: TrackerFile; r: SaRec; onClose: () => void }) {
   const next = nextOf(r, file.hidden)!;
   const [on, setOn] = useState(todayIso());
-  const [docs, setDocs] = useState([{ type: DOC_TYPES[0], no: '', on: '', file: '' }]);
+  const [docs, setDocs] = useState([{ k: 0, type: DOC_TYPES[0], no: '', on: '', file: '' }]);
   const set = (i: number, p: Partial<(typeof docs)[number]>) => setDocs(docs.map((d, k) => (k === i ? { ...d, ...p } : d)));
   const run = () => {
     if (!on) { toast('Enter the date'); return false; }
@@ -368,7 +362,7 @@ function Final({ program, file, r, onClose }: { program: string; file: TrackerFi
         <div className="flex flex-col gap-2">
           <span className="text-sm font-semibold text-grey-1000">Documents from the school <span className="font-normal text-grey-600">(optional)</span></span>
           {docs.map((d, i) => (
-            <div key={i} className="flex flex-col gap-3 rounded-xl bg-primary-50 p-3 font-normal [&_label.border-dashed]:bg-white">
+            <div key={d.k} className="flex flex-col gap-3 rounded-xl bg-primary-50 p-3 font-normal [&_button.border-dashed]:bg-white">
               <div className="flex items-center gap-2">
                 <span className="flex-1 flex flex-col"><Select label="Document type" value={d.type} options={DOC_TYPES} onPick={(v) => set(i, { type: v })} /></span>
                 <button type="button" className="iconbtn !w-10 !h-10 !rounded-xl shrink-0" aria-label="Remove document" onClick={() => setDocs(docs.filter((_, k) => k !== i))}><Icon name="v:trash" size={16} /></button>
@@ -377,10 +371,10 @@ function Final({ program, file, r, onClose }: { program: string; file: TrackerFi
                 {DOC_NO[d.type] ? <UaField label={DOC_NO[d.type]}><UaInput value={d.no} onChange={(e) => set(i, { no: e.target.value })} /></UaField> : null}
                 <div className={clsx(!DOC_NO[d.type] && 'col-span-2')}><UaField label="Issued on"><UaInput type="date" value={d.on} onChange={(e) => set(i, { on: e.target.value })} /></UaField></div>
               </UaGrid>
-              <Attach text="Attach the document" value={d.file} onPick={(v) => set(i, { file: v })} />
+              <Attach text="Attach the document" onPick={(v) => set(i, { file: v })} />
             </div>
           ))}
-          <button type="button" className="h-10 self-start px-1 inline-flex items-center gap-2 text-sm font-medium text-primary-1000 hover:underline" onClick={() => setDocs([...docs, { type: DOC_TYPES[0], no: '', on: '', file: '' }])}><Icon name="v:add" size={16} />Add another document</button>
+          <button type="button" className="h-10 self-start px-1 inline-flex items-center gap-2 text-sm font-medium text-primary-1000 hover:underline" onClick={() => setDocs([...docs, { k: Math.max(0, ...docs.map((d) => d.k)) + 1, type: DOC_TYPES[0], no: '', on: '', file: '' }])}><Icon name="v:add" size={16} />Add another document</button>
           </div>
         <p className="text-xs text-grey-600">Shown to the student in the portal.</p>
       </Body>
@@ -500,7 +494,7 @@ function VisaReceived({ program, file, r, onClose }: { program: string; file: Tr
         <Label label="What happened? *"><Radios value={what} onPick={setWhat} values={[['Visa received'], ['Refused after approval']]} /></Label>
         {what === 'Visa received' ? <>
           <UaField label="Received on *"><UaInput type="date" value={on} onChange={(e) => setOn(e.target.value)} /></UaField>
-          <Label label="Copy of the visa (optional)"><Attach text="Attach file" value={copy} onPick={setCopy} /></Label>
+          <Label label="Copy of the visa (optional)"><Attach text="Attach file" onPick={setCopy} /></Label>
         </> : null}
         {what === 'Refused after approval' ? <>
           <UaField label="Note (optional)"><UaTextarea value={note} placeholder="What the embassy said" onChange={(e) => setNote(e.target.value)} /></UaField>
@@ -527,7 +521,7 @@ function Join({ program, r, onClose }: { program: string; r: SaRec; onClose: () 
           <UaField label="Join date *"><UaInput type="date" value={on} onChange={(e) => setOn(e.target.value)} /></UaField>
           <UaField label="Student number (optional)"><UaInput value={no} placeholder="Enter the student number" onChange={(e) => setNo(e.target.value)} /></UaField>
         </UaGrid>
-        <Label label="Proof (optional)"><Attach text="Attach proof" value={proof} onPick={setProof} /></Label>
+        <Label label="Proof (optional)"><Attach text="Attach proof" onPick={setProof} /></Label>
         <UaNote>{com ? <>The application moves to <b>Commission</b> stage, where you create the invoice ({planText(r)}) and record the payments.</> : <>This school pays no commission, so the application becomes <b>Completed</b>.</>}</UaNote>
       </Body>
     </Shell>

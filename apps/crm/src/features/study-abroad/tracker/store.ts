@@ -53,6 +53,19 @@ function put(program: string, next: SaRec) {
   DB.set(program, { ...f, rows: f.rows.map((r) => (r.id === next.id ? next : r)) });
 }
 
+/** A record added by hand (prototype `uaAdd`): first in the list; the student's other applications count it in their priorities. */
+export function addRec(program: string, x: Pick<SaRec, 'name' | 'school' | 'major' | 'intake' | 'ch' | 'appDl'>) {
+  const f = DB.get(program)!;
+  const of = f.rows.filter((r) => r.name === x.name).length + 1;
+  const r = {
+    ...x, id: `SSN${Date.now()}`, code: `#UA-${9000 + f.rows.length}`, cc: 'UK', city: 'Edinburgh', level: 'Master’s', program,
+    status: 'Shortlisted', detail: 'Not started', assigned: 'Ahmad Al-Mashaikh', submitted: '', prio: of, of, cur: '£', tuition: 24000, fee: '£60', feeSt: '', com: 2400, comRate: '10%', comSt: '',
+    upd: 'Just now', stg: 'Shortlist', pst: 'Active', ss: '', ref: '', sub: '', offer: '', acceptBy: '', dep: 0, depPaid: 0, depDue: '', doc: '', docNo: '', enr: '', reason: '', was: '', closedOn: '', appPct: 0, apTip: '',
+  } as SaRec;
+  DB.set(program, { ...f, rows: [r, ...f.rows.map((o) => (o.name === x.name ? { ...o, of } : o))] });
+  emit();
+}
+
 /** Changes one record; returns what puts it back. */
 export function change(program: string, id: string, patch: Partial<SaRec> | ((r: SaRec) => void), track = true): () => void {
   const f = DB.get(program)!;

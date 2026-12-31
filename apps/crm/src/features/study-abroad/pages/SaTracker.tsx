@@ -23,6 +23,7 @@ import { ReviewApplication } from '../tracker/review';
 import { SaSideProfile } from '../tracker/side';
 import { archive, markInformed } from '../tracker/bulk';
 import { Icon } from '@/components/atoms/Icon';
+import { AddApplication } from '../tracker/addApplication';
 import { useTrackerActs } from '../tracker/useTrackerActs';
 
 const PER_PAGE = 25;
@@ -59,6 +60,7 @@ export const Default = () => {
   /* prototype `saT.wp`: the requests view until "Confirmed" is picked, and it stays that way on the other tabs */
   const [wp, setWp] = useState(true);
   if (tab === 'Exited' && wp !== pend) setWp(pend);
+  const [adding, setAdding] = useState(false);
   useEffect(() => { if (tab === 'Exited' && data) seeExited(); }, [tab, data]);
 
   const go = (t: string) => { setOpen(null); close(); setPage(1); setPend(null); setTab(t); };
@@ -125,7 +127,7 @@ export const Default = () => {
           stages={[{ stage: 'All', count: n('All'), icon: TAB_ICON.All }, ...STAGE_TABS.filter((s) => !data?.hidden.includes(s)).map((s) => ({ stage: s, label: stageName(s), count: n(s), icon: TAB_ICON[s] }))]}
           stage={tab} view={tab === 'Completed' || tab === 'Exited' ? tab : 'Active'} counts={{ Completed: n('Completed'), Exited: n('Exited') }} confirmed={rows.filter((r) => inTab(r, 'Exited')).length} pending={pending} pendingOn={pend}
           onStageChange={(t) => { ctl.reset(); go(t); }} onViewChange={(v) => { ctl.reset(); go(v); }} onPendingChange={(v) => { setPend(v); setPage(1); }} />
-        <TableToolbar variant="list" addLabel="Add application" onAdd={() => toast('Add application — not part of this flow')} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} {...ctl.toolbar} />
+        <TableToolbar variant="list" addLabel="Add application" onAdd={() => setAdding(true)} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery('')} {...ctl.toolbar} />
         {isError ? <LoadError what="this table" table onRetry={() => void refetch()} />
           : !fixture ? <DataTable variant="page" loading columns={LOADING_COLUMNS} rows={[]} />
           : !fixture.rows.length && !query.trim() ? (
@@ -136,6 +138,7 @@ export const Default = () => {
           ) : <FixturePageTable key={`${tab}${pend}`} bulkExtra={['Deposit', 'Final Offer', 'Exited'].includes(tab) ? bulkExtra : undefined} openRowId={open?.id ?? null} settingsKey={`page:sa/tracker:${tab}${pend ? ':p' : ''}`} onRowClick={(r: { id: string }) => setOpen({ id: String(r.id) })} onViewRows={(rs: { id: string }[]) => setViewIds(rs.map((r) => String(r.id)))} fixture={fixture} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} />}
       </PaxCard>
       {ctl.overlays}
+      {adding && data ? <AddApplication program={program} onClose={() => setAdding(false)} onAdded={() => { ctl.reset(); go('All'); }} /> : null}
       {data ? <StatusHoverCard file={data} /> : null}
       {open && data && people ? <SaSideProfile program={program} file={data} people={people.people} id={open.id} ids={viewIds ?? [open.id]} section={open.section} acts={acts}
         onDialog={setDialog} onReview={(r, comments) => { setOpen(null); setReview({ id: r.id, comments }); }} onChange={(id) => setOpen({ id })} onClose={() => setOpen(null)} onOpenFull={(r) => nav(`/sa/profile/${r.id}`)} /> : null}

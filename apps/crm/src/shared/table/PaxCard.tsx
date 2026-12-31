@@ -19,7 +19,7 @@ export function PaxCard({ className = 'mt-6', children, onClickCapture }: { clas
 }
 
 /** `DataTable` (page variant) of a resource (read through the data layer) or of a fixture. */
-export function FixturePageTable({ fixture, settingsKey, groupColumns, ...rest }: { /** Hidden columns that only serve Group by. */ groupColumns?: unknown[]; fixture: ResourceKey | TableFixture; /** Columns drawer of this table (`openColumnSettings(settingsKey)`). */ settingsKey?: string } & Record<string, unknown>) {
+export function FixturePageTable({ fixture, settingsKey, groupColumns, presorted, ...rest }: { /** The host already sorted the rows: a header click only moves the arrow. */ presorted?: boolean; /** Hidden columns that only serve Group by. */ groupColumns?: unknown[]; fixture: ResourceKey | TableFixture; /** Columns drawer of this table (`openColumnSettings(settingsKey)`). */ settingsKey?: string } & Record<string, unknown>) {
   const T = DataTable as unknown as (p: Record<string, unknown>) => JSX.Element;
   const q = useTableFixture(fixture);
   const table = (settingsKey ?? `page:${location.hash.split('?')[0]}`).split(':').slice(0, 2).join(':'); /* SA tracker keys add the tab: `page:sa/tracker:Shortlist` */
@@ -36,5 +36,5 @@ export function FixturePageTable({ fixture, settingsKey, groupColumns, ...rest }
     return PAX_PAGE.test(location.hash) && Object.keys(end).length ? list.sort((a, b) => Number(end[String(a.id)]?.n ?? 0) - Number(end[String(b.id)]?.n ?? 0)) : list;
   }, [q.fixture, removed, end, reached]);
   if (q.error) return <LoadError what="this table" table onRetry={q.retry} />;
-  return <><T variant="page" loading={!q.fixture} columns={q.fixture ? (groupColumns ? [...cs.columns, ...(groupColumns as typeof cs.columns)] : cs.columns) : LOADING_COLUMNS} rows={shown} {...rest} />{cs.drawer}</>;
+  return <><T variant="page" loading={!q.fixture} columns={q.fixture ? (presorted ? cs.columns.map((c) => ({ ...c, sortValue: () => '' })) : groupColumns ? [...cs.columns, ...(groupColumns as typeof cs.columns)] : cs.columns) : LOADING_COLUMNS} rows={shown} {...rest} />{cs.drawer}</>;
 }

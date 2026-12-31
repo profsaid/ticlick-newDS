@@ -240,7 +240,7 @@ function columnsFor(tab: string, pend: boolean, file: TrackerFile, acts: Acts): 
   const { docs, hidden, rows } = file;
   const nx = nxWidth(rows.filter((r) => inTab(r, tab)), docs, hidden);
   const student: Col = { label: 'Student', w: 200, cell: (r) => node(<div className="leading-tight min-w-0"><span className="cell text-grey-900">{r.name}</span><span className="sub2">{`Priority ${r.prio} of ${r.of}`}</span></div>, r.name) };
-  const program: Col = { label: 'Program', w: 300, cell: (r) => ({ ...node(<div className="leading-tight min-w-0"><span className="cell text-grey-900">{r.major}</span><span className="sub2 truncate">{`${r.school} · ${countryName(r.cc)} · ${r.level}`}</span></div>, `${r.major} ${r.school}`), sv: r.major /* the prototype sorts the column by the major alone */ }) };
+  const program: Col = { label: 'Program', w: 300, cell: (r) => ({ ...node(<div className="leading-tight min-w-0"><span className="cell text-grey-900">{r.major}</span><span className="sub2 truncate">{`${r.school} · ${countryName(r.cc)} · ${r.level}`}</span></div>, `${r.major} ${r.school}`), ft: r.major /* the Filter panel lists the major alone */ }) };
   const assigned: Col = { label: 'Assigned to', w: 180, cell: (r) => node(<AssignCell r={r} acts={acts} />, r.assigned || '—') };
   const next: Col = { label: 'Next action', w: tab === 'Completed' ? 178 : Math.max(150, nx + 82), sort: false, cell: (r) => nextCell(r, nx, docs, hidden, acts) };
   if (pend) {
@@ -318,11 +318,26 @@ function columnsFor(tab: string, pend: boolean, file: TrackerFile, acts: Acts): 
 }
 
 /** The rows of a tab, in the order the prototype lists them, and the table of the tab. */
-export function trackerFixture(file: TrackerFile, tab: string, pend: boolean, query: string, acts: Acts): TableFixture {
+/* The record field each column sorts by (the prototype compares `String(record[field])`; a field no record has leaves the rows as they are) */
+const SORT_FIELD: Record<string, string> = { Student: 'name', Program: 'major', Intake: 'intake', 'Program starts': 'intake', Stage: 'stg', 'Next deadline': '_dl', 'Application deadline': '_dl', 'Tuition a year': 'tuition', Channel: 'ch', Added: 'enrolled', 'Assigned to': 'assigned', Status: 'ss', Submitted: 'sub', 'Accept by': 'acceptBy', 'Joined date': 'enr', 'Destination flight': 'fl_arr', 'Return flight': 'fl_ret' };
+/** The one sort of the Tracker: a record field, kept from tab to tab. */
+export type TrackerSort = { field: string; label: string; dir: 1 | -1 } | null;
+export const sortKeyOn = (fx: TableFixture, sort: TrackerSort) => {
+  if (!sort) return null;
+  let i = fx.cols.findIndex((c) => c.label === sort.label);
+  if (i < 0) i = fx.cols.findIndex((c) => SORT_FIELD[c.label] === sort.field);
+  return i < 0 ? null : `c${i}`;
+};
+export const sortOf = (label: string, dir: 1 | -1): TrackerSort => ({ field: SORT_FIELD[label] ?? label, label, dir });
+
+export function trackerFixture(file: TrackerFile, tab: string, pend: boolean, query: string, acts: Acts, sort: TrackerSort = null): TableFixture {
   const cols = columnsFor(tab, pend, file, acts);
   const q = query.trim().toLowerCase();
-  const rows = byStudent(file.rows.filter((r) => (pend ? r.pst === 'Active' && !!r.wreq : inTab(r, tab))
-    && (!q || [r.name, r.school, r.major, r.intake, statusLabel(r, file.docs), r.status].some((v) => String(v ?? '').toLowerCase().includes(q)))));
+  const found = file.rows.filter((r) => (pend ? r.pst === 'Active' && !!r.wreq : inTab(r, tab))
+    && (!q || [r.name, r.school, r.major, r.intake, statusLabel(r, file.docs), r.status].some((v) => String(v ?? '').toLowerCase().includes(q))));
+  /* sorted, a student's applications no longer sit together: the file's order breaks the ties */
+  const at = (r: SaRec) => String((r as unknown as Record<string, unknown>)[sort!.field]);
+  const rows = sort ? [...found].sort((a, b) => at(a).localeCompare(at(b), undefined, { numeric: true }) * sort.dir) : byStudent(found);
   return {
     route: 'sa/tracker', tab, pager: '', btns: [],
     cols: cols.map((c) => ({ label: c.label, w: c.w, sort: c.sort !== false && !NOSORT.has(c.label) && !(c.label === 'Joined date' && tab !== 'Completed'), ico: HEAD_ICO[c.label] ?? 'note-text' })),

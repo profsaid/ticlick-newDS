@@ -8,7 +8,6 @@ const SAME_FOR_ALL: Record<string, string[]> = {
   'page:all-participants': ['Date of Birth', 'Payments', 'Destination flight', 'Return flight'],
   'page:applications': ['Age', 'Applications Age', 'Destination flight', 'Return flight'],
   'page:placements': ['State', 'City', 'Country', 'Start date', 'End date', 'Destination flight', 'Return flight', 'Wage', 'Rent', 'Assigned placements'],
-  'page:sa/tracker': ['Application deadline', 'Added', 'Status'],
 };
 type Raw = (r: FixtureTableRow, i: number) => string;
 const days = (t: string) => (/^Today/.test(t) ? '0' : /^Yesterday/.test(t) ? '1' : (/^(\d+) days?/.exec(t)?.[1] ?? t));

@@ -253,7 +253,7 @@ function saField(f: FilterSpec, tab: string, rows: { cells: unknown[] }[], at: (
   const dq: FilterSpec = { label: f.label, col, x: { type: 'dq', none: true, get: (_r, cell) => protoIso(filterText(cell(col))) } };
   switch (f.label) {
     case 'Assignee': return multi(filterText, ASSIGNEES);
-    case 'Programs': return multi((c) => (c as { sv?: string } | undefined)?.sv ?? '');
+    case 'Programs': return multi(filterText);
     case 'Offers': case 'Days waiting': case 'Requests': return multi(filterText);
     case 'University informed': return multi((c) => /^(Not informed|Informed)/.exec(filterText(c))?.[1] ?? '', ['Informed', 'Not informed', '__none']);
     case 'Visa status': return multi(filterText, VISA_ST.filter((v) => v !== 'Not started'));

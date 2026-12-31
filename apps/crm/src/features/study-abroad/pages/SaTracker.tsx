@@ -15,7 +15,7 @@ import { trackerControls } from '@crm/shared/table/controls';
 import { useLedger } from '@crm/shared/ledger/store';
 import { toast } from '@crm/shared/toast/toast';
 import { seeExited, takeSaRequest, useTracker, viewHandlers } from '../tracker/store';
-import { STAGE_TABS, TAB_ICON, trackerFixture } from '../tracker/columns';
+import { STAGE_TABS, TAB_ICON, sortKeyOn, sortOf, trackerFixture, type TrackerSort } from '../tracker/columns';
 import { byStudent, hasCom, inTab, stageName, type SaRec } from '../tracker/model';
 import { StatusHoverCard } from '../tracker/hover';
 import { usePeople } from '../tracker/people';
@@ -32,6 +32,7 @@ const PER_PAGE = 25;
 export const Default = () => {
   const { programs, program: chosen, counts, defaultProgram, setProgram, setDefault } = useProgram('sa', 'saSch') /* the prototype counts the university applications */;
   /* the Tracker is one program at a time */
+  const [sort, setSort] = useState<TrackerSort>(null);
   const list = useMemo(() => programs.filter((p) => p !== 'All programs'), [programs]);
   const program = chosen === 'All programs' ? list[0] ?? 'Engineering in Germany' : chosen;
   const nav = useNavigate();
@@ -87,7 +88,14 @@ export const Default = () => {
       </>
     );
   };
-  const fixture = shown ? trackerFixture(shown, tab, pend, query, acts) : undefined;
+  const fixture = shown ? trackerFixture(shown, tab, pend, query, acts, sort) : undefined;
+  const sortKey = fixture ? sortKeyOn(fixture, sort) : null;
+  const onSort = (s: { key: string | null }) => {
+    if (s.key === null) { setSort(null); return; }
+    const label = fixture?.cols[Number(s.key.slice(1))]?.label; if (!label) return;
+    const next = sortOf(label, 1)!;
+    setSort(sort && sort.field === next.field ? (sort.dir === 1 ? { ...next, dir: -1 } : null) : next);
+  };
   /* an empty tab keeps the Filter fields of the last tab that had rows (the prototype reads them from the table it drew last) */
   const view = tab === 'Exited' && pend ? 'Exited pending' : tab;
   const filled = useRef<{ view: string; fixture: typeof fixture }>();
@@ -140,7 +148,7 @@ export const Default = () => {
               <div className="text-base font-medium text-grey-1000">{`Nothing in ${stageName(tab)}`}</div>
               <div className="text-sm text-grey-600 mt-1">{tab === 'Exited' ? 'Applications that exit show here with their reason.' : tab === 'Completed' ? 'Students who joined show here.' : 'No application is in this stage right now.'}</div>
             </div>
-          ) : <FixturePageTable key={`${tab}${pend}`} bulkExtra={['Deposit', 'Final Offer', 'Exited'].includes(tab) ? bulkExtra : undefined} openRowId={open?.id ?? null} settingsKey={`page:sa/tracker:${tab}${pend ? ':p' : ''}`} onRowClick={(r: { id: string }) => setOpen({ id: String(r.id) })} onViewRows={(rs: { id: string }[]) => setViewIds(rs.map((r) => String(r.id)))} fixture={fixture} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} />}
+          ) : <FixturePageTable key={`${tab}${pend}`} bulkExtra={['Deposit', 'Final Offer', 'Exited'].includes(tab) ? bulkExtra : undefined} openRowId={open?.id ?? null} settingsKey={`page:sa/tracker:${tab}${pend ? ':p' : ''}`} onRowClick={(r: { id: string }) => setOpen({ id: String(r.id) })} onViewRows={(rs: { id: string }[]) => setViewIds(rs.map((r) => String(r.id)))} fixture={fixture} presorted sort={{ key: sortKey, dir: sort?.dir ?? 1 }} onSortChange={onSort} query={query} onClearSearch={() => setQuery('')} page={page} onPageChange={setPage} {...ctl.tableProps} />}
       </PaxCard>
       {ctl.overlays}
       {adding && data ? <AddApplication program={program} onClose={() => setAdding(false)} onAdded={() => { ctl.reset(); go('All'); }} /> : null}

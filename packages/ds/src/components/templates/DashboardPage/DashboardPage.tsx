@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import { PageFrame } from '../PageFrame';
 import { Tabs, type TabItem } from '@/components/molecules/Tabs';
-import { Tag } from '@/components/atoms/Tag';
 
 export interface DashboardPageProps {
   /** Route, default `dashboard`. */
@@ -26,7 +25,7 @@ export function DashboardPage({ route = 'dashboard', menuCollapsed, tabs, value,
     <PageFrame route={route} menuCollapsed={menuCollapsed}>
       <div className="p-6 pb-8">
         <Tabs tabs={tabs} value={value} onChange={onChange} autoIcons={false} />
-        <h2 className="text-xl font-medium text-grey-1000 mb-4">{heading ?? `${value} Dashboard`}{beta && <> <Tag tone="secondary" size="sm" className="align-middle">Beta</Tag></>}</h2>
+        <h2 className="text-xl font-medium text-grey-1000 mb-4">{heading ?? `${value} Dashboard`}{beta && <> <span className="pill !h-6 !text-xs bg-secondary-100 text-secondary-1100 align-middle">Beta</span></>}</h2>
         {children}
       </div>
     </PageFrame>

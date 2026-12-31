@@ -79,7 +79,7 @@ html :where(.sa-root) textarea{padding:2px}
 /* Study Abroad checkbox (SaCheckbox) */
 .sa-root span.ck{display:inline-grid;place-items:center;flex:none;width:auto;height:auto;border:0;border-radius:0;background:none;color:var(--c-primary-200);cursor:pointer}
 .sa-root span.ck.on{color:var(--c-primary-1000)}
-.sa-root label.cb{display:flex;align-items:center;gap:8px;cursor:pointer;min-width:0}
+.sa-root label.cb{display:flex;align-items:center;gap:8px;cursor:pointer;min-width:0;font-weight:400;line-height:1.5}
 .sa-root label.cb:hover span.ck:not(.on){color:var(--c-grey-300)}
 .sa-root label.cb input:focus-visible+span.ck{outline:2px solid var(--c-primary-1000);outline-offset:2px;border-radius:4px}
 .sa-root label.cb.dis{opacity:.5;cursor:not-allowed}

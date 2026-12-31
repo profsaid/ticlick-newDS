@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import type { SideProfileNote, SideProfileNotesData } from '@/components/organisms/SideProfile/sections';
 import { Toast } from '@/components/molecules/Toast';
@@ -16,6 +16,9 @@ const subs = new Set<() => void>();
 let ver = 0;
 let seq = 0;
 const subscribe = (f: () => void) => { subs.add(f); return () => { subs.delete(f); }; };
+
+/* the Follow-ups row each follow-up written here made, by note (prototype `n.fu.row`) */
+const rowOf = new WeakMap<object, string>();
 
 /** The lead behind the panel: a note with a follow-up date also makes a row on Follow-ups (prototype `addNote`). */
 export interface NoteLead { name: string; code: string; email: string; phone: string; assigned: string; program: string; rank: string; lstatus: string }
@@ -37,11 +40,21 @@ export function useSideNotes(id: string, n0: SideProfileNotesData, lead?: () => 
     ...own.filter((n) => n.fu && n.fu.state !== 'Completed').map((n) => n.fu!),
   ].filter((f) => !done.includes(f.date)).sort((a, b) => (a.date < b.date ? -1 : 1));
   const next = nexts[0];
+  /* "Mark as done" resolves the Follow-ups row of the note, Undo reopens it (prototype `doneFu`) */
+  const resolve = (f: object, on: boolean) => {
+    const row = rowOf.get(f);
+    if (!row) return;
+    const d = new Date();
+    const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    qc.setQueryData<Record<string, unknown>[]>(resourceKey('followups'), (rs) => rs?.map((r) => (r.id === row
+      ? { ...r, resolved: on, fst: on ? 'Completed' : 'Upcoming', resolvedBy: on ? 'Saeed' : '—', resolvedAt: on ? 'Today' : '—', resolvedAtIso: on ? iso : '' } : r)));
+  };
+  const doneFu = useRef<object | null>(null);
   const notes: SideProfileNotesData = {
     ...n0,
     next,
     notes: [...own, ...n0.notes].map((n) => (n.fu && done.includes(n.fu.date) && n.fu.state !== 'Completed' ? { ...n, fu: { ...n.fu, state: 'Completed' as const } } : n)),
-    onDone: next ? () => { setDone((d) => [...d, next.date]); setLast(next.date); } : undefined,
+    onDone: next ? () => { setDone((d) => [...d, next.date]); setLast(next.date); doneFu.current = next; resolve(next, true); } : undefined,
     onSave: ({ t, date, channel }) => {
       if (!t) { say('Write a note first'); return false; }
       if (channel && !date) { say('Pick the follow-up date for this channel'); return false; }
@@ -51,6 +64,7 @@ export function useSideNotes(id: string, n0: SideProfileNotesData, lead?: () => 
       if (fu && lead) {
         const key = resourceKey('followups');
         const l = lead();
+        rowOf.set(fu, `FUn${seq + 1}`);
         const row = {
           id: `FUn${seq += 1}`, ...l, ref: l.code, ln: 0, lnLatest: null, lnFollow: null, fst: fu.state === 'Today' ? 'Due today' : fu.state, mn: 0, src: id, labels: [],
           created: dMy(TODAY), upd: 'Just now', fdate: dMy(date), fdateIso: date, channel: channel || '—', resolved: false, resolvedBy: '—', resolvedAt: '—', resolvedAtIso: '',
@@ -65,6 +79,6 @@ export function useSideNotes(id: string, n0: SideProfileNotesData, lead?: () => 
       return true;
     },
   };
-  const ui = last ? <Toast message="Follow-up marked as done" open autoClose onUndo={() => { setDone((d) => d.filter((x) => x !== last)); setLast(null); }} onClose={() => setLast(null)} /> : null;
+  const ui = last ? <Toast message="Follow-up marked as done" open autoClose onUndo={() => { setDone((d) => d.filter((x) => x !== last)); setLast(null); if (doneFu.current) resolve(doneFu.current, false); }} onClose={() => setLast(null)} /> : null;
   return { notes, done: done.length > 0, ui };
 }

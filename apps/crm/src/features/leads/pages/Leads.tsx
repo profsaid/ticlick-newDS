@@ -1,5 +1,6 @@
 // Page `Leads` — one component per state; ../routes.ts says which one each route renders.
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { markLeadsSeen } from '../leadsSeen';
 import { ListPage } from '@/components/templates/ListPage';
 import { Tabs } from '@/components/molecules/Tabs';
 import { Card } from '@/components/molecules/Card';
@@ -88,6 +89,7 @@ const Page = ({ collapsed = false, stats = false }: { collapsed?: boolean; stats
   const [open, setOpen] = useState(stats);
   /* selection and column filters are shared with Ask Tia ("Ask Tia about these", "Open in Leads with this filter") */
   const t = useLeadsTable();
+  useEffect(markLeadsSeen, []);
   const [query, setQueryRaw] = useState('');
   const [page, setPage] = useState(1);
   const setQuery = (q: string) => { setQueryRaw(q); setPage(1); } /* a new search starts on page 1, as the prototype does */;

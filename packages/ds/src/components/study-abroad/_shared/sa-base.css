@@ -72,3 +72,14 @@
 [dir=rtl] .rot45{transform:rotate(45deg)}
 @media (max-width:860px){.band{padding-left:16px;padding-right:16px}}
 @media (max-width:860px){.px24{padding:0 16px}}
+/* the prototype draws the Study Abroad app in a shadow root: its fields keep the browser's own padding (preflight zeroes it), and its `.inp` wraps the input */
+html :where(.sa-root) input{padding:1px 2px}
+html :where(.sa-root) textarea{padding:2px}
+.sa-root input.inp{padding-left:18px;padding-right:18px}
+/* Study Abroad checkbox (SaCheckbox) */
+.sa-root span.ck{display:inline-grid;place-items:center;flex:none;width:auto;height:auto;border:0;border-radius:0;background:none;color:var(--c-primary-200);cursor:pointer}
+.sa-root span.ck.on{color:var(--c-primary-1000)}
+.sa-root label.cb{display:flex;align-items:center;gap:8px;cursor:pointer;min-width:0}
+.sa-root label.cb:hover span.ck:not(.on){color:var(--c-grey-300)}
+.sa-root label.cb input:focus-visible+span.ck{outline:2px solid var(--c-primary-1000);outline-offset:2px;border-radius:4px}
+.sa-root label.cb.dis{opacity:.5;cursor:not-allowed}

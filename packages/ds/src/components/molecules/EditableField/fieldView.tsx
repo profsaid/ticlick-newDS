@@ -77,7 +77,7 @@ export function renderFieldValue(type: FieldType, v: FieldValue, o: FieldViewOpt
       const p = phParse(v);
       if (!p) return null;
       const c = FC_CODES.find((x) => x[0] === p[0]);
-      return <span className="tnum">{c ? `${c[1]} ` : ''}{p[0] ? `${p[0]} ` : ''}{p[1]}</span>;
+      return <span className="tnum">{`${c ? `${c[1]} ` : ''}${p[0] ? `${p[0]} ` : ''}${p[1]}`}</span>; /* one text node, as the prototype draws it */
     }
     case 'date': return o.age ? <span className="tnum" title={`Born ${fcFmtDate(String(v))}`}>{fcAge(String(v))}</span> : <>{fcFmtDate(String(v))}</>;
     case 'country': return <><Flag country={String(v)} /><span>{String(v)}</span></>;

@@ -23,7 +23,6 @@ export const Default = () => {
         saLocked={!plan.studyAbroad}
         onModule={(m) => nav(m === 'sa' ? '/sa/core/creation' : '/core/creation')} /* prototype `coreMod`: each module has its own Core Application */
         stats={{ sections: c.sections.length, questions: c.sections.reduce((a, s) => a + s.questions.length, 0), documents: c.docs.length }}
-        onBack={() => go('/programs')}
         onStart={() => { if (!c.created) setTimeout(() => playSfx('success'), 380); go('/core/application'); }}
         onSample={() => { fillCoreSample(); toast('Sample core application loaded (prototype only)'); }}
         onEditDocuments={() => go('/core/documents')}

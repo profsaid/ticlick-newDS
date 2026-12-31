@@ -1,5 +1,5 @@
 import { Button } from '@/components/atoms/Button';
-import { Checkbox } from '@/components/atoms/Checkbox';
+import { SaCheckbox as Checkbox } from '../_shared/SaCheckbox';
 import { IconButton } from '@/components/atoms/IconButton';
 import { SelectButton } from '@/components/atoms/SelectButton';
 import { TextInput } from '@/components/atoms/TextInput';

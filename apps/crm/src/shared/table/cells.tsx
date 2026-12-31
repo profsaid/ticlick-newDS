@@ -437,7 +437,7 @@ function fieldCell(c: CellDesc, rowId?: string | number, name = ''): ReactNode {
     case 'wa': return rowId != null ? (isCe() ? <ContactCell f="wa" id={String(rowId)} value={v} /> : <FxContactCell f="wa" id={String(rowId)} value={v} />) : <PhoneCell value={v || null} label="Whatsapp Number" />;
     case 'assigned': return rowId != null && isCe() ? <PickCell kind="assigned" id={String(rowId)} value={v.replace(/^[A-Z]{1,2}\s/, '')} /> : rowId != null ? <BulkAssigned id={String(rowId)} value={v.replace(/^[A-Z]{1,2}\s/, '')} /> : <AssigneeCell value={v.replace(/^[A-Z]{1,2}\s/, '') || null} />;
     case 'partner': return rowId != null && isCe() ? <PickCell kind="partner" id={String(rowId)} value={v.replace(/^[A-Z]{1,2}\s/, '')} /> : <PartnerCell value={v.replace(/^[A-Z]{1,2}\s/, '') || null} />;
-    case 'stage': return rowId != null ? <FxEdit fc="stage" id={String(rowId)} value={v} msg={(x) => `${name} moved to ${x} stage`}>{(x) => <StageCell stage={x} variant="editable" />}</FxEdit> : <StageCell stage={v} variant="editable" />;
+    case 'stage': return rowId != null ? <FxEdit fc="stage" id={String(rowId)} value={v} msg={(x) => `${name} moved to ${x} stage`}>{(x) => <StageCell stage={x} variant="editable" ready={!!c.ready && x === v} />}</FxEdit> : <StageCell stage={v} variant="editable" ready={!!c.ready} />;
     case 'labels': return rowId != null && isCe() ? <LabelsEditCell id={String(rowId)} value={v ? v.split(/\s*,\s*/) : []} /> : <LabelsCell value={v ? v.split(/\s*,\s*/) : []} />;
     default: {
       const label = (() => { const l = String(c.lab || '').replace(/^(Edit|Copy) /, ''); return v && l.endsWith(` ${v}`) ? l.slice(0, -v.length - 1) : l; })();
@@ -574,7 +574,7 @@ export function renderCell(c: CellDesc, row?: { id: string | number; cells: Cell
     case 'pax': { const [code, ...st] = String(c.sub).split(' '); return <PaxName name={c.name} email={String(row?.cells.find((x) => x.k === 'fc' && x.fc === 'email')?.v ?? '')} code={code} st={statusOf(st.join(' '))} />; }
     case 'two':
       if (c.cls === 'cell text-grey-900' && c.cb === 'sub2') return <NameCell variant="plain" name={c.a} code={c.b} />;
-      return <div className="leading-tight min-w-0"><span className={c.cls}>{c.a}</span><div className={c.cb}>{c.b}</div></div>;
+      return <div className="leading-tight min-w-0"><span className={c.cls}>{c.a}{c.ico === 'info' ? <> <Icon name="v:info" size={13} color="currentColor" /></> : null}</span><div className={c.cb}>{c.b}</div></div>;
     case 'pill':
       { const dm = /^(\d{2} \w{3} \d{4}) – (\d{2} \w{3} \d{4})$/.exec(String(c.t)); if (dm && row?.id != null) return <DatesLive id={String(row.id)} name={rowName(row)} start={dm[1]} end={dm[2]} state={/green/.test(c.cls) ? 'Approved' : /red/.test(c.cls) ? 'Rejected' : 'Waiting'} why={c.tip ? String(c.tip).split(' · ')[1] : undefined} />; }
       /* a `Pending review` pill is a button that opens the review peek (prototype `data-act="saReview"`) */
@@ -636,10 +636,10 @@ export type FixtureTableRow = TableRow & { cells: CellDesc[] };
 
 /** Columns for a fixture: one per header, rendering the extracted cell. The first column is the sticky name column; `Actions` is `act`. */
 /** Header icon of a fixture column, as the prototype's `colIco` draws it: `tc-x` → `tc:x`, others → `vx:x`.
- *  The extractor records `gen` when the svg carries no name of its own; the only such header is Photo, which `colIco` draws as `gallery`. */
+ *  `gen` = the header has no icon of its own (the extractor met the column-filter glyph first), e.g. Photo: the prototype draws none. */
 export function colIcon(c: FixtureCol): string | undefined {
   if (!c.ico) return undefined;
-  if (c.ico === 'gen') return /^photo/i.test(c.label) ? 'vx:gallery' : undefined;
+  if (c.ico === 'gen') return undefined;
   return c.ico.startsWith('tc-') ? `tc:${c.ico.slice(3)}` : `vx:${c.ico}`;
 }
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

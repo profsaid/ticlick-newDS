@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Avatar } from '@/components/atoms/Avatar';
-import { Checkbox } from '@/components/atoms/Checkbox';
+import { SaCheckbox as Checkbox } from '../_shared/SaCheckbox';
 import { IconButton } from '@/components/atoms/IconButton';
 import { SelectButton } from '@/components/atoms/SelectButton';
 import { TextInput } from '@/components/atoms/TextInput';
@@ -193,7 +193,7 @@ export function FinderFilterPanel({ value: f, onChange, intakeOptions = ['Jan 20
         <FSec title="Student Details" icon="outline/profile-circle" count={nStudent} open={open.student} onToggle={() => tg('student')}>
           <Field label="Nationality" value={f.nationality} placeholder="Search countries" onOpen={onOpenSelect} sel={lists && { options: NATIONALITIES, clearable: true, clearLabel: 'Clear', raw: f.nationality, onChange: (v: string) => set({ nationality: v }) as never }} />
           <Field label="Residence Country" value={f.residence} placeholder="Search countries" onOpen={onOpenSelect} sel={lists && { options: NATIONALITIES, clearable: true, clearLabel: 'Clear', raw: f.residence, onChange: (v: string) => set({ residence: v }) as never }} />
-          <div className="col g4">
+          <div className="col g8">
             <span className="lbl14">Academic Qualification · GPA</span>
             <span className="sfx"><TextInput value={f.gpa} placeholder="e.g. 3.2" inputMode="decimal" error={!!f.gpa && (+f.gpa > 4 || isNaN(+f.gpa))} onChange={(e) => set({ gpa: e.target.value.replace(/[^\d.]/g, '').slice(0, 4) })} /><span className="mut">/ 4.0</span></span>
             {!!f.gpa && (+f.gpa > 4 || isNaN(+f.gpa)) && <span className="ferr" role="alert">GPA is out of 4.0</span>}

@@ -148,7 +148,7 @@ export function NotesPopover({
 
   return (
     <>
-      <Popover width={360} anchor={anchor} onClose={anchor ? onClose : undefined} onMouseDown={(e) => { if (!(e.target as HTMLElement).closest('input,select,textarea,[contenteditable]')) e.preventDefault(); } /* prototype `notePop`: a press on a button keeps the focus in the editor, so its toolbar does not collapse and move the buttons */} className={clsx('np', big && 'np-big')} aria-label={`${TITLES[kind]} for ${name}`}>
+      <Popover width={360} gap={4} flip anchor={anchor} onClose={anchor ? onClose : undefined} onMouseDown={(e) => { if (!(e.target as HTMLElement).closest('input,select,textarea,[contenteditable]')) e.preventDefault(); } /* prototype `notePop`: a press on a button keeps the focus in the editor, so its toolbar does not collapse and move the buttons */} className={clsx('np', big && 'np-big')} aria-label={`${TITLES[kind]} for ${name}`}>
         <div className={clsx('flex items-center justify-between px-4 pt-3 pb-2', big && 'border-b border-primary-100 !py-4')}>
           <span className={clsx(big ? 'text-base' : 'text-sm', 'font-semibold text-grey-1000')}>{TITLES[kind]} · {name}{list.length ? <span className="tab-n ml-1.5">{list.length}</span> : null}</span>
           <span className="flex items-center gap-1">

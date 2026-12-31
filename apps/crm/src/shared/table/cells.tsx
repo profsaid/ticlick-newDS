@@ -1,3 +1,6 @@
+import { visaCommand } from '@crm/shared/visa/VisaHost';
+import { useVisaRecords } from '@crm/shared/visa/store';
+import { createPortal } from 'react-dom';
 import { useLeadNameByEmail } from '@crm/shared/profile/leadNames';
 import type { ReactNode } from 'react';
 import { clsx } from 'clsx';
@@ -34,7 +37,7 @@ import { editPax, restorePax, usePaxEdits, EMPLOYEES, DD_FIELDS } from '@crm/sha
 import { useProgram } from '@crm/shared/program/useProgram';
 import { FieldEditor, type FieldEditorProps } from '@/components/molecules/FieldEditor';
 import { editRec, useRecEdits } from './fc';
-import { deletedToast, toast } from '@crm/shared/toast/toast';
+import { deletedToast, toast, undoToast } from '@crm/shared/toast/toast';
 import { LiveNotesCell } from './notes';
 import { CeVisaCell } from '@crm/shared/visa/CeVisaCell';
 import { LedgerPill } from '@/utils/ledgerPill';
@@ -63,6 +66,9 @@ function LiveVisaCell({ id, name, record }: { id: string; name: string; record: 
 const ADMIN = 'Saeed Gamal';
 
 /** One cell of a page table, as extracted from the prototype page by `fixtures/extract.py`. */
+/** Dialogs and drawers opened from a cell live on `body`, as the prototype's `#layer`: a table cell would give them its font, its icon colour and (sticky cells) its stacking order. */
+const inBody = (node: ReactNode) => createPortal(<div style={{ display: 'contents' }} onClick={(e) => e.stopPropagation()}>{node}</div>, document.body);
+
 export type CellDesc = { k: string; [key: string]: any }; // eslint-disable-line @typescript-eslint/no-explicit-any
 export interface FixtureCol { label: string; w: number; sort: boolean; ico: string; dot?: string }
 export interface FixtureRow { id: string; cls: string; cells: CellDesc[] }
@@ -254,15 +260,15 @@ export function LiveDocCell({ id, name, doc, status, why, onSet, className, tip,
             onPrivacy={(v) => toast(v === 'Visible' ? `${doc} is now visible to ${first}` : `${doc} is now internal — ${first} can’t see it`)} />
         </>
       ) : null}
-      {viewer && renderViewer ? renderViewer(viewer === 'reject', () => setViewer(false)) : viewer ? (
+      {viewer && renderViewer ? inBody(renderViewer(viewer === 'reject', () => setViewer(false))) : viewer ? inBody(
         <DocumentViewer participant={{ id, name, code: '', program: '', stage: '' }} documents={[{ name: doc, status: cur.s, why: cur.why }]} current={doc} reject={viewer === 'reject'}
           onClose={() => setViewer(false)}
           onApprove={() => { setViewer(false); set({ s: 'Approved' }, `${doc} approved`); }}
           onReject={(_d, reason, notify) => { setViewer(false); set({ s: 'Rejected', why: reason }, `${doc} ${cur.s === 'Approved' ? 'approval revoked' : 'rejected'}${notify ? ` — ${first} was notified` : ''}`); }}
           onRemind={() => toast(`Reminder sent to ${first}`)} onUpload={() => { setViewer(false); setUp(true); }} onDownload={() => toast(`Downloading ${doc}`)} />
       ) : null}
-      {up ? <UploadDialog participant={name} doc={doc} documents={[{ name: doc, status: cur.s }]} onClose={() => setUp(false)}
-        onUpload={() => { setUp(false); set({ s: 'Pending' }, `${doc} uploaded for ${first}`); }} /> : null}
+      {up ? inBody(<UploadDialog participant={name} doc={doc} documents={[{ name: doc, status: cur.s }]} onClose={() => setUp(false)}
+        onUpload={() => { setUp(false); set({ s: 'Pending' }, `${doc} uploaded for ${first}`); }} />) : null}
     </>
   );
 }
@@ -276,8 +282,8 @@ function FlightLive({ kind, flight, id, name }: { kind: FlightKind; flight?: Fli
   return (
     <span onClick={(ev) => ev.stopPropagation()}>
       <FlightCell kind={kind} flight={cur} rowId={id} onEdit={() => setOpen(true)} />
-      {open ? <FlightDrawer open kind={kind} name={name} values={cur} onClose={() => setOpen(false)}
-        onSave={(f) => { setOpen(false); const undo = editRec(scope, id, kind, f); toast(f?.date ? `${label} saved for ${name}` : `${label} removed for ${name}`, undo); }} /> : null}
+      {open ? inBody(<FlightDrawer open kind={kind} name={name} values={cur} onClose={() => setOpen(false)}
+        onSave={(f) => { setOpen(false); const undo = editRec(scope, id, kind, f); undoToast(f?.date ? `${label} saved for ${name}` : `${label} removed for ${name}`, undo); }} />) : null}
     </span>
   );
 }
@@ -300,8 +306,8 @@ function InvoiceNew({ id, name, email }: { id: string; name: string; email: stri
   return (
     <span onClick={(ev) => ev.stopPropagation()}>
       <InvoiceCell invoice="" name={name} onAdd={() => setOpen(true)} />
-      {open ? <CreateInvoiceDrawer open customer={{ name, email }} today={isoDay(0)} due={isoDay(30)} onClose={() => setOpen(false)}
-        onConfirm={(v) => { setOpen(false); const undo = createInvoice(id, v.total); toast(`Invoice created for ${name} · ${usd$(v.total)}${v.email ? ' · emailed' : ''}`, undo); }} /> : null}
+      {open ? inBody(<CreateInvoiceDrawer open customer={{ name, email }} today={isoDay(0)} due={isoDay(30)} onClose={() => setOpen(false)}
+        onConfirm={(v) => { setOpen(false); const undo = createInvoice(id, v.total); undoToast(`Invoice created for ${name} · ${usd$(v.total)}${v.email ? ' · emailed' : ''}`, undo); }} />) : null}
     </span>
   );
 }
@@ -314,10 +320,10 @@ function InvoiceOwn({ invoice, total, paid, id, name, email }: { invoice: Invoic
   return (
     <span onClick={(ev) => ev.stopPropagation()}>
       <InvoiceCell {...cur} name={name} onAdd={() => setOpen(true)} />
-      {open && !cur.invoice ? <CreateInvoiceDrawer open customer={{ name, email }} today={isoDay(0)} due={isoDay(30)} onClose={() => setOpen(false)}
-        onConfirm={(v) => { setOpen(false); const undo = set({ invoice: 'Unpaid', total: v.total, paid: 0 }); toast(`Invoice created for ${name} · ${usd$(v.total)}${v.email ? ' · emailed' : ''}`, undo); }} /> : null}
-      {open && cur.invoice ? <AddPaymentDrawer open name={name} total={cur.total} paid={cur.paid} today={isoDay(0)} onClose={() => setOpen(false)}
-        onSave={(v) => { const a = v.amountNumber; setOpen(false); const p = cur.paid + a; const undo = set({ invoice: p >= cur.total ? 'Paid' : 'Partially Paid', total: cur.total, paid: p }); toast(`${usd$(a)} recorded for ${name}`, undo); }} /> : null}
+      {open && !cur.invoice ? inBody(<CreateInvoiceDrawer open customer={{ name, email }} today={isoDay(0)} due={isoDay(30)} onClose={() => setOpen(false)}
+        onConfirm={(v) => { setOpen(false); const undo = set({ invoice: 'Unpaid', total: v.total, paid: 0 }); undoToast(`Invoice created for ${name} · ${usd$(v.total)}${v.email ? ' · emailed' : ''}`, undo); }} />) : null}
+      {open && cur.invoice ? inBody(<AddPaymentDrawer open name={name} total={cur.total} paid={cur.paid} today={isoDay(0)} onClose={() => setOpen(false)}
+        onSave={(v) => { const a = v.amountNumber; setOpen(false); const p = cur.paid + a; const undo = set({ invoice: p >= cur.total ? 'Paid' : 'Partially Paid', total: cur.total, paid: p }); undoToast(`${usd$(a)} recorded for ${name}`, undo); }} />) : null}
     </span>
   );
 }
@@ -339,7 +345,7 @@ function DatesLive({ id, name, start, end, state, why }: { id: string; name: str
   const set = (v: Partial<typeof cur>, msg: string, line: DatesLogEntry) => {
     setEl(null);
     const u = [...Object.entries(v).map(([k, x]) => editRec(scope, id, k, x)), editRec(scope, id, 'log', [...log, line])];
-    toast(`${msg} · ${name}`, () => u.reverse().forEach((f) => f()));
+    undoToast(`${msg} · ${name}`, () => u.reverse().forEach((f) => f()));
   };
   return (
     <span onClick={(ev) => ev.stopPropagation()}>
@@ -476,13 +482,13 @@ function RowActs({ c, id, name, row }: { c: CellDesc; id?: string; name: string;
   const del = () => { if (id) deletedToast(name, editRec(ops.delScope ?? removedScope(), id, 'gone', true)); };
   const extra = (
     <>
-      {up ? <UploadDialog participant={name} onClose={() => setUp(false)} onUpload={(r) => { setUp(false); toast(`${r.document} uploaded for ${first}`); }} /> : null}
+      {up ? inBody(<UploadDialog participant={name} onClose={() => setUp(false)} onUpload={(r) => { setUp(false); toast(`${r.document} uploaded for ${first}`); }} />) : null}
     </>
   );
   const wrap = (n: ReactNode) => <span onClick={(e) => e.stopPropagation()}>{n}{extra}</span>;
   if (key === '|Delete|View' || key === 'null|Delete|View') return <ActionsCell variant="delete-view" review onReview={() => window.dispatchEvent(new CustomEvent('sa-review', { detail: { id: String(id) } }))} />;
-  if (key === 'Preview|More actions') return wrap(row?.cells.some(isPstCell) ? <PaxRowActs row={row} onPreview={preview} /> : <ParticipantActionsCell onPreview={preview} />);
-  if (key === 'Upload a document|Preview|More actions') return wrap(<ParticipantActionsCell upload onPreview={preview} onUpload={() => setUp(true)} />);
+  if (key === 'Preview|More actions') return wrap(row?.cells.some((x) => isPstCell(x) || x.k === 'pax') ? <PaxRowActs row={row} onPreview={preview} /> : <ParticipantActionsCell onPreview={preview} />);
+  if (key === 'Upload a document|Preview|More actions') return wrap(row?.cells.some((x) => x.k === 'pax') ? <PaxRowActs row={row} onPreview={preview} onUpload={() => setUp(true)} /> : <ParticipantActionsCell upload onPreview={preview} onUpload={() => setUp(true)} />);
   if (key === 'Preview|Delete') return wrap(<ActionsCell variant="preview" onView={preview} onDelete={del} />);
   if (key === 'Upload a document|Preview|Delete') return wrap(<ActionsCell variant="preview" upload onView={preview} onUpload={() => setUp(true)} onDelete={del} />);
   if (key === 'Duplicate|Edit|Delete') return <ActionsCell variant="program" />;
@@ -538,12 +544,19 @@ function PaxStatusCell({ base, program, row }: { base: ReturnType<typeof statusO
   return pill ? <span className="inline-flex items-center gap-1.5 max-w-full">{tag} <LedgerPill status={pill} /></span> : tag;
 }
 /** Preview + ⋮ of a Tracker row: the menu of the row's status; an exited student also offers Refund. */
-function PaxRowActs({ row, onPreview }: { row: { id: string | number; cells: CellDesc[] }; onPreview: () => void }) {
-  const c = row.cells.find(isPstCell)!;
-  const cur = usePaxRow(statusOf(c.t), pstProgram(c), row);
+function PaxRowActs({ row, onPreview, onUpload }: { row: { id: string | number; cells: CellDesc[] }; onPreview: () => void; onUpload?: () => void }) {
+  /* the Tracker carries the status in its own cell; Placements and Documents under the name */
+  const c = row.cells.find(isPstCell);
+  const pax = row.cells.find((x) => x.k === 'pax');
+  const { program } = useProgram('ce');
+  const cur = usePaxRow(c ? statusOf(c.t) : statusOf(String(pax?.sub ?? '').split(' ').slice(1).join(' ')), c ? pstProgram(c) : program, row);
   const exited = cur.status === 'Exited';
   const { ready } = useLedger(exited && isCe());
-  return <ParticipantActionsCell status={cur.status} program={cur.program} exit={cur.exit} done={cur.done} archived={cur.archived} withdrawalRequest={cur.withdrawalRequest}
+  /* prototype `pstRow`: an active participant whose Visa stage is still locked can unlock it from the row */
+  const id = String(row.id);
+  const visa = useVisaRecords(cur.program, cur.status === 'Active' && /^PX/.test(id))?.[id];
+  const extra = visa && !visa.open ? [{ label: 'Unlock Visa stage', icon: '', onSelect: () => visaCommand(cur.program, id, 'unlock') }] : undefined;
+  return <ParticipantActionsCell upload={!!onUpload} onUpload={onUpload} extra={extra} status={cur.status} program={cur.program} exit={cur.exit} done={cur.done} archived={cur.archived} withdrawalRequest={cur.withdrawalRequest}
     refund={exited && ready && isCe() && canRefund(String(row.id))} onPreview={onPreview} onSelect={(a) => { if (a === 'refund') openRefund(String(row.id)); else requestStatus(cur, a); }} />;
 }
 

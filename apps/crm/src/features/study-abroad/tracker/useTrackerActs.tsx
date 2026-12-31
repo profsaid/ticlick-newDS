@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { DropdownMenu, type DropdownOption } from '@/components/molecules/DropdownMenu';
 import { ledgerOf } from '@crm/shared/ledger/store';
 import { openRefund } from '@crm/shared/ledger/LedgerHost';
-import { toast } from '@crm/shared/toast/toast';
+import { toast, undoToast } from '@crm/shared/toast/toast';
 import { change, moveBack, prevStage, stageToast } from './store';
 import { STAGE_TABS, type Acts } from './columns';
 import { AP_FLOW, AP_HELP, AP_HEX, apStatus, nextOf, prepReady, stageName, stagesOf, step, type SaRec, type TrackerFile } from './model';
@@ -71,7 +71,7 @@ export function useTrackerActs({ program, data, card, review, stepReview }: Opti
     card,
     review,
     appMenu: (r, anchor) => setApMenu({ id: r.id, anchor }),
-    assign: (r, v) => { const undo = change(program, r.id, { assigned: v, upd: 'Just now' }); toast(v ? `Assigned to ${v}` : 'Unassigned', undo); },
+    assign: (r, v) => { const undo = change(program, r.id, { assigned: v, upd: 'Just now' }); undoToast(v ? `Assigned to ${v}` : 'Unassigned', undo); },
     flight: (r) => setDialog({ kind: 'flight', id: r.id }),
     setDoc: (r, doc, nv, message) => {
       const undos = data!.rows.filter((x) => x.studentId === r.studentId).map((x) => change(program, x.id, (y) => { y.docs = { ...y.docs, [doc]: { ...y.docs?.[doc], s: nv.s, why: nv.why, at: nv.s === 'Approved' ? 'Today' : undefined } }; }));
@@ -95,7 +95,7 @@ export function useTrackerActs({ program, data, card, review, stepReview }: Opti
       if (lastActive && ledgerOf(r.id)) add('Refund', 'vx:rotate-left', () => openRefund(r.id));
       if (canArchive(f, r)) add(r.arch ? 'Unarchive' : 'Archive', 'vx:archive', () => { archive(program, f, [r], !!r.arch); });
     }
-    if (r.of > 1) add('Change priority', 'vx:sort', () => setDialog({ kind: 'priority', id: r.id }));
+    if (r.of > 1) add('Change priority', 'v:sort', () => setDialog({ kind: 'priority', id: r.id }));
     add('Edit details', 'v:edit', () => toast('Edit details opens the full application page — not in this prototype'));
     add('Send reminder', 'v:bell', () => toast(`Reminder sent to ${r.name} on WhatsApp`));
     add('Open documents', 'v:note', () => nav('/sa/documents'));
@@ -107,7 +107,7 @@ export function useTrackerActs({ program, data, card, review, stepReview }: Opti
   const apRec = apMenu && data ? byId(apMenu.id) : null;
   const layer = (
     <>
-      {menu && menuRec ? <DropdownMenu anchor={menu.anchor} open right search={false} items={items} onClose={() => setMenu(null)} onPick={(label) => { setMenu(null); items.find((x) => x.label === label)?.run(); }} /> : null}
+      {menu && menuRec ? <DropdownMenu anchor={menu.anchor} open search={false} items={items} onClose={() => setMenu(null)} onPick={(label) => { setMenu(null); items.find((x) => x.label === label)?.run(); }} /> : null}
       {apMenu && apRec ? (
         <DropdownMenu anchor={apMenu.anchor} open search={false} className="app-st" current={apStatus(apRec)}
           items={AP_FLOW.map((v) => ({ label: AP_VERB[v] ?? v, help: AP_HELP[v], svg: (

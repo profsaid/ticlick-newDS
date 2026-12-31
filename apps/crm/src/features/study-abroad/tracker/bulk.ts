@@ -1,5 +1,5 @@
 /** The Tracker's own bulk actions (prototype `saBulkUI`, `saArch`): "Mark university informed" and Archive / Unarchive of exited applications with no refund status. */
-import { toast } from '@crm/shared/toast/toast';
+import { toast, undoToast } from '@crm/shared/toast/toast';
 import { addSaRecord, ledgerOf, refundState } from '@crm/shared/ledger/store';
 import { uiApplies, today, type SaRec, type TrackerFile } from './model';
 import { change } from './store';
@@ -13,7 +13,7 @@ export function markInformed(program: string, list: SaRec[]) {
   const ok = list.filter((r) => uiApplies(r) && !r.uniInf), skip = list.length - ok.length;
   if (!ok.length) { toast('None of the selected students is waiting for the university to be informed'); return false; }
   const undo = many(program, ok, (r) => { r.uniInf = today(); });
-  toast(`University informed for ${ok.length} ${ok.length > 1 ? 'students' : 'student'}${skip ? ` · ${skip} skipped (already informed or no decision yet)` : ''}`, undo);
+  undoToast(`University informed for ${ok.length} ${ok.length > 1 ? 'students' : 'student'}${skip ? ` · ${skip} skipped (already informed or no decision yet)` : ''}`, undo);
   return true;
 }
 
@@ -30,6 +30,6 @@ export function archive(program: string, file: TrackerFile, list: SaRec[], un: b
   if (!ok.length) { toast(un ? 'Nothing to unarchive' : 'Only applications with no refund status can be archived'); return false; }
   const undo = many(program, ok, (r) => { r.arch = un ? 0 : 1; });
   const who = ok.length > 1 ? `${ok.length} applications` : `${ok[0]!.name} · ${ok[0]!.school}`;
-  toast(`${who} ${un ? 'unarchived' : 'archived · hidden from this list (Filter › Archived to see it)'}${skip ? ` · ${skip} skipped (refund status)` : ''}`, undo);
+  undoToast(`${who} ${un ? 'unarchived' : 'archived · hidden from this list (Filter › Archived to see it)'}${skip ? ` · ${skip} skipped (refund status)` : ''}`, undo);
   return true;
 }

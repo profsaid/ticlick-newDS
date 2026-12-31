@@ -31,10 +31,13 @@ const PER_PAGE = 25;
 /** `#sa/tracker` — `trackPage` for Study Abroad: program switcher, All / the stage tabs / Completed / Exited (Pending · Confirmed), the columns of each tab, the stage actions and their dialogs. */
 export const Default = () => {
   const { programs, program: chosen, counts, defaultProgram, setProgram, setDefault } = useProgram('sa', 'saSch') /* the prototype counts the university applications */;
+  const { counts: menuCounts } = useProgram('sa', 'saTrack') /* but its program menu counts the Study Abroad applications, "All programs" included */;
   /* the Tracker is one program at a time */
   const [sort, setSort] = useState<TrackerSort>(null);
   const list = useMemo(() => programs.filter((p) => p !== 'All programs'), [programs]);
   const program = chosen === 'All programs' ? list[0] ?? 'Engineering in Germany' : chosen;
+  /* the Tracker has no "All programs" view: opening it (or picking that entry) settles the module on one program */
+  useEffect(() => { if (chosen === 'All programs' && list[0]) setProgram(program); });
   const nav = useNavigate();
   const { data, version, isError, refetch } = useTracker(program);
   const { version: ledgerVersion } = useLedger();
@@ -133,7 +136,7 @@ export const Default = () => {
   void version; void ledgerVersion;
 
   return (
-    <ListPage route="sa/tracker" dashboardToggle statsOpen={dash} onToggleStats={() => setDash((d) => !d)} chips={<ProgramSwitcher programs={list} value={program} counts={counts} defaultProgram={defaultProgram} onDefaultChange={setDefault} onApplied={(m) => toast(m)}
+    <ListPage route="sa/tracker" dashboardToggle statsOpen={dash} onToggleStats={() => setDash((d) => !d)} chips={<ProgramSwitcher programs={programs} value={program} counts={counts} menuCounts={menuCounts} defaultProgram={defaultProgram} onDefaultChange={setDefault} onApplied={(m) => toast(m)}
       onChange={(p) => { setOpen(null); close(); setProgram(p); setPage(1); setQueryRaw(''); setPend(null); ctl.reset(); }} />}>
       <PaxCard>
         <TrackerStatusTabs
